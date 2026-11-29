@@ -120,11 +120,31 @@ libxcb, with the user stack at entry.
 - The suspension is the X server's GLX policy for any screen with the DRI2 GL provider (the standard Mesa/modesetting
   path, also on real hardware). It does not depend on how the client renders, or on vmwgfx.
 - Not covered: a server with a vendor GLX (NVIDIA's own driver), which does not go through `glxdri2.c`.
+- With llvmpipe compiz is still a GLX client: Mesa's software loader still sends GLX protocol requests such as
+  QueryServerString and CreateContext, and `glxDRILeaveVT` suspends per server screen.
+- The `GL:` line in logs/09 and 10 ("SVGA3D") is `glxinfo` run in the probe's own ssh environment, not compiz's.
 
 **Logout while away (logs/06 vmwgfx, 10 llvmpipe):**
 - compiz stays in the same XSync for the whole 90 s window;
 - cinnamon-session (+unity8) logs "Client5 failed to reply before timeout" and ends after its grace;
 - compiz was still running when the run ended. On 17.10 it ended with the X server later.
+
+## Return to the session (logs/12, 13; round-1 #1 of the DC)
+
+The earlier runs never returned: `dm-tool switch-to-user` only brings up the greeter's password prompt. This run
+returns the way an unlock does, with logind activating the session (`loginctl activate`, as root on the test machine;
+no password typed). It is a cold boot, the same probes, vmwgfx.
+
+| s since boot | event |
+|---|---|
+| 148.40 | `xf86VTLeave`; 148.48 "AIGLX: Suspending AIGLX clients for VT switch", `IgnoreClient` ×2 |
+| 148.4 → 211.4 | compiz main thread in `poll(1, -1)`, one `xcb_wait_for_reply64` (XSync) pending; `xdpyinfo` on :0 answered every 10 s |
+| 211.11 | `xf86VTEnter`; "AIGLX: Resuming AIGLX clients after VT switch" |
+| 211.39 | `AttendClient` ×2: the same two clients (the same ClientPtr values as the `IgnoreClient` calls) |
+| by 216.5 | the XSync returned; compiz's completed reply waits jump from 18 to 3191 (the backlog of paint timeouts), and the main thread is back in `ppoll` |
+| 234.2 | session active, compiz in `ppoll`, completed waits increasing about 8 per 5 s |
+
+compiz recovers within about 0.3 s of VT enter, with no intervention.
 
 ## Answer
 

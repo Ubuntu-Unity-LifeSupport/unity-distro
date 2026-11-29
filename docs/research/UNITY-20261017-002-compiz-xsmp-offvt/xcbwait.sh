@@ -3,7 +3,7 @@
 # the session is switched away. Passive: bpftrace uprobes on libxcb in compiz (no -p, -B line), filtered to compiz's
 # main thread; nothing is written to compiz.
 #   setup:   bpftrace, xdotool, mesa-utils; the uprobe targets listed (bpftrace -l)
-#   away:    probes on; 10 s active, dm-tool switch-to-greeter, 60 s away, then back (dm-tool switch-to-user mike) and
+#   away:    probes on; 10 s active, dm-tool switch-to-greeter, 60 s away, then back (loginctl activate) and
 #            20 s; the probe log and a /proc/PID/maps copy for offline symbolisation
 #   logout:  probes on; switched away, then org.gnome.SessionManager.Logout(1); until compiz is gone (max 90 s)
 #   swgl ON|OFF: write or remove ~/.config/environment.d/90-b002-swgl.conf (LIBGL_ALWAYS_SOFTWARE=1) for the next boot
@@ -87,7 +87,9 @@ away)
   mark "active"; sleep 10
   dm-tool switch-to-greeter; mark "switched to the greeter"
   for i in 1 2 3 4 5 6; do sleep 10; mark "away +$((i * 10)) s"; done
-  dm-tool switch-to-user "$USER"; sleep 3; mark "switched back"
+  # back to the session as logind activates it after an unlock (dm-tool switch-to-user only reaches the greeter's
+  # password prompt, and no password is typed here)
+  sudo loginctl activate "$SID"; sleep 3; mark "session activated (loginctl activate)"
   sleep 20; mark "back +20 s"
   ;;
 logout)
