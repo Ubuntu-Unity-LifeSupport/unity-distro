@@ -1,6 +1,6 @@
 # UNITY-20261017-003 + UNITY-20261129-001: end-session requests in an inactive session (cinnamon-session +unity9)
 
-Agent B, 2026-11-29. Round 1, for the Design Challenger. No code yet. C approved bundling both tasks into one design and one
+Agent B, 2026-11-29. Round 1, for the Design Challenger: **REVISE** (dc-round1.md). Round 2 waits for the measurements listed in README.md, "Before round 2". No code yet. C approved bundling both tasks into one design and one
 +unity9 build. The measurements are in README.md (logs/02-08). Line numbers refer to the patched 6.4.2-1+unity8 tree.
 
 ## The facts the choice rests on

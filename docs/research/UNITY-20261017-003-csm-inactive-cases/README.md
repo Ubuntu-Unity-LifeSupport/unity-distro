@@ -9,7 +9,8 @@ title: cinnamon-session - inactive-session end-session cases left after +unity8 
   a late is_ok=FALSE, an app inhibitor)
 package: cinnamon-session 6.4.2-1+unity8 (live)
 target_series: resolute
-status: reproduced (2026-11-29); existing fix NOT_FIXED upstream; design round 1 to the DC (DESIGN.md)
+status: reproduced (2026-11-29); existing fix NOT_FIXED upstream; design round 1 REVISE (dc-round1.md); paused
+  2026-11-29 19:00Z before the round-2 measurements
 architectural_task: true
 ```
 
@@ -49,6 +50,11 @@ architectural_task: true
 
 A stale confirmation dialog is left for a request that no longer exists. A no-prompt reboot or shutdown from a background session never happens.
 
+**`SaveYourselfDone(False)` (log 04) is not a deviation.**
+- gnome-session's XSMP code, as long as it existed, did the same (40.8 `gsm-xsmp-client.c` `save_yourself_done_callback`: `end_session_response (TRUE, …)` with the same comment).
+- The XSMP specification (X11R7.7 `xsmp`, section 7, SaveYourselfDone) only says that a client whose save failed "should set it to `False`". It says nothing about what the session manager does with False.
+- A client stops a shutdown with InteractDone(cancel-shutdown=True), which cinnamon-session honours (`interact_done_callback`), or holds the logout by keeping an interaction open (log 07).
+
 ## Existing fix
 
 NOT_FIXED in linuxmint/cinnamon-session master and 6.8.0, and in gnome-session main. Neither reads the session's
@@ -59,9 +65,53 @@ active state in its end-session logic. Trackers: UNKNOWN, no matching report fou
 DESIGN.md, round 1: the grace for every non-forced request (1A); a protected request held until the session is active
 and then asked about (2A); END_SESSION does not wait for clients the grace already dropped (EA, UNITY-20261129-001).
 
+## Design review
+
+Round 1 (dc-round1.md): **REVISE**.
+
+Blocking findings:
+1. With 1A, a background RequestShutdown/RequestReboot could log the user out without powering off. logind's
+   PowerOff/Reboot from an inactive session needs polkit authorization nobody can give, and `on_shutdown_prepared`
+   quits the session anyway (`csm-systemd.c`:473-482).
+2. With 2A, light-locker can make the activation brief, and opening the dialog then would hit the compiz suspension
+   and `launch_gtk_dialog`'s cancel again.
+3. While held, SIGTERM and logind's SessionRemoved are ignored.
+4. The hold has to sit only on `end_session_or_report_inhibitors`' open-a-dialog branch.
+5. EA has to drop clients that answer or disconnect, apply only while still inactive, and end END_SESSION at once when
+   nobody is left to wait for.
+
+Corrections:
+- NORMAL reaches the query phase before confirmation on Unity (`show_end_session_dialog`).
+- For XSMP, END_SESSION's SaveYourself is only queued behind the unanswered one.
+
+### Before round 2 (to do on resume)
+
+Static policy on target2 (`pkaction --verbose`, 2026-11-29, Clean-2 → live setup that was not completed). Implicit
+authorizations, in the order any / inactive / active:
+
+| action | any | inactive | active |
+|---|---|---|---|
+| `org.freedesktop.login1.power-off` | auth_admin_keep | auth_admin_keep | yes |
+| `org.freedesktop.login1.power-off-multiple-sessions` | auth_admin_keep | auth_admin_keep | yes |
+| `org.freedesktop.login1.power-off-ignore-inhibit` | auth_admin_keep | auth_admin_keep | auth_admin_keep |
+| `org.freedesktop.login1.reboot` | auth_admin_keep | auth_admin_keep | yes |
+| `org.freedesktop.login1.reboot-multiple-sessions` | auth_admin_keep | auth_admin_keep | yes |
+
+Rules files in `/usr/share/polkit-1/rules.d/` (49-ubuntu-admin, com.ubuntu.desktop, 01-unity-greeter and others) may
+change this. The inactive-session answer is therefore to be measured, not read off the policy.
+
+Measurements still to do (`b003r2.sh`):
+1. `CanPowerOff`/`CanReboot` asked from inside mike's switched-away session, with the greeter in front and with a
+   second user's session active.
+2. mike's `Active` timeline around `loginctl activate` and the light-locker unlock.
+
+Both need temporary passwords on the test machine. They are read from 0600 files outside the repository and typed
+through the vbox keyboard, never written down. Round 2 of DESIGN.md follows from the results.
+
 ## Files
 
-- `b003.sh` (setup, shutdown, reboot, refuse, inhibit; MODE away|fg)
+- `b003.sh` (setup, shutdown, reboot, refuse, inhibit; MODE away|fg); `b003r2.sh` (round-2 measurements, not run yet)
 - `xsmp-refuse.c`, `dbus-refuse.py`, `inhibit-hold.py`
 - `upstream-sweep.md`
-- logs/01-09
+- `dc-round1.md`
+- logs/01-10
