@@ -141,10 +141,20 @@ no password typed). It is a cold boot, the same probes, vmwgfx.
 | 148.4 → 211.4 | compiz main thread in `poll(1, -1)`, one `xcb_wait_for_reply64` (XSync) pending; `xdpyinfo` on :0 answered every 10 s |
 | 211.11 | `xf86VTEnter`; "AIGLX: Resuming AIGLX clients after VT switch" |
 | 211.39 | `AttendClient` ×2: the same two clients (the same ClientPtr values as the `IgnoreClient` calls) |
-| by 216.5 | the XSync returned; compiz's completed reply waits jump from 18 to 3191 (the backlog of paint timeouts), and the main thread is back in `ppoll` |
+| 211.51 | the XSync returned after 62.8 s (`LONG kind 2 62819 ms`), about 0.12 s after `AttendClient`; by 216.5 the completed reply waits jump from 18 to 3191 (the backlog compiz works through after the resume), and the main thread is back in `ppoll` |
 | 234.2 | session active, compiz in `ppoll`, completed waits increasing about 8 per 5 s |
 
 compiz recovers within about 0.3 s of VT enter, with no intervention.
+
+`loginctl activate` skips the greeter's authentication, but from the X server's side the return is the same as after
+an unlock: the VT enter and the AIGLX resume. In this run compiz was already blocked at the "switched to the greeter"
+mark (148.38 s), and in the earlier runs about 2 s later. That depends on when its next reply wait happens.
+
+## Design review
+
+DESIGN.md: round 1 REVISE (the return to the session not measured, the cost understated, option E missing), round 2
+**APPROVE** (2026-11-29). The resolution is A: no compiz change, the cause recorded here and in DECISIONS. E is to be
+filed as its own cinnamon-session task through C.
 
 ## Answer
 

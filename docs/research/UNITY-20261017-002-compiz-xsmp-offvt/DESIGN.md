@@ -10,7 +10,7 @@ finding is answered. No code exists, and none is proposed in this round beyond a
    (round-1 #1). This is xorg-server's documented behaviour for the DRI2 GL
    provider. It is not a VM or vmwgfx effect: llvmpipe gives the same result.
 2. While ignored, none of compiz's X requests are read. Its main thread blocks at the first request that needs a
-   reply. Here that is `XSync` in `CompositeScreen::handlePaintTimeout()`, 2 s after the switch. Any other round trip
+   reply. Here that is `XSync` in `CompositeScreen::handlePaintTimeout()`, within about 2 s of the switch. Any other round trip
    would block the same way.
 3. compiz handles XSMP (`src/session.cpp`) on that same main loop: the ICE watch fd, then `IceProcessMessages`, then
    `saveYourselfCallback`. That callback emits `sessionEvent` to plugins (the `session` plugin reads X properties to
