@@ -1,0 +1,101 @@
+From 232382e169ab3efc6846e447bebb837d27500b79 Mon Sep 17 00:00:00 2001
+From: NeiroNext <mihail.rozshko@gmail.com>
+Date: Tue, 20 Oct 2026 09:23:35 +0000
+Subject: [PATCH 1/2] Close popped out dialogs when their parent window is
+ destroyed
+
+A dialog in its own window kept its parent window and the application alive
+after the parent was destroyed. Fixes Epiphany aborting when it is stopped
+with SIGTERM while the Set as Default Browser? dialog is open
+
+Assisted-by: LLM Claude Opus 5.5
+---
+ Source/GTK-NoCSD.c | 37 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+
+diff --git a/Source/GTK-NoCSD.c b/Source/GTK-NoCSD.c
+index 85f7a13..53a9692 100644
+--- a/Source/GTK-NoCSD.c
++++ b/Source/GTK-NoCSD.c
+@@ -933,6 +933,11 @@ void (*o_gtk_scrolled_window_set_overlay_scrolling) (GtkScrolledWindow *,
+ 	gboolean) = NULL;
+ GtkWidget * (*o_gtk_message_dialog_get_message_area) (GtkMessageDialog *) =
+ 	NULL;
++void (*o_gtk_window_close) (GtkWindow *) = NULL;
++gboolean (*o_adw_dialog_get_can_close) (AdwDialog *) = NULL;
++GListModel * (*o_gtk_window_get_toplevels) (void) = NULL;
++guint (*o_g_list_model_get_n_items) (GListModel *) = NULL;
++gpointer (*o_g_list_model_get_item) (GListModel *, guint) = NULL;
+ 
+ // This is needed by an unavoidable GTK macros for type registration
+ #define gtk_widget_get_type(...) o_gtk_widget_get_type(__VA_ARGS__)
+@@ -1108,6 +1113,7 @@ void GTKNoCSDGetAdwSymbols(void *Library, bool GModule) {
+ 	LOAD_SYMBOL2(Library, adw_style_manager_set_color_scheme, GModule);
+ 	LOAD_SYMBOL2(Library, adw_dialog_close, GModule);
+ 	LOAD_SYMBOL2(Library, adw_dialog_force_close, GModule);
++	LOAD_SYMBOL2(Library, adw_dialog_get_can_close, GModule);
+ 	LOAD_SYMBOL2(Library, adw_toolbar_view_get_type, GModule);
+ 	LOAD_SYMBOL2(Library, adw_toolbar_view_get_bottom_bar_height, GModule);
+ 	LOAD_SYMBOL2(Library, adw_toolbar_view_set_reveal_top_bars, GModule);
+@@ -1232,6 +1238,8 @@ void GTKNoCSDGetReferences(bool GetTypes) {
+ 	if (o_g_resources_lookup_data == NULL) {
+ 		Library = GTKNoCSDGetLibrary("libgio-2.0.so.0", true);
+ 		LOAD_SYMBOL(Library, g_resources_lookup_data);
++		LOAD_SYMBOL(Library, g_list_model_get_n_items);
++		LOAD_SYMBOL(Library, g_list_model_get_item);
+ 		LOAD_SYMBOL(Library, g_menu_new);
+ 		LOAD_SYMBOL(Library, g_menu_model_get_n_items);
+ 		LOAD_SYMBOL(Library, g_menu_model_get_item_link);
+@@ -1465,6 +1473,8 @@ void GTKNoCSDGetReferences(bool GetTypes) {
+ 			LOAD_SYMBOL(Library, gtk_widget_get_width);
+ 			LOAD_SYMBOL(Library, gtk_widget_get_height);
+ 			LOAD_SYMBOL(Library, gtk_window_set_resizable);
++			LOAD_SYMBOL(Library, gtk_window_close);
++			LOAD_SYMBOL(Library, gtk_window_get_toplevels);
+ 			LOAD_SYMBOL(Library, gtk_widget_get_display);
+ 			LOAD_SYMBOL(Library, gtk_spinner_get_type);
+ 			LOAD_SYMBOL(Library, gtk_widget_action_set_enabled);
+@@ -5016,6 +5026,26 @@ GtkApplication *gtk_window_get_application(GtkWindow *Window) {
+ 		   NULL ? Application : o_gtk_window_get_application(Window);
+ }
+ 
++static void GTKNoCSDParentUnrealize(GtkWidget *Parent, AdwDialog *Dialog) {
++	GListModel *Toplevels = o_gtk_window_get_toplevels();
++	guint Count = o_g_list_model_get_n_items(Toplevels);
++	for (guint Index = 0; Index < Count; ++Index) {
++		GObject *Toplevel = o_g_list_model_get_item(Toplevels, Index);
++		bool Found = Toplevel == (GObject *) Parent;
++		o_g_object_unref(Toplevel);
++		if (Found) {
++			return;
++		}
++	}
++
++	GtkWindow *Window = (GtkWindow *) o_gtk_widget_get_ancestor(
++		(GtkWidget *) Dialog, GTKNoCSDGTKWindow);
++	if (Window != NULL && o_adw_dialog_get_can_close(Dialog) &&
++		o_gtk_window_get_transient_for(Window) == (GtkWindow *) Parent) {
++		o_gtk_window_close(Window);
++	}
++}
++
+ void adw_dialog_present(AdwDialog *Child, GtkWidget *Parent) {
+ 	// LibAdwaita uses embedded dialogs which break most themes. This pops them
+ 	// out into their own window
+@@ -5078,6 +5108,13 @@ void adw_dialog_present(AdwDialog *Child, GtkWidget *Parent) {
+ 				(GActionGroup *) ParentWindow);
+ 		}
+ 
++		if (o_g_signal_handler_find((GObject *) ParentWindow,
++			G_SIGNAL_MATCH_FUNC | G_SIGNAL_MATCH_DATA, 0, 0, NULL,
++			(GCallback *) GTKNoCSDParentUnrealize, Child) == 0) {
++			o_g_signal_connect_object(ParentWindow, "unrealize",
++				(GCallback) GTKNoCSDParentUnrealize, Child, 0);
++		}
++
+ 		// Get size of parent window
+ 		ParentWidth = o_gtk_widget_get_width((GtkWidget *) ParentWindow);
+ 		ParentHeight = o_gtk_widget_get_height((GtkWidget *) ParentWindow);
+-- 
+2.53.0
+
