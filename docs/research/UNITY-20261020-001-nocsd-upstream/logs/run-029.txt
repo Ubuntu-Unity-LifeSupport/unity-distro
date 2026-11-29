@@ -1,0 +1,43 @@
+== 029 fix at 2026-10-20T09:28:44Z; LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libgtk-nocsd-a1020-r2.so.0; ask-for-default true; http handler: standin-browser.desktop
+run 1: question windows 1; exit 143
+run 2: question windows 1; exit 143
+run 3: question windows 1; exit 143
+run 4: question windows 1; exit 143
+run 5: question windows 1; exit 143
+== 029 fix: 0 of 5 aborted; new epiphany crash files 0
+== 029 fix-ses at 2026-10-20T09:30:03Z; LD_PRELOAD=/usr/$LIB/libunity-gtk4-menu.so.0:/usr/lib/x86_64-linux-gnu/libgtk-nocsd-a1020-r2.so.0; ask-for-default true; http handler: standin-browser.desktop
+run 1: question windows 1; exit 143
+run 2: question windows 1; exit 143
+run 3: question windows 1; exit 143
+run 4: question windows 1; exit 143
+run 5: question windows 1; exit 143
+== 029 fix-ses: 0 of 5 aborted; new epiphany crash files 0
+== 029 base at 2026-10-20T09:31:21Z; LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libgtk-nocsd-a1020-base.so.0; ask-for-default true; http handler: standin-browser.desktop
+./e1020.sh: строка 41: 16784 Аварийный останов      (образ памяти сброшен на диск) env -i "${envs[@]}" LD_PRELOAD="$pre" epiphany > /tmp/e1020-$check-$form-$r.err 2>&1
+run 1: question windows 1; exit 134 (SIGABRT)
+    epiphany:ERROR:../src/ephy-main.c:459:main: assertion failed: (!ephy_shell)
+    Bail out! epiphany:ERROR:../src/ephy-main.c:459:main: assertion failed: (!ephy_shell)
+./e1020.sh: строка 41: 16952 Аварийный останов      (образ памяти сброшен на диск) env -i "${envs[@]}" LD_PRELOAD="$pre" epiphany > /tmp/e1020-$check-$form-$r.err 2>&1
+run 2: question windows 1; exit 134 (SIGABRT)
+    epiphany:ERROR:../src/ephy-main.c:459:main: assertion failed: (!ephy_shell)
+    Bail out! epiphany:ERROR:../src/ephy-main.c:459:main: assertion failed: (!ephy_shell)
+./e1020.sh: строка 41: 17103 Аварийный останов      (образ памяти сброшен на диск) env -i "${envs[@]}" LD_PRELOAD="$pre" epiphany > /tmp/e1020-$check-$form-$r.err 2>&1
+run 3: question windows 1; exit 134 (SIGABRT)
+    epiphany:ERROR:../src/ephy-main.c:459:main: assertion failed: (!ephy_shell)
+    Bail out! epiphany:ERROR:../src/ephy-main.c:459:main: assertion failed: (!ephy_shell)
+./e1020.sh: строка 41: 17208 Аварийный останов      (образ памяти сброшен на диск) env -i "${envs[@]}" LD_PRELOAD="$pre" epiphany > /tmp/e1020-$check-$form-$r.err 2>&1
+run 4: question windows 1; exit 134 (SIGABRT)
+    epiphany:ERROR:../src/ephy-main.c:459:main: assertion failed: (!ephy_shell)
+    Bail out! epiphany:ERROR:../src/ephy-main.c:459:main: assertion failed: (!ephy_shell)
+./e1020.sh: строка 41: 17308 Аварийный останов      (образ памяти сброшен на диск) env -i "${envs[@]}" LD_PRELOAD="$pre" epiphany > /tmp/e1020-$check-$form-$r.err 2>&1
+run 5: question windows 1; exit 134 (SIGABRT)
+    epiphany:ERROR:../src/ephy-main.c:459:main: assertion failed: (!ephy_shell)
+    Bail out! epiphany:ERROR:../src/ephy-main.c:459:main: assertion failed: (!ephy_shell)
+== 029 base: 5 of 5 aborted; new epiphany crash files 0
+== 029 none at 2026-10-20T09:33:07Z; LD_PRELOAD=; ask-for-default true; http handler: standin-browser.desktop
+run 1: question windows 0; exit 143
+run 2: question windows 0; exit 143
+run 3: question windows 0; exit 143
+run 4: question windows 0; exit 143
+run 5: question windows 0; exit 143
+== 029 none: 0 of 5 aborted; new epiphany crash files 0

@@ -1,0 +1,15 @@
+Предоставленное значение лежит вне действительного диапазона
+== 031 fix at 2026-10-20T09:47:18Z; LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libgtk-nocsd-a1020-r2.so.0; ask-for-default false; http handler: standin-browser.desktop
+run 1: prefs-1=alive new-window=alive prefs-2=alive esc=alive prefs-again=alive; after prefs-1: main windows 0x3600002 0x3600004 0x3600015 0x3600033 0x3600042 prefs transient for 0x3600015; after prefs-2: prefs window 56623275 transient for 0x360009c; window 2 0x360008d; main windows 0x3600002 0x3600004 0x3600015 0x3600033 0x3600042 0x360004d 0x3600060 0x360006f 0x360007a 0x360008d 0x360009c 0x36000ba 0x36000c9 0x36000dc ; exit 143
+run 2: prefs-1=alive new-window=alive prefs-2=alive esc=alive prefs-again=alive; after prefs-1: main windows 0x3600002 0x3600004 0x3600015 0x3600033 prefs transient for 0x3600015; after prefs-2: prefs window 56623272 transient for 0x3600071; window 2 0x3600071; main windows 0x3600002 0x3600004 0x3600015 0x3600033 0x3600042 0x3600053 0x3600062 0x3600082 0x3600091 0x3600071 0x36000b3 0x36000c2 0x36000d3 ; exit 143
+./e1020b.sh: строка 44: 25843 Аварийный останов      (образ памяти сброшен на диск) env -i "${envs[@]}" LD_PRELOAD="$pre" epiphany > /tmp/e1020-$check-$form-$r.err 2>&1
+run 3: prefs-1=alive new-window=alive prefs-2=alive esc=alive prefs-again=alive; after prefs-1: main windows 0x3600002 0x3600004 0x3600015 0x3600024 0x3600033 0x3600049 prefs transient for 0x3600033; after prefs-2: prefs window 56623260 transient for 0x3600089; window 2 0x3600089; main windows 0x3600002 0x3600004 0x3600015 0x3600024 0x3600033 0x3600049 0x3600060 0x360006f 0x360007e 0x3600089 0x36000ab 0x36000ba ; exit 134 (SIGABRT)
+    epiphany:ERROR:../src/ephy-main.c:459:main: assertion failed: (!ephy_shell)
+    Bail out! epiphany:ERROR:../src/ephy-main.c:459:main: assertion failed: (!ephy_shell)
+== 031 fix: 1 of 3 aborted; new epiphany crash files 0
+Предоставленное значение лежит вне действительного диапазона
+== 031 base at 2026-10-20T09:49:58Z; LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libgtk-nocsd-a1020-base.so.0; ask-for-default false; http handler: standin-browser.desktop
+./e1020b.sh: строка 60: 26599 Аварийный останов      (образ памяти сброшен на диск) env -i "${envs[@]}" LD_PRELOAD="$pre" epiphany > /tmp/e1020-$check-$form-$r.err 2>&1
+run 1: prefs-1=alive new-window=alive prefs-2=GONE esc=GONE prefs-again=GONE; after prefs-1: main windows 0x3600002 0x3600085 0x3600004 0x3600015 0x3600024 0x3600033 0x3600042 0x360004d 0x3600060 0x360006f prefs transient for 0x3600085;; exit 134 (SIGABRT)
+    (epiphany:26599): Adwaita-CRITICAL **: 12:50:21.404: adw_dialog_present: assertion 'ADW_IS_DIALOG (self)' failed
+== 031 base: 1 of 1 aborted; new epiphany crash files 0

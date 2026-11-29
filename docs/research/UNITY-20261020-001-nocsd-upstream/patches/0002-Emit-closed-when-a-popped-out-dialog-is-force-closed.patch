@@ -1,0 +1,36 @@
+From 1cd01721c7a3396b2509ba507ff4c2ea1e21414f Mon Sep 17 00:00:00 2001
+From: NeiroNext <mihail.rozshko@gmail.com>
+Date: Tue, 20 Oct 2026 09:23:35 +0000
+Subject: [PATCH 2/2] Emit closed when a popped out dialog is force closed
+
+Force closing a dialog in its own window only closed the window, without
+closed and with the dialog still referencing the closed window. Fixes
+Epiphany crashing when Preferences is opened from a second window
+
+Assisted-by: LLM Claude Opus 5.5
+---
+ Source/GTK-NoCSD.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/Source/GTK-NoCSD.c b/Source/GTK-NoCSD.c
+index 53a9692..65081ca 100644
+--- a/Source/GTK-NoCSD.c
++++ b/Source/GTK-NoCSD.c
+@@ -5229,7 +5229,13 @@ void adw_dialog_force_close(AdwDialog *Dialog) {
+ 		(GtkWidget *) Dialog, GTKNoCSDGTKWindow);
+ 
+ 	// Try to close
+-	o_adw_dialog_force_close(Dialog);
++	if (Window != NULL && o_adw_dialog_get_can_close(Dialog) &&
++		GTKNoCSDGTK4Content(GTKNoCSDWindowGetChild(Window)) ==
++		(GtkWidget *) Dialog) {
++		o_gtk_window_close(Window);
++	} else {
++		o_adw_dialog_force_close(Dialog);
++	}
+ 
+ 	// Remove from list if needed
+ 	if (Window != NULL) {
+-- 
+2.53.0
+
