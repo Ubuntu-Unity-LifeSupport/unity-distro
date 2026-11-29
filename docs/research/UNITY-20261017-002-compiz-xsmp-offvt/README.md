@@ -8,9 +8,9 @@ task: UNITY-20261017-002
 title: compiz does not answer XSMP QueryEndSession while the session is switched away (inactive seat)
 package: compiz (1:0.9.14.2+25.10.20250930-0ubuntu3+unity3 live)
 target_series: resolute
-status: mechanism located to "compiz's main thread is blocked in a single-fd poll with no timeout while the session
-  is switched away"; the call that blocks is not identified (needs a stack, i.e. ptrace or uprobes, outside this
-  scope)
+status: cause identified (2026-11-29) - Xorg's AIGLX suspends every GLX client at VT leave (IgnoreClient); compiz's
+  main thread then waits in XSync for a reply that only comes at VT enter. Not specific to the VM driver. Proposal in
+  DESIGN.md
 ```
 
 ## Code reading
@@ -76,3 +76,60 @@ Passive, as in our tracing notes: no `-p`, `-B line`, no ptrace or eu-stack.
 
 - `probe.sh` (`snap`, `idle`, `logout`)
 - `logs/01-idle-switch.txt`, `logs/02-switched-logout.txt`
+
+## The blocked call and its cause (2026-11-29, target2; `xcbwait.sh`, passive uprobes)
+
+target2: Clean-2 → live (InRelease 2026-11-29 12:47:43 UTC), compiz-core 1:0.9.14.2+25.10.20250930-0ubuntu3+unity3,
+cinnamon-session 6.4.2-1+unity8, libxcb1 1.17.0-2ubuntu1, xserver-xorg-core 21.1.22-1ubuntu1.3, mesa 26.0.8. The guest
+clock was set from builder (40 days behind after the pause). Every run is a cold boot. bpftrace runs without `-p`, with
+`-B line`, and its probes are filtered to compiz's main thread or to Xorg :0's pid.
+
+**compiz side (logs/04, 05):** `xcb_wait_for_reply`, `xcb_wait_for_reply64` and `xcb_wait_for_special_event` in
+libxcb, with the user stack at entry.
+- About 2 s after `dm-tool switch-to-greeter`, one `xcb_wait_for_reply64` is entered and never returns.
+- Its stack: `xcb_wait_for_reply64` ← `XSync` ← `CompositeScreen::handlePaintTimeout()+906` (libcomposite.so) ←
+  `CompTimeoutSource::callback` ← the Glib main loop.
+- `xcb_wait_for_special_event` (the DRI3/Present wait) is never entered.
+- So the single-fd infinite `poll` of 17.10 is a **reply wait**: XSync's round trip to Xorg.
+
+**Xorg side (logs/06, 07, 08):**
+- Xorg :0 itself keeps working. A new client (`xdpyinfo` on :0, every 5 s) is answered throughout, also after
+  Logout(1).
+- Uprobes on Xorg's own entry points (`xf86VTLeave`, `xf86VTEnter`, `IgnoreClient`, `AttendClient`, `ClientSleep`,
+  `ClientWakeup`) show the order:
+  1. `xf86VTLeave` at the switch;
+  2. 57 ms later, `IgnoreClient` twice, from a frame inside `/usr/lib/xorg/modules/extensions/libglx.so` called by
+     `xf86VTLeave`.
+  3. No `AttendClient` follows while away.
+- The calling code in libglx.so (offset 0x3700b) logs "AIGLX: Suspending AIGLX clients for VT switch". Xorg.0.log has
+  that line at the switch time.
+- **Source**, xorg-server 21.1.22:
+  - `glx/glxdri2.c`:806 `glxDRILeaveVT()` logs that line and calls `glxSuspendClients()`;
+  - `glx/glxext.c`:652 `glxSuspendClients()` calls `IgnoreClient()` on **every client that has made a GLX request**;
+  - `glxResumeClients()` undoes it at VT enter.
+- An ignored client's requests are not read at all, so compiz's XSync, which is not a GLX request, gets no reply
+  until the VT comes back.
+- **The two clients:** one is compiz (its XSync never returns); the other was not identified (the probe read the client index from the wrong field of ClientRec). By `glxSuspendClients`' rule it is another client of :0 that has made a GLX request.
+
+**Is it the VM's driver? (logs/09, 10) No.**
+- The setup: `LIBGL_ALWAYS_SOFTWARE=1` in a user environment.d drop-in (test machine only, removed afterwards), and a
+  cold boot. compiz's environment has it, compiz has no `/dev/dri` file open, and it maps libLLVM. So it renders with
+  llvmpipe, not vmwgfx.
+- The same happens: `xf86VTLeave`, two `IgnoreClient` from libglx.so, the AIGLX line, and compiz blocked in the same
+  XSync.
+- The suspension is the X server's GLX policy for any screen with the DRI2 GL provider (the standard Mesa/modesetting
+  path, also on real hardware). It does not depend on how the client renders, or on vmwgfx.
+- Not covered: a server with a vendor GLX (NVIDIA's own driver), which does not go through `glxdri2.c`.
+
+**Logout while away (logs/06 vmwgfx, 10 llvmpipe):**
+- compiz stays in the same XSync for the whole 90 s window;
+- cinnamon-session (+unity8) logs "Client5 failed to reply before timeout" and ends after its grace;
+- compiz was still running when the run ended. On 17.10 it ended with the X server later.
+
+## Answer
+
+compiz does not answer XSMP while switched away because the X server has suspended it, by design of Xorg's AIGLX, at
+VT leave. compiz's single-threaded main loop is stuck in an XSync in its paint timeout, behind which the ICE socket
+waits unread. Xorg, the GLX client policy and compiz's single loop are each working as written. The visible
+consequence, a background logout that waits for compiz, is already bounded on our side by cinnamon-session +unity8's
+grace (UNITY-20260927-014).
