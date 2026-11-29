@@ -1,0 +1,26 @@
+лис 29 18:16:15.716574 mike-virtualbox sshd-session[8751]: Accepted publickey for mike from 192.168.56.10 port 46598 ssh2: ED25519 SHA256:(trimmed)
+лис 29 18:16:15.719572 mike-virtualbox sshd-session[8751]: pam_unix(sshd:session): session opened for user mike(uid=1000) by mike(uid=0)
+лис 29 18:16:15.731156 mike-virtualbox systemd-logind[850]: New session '38' of user 'mike' with class 'user' and type 'tty'.
+лис 29 18:16:15.733600 mike-virtualbox systemd[1]: Started session-38.scope - Session 38 of User mike.
+лис 29 18:16:16.005218 mike-virtualbox dbus-daemon[1225]: [session uid=1000 pid=1225 pidfd=5] Connection :1.294 (uid=1000 pid=8802 comm="dbus-monitor --session interface='org.gnome.Screen" label="unconfined") became a monitor.
+лис 29 18:16:16.018656 mike-virtualbox sudo[8803]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:16:16.020560 mike-virtualbox sudo[8803]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/dbus-monitor --system interface=\'org.freedesktop.login1.Session\' interface=\'org.freedesktop.login1.Manager\',member=\'LockSession\' interface=\'org.freedesktop.login1.Manager\',member=\'UnlockSession\' interface=\'org.freedesktop.login1.Manager\',member=\'PrepareForSleep\'
+лис 29 18:16:16.025554 mike-virtualbox dbus-daemon[811]: [system] Connection :1.285 (uid=0 pid=8806 comm="dbus-monitor --system interface='org.freedesktop.l" label="unconfined") became a monitor.
+лис 29 18:16:17.039641 mike-virtualbox sudo[8808]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:16:17.039776 mike-virtualbox sudo[8808]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+лис 29 18:16:17.042712 mike-virtualbox sudo[8808]: pam_unix(sudo:session): session closed for user root
+лис 29 18:16:19.245402 mike-virtualbox sudo[8847]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:16:19.246500 mike-virtualbox sudo[8847]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+лис 29 18:16:19.252458 mike-virtualbox sudo[8847]: pam_unix(sudo:session): session closed for user root
+лис 29 18:16:22.475087 mike-virtualbox sudo[8881]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:16:22.475558 mike-virtualbox sudo[8881]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+лис 29 18:16:22.479934 mike-virtualbox sudo[8881]: pam_unix(sudo:session): session closed for user root
+лис 29 18:16:29.674622 mike-virtualbox sudo[8915]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:16:29.674724 mike-virtualbox sudo[8915]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+лис 29 18:16:29.679598 mike-virtualbox sudo[8915]: pam_unix(sudo:session): session closed for user root
+лис 29 18:16:29.883215 mike-virtualbox sudo[8947]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:16:29.883854 mike-virtualbox sudo[8947]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/kill 8803
+лис 29 18:16:29.890242 mike-virtualbox dbus-daemon[811]: [system] Monitoring connection :1.285 closed.
+лис 29 18:16:29.890438 mike-virtualbox sudo[8947]: pam_unix(sudo:session): session closed for user root
+лис 29 18:16:29.891233 mike-virtualbox sudo[8803]: pam_unix(sudo:session): session closed for user root
+лис 29 18:16:29.892686 mike-virtualbox dbus-daemon[1225]: [session uid=1000 pid=1225 pidfd=5] Monitoring connection :1.294 closed.

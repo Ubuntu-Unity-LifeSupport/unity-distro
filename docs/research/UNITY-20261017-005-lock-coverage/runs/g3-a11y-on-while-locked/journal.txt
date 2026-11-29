@@ -1,0 +1,35 @@
+лис 29 18:09:57.569316 mike-virtualbox sshd-session[6830]: Accepted publickey for mike from 192.168.56.10 port 35056 ssh2: ED25519 SHA256:(trimmed)
+лис 29 18:09:57.573734 mike-virtualbox sshd-session[6830]: pam_unix(sshd:session): session opened for user mike(uid=1000) by mike(uid=0)
+лис 29 18:09:57.578520 mike-virtualbox systemd-logind[850]: New session '30' of user 'mike' with class 'user' and type 'tty'.
+лис 29 18:09:57.591677 mike-virtualbox systemd[1]: Started session-30.scope - Session 30 of User mike.
+лис 29 18:09:57.822493 mike-virtualbox dbus-daemon[1225]: [session uid=1000 pid=1225 pidfd=5] Connection :1.181 (uid=1000 pid=6880 comm="dbus-monitor --session interface='org.gnome.Screen" label="unconfined") became a monitor.
+лис 29 18:09:57.836227 mike-virtualbox sudo[6881]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:09:57.836707 mike-virtualbox sudo[6881]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/dbus-monitor --system interface=\'org.freedesktop.login1.Session\' interface=\'org.freedesktop.login1.Manager\',member=\'LockSession\' interface=\'org.freedesktop.login1.Manager\',member=\'UnlockSession\' interface=\'org.freedesktop.login1.Manager\',member=\'PrepareForSleep\'
+лис 29 18:09:57.842171 mike-virtualbox dbus-daemon[811]: [system] Connection :1.169 (uid=0 pid=6885 comm="dbus-monitor --system interface='org.freedesktop.l" label="unconfined") became a monitor.
+лис 29 18:09:58.858672 mike-virtualbox sudo[6887]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:09:58.858797 mike-virtualbox sudo[6887]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+лис 29 18:09:58.862709 mike-virtualbox sudo[6887]: pam_unix(sudo:session): session closed for user root
+лис 29 18:10:17.764282 mike-virtualbox systemd[1]: Starting sysstat-collect.service - system activity accounting tool...
+лис 29 18:10:17.942568 mike-virtualbox systemd[1]: sysstat-collect.service: Deactivated successfully.
+лис 29 18:10:17.942885 mike-virtualbox systemd[1]: Finished sysstat-collect.service - system activity accounting tool.
+лис 29 18:10:26.314791 mike-virtualbox systemd[1188]: Started speech-dispatcher.service - Common interface to speech synthesizers.
+лис 29 18:10:26.526339 mike-virtualbox speech-dispatcher[6952]: [Sun Nov 29 18:10:26 2026 : 526112] speechd: Speech Dispatcher 0.12.1 starting
+лис 29 18:10:29.072527 mike-virtualbox sudo[6984]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:10:29.072641 mike-virtualbox sudo[6984]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+лис 29 18:10:29.077367 mike-virtualbox sudo[6984]: pam_unix(sudo:session): session closed for user root
+лис 29 18:10:59.424489 mike-virtualbox sudo[7023]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:10:59.424623 mike-virtualbox sudo[7023]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+лис 29 18:10:59.427614 mike-virtualbox sudo[7023]: pam_unix(sudo:session): session closed for user root
+лис 29 18:11:29.618209 mike-virtualbox sudo[7055]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:11:29.618537 mike-virtualbox sudo[7055]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+лис 29 18:11:29.622735 mike-virtualbox sudo[7055]: pam_unix(sudo:session): session closed for user root
+лис 29 18:12:00.050544 mike-virtualbox sudo[7087]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:12:00.050712 mike-virtualbox sudo[7087]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+лис 29 18:12:00.054412 mike-virtualbox sudo[7087]: pam_unix(sudo:session): session closed for user root
+лис 29 18:12:25.398899 mike-virtualbox systemd[1]: Starting systemd-tmpfiles-clean.service - Cleanup of Temporary Directories...
+лис 29 18:12:25.411245 mike-virtualbox sudo[7117]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:12:25.411821 mike-virtualbox sudo[7117]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/kill 6881
+лис 29 18:12:25.427536 mike-virtualbox sudo[7117]: pam_unix(sudo:session): session closed for user root
+лис 29 18:12:25.429682 mike-virtualbox dbus-daemon[811]: [system] Monitoring connection :1.169 closed.
+лис 29 18:12:25.436448 mike-virtualbox sudo[6881]: pam_unix(sudo:session): session closed for user root
+лис 29 18:12:25.436732 mike-virtualbox dbus-daemon[1225]: [session uid=1000 pid=1225 pidfd=5] Monitoring connection :1.181 closed.

@@ -1,0 +1,25 @@
+== 18:19:03.274 before
+VT 7 LockedHint no Active yes IdleHint no unity-locked (false,)
+gnome.GetActive (false,)
+gnome.ScreenSaver owner (uint32 11103,) light-locker 11103
+  timeout:  600    cycle:  600
+  Monitor is On
+== 18:19:03 trigger: loginctl lock-session 40
+== 18:19:05.482 t+2
+VT 7 LockedHint yes Active yes IdleHint no unity-locked (false,)
+gnome.GetActive (true,)
+gnome.ScreenSaver owner (uint32 11103,) light-locker 11103
+  timeout:  600    cycle:  600
+  Monitor is On
+== 18:19:08.687 t+5
+VT 7 LockedHint yes Active yes IdleHint no unity-locked (false,)
+gnome.GetActive (true,)
+gnome.ScreenSaver owner (uint32 11103,) light-locker 11103
+  timeout:  600    cycle:  600
+  Monitor is On
+== 18:19:15.919 t+12
+VT 8 LockedHint yes Active no IdleHint no unity-locked n/a
+gnome.GetActive (true,)
+gnome.ScreenSaver owner (uint32 11103,) light-locker 11103
+  timeout:  600    cycle:  600
+  Monitor is On

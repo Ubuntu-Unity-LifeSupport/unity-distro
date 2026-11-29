@@ -1,0 +1,46 @@
+лис 29 18:13:46.392302 mike-virtualbox sshd-session[7376]: Accepted publickey for mike from 192.168.56.10 port 52134 ssh2: ED25519 SHA256:(trimmed)
+лис 29 18:13:46.396186 mike-virtualbox sshd-session[7376]: pam_unix(sshd:session): session opened for user mike(uid=1000) by mike(uid=0)
+лис 29 18:13:46.403523 mike-virtualbox systemd-logind[850]: New session '34' of user 'mike' with class 'user' and type 'tty'.
+лис 29 18:13:46.408402 mike-virtualbox systemd[1]: Started session-34.scope - Session 34 of User mike.
+лис 29 18:13:46.675917 mike-virtualbox dbus-daemon[1225]: [session uid=1000 pid=1225 pidfd=5] Connection :1.208 (uid=1000 pid=7427 comm="dbus-monitor --session interface='org.gnome.Screen" label="unconfined") became a monitor.
+лис 29 18:13:46.692878 mike-virtualbox sudo[7428]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:13:46.693287 mike-virtualbox sudo[7428]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/dbus-monitor --system interface=\'org.freedesktop.login1.Session\' interface=\'org.freedesktop.login1.Manager\',member=\'LockSession\' interface=\'org.freedesktop.login1.Manager\',member=\'UnlockSession\' interface=\'org.freedesktop.login1.Manager\',member=\'PrepareForSleep\'
+лис 29 18:13:46.701511 mike-virtualbox dbus-daemon[811]: [system] Connection :1.198 (uid=0 pid=7432 comm="dbus-monitor --system interface='org.freedesktop.l" label="unconfined") became a monitor.
+лис 29 18:13:47.715658 mike-virtualbox sudo[7434]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:13:47.715783 mike-virtualbox sudo[7434]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+лис 29 18:13:47.720225 mike-virtualbox sudo[7434]: pam_unix(sudo:session): session closed for user root
+лис 29 18:13:51.079671 mike-virtualbox sudo[7469]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:13:51.080237 mike-virtualbox sudo[7469]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/loginctl unlock-session 4
+лис 29 18:13:51.092420 mike-virtualbox sudo[7469]: pam_unix(sudo:session): session closed for user root
+лис 29 18:13:51.112341 mike-virtualbox sudo[7467]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:13:51.112497 mike-virtualbox sudo[7467]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/chvt 7
+лис 29 18:13:51.624283 mike-virtualbox sudo[7467]: pam_unix(sudo:session): session closed for user root
+лис 29 18:13:51.692705 mike-virtualbox pulseaudio[1219]: Error opening PCM device front:0: Отказано в доступе
+лис 29 18:13:51.792578 mike-virtualbox pulseaudio[1219]: ALSA сообщила о возможности записи новых данных в устройство, но на самом деле писать было нечего.
+лис 29 18:13:51.792592 mike-virtualbox pulseaudio[1219]: Скорее всего, это ошибка в драйвере ALSA «snd_intel8x0». Пожалуйста, сообщите об этой проблеме разработчикам ALSA.
+лис 29 18:13:51.792598 mike-virtualbox pulseaudio[1219]: Процесс разбужен с установленным POLLOUT, однако последующий вызов snd_pcm_avail() вернул 0 или другое значение, меньшее чем min_avail.
+лис 29 18:13:52.417228 mike-virtualbox unity-settings-daemon[2340]: unable to get EDID for xrandr-Virtual-1: unable to get EDID for output
+лис 29 18:13:52.557888 mike-virtualbox at-spi-bus-launcher[1970]: dbus-daemon[1970]: Rejected send message, 0 matched rules; type="method_return", sender=":1.23" (uid=1000 pid=2938 comm="/usr/bin/compiz" label="unconfined") interface="(unset)" member="(unset)" error name="(unset)" requested_reply="0" destination=":1.2" (uid=1000 pid=1976 comm="/usr/libexec/at-spi2-registryd --use-gnome-session" label="unconfined")
+лис 29 18:13:52.559643 mike-virtualbox at-spi-bus-launcher[1970]: dbus-daemon[1970]: Rejected send message, 0 matched rules; type="method_return", sender=":1.23" (uid=1000 pid=2938 comm="/usr/bin/compiz" label="unconfined") interface="(unset)" member="(unset)" error name="(unset)" requested_reply="0" destination=":1.2" (uid=1000 pid=1976 comm="/usr/libexec/at-spi2-registryd --use-gnome-session" label="unconfined")
+лис 29 18:13:53.116554 mike-virtualbox sudo[7534]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:13:53.116765 mike-virtualbox sudo[7534]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+лис 29 18:13:53.122732 mike-virtualbox sudo[7534]: pam_unix(sudo:session): session closed for user root
+лис 29 18:13:56.474655 mike-virtualbox sudo[7580]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:13:56.474754 mike-virtualbox sudo[7580]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+лис 29 18:13:56.478504 mike-virtualbox sudo[7580]: pam_unix(sudo:session): session closed for user root
+лис 29 18:13:57.703359 mike-virtualbox sudo[7614]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:13:57.703489 mike-virtualbox sudo[7614]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+лис 29 18:13:57.706557 mike-virtualbox sudo[7614]: pam_unix(sudo:session): session closed for user root
+лис 29 18:14:00.373212 mike-virtualbox at-spi2-registryd[1976]: Re-enabling app with pid 2938
+лис 29 18:14:02.891496 mike-virtualbox sudo[7645]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:14:02.892623 mike-virtualbox sudo[7645]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+лис 29 18:14:02.896870 mike-virtualbox sudo[7645]: pam_unix(sudo:session): session closed for user root
+лис 29 18:14:03.676068 mike-virtualbox sudo[7678]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:14:03.678385 mike-virtualbox sudo[7678]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+лис 29 18:14:03.693224 mike-virtualbox sudo[7678]: pam_unix(sudo:session): session closed for user root
+лис 29 18:14:03.954720 mike-virtualbox sudo[7710]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:14:03.956247 mike-virtualbox sudo[7710]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/kill 7428
+лис 29 18:14:03.960486 mike-virtualbox dbus-daemon[811]: [system] Monitoring connection :1.198 closed.
+лис 29 18:14:03.960678 mike-virtualbox sudo[7710]: pam_unix(sudo:session): session closed for user root
+лис 29 18:14:03.961664 mike-virtualbox sudo[7428]: pam_unix(sudo:session): session closed for user root
+лис 29 18:14:03.963797 mike-virtualbox dbus-daemon[1225]: [session uid=1000 pid=1225 pidfd=5] Monitoring connection :1.208 closed.
