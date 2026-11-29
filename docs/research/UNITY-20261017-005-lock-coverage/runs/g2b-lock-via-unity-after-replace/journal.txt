@@ -1,0 +1,49 @@
+лис 29 18:20:58.528006 mike-virtualbox sshd-session[13991]: Accepted publickey for mike from 192.168.56.10 port 42958 ssh2: ED25519 SHA256:t/1KUIIlQRfSPlqpCqGg/OCEcULSXjiMwUxaO4zp7eU
+лис 29 18:20:58.530502 mike-virtualbox sshd-session[13991]: pam_unix(sshd:session): session opened for user mike(uid=1000) by mike(uid=0)
+лис 29 18:20:58.537399 mike-virtualbox systemd-logind[850]: New session '48' of user 'mike' with class 'user' and type 'tty'.
+лис 29 18:20:58.541463 mike-virtualbox systemd[1]: Started session-48.scope - Session 48 of User mike.
+лис 29 18:20:58.770903 mike-virtualbox dbus-daemon[1225]: [session uid=1000 pid=1225 pidfd=5] Connection :1.484 (uid=1000 pid=14042 comm="dbus-monitor --session interface='org.gnome.Screen" label="unconfined") became a monitor.
+лис 29 18:20:58.785412 mike-virtualbox sudo[14043]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:20:58.785532 mike-virtualbox sudo[14043]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/dbus-monitor --system interface=\'org.freedesktop.login1.Session\' interface=\'org.freedesktop.login1.Manager\',member=\'LockSession\' interface=\'org.freedesktop.login1.Manager\',member=\'UnlockSession\' interface=\'org.freedesktop.login1.Manager\',member=\'PrepareForSleep\'
+лис 29 18:20:58.790791 mike-virtualbox dbus-daemon[811]: [system] Connection :1.395 (uid=0 pid=14046 comm="dbus-monitor --system interface='org.freedesktop.l" label="unconfined") became a monitor.
+лис 29 18:20:59.808704 mike-virtualbox sudo[14048]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:20:59.809027 mike-virtualbox sudo[14048]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+лис 29 18:20:59.812848 mike-virtualbox sudo[14048]: pam_unix(sudo:session): session closed for user root
+лис 29 18:21:01.371435 mike-virtualbox systemd[1]: session-c2.scope: Killing process 12317 (lightdm) with signal SIGTERM.
+лис 29 18:21:01.371503 mike-virtualbox systemd[1]: session-c2.scope: Killing process 12352 (lightdm-greeter) with signal SIGTERM.
+лис 29 18:21:01.371556 mike-virtualbox systemd[1]: session-c2.scope: Killing process 12353 (lightdm-gtk-gre) with signal SIGTERM.
+лис 29 18:21:01.372199 mike-virtualbox systemd[1]: Stopping session-c2.scope - Session c2 of User lightdm...
+лис 29 18:21:01.382301 mike-virtualbox lightdm[12317]: pam_unix(lightdm-greeter:session): session closed for user lightdm
+лис 29 18:21:01.383509 mike-virtualbox lightdm[12317]: pam_unix(lightdm-greeter:session): session closed for user lightdm
+лис 29 18:21:01.421440 mike-virtualbox lightdm[14087]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=109) by (uid=0)
+лис 29 18:21:01.431311 mike-virtualbox systemd-logind[850]: New session 'c3' of user 'lightdm' with class 'greeter' and type 'x11'.
+лис 29 18:21:01.437831 mike-virtualbox systemd[1]: Started session-c3.scope - Session c3 of User lightdm.
+лис 29 18:21:01.441838 mike-virtualbox lightdm[14087]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=109) by (uid=0)
+лис 29 18:21:01.809596 mike-virtualbox kernel: vmwgfx 0000:00:02.0: [drm] Cursor dimensions (64, 64) exceed device max 0
+лис 29 18:21:01.810501 mike-virtualbox kernel: vmwgfx 0000:00:02.0: [drm] Cursor dimensions (64, 64) exceed device max 0
+лис 29 18:21:01.952490 mike-virtualbox systemd[1]: session-c2.scope: Deactivated successfully.
+лис 29 18:21:01.952915 mike-virtualbox systemd[1]: Stopped session-c2.scope - Session c2 of User lightdm.
+лис 29 18:21:01.956839 mike-virtualbox kernel: vmwgfx 0000:00:02.0: [drm] Cursor dimensions (64, 64) exceed device max 0
+лис 29 18:21:01.955709 mike-virtualbox systemd[1]: session-c2.scope: Consumed 1.031s CPU time over 1min 46.384s wall clock time, 45.8M memory peak.
+лис 29 18:21:01.959389 mike-virtualbox kernel: vmwgfx 0000:00:02.0: [drm] Cursor dimensions (64, 64) exceed device max 0
+лис 29 18:21:01.960693 mike-virtualbox systemd-logind[850]: Removed session c2.
+лис 29 18:21:02.007386 mike-virtualbox sudo[14119]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:21:02.007517 mike-virtualbox sudo[14119]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+лис 29 18:21:02.010825 mike-virtualbox sudo[14119]: pam_unix(sudo:session): session closed for user root
+лис 29 18:21:02.038030 mike-virtualbox kernel: vmwgfx 0000:00:02.0: [drm] Cursor dimensions (64, 64) exceed device max 0
+лис 29 18:21:02.038348 mike-virtualbox kernel: vmwgfx 0000:00:02.0: [drm] Cursor dimensions (64, 64) exceed device max 0
+лис 29 18:21:02.590752 mike-virtualbox kernel: vmwgfx 0000:00:02.0: [drm] Cursor dimensions (64, 64) exceed device max 0
+лис 29 18:21:02.591300 mike-virtualbox kernel: vmwgfx 0000:00:02.0: [drm] Cursor dimensions (64, 64) exceed device max 0
+лис 29 18:21:08.286189 mike-virtualbox sudo[14230]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:21:08.286627 mike-virtualbox sudo[14230]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+лис 29 18:21:08.289861 mike-virtualbox sudo[14230]: pam_unix(sudo:session): session closed for user root
+лис 29 18:21:18.546551 mike-virtualbox sudo[14264]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:21:18.546660 mike-virtualbox sudo[14264]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+лис 29 18:21:18.552366 mike-virtualbox sudo[14264]: pam_unix(sudo:session): session closed for user root
+лис 29 18:21:21.379096 mike-virtualbox at-spi2-registryd[10359]: Disabling unresponsive app with pid 12975
+лис 29 18:21:21.911727 mike-virtualbox sudo[14296]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:21:21.911818 mike-virtualbox sudo[14296]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/kill 14043
+лис 29 18:21:21.915045 mike-virtualbox dbus-daemon[811]: [system] Monitoring connection :1.395 closed.
+лис 29 18:21:21.915605 mike-virtualbox sudo[14043]: pam_unix(sudo:session): session closed for user root
+лис 29 18:21:21.916848 mike-virtualbox sudo[14296]: pam_unix(sudo:session): session closed for user root
+лис 29 18:21:21.918240 mike-virtualbox dbus-daemon[1225]: [session uid=1000 pid=1225 pidfd=5] Monitoring connection :1.484 closed.

@@ -1,0 +1,29 @@
+лис 29 18:24:21.307414 mike-virtualbox sshd-session[15710]: Accepted publickey for mike from 192.168.56.10 port 57016 ssh2: ED25519 SHA256:t/1KUIIlQRfSPlqpCqGg/OCEcULSXjiMwUxaO4zp7eU
+лис 29 18:24:21.310785 mike-virtualbox sshd-session[15710]: pam_unix(sshd:session): session opened for user mike(uid=1000) by mike(uid=0)
+лис 29 18:24:21.318274 mike-virtualbox systemd-logind[850]: New session '51' of user 'mike' with class 'user' and type 'tty'.
+лис 29 18:24:21.322671 mike-virtualbox systemd[1]: Started session-51.scope - Session 51 of User mike.
+лис 29 18:24:21.943235 mike-virtualbox dbus-daemon[1225]: [session uid=1000 pid=1225 pidfd=5] Connection :1.547 (uid=1000 pid=15825 comm="dbus-monitor --session interface='org.gnome.Screen" label="unconfined") became a monitor.
+лис 29 18:24:21.959222 mike-virtualbox sudo[15826]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:24:21.959471 mike-virtualbox sudo[15826]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/dbus-monitor --system interface=\'org.freedesktop.login1.Session\' interface=\'org.freedesktop.login1.Manager\',member=\'LockSession\' interface=\'org.freedesktop.login1.Manager\',member=\'UnlockSession\' interface=\'org.freedesktop.login1.Manager\',member=\'PrepareForSleep\'
+лис 29 18:24:21.965331 mike-virtualbox dbus-daemon[811]: [system] Connection :1.447 (uid=0 pid=15829 comm="dbus-monitor --system interface='org.freedesktop.l" label="unconfined") became a monitor.
+лис 29 18:24:22.999508 mike-virtualbox sudo[15831]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:24:22.999955 mike-virtualbox sudo[15831]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+лис 29 18:24:23.004516 mike-virtualbox sudo[15831]: pam_unix(sudo:session): session closed for user root
+лис 29 18:24:25.180852 mike-virtualbox sudo[15867]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:24:25.180948 mike-virtualbox sudo[15867]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+лис 29 18:24:25.185140 mike-virtualbox sudo[15867]: pam_unix(sudo:session): session closed for user root
+лис 29 18:24:28.421631 mike-virtualbox sudo[15901]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:24:28.421728 mike-virtualbox sudo[15901]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+лис 29 18:24:28.427593 mike-virtualbox sudo[15901]: pam_unix(sudo:session): session closed for user root
+лис 29 18:24:33.060715 mike-virtualbox systemd[12323]: launchpadlib-cache-clean.service - Clean up old files in the Launchpadlib cache skipped, unmet condition check ConditionPathExists=/var/lib/lightdm/.launchpadlib/api.launchpad.net/cache
+лис 29 18:24:33.691236 mike-virtualbox kernel: vmwgfx 0000:00:02.0: [drm] Cursor dimensions (64, 64) exceed device max 0
+лис 29 18:24:33.691557 mike-virtualbox kernel: vmwgfx 0000:00:02.0: [drm] Cursor dimensions (64, 64) exceed device max 0
+лис 29 18:24:35.718786 mike-virtualbox sudo[15957]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:24:35.719459 mike-virtualbox sudo[15957]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+лис 29 18:24:35.723892 mike-virtualbox sudo[15957]: pam_unix(sudo:session): session closed for user root
+лис 29 18:24:39.008523 mike-virtualbox sudo[15989]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+лис 29 18:24:39.008781 mike-virtualbox sudo[15989]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/kill 15826
+лис 29 18:24:39.013605 mike-virtualbox dbus-daemon[811]: [system] Monitoring connection :1.447 closed.
+лис 29 18:24:39.013941 mike-virtualbox sudo[15989]: pam_unix(sudo:session): session closed for user root
+лис 29 18:24:39.014526 mike-virtualbox sudo[15826]: pam_unix(sudo:session): session closed for user root
+лис 29 18:24:39.018129 mike-virtualbox dbus-daemon[1225]: [session uid=1000 pid=1225 pidfd=5] Monitoring connection :1.547 closed.

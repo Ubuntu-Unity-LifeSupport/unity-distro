@@ -1,0 +1,31 @@
+== 18:23:00.135 before
+VT 8 LockedHint yes Active no IdleHint no unity-locked n/a
+gnome.GetActive (true,)
+gnome.ScreenSaver owner (uint32 11103,) light-locker 11103
+  timeout:  0    cycle:  0
+  Monitor is On
+== 18:23:03 trigger: sudo loginctl unlock-session 40; sudo chvt 7
+== 18:23:18.318 t+15
+VT 7 LockedHint no Active yes IdleHint no unity-locked (false,)
+gnome.GetActive (false,)
+gnome.ScreenSaver owner (uint32 11103,) light-locker 11103
+  timeout:  0    cycle:  0
+  Monitor is On
+== 18:23:33.507 t+30
+VT 7 LockedHint no Active yes IdleHint no unity-locked (false,)
+gnome.GetActive (false,)
+gnome.ScreenSaver owner (uint32 11103,) light-locker 11103
+  timeout:  0    cycle:  0
+  Monitor is On
+== 18:23:48.705 t+45
+VT 7 LockedHint no Active yes IdleHint no unity-locked (false,)
+gnome.GetActive (false,)
+gnome.ScreenSaver owner (uint32 11103,) light-locker 11103
+  timeout:  0    cycle:  0
+  Monitor is On
+== 18:24:03.956 t+60
+VT 7 LockedHint no Active yes IdleHint no unity-locked (false,)
+gnome.GetActive (false,)
+gnome.ScreenSaver owner (uint32 11103,) light-locker 11103
+  timeout:  0    cycle:  0
+  Monitor is On
