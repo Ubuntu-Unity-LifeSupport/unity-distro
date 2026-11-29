@@ -75,7 +75,8 @@ verdict: unclear, leaning away from our libraries - no abort on today's stack wi
 
 - The session locked through light-locker about 5 min after login (idle-delay 300, normal behaviour) at about
   15:15:48 UTC. The runs between then and 15:37 UTC ran with the greeter on VT 8. Compiz stopped updating
-  `_NET_CLIENT_LIST`, so window counts read 0.
+  `_NET_CLIENT_LIST`, so window counts read 0. That matches UNITY-20261017-002: Xorg's AIGLX suspends compiz while
+  its VT is left.
 - These runs are listed in `run-main.txt` after "q none T=15 warm" and in `invalid-locked/`. They are q session T=15
   warm, both p cells, all cold cells, and a first keep series whose saved session was empty. They were repeated after
   unlocking with idle-delay 0 (`run-rerun.txt`).
