@@ -5,7 +5,7 @@ Agent A, target `target-desktop`. Measurement only; no package changes.
 ```yaml
 task: UNITY-20261017-010
 title: intermittent (!ephy_shell) / dead-widget abort when epiphany is ended with SIGTERM during start-up with the default-browser question open; the run without any preload
-verdict: unclear - the start-up abort did not reproduce on today's stack, with or without our libraries (0 of 82)
+verdict: unclear, leaning away from our libraries - no abort on today's stack with or without them (0 of 82); seen once without any preload on 2026-10-19 with another signature
 ```
 
 ## Stack
@@ -94,6 +94,7 @@ verdict: unclear - the start-up abort did not reproduce on today's stack, with o
 | date, target | preload | case | result |
 |---|---|---|---|
 | 2026-10-17 target-desktop (A) | session (0.14 + gtk-nocsd +unity6) | first starts after a cold boot, T=15 | 4 of 5: 3x `gtk_widget_get_ancestor` dead-widget critical, 1x `(!ephy_shell)` |
+| 2026-10-17 target-desktop (A) | our libraries, four combinations | warm, T=15 (4 runs per cell) | 0.14 + gtk-nocsd +unity5 1 of 4 `(!ephy_shell)`; the others 0 of 4 |
 | 2026-10-17 target-desktop (A) | our libraries, several combinations | warm, T=15 (10 runs per cell) | 0 of 10 in every cell |
 | 2026-10-17 target-desktop (A) | 0.13 + gtk-nocsd +unity5 | warm, T=3 (4 runs) | 1 of 4 `(!ephy_shell)`; other T=3/5/8 cells 0 of 4 |
 | 2026-10-17 target-desktop (A) | our libraries | page cache dropped, T=15 (6 runs per cell) | 1 of 6 in two cells (dead-widget critical, `(!ephy_shell)`), 0 of 6 in the third |
