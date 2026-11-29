@@ -1,0 +1,201 @@
+=== T1-app-destroy
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+  ok: main window mapped
+  ok: dialog 0x56c6c72b2380 is in its own window, transient for 0x56c6c7286820
+  FAILED: dialog window finalized
+  FAILED: dialog finalized
+  FAILED: main window finalized
+  FAILED: application finalized after g_application_run
+  ok: no critical messages (0)
+=== T1-app-destroy: FAIL (exit 1)
+=== T1b-app-close
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+  ok: main window mapped
+  ok: dialog 0x56e5e62a0980 is in its own window, transient for 0x56e5e62a7dc0
+  FAILED: dialog window finalized
+  FAILED: dialog finalized
+  FAILED: main window finalized
+  FAILED: application finalized after g_application_run
+  ok: no critical messages (0)
+=== T1b-app-close: FAIL (exit 1)
+=== T2-plain-window
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+  ok: parent window mapped
+  ok: dialog 0x60f6e742b980 is in its own window, transient for 0x60f6e54ac300
+  FAILED: dialog window finalized
+  FAILED: dialog finalized
+  ok: parent finalized
+  ok: no critical messages (0)
+=== T2-plain-window: FAIL (exit 1)
+=== T3-nested-dialog
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+  ok: parent window mapped
+  ok: dialog 0x6024c3218b90 is in its own window, transient for 0x6024c1285300
+  ok: dialog 0x6024c3174f90 is in its own window, transient for 0x6024c316a9d0
+  FAILED: second dialog window finalized
+  FAILED: second dialog finalized
+  FAILED: first dialog window finalized
+  FAILED: first dialog finalized
+  ok: no critical messages (0)
+=== T3-nested-dialog: FAIL (exit 1)
+=== T4-represent-kept-dialog
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+  ok: parent window mapped
+  ok: parent window mapped
+  ok: dialog 0x61a695107410 is in its own window, transient for 0x61a69321f310
+  FAILED: "closed" emitted once when the first parent went (0)
+  FAILED: first dialog window finalized
+  ok: dialog 0x61a695107410 is in its own window, transient for 0x61a695091850
+  info: critical messages while presenting again: 0
+  FAILED: no "closed" on presenting again (0)
+  FAILED: "closed" emitted once when the second parent went (0 in all)
+  FAILED: second dialog window finalized
+  FAILED: dialog finalized after the application let it go
+  ok: no critical messages (0)
+=== T4-represent-kept-dialog: FAIL (exit 1)
+=== T5-can-close-false
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+  ok: parent window mapped
+  ok: dialog 0x5f26f05d8060 is in its own window, transient for 0x5f26ee66d2f0
+  FAILED: "closed" emitted once (0)
+  ok: no "close-attempt" (0)
+  FAILED: dialog window finalized
+  ok: can-close is FALSE again
+  FAILED: dialog finalized after the application let it go
+  ok: no critical messages (0)
+=== T5-can-close-false: FAIL (exit 1)
+=== control-closed-first
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+  ok: parent window mapped
+  ok: dialog 0x56e1780fd990 is in its own window, transient for 0x56e176161320
+  ok: adw_dialog_close succeeded
+  ok: dialog window finalized
+  ok: dialog finalized
+  ok: parent finalized
+  ok: "closed" emitted once (1)
+  ok: no critical messages (0)
+=== control-closed-first: PASS
+=== control-represent-after-close
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+  ok: parent window mapped
+  ok: parent window mapped
+  ok: dialog 0x5b354250eb60 is in its own window, transient for 0x5b35405b2330
+  ok: adw_dialog_close succeeded
+  ok: first dialog window finalized
+
+(process:12727): Gtk-CRITICAL **: 12:20:12.949: gtk_widget_set_parent: assertion '_gtk_widget_get_parent (widget) == NULL' failed
+  ok: dialog 0x5b354250eb60 is in its own window, transient for 0x5b3542506440
+  info: critical messages while presenting again: 1
+  ok: adw_dialog_close succeeded again
+  ok: second dialog window finalized
+  ok: "closed" emitted once per close (2)
+  ok: dialog finalized after the application let it go
+  ok: no critical messages (0)
+=== control-represent-after-close: PASS
+=== control-hide-on-close-parent
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+  ok: parent window mapped
+  ok: dialog 0x5bcce0dd9400 is in its own window, transient for 0x5bccdeef6310
+  ok: parent hidden, not destroyed
+  ok: no "closed" (0)
+  ok: dialog and its window still there
+  ok: dialog closes normally afterwards
+  ok: "closed" emitted once (1)
+  ok: no critical messages (0)
+=== control-hide-on-close-parent: PASS
+=== T6-two-dialogs
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+  ok: parent window mapped
+  ok: dialog 0x5b7f391121b0 is in its own window, transient for 0x5b7f371bb2f0
+  ok: dialog 0x5b7f39114cf0 is in its own window, transient for 0x5b7f371bb2f0
+  FAILED: "closed" emitted once per dialog (0)
+  FAILED: first dialog and its window finalized
+  FAILED: second dialog and its window finalized
+  ok: no critical messages (0)
+=== T6-two-dialogs: FAIL (exit 1)
+=== F1-force-close-kept-dialog
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+  ok: parent window mapped
+  ok: dialog 0x5c032eb27320 is in its own window, transient for 0x5c032ccbc300
+  ok: dialog window finalized
+  FAILED: "closed" emitted once (0)
+  ok: dialog finalized after the application let it go
+  ok: no critical messages (0)
+=== F1-force-close-kept-dialog: FAIL (exit 1)
+=== F2-force-close-single-instance
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+  ok: parent window mapped
+  ok: parent window mapped
+  ok: dialog 0x5f5dcdd17110 is in its own window, transient for 0x5f5dcbe30300
+  FAILED: single instance cleared by "closed"
+  ok: first dialog and its window finalized
+  ok: no critical messages (0)
+=== F2-force-close-single-instance: FAIL (exit 1)
+=== F3-force-close-can-close-false
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+  ok: parent window mapped
+  ok: dialog 0x556835337090 is in its own window, transient for 0x5568333cc310
+  FAILED: "closed" emitted once (0)
+  ok: no "close-attempt" (0)
+  ok: dialog window finalized
+  ok: can-close is FALSE again
+  ok: dialog finalized after the application let it go
+  ok: no critical messages (0)
+=== F3-force-close-can-close-false: FAIL (exit 1)
+=== F4-force-close-from-close-attempt
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+  ok: parent window mapped
+  ok: dialog 0x55dfd49a8340 is in its own window, transient for 0x55dfd2b3d310
+  ok: one "close-attempt" (1)
+  FAILED: "closed" emitted once (0)
+  ok: dialog and its window finalized
+  ok: no critical messages (0)
+=== F4-force-close-from-close-attempt: FAIL (exit 1)
+=== control-force-close-unpresented
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+  ok: no "closed" (0)
+  ok: dialog finalized
+  ok: no critical messages (0)
+=== control-force-close-unpresented: PASS
+=== control-force-close-from-closed
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+  ok: parent window mapped
+  ok: dialog 0x5dd0b6b96970 is in its own window, transient for 0x5dd0b4c30310
+  ok: adw_dialog_close succeeded
+  ok: "closed" emitted once (1)
+  ok: dialog and its window finalized
+  ok: no critical messages (0)
+=== control-force-close-from-closed: PASS
+=== control-force-close-embedded
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+  ok: main window mapped
+  ok: dialog embedded in the main window
+  ok: "closed" emitted once (1)
+  ok: main window still a toplevel
+  ok: dialog 0x5ce1d6ab9f30 is in its own window, transient for 0x5ce1d697ad50
+  ok: new dialog closes
+  ok: new dialog window finalized
+  ok: no critical messages (0)
+=== control-force-close-embedded: PASS
+=== control-gtk3
+  info: window destroyed: yes; dialog still there: yes
+  ok: no critical messages
+=== control-gtk3: PASS
+dialog/parent tests failed: T1-app-destroy T1b-app-close T2-plain-window T3-nested-dialog T4-represent-kept-dialog T5-can-close-false T6-two-dialogs F1-force-close-kept-dialog F2-force-close-single-instance F3-force-close-can-close-false F4-force-close-from-close-attempt

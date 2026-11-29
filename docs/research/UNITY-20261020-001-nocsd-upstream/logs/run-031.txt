@@ -1,0 +1,32 @@
+== 031 fix at 2026-10-20T09:34:26Z; LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libgtk-nocsd-a1020-r2.so.0; ask-for-default false; http handler: standin-browser.desktop
+run 1: prefs-1=alive new-window=alive prefs-2=alive esc=alive prefs-again=alive; prefs window 56623157 transient for 0x3600026; window 2 0x3600026; main windows 0x3600002 0x3600004 0x3600026 ; exit 143
+run 2: prefs-1=alive new-window=alive prefs-2=alive esc=alive prefs-again=alive; prefs window 56623170 transient for 0x3600033; window 2 0x3600033; main windows 0x3600002 0x3600004 0x3600015 0x3600033 ; exit 143
+run 3: prefs-1=alive new-window=alive prefs-2=alive esc=alive prefs-again=alive; prefs window 56623187 transient for 0x3600044; window 2 0x3600044; main windows 0x3600002 0x3600004 0x3600015 0x3600026 0x3600044 ; exit 143
+== 031 fix: 0 of 3 aborted; new epiphany crash files 0
+== 031 fix-ses at 2026-10-20T09:36:05Z; LD_PRELOAD=/usr/$LIB/libunity-gtk4-menu.so.0:/usr/lib/x86_64-linux-gnu/libgtk-nocsd-a1020-r2.so.0; ask-for-default false; http handler: standin-browser.desktop
+run 1: prefs-1=alive new-window=alive prefs-2=alive esc=alive prefs-again=alive; prefs window 56623208 transient for 0x360005d; window 2 0x360005d; main windows 0x3600002 0x3600004 0x3600015 0x3600024 0x3600035 0x360005d ; exit 143
+run 2: prefs-1=alive new-window=alive prefs-2=alive esc=alive prefs-again=alive; prefs window 56623223 transient for 0x360004d; window 2 0x360004d; main windows 0x3600002 0x3600004 0x3600015 0x360002f 0x3600042 0x3600060 0x360004d ; exit 143
+run 3: prefs-1=alive new-window=alive prefs-2=alive esc=alive prefs-again=alive; prefs window 56623232 transient for 0x360006b; window 2 0x360006b; main windows 0x3600002 0x3600004 0x3600015 0x3600020 0x3600033 0x3600051 0x3600060 0x360006b ; exit 143
+== 031 fix-ses: 0 of 3 aborted; new epiphany crash files 0
+== 031 base at 2026-10-20T09:37:59Z; LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libgtk-nocsd-a1020-base.so.0; ask-for-default false; http handler: standin-browser.desktop
+./e1020.sh: строка 57: 19884 Аварийный останов      (образ памяти сброшен на диск) env -i "${envs[@]}" LD_PRELOAD="$pre" epiphany > /tmp/e1020-$check-$form-$r.err 2>&1
+run 1: prefs-1=alive new-window=alive prefs-2=GONE esc=GONE prefs-again=GONE;; exit 134 (SIGABRT)
+    (epiphany:19884): Adwaita-CRITICAL **: 12:38:16.576: adw_dialog_present: assertion 'ADW_IS_DIALOG (self)' failed
+./e1020.sh: строка 57: 20532 Аварийный останов      (образ памяти сброшен на диск) env -i "${envs[@]}" LD_PRELOAD="$pre" epiphany > /tmp/e1020-$check-$form-$r.err 2>&1
+run 2: prefs-1=alive new-window=alive prefs-2=GONE esc=GONE prefs-again=GONE;; exit 134 (SIGABRT)
+    (epiphany:20532): Adwaita-CRITICAL **: 12:38:53.914: adw_dialog_present: assertion 'ADW_IS_DIALOG (self)' failed
+./e1020.sh: строка 57: 21227 Аварийный останов      (образ памяти сброшен на диск) env -i "${envs[@]}" LD_PRELOAD="$pre" epiphany > /tmp/e1020-$check-$form-$r.err 2>&1
+run 3: prefs-1=alive new-window=alive prefs-2=GONE esc=GONE prefs-again=GONE;; exit 134 (SIGABRT)
+    (epiphany:21227): Adwaita-CRITICAL **: 12:39:27.627: adw_dialog_present: assertion 'ADW_IS_DIALOG (self)' failed
+== 031 base: 3 of 3 aborted; new epiphany crash files 0
+== 031 none at 2026-10-20T09:39:39Z; LD_PRELOAD=; ask-for-default false; http handler: standin-browser.desktop
+./e1020.sh: строка 41: 22019 Аварийный останов      (образ памяти сброшен на диск) env -i "${envs[@]}" LD_PRELOAD="$pre" epiphany > /tmp/e1020-$check-$form-$r.err 2>&1
+run 1: prefs-1=alive new-window=alive prefs-2=alive esc=alive prefs-again=alive; prefs window none transient for none; window 2 0x3600098; main windows 0x3600002 0x3600004 0x3600015 0x3600024 0x3600033 0x3600042 0x3600051 0x3600060 0x360006f 0x360007e 0x360008d 0x3600098 ; exit 134 (SIGABRT)
+    (epiphany:22019): GLib-GObject-CRITICAL **: 12:40:16.402: g_object_unref: assertion 'G_IS_OBJECT (object)' failed
+./e1020.sh: строка 41: 22563 Аварийный останов      (образ памяти сброшен на диск) env -i "${envs[@]}" LD_PRELOAD="$pre" epiphany > /tmp/e1020-$check-$form-$r.err 2>&1
+run 2: prefs-1=alive new-window=alive prefs-2=alive esc=alive prefs-again=alive; prefs window none transient for none; window 2 0x36000ab; main windows 0x3600002 0x3600004 0x3600015 0x3600024 0x3600033 0x3600042 0x3600051 0x3600060 0x360006f 0x360007e 0x360008d 0x360009c 0x36000ab ; exit 134 (SIGABRT)
+    (epiphany:22563): GLib-GObject-CRITICAL **: 12:40:48.414: g_object_unref: assertion 'G_IS_OBJECT (object)' failed
+./e1020.sh: строка 41: 23128 Аварийный останов      (образ памяти сброшен на диск) env -i "${envs[@]}" LD_PRELOAD="$pre" epiphany > /tmp/e1020-$check-$form-$r.err 2>&1
+run 3: prefs-1=alive new-window=alive prefs-2=alive esc=alive prefs-again=alive; prefs window none transient for none; window 2 0x36000ab; main windows 0x3600002 0x3600004 0x3600015 0x3600020 0x3600033 0x3600042 0x3600051 0x3600060 0x360006f 0x360007e 0x360008d 0x3600098 0x36000bc 0x36000ab ; exit 134 (SIGABRT)
+    (epiphany:23128): GLib-GObject-CRITICAL **: 12:41:22.864: g_object_unref: assertion 'G_IS_OBJECT (object)' failed
+== 031 none: 3 of 3 aborted; new epiphany crash files 0
