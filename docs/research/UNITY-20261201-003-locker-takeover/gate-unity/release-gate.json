@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261201-009",
+  "package": "unity",
+  "target_series": "resolute",
+  "candidate_version": "7.7.1+26.04.20260306-0ubuntu3+unity15",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/a/unity-distro-1201-003/packages/unity",
+  "source_remote_ref": "origin/a/UNITY-20261201-003",
+  "source_commit": "ca2287d67182bedd8ca7bcb3b36b7304897f6fc3",
+  "source_tree_hash": "142869e2e748160dd8954d5890f084bf1383bb3d",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261201-009"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261201-003-locker-takeover/build-unity-009/UNITY-20261201-009-unity-build-manifest.json",
+    "sha256": "025601c63446630a10ec85d1e23f6d90bedb34d5d2c70c01e75607f5debee8bc"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261201-003-locker-takeover/gate-unity/evidence-manifest.json",
+    "sha256": "ce5bca18accd58edab7e24ee89dbff087397c93ee30396f8cfbd4923b0054e10"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261201-003-locker-takeover/gate-unity/target-test.txt",
+        "sha256": "b73682b370472c9cfe3f6e5b22d72ebf69ec49e6b003e5c3ab3b0fea27ff62df"
+      },
+      "debs": {
+        "libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity15_amd64.deb": "5652262a6bc5143ce12537b8ab0f3fcc10ba0f99aa659f9e5a2e4b94512982d3",
+        "unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity15_all.deb": "6e9c06d71acd9c176136d7626302f1fc6e4aa02123cf5ab2a23deffb8c9d5fda",
+        "unity-services_7.7.1+26.04.20260306-0ubuntu3+unity15_amd64.deb": "e99df038558ef2c4a5b2c1e6a71dd690b034e142e61a1c0d9745d9cd20e6b369",
+        "unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity15_all.deb": "601619000518efcba5a178a23f7ba5d283ca76e92f9446e3ded36b6c8a355069",
+        "unity_7.7.1+26.04.20260306-0ubuntu3+unity15_amd64.deb": "83e8ba707bfc4a3c68ab69e3bb9167f0d94b85895d0b0860ae535b07e80176a3"
+      }
+    }
+  }
+}
