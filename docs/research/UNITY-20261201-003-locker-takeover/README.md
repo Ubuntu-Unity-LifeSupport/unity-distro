@@ -2,7 +2,9 @@
 
 Agent A, target `target-desktop`. light-locker 1.8.0-3ubuntu4+unity6 published 2026-12-01 21:09:19Z
 (UNITY-20261201-003, snapshot unity-resolute-20261201-003, `gate-ll/`; default branch `unity/resolute`
-fast-forwarded 706498a..669eb69); unity +unity15 is gated as UNITY-20261201-009 (`gate-unity/`). Includes UNITY-20261129-002 (light-locker
+fast-forwarded 706498a..669eb69); unity 7.7.1+26.04.20260306-0ubuntu3+unity15 published 2026-12-01 21:34:47Z
+(UNITY-20261201-009, snapshot unity-resolute-20261201-009, `gate-unity/`; default branch `unity/resolute`
+fast-forwarded a97045b1..ca2287d6). Includes UNITY-20261129-002 (light-locker
 could not come back once it had ended). Residuals: UNITY-20261201-005.
 
 ## What was wrong
