@@ -9,8 +9,8 @@ title: cinnamon-session - inactive-session end-session cases left after +unity8 
   a late is_ok=FALSE, an app inhibitor)
 package: cinnamon-session 6.4.2-1+unity8 (live)
 target_series: resolute
-status: reproduced (2026-11-29); existing fix NOT_FIXED upstream; design round 1 REVISE (dc-round1.md); round-2
-  measurements done 2026-12-01 (logs/11-18); design round 2 to the DC
+status: reproduced (2026-11-29); existing fix NOT_FIXED upstream; design rounds 1 and 2 REVISE (dc-round1.md,
+  dc-round2.md); finding 3 re-measured (logs/20); round 3 (2B, decided by C 2026-12-01) to the DC
 architectural_task: true
 ```
 
@@ -115,8 +115,12 @@ Results:
   | utest, not admin, its tty session | inactive | challenge (rc 2) |
   | mike, remote ssh session | — | challenge (rc 2) |
 
-  The reason mike's local session gets "yes" is not determined (open note). The design gates on cinnamon-session's own
-  strict "yes", whatever the mechanism.
+  **Corrected by logs/20** (DC round 2, finding 3): that "yes" came from mike's own ssh session. A seatless ssh
+  session is active, which made the user `active` for polkit. With no other session, a root timer and the ssh
+  session closed:
+  - switched away: user State `online`, pkcheck challenge (rc 2);
+  - in front: rc 0.
+  In real use, a switched-away reboot or shutdown is not authorized for anyone without asking.
 - **M2 (logs/14).** In that boot light-locker was not running. On `loginctl activate` the session became Active=yes
   and stayed so, with Unity's own lock screen (LockedHint=yes) until `loginctl unlock-session`.
 
@@ -138,5 +142,6 @@ Results:
 - `b003.sh` (setup, shutdown, reboot, refuse, inhibit; MODE away|fg); `b003r2.sh` (round-2 measurements, not run yet)
 - `xsmp-refuse.c`, `dbus-refuse.py`, `inhibit-hold.py`
 - `upstream-sweep.md`
-- `dc-round1.md`
-- logs/01-18
+- `dc-round1.md`, `dc-round2.md`
+- `b003r3.sh` (finding-3 re-measurement, root timer)
+- logs/01-21

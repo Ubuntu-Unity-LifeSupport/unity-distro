@@ -1,0 +1,32 @@
+== b003r3 at 2026-12-01T18:38:00Z, boot 2026-12-01 20:34:19
+  [220.79] start (mike's graphical session in front, no ssh)
+    mike: 3 active 17 3 2
+    17 1000 mike -     4367 user    - no -
+     2 1000 mike -     1196 manager - no -
+     3 1000 mike seat0 1310 user    - no -
+    session 17: yes tty user yes active
+    session 3: seat0 no x11 user yes active
+    session 2: no unspecified manager yes active
+    pkcheck login1.power-off for cinnamon-session (2198): rc=0
+    pkcheck login1.reboot for cinnamon-session (2198): rc=0
+  [231.33] switched to the greeter (mike's session inactive)
+    mike: 3 online 3 2
+    18  109 lightdm -     4491 manager-early - no -
+     2 1000 mike    -     1196 manager       - no -
+     3 1000 mike    seat0 1310 user          - no -
+    c1  109 lightdm seat0 4485 greeter       - no -
+    session 3: seat0 no x11 user no online
+    session 2: no unspecified manager yes active
+    pkcheck login1.power-off for cinnamon-session (2198): rc=2
+    pkcheck login1.reboot for cinnamon-session (2198): rc=2
+  [236.54] after loginctl activate
+    mike: 3 active 3 2
+    18  109 lightdm -     4491 manager-early - no -
+     2 1000 mike    -     1196 manager       - no -
+     3 1000 mike    seat0 1310 user          - no -
+    c1  109 lightdm seat0 4485 greeter       - no -
+    session 3: seat0 no x11 user yes active
+    session 2: no unspecified manager yes active
+    pkcheck login1.power-off for cinnamon-session (2198): rc=0
+    pkcheck login1.reboot for cinnamon-session (2198): rc=0
+== end
