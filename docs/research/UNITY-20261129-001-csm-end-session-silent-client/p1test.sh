@@ -81,8 +81,8 @@ p3)
   start p3
   nohup /usr/bin/python3 $P/inhibit-hold.py 900 > /tmp/p3-ih.txt 2>&1 < /dev/null &
   sleep 3; away; logout1
-  sleep 40; mark "40 s after Logout(1): $(sm_state)"
-  sudo loginctl activate "$SID"; sleep 2; sudo loginctl unlock-session "$SID"; mark "returned (activate, unlock)"
+  # no call to the session manager before the return: its synchronous Open of Unity's dialog blocks it
+  sleep ${2:-35}; sudo loginctl activate "$SID"; sleep 2; sudo loginctl unlock-session "$SID"; mark "returned (activate, unlock) ${2:-35} s after Logout(1)"
   sleep 8; mark "8 s after the return: $(sm_state)"
   echo "  (a screenshot is taken from builder now; then confirm in Unity's dialog with the keyboard and run 'p1test.sh after')"
   ;;
@@ -140,4 +140,17 @@ p10)
   echo "-- late"; sed 's/^/  /' /tmp/p10-late.txt; journal ;;
 p13)
   start p13; away; sleep 5; T0=$(up); main_term; wait_end 60; journal ;;
+r1)   # regression: xsmp-slow answering inside the grace (3 s late), switched away, Logout(1)
+  start r1
+  nohup $P/xsmp-slow 3 45 > /tmp/r1-slow.txt 2>&1 < /dev/null &
+  sleep 2; away; logout1; wait_end 120
+  echo "-- xsmp-slow"; sed 's/^/  /' /tmp/r1-slow.txt; journal ;;
+r2)   # regression: foreground logout
+  start r2; logout1; wait_end 60; journal ;;
+r3)   # regression: foreground logout with at-spi2-registryd stopped (SIGSTOP), SIGCONT after 40 s
+  start r3
+  a=$(pgrep -x -u "$(id -u)" at-spi2-registr | head -1); echo "  at-spi2-registryd $a"
+  kill -STOP $a; logout1; sleep 40; mark "40 s: $(alive && echo alive || echo gone)"
+  echo "  (screenshot from builder now)"; sleep 10
+  kill -CONT $a; mark "SIGCONT"; T0=$(up); wait_end 60; journal ;;
 esac

@@ -1,0 +1,32 @@
+== clients at 2026-12-01T21:17:18Z, boot 2026-12-01 23:15:15; cinnamon-session 6.4.2-1+unity9; pid 2307
+  bpftrace: Attached 4 probes
+-- xterm, normal exit
+  [131.60 s since boot] xterm 1 running
+  xterm 1 exited: 0
+  [138.67 s since boot] after xterm 1
+-- xterm, SIGKILL
+  [143.78 s since boot] xterm 2 running
+  xterm 2 killed: status 137
+  [146.82 s since boot] after the kill
+-- trace (r4)
+  129824689978 client_iochannel_watch returned 1
+  129825613832 client_iochannel_watch returned 1
+  130352545886 client_iochannel_watch returned 1
+  130352689540 client_iochannel_watch returned 1
+  130754439571 client_iochannel_watch returned 1
+  134788959910 on_client_disconnected client=0x566ff504de30
+  134789305528 _disconnect_client client=0x566ff504de30
+  134789424546 client_iochannel_watch returned 1
+  138702673787 client_iochannel_watch returned 1
+  138704615280 client_iochannel_watch returned 1
+  138914850543 client_iochannel_watch returned 1
+  138915340290 client_iochannel_watch returned 1
+  139234705306 client_iochannel_watch returned 1
+  143795228371 on_client_disconnected client=0x566ff504de30
+  143795516285 _disconnect_client client=0x566ff504de30
+  143795627376 client_iochannel_watch returned 0
+  
+  
+-- GLib criticals and warnings of cinnamon-session in this boot's journal
+  [   88.379054] target2 cinnamon-session[2307]: cinnamon-session-binary[2307]: WARNING: t+0.10940s: logind session 3 taken from User.Display
+  [   88.378939] target2 cinnamon-session-binary[2307]: WARNING: t+0.10940s: logind session 3 taken from User.Display

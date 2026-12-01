@@ -10,8 +10,8 @@ title: cinnamon-session - in an inactive session, skip in END_SESSION (or give a
   already failed the query phase
 package: cinnamon-session 6.4.2-1+unity8 (live)
 target_series: resolute
-status: part 1 of the shared design (C's split, 2026-12-01): EA plus the forced end in the query phase,
-  cinnamon-session +unity9; DESIGN.md (round 4) to the DC
+status: cinnamon-session 6.4.2-1+unity9 built and tested on target2 (2026-12-01); Design Challenger APPROVE
+  (round 5, dc-round5.md); Verifier next
 ```
 
 ## Facts (from UNITY-20261017-002 and UNITY-20261013-009)
@@ -41,3 +41,51 @@ An ordinary slow client answers in the query phase, so it is not on that list. -
 
 **Part 2, UNITY-20261017-003, +unity10:** 1A, 2B, the strict logind gate, settled presence, the `shell_dialog_open`
 rule and requester logging. It builds on part 1. The DC's round 1-3 findings for it are in that card.
+
+## 6.4.2-1+unity9 (package branch b/UNITY-20261129-001, 131b643)
+
+Two patches on the published +unity8 (b526443), one commit each in the patch queue, plus the changelog:
+- `Don-t-wait-in-END_SESSION-for-clients-already-silent.patch` (patch A, EA);
+- `End-the-session-as-a-logout-when-it-is-ended-from-outside.patch` (patch B, the forced end with the latch).
+
+They implement DESIGN.md with conditions C1-C5. A third package commit (131b643) changed the session-source log line
+from g_message to g_warning, because the session manager's log handler keeps WARNING and above by default
+(`mdm-log.c`:40) and C asked for it on by default.
+
+**Build** (`build-unity9/`):
+- sbuild on chroot resolute-amd64-20261129T135236Z: successful, lintian pass;
+- the compiler warnings in the changed files are the existing ones (`g_type_class_add_private` ×2, `fscanf`);
+- the orig tarball was generated from the package repository's pristine-tar branch: sha256 identical to the published
+  6.4.2 orig;
+- debs: cinnamon-session sha256 3cae4fed…, cinnamon-session-common c5b65e7f….
+
+**target2** (Clean-2 → live, InRelease 2026-12-01 17:44:36 UTC, then `dpkg -i` of the build, `dpkg -V` clean; u-s-d
++unity17, unity +unity14, compiz +unity3):
+- logs/01-06 ran on the first build (f37833e), which differs from the final build only in that log level
+  (logs/README-build-a.txt);
+- P6 was repeated on the final build;
+- every test from logs/07 on ran on the final build;
+- every test ran in its own cold boot.
+
+| test | log | result |
+|---|---|---|
+| P1 switched-away Logout(1) | 02 | ends **31.4 s** after Logout(1), right after the grace (+unity8: about 62 s) |
+| P2 xsmp-slow answering after the grace (35 s) | 03 | as accepted: not waited for, Die at 38 s, the session ends in 31.1 s |
+| R1 xsmp-slow answering inside the grace (3 s) | 16 | interaction granted and its save completed; the session ends in 31.7 s |
+| P4 SIGTERM to main in RUNNING, `disable-log-out=true` | 04 | MainPID = session manager; "being ended from outside"; gone in **0.5 s** |
+| P5 SIGTERM 10 s into the grace (app inhibitor, switched away) | 05 | gone in **0.4 s**, no END_SESSION wait for compiz |
+| P13 SIGTERM in RUNNING while switched away (X stays) | 09 | gone in **1.4 s**: compiz dropped at the 1 s query timeout (C1), not after 30 s |
+| P6 `terminate-session` in the grace | 06, 08 (final build) | "taken from User.Display" at start, then "was removed" and "being ended from outside" at once (165.18 s), before X went away; gone in 0.9 s; the guest stays up |
+| P7 the latch: SIGTERM with the end-session dialog up, then the dialog interface's IgnoreInhibitors, Cancel, Restart | 10 | the session manager stays alive in END_SESSION (`IsSessionRunning` false) through all three calls; no assert, no "Cancelling", no "Requesting system"; it ends after the slow-saving client finishes (25 s); the guest stays up |
+| P8 SIGTERM, then an XSMP `InteractDone(cancel=True)` | 11 | no return to RUNNING (no "Cancelling"); ends after the slow client |
+| P9 SIGTERM, then `terminate-session` | 12 | one terminate action (logged under both journal identifiers); the later SessionRemoved is a no-op |
+| P10 SIGTERM during a foreground logout's END_SESSION | 13 | the slow client's save completes (23 s) before Die: the phase timeout is kept |
+| P3 return after the grace, before the drop, with an app inhibitor | 15 | the session ended within about 1 s of the return with **no click**: Unity's repeated-Open auto-confirm (UNITY-20261201-007, existing). Whether END_SESSION waited for compiz cannot be told apart; that part rests on code reading |
+| regression: non-forced inactive request unchanged | 14 | the first P3 attempt returned too late, so it records the unchanged +unity8 drop with two stale dialogs, as UNITY-20261017-003 logs/06 |
+| R2 foreground logout | 17 | 0.3 s |
+| R3 foreground logout with at-spi2-registryd stopped | 18 | unchanged: Unity's dialog, the session waits; after SIGCONT it ends in 0.3 s |
+| R4 -009/-010 | 19, 20 (unstripped copy of the final build, `.text` identical) | `on_client_disconnected` and `_disconnect_client` once per client; the watch returns 0 after SIGKILL; no GLib critical |
+| P11 confirmed reboot waiting on polkit, then terminate | — | **untested** (C3): the precondition (a polkit prompt on screen with the request pending) was not set up |
+| P12 a Cinnamon (non-Unity) session | — | **untested**: no Cinnamon session on target2 without new packages |
+
+target2 was restored to Clean-2 afterwards and checked from inside (logs/21).

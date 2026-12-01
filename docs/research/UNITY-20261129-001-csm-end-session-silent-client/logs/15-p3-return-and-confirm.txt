@@ -1,0 +1,26 @@
+== p3 at 2026-12-01T20:59:40Z, boot 2026-12-01 22:57:27; 6.4.2-1+unity9; session manager 2216; session 3
+  [141.69 s] switched away; session active no
+  [141.73 s] Logout(1)
+  [179.00 s] returned (activate, unlock) 35 s after Logout(1)
+  [187.03 s] 8 s after the return: gone
+  (a screenshot is taken from builder now; then confirm in Unity's dialog with the keyboard and run 'p1test.sh after')
+  [   77.283259] target2 systemd[1211]: Started unity-session.service - Unity Session Manager.
+  [   80.216978] target2 cinnamon-session[2216]: cinnamon-session-binary[2216]: WARNING: t+0.04671s: logind session 3 taken from User.Display
+  [   80.216807] target2 cinnamon-session-binary[2216]: WARNING: t+0.04671s: logind session 3 taken from User.Display
+  [   90.807122] target2 systemd[1211]: Reached target unity-session.target - User systemd services for the Unity graphical session.
+  [  101.423870] target2 compiz[2910]: WARN  2026-12-01 22:59:08 unity.glib.dbus.server GLibDBusServer.cpp:600 Can't register object 'org.gnome.SessionManager.EndSessionDialog' yet as we don't have a connection, waiting for it...
+  [  105.282706] target2 compiz[2910]: WARN  2026-12-01 22:59:12 unity.glib.dbus.server GLibDBusServer.cpp:600 Can't register object 'com.canonical.Unity.Session' yet as we don't have a connection, waiting for it...
+  [  172.992484] target2 cinnamon-session[2216]: cinnamon-session-binary[2216]: WARNING: t+92.82228s: Client '/org/gnome/SessionManager/Client5' failed to reply before timeout
+  [  172.992344] target2 cinnamon-session-binary[2216]: WARNING: t+92.82228s: Client '/org/gnome/SessionManager/Client5' failed to reply before timeout
+  [  179.647545] target2 systemd[1211]: Stopped target unity-session.target - User systemd services for the Unity graphical session.
+  [  179.696585] target2 systemd[1211]: Stopped unity-session.service - Unity Session Manager.
+  [  179.696683] target2 systemd[1211]: unity-session.service: Consumed 2.057s CPU time over 1min 42.412s wall clock time, 84M memory peak.
+  [  179.877706] target2 unity-panel-service[2924]: Could not activate service 'indicator-session': GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.indicator.session was not provided by any .service files
+  guest up: up 3 minutes
+  note (P3 outcome, as DC round 5 asked to record): the grace ended at 172.99 s (compiz dropped, the app inhibitor
+  leads to the dialog path and the synchronous Open of Unity's dialog). The return was at about 177-179 s. The session
+  ended at 179.6 s, within about 1 s of the return, with no key sent: the logout was confirmed by Unity, not by the
+  user. That is the existing repeated-Open auto-confirm (UNITY-20261201-007): compiz's late answer after the resume
+  re-enters query_end_session_complete, a second Open of the same action follows, and Unity confirms it. Part 1 does
+  not introduce or change that path. Whether END_SESSION waited for compiz cannot be told apart here (compiz answers
+  within a second of the resume), so P3's "removal on answer restores the wait" rests on code reading.

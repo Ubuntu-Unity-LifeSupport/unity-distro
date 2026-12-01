@@ -1,0 +1,20 @@
+== p6 at 2026-12-01T20:32:57Z, boot 2026-12-01 22:30:31; 6.4.2-1+unity9; session manager 2258; session 3
+  [154.42 s] switched away; session active no
+  [154.77 s] Logout(1)
+  [165.10 s] loginctl terminate-session 3
+  [165.78 s] session manager gone (0,9 s after the reference point)
+-- journal (session manager, since the start of the step)
+  [  151.511387] target2 systemd-logind[882]: New session 'c1' of user 'lightdm' with class 'greeter' and type 'x11'.
+  [  151.596606] target2 systemd-logind[882]: New session '12' of user 'lightdm' with class 'manager-early' and type 'unspecified'.
+  [  165.164865] target2 systemd-logind[882]: Removed session 3.
+  [  165.175299] target2 cinnamon-session[2258]: cinnamon-session-binary[2258]: WARNING: t+78.29339s: logind session 3 (/org/freedesktop/login1/session/_33) was removed
+  [  165.178266] target2 cinnamon-session-binary[2258]: WARNING: t+78.29339s: logind session 3 (/org/freedesktop/login1/session/_33) was removed
+  [  165.180427] target2 cinnamon-session[2258]: cinnamon-session-binary[2258]: WARNING: t+78.29662s: The session is being ended from outside; ending it as a logout
+  [  165.178500] target2 cinnamon-session-binary[2258]: WARNING: t+78.29662s: The session is being ended from outside; ending it as a logout
+  [  165.499229] target2 cinnamon-session[2258]: cinnamon-session-binary[2258]: WARNING: t+78.61503s: could not get session class: No such device or address
+  [  165.496950] target2 cinnamon-session-binary[2258]: WARNING: t+78.61503s: could not get session class: No such device or address
+-- session choice and removal lines (whole boot):
+  [   86.919415] target2 cinnamon-session-binary[2258]: WARNING: t+0.03717s: logind session 3 taken from User.Display
+  [  165.178266] target2 cinnamon-session-binary[2258]: WARNING: t+78.29339s: logind session 3 (/org/freedesktop/login1/session/_33) was removed
+  [  165.178500] target2 cinnamon-session-binary[2258]: WARNING: t+78.29662s: The session is being ended from outside; ending it as a logout
+  guest up: up 2 minutes

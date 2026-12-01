@@ -1,0 +1,23 @@
+== p10 at 2026-12-01T20:50:39Z, boot 2026-12-01 22:48:31; 6.4.2-1+unity9; session manager 2231; session 3
+  [131.01 s] Logout(1)
+  [134.06 s] in END_SESSION? alive; name owner :1.51; IsSessionRunning (false,)
+  unity-session.service MainPID 2231, session manager 2231: same
+  [134.10 s] SIGTERM to main
+  [151.40 s] session manager gone (17,3 s after the reference point)
+-- late
+      0.00 s  connected, client id 10bfd9ef014f66ff7c179615823979100500000022310051
+      0.00 s  SaveYourself (save_type 1, shutdown 0, interact_style 0, fast 0)
+      0.00 s  SaveYourselfDone(True)
+      0.00 s  SaveComplete
+      2.99 s  SaveYourself (save_type 0, shutdown 1, interact_style 2, fast 0)
+      2.99 s  SaveYourselfDone(True)
+      2.99 s  SaveComplete
+      3.02 s  SaveYourself (save_type 0, shutdown 1, interact_style 0, fast 1)
+      3.02 s  saving slowly
+     23.08 s  SaveYourselfDone(True) (slow save finished)
+     23.08 s  SaveComplete
+     23.08 s  Die
+-- journal (session manager, since the start of the step)
+  [  127.574696] target2 systemd-logind[855]: New session '9' of user 'mike' with class 'user' and type 'tty'.
+  [  134.096951] target2 cinnamon-session[2231]: cinnamon-session-binary[2231]: WARNING: t+54.32795s: The session is being ended from outside; ending it as a logout
+  [  134.097125] target2 cinnamon-session-binary[2231]: WARNING: t+54.32795s: The session is being ended from outside; ending it as a logout
