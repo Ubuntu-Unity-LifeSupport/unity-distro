@@ -1,6 +1,7 @@
 # UNITY-20261002-006: unity-settings-daemon +unity17 (plugin stop/start, D-Bus registrations, automount gating)
 
-Agent A, target `target-desktop`. One build carrying nine board tasks:
+Agent A, target `target-desktop`. Published 2026-12-01 17:49:52Z (snapshot unity-resolute-20261002-006); target
+verification from the live repository PASS (`gate/target-verification.txt`). One build carrying nine board tasks:
 - UNITY-20261002-006 (carrier, housekeeping);
 - UNITY-20260928-023 and UNITY-20261008-007 (screensaver-proxy);
 - UNITY-20261002-004 (power);
