@@ -55,6 +55,23 @@ start() {
   echo "== $1 at $(date -u +%FT%TZ), boot $(uptime -s); $(dpkg-query -W -f='${Version}' cinnamon-session); session manager $CS; session $SID"
 }
 case $1 in
+setup8)   # the published stack only (cinnamon-session +unity8 from the live archive), for comparison runs
+  echo "== setup8 at $(date -u +%FT%TZ), boot $(uptime -s)"; ls -d ~/.dirty 2>&1 | sed 's/^/  /'; touch ~/.dirty
+  sudo install -m644 $P/unity-distro.asc /etc/apt/keyrings/unity-distro.asc
+  sudo install -m644 $P/unity-distro.sources /etc/apt/sources.list.d/unity-distro.sources
+  wait_apt; sudo apt-get update -q > /tmp/upd.log 2>&1; echo "  update rc=$?"
+  grep -hE "^Date" /var/lib/apt/lists/192.168.56.10*_InRelease | sed 's/^/  /'
+  wait_apt; sudo DEBIAN_FRONTEND=noninteractive apt-get full-upgrade -y -q > /tmp/fu.log 2>&1; echo "  full-upgrade rc=$?"
+  dpkg-query -W cinnamon-session cinnamon-session-common unity compiz-core unity-settings-daemon | sed 's/^/  /'
+  ;;
+install9)   # the final +unity9 debs over the live stack
+  sha256sum $P/*.deb | cut -c1-16,65- | sed 's/^/  /'
+  wait_apt; sudo dpkg -i $P/cinnamon-session_*.deb $P/cinnamon-session-common_*.deb > /tmp/dpkg.log 2>&1; echo "  dpkg -i rc=$?"
+  dpkg-query -W cinnamon-session cinnamon-session-common | sed 's/^/  /'
+  dpkg -V cinnamon-session cinnamon-session-common; echo "  dpkg -V rc=$?"
+  wait_apt; sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q libsm-dev gcc > /tmp/inst.log 2>&1; echo "  install rc=$?"
+  for c in xsmp-slow xsmp-late-end; do gcc -O2 -Wall -o $P/$c $P/$c.c $(pkg-config --cflags --libs sm ice) 2>&1 | sed "s/^/  cc $c: /"; done
+  ;;
 setup)
   echo "== setup at $(date -u +%FT%TZ), boot $(uptime -s)"; ls -d ~/.dirty 2>&1 | sed 's/^/  /'; touch ~/.dirty
   sudo install -m644 $P/unity-distro.asc /etc/apt/keyrings/unity-distro.asc

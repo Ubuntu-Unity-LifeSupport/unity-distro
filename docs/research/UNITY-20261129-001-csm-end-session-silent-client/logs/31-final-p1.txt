@@ -1,0 +1,10 @@
+== p1 at 2026-12-01T22:03:11Z, boot 2026-12-02 00:01:05; 6.4.2-1+unity9; session manager 2240; session 3
+  [130.71 s] switched away; session active no
+  [130.79 s] Logout(1)
+  [162.22 s] session manager gone (31,4 s after the reference point)
+-- journal (session manager, since the start of the step)
+  [  125.238657] target2 systemd-logind[855]: New session '16' of user 'mike' with class 'user' and type 'tty'.
+  [  128.207744] target2 systemd-logind[855]: New session 'c1' of user 'lightdm' with class 'greeter' and type 'x11'.
+  [  128.281023] target2 systemd-logind[855]: New session '17' of user 'lightdm' with class 'manager-early' and type 'unspecified'.
+  [  162.002230] target2 cinnamon-session[2240]: cinnamon-session-binary[2240]: WARNING: t+82.53243s: Client '/org/gnome/SessionManager/Client5' failed to reply before timeout
+  [  162.002096] target2 cinnamon-session-binary[2240]: WARNING: t+82.53243s: Client '/org/gnome/SessionManager/Client5' failed to reply before timeout

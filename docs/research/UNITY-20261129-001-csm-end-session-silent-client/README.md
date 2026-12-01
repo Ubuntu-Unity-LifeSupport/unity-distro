@@ -89,3 +89,62 @@ from g_message to g_warning, because the session manager's log handler keeps WAR
 | P12 a Cinnamon (non-Unity) session | — | **untested**: no Cinnamon session on target2 without new packages |
 
 target2 was restored to Clean-2 afterwards and checked from inside (logs/21).
+
+## After the Verifier (verifier-131b643.md: PASS)
+
+Two of its notes were fixed before the gate (package 2e3bd31; a DC quick check APPROVE, dc-round6-delta.md):
+- note 1: a terminate before RUNNING now sets `logout_type = LOGOUT` before EXIT and `csm_quit`, so a later `end_phase`
+  in EXIT cannot reach `g_assert_not_reached`;
+- note 7: the changelog wording is narrowed to "the session manager no longer asks logind to reboot or power off".
+
+`on_name_lost` (main.c:92-94) has the same latent pattern. By the DC's recommendation it is left to its own backlog
+item, UNITY-20261201-011.
+
+The other notes, recorded as facts:
+- **P9:** only the order SIGTERM → terminate-session was run; the reverse is untested.
+- **P7/P8 "no Cancelling":** that message is `g_debug`, which is not logged by default. The evidence is that the manager
+  stayed alive with `IsSessionRunning` false.
+- **P6 "before X went away":** inferred from the order of the other events; no X-exit line was recorded.
+- **R4:** the `.text` of the unstripped copy equals the final deb's binary (b66a992d…, checked by the Verifier).
+- **Timing labels:** "gone in N s" includes about 0.1-0.2 s before the command; P3's return was 37.3 s after
+  Logout(1), not 35 s.
+- **Regression:** the "unchanged" check covers one inactive case (Logout(1) with an app inhibitor).
+
+Known gaps for the gate: UNITY-20261201-011, UNITY-20261201-007 (P3), UNITY-20261201-006, and part 2
+(UNITY-20261017-003).
+
+## The final build (package 2e3bd31): the tested set again, and P3 on +unity8
+
+**Build** (`build-unity9/`, replacing 131b643's):
+- sbuild on chroot 20261129T135236Z: successful, lintian pass;
+- only the three existing compiler warnings in changed files;
+- debs: cinnamon-session sha256 777e0a7e…, cinnamon-session-common 4f9e1690… (logs/30).
+
+The target was Clean-2 → live, at the time light-locker +unity6, u-s-d +unity17, unity +unity14. Each test ran in its
+own cold boot.
+
+| test | log | result on 2e3bd31 |
+|---|---|---|
+| P1 | 31 | 31.4 s |
+| P2 | 32 | 32.0 s; the late client gets Die |
+| P4 (lockdown) | 33 | 0.5 s |
+| P5 | 34 | 0.4 s |
+| P6 | 35 | 1.0 s; "taken from User.Display", then "was removed" and "being ended from outside"; the guest stays up |
+| P7 (latch, dialog methods) | 36 | alive in END_SESSION through IgnoreInhibitors, Cancel, Restart; ends after the slow client |
+| P8 (latch, InteractDone(cancel)) | 37 | no return to RUNNING; ends after the slow client |
+| P13 | 38 | 1.1 s |
+| R2 foreground logout | 39 | 0.4 s |
+| R3 foreground logout, at-spi stopped | 40 (invalid: Logout(1) at t+13 s, before Unity's dialog was registered, so the Gtk fallback ran), 41 | 41: waits with the dialog, ends 0.4 s after SIGCONT |
+
+Not repeated on 2e3bd31:
+- P9, P10, P3, R1 and R4 ran on 131b643.
+- The only code difference between 131b643 and 2e3bd31 is `logout_type = LOGOUT` in terminate's before-RUNNING branch,
+  which none of those tests reaches.
+
+**P3 on the published +unity8** (logs/23; the same steps, cinnamon-session 6.4.2-1+unity8, light-locker +unity6):
+- the grace ended at 166.9 s, the return was at about 170.5-172.5 s, and unity-session.service stopped at 173.3 s, with
+  no key sent;
+- that is the same as +unity9 (logs/15);
+- the no-click logout on return is therefore pre-existing, UNITY-20261201-007, and not reachable only through +unity9.
+
+target2 was restored to Clean-2 afterwards and checked from inside (logs/42).
