@@ -34,6 +34,20 @@ setup)
   done
   ls /etc/polkit-1/rules.d/ /usr/share/polkit-1/rules.d/ 2>/dev/null | sed 's/^/  rules: /'
   ;;
+live)
+  # the live archive and full-upgrade, so the stack is the published one; the versions the measurements rest on
+  until ! sudo fuser /var/lib/dpkg/lock-frontend /var/lib/dpkg/lock > /dev/null 2>&1; do sleep 5; done
+  sudo install -m644 ~/b003/unity-distro.asc /etc/apt/keyrings/unity-distro.asc
+  sudo install -m644 ~/b003/unity-distro.sources /etc/apt/sources.list.d/unity-distro.sources
+  sudo apt-get update -q > /tmp/upd.log 2>&1; echo "  update rc=$?"
+  grep -hE "^Date" /var/lib/apt/lists/192.168.56.10*_InRelease | sed 's/^/  /'
+  until ! sudo fuser /var/lib/dpkg/lock-frontend /var/lib/dpkg/lock > /dev/null 2>&1; do sleep 5; done
+  sudo DEBIAN_FRONTEND=noninteractive apt-get full-upgrade -y -q > /tmp/fu.log 2>&1; echo "  full-upgrade rc=$?"
+  dpkg-query -W light-locker unity-settings-daemon cinnamon-session unity polkitd systemd lightdm libpam-systemd 2>/dev/null | sed 's/^/  /'
+  ;;
+versions)
+  dpkg-query -W light-locker unity-settings-daemon cinnamon-session unity polkitd systemd lightdm libpam-systemd 2>/dev/null | sed 's/^/  /'
+  ;;
 can)
   s=$(SID)
   echo "== can ($2) at $(date -u +%FT%TZ); mike's session $s active $(loginctl show-session $s -p Active --value)"
@@ -44,13 +58,36 @@ can)
   done
   echo "  logind inhibitors:"; systemd-inhibit --list --no-legend 2>/dev/null | sed 's/^/    /'
   ;;
+utest-tty)
+  # a second user's session made active on seat0 without typing a password: getty autologin for utest on tty3,
+  # then chvt 3 (test machine only; the Clean-2 restore removes it)
+  sudo mkdir -p /etc/systemd/system/getty@tty3.service.d
+  printf '[Service]\nExecStart=\nExecStart=-/sbin/agetty --autologin utest --noclear %%I $TERM\n' | sudo tee /etc/systemd/system/getty@tty3.service.d/b003.conf > /dev/null
+  sudo systemctl daemon-reload; sudo systemctl restart getty@tty3.service; sleep 3
+  sudo chvt 3; sleep 5
+  echo "  seat0 active session: $(loginctl show-seat seat0 -p ActiveSession --value)"
+  loginctl list-sessions --no-legend | sed 's/^/  /'
+  ;;
+unlock)
+  # light-locker unlocked through logind (loginctl unlock-session), no password typed
+  s=$(SID); sudo loginctl unlock-session "$s"; echo "  [$(cut -d' ' -f1 /proc/uptime)] loginctl unlock-session rc=$?"
+  ;;
+cgroup)
+  # where the session manager runs: in the logind session scope (terminate-session SIGTERMs it) or in a user service
+  for p in $(pgrep -x -u "$(id -u)" cinnamon-sessio); do
+    echo "  pid $p: $(tr '\0' ' ' < /proc/$p/cmdline | cut -c1-90)"
+    echo "    cgroup: $(cut -d: -f3 /proc/$p/cgroup)"
+  done
+  s=$(SID); echo "  mike's display session $s scope: $(loginctl show-session $s -p Scope --value)"
+  systemctl --user show -p ActiveState,MainPID,KillMode,TimeoutStopUSec unity-session.service 2>/dev/null | sed 's/^/  unity-session.service: /'
+  ;;
 activity)
   s=$(SID)
   echo "== activity at $(date -u +%FT%TZ); mike's session $s"
   sudo loginctl activate "$s"; echo "  [$(cut -d' ' -f1 /proc/uptime)] loginctl activate rc=$?"
   last=
-  for i in $(seq 100); do
-    now="Active=$(loginctl show-session $s -p Active --value) seat0-active=$(loginctl show-seat seat0 -p ActiveSession --value)"
+  for i in $(seq ${2:-100}); do
+    now="Active=$(loginctl show-session $s -p Active --value) LockedHint=$(loginctl show-session $s -p LockedHint --value) seat0-active=$(loginctl show-seat seat0 -p ActiveSession --value)"
     [ "$now" != "$last" ] && echo "  [$(cut -d' ' -f1 /proc/uptime)] $now"
     last=$now; sleep 0.25
   done

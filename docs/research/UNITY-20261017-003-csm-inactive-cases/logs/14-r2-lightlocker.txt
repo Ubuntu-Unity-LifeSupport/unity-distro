@@ -1,0 +1,29 @@
+== M2 rerun at 2026-12-01T17:24:52Z: mike active yes LockedHint no
+  [428.71] after 60 s at the greeter: Active no LockedHint no
+== activity at 2026-12-01T17:25:58Z; mike's session 3
+  [433.74] loginctl activate rc=0
+  [433.78] Active=no LockedHint=no seat0-active=c1
+  [434.10] Active=yes LockedHint=no seat0-active=3
+  [435.33] Active=yes LockedHint=yes seat0-active=3
+  [469.95] end; sessions:
+    11  109 lightdm -     4099 manager-early -    no -
+    12 1001 utest   seat0 5307 user          tty3 no -
+    13 1001 utest   -     5347 manager       -    no -
+     2 1000 mike    -     1221 manager       -    no -
+    24 1000 mike    -     6219 user          -    no -
+     3 1000 mike    seat0 1223 user          -    no -
+    c1  109 lightdm seat0 4091 greeter       -    no -
+fgconsole: 7
+  session 3: 7 1223 x11 user yes active yes
+  session c1: 8 4091 x11 greeter no online no
+  session 24: 
+  session 12: 3 5307 tty user no online no
+Failed to get path for session '24': No session '24' known
+1191 /usr/lib/xorg/Xorg -core :0 -seat seat0 -auth /var/run/lightdm/root/:0 -nolisten tcp vt7 -novtswitch
+4060 /usr/lib/xorg/Xorg -core :1 -seat seat0 -auth /var/run/lightdm/root/:1 -nolisten tcp vt8 -novtswitch
+  [498.04] loginctl unlock-session 3 rc=0
+  [501.09] Active yes LockedHint no; light-locker running: 0; unity lockscreen setting: Использование:
+  note: light-locker is not running in this session (pgrep -x light-locker: 0). The lock screen in the screenshots
+  (14-r2-after-activate-4s/-40s.png: "Mike / Пароль" on VT7, fgconsole 7) is Unity's own lock screen inside the
+  session: session 3 stays Active=yes with LockedHint=yes from +1.2 s after activation until loginctl unlock-session
+  (14-r2-after-unlock.png). No password was typed in this run.

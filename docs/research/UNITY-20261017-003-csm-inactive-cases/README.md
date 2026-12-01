@@ -9,8 +9,8 @@ title: cinnamon-session - inactive-session end-session cases left after +unity8 
   a late is_ok=FALSE, an app inhibitor)
 package: cinnamon-session 6.4.2-1+unity8 (live)
 target_series: resolute
-status: reproduced (2026-11-29); existing fix NOT_FIXED upstream; design round 1 REVISE (dc-round1.md); paused
-  2026-11-29 19:00Z before the round-2 measurements
+status: reproduced (2026-11-29); existing fix NOT_FIXED upstream; design round 1 REVISE (dc-round1.md); round-2
+  measurements done 2026-12-01 (logs/11-18); design round 2 to the DC
 architectural_task: true
 ```
 
@@ -84,29 +84,53 @@ Corrections:
 - NORMAL reaches the query phase before confirmation on Unity (`show_end_session_dialog`).
 - For XSMP, END_SESSION's SaveYourself is only queued behind the unanswered one.
 
-### Before round 2 (to do on resume)
+### Round-2 measurements (2026-12-01, logs/11-18)
 
-Static policy on target2 (`pkaction --verbose`, 2026-11-29, Clean-2 → live setup that was not completed). Implicit
-authorizations, in the order any / inactive / active:
+Setup:
+- target2: the days-old "saved" state was discarded with a restore of Clean-2, then a cold boot. Live archive, InRelease
+  2026-12-01 11:44:42 UTC.
+- Versions: cinnamon-session 6.4.2-1+unity8, light-locker 1.8.0-3ubuntu4+unity5, unity-settings-daemon
+  15.04.1+21.10.20220802-0ubuntu7+unity16, unity 7.7.1+26.04.20260306-0ubuntu3+unity14, lightdm 1.32.0-6ubuntu4+unity2,
+  systemd 259.9-0ubuntu0.1, polkitd 127-2ubuntu1.1 (logs/12, 16).
+- Temporary throwaway passwords were set on the test VM. None was typed: the unlock was `loginctl unlock-session` and
+  the second user was a tty autologin. Restored to Clean-2 afterwards and confirmed inside (logs/15, 18).
+
+Policy read on target2 (`pkaction --verbose`), implicit authorizations:
 
 | action | any | inactive | active |
 |---|---|---|---|
-| `org.freedesktop.login1.power-off` | auth_admin_keep | auth_admin_keep | yes |
-| `org.freedesktop.login1.power-off-multiple-sessions` | auth_admin_keep | auth_admin_keep | yes |
+| `org.freedesktop.login1.power-off`, `reboot`, and their `-multiple-sessions` variants | auth_admin_keep | auth_admin_keep | yes |
 | `org.freedesktop.login1.power-off-ignore-inhibit` | auth_admin_keep | auth_admin_keep | auth_admin_keep |
-| `org.freedesktop.login1.reboot` | auth_admin_keep | auth_admin_keep | yes |
-| `org.freedesktop.login1.reboot-multiple-sessions` | auth_admin_keep | auth_admin_keep | yes |
 
-Rules files in `/usr/share/polkit-1/rules.d/` (49-ubuntu-admin, com.ubuntu.desktop, 01-unity-greeter and others) may
-change this. The inactive-session answer is therefore to be measured, not read off the policy.
+No rules.d file or .pkla grants login1 power-off or reboot.
 
-Measurements still to do (`b003r2.sh`):
-1. `CanPowerOff`/`CanReboot` asked from inside mike's switched-away session, with the greeter in front and with a
-   second user's session active.
-2. mike's `Active` timeline around `loginctl activate` and the light-locker unlock.
+Results:
+- **M3 (logs/13).** cinnamon-session runs in `user@1000.service/app.slice/unity-session.service`, not in the logind
+  session scope. Session teardown therefore does not send it SIGTERM; logind's SessionRemoved is its only notice.
+- **M1 (logs/13, 17).** pkcheck on login1 power-off/reboot:
 
-Both need temporary passwords on the test machine. They are read from 0600 files outside the repository and typed
-through the vbox keyboard, never written down. Round 2 of DESIGN.md follows from the results.
+  | subject | session state | result |
+  |---|---|---|
+  | cinnamon-session (mike, sudo group) | mike's session inactive, greeter or another user's session in front | authorized (rc 0); CanPowerOff/CanReboot "yes" |
+  | utest, not admin, its tty session | inactive | challenge (rc 2) |
+  | mike, remote ssh session | — | challenge (rc 2) |
+
+  The reason mike's local session gets "yes" is not determined (open note). The design gates on cinnamon-session's own
+  strict "yes", whatever the mechanism.
+- **M2 (logs/14).** In that boot light-locker was not running. On `loginctl activate` the session became Active=yes
+  and stayed so, with Unity's own lock screen (LockedHint=yes) until `loginctl unlock-session`.
+
+### Separate finding: which locker runs is a race (logs/16, 17, 03)
+
+- light-locker's autostart file has `NotShowIn=GNOME;Unity;` (also in our +unity5), and systemd's
+  `app-light-locker@autostart.service` fails its condition in the Unity session.
+- Yet a light-locker process is started about 118 s after boot.
+- On 2026-12-01 it exited at once: "the screensaver is already running in this session". compiz owned
+  `org.gnome.ScreenSaver` and u-s-d owned `org.freedesktop.ScreenSaver`.
+- On 2026-11-29 (same packages) light-locker was running and locked on return (its "Сессия заблокирована" screen,
+  logs/03).
+- Not investigated further here: who starts it, and which one is intended for Unity. That is a candidate for its own
+  task (ID from C). The +unity9 design holds for both lockers.
 
 ## Files
 
@@ -114,4 +138,4 @@ through the vbox keyboard, never written down. Round 2 of DESIGN.md follows from
 - `xsmp-refuse.c`, `dbus-refuse.py`, `inhibit-hold.py`
 - `upstream-sweep.md`
 - `dc-round1.md`
-- logs/01-10
+- logs/01-18
