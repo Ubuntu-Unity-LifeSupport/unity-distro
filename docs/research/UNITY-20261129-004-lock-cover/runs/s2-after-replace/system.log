@@ -1,0 +1,20 @@
+signal time=1795973277.412389 sender=org.freedesktop.DBus -> destination=:1.248 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+   string ":1.248"
+signal time=1795973277.412465 sender=org.freedesktop.DBus -> destination=:1.248 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+   string ":1.248"
+method call time=1795973280.392879 sender=:1.249 -> destination=org.freedesktop.login1 serial=2 path=/org/freedesktop/login1; interface=org.freedesktop.login1.Manager; member=LockSession
+   string "12"
+signal time=1795973280.394874 sender=:1.1 -> destination=(null destination) serial=773 path=/org/freedesktop/login1/session/_312; interface=org.freedesktop.login1.Session; member=Lock
+method call time=1795973280.444943 sender=:1.171 -> destination=org.freedesktop.login1 serial=22 path=/org/freedesktop/login1/session/_312; interface=org.freedesktop.login1.Session; member=SetLockedHint
+   boolean true
+method call time=1795973291.010840 sender=:1.143 -> destination=org.freedesktop.login1 serial=42 path=/org/freedesktop/login1; interface=org.freedesktop.login1.Manager; member=LockSession
+   string "12"
+signal time=1795973291.044400 sender=:1.1 -> destination=(null destination) serial=832 path=/org/freedesktop/login1/session/_312; interface=org.freedesktop.login1.Session; member=Lock
+signal time=1795973298.059373 sender=:1.1 -> destination=(null destination) serial=871 path=/org/freedesktop/login1/session/_312; interface=org.freedesktop.login1.Session; member=Unlock
+method call time=1795973298.073401 sender=:1.171 -> destination=org.freedesktop.login1 serial=26 path=/org/freedesktop/login1/session/_312; interface=org.freedesktop.login1.Session; member=SetLockedHint
+   boolean false
+method call time=1795973308.617499 sender=:1.304 -> destination=org.freedesktop.login1 serial=2 path=/org/freedesktop/login1; interface=org.freedesktop.login1.Manager; member=LockSession
+   string "12"
+signal time=1795973308.618779 sender=:1.1 -> destination=(null destination) serial=947 path=/org/freedesktop/login1/session/_312; interface=org.freedesktop.login1.Session; member=Lock
+method call time=1795973308.654926 sender=:1.171 -> destination=org.freedesktop.login1 serial=28 path=/org/freedesktop/login1/session/_312; interface=org.freedesktop.login1.Session; member=SetLockedHint
+   boolean true

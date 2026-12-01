@@ -2351,3 +2351,78 @@ away, so a background logout waited for it. Card: `research/UNITY-20261017-002-c
 - Follow-up, to be filed through C: cinnamon-session to skip, in END_SESSION, a client that already failed the
   inactive-session query phase (about 62 → about 32 s).
 - Design Challenger APPROVE (round 2).
+
+
+## 2026-12-01 - UNITY-20261013-026: package repositories' default branches follow the published commit (coordinator C)
+
+**Context.** The package repositories' own default branches (unity/resolute, main for unity-gtk4-menu) lagged behind
+what we publish: work lands on task branches and only those were pushed. On 2026-12-01, 16 of 39 repositories lagged
+(unity-settings-daemon by 37 commits, unity-gtk4-menu at 0.10 against the published 0.14). May's GO of 2026-10-13.
+
+**Done.**
+- Agent A fast-forwarded the 16 default branches to the published commit (from the publish record, or for older
+  packages from the changelog version in the served Packages index). All were fast-forwards; no repository had
+  diverged; the other 23 were already current.
+- Every target commit was already a public head of a task branch in the same repository, so no new commit became
+  public. C checked this independently with ls-remote, and checked all 39 default branches after the push.
+
+**Rule from now on.**
+- After each PUBLISHED, the owner fast-forwards the package repository's default branch to the publish record's
+  source_commit: non-force, through safe_git.py, after checking the commit is already on a public branch.
+- The owner verifies the result with ls-remote and notes it in the task card.
+- A default branch that would not fast-forward is not forced; the owner reports it to C.
+
+
+## 2026-12-01 - UNITY-20261129-001: cinnamon-session +unity9 - END_SESSION skips clients already silent; a session ended from outside ends as a logout; the inactive-session design split in two (agent B)
+
+**Context.** UNITY-20261017-003 and UNITY-20261129-001 share one design for end-session requests in an inactive
+(switched-away) Unity session. Cards: `research/UNITY-20261017-003-csm-inactive-cases/` and
+`research/UNITY-20261129-001-csm-end-session-silent-client/`.
+
+**The split (C, 2026-12-01, after three Design Challenger rounds).**
+- **Part 1 (this, +unity9):**
+  - END_SESSION no longer waits for clients the inactive grace already dropped (EA).
+  - SIGTERM and logind's SessionRemoved end the session as a forced logout in any phase, with a latch.
+- **Part 2 (UNITY-20261017-003, +unity10):**
+  - the grace for every non-forced request;
+  - a clean immediate cancel instead of an end-session dialog nobody can see (2B);
+  - a strict logind CanPowerOff/CanReboot gate;
+  - "settled presence".
+- 1A (the grace for every request) cannot go first: without the logind gate, a switched-away reboot would log the
+  user out with the machine left up.
+- 2A (holding a request until the user returns) was rejected in round 2. It could power off behind the lock screen
+  with no click, a repeated Open makes Unity auto-confirm, and the dialog could be drawn over the lock screen. 2B
+  drops the request cleanly, which today happens anyway about 26 s later, with stale dialogs.
+
+**Facts the decisions rest on.**
+- cinnamon-session runs in `user@1000.service/app.slice/unity-session.service`, not in the logind session scope.
+  logind's teardown therefore never sends it SIGTERM; SessionRemoved is its only notice.
+- From a switched-away session with no other active session of the user, logind/polkit answer "challenge" for power-off
+  and reboot, for administrators too. An earlier "yes" was the measuring ssh session.
+- XSMP `SaveYourselfDone(False)` is an ordinary answer, as in gnome-session 40.8 and the XSMP specification.
+
+**Decisions.**
+- **EA.** A client the grace dropped is still sent END_SESSION's request, but is not waited for while the session is
+  inactive (or terminating). An answer, or the client going away, removes it from the list.
+  - Accepted trade-off: a client that answers only after the grace (31 s while switched away) does not get its
+    END_SESSION save waited for.
+  - Result: a switched-away Logout(1) takes about 31 s, not 62 s.
+- **The forced end.** `csm_manager_terminate()` acts once:
+  - before RUNNING: LOGOUT, EXIT, `csm_quit`;
+  - RUNNING: a forced logout that bypasses lockdown;
+  - QUERY: FORCE + LOGOUT without waiting for unanswered clients;
+  - END_SESSION: FORCE + LOGOUT, keeping the phase timeout for saves;
+  - EXIT: `csm_quit`.
+
+  A latch keeps late shell-dialog answers, cancels and dialog-interface requests from undoing it. cinnamon-session
+  itself never asks logind to reboot or power off after a terminate.
+
+**Known gaps, each with its own task:**
+- UNITY-20261201-007: Unity auto-confirms a repeated Open, so a return to a switched-away session with an app
+  inhibitor logs out with no click. This happens on +unity8 too.
+- UNITY-20261201-006: Unity's pending_action_.
+- UNITY-20261201-011: `on_name_lost` with logout_type NONE.
+- UNITY-20261017-003: part 2.
+
+**Reviews.** Design Challenger: rounds 1-3 REVISE on the joint design, round 4 REVISE and round 5 APPROVE on part 1,
+round 6 APPROVE on the 2e3bd31 delta. Verifier: PASS on 131b643 and on the delta to 2e3bd31.

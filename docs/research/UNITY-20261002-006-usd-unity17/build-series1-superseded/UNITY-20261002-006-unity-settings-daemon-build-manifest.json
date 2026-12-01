@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261002-006",
+  "package": "unity-settings-daemon",
+  "candidate_version": "15.04.1+21.10.20220802-0ubuntu7+unity17",
+  "target_series": "resolute",
+  "source_repo": "/home/claude/work/a/unity-distro-1002-006/packages/unity-settings-daemon",
+  "source_commit": "c4d23f43b2a787c5070c0db3d65e56620bb52992",
+  "source_tree_hash": "ce2dd9b05775a9bd045c609ab517f14890e4db4a",
+  "build_command": [
+    "sbuild",
+    "-d",
+    "resolute",
+    "--no-clean-source",
+    "--verbose",
+    "--dpkg-source-opt=-i",
+    "--dpkg-source-opt=-I",
+    "--chroot-mode=unshare",
+    "--chroot=/home/claude/.cache/sbuild/chroots/resolute-amd64-20261129T135236Z.tar.zst"
+  ],
+  "build_started": "2026-11-29T18:11:43.003495+00:00",
+  "build_finished": "2026-11-29T18:25:43.219031+00:00",
+  "result": "PASS",
+  "log": {
+    "file": "UNITY-20261002-006-unity-settings-daemon-15.04.1+21.10.20220802-0ubuntu7+unity17-sbuild.log",
+    "sha256": "b2a91d1e050f9cb43d29727867b895a4c31a3a874e93dfe4594691bac980735f"
+  },
+  "artifacts": [
+    {
+      "file": "unity-settings-daemon_15.04.1+21.10.20220802-0ubuntu7+unity17.dsc",
+      "sha256": "d3e6efdf41d031d6f0d34973d3e0b9dfeefb3de064d58da156165b84d739d718",
+      "size": 2222,
+      "kind": "source",
+      "package": "unity-settings-daemon",
+      "version": "15.04.1+21.10.20220802-0ubuntu7+unity17"
+    },
+    {
+      "file": "unity-settings-daemon_15.04.1+21.10.20220802-0ubuntu7+unity17_amd64.changes",
+      "sha256": "05a651623696e923d09bf4029b4b50f78bfe0d329c88a793471b9b0118d6fcf5",
+      "size": 6044,
+      "kind": "changes"
+    },
+    {
+      "file": "unity-settings-daemon_15.04.1+21.10.20220802-0ubuntu7+unity17.tar.gz",
+      "sha256": "222b4be8c4fc9ae82cffe98062b5ed187840b0dca7ab3d8e81c79e0531f53a64",
+      "size": 2955735,
+      "kind": "source_file",
+      "package": "unity-settings-daemon",
+      "version": "15.04.1+21.10.20220802-0ubuntu7+unity17"
+    },
+    {
+      "file": "libunity-settings-daemon-dev_15.04.1+21.10.20220802-0ubuntu7+unity17_amd64.deb",
+      "sha256": "e94a833c23d04a02f12ea11d2dd2bbd19bcab956f6ecb2481919fbcab1d32b67",
+      "size": 83440,
+      "kind": "binary",
+      "package": "libunity-settings-daemon-dev",
+      "version": "15.04.1+21.10.20220802-0ubuntu7+unity17",
+      "architecture": "amd64"
+    },
+    {
+      "file": "libunity-settings-daemon1-dbgsym_15.04.1+21.10.20220802-0ubuntu7+unity17_amd64.ddeb",
+      "sha256": "ec6e850169e3556d7fdeecc3a7b144ae6fc86ee76cbdaf09d06eb4abe31120a5",
+      "size": 236344,
+      "kind": "binary",
+      "package": "libunity-settings-daemon1-dbgsym",
+      "version": "15.04.1+21.10.20220802-0ubuntu7+unity17",
+      "architecture": "amd64"
+    },
+    {
+      "file": "libunity-settings-daemon1_15.04.1+21.10.20220802-0ubuntu7+unity17_amd64.deb",
+      "sha256": "bd56b332fb96c62d85a8686ea9cfa183addd29d4fba51ef84e71364c72812592",
+      "size": 72450,
+      "kind": "binary",
+      "package": "libunity-settings-daemon1",
+      "version": "15.04.1+21.10.20220802-0ubuntu7+unity17",
+      "architecture": "amd64"
+    },
+    {
+      "file": "unity-settings-daemon-dbgsym_15.04.1+21.10.20220802-0ubuntu7+unity17_amd64.ddeb",
+      "sha256": "dd41395c1eba6a9f0aa6699296207a7955966f8f96f1b8635a233207159687dd",
+      "size": 1850044,
+      "kind": "binary",
+      "package": "unity-settings-daemon-dbgsym",
+      "version": "15.04.1+21.10.20220802-0ubuntu7+unity17",
+      "architecture": "amd64"
+    },
+    {
+      "file": "unity-settings-daemon-dev_15.04.1+21.10.20220802-0ubuntu7+unity17_amd64.deb",
+      "sha256": "896378b62530a8001695810c1db796e3d75208dbc55848aacde86b7af2a7c1ee",
+      "size": 14502,
+      "kind": "binary",
+      "package": "unity-settings-daemon-dev",
+      "version": "15.04.1+21.10.20220802-0ubuntu7+unity17",
+      "architecture": "amd64"
+    },
+    {
+      "file": "unity-settings-daemon-schemas_15.04.1+21.10.20220802-0ubuntu7+unity17_all.deb",
+      "sha256": "edfeb826d0f214de87c8f3ba8145249e10b89558e22de76514d1a80ef12f8a18",
+      "size": 16400,
+      "kind": "binary",
+      "package": "unity-settings-daemon-schemas",
+      "version": "15.04.1+21.10.20220802-0ubuntu7+unity17",
+      "architecture": "all"
+    },
+    {
+      "file": "unity-settings-daemon_15.04.1+21.10.20220802-0ubuntu7+unity17_amd64.buildinfo",
+      "sha256": "7e98c9302f47ce1cfa34600fa0e1045308a82d0c1cf2a3224b8205277ace5739",
+      "size": 24093,
+      "kind": "buildinfo"
+    },
+    {
+      "file": "unity-settings-daemon_15.04.1+21.10.20220802-0ubuntu7+unity17_amd64.deb",
+      "sha256": "ce34dd5f8cc65e21d0f4183008d3c022fb35a5c5aa29f90210290b3dd3562f98",
+      "size": 1362226,
+      "kind": "binary",
+      "package": "unity-settings-daemon",
+      "version": "15.04.1+21.10.20220802-0ubuntu7+unity17",
+      "architecture": "amd64"
+    }
+  ],
+  "chroot": {
+    "tarball": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20261129T135236Z.tar.zst",
+    "sha256": "e1892a45660a1c82d133534b12cf9673fa605e8bd6c7b73edb5686fd952ed350",
+    "size": 143382007,
+    "sidecar": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20261129T135236Z.json",
+    "sidecar_sha256": "c915e1a859862124dcc00d5b938c442a27d39d6094aa2a6a26ba37b63bee3296",
+    "snapshot": "20261129T135236Z",
+    "sources": [
+      "deb https://snapshot.ubuntu.com/ubuntu/20261129T135236Z resolute main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20261129T135236Z resolute-updates main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20261129T135236Z resolute-security main universe restricted"
+    ],
+    "inrelease": {
+      "resolute": {
+        "date": "Thu, 23 Apr 2026 17:07:15 UTC",
+        "sha256": "45f95ce276cdba3e41870516a130e03c58b8b7a79e9546b0efe9e526d255740c"
+      },
+      "resolute-updates": {
+        "date": "Sun, 29 Nov 2026  3:20:12 UTC",
+        "sha256": "40cddc369aab6673f0b403c914f2c1a17f4a1530b3e22ed4aff22bc24c2273dc"
+      },
+      "resolute-security": {
+        "date": "Sun, 29 Nov 2026  3:19:51 UTC",
+        "sha256": "9c26161bba32f64a15da7d43ba0ac33014a30eac716533f8159695aedf34b432"
+      }
+    },
+    "allow_old_chroot": false,
+    "older_than_max_age": false,
+    "log_inrelease": [
+      "Get:1 https://snapshot.ubuntu.com/ubuntu/20261129T135236Z resolute InRelease [136 kB]",
+      "Get:2 https://snapshot.ubuntu.com/ubuntu/20261129T135236Z resolute-updates InRelease [137 kB]",
+      "Get:3 https://snapshot.ubuntu.com/ubuntu/20261129T135236Z resolute-security InRelease [137 kB]"
+    ],
+    "sbuild_config": {
+      "file": "/home/claude/unity-distro/build/sbuild-config.pl",
+      "sha256": "9f65e2d27494d46cd3dc99a5eef7ded8d7efddcfd3af328718bb260b6befbe43"
+    }
+  }
+}

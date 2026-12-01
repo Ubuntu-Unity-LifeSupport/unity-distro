@@ -1,0 +1,18 @@
+== boot3-quirk-fixed-sim 22:06:16 boot 2026-12-01 22:02:45 XDG_CURRENT_DESKTOP=Unity
+light-locker 2720 parent 2174 (cinnamon-sessio) cgroup 0::/user.slice/user-1000.slice/user@1000.service/app.slice/unity-session.service
+light-locker count: 1
+-- systemd user units app-light-locker*:
+(end)
+-- cinnamon-session lines about light-locker:
+[  105.409420] mike-virtualbox cinnamon-session[2174]: cinnamon-session-binary[2174]: DEBUG(+): t+1.05787s: CsmManager: read /etc/xdg/autostart/light-locker.desktop
+[  105.413882] mike-virtualbox cinnamon-session[2174]: cinnamon-session-binary[2174]: DEBUG(+): t+1.06697s: CsmManager: read /etc/xdg/autostart/light-locker-unity.desktop
+[  105.427829] mike-virtualbox cinnamon-session[2174]: cinnamon-session-binary[2174]: DEBUG(+): t+1.07965s: CsmManager:        ID: /org/gnome/SessionManager/App40        app-id:light-locker-unity.desk
+[  105.428915] mike-virtualbox cinnamon-session[2174]: cinnamon-session-binary[2174]: DEBUG(+): t+1.07981s: CsmManager:        ID: /org/gnome/SessionManager/App21        app-id:light-locker.desktop   
+[  105.404718] mike-virtualbox cinnamon-session-binary[2174]: DEBUG(+): t+1.05787s: CsmManager: read /etc/xdg/autostart/light-locker.desktop
+[  105.413821] mike-virtualbox cinnamon-session-binary[2174]: DEBUG(+): t+1.06697s: CsmManager: read /etc/xdg/autostart/light-locker-unity.desktop
+[  105.426497] mike-virtualbox cinnamon-session-binary[2174]: DEBUG(+): t+1.07965s: CsmManager:        ID: /org/gnome/SessionManager/App40        app-id:light-locker-unity.desktop        is-disabled:0
+[  105.426663] mike-virtualbox cinnamon-session-binary[2174]: DEBUG(+): t+1.07981s: CsmManager:        ID: /org/gnome/SessionManager/App21        app-id:light-locker.desktop        is-disabled:1      
+[  114.055643] mike-virtualbox cinnamon-session[2174]: cinnamon-session-binary[2174]: DEBUG(+): t+9.70820s: CsmAutostartApp: starting light-locker-unity.desktop: command=light-locker startup-id=10bdf3
+[  114.055054] mike-virtualbox cinnamon-session-binary[2174]: DEBUG(+): t+9.70820s: CsmAutostartApp: starting light-locker-unity.desktop: command=light-locker startup-id=10bdf31ed65a053f91179615547068
+-- light-locker journal lines:
+22:06:17.186 gnome.SS=2720:light-locker fd.SS=2720:light-locker LockedHint=no VT=tty7 light-locker=[2720 ] compiz=[2897 ]
