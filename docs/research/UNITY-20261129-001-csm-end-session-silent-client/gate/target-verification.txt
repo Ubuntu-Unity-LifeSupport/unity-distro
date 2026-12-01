@@ -1,0 +1,14 @@
+UNITY-20261129-001: verification after publication of cinnamon-session 6.4.2-1+unity9 (2026-12-01 22:50Z)
+
+publish_aptly.py --gate (gate sha256 73a7cbc1855d...) switched ./resolute to snapshot unity-resolute-20261129-001;
+write-once record ~/coordinator/publish-records/UNITY-20261129-001.json.
+
+Served-file check (http://192.168.56.10:8080, InRelease Date: Tue, 01 Dec 2026 22:45:29 UTC):
+- dists/resolute/main/binary-amd64/Packages lists cinnamon-session 6.4.2-1+unity9 (SHA256 777e0a7e98262066e571acebcf4eabbe5457e126a7bf385444964d308a2ef11b)
+  and cinnamon-session-common 6.4.2-1+unity9 (SHA256 4f9e16905233362ce780d296fa9fa98df5d9728f85fbf708a679aa38cc7edff4),
+  equal to the gated build and to the debs tested on target2 (gate/target-test.txt).
+- The served files themselves hash to 777e0a7e98262066... and 4f9e16905233362c...
+
+Live VM check (Clean-2 -> live -> apt full-upgrade on target2, then a switched-away logout): NOT DONE. May paused
+the work on 2026-12-01 ~22:55Z; C asked to skip it. A Clean-2 -> live upgrade had been started on target2 and was
+left to finish and power the guest off (no test was run on it). To do on resume.
