@@ -1,0 +1,26 @@
+boot 2026-12-01 19:22:04
+== cycles (unity16) at 19:24:25; u-s-d 15.04.1+21.10.20220802-0ubuntu7+unity16 pid 2250
+u-s-d pid now 2250; CRITICAL 0; WARNING 0; already initialized 0
+== stop (unity16) at 19:24:56; u-s-d 15.04.1+21.10.20220802-0ubuntu7+unity16 pid 2250
+u-s-d pid now 2250; CRITICAL 0; WARNING 0; already initialized 0
+== disc inserted while housekeeping stopped at 19:25:22: sr0 mounts 1
+disc unmounted+ejected at 19:25:26
+== start (unity16) at 19:25:26; u-s-d 15.04.1+21.10.20220802-0ubuntu7+unity16 pid 2250
+u-s-d pid now 2250; CRITICAL 0; WARNING 0; already initialized 0
+after 65 s: ldsm timer/journal since start: 0
+-- note: the counts above used the word CRITICAL, which journald does not keep; real counts by "assertion" for this boot: 96 lines, 16 per stop, 6 stops (5 cycles + stop), none at the disc mount while stopped (19:25:22) or at the start (19:25:26)
+== lowdisk-up (unity16) at 19:27:35; u-s-d 15.04.1+21.10.20220802-0ubuntu7+unity16 pid 2250
+mounted /dev/loop7: /dev/loop7        64M          64M  2,0K          100% /media/u17low
+notification after 90 s: 
+u-s-d pid now 2250; GLib assertion lines 0; already initialized 0
+== lowdisk-down (unity16) at 19:29:31; u-s-d 15.04.1+21.10.20220802-0ubuntu7+unity16 pid 2250
+unmounted /dev/loop7
+u-s-d pid now 2250; GLib assertion lines 0; already initialized 0
+== lowdisk-up (unity16) at 19:29:33; u-s-d 15.04.1+21.10.20220802-0ubuntu7+unity16 pid 2250
+mounted /dev/loop7: /dev/loop7        64M          64M  2,0K          100% /media/mike/u17low
+notification after 90 s: 
+u-s-d pid now 2250; GLib assertion lines 0; already initialized 0
+== lowdisk-down (unity16) at 19:31:25; u-s-d 15.04.1+21.10.20220802-0ubuntu7+unity16 pid 2250
+unmounted /dev/loop7
+u-s-d pid now 2250; GLib assertion lines 0; already initialized 0
+-- low disk notification: a 64 MiB vfat image filled to 100 % at /media/u17low and at /media/mike/u17low gave no Notify within 90 s each; not produced in the VM, the notification change rests on code review (DC)
