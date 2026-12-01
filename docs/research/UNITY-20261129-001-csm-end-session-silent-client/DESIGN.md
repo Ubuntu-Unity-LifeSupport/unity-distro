@@ -231,4 +231,4 @@ and the XSMP logout request are already refused. With finding 1 fixed, terminate
   - csm-systemd logs at warning level which source chose our session (own process, `XDG_SESSION_ID`, or
     `User.Display`), and P6 checks it.
 - **Also.** P4 resets `disable-log-out` in teardown. P3 records whether the logout was confirmed by the user or by
-  Unity's repeated-Open auto-confirm (round-5 finding 8, an existing bug for the board).
+  Unity's repeated-Open auto-confirm (round-5 finding 8, an existing bug: UNITY-20261201-007, backlog).

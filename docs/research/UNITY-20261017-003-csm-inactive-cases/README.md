@@ -57,6 +57,20 @@ A stale confirmation dialog is left for a request that no longer exists. A no-pr
 - The XSMP specification (X11R7.7 `xsmp`, section 7, SaveYourselfDone) only says that a client whose save failed "should set it to `False`". It says nothing about what the session manager does with False.
 - A client stops a shutdown with InteractDone(cancel-shutdown=True), which cinnamon-session honours (`interact_done_callback`), or holds the logout by keeping an interaction open (log 07).
 
+### Lock-screen power menu (logs/22-24, 2026-12-01): out of scope, UNITY-20261201-008
+
+Setup: live stack (indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity1, u-s-d +unity17), Unity locked
+(`loginctl lock-session`), an app logout inhibitor held, and indicator-session's `power-off` action activated as the
+menu item does (`org.gtk.Actions.Activate`).
+
+- What appeared: Unity's end-session dialog **above the lock screen**, titled "Выйти из системы", with no action buttons.
+- Enter did nothing; Escape closed it.
+- No logind PowerOff/Reboot was called; the session stayed locked; the inhibitor stayed.
+- The path is indicator-session → Unity's dialog → logind (`src/backend-dbus/actions.c`:629-640, 829-858). It never
+  touches cinnamon-session, so 2B does not change it.
+- The button-less dialog over the lock screen is UNITY-20261201-008 (backlog).
+- Part 2's T11 guards that 2B leaves this path alone.
+
 ## Existing fix
 
 NOT_FIXED in linuxmint/cinnamon-session master and 6.8.0, and in gnome-session main. Neither reads the session's
