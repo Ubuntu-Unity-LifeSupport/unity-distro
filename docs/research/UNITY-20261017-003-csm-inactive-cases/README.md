@@ -129,8 +129,9 @@ Results:
   `org.gnome.ScreenSaver` and u-s-d owned `org.freedesktop.ScreenSaver`.
 - On 2026-11-29 (same packages) light-locker was running and locked on return (its "Сессия заблокирована" screen,
   logs/03).
-- Not investigated further here: who starts it, and which one is intended for Unity. That is a candidate for its own
-  task (ID from C). The +unity9 design holds for both lockers.
+- Not investigated further here: who starts it, and which one is intended for Unity. Filed by C as
+  UNITY-20261201-003 (agent A, the screensaver-proxy area). The +unity9 design holds for both lockers and does not wait
+  for it.
 
 ## Files
 

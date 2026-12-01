@@ -51,7 +51,7 @@ u-s-d +unity16, unity +unity14, systemd 259.9-0ubuntu0.1, polkitd 127-2ubuntu1.1
    - So DC finding 1 (logged out, machine still up) is real for a user polkit would challenge.
    - `csm_system_can_stop/can_restart` count "challenge" as yes (`csm-systemd.c`:662, 694), because they decide the
      dialog's buttons (:2275).
-10. **Which locker a user gets is a race** (logs/16, 17; a separate finding, see README).
+10. **Which locker a user gets is a race** (logs/16, 17; a separate finding, UNITY-20261201-003).
     - light-locker is installed (ubuntu-unity-desktop Recommends it). Its autostart file says `NotShowIn=GNOME;Unity;`,
       and systemd's `app-light-locker@autostart.service` fails its condition. Yet a light-locker process is started
       in the Unity session about 118 s after boot.
