@@ -1,6 +1,7 @@
 # cinnamon-session +unity9, part 1: END_SESSION and silent clients, and forced ends in the query phase
 
-Agent B, 2026-12-01. **Round 4 of the shared design**, part 1 only, for the Design Challenger. No code yet.
+Agent B, 2026-12-01. **Round 5 of the shared design**, part 1 only, for the Design Challenger. Round 4 (the first on
+part 1) was REVISE (dc-round4.md); its findings are answered inline, marked with their numbers. No code yet.
 
 C split the work on 2026-12-01:
 - **Part 1 (this design, +unity9, UNITY-20261129-001):**
@@ -44,7 +45,8 @@ Line numbers refer to the patched 6.4.2-1+unity8 tree.
 3. **SIGTERM outside RUNNING is ignored today.**
    - main.c's `term_or_int_signal_cb` calls `csm_manager_logout (FORCE)`. That returns NotInRunning outside RUNNING
      (:3215-3220) and LockedDown under lockdown (:3222-3228).
-   - The handler returns FALSE, so the signal source is removed and a second SIGTERM is not handled either.
+   - The handler returns FALSE, so the signal source is removed and GLib restores SIG_DFL: a second SIGTERM kills the
+     process at once.
 4. **Paths that can undo a forced end** (DC round 3, finding 3):
    - `on_shell_dialog_signal` (:4176-4210): a late Confirmed* sets a reboot/shutdown `logout_type` and calls
      `do_inhibit_dialog_action` → FORCE → `end_phase`. A late Canceled calls `cancel_end_session`.
@@ -57,110 +59,143 @@ Line numbers refer to the patched 6.4.2-1+unity8 tree.
 
 ## Design
 
-Two patches.
+Two patches. The changes since round 4 (dc-round4.md) are marked with the finding numbers.
 
 ### Patch A: END_SESSION does not wait for clients already silent (EA)
 
-- **State.** `silent_clients`, a GSList of client ids (strdup'ed; ids are never reused).
-- **Filled** in `_on_query_end_session_timeout`. When the grace has run out with the session still inactive, each
-  remaining query client takes the `! active` branch of the loop (:1442-1444) and is dropped; its id is added there.
-- **An id is removed**:
-  - in `_handle_client_end_session_response`, because the client answered (DC round 1, finding 5a);
-  - in `on_store_client_removed` (:3312), because the client is gone.
-- **The list is cleared** in `do_phase_query_end_session` and `cancel_end_session`. It is not cleared on activation
-  (DC round 2, finding 11).
-- **`_client_end_session` (:839).** The message is still sent: EndSession for D-Bus clients, the queued SaveYourself
-  for XSMP. If the client's id is on the list **and the session is still inactive**
-  (`csm_system_is_active () == FALSE`), it is not added to `query_clients`. A user who has come back gets today's
-  wait.
-- **After the foreach in `do_phase_end_session`** (:895-900): if `query_clients == NULL`, call `end_phase`, so the
-  phase does not wait 30 s for nobody (DC round 1, finding 5b). `end_phase` clears `phase_timeout_id` (:549-552).
-  Part 2 of END_SESSION cannot be pending at that point, because `next_query_clients` is filled only by END_SESSION
-  answers (:3164-3172).
-- **An ordinary slow client is not affected**: it answered in the query phase, so it was never on the list.
-  `xsmp-slow.c` answering after the grace (-014 round 2) is removed from the list by its answer, so its END_SESSION
-  save is waited for.
-- **Expected:** a switched-away Logout(1) goes from about 62 s to about 32 s.
+**State.** `silent_clients`, a GSList of client ids (strdup'ed; ids are never reused).
 
-### Patch B: SIGTERM and SessionRemoved end the session as a logout, in any phase (the forced end)
+**The list is filled:**
+- in `_on_query_end_session_timeout`: when the grace has run out with the session still inactive, each remaining
+  query client takes the `! active` branch of the loop (:1442-1444) and is dropped; its id is added there;
+- by patch B's terminate in QUERY_END_SESSION: every client still in `query_clients` is added (round 4, #2).
+
+**An id is removed:**
+- in `_handle_client_end_session_response` (the client answered);
+- in `on_store_client_removed` (:3312, the client is gone).
+
+This matters only while QUERY_END_SESSION is still held after the drop: an app inhibitor's dialog path, where the
+user may come back and confirm. When the grace runs out inactive and nothing else blocks, the path to END_SESSION runs
+in the same tick (:1474 → :1314-1317 → `end_phase` → `do_phase_end_session`), so a later answer cannot come before it
+(round 4, #5).
+
+**The list is cleared** in `do_phase_query_end_session` and `cancel_end_session`. It is not cleared on activation.
+
+**`_client_end_session` (:839).** The message is still sent: EndSession for D-Bus clients, the queued SaveYourself
+for XSMP. The client is not added to `query_clients`, and is counted as skipped, when its id is on the list and
+either:
+- the session is inactive (`csm_system_is_active () == FALSE`, read once at the foreach), or
+- `terminating` is set (patch B; round 4, #2).
+
+**After the foreach in `do_phase_end_session`** (:895-900): if at least one client was skipped as silent and
+`query_clients == NULL`, call `end_phase`.
+- Without a skipped client (every `csm_client_end_session` failed, :847-851), today's 30 s wait is kept (round 4, #6).
+- `end_phase` clears `phase_timeout_id` (:549-552).
+- Part 2 of END_SESSION cannot be pending there, because `next_query_clients` is filled only by END_SESSION answers.
+
+**Accepted trade-off** (round 4, #5): a client that answers only *after* the grace, while switched away, is not
+waited for in END_SESSION. If compiz is skipped too, the session goes to EXIT and such a client gets Stop/Die
+(`_client_stop`, :956-963) without its END_SESSION save. That is the same client that did not answer within 31 s.
+A client answering *inside* the grace is unaffected: -014 round 2's `xsmp-slow.c` answered 3 s late (UNITY-20261013-009
+README) and still completes its save.
+
+**Expected:** a switched-away Logout(1) goes from about 62 s to about 32 s.
+
+### Patch B: SIGTERM and SessionRemoved end the session as a logout (the forced end)
 
 **Entry.** A new exported `csm_manager_terminate (CsmManager *manager)`:
-- main.c's `term_or_int_signal_cb` calls it instead of `csm_manager_logout (FORCE)`;
+- main.c's `term_or_int_signal_cb` calls it instead of `csm_manager_logout (FORCE)`. The handler still returns FALSE;
+  GLib then restores SIG_DFL, so a second SIGTERM kills the process, which is an acceptable escalation (round 4, #11);
 - it is also connected to a new `session-removed` signal.
 
-The signal is installed in `csm_system_default_init` (`csm-system.c`:41-77), with no arguments, and emitted by
-csm-systemd's existing `SessionRemoved` handler for our own session (:569-585). ConsoleKit compiles and never emits
-it (DC round 3, finding 13).
+The signal is installed in `csm_system_default_init` (`csm-system.c`:41-77), with no arguments. csm-systemd's
+existing `SessionRemoved` handler for our own session (:569-585) emits it as its **last statement**, after the proxy
+cleanup (round 4, #10). ConsoleKit is always compiled (meson.build:34) and never emits it.
 
-**Behaviour.** It sets a `terminating` latch (once set, it stays set), then by phase:
+**Once only** (round 4, #3). If `terminating` is already set, `csm_manager_terminate` returns at once. SessionRemoved
+followed by SIGTERM (user@1000 stopping after its last session), or SIGTERM followed by SessionRemoved (Cinnamon in
+the session scope), act once.
+
+**Otherwise** it sets `terminating`, then by phase:
 
 | phase | what `csm_manager_terminate` does |
 |---|---|
-| RUNNING | `request_logout (FORCE)` directly. This bypasses `_log_out_is_locked_down`, because a session being removed or stopped cannot be kept alive by a lockdown setting (DC round 3, finding 9). It does not go through `user_logout`'s prompt. |
-| QUERY_END_SESSION (any sub-state: the grace, a pending Open, an open shell dialog) | `logout_mode = FORCE`, `logout_type = LOGOUT`, `shell_dialog_open = FALSE`, `shell_dialog_wanted = FALSE`, `dialog_action = UNDEFINED`, then `end_phase`. END_SESSION then runs with the FORCEFUL flag. |
-| END_SESSION | the same settings, then `end_phase`, so it does not wait out the phase. |
-| EXIT and later | `logout_type = LOGOUT` if `quit_requested` is still FALSE; otherwise nothing, because the request was already made. |
+| before RUNNING (STARTUP … APPLICATION) | `csm_quit ()`: a session stopped or removed while starting does not go on starting (round 4, #4) |
+| RUNNING | clear `shell_dialog_wanted`, `shell_dialog_open` and `dialog_action` (round 4, #7), then `request_logout (FORCE)` directly: no `user_logout` prompt and no lockdown check there. `end_phase`'s own lockdown check in RUNNING (:565-569) is skipped when `terminating` is set (round 4, #1), so a lockdown setting cannot keep a removed or stopped session alive, and the phase does leave RUNNING |
+| QUERY_END_SESSION (any sub-state: the grace, a pending Open, an open shell dialog) | `logout_mode = FORCE`, `logout_type = LOGOUT`, clear the three dialog fields, remove `query_timeout_id`, move every id in `query_clients` onto `silent_clients` (round 4, #2), then `end_phase`. END_SESSION then waits only for clients that did answer the query, with the FORCEFUL flag |
+| END_SESSION | `logout_mode = FORCE`, `logout_type = LOGOUT`, clear the three dialog fields. **No `end_phase`:** the phase timeout (30 s, within systemd's 90 s stop timeout) is kept, so clients saving now are not cut off (round 4, #3) |
+| EXIT, with a reboot/shutdown request still waiting for logind (the `shutdown-prepared` handler connected and not yet run) | `csm_quit ()`. The request is with logind already, and the delay inhibitor's fd closes on exit. Otherwise cinnamon-session could linger with no SIGTERM ever coming (fact 2; round 4, #9) |
+| EXIT otherwise | nothing (`csm_manager_quit` has already run: `do_phase_exit` → `end_phase` → `csm_manager_quit`, :956-963, :494-496) |
 
-A synchronous Open in flight finishes first: the signal source runs from the main loop after it returns (DC round 3,
-answer to question 3).
+A synchronous Open in flight finishes first: the signal source runs from the main loop after it returns.
 
-**The latch** makes these no-ops once it is set (DC round 3, finding 3):
-- `cancel_end_session` (an early return): no late Canceled and no XSMP `InteractDone(cancel)` returns the session to
-  RUNNING;
-- `on_shell_dialog_signal`: no late Confirmed* turns the logout into a shutdown or reboot;
-- `do_inhibit_dialog_action`;
-- the dialog interface's Restart/Shutdown/Logout/Cancel: the invocation is completed and nothing is done;
-- `csm_manager_quit` therefore sees `logout_type = LOGOUT` and calls `csm_quit()` (:501-502), with no logind call. **A
-  session ended from outside never becomes a poweroff or reboot of the machine.**
+**The latch.** Once `terminating` is set, these are no-ops:
+- `cancel_end_session`: an early return before anything else, so no late Canceled, D-Bus cancel or XSMP
+  `InteractDone(cancel)` returns the session to RUNNING. This includes EXIT, where :1081 would not stop it;
+- `on_shell_dialog_signal`;
+- `do_inhibit_dialog_action`: the latch check comes **first**, before the switch, so the dialog interface's
+  IgnoreInhibitors after terminate (`dialog_action` is UNDEFINED) cannot reach `g_assert_not_reached` (:1288; round 4,
+  #8);
+- all the dialog interface methods (:2706-2744), including Suspend, Hibernate and SwitchUser (round 4, #8). The
+  invocation is completed and nothing is done;
+- `launch_gtk_dialog`: no Gtk dialog is spawned once terminating (round 4, #7).
 
-**Why it is safe for the forced paths C named.**
-- The active user's poweroff while this session is in the background reaches us as SessionRemoved or as systemd's
-  SIGTERM (user@1000 being stopped). Either way the session now ends at once as a logout, instead of waiting for
-  SIGKILL after 90 s.
-- A logind-initiated shutdown does not need this session to request anything.
+So `csm_manager_quit` sees `logout_type = LOGOUT` and calls `csm_quit()` (:501-502), with no logind call. **A session
+ended from outside never becomes a poweroff or reboot of the machine.**
 
-**SessionRemoved while RUNNING** forces a logout. The session is gone, and the handler already checks that the removed
-session is ours (DC round 3, finding 9: acceptable).
+Once the phase has left RUNNING, the D-Bus Logout/Shutdown/Reboot/RequestShutdown/RequestReboot methods, `user_logout`
+and the XSMP logout request are already refused. With finding 1 fixed, terminate always leaves RUNNING.
+
+**Cinnamon (non-Unity) sessions** change too (round 4, #12):
+- SIGTERM now ends them even under lockdown;
+- both SIGTERM and SessionRemoved can arrive, and the second is a no-op.
+
+**Inhibitors** (round 4, #12):
+- the block-weak and delay inhibitor code (csm-systemd.c) is not touched; the delay inhibitor is taken only in
+  `attempt_*`;
+- the block-weak lock is held until exit, at most the END_SESSION wait.
+
+**Note for part 2:** 2B's changes to `cancel_end_session` must sit after the latch's early return.
 
 ## Not changed in part 1 (explicitly)
 
 - The +unity8 grace condition (Logout(1) only), and with it the about-26 s drop of every other inactive-session
   request, with stale dialogs (part 2).
-- `end_session_or_report_inhibitors` and `launch_gtk_dialog`.
+- `end_session_or_report_inhibitors`, and `launch_gtk_dialog` except its latch check.
 - The foreground: with the session active, patch A does not apply, and patch B only changes what happens on SIGTERM or
   session removal.
 - The lock-screen power menu: indicator-session confirms through Unity's dialog and calls logind PowerOff directly
-  (`indicator-session` `src/backend-dbus/actions.c`:629-640, 829-858). That path never touches cinnamon-session; it is
-  measured for part 2.
+  (indicator-session `src/backend-dbus/actions.c`:629-640, 829-858). That path never touches cinnamon-session, and it
+  is measured for part 2.
 
 ## Tests (target2, +unity9 build)
 
 **Regressions:**
 - -014's switched-away Logout(1);
-- -014 round 2's `xsmp-slow.c`;
+- -014 round 2's `xsmp-slow.c` answering inside the grace (3 s late): its save completes;
 - -009/-010 (once per client, watch id);
 - a foreground logout, and one with at-spi2-registryd stopped;
-- the round-1 inactive cases (UNITY-20261017-003 logs/02-07): unchanged, still dropped after about 26 s (proves part 1
-  does not touch them).
+- the round-1 inactive cases (UNITY-20261017-003 logs/02-07): unchanged, still dropped after about 26 s.
 
 **New:**
 
 | # | test |
 |---|---|
 | P1 | switched-away Logout(1), compiz silent: the session ends in about 32 s; END_SESSION ends right after the grace (no 30 s wait) |
-| P2 | `xsmp-slow.c` answering after the grace while switched away: its END_SESSION save is waited for and completed |
-| P3 | the session made active again during END_SESSION (after the grace): today's wait applies |
-| P4 | SIGTERM to cinnamon-session only (`systemctl --user kill --kill-whom=main -s TERM unity-session.service`; MainPID = cinnamon-session checked) in RUNNING, with lockdown `disable-log-out=true`: the session ends as a logout |
-| P5 | the same SIGTERM during the query grace of a switched-away RequestShutdown: the session ends at once as a logout; the guest stays up |
-| P6 | `loginctl terminate-session` during that grace: the journal shows "was removed" followed by the terminate action; the session ends as a logout; the guest stays up |
-| P7 | the latch: a foreground Logout with an app inhibitor (Unity's dialog open), SIGTERM to main, then the dialog's Shut Down confirmed with the keyboard: the session ends as a logout, no logind PowerOff (journal), the guest stays up |
+| P2 | `xsmp-slow.c` answering after the grace (DELAY 35 s) while switched away: as accepted, not waited for; the session ends in about 32 s and the client gets Die (its log) |
+| P3 | switched-away Logout(1) with an app inhibitor held: the grace drops compiz and QUERY stays (dialog path); the user returns before the 26 s drop and confirms in Unity's dialog: END_SESSION waits for compiz, which answers now (today's wait) |
+| P4 | SIGTERM to cinnamon-session only (`systemctl --user kill --kill-whom=main -s TERM unity-session.service`, with MainPID = cinnamon-session checked) in RUNNING, with lockdown `disable-log-out=true`: the session ends as a logout |
+| P5 | the same SIGTERM during the query grace of a switched-away Logout(1) with an app inhibitor: the session ends as a logout without END_SESSION waiting for compiz (about 0-2 s, journal) |
+| P6 | `loginctl terminate-session` during that grace: the journal shows "was removed", then the terminate action, **before** X clients go away; the session ends as a logout; the guest stays up |
+| P7 | the latch, proved directly: a foreground Logout with an app inhibitor (Unity's dialog open), SIGTERM to main, then over D-Bus the dialog interface's IgnoreInhibitors, Cancel and Restart: no assert, no return to RUNNING, no logind call from cinnamon-session (journal), the session ends as a logout, the guest stays up |
 | P8 | an XSMP client holding an interaction, then SIGTERM, then the client sends `InteractDone(cancel=True)`: the session still ends (no return to RUNNING) |
+| P9 | SIGTERM, then `loginctl terminate-session` (and the other order): one terminate action in the journal, the second a no-op |
+| P10 | SIGTERM during a foreground logout's END_SESSION with an XSMP client still saving (`xsmp-slow` answering END_SESSION late): its save completes within the phase timeout |
+| P11 | a confirmed foreground reboot whose logind call waits (a root-held block inhibitor, as in logs/02), then `loginctl terminate-session`: cinnamon-session exits (`csm_quit`); the guest does not reboot |
+| P12 | a Cinnamon (non-Unity) session smoke test, if a Cinnamon session can be started on target2 without new packages; otherwise noted as untested |
 
-## Questions for the Challenger
+## Questions for the Challenger (round 5)
 
-1. Is the latch complete: any other path from END_SESSION/EXIT back to RUNNING, or to a reboot/shutdown
-   `logout_type`, once it is set?
-2. In EXIT with `quit_requested` already TRUE for a reboot/shutdown (a confirmed shutdown in progress), SIGTERM does
-   nothing. Agreed, given that the request was already made?
-3. EA keys on `csm_system_is_active` (logind Active only). Part 2 will move it to "settled present". Is plain Active
-   safe enough for part 1, given that a user who has come back only gets today's wait?
+1. With the round-4 findings addressed, is the latch complete?
+2. EXIT with a pending logind request: `csm_quit()` on terminate. Agreed?
+3. Is the trade-off in patch A (a client answering only after the grace is not waited for) acceptable as stated?
