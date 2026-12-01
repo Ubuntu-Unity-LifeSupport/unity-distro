@@ -148,3 +148,27 @@ Not repeated on 2e3bd31:
 - the no-click logout on return is therefore pre-existing, UNITY-20261201-007, and not reachable only through +unity9.
 
 target2 was restored to Clean-2 afterwards and checked from inside (logs/42).
+
+## Stopping point (2026-12-01 ~22:55Z, paused by May)
+
+Done:
+- gate 47b17ac, sha256 73a7cbc1855d…;
+- C's approve-publication;
+- `publish_aptly.py --gate`: live is unity-resolute-20261129-001, with cinnamon-session 6.4.2-1+unity9;
+- served-file check passed (gate/target-verification.txt);
+- the package default branch `unity/resolute` fast-forwarded to 2e3bd31 (pushed).
+
+Not done:
+- **The live VM check**: Clean-2 → live → full-upgrade on target2, then a switched-away logout. Because of it, the
+  board still shows **READY_TO_PUBLISH**: taskctl's PUBLISHED needs `target_verified=true`, which is not set without
+  that check. The publication itself is live.
+- PATCHES.md rows `local` → `published`.
+- The merge request to C.
+- The worktree cleanup: /srv/build/B-1017-003 (logs and old builds) and the scratchpad.
+
+On resume:
+1. The live VM check on target2 (the upgrade started before the pause was left to finish and power the guest off).
+2. PUBLISHED with target_verified.
+3. PATCHES → published.
+4. The merge request.
+5. Then UNITY-20261201-007 together with -006.
