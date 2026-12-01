@@ -98,6 +98,8 @@ light-locker exits on the owner check) as today. The existing
 `unity Breaks light-locker (<< 1.8.0-3ubuntu4+unity5)` stays.
 
 Design reviewed by the Design Challenger in four rounds (APPROVE on round 4).
+Verifier: PASS (light-locker `669eb69`, unity `ca2287d6`; make check and unit
+tests re-run red and green).
 
 ## Checks
 
@@ -109,8 +111,8 @@ Design reviewed by the Design Challenger in four rounds (APPROVE on round 4).
   `dev/ut/`): glib-dbus-server 23/23, gnome-session-manager 54/54,
   screensaver-dbus-manager 19/19 (three runs), lockscreen-controller 40/40
   (three runs). The base tree with the session-manager API commit and the
-  tests: screensaver-dbus-manager 3 and lockscreen-controller 9 of the new
-  tests fail. `LegacyIdleBlanksAndLocks` (+unity14) waited 500 ms for a lock
+  tests (and the `StandaloneWindowManager` test hook): screensaver-dbus-manager
+  3 and lockscreen-controller 9 of the new tests fail. `LegacyIdleBlanksAndLocks` (+unity14) waited 500 ms for a lock
   armed with a 0 s `TimeoutSeconds`, which runs on the 1 s timer granularity;
   it failed 1 of 5 runs on the base tree (`dev/ut/ut2-red-legacy-repeat.log`)
   and now waits 2 s.
@@ -156,3 +158,11 @@ Design reviewed by the Design Challenger in four rounds (APPROVE on round 4).
   Unity's fallback lock, possibly with gnome-screensaver's as well.
 - LockedHint already true when a pending lock is forwarded: Unity locks after
   2 s, possibly two unlocks.
+- A pending lock forwarded to light-locker is unlikely to be confirmed within
+  2 s: the lock was pending because another client holds the grab, and
+  light-locker retries its own grab for up to about 8 s before it locks. Unity
+  then locks itself and light-locker's greeter follows: two unlocks, the
+  session is not left unlocked. Not measured on target.
+- `com.canonical.Unity.Session.ActivateScreenSaver` (and Unity's Lock while
+  locking is disabled) still forwards SetActive(true) to the owner while
+  Unity's lock is up: light-locker blanks over Unity's lock.
