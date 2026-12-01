@@ -1,0 +1,114 @@
+
+(test-screensaver-dbus-manager:14): dbind-WARNING **: 19:53:18.729: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+[==========] Running 19 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 17 tests from TestScreenSaverDBusManager
+[ RUN      ] TestScreenSaverDBusManager.Contructor
+[       OK ] TestScreenSaverDBusManager.Contructor (17 ms)
+[ RUN      ] TestScreenSaverDBusManager.ContructorLegacy
+[       OK ] TestScreenSaverDBusManager.ContructorLegacy (5 ms)
+[ RUN      ] TestScreenSaverDBusManager.ContructorNoLegacy
+[       OK ] TestScreenSaverDBusManager.ContructorNoLegacy (10 ms)
+[ RUN      ] TestScreenSaverDBusManager.Lock
+[       OK ] TestScreenSaverDBusManager.Lock (7 ms)
+[ RUN      ] TestScreenSaverDBusManager.SetActiveTrue
+[       OK ] TestScreenSaverDBusManager.SetActiveTrue (9 ms)
+[ RUN      ] TestScreenSaverDBusManager.SetActiveFalse
+[       OK ] TestScreenSaverDBusManager.SetActiveFalse (18 ms)
+[ RUN      ] TestScreenSaverDBusManager.GetActive
+[       OK ] TestScreenSaverDBusManager.GetActive (14 ms)
+[ RUN      ] TestScreenSaverDBusManager.GetActiveWhileLocked
+[       OK ] TestScreenSaverDBusManager.GetActiveWhileLocked (11 ms)
+[ RUN      ] TestScreenSaverDBusManager.ActiveChangedOnlyOnChange
+[       OK ] TestScreenSaverDBusManager.ActiveChangedOnlyOnChange (117 ms)
+[ RUN      ] TestScreenSaverDBusManager.WritesLockedHintOnlyAsOwner
+[       OK ] TestScreenSaverDBusManager.WritesLockedHintOnlyAsOwner (6 ms)
+[ RUN      ] TestScreenSaverDBusManager.ReplacingLockerTakesTheName
+/src-red/tests/test_utils.h:59: Failure
+Expected equality of these values:
+  expected_result
+    Which is: true
+  result
+    Which is: false
+
+/src-red/tests/test_screensaver_dbus_manager.cpp:217: Failure
+Value of: owner.owns_name
+  Actual: false
+Expected: true
+
+/src-red/tests/test_utils.h:59: Failure
+Expected equality of these values:
+  expected_result
+    Which is: true
+  result
+    Which is: false
+
+/src-red/tests/test_screensaver_dbus_manager.cpp:219: Failure
+Expected equality of these values:
+  DBusManager::NameState::OTHER
+    Which is: 4-byte object <02-00 00-00>
+  sc_dbus_manager->name_state()
+    Which is: 4-byte object <01-00 00-00>
+
+/src-red/tests/test_screensaver_dbus_manager.cpp:220: Failure
+Value of: session_manager->writes_locked_hint()
+  Actual: true
+Expected: false
+
+[  FAILED  ] TestScreenSaverDBusManager.ReplacingLockerTakesTheName (1031 ms)
+[ RUN      ] TestScreenSaverDBusManager.WritesLockedHintForItsOwnLock
+/src-red/tests/test_utils.h:59: Failure
+Expected equality of these values:
+  expected_result
+    Which is: true
+  result
+    Which is: false
+
+/src-red/tests/test_utils.h:59: Failure
+Expected equality of these values:
+  expected_result
+    Which is: true
+  result
+    Which is: false
+
+/src-red/tests/test_screensaver_dbus_manager.cpp:237: Failure
+Value of: session_manager->writes_locked_hint()
+  Actual: true
+Expected: false
+
+[  FAILED  ] TestScreenSaverDBusManager.WritesLockedHintForItsOwnLock (1049 ms)
+[ RUN      ] TestScreenSaverDBusManager.LegacyWritesLockedHintOnlyForUnitysLock
+/src-red/tests/test_screensaver_dbus_manager.cpp:249: Failure
+Value of: session_manager->writes_locked_hint()
+  Actual: false
+Expected: true
+
+[  FAILED  ] TestScreenSaverDBusManager.LegacyWritesLockedHintOnlyForUnitysLock (8 ms)
+[ RUN      ] TestScreenSaverDBusManager.LeavingLegacyRequestsTheNameAgain
+[       OK ] TestScreenSaverDBusManager.LeavingLegacyRequestsTheNameAgain (13 ms)
+[ RUN      ] TestScreenSaverDBusManager.LegacyUnexportsTheObject
+[       OK ] TestScreenSaverDBusManager.LegacyUnexportsTheObject (14 ms)
+[ RUN      ] TestScreenSaverDBusManager.GetActiveTime
+[       OK ] TestScreenSaverDBusManager.GetActiveTime (2021 ms)
+[ RUN      ] TestScreenSaverDBusManager.ActiveChanged
+[       OK ] TestScreenSaverDBusManager.ActiveChanged (10 ms)
+[----------] 17 tests from TestScreenSaverDBusManager (4370 ms total)
+
+[----------] 2 tests from TestScreenSaverDBusManagerOtherOwner
+[ RUN      ] TestScreenSaverDBusManagerOtherOwner.WritesNoLockedHint
+ERROR 2026-12-01 19:53:23 unity.glib.dbus.server GLibDBusServer.cpp:545 DBus name lost 'org.gnome.Test.ScreenSaver'
+[       OK ] TestScreenSaverDBusManagerOtherOwner.WritesNoLockedHint (13 ms)
+[ RUN      ] TestScreenSaverDBusManagerOtherOwner.TakesTheNameWhenTheOwnerExits
+ERROR 2026-12-01 19:53:23 unity.glib.dbus.server GLibDBusServer.cpp:545 DBus name lost 'org.gnome.Test.ScreenSaver'
+[       OK ] TestScreenSaverDBusManagerOtherOwner.TakesTheNameWhenTheOwnerExits (11 ms)
+[----------] 2 tests from TestScreenSaverDBusManagerOtherOwner (25 ms total)
+
+[----------] Global test environment tear-down
+[==========] 19 tests from 2 test suites ran. (4395 ms total)
+[  PASSED  ] 16 tests.
+[  FAILED  ] 3 tests, listed below:
+[  FAILED  ] TestScreenSaverDBusManager.ReplacingLockerTakesTheName
+[  FAILED  ] TestScreenSaverDBusManager.WritesLockedHintForItsOwnLock
+[  FAILED  ] TestScreenSaverDBusManager.LegacyWritesLockedHintOnlyForUnitysLock
+
+ 3 FAILED TESTS
