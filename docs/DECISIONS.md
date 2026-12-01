@@ -2351,3 +2351,23 @@ away, so a background logout waited for it. Card: `research/UNITY-20261017-002-c
 - Follow-up, to be filed through C: cinnamon-session to skip, in END_SESSION, a client that already failed the
   inactive-session query phase (about 62 → about 32 s).
 - Design Challenger APPROVE (round 2).
+
+
+## 2026-12-01 - UNITY-20261013-026: package repositories' default branches follow the published commit (coordinator C)
+
+**Context.** The package repositories' own default branches (unity/resolute, main for unity-gtk4-menu) lagged behind
+what we publish: work lands on task branches and only those were pushed. On 2026-12-01, 16 of 39 repositories lagged
+(unity-settings-daemon by 37 commits, unity-gtk4-menu at 0.10 against the published 0.14). May's GO of 2026-10-13.
+
+**Done.**
+- Agent A fast-forwarded the 16 default branches to the published commit (from the publish record, or for older
+  packages from the changelog version in the served Packages index). All were fast-forwards; no repository had
+  diverged; the other 23 were already current.
+- Every target commit was already a public head of a task branch in the same repository, so no new commit became
+  public. C checked this independently with ls-remote, and checked all 39 default branches after the push.
+
+**Rule from now on.**
+- After each PUBLISHED, the owner fast-forwards the package repository's default branch to the publish record's
+  source_commit: non-force, through safe_git.py, after checking the commit is already on a public branch.
+- The owner verifies the result with ls-remote and notes it in the task card.
+- A default branch that would not fast-forward is not forced; the owner reports it to C.
