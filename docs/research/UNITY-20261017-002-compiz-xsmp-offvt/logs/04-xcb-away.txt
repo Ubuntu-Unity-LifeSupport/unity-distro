@@ -1,0 +1,95 @@
+== away at 2026-11-29T14:08:15Z, boot 2026-11-29 16:06:03; compiz 2824; LIBGL_ALWAYS_SOFTWARE=
+  GL: OpenGL renderer string: SVGA3D; build: RELEASE; LLVM;
+  compiz maps: libgallium-26.0.8-1ubuntu0.3.so
+  bpftrace: stdin:9:26-41: WARNING: Return value discarded.
+  [137.17 s since boot] active; session active: yes; main thread syscall: 271 0x7 0x7ffffda7ac20
+  [147.41 s since boot] switched to the greeter; session active: yes; main thread syscall: 271 0x7 0x7ffffda7ac20
+  [157.46 s since boot] away +10 s; session active: no; main thread syscall: 7 0x1 0xffffffffffffffff
+  [167.54 s since boot] away +20 s; session active: no; main thread syscall: 7 0x1 0xffffffffffffffff
+  [177.60 s since boot] away +30 s; session active: no; main thread syscall: 7 0x1 0xffffffffffffffff
+  [187.66 s since boot] away +40 s; session active: no; main thread syscall: 7 0x1 0xffffffffffffffff
+  [197.76 s since boot] away +50 s; session active: no; main thread syscall: 7 0x1 0xffffffffffffffff
+  [207.84 s since boot] away +60 s; session active: no; main thread syscall: 7 0x1 0xffffffffffffffff
+  [210.93 s since boot] switched back; session active: no; main thread syscall: 7 0x1 0xffffffffffffffff
+  [231.00 s since boot] back +20 s; session active: no; main thread syscall: 7 0x1 0xffffffffffffffff
+-- probe log
+    @n[@f[tid]] = count(); delete(@s[tid]); delete(@f[tid]);
+                                            ~~~~~~~~~~~~~~~
+  stdin:6-10: WARNING: expanded from
+  /tid == 2824 && @s[tid]/ {
+    $d = (nsecs - @s[tid]) / 1000000;
+    if ($d > 1000) { printf("%llu LONG kind %d %llu ms\n%s\n", nsecs, @f[tid], $d, ustack(perf, 24)); }
+    @n[@f[tid]] = count(); delete(@s[tid]); delete(@f[tid]);
+  }
+  stdin:9:26-41: WARNING: Return value discarded.
+    @n[@f[tid]] = count(); delete(@s[tid]); delete(@f[tid]);
+                           ~~~~~~~~~~~~~~~
+  stdin:6-10: WARNING: expanded from
+  /tid == 2824 && @s[tid]/ {
+    $d = (nsecs - @s[tid]) / 1000000;
+    if ($d > 1000) { printf("%llu LONG kind %d %llu ms\n%s\n", nsecs, @f[tid], $d, ustack(perf, 24)); }
+    @n[@f[tid]] = count(); delete(@s[tid]); delete(@f[tid]);
+  }
+  stdin:9:43-58: WARNING: Return value discarded.
+    @n[@f[tid]] = count(); delete(@s[tid]); delete(@f[tid]);
+                                            ~~~~~~~~~~~~~~~
+  stdin:6-10: WARNING: expanded from
+  /tid == 2824 && @s[tid]/ {
+    $d = (nsecs - @s[tid]) / 1000000;
+    if ($d > 1000) { printf("%llu LONG kind %d %llu ms\n%s\n", nsecs, @f[tid], $d, ustack(perf, 24)); }
+    @n[@f[tid]] = count(); delete(@s[tid]); delete(@f[tid]);
+  }
+  stdin:9:26-41: WARNING: Return value discarded.
+    @n[@f[tid]] = count(); delete(@s[tid]); delete(@f[tid]);
+                           ~~~~~~~~~~~~~~~
+  stdin:6-10: WARNING: expanded from
+  /tid == 2824 && @s[tid]/ {
+    $d = (nsecs - @s[tid]) / 1000000;
+    if ($d > 1000) { printf("%llu LONG kind %d %llu ms\n%s\n", nsecs, @f[tid], $d, ustack(perf, 24)); }
+    @n[@f[tid]] = count(); delete(@s[tid]); delete(@f[tid]);
+  }
+  stdin:9:43-58: WARNING: Return value discarded.
+    @n[@f[tid]] = count(); delete(@s[tid]); delete(@f[tid]);
+                                            ~~~~~~~~~~~~~~~
+  stdin:6-10: WARNING: expanded from
+  /tid == 2824 && @s[tid]/ {
+    $d = (nsecs - @s[tid]) / 1000000;
+    if ($d > 1000) { printf("%llu LONG kind %d %llu ms\n%s\n", nsecs, @f[tid], $d, ustack(perf, 24)); }
+    @n[@f[tid]] = count(); delete(@s[tid]); delete(@f[tid]);
+  }
+  Attached 7 probes
+  141922209433 tick pending=0
+  146942787284 tick pending=0
+  @n[2]: 17
+  151922075578 tick pending=1
+  @n[2]: 18
+  156945399942 tick pending=1
+  @n[2]: 18
+  161922350090 tick pending=1
+  @n[2]: 18
+  166953218121 tick pending=1
+  @n[2]: 18
+  171922160249 tick pending=1
+  @n[2]: 18
+  176937960033 tick pending=1
+  @n[2]: 18
+  181932286477 tick pending=1
+  @n[2]: 18
+  186942155648 tick pending=1
+  @n[2]: 18
+  191974316515 tick pending=1
+  @n[2]: 18
+  196940831052 tick pending=1
+  @n[2]: 18
+  201943656865 tick pending=1
+  @n[2]: 18
+  206961829919 tick pending=1
+  @n[2]: 18
+  212005286207 tick pending=1
+  @n[2]: 18
+  216922519830 tick pending=1
+  @n[2]: 18
+  221927322220 tick pending=1
+  @n[2]: 18
+  226923280881 tick pending=1
+  @n[2]: 18

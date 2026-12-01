@@ -1,0 +1,24 @@
+signal time=1795968236.637654 sender=org.freedesktop.DBus -> destination=:1.139 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+   string ":1.139"
+signal time=1795968236.637817 sender=org.freedesktop.DBus -> destination=:1.139 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+   string ":1.139"
+method call time=1795968237.896467 sender=:1.140 -> destination=com.canonical.Unity serial=3 path=/com/canonical/Unity/Session; interface=com.canonical.Unity.Session; member=IsLocked
+method call time=1795968237.914591 sender=:1.141 -> destination=org.gnome.ScreenSaver serial=3 path=/org/gnome/ScreenSaver; interface=org.gnome.ScreenSaver; member=GetActive
+signal time=1795968238.269788 sender=:1.85 -> destination=(null destination) serial=36 path=/org/freedesktop/ScreenSaver; interface=org.freedesktop.ScreenSaver; member=ActiveChanged
+   boolean true
+signal time=1795968238.270851 sender=:1.85 -> destination=(null destination) serial=37 path=/ScreenSaver; interface=org.freedesktop.ScreenSaver; member=ActiveChanged
+   boolean true
+signal time=1795968238.270866 sender=:1.85 -> destination=(null destination) serial=38 path=/org/gnome/ScreenSaver; interface=org.gnome.ScreenSaver; member=ActiveChanged
+   boolean true
+method call time=1795968243.261526 sender=:1.89 -> destination=:1.85 serial=982 path=/org/gnome/ScreenSaver; interface=org.gnome.ScreenSaver; member=SetActive
+   boolean true
+signal time=1795968243.368893 sender=:1.89 -> destination=(null destination) serial=986 path=/com/canonical/Unity/Session; interface=com.canonical.Unity.Session; member=LockRequested
+method call time=1795968243.369649 sender=:1.89 -> destination=:1.85 serial=987 path=/org/gnome/ScreenSaver; interface=org.gnome.ScreenSaver; member=Lock
+method call time=1795968248.169673 sender=:1.143 -> destination=com.canonical.Unity serial=3 path=/com/canonical/Unity/Session; interface=com.canonical.Unity.Session; member=IsLocked
+method call time=1795968273.220454 sender=:1.144 -> destination=org.gnome.ScreenSaver serial=3 path=/org/gnome/ScreenSaver; interface=org.gnome.ScreenSaver; member=GetActive
+method call time=1795968283.368843 sender=:1.146 -> destination=com.canonical.Unity serial=3 path=/com/canonical/Unity/Session; interface=com.canonical.Unity.Session; member=IsLocked
+method call time=1795968308.419340 sender=:1.147 -> destination=org.gnome.ScreenSaver serial=3 path=/org/gnome/ScreenSaver; interface=org.gnome.ScreenSaver; member=GetActive
+method call time=1795968318.609507 sender=:1.149 -> destination=com.canonical.Unity serial=3 path=/com/canonical/Unity/Session; interface=com.canonical.Unity.Session; member=IsLocked
+method call time=1795968343.676986 sender=:1.150 -> destination=org.gnome.ScreenSaver serial=3 path=/org/gnome/ScreenSaver; interface=org.gnome.ScreenSaver; member=GetActive
+method call time=1795968353.909686 sender=:1.152 -> destination=com.canonical.Unity serial=3 path=/com/canonical/Unity/Session; interface=com.canonical.Unity.Session; member=IsLocked
+method call time=1795968378.956923 sender=:1.153 -> destination=org.gnome.ScreenSaver serial=3 path=/org/gnome/ScreenSaver; interface=org.gnome.ScreenSaver; member=GetActive

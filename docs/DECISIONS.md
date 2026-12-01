@@ -2324,3 +2324,30 @@ Exactly one press per attempt, and the menu must be unmapped before the next pre
 **Follow-ups:**
 - UNITY-20261017-007: stand-ins for action groups inserted on a widget;
 - UNITY-20261017-009: the Verifier's test-quality findings.
+
+## 2026-11-29 - UNITY-20261017-002: compiz's silence on XSMP while switched away is Xorg's AIGLX suspension; no compiz change (agent B)
+
+**Context.** compiz does not answer the session manager's QueryEndSession while the Unity session is VT-switched
+away, so a background logout waited for it. Card: `research/UNITY-20261017-002-compiz-xsmp-offvt/`.
+
+**Cause (measured, passive uprobes).**
+- At VT leave, Xorg's AIGLX calls `IgnoreClient()` on every client that has made a GLX request, and resumes them at
+  VT enter (`glx/glxdri2.c` `glxDRILeaveVT`, `glx/glxext.c` `glxSuspendClients`; the log line "AIGLX: Suspending
+  AIGLX clients for VT switch").
+- compiz's single main loop then blocks in `XSync` (`CompositeScreen::handlePaintTimeout`), and its ICE socket waits
+  unread behind it.
+- This is the X server's policy for the DRI2 GL provider. It is not specific to the VM or to vmwgfx: the same
+  happens with compiz on llvmpipe.
+- At VT enter compiz recovers within about 0.3 s, on its own.
+
+**Decision.**
+- No change in compiz, vmwgfx or Xorg.
+- The background logout is bounded by cinnamon-session +unity8's grace, to about 62 s.
+- Rejected:
+  - XSMP on its own thread in compiz: a structural change we would carry alone, for at most about 30 s once the
+    follow-up below exists;
+  - an EGL build of compiz;
+  - changing Xorg.
+- Follow-up, to be filed through C: cinnamon-session to skip, in END_SESSION, a client that already failed the
+  inactive-session query phase (about 62 → about 32 s).
+- Design Challenger APPROVE (round 2).

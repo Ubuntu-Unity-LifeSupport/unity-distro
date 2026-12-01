@@ -1,0 +1,98 @@
+== q none T=3 warm at 2026-11-29T15:11:35Z; LD_PRELOAD=''; ask-for-default true; http handler: standin-browser.desktop
+run 1: windows 1, question windows 0; exit 143; q-none-3-warm-151135-1.err
+run 2: windows 1, question windows 0; exit 143; q-none-3-warm-151143-2.err
+run 3: windows 1, question windows 0; exit 143; q-none-3-warm-151146-3.err
+run 4: windows 1, question windows 0; exit 143; q-none-3-warm-151150-4.err
+run 5: windows 1, question windows 0; exit 143; q-none-3-warm-151154-5.err
+run 6: windows 1, question windows 0; exit 143; q-none-3-warm-151158-6.err
+== q none T=3 warm: 0 of 6 aborted; new epiphany crash files 0
+== q session T=3 warm at 2026-11-29T15:12:03Z; LD_PRELOAD='/usr/$LIB/libunity-gtk4-menu.so.0:/usr/$LIB/libgtk-nocsd.so.0'; ask-for-default true; http handler: standin-browser.desktop
+run 1: windows 2, question windows 1; exit 143; q-session-3-warm-151203-1.err
+run 2: windows 2, question windows 1; exit 143; q-session-3-warm-151207-2.err
+run 3: windows 2, question windows 1; exit 143; q-session-3-warm-151211-3.err
+run 4: windows 2, question windows 1; exit 143; q-session-3-warm-151215-4.err
+run 5: windows 2, question windows 1; exit 143; q-session-3-warm-151219-5.err
+run 6: windows 2, question windows 1; exit 143; q-session-3-warm-151224-6.err
+== q session T=3 warm: 0 of 6 aborted; new epiphany crash files 0
+== q none T=8 warm at 2026-11-29T15:12:28Z; LD_PRELOAD=''; ask-for-default true; http handler: standin-browser.desktop
+run 1: windows 1, question windows 0; exit 143; q-none-8-warm-151228-1.err
+run 2: windows 1, question windows 0; exit 143; q-none-8-warm-151237-2.err
+run 3: windows 1, question windows 0; exit 143; q-none-8-warm-151245-3.err
+run 4: windows 1, question windows 0; exit 143; q-none-8-warm-151254-4.err
+run 5: windows 1, question windows 0; exit 143; q-none-8-warm-151303-5.err
+run 6: windows 1, question windows 0; exit 143; q-none-8-warm-151311-6.err
+== q none T=8 warm: 0 of 6 aborted; new epiphany crash files 0
+== q session T=8 warm at 2026-11-29T15:13:20Z; LD_PRELOAD='/usr/$LIB/libunity-gtk4-menu.so.0:/usr/$LIB/libgtk-nocsd.so.0'; ask-for-default true; http handler: standin-browser.desktop
+run 1: windows 2, question windows 1; exit 143; q-session-8-warm-151320-1.err
+run 2: windows 2, question windows 1; exit 143; q-session-8-warm-151329-2.err
+run 3: windows 2, question windows 1; exit 143; q-session-8-warm-151338-3.err
+run 4: windows 2, question windows 1; exit 143; q-session-8-warm-151347-4.err
+run 5: windows 2, question windows 1; exit 143; q-session-8-warm-151356-5.err
+run 6: windows 2, question windows 1; exit 143; q-session-8-warm-151404-6.err
+== q session T=8 warm: 0 of 6 aborted; new epiphany crash files 0
+== q none T=15 warm at 2026-11-29T15:14:13Z; LD_PRELOAD=''; ask-for-default true; http handler: standin-browser.desktop
+run 1: windows 1, question windows 0; exit 143; q-none-15-warm-151413-1.err
+run 2: windows 1, question windows 0; exit 143; q-none-15-warm-151429-2.err
+run 3: windows 1, question windows 0; exit 143; q-none-15-warm-151445-3.err
+run 4: windows 1, question windows 0; exit 143; q-none-15-warm-151501-4.err
+run 5: windows 1, question windows 0; exit 143; q-none-15-warm-151516-5.err
+run 6: windows 1, question windows 0; exit 143; q-none-15-warm-151532-6.err
+== q none T=15 warm: 0 of 6 aborted; new epiphany crash files 0
+== q session T=15 warm at 2026-11-29T15:15:48Z; LD_PRELOAD='/usr/$LIB/libunity-gtk4-menu.so.0:/usr/$LIB/libgtk-nocsd.so.0'; ask-for-default true; http handler: standin-browser.desktop
+run 1: windows 0, question windows 0; exit 143; q-session-15-warm-151548-1.err
+run 2: windows 0, question windows 0; exit 143; q-session-15-warm-151604-2.err
+run 3: windows 0, question windows 0; exit 143; q-session-15-warm-151619-3.err
+run 4: windows 0, question windows 0; exit 143; q-session-15-warm-151635-4.err
+run 5: windows 0, question windows 0; exit 143; q-session-15-warm-151651-5.err
+run 6: windows 0, question windows 0; exit 143; q-session-15-warm-151706-6.err
+== q session T=15 warm: 0 of 6 aborted; new epiphany crash files 0
+== p none T=0 warm at 2026-11-29T15:17:22Z; LD_PRELOAD=''; ask-for-default false; http handler: standin-browser.desktop
+/home/mike/e010.sh: строка 38:  8564 Аварийный останов      (образ памяти сброшен на диск) env -i "${envs[@]}" LD_PRELOAD="$pre" epiphany > $e 2>&1
+run 1: steps prefs-1=alive new-window=alive prefs-2=alive esc=alive prefs-again=alive; exit 134 ABORT (alive 40 s after one SIGTERM, second terminate sent); p-none-0-warm-151722-1.err
+    (epiphany:8564): GLib-GObject-CRITICAL **: 17:17:48.174: g_object_unref: assertion 'G_IS_OBJECT (object)' failed
+/home/mike/e010.sh: строка 38:  8872 Аварийный останов      (образ памяти сброшен на диск) env -i "${envs[@]}" LD_PRELOAD="$pre" epiphany > $e 2>&1
+run 2: steps prefs-1=alive new-window=alive prefs-2=alive esc=alive prefs-again=alive; exit 134 ABORT; p-none-0-warm-151831-2.err
+    (epiphany:8872): GLib-GObject-CRITICAL **: 17:18:56.619: g_object_unref: assertion 'G_IS_OBJECT (object)' failed
+/home/mike/e010.sh: строка 38:  9174 Аварийный останов      (образ памяти сброшен на диск) env -i "${envs[@]}" LD_PRELOAD="$pre" epiphany > $e 2>&1
+run 3: steps prefs-1=alive new-window=alive prefs-2=alive esc=alive prefs-again=alive; exit 134 ABORT; p-none-0-warm-151924-3.err
+    (epiphany:9174): GLib-GObject-CRITICAL **: 17:19:49.200: g_object_unref: assertion 'G_IS_OBJECT (object)' failed
+/home/mike/e010.sh: строка 38:  9385 Аварийный останов      (образ памяти сброшен на диск) env -i "${envs[@]}" LD_PRELOAD="$pre" epiphany > $e 2>&1
+run 4: steps prefs-1=alive new-window=alive prefs-2=alive esc=alive prefs-again=alive; exit 134 ABORT; p-none-0-warm-151950-4.err
+    (epiphany:9385): GLib-GObject-CRITICAL **: 17:20:15.785: g_object_unref: assertion 'G_IS_OBJECT (object)' failed
+== p none T=0 warm: 4 of 4 aborted; new epiphany crash files 1
+== p session T=0 warm at 2026-11-29T15:20:17Z; LD_PRELOAD='/usr/$LIB/libunity-gtk4-menu.so.0:/usr/$LIB/libgtk-nocsd.so.0'; ask-for-default false; http handler: standin-browser.desktop
+run 1: steps prefs-1=alive new-window=alive prefs-2=alive esc=alive prefs-again=alive; exit 143; p-session-0-warm-152017-1.err
+run 2: steps prefs-1=alive new-window=alive prefs-2=alive esc=alive prefs-again=alive; exit 143; p-session-0-warm-152043-2.err
+run 3: steps prefs-1=alive new-window=alive prefs-2=alive esc=alive prefs-again=alive; exit 143; p-session-0-warm-152108-3.err
+run 4: steps prefs-1=alive new-window=alive prefs-2=alive esc=alive prefs-again=alive; exit 143; p-session-0-warm-152134-4.err
+== p session T=0 warm: 0 of 4 aborted; new epiphany crash files 0
+== q none T=3 cold at 2026-11-29T15:21:59Z; LD_PRELOAD=''; ask-for-default true; http handler: standin-browser.desktop
+run 1: windows 0, question windows 0; exit 143; q-none-3-cold-152203-1.err
+run 2: windows 0, question windows 0; exit 143; q-none-3-cold-152217-2.err
+run 3: windows 0, question windows 0; exit 143; q-none-3-cold-152233-3.err
+== q none T=3 cold: 0 of 3 aborted; new epiphany crash files 0
+== q session T=3 cold at 2026-11-29T15:22:47Z; LD_PRELOAD='/usr/$LIB/libunity-gtk4-menu.so.0:/usr/$LIB/libgtk-nocsd.so.0'; ask-for-default true; http handler: standin-browser.desktop
+run 1: windows 0, question windows 0; exit 143; q-session-3-cold-152256-1.err
+run 2: windows 0, question windows 0; exit 143; q-session-3-cold-152310-2.err
+run 3: windows 0, question windows 0; exit 143; q-session-3-cold-152324-3.err
+== q session T=3 cold: 0 of 3 aborted; new epiphany crash files 0
+== q none T=8 cold at 2026-11-29T15:23:31Z; LD_PRELOAD=''; ask-for-default true; http handler: standin-browser.desktop
+run 1: windows 0, question windows 0; exit 143; q-none-8-cold-152338-1.err
+run 2: windows 0, question windows 0; exit 143; q-none-8-cold-152354-2.err
+run 3: windows 0, question windows 0; exit 143; q-none-8-cold-152407-3.err
+== q none T=8 cold: 0 of 3 aborted; new epiphany crash files 0
+== q session T=8 cold at 2026-11-29T15:24:18Z; LD_PRELOAD='/usr/$LIB/libunity-gtk4-menu.so.0:/usr/$LIB/libgtk-nocsd.so.0'; ask-for-default true; http handler: standin-browser.desktop
+run 1: windows 0, question windows 0; exit 143; q-session-8-cold-152422-1.err
+run 2: windows 0, question windows 0; exit 143; q-session-8-cold-152436-2.err
+run 3: windows 0, question windows 0; exit 143; q-session-8-cold-152448-3.err
+== q session T=8 cold: 0 of 3 aborted; new epiphany crash files 0
+== q none T=15 cold at 2026-11-29T15:24:58Z; LD_PRELOAD=''; ask-for-default true; http handler: standin-browser.desktop
+run 1: windows 0, question windows 0; exit 143; q-none-15-cold-152502-1.err
+run 2: windows 0, question windows 0; exit 143; q-none-15-cold-152528-2.err
+run 3: windows 0, question windows 0; exit 143; q-none-15-cold-152551-3.err
+== q none T=15 cold: 0 of 3 aborted; new epiphany crash files 0
+== q session T=15 cold at 2026-11-29T15:26:12Z; LD_PRELOAD='/usr/$LIB/libunity-gtk4-menu.so.0:/usr/$LIB/libgtk-nocsd.so.0'; ask-for-default true; http handler: standin-browser.desktop
+run 1: windows 0, question windows 0; exit 143; q-session-15-cold-152614-1.err
+run 2: windows 0, question windows 0; exit 143; q-session-15-cold-152637-2.err
+run 3: windows 0, question windows 0; exit 143; q-session-15-cold-152700-3.err
+== q session T=15 cold: 0 of 3 aborted; new epiphany crash files 0

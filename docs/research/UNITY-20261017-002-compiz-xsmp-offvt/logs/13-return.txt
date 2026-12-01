@@ -1,0 +1,157 @@
+== away at 2026-11-29T15:17:55Z, boot 2026-11-29 17:15:45; compiz 2820; LIBGL_ALWAYS_SOFTWARE=
+  GL: OpenGL renderer string: SVGA3D; build: RELEASE; LLVM;
+  compiz maps: libgallium-26.0.8-1ubuntu0.3.so
+  bpftrace: Attached 7 probes
+  bpftrace (Xorg 1189): Attached 6 probes
+  compiz's X client: _NET_SUPPORTING_WM_CHECK(WINDOW): window id # 0x2a00005
+  [137.85 s since boot] active; session active: yes; compiz main syscall: 271 0x7 0x7ffe357002e0
+    Xorg 1189 (:0 vt vt7): state S, wchan 0, syscall 232, ticks 494
+    xdpyinfo on :0 within 3 s: answered
+  [148.38 s since boot] switched to the greeter; session active: yes; compiz main syscall: 7 0x1 0xffffffffffffffff
+    Xorg 1189 (:0 vt vt7): state R, wchan 0, syscall running, ticks 500
+    Xorg 4309 (:1 vt vt8): state R, wchan 0, syscall running, ticks 15
+    xdpyinfo on :0 within 3 s: answered
+  [158.98 s since boot] away +10 s; session active: no; compiz main syscall: 7 0x1 0xffffffffffffffff
+    Xorg 1189 (:0 vt vt7): state S, wchan 0, syscall 232, ticks 502
+    Xorg 4309 (:1 vt vt8): state S, wchan 0, syscall 232, ticks 110
+    xdpyinfo on :0 within 3 s: answered
+  [169.31 s since boot] away +20 s; session active: no; compiz main syscall: 7 0x1 0xffffffffffffffff
+    Xorg 1189 (:0 vt vt7): state S, wchan 0, syscall 232, ticks 503
+    Xorg 4309 (:1 vt vt8): state S, wchan 0, syscall 232, ticks 114
+    xdpyinfo on :0 within 3 s: answered
+  [179.61 s since boot] away +30 s; session active: no; compiz main syscall: 7 0x1 0xffffffffffffffff
+    Xorg 1189 (:0 vt vt7): state S, wchan 0, syscall 232, ticks 508
+    Xorg 4309 (:1 vt vt8): state S, wchan 0, syscall 232, ticks 114
+    xdpyinfo on :0 within 3 s: answered
+  [189.93 s since boot] away +40 s; session active: no; compiz main syscall: 7 0x1 0xffffffffffffffff
+    Xorg 1189 (:0 vt vt7): state S, wchan 0, syscall 232, ticks 509
+    Xorg 4309 (:1 vt vt8): state S, wchan 0, syscall 232, ticks 114
+    xdpyinfo on :0 within 3 s: answered
+  [200.18 s since boot] away +50 s; session active: no; compiz main syscall: 7 0x1 0xffffffffffffffff
+    Xorg 1189 (:0 vt vt7): state S, wchan 0, syscall 232, ticks 509
+    Xorg 4309 (:1 vt vt8): state S, wchan 0, syscall 232, ticks 117
+    xdpyinfo on :0 within 3 s: answered
+  [210.48 s since boot] away +60 s; session active: no; compiz main syscall: 7 0x1 0xffffffffffffffff
+    Xorg 1189 (:0 vt vt7): state S, wchan 0, syscall 232, ticks 510
+    Xorg 4309 (:1 vt vt8): state S, wchan 0, syscall 232, ticks 117
+    xdpyinfo on :0 within 3 s: answered
+  [213.80 s since boot] session activated (loginctl activate); session active: yes; compiz main syscall: 257 0x5604a0552d00 0x80000
+    Xorg 1189 (:0 vt vt7): state S, wchan 0, syscall 232, ticks 701
+    Xorg 4309 (:1 vt vt8): state S, wchan 0, syscall 232, ticks 118
+    xdpyinfo on :0 within 3 s: answered
+  [234.18 s since boot] back +20 s; session active: yes; compiz main syscall: 271 0x7 0x7ffe357002e0
+    Xorg 1189 (:0 vt vt7): state S, wchan 0, syscall 232, ticks 724
+    Xorg 4309 (:1 vt vt8): state S, wchan 0, syscall 232, ticks 118
+    xdpyinfo on :0 within 3 s: answered
+-- probe log
+  	7f029330a257 0x7f029330a257 ([unknown])
+  	7f029330a5f7 g_main_loop_run+311 (/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8800.0)
+  	5604663bf599 0x5604663bf599 ([unknown])
+  	7f029342a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+  	7f029342a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+  	5604663bf605 0x5604663bf605 ([unknown])
+  @n[2]: 18
+  196401056676 tick pending=1 kind=2
+  @st: 
+  	7f029328c3a0 xcb_wait_for_reply64+0 (/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0)
+  	7f0293b23125 XSync+85 (/usr/lib/x86_64-linux-gnu/libX11.so.6.4.0)
+  	7f02908dd9ca CompositeScreen::handlePaintTimeout()+906 (/usr/lib/x86_64-linux-gnu/compiz/libcomposite.so)
+  	7f0293d616d7 CompTimeoutSource::callback()+167 (/usr/lib/x86_64-linux-gnu/libcompiz_core.so.0.9.14.2)
+  	7f0293d61111 CompTimeoutSource::dispatch(sigc::slot_base*)+33 (/usr/lib/x86_64-linux-gnu/libcompiz_core.so.0.9.14.2)
+  	7f02937d0aeb Glib::Source::dispatch_vfunc(_GSource*, int (*)(void*), void*)+43 (/usr/lib/x86_64-linux-gnu/libglibmm-2.4.so.1.3.0)
+  	7f0293308c1b 0x7f0293308c1b ([unknown])
+  	7f029330a257 0x7f029330a257 ([unknown])
+  	7f029330a5f7 g_main_loop_run+311 (/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8800.0)
+  	5604663bf599 0x5604663bf599 ([unknown])
+  	7f029342a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+  	7f029342a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+  	5604663bf605 0x5604663bf605 ([unknown])
+  @n[2]: 18
+  201435615087 tick pending=1 kind=2
+  @st: 
+  	7f029328c3a0 xcb_wait_for_reply64+0 (/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0)
+  	7f0293b23125 XSync+85 (/usr/lib/x86_64-linux-gnu/libX11.so.6.4.0)
+  	7f02908dd9ca CompositeScreen::handlePaintTimeout()+906 (/usr/lib/x86_64-linux-gnu/compiz/libcomposite.so)
+  	7f0293d616d7 CompTimeoutSource::callback()+167 (/usr/lib/x86_64-linux-gnu/libcompiz_core.so.0.9.14.2)
+  	7f0293d61111 CompTimeoutSource::dispatch(sigc::slot_base*)+33 (/usr/lib/x86_64-linux-gnu/libcompiz_core.so.0.9.14.2)
+  	7f02937d0aeb Glib::Source::dispatch_vfunc(_GSource*, int (*)(void*), void*)+43 (/usr/lib/x86_64-linux-gnu/libglibmm-2.4.so.1.3.0)
+  	7f0293308c1b 0x7f0293308c1b ([unknown])
+  	7f029330a257 0x7f029330a257 ([unknown])
+  	7f029330a5f7 g_main_loop_run+311 (/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8800.0)
+  	5604663bf599 0x5604663bf599 ([unknown])
+  	7f029342a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+  	7f029342a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+  	5604663bf605 0x5604663bf605 ([unknown])
+  @n[2]: 18
+  206400359425 tick pending=1 kind=2
+  @st: 
+  	7f029328c3a0 xcb_wait_for_reply64+0 (/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0)
+  	7f0293b23125 XSync+85 (/usr/lib/x86_64-linux-gnu/libX11.so.6.4.0)
+  	7f02908dd9ca CompositeScreen::handlePaintTimeout()+906 (/usr/lib/x86_64-linux-gnu/compiz/libcomposite.so)
+  	7f0293d616d7 CompTimeoutSource::callback()+167 (/usr/lib/x86_64-linux-gnu/libcompiz_core.so.0.9.14.2)
+  	7f0293d61111 CompTimeoutSource::dispatch(sigc::slot_base*)+33 (/usr/lib/x86_64-linux-gnu/libcompiz_core.so.0.9.14.2)
+  	7f02937d0aeb Glib::Source::dispatch_vfunc(_GSource*, int (*)(void*), void*)+43 (/usr/lib/x86_64-linux-gnu/libglibmm-2.4.so.1.3.0)
+  	7f0293308c1b 0x7f0293308c1b ([unknown])
+  	7f029330a257 0x7f029330a257 ([unknown])
+  	7f029330a5f7 g_main_loop_run+311 (/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8800.0)
+  	5604663bf599 0x5604663bf599 ([unknown])
+  	7f029342a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+  	7f029342a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+  	5604663bf605 0x5604663bf605 ([unknown])
+  @n[2]: 18
+  211390749966 tick pending=1 kind=2
+  @st: 
+  	7f029328c3a0 xcb_wait_for_reply64+0 (/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0)
+  	7f0293b23125 XSync+85 (/usr/lib/x86_64-linux-gnu/libX11.so.6.4.0)
+  	7f02908dd9ca CompositeScreen::handlePaintTimeout()+906 (/usr/lib/x86_64-linux-gnu/compiz/libcomposite.so)
+  	7f0293d616d7 CompTimeoutSource::callback()+167 (/usr/lib/x86_64-linux-gnu/libcompiz_core.so.0.9.14.2)
+  	7f0293d61111 CompTimeoutSource::dispatch(sigc::slot_base*)+33 (/usr/lib/x86_64-linux-gnu/libcompiz_core.so.0.9.14.2)
+  	7f02937d0aeb Glib::Source::dispatch_vfunc(_GSource*, int (*)(void*), void*)+43 (/usr/lib/x86_64-linux-gnu/libglibmm-2.4.so.1.3.0)
+  	7f0293308c1b 0x7f0293308c1b ([unknown])
+  	7f029330a257 0x7f029330a257 ([unknown])
+  	7f029330a5f7 g_main_loop_run+311 (/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8800.0)
+  	5604663bf599 0x5604663bf599 ([unknown])
+  	7f029342a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+  	7f029342a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+  	5604663bf605 0x5604663bf605 ([unknown])
+  @n[2]: 18
+  211510969293 LONG kind 2 62819 ms
+  216461312432 tick pending=0 kind=2
+  @n[2]: 3191
+  221402993623 tick pending=0 kind=2
+  @n[2]: 3199
+  226420224687 tick pending=0 kind=2
+  @n[2]: 3207
+  231427983916 tick pending=0 kind=2
+  @n[2]: 3215
+-- Xorg probe log
+  Attached 6 probes
+  148398729215 VTLeave
+  148480766097 uprobe:/usr/lib/xorg/Xorg:IgnoreClient client 648976624
+  	5ded23c18ea0 IgnoreClient+0 (/usr/lib/xorg/Xorg)
+  	71e6ad36400b 0x71e6ad36400b ([unknown])
+  	5ded23ad3865 xf86VTLeave+261 (/usr/lib/xorg/Xorg)
+  	5ded23a9548d WakeupHandler+205 (/usr/lib/xorg/Xorg)
+  	5ded23c145d8 WaitForSomething+424 (/usr/lib/xorg/Xorg)
+  	5ded23a9008a 0x5ded23a9008a ([unknown])
+  	5ded23a947d3 0x5ded23a947d3 ([unknown])
+  	71e6ad62a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+  	71e6ad62a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+  	5ded23a7c005 _start+37 (/usr/lib/xorg/Xorg)
+  148480867373 uprobe:/usr/lib/xorg/Xorg:IgnoreClient client 650679904
+  	5ded23c18ea0 IgnoreClient+0 (/usr/lib/xorg/Xorg)
+  	71e6ad36400b 0x71e6ad36400b ([unknown])
+  	5ded23ad3865 xf86VTLeave+261 (/usr/lib/xorg/Xorg)
+  	5ded23a9548d WakeupHandler+205 (/usr/lib/xorg/Xorg)
+  	5ded23c145d8 WaitForSomething+424 (/usr/lib/xorg/Xorg)
+  	5ded23a9008a 0x5ded23a9008a ([unknown])
+  	5ded23a947d3 0x5ded23a947d3 ([unknown])
+  	71e6ad62a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+  	71e6ad62a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+  	5ded23a7c005 _start+37 (/usr/lib/xorg/Xorg)
+  211112703461 VTEnter
+  211386007394 uprobe:/usr/lib/xorg/Xorg:AttendClient client 648976624
+  211386659202 uprobe:/usr/lib/xorg/Xorg:AttendClient client 650679904
+[    53.169] (II) AIGLX: Loaded and initialized vmwgfx
+[   148.480] (II) AIGLX: Suspending AIGLX clients for VT switch
+[   211.111] (II) AIGLX: Resuming AIGLX clients after VT switch
