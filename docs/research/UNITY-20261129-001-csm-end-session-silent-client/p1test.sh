@@ -1,0 +1,143 @@
+#!/bin/bash
+# p1test.sh STEP - UNITY-20261129-001 part 1 (cinnamon-session +unity9) on target2, as mike over ssh. Ordinary use
+# only: requests on the user's bus, SIGTERM to the session manager, loginctl, and ordinary XSMP/D-Bus clients
+# (xsmp-slow, xsmp-late-end, inhibit-hold.py). Files in ~/p1: unity-distro.asc/.sources, the +unity9 debs,
+# xsmp-slow.c, xsmp-late-end.c, inhibit-hold.py. Each test step ends the session; run one per cold boot.
+#   setup                live archive, full-upgrade, then dpkg -i of the +unity9 debs; build the clients
+#   p1                   switched away, Logout(1): time to the end (+unity8: about 62 s)
+#   p2                   xsmp-slow 35 45 (answers after the grace), switched away, Logout(1)
+#   p3                   app inhibitor, switched away, Logout(1); return 40 s later (after the grace, before the drop)
+#   p4                   lockdown disable-log-out=true, SIGTERM to the main process only in RUNNING
+#   p5                   app inhibitor, switched away, Logout(1); SIGTERM to main 10 s into the grace
+#   p6                   the same, `loginctl terminate-session` 10 s into the grace
+#   p7                   foreground: xsmp-late-end late 25 + app inhibitor; Logout(1) (Unity's dialog); SIGTERM to
+#                        main; then the dialog interface's IgnoreInhibitors, Cancel, Restart
+#   p8                   foreground: xsmp-late-end late 25 + xsmp-late-end interact 1; Logout(1); SIGTERM to main;
+#                        then SIGUSR1 to the interacting client (InteractDone(cancel=True))
+#   p9                   foreground: xsmp-late-end late 25; Logout(1); SIGTERM to main, then terminate-session
+#   p10                  foreground: xsmp-late-end late 20; Logout(1); SIGTERM to main 3 s into END_SESSION
+#   p13                  switched away, no request; SIGTERM to main in RUNNING (compiz silent, X stays)
+set -u
+P=~/p1
+BIN=/usr/lib/x86_64-linux-gnu/cinnamon-session/cinnamon-session-binary
+wait_apt() { for i in $(seq 120); do sudo fuser /var/lib/dpkg/lock-frontend /var/lib/dpkg/lock > /dev/null 2>&1 || return 0; sleep 5; done; }
+cs_pid() { for p in $(pgrep -x -u "$(id -u)" cinnamon-sessio); do tr '\0' ' ' < /proc/$p/cmdline | grep -q -- '--session=unity' && { echo $p; return; }; done; }
+session_env() {
+  local cp; cp=$(pgrep -x compiz | head -1)
+  export $(tr '\0' '\n' < /proc/$cp/environ | grep -E '^(DISPLAY|XAUTHORITY|DBUS_SESSION_BUS_ADDRESS|XDG_RUNTIME_DIR|SESSION_MANAGER)=')
+  export XDG_SEAT_PATH=/org/freedesktop/DisplayManager/Seat0
+}
+up() { cut -d' ' -f1 /proc/uptime; }
+mark() { echo "  [$(up) s] $1"; }
+alive() { kill -0 $CS 2>/dev/null; }
+sm_state() {
+  if alive; then echo "alive; name owner $(gdbus call --session -d org.freedesktop.DBus -o /org/freedesktop/DBus -m org.freedesktop.DBus.GetNameOwner org.gnome.SessionManager 2>&1 | tr -d '(),'"'"' '); IsSessionRunning $(gdbus call --session -d org.gnome.SessionManager -o /org/gnome/SessionManager -m org.gnome.SessionManager.IsSessionRunning 2>&1)"; else echo "gone"; fi
+}
+main_term() {
+  local mp; mp=$(systemctl --user show -p MainPID --value unity-session.service)
+  echo "  unity-session.service MainPID $mp, session manager $CS: $([ "$mp" = "$CS" ] && echo same || echo DIFFERENT)"
+  systemctl --user kill --kill-whom=main -s TERM unity-session.service
+  mark "SIGTERM to main"
+}
+away() { dm-tool switch-to-greeter; sleep 5; mark "switched away; session active $(loginctl show-session $SID -p Active --value)"; }
+logout1() { gdbus call --session -d org.gnome.SessionManager -o /org/gnome/SessionManager -m org.gnome.SessionManager.Logout 1 > /dev/null 2>&1; mark "Logout(1)"; T0=$(up); }
+wait_end() {   # $1 max s
+  for i in $(seq $(($1 * 4))); do alive || break; sleep 0.25; done
+  mark "session manager $(alive && echo STILL ALIVE || echo gone) ($(awk -v a=$(up) -v b=$T0 'BEGIN{printf "%.1f", a-b}') s after the reference point)"
+}
+journal() {
+  echo "-- journal (session manager, since the start of the step)"
+  journalctl -b --no-pager -q -o short-monotonic --since "@$START" | grep -E "cinnamon-session|csm|logind|systemd-logind|PowerOff|Reboot" | grep -v -E "sudo\[|pam_unix|PyGIDepr|unix_signal_add" | sed 's/^/  /' | tail -30
+}
+dlg() { gdbus call --session -d org.gnome.SessionManager -o /org/gnome/SessionManager -m org.cinnamon.SessionManager.EndSessionDialog.$1 2>&1 | sed "s/^/  dialog.$1: /"; }
+start() {
+  session_env; CS=$(cs_pid); SID=$(loginctl show-user "$USER" -p Display --value); START=$(date +%s); T0=$(up)
+  echo "== $1 at $(date -u +%FT%TZ), boot $(uptime -s); $(dpkg-query -W -f='${Version}' cinnamon-session); session manager $CS; session $SID"
+}
+case $1 in
+setup)
+  echo "== setup at $(date -u +%FT%TZ), boot $(uptime -s)"; ls -d ~/.dirty 2>&1 | sed 's/^/  /'; touch ~/.dirty
+  sudo install -m644 $P/unity-distro.asc /etc/apt/keyrings/unity-distro.asc
+  sudo install -m644 $P/unity-distro.sources /etc/apt/sources.list.d/unity-distro.sources
+  wait_apt; sudo apt-get update -q > /tmp/upd.log 2>&1; echo "  update rc=$?"
+  grep -hE "^Date" /var/lib/apt/lists/192.168.56.10*_InRelease | sed 's/^/  /'
+  wait_apt; sudo DEBIAN_FRONTEND=noninteractive apt-get full-upgrade -y -q > /tmp/fu.log 2>&1; echo "  full-upgrade rc=$?"
+  wait_apt; sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q libsm-dev gcc > /tmp/inst.log 2>&1; echo "  install rc=$?"
+  sha256sum $P/*.deb | cut -c1-16,65- | sed 's/^/  /'
+  wait_apt; sudo dpkg -i $P/cinnamon-session_*.deb $P/cinnamon-session-common_*.deb > /tmp/dpkg.log 2>&1; echo "  dpkg -i rc=$?"
+  dpkg-query -W cinnamon-session cinnamon-session-common unity compiz-core unity-settings-daemon | sed 's/^/  /'
+  dpkg -V cinnamon-session cinnamon-session-common; echo "  dpkg -V rc=$?"
+  for c in xsmp-slow xsmp-late-end; do gcc -O2 -Wall -o $P/$c $P/$c.c $(pkg-config --cflags --libs sm ice) 2>&1 | sed "s/^/  cc $c: /"; done
+  ls $P | sed 's/^/  /' | xargs
+  ;;
+p1)
+  start p1; away; logout1; wait_end 90; journal ;;
+p2)
+  start p2
+  nohup $P/xsmp-slow 35 45 > /tmp/p2-slow.txt 2>&1 < /dev/null &
+  sleep 2; away; logout1; wait_end 90
+  echo "-- xsmp-slow"; sed 's/^/  /' /tmp/p2-slow.txt; journal ;;
+p3)
+  start p3
+  nohup /usr/bin/python3 $P/inhibit-hold.py 900 > /tmp/p3-ih.txt 2>&1 < /dev/null &
+  sleep 3; away; logout1
+  sleep 40; mark "40 s after Logout(1): $(sm_state)"
+  sudo loginctl activate "$SID"; sleep 2; sudo loginctl unlock-session "$SID"; mark "returned (activate, unlock)"
+  sleep 8; mark "8 s after the return: $(sm_state)"
+  echo "  (a screenshot is taken from builder now; then confirm in Unity's dialog with the keyboard and run 'p1test.sh after')"
+  ;;
+after)
+  start after; mark "$(sm_state)"; journal ;;
+p4)
+  start p4
+  gsettings set org.cinnamon.desktop.lockdown disable-log-out true
+  echo "  disable-log-out: $(gsettings get org.cinnamon.desktop.lockdown disable-log-out)"
+  main_term; wait_end 60
+  gsettings reset org.cinnamon.desktop.lockdown disable-log-out
+  journal ;;
+p5)
+  start p5
+  nohup /usr/bin/python3 $P/inhibit-hold.py 900 > /tmp/p5-ih.txt 2>&1 < /dev/null &
+  sleep 3; away; logout1; sleep 10; T0=$(up); main_term; wait_end 60; journal ;;
+p6)
+  start p6
+  nohup /usr/bin/python3 $P/inhibit-hold.py 900 > /tmp/p6-ih.txt 2>&1 < /dev/null &
+  sleep 3; away; logout1; sleep 10; T0=$(up)
+  sudo loginctl terminate-session "$SID"; mark "loginctl terminate-session $SID"
+  wait_end 60; journal ;;
+p7)
+  start p7
+  nohup $P/xsmp-late-end late 25 > /tmp/p7-late.txt 2>&1 < /dev/null &
+  nohup /usr/bin/python3 $P/inhibit-hold.py 900 > /tmp/p7-ih.txt 2>&1 < /dev/null &
+  sleep 3; logout1; sleep 4; mark "Unity's dialog should be up: $(sm_state)"
+  main_term; sleep 2; mark "after SIGTERM: $(sm_state)"
+  dlg IgnoreInhibitors; mark "$(sm_state)"
+  dlg Cancel; mark "$(sm_state)"
+  dlg Restart; mark "$(sm_state)"
+  wait_end 60
+  echo "-- xsmp-late-end"; sed 's/^/  /' /tmp/p7-late.txt; journal ;;
+p8)
+  start p8
+  nohup $P/xsmp-late-end late 25 > /tmp/p8-late.txt 2>&1 < /dev/null &
+  nohup $P/xsmp-late-end interact 1 > /tmp/p8-int.txt 2>&1 < /dev/null & IP=$!
+  sleep 3; logout1; sleep 4; mark "$(sm_state)"
+  main_term; sleep 2; mark "after SIGTERM: $(sm_state)"
+  kill -USR1 $IP; sleep 2; mark "after InteractDone(cancel=True): $(sm_state)"
+  wait_end 60
+  echo "-- late"; sed 's/^/  /' /tmp/p8-late.txt; echo "-- interact"; sed 's/^/  /' /tmp/p8-int.txt; journal ;;
+p9)
+  start p9
+  nohup $P/xsmp-late-end late 25 > /tmp/p9-late.txt 2>&1 < /dev/null &
+  sleep 3; logout1; sleep 3; main_term; sleep 2; mark "after SIGTERM: $(sm_state)"
+  sudo loginctl terminate-session "$SID"; mark "terminate-session"; sleep 2; mark "$(sm_state)"
+  wait_end 60
+  echo "-- terminate actions in the journal: $(journalctl -b --no-pager -q --since "@$START" | grep -c 'being ended from outside')"
+  echo "-- late"; sed 's/^/  /' /tmp/p9-late.txt; journal ;;
+p10)
+  start p10
+  nohup $P/xsmp-late-end late 20 > /tmp/p10-late.txt 2>&1 < /dev/null &
+  sleep 3; logout1; sleep 3; mark "in END_SESSION? $(sm_state)"; T0=$(up); main_term; wait_end 60
+  echo "-- late"; sed 's/^/  /' /tmp/p10-late.txt; journal ;;
+p13)
+  start p13; away; sleep 5; T0=$(up); main_term; wait_end 60; journal ;;
+esac
