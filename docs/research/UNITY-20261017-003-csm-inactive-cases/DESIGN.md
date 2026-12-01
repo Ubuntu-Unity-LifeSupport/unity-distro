@@ -1,6 +1,6 @@
 # UNITY-20261017-003 + UNITY-20261129-001: end-session requests in an inactive session (cinnamon-session +unity9)
 
-Agent B. **Round 3**, 2026-12-01, for the Design Challenger. Round 1 was REVISE (dc-round1.md), round 2 was REVISE (dc-round2.md); the table at the end maps round 2's findings to their answers. No code yet. C approved bundling both tasks into one design and one +unity9 build. Line numbers refer to the patched 6.4.2-1+unity8 tree.
+Agent B. **Round 3**, 2026-12-01: REVISE (dc-round3.md). **Since then, C split the work:** EA and the forced end (patches 3 and 4 below) moved to part 1, cinnamon-session +unity9 under UNITY-20261129-001 (`../UNITY-20261129-001-csm-end-session-silent-client/DESIGN.md`). This design is now part 2 (+unity10): 1A, 2B, the strict logind gate, settled presence, the shell_dialog_open rule and requester logging. DC round 3's findings 1-2 and its notes are open for it, and its finding 3 is answered in part 1. The rest of the text is round 3 as reviewed. Round 1 was REVISE (dc-round1.md), round 2 was REVISE (dc-round2.md); the table at the end maps round 2's findings to their answers. No code yet. C approved bundling both tasks into one design and one +unity9 build. Line numbers refer to the patched 6.4.2-1+unity8 tree.
 
 ## Facts
 

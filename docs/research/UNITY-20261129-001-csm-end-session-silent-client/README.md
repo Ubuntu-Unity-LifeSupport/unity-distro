@@ -10,7 +10,8 @@ title: cinnamon-session - in an inactive session, skip in END_SESSION (or give a
   already failed the query phase
 package: cinnamon-session 6.4.2-1+unity8 (live)
 target_series: resolute
-status: design round 1 with UNITY-20261017-003
+status: part 1 of the shared design (C's split, 2026-12-01): EA plus the forced end in the query phase,
+  cinnamon-session +unity9; DESIGN.md (round 4) to the DC
 ```
 
 ## Facts (from UNITY-20261017-002 and UNITY-20261013-009)
@@ -29,3 +30,14 @@ status: design round 1 with UNITY-20261017-003
 The clients the inactive grace drops are remembered. END_SESSION still sends them their SaveYourself, but does not wait for them. A switched-away Logout(1) would take about 32 s instead of about 62 s.
 
 An ordinary slow client answers in the query phase, so it is not on that list. -014 round 2's `xsmp-slow.c` test must still pass.
+
+## Split (C, 2026-12-01)
+
+**Part 1, this task, +unity9** (DESIGN.md here):
+- EA;
+- SIGTERM and SessionRemoved → FORCE + LOGOUT in any phase, with a latch;
+- the lockdown bypass;
+- the `session-removed` signal.
+
+**Part 2, UNITY-20261017-003, +unity10:** 1A, 2B, the strict logind gate, settled presence, the `shell_dialog_open`
+rule and requester logging. It builds on part 1. The DC's round 1-3 findings for it are in that card.

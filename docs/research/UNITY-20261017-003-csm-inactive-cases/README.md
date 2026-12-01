@@ -10,7 +10,9 @@ title: cinnamon-session - inactive-session end-session cases left after +unity8 
 package: cinnamon-session 6.4.2-1+unity8 (live)
 target_series: resolute
 status: reproduced (2026-11-29); existing fix NOT_FIXED upstream; design rounds 1 and 2 REVISE (dc-round1.md,
-  dc-round2.md); finding 3 re-measured (logs/20); round 3 (2B, decided by C 2026-12-01) to the DC
+  dc-round2.md); finding 3 re-measured (logs/20); round 3 REVISE (dc-round3.md);
+  split by C 2026-12-01: part 1 (EA + forced end, +unity9) under UNITY-20261129-001, this task keeps part 2 (+unity10).
+  The Unity pending_action_ reset is UNITY-20261201-006, the return notification UNITY-20261201-004
 architectural_task: true
 ```
 
@@ -142,6 +144,6 @@ Results:
 - `b003.sh` (setup, shutdown, reboot, refuse, inhibit; MODE away|fg); `b003r2.sh` (round-2 measurements, not run yet)
 - `xsmp-refuse.c`, `dbus-refuse.py`, `inhibit-hold.py`
 - `upstream-sweep.md`
-- `dc-round1.md`, `dc-round2.md`
+- `dc-round1.md`, `dc-round2.md`, `dc-round3.md`
 - `b003r3.sh` (finding-3 re-measurement, root timer)
 - logs/01-21
