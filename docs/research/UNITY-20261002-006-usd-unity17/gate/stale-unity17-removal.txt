@@ -1,0 +1,31 @@
+== 2026-12-01T17:15:35Z check of /srv/aptly/public before removing the stale +unity17 from the local repo
+-- dists files mentioning unity-settings-daemon +unity17:
+(end)
+-- pool files with +unity17:
+(end)
+-- served u-s-d versions in Packages:
+served unity-settings-daemon versions: 15.04.1+21.10.20220802-0ubuntu7+unity1, 15.04.1+21.10.20220802-0ubuntu7+unity10, 15.04.1+21.10.20220802-0ubuntu7+unity11, 15.04.1+21.10.20220802-0ubuntu7+unity12, 15.04.1+21.10.20220802-0ubuntu7+unity13, 15.04.1+21.10.20220802-0ubuntu7+unity14, 15.04.1+21.10.20220802-0ubuntu7+unity15, 15.04.1+21.10.20220802-0ubuntu7+unity16, 15.04.1+21.10.20220802-0ubuntu7+unity2, 15.04.1+21.10.20220802-0ubuntu7+unity3, 15.04.1+21.10.20220802-0ubuntu7+unity4, 15.04.1+21.10.20220802-0ubuntu7+unity5, 15.04.1+21.10.20220802-0ubuntu7+unity7, 15.04.1+21.10.20220802-0ubuntu7+unity9
+== 2026-12-01T17:19:22Z aptly snapshot drop unity-resolute-20261002-006
+Snapshot `unity-resolute-20261002-006` has been dropped.
+== 2026-12-01T17:19:24Z aptly repo remove -dry-run unity-resolute 'Version (= 15.04.1+21.10.20220802-0ubuntu7+unity17)'
+Loading packages...
+[-] unity-settings-daemon-dev_15.04.1+21.10.20220802-0ubuntu7+unity17_amd64 removed
+[-] unity-settings-daemon_15.04.1+21.10.20220802-0ubuntu7+unity17_source removed
+[-] libunity-settings-daemon-dev_15.04.1+21.10.20220802-0ubuntu7+unity17_amd64 removed
+[-] unity-settings-daemon_15.04.1+21.10.20220802-0ubuntu7+unity17_amd64 removed
+[-] unity-settings-daemon-schemas_15.04.1+21.10.20220802-0ubuntu7+unity17_all removed
+[-] libunity-settings-daemon1-dbgsym_15.04.1+21.10.20220802-0ubuntu7+unity17_amd64 removed
+[-] libunity-settings-daemon1_15.04.1+21.10.20220802-0ubuntu7+unity17_amd64 removed
+[-] unity-settings-daemon-dbgsym_15.04.1+21.10.20220802-0ubuntu7+unity17_amd64 removed
+
+Changes not saved, as dry run has been requested.
+== 2026-12-01T17:19:31Z aptly repo remove unity-resolute 'Version (= 15.04.1+21.10.20220802-0ubuntu7+unity17)'
+Loading packages...
+[-] unity-settings-daemon-schemas_15.04.1+21.10.20220802-0ubuntu7+unity17_all removed
+[-] libunity-settings-daemon1-dbgsym_15.04.1+21.10.20220802-0ubuntu7+unity17_amd64 removed
+[-] unity-settings-daemon_15.04.1+21.10.20220802-0ubuntu7+unity17_source removed
+[-] libunity-settings-daemon-dev_15.04.1+21.10.20220802-0ubuntu7+unity17_amd64 removed
+[-] unity-settings-daemon_15.04.1+21.10.20220802-0ubuntu7+unity17_amd64 removed
+[-] unity-settings-daemon-dbgsym_15.04.1+21.10.20220802-0ubuntu7+unity17_amd64 removed
+[-] libunity-settings-daemon1_15.04.1+21.10.20220802-0ubuntu7+unity17_amd64 removed
+[-] unity-settings-daemon-dev_15.04.1+21.10.20220802-0ubuntu7+unity17_amd64 removed

@@ -1,0 +1,65 @@
+UNITY-20261002-006: target test of unity-settings-daemon 15.04.1+21.10.20220802-0ubuntu7+unity17 (the gated build, build/,
+source 0a4a8ce)
+
+Times EET on the target. Raw files: target-dev/ (runs 1 and 2, the first build) and target-series2/ (run 3, the gated
+build).
+
+Debs of the gated build installed in run 3 (sha256 as in build/'s manifest; target-series2/03-install-series2.txt):
+  libunity-settings-daemon1_15.04.1+21.10.20220802-0ubuntu7+unity17_amd64.deb   139acc2c8c94853f4135bd7b47424899e91b61b46b1a9f5826a79db4d90bc162
+  unity-settings-daemon_15.04.1+21.10.20220802-0ubuntu7+unity17_amd64.deb       057154808e6f5b8138ac1f55fb5c58914bea945cf5089c74a13f6fba7d21e2fa
+  unity-settings-daemon-schemas_15.04.1+21.10.20220802-0ubuntu7+unity17_all.deb a1c0e4450337769bccee178b750c6fd9dd46eeb40f15fb46d11e76df90641a47
+
+The first build (series-1, source c4d23f4, build-series1-superseded/) differs from the gated build only in
+plugins/housekeeping/gsd-disk-space.c (the two handler disconnects and the notification reference, after run 1 showed
+GLib assertion failures on each housekeeping stop) and its changelog text. Runs 1 and 2 used series-1; their results for
+the other plugins carry over, and housekeeping, locking, screensaver-proxy and xrandr were run again on the gated build
+(run 3).
+
+Run 1, 2026-11-29, series-1 (target-dev/01-install.txt): target-desktop restored from Published-stack-2026-10-08 and
+full-upgraded from the live repository, cold boot 20:39 (boot 4377a688).
+- t0-boot.txt: no u-s-d warning at boot; light-locker owns both ScreenSaver names; the XRANDR and Housekeeping objects
+  are present.
+- u17-t1-loginctl-lock/: loginctl lock-session: LightDM LockSession, one SetLockedHint, greeter on VT 8.
+- u17-t2-idle20/: idle-delay 20: Unity SetActive, LockRequested, Lock.
+- t3-*: screensaver-proxy off: u-s-d leaves the org.freedesktop.ScreenSaver queue; on: rejoins (t3-queue.txt).
+- t4-*, t4-journal.txt: power plugin off, suspend 20:43:54.357 to 20:44:03.990 (kernel PM entry/exit): u-s-d keeps its
+  PID 2203, no crash file, no u-s-d message in that window but the EDID line at 20:44:19. (A loginctl unlock-session
+  was used afterwards; the lock state after resume was not recorded.)
+- t5-*: xrandr off: name and object gone; on: back; no "Invalid id" warning. A direct ApplyConfiguration call with no
+  saved configuration showed u-s-d's error dialog ("could not open ~/.config/unity-monitors.xml"); gdbus timed out
+  after 25 s while the dialog was up, so the reply itself was not observed.
+- t6-*: housekeeping with a user ignore-paths, off/on twice: u-s-d kept its PID, no crash, the object stayed
+  registered, but the journal has 80 GLib assertion lines (g_settings_get_value on a non-GSettings, and others) in two
+  bursts right after each stop - the reason for the gated build's housekeeping change.
+- t7-*: a disc (VirtualBox DVD, Ubuntu Unity ISO) inserted in the active session is mounted; inserted while switched
+  to the greeter (Active no) it is not mounted, and still not after the return (Active yes).
+
+Run 2, 2026-12-01 (target-dev/run2-provenance.txt: boots, dpkg.log): cold cycle, full-upgrade (Ubuntu updates only).
+- t7b-unity16.txt, boot bc88110c, published u-s-d +unity16: the same disc check gives the same result: not mounted
+  after the return. check_screen_lock_and_mount() drops volumes added while the session is inactive in both versions;
+  pre-existing (candidate UNITY-20261201-001).
+- 02-install-2.txt, t5b-ucc-apply.txt, boot e63e3a6c, series-1 installed 19:03: xrandr plugin off/on, then Unity
+  Control Center Displays: 1280x800 -> 1024x768 Apply, confirmation dialog, Keep (~/.config/unity-monitors.xml
+  written), then back to 1280x800 Apply with that saved configuration, dialog, Keep; u-s-d keeps its PID 2142; only
+  "unable to get EDID" in the journal (the VM's display has none). (The steps between were driven with xdotool; the
+  1024x768 file contents were not saved.)
+
+Run 3, 2026-12-01, housekeeping baseline on the published +unity16 and the gated build (target-series2/):
+- hk-unity16.txt, hk-unity16-journal.txt (+unity16, boot 1911513a at 19:22): 5 housekeeping off/on cycles and a stop: 96 GLib assertion lines, 16 after
+  each of the 6 stops (g_settings_get_value: assertion 'G_IS_SETTINGS (settings)', g_hash_table_foreach_remove:
+  assertion 'hash_table != NULL', g_variant_* follow-ups). So +unity16 also misbehaves on every stop (the stale
+  settings pointer is read after the clean-up); the first build showed more lines, not a new problem. A disc mount
+  while stopped and the next start: no lines, no "already initialized".
+- hk-series2.txt (gated build, boot 67ebe4ec at 19:34, after a cold cycle): no u-s-d assertion line at boot; 10 housekeeping
+  off/on cycles (hk.sh cycles series2 10; the file does not log N, the 62 s between the steps fit 10 cycles of 6 s)
+  and a stop: 0 assertion lines; a disc inserted while housekeeping was stopped (mounted, then unmounted
+  and ejected) and the next start: 0 lines, no "already initialized"; whole boot: 0 assertion lines, u-s-d PID 2208
+  throughout, no crash file.
+- s2-lock/: loginctl lock-session: LightDM LockSession, one SetLockedHint, greeter on VT 8.
+- t3-ssproxy-*, t5-xrandr-* (run 3 copies): screensaver-proxy and xrandr off/on as in run 1; 0 assertion lines,
+  0 "invalid id" in the boot journal.
+- Low disk space notification (tried on the +unity16 boot only): a 64 MiB vfat image filled to 100 %, loop-mounted at /media/u17low and at
+  /media/mike/u17low, produced no notification within 90 s each (hk-notify-unity16.log), so stopping the plugin with a
+  notification showing was not run; the notification change rests on code review (Design Challenger).
+
+Result: PASS.
