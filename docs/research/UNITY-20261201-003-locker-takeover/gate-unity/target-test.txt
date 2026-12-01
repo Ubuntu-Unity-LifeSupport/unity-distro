@@ -1,0 +1,28 @@
+UNITY-20261201-003 / UNITY-20261201-009: target test of light-locker 1.8.0-3ubuntu4+unity6 (build-ll/, source 669eb69)
+together with unity 7.7.1+26.04.20260306-0ubuntu3+unity15 (build-unity/, source ca2287d6)
+
+Times EET on the target. Raw file: target-test-raw.txt (gate003.sh). Development runs: ../target-dev/ (README Checks).
+
+target-desktop on the published stack, light-locker and unity development builds installed earlier the same day; the
+gated debs installed (sha256 as in build-ll/'s and build-unity/'s manifests):
+  light-locker_1.8.0-3ubuntu4+unity6_amd64.deb                                 f274774e245a72181196e1331d7433203493a383db4151f80f4f1ddcd4f25b3e
+  libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity15_amd64.deb          5652262a6bc5143ce12537b8ab0f3fcc10ba0f99aa659f9e5a2e4b94512982d3
+  unity_7.7.1+26.04.20260306-0ubuntu3+unity15_amd64.deb                        83e8ba707bfc4a3c68ab69e3bb9167f0d94b85895d0b0860ae535b07e80176a3
+  unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity15_all.deb                  6e9c06d71acd9c176136d7626302f1fc6e4aa02123cf5ab2a23deffb8c9d5fda
+  unity-services_7.7.1+26.04.20260306-0ubuntu3+unity15_amd64.deb               e99df038558ef2c4a5b2c1e6a71dd690b034e142e61a1c0d9745d9cd20e6b369
+  unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity15_all.deb                 601619000518efcba5a178a23f7ba5d283ca76e92f9446e3ded36b6c8a355069
+Cold cycle (poweroff, start), boot 2026-12-01 22:52:54, run at 22:57 (uptime 272 s). compiz and light-locker run the
+installed files (compiz's "(deleted)" maps are memfd:xshmfence and SysV shm only).
+
+1. Launch: one light-locker, started by cinnamon-session (unity-session.service), no app-light-locker* systemd unit;
+   light-locker owns org.gnome.ScreenSaver and org.freedesktop.ScreenSaver.
+2. K1: light-locker ended (TERM): compiz owns org.gnome.ScreenSaver; light-locker started again: it owns the name.
+3. loginctl lock-session: light-locker locks, LockedHint yes.
+4. kill -9 of light-locker while locked: compiz owns the name, Unity IsLocked true, LockedHint yes; unlock-session:
+   Unity unlocked, LockedHint no.
+5. Unity's lock up (lock-session with Unity as owner, LockedHint yes); light-locker started: it owns the name, Unity
+   IsLocked true, LockedHint yes, VT 7; Unity's Lock and PromptLock change nothing; unlock-session: LockedHint no.
+6. A second light-locker exits ("GNOME screensaver already running"); the first keeps the name.
+7. No crash file for compiz, unity or light-locker.
+
+Result: PASS.

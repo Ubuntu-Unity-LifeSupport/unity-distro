@@ -144,6 +144,11 @@ tests re-run red and green).
     running", the first keeps the name, the hint is not touched (`t-dup.txt`).
   - Note: `loginctl unlock-session` unlocks the session but leaves LightDM's
     greeter on VT 8 (`vt8-lightdm-greeter-after-unlock-session.png`).
+- **Gated target test** (`gate-ll/target-test.txt`, also `gate-unity/`): the
+  gated light-locker build and the unity build `build-unity/` on the published
+  stack, cold boot: one launcher, K1, kill -9 while locked, takeover while
+  Unity's lock is up, a second light-locker, no crash file. PASS.
+- Target notes:
   - Not valid, kept for the record: in `t-kill9.txt` the first two lines and
     in `t-k1b.txt` light-locker was started from the ssh session and the lock
     was sent to that session.
