@@ -199,3 +199,36 @@ and the XSMP logout request are already refused. With finding 1 fixed, terminate
 1. With the round-4 findings addressed, is the latch complete?
 2. EXIT with a pending logind request: `csm_quit()` on terminate. Agreed?
 3. Is the trade-off in patch A (a client answering only after the grace is not waited for) acceptable as stated?
+
+## Round 5: APPROVE (dc-round5.md), with conditions folded in here before code
+
+- **C1 (round-5 finding 1).** While `terminating`, `_on_query_end_session_timeout` reads `active` even under FORCE.
+  Each client it drops while `terminating && ! active` goes onto `silent_clients`. A RUNNING terminate in a
+  switched-away session therefore does not wait 30 s for compiz in END_SESSION. Test P13: SIGTERM to main in RUNNING
+  while switched away, with X surviving; the session ends without the 30 s wait.
+- **C2 (finding 2).** P7, P8 and P9 keep END_SESSION open with a client that answers late: `xsmp-slow` delaying its
+  END_SESSION answer by about 20 s, and not using X, so that it survives `terminate-session`. Before each step the test
+  checks that `org.gnome.SessionManager` is still owned and that `IsSessionRunning` is false. Afterwards, no
+  "Cancelling the end of session" in the journal.
+- **C3 (finding 3).** P11 runs only if its precondition holds: cinnamon-session alive, "Attempting to restart using
+  systemd" logged with no "Unable to shutdown/restart", and the polkit prompt on screen (screenshot). Otherwise the
+  EXIT row is recorded as untested. Whether the guest reboots is decided by logind and polkit, not by cinnamon-session.
+- **C4 (findings 4, 5).**
+  - In EXIT, terminate calls `csm_quit()` unconditionally. It is idempotent: the LOGOUT type has already called it,
+    and a reboot/shutdown's only pending work is `on_shutdown_prepared`, which calls `csm_quit` too.
+  - A request logind has already accepted (waiting for PrepareForShutdown) still reboots or powers off. The claim is
+    narrowed to: **cinnamon-session itself never asks logind to power off or reboot after a terminate.**
+  - Unity's dialog left on screen after a QUERY terminate is not closed: cinnamon-session has no Close for it,
+    `close_end_session_dialog` covers Cinnamon/Gtk only. After cinnamon-session exits, a click there makes Unity fall
+    back to logind itself. That is Unity's path, recorded with UNITY-20261201-006.
+- **C5 (findings 6, 7, 9).**
+  - `active` is read with `g_object_get (system, "active", …)` as the grace does; there is no `csm_system_is_active`.
+  - The new fields of `ClientEndSessionData` are initialised in `do_phase_end_session_part_2` too.
+  - The latch covers the dialog methods at :2706-2744 plus IgnoreInhibitors, not GetCapabilities.
+  - Before RUNNING, the phase is set to EXIT before `csm_quit()`, as `on_name_lost` does.
+  - The silent list's purpose in a held QUERY is corrected: it makes a terminate after the drop skip compiz, and
+    compiz's own answer removes its id and restores the wait.
+  - csm-systemd logs at warning level which source chose our session (own process, `XDG_SESSION_ID`, or
+    `User.Display`), and P6 checks it.
+- **Also.** P4 resets `disable-log-out` in teardown. P3 records whether the logout was confirmed by the user or by
+  Unity's repeated-Open auto-confirm (round-5 finding 8, an existing bug for the board).

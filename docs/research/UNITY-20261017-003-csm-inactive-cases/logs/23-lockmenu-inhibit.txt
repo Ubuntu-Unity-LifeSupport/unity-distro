@@ -1,0 +1,51 @@
+== prep inhibit at 2026-12-01T19:09:33Z, boot 2026-12-01 21:07:20; cinnamon-session 6.4.2-1+unity8  indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity1  unity 7.7.1+26.04.20260306-0ubuntu3+unity14  
+  suppress-logout-restart-shutdown: false
+  inhibit-hold:     0.02 s  Inhibit(flags 1) cookie 256165938
+  [140.28] locked: Active yes LockedHint yes
+    session manager inhibitors: ([objectpath '/org/gnome/SessionManager/Inhibitor1'],)
+    logind inhibitors of mike:
+      Unity                        1000 mike 2817 compiz          sleep                                                    Unity needs to lock the screen                            delay
+      mike                         1000 mike 2225 unity-settings- handle-lid-switch                                        Multiple displays attached                                block
+      mike                         1000 mike 2225 unity-settings- handle-power-key:handle-suspend-key:handle-hibernate-key GNOME handling keypresses                                 block
+      mike                         1000 mike 2225 unity-settings- sleep                                                    GNOME needs to lock the screen                            delay
+== menu at 2026-12-01T19:09:41Z
+  gdbus: ()
+  [143.46] after power-off activated: Active yes LockedHint yes
+    session manager inhibitors: ([objectpath '/org/gnome/SessionManager/Inhibitor1'],)
+    logind inhibitors of mike:
+      Unity                        1000 mike 2817 compiz          sleep                                                    Unity needs to lock the screen                            delay
+      mike                         1000 mike 2225 unity-settings- handle-lid-switch                                        Multiple displays attached                                block
+      mike                         1000 mike 2225 unity-settings- handle-power-key:handle-suspend-key:handle-hibernate-key GNOME handling keypresses                                 block
+      mike                         1000 mike 2225 unity-settings- sleep                                                    GNOME needs to lock the screen                            delay
+  [  106.620060] target2 compiz[2817]: WARN  2026-12-01 21:09:07 unity.key.gnome.grabber GnomeKeyGrabber.cpp:108 Trying to grab a disabled action, we skip it
+  [  106.620060] target2 compiz[2817]: WARN  2026-12-01 21:09:07 unity.key.gnome.grabber GnomeKeyGrabber.cpp:108 Trying to grab a disabled action, we skip it
+  [  109.414871] target2 systemd[1221]: Started hud.service - Unity HUD.
+  [  132.766724] target2 systemd-logind[913]: New session '10' of user 'mike' with class 'user' and type 'tty'.
+  [  133.484272] target2 unity-settings-daemon[2225]: unable to get EDID for xrandr-Virtual-1: unable to get EDID for output
+  [  137.580695] target2 unity-panel-service[2822]: menus_destroyed: assertion 'IS_WINDOW_MENU(wm)' failed
+  [  137.606201] target2 compiz[2817]: WARN  2026-12-01 21:09:38 unity.glib.dbus.proxy GLibDBusProxy.cpp:487 Calling method "EmitEvent" on object path: "/com/ubuntu/Upstart" failed: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.Unity.Test.Upstart was not provided by any .service files
+  [  137.612590] target2 systemd[1221]: Starting unity-panel-service-lockscreen.service - Backing Service for the Unity Panel in Lockscreen mode...
+  [  137.645653] target2 systemd[1221]: Started unity-panel-service-lockscreen.service - Backing Service for the Unity Panel in Lockscreen mode.
+  [  137.645813] target2 systemd[1221]: Reached target unity-screen-locked.target - A target that, when running, represents the screen being locked.
+  [164.33] after Enter: Active yes LockedHint yes
+    session manager inhibitors: ([objectpath '/org/gnome/SessionManager/Inhibitor1'],)
+    logind inhibitors of mike:
+      Unity                        1000 mike 2817 compiz          sleep                                                    Unity needs to lock the screen                            delay
+      mike                         1000 mike 2225 unity-settings- handle-lid-switch                                        Multiple displays attached                                block
+      mike                         1000 mike 2225 unity-settings- handle-power-key:handle-suspend-key:handle-hibernate-key GNOME handling keypresses                                 block
+      mike                         1000 mike 2225 unity-settings- sleep                                                    GNOME needs to lock the screen                            delay
+[   31.290989] target2 systemd[1]: secureboot-db.service - Secure Boot updates for DB and DBX skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/db-d719b2cb-3d3a-4596-a3bc-dad00e67656f
+[   31.506896] target2 systemd[1]: ua-reboot-cmds.service - Ubuntu Pro reboot cmds skipped, unmet condition check ConditionPathExists=/var/lib/ubuntu-advantage/private/machine-token.json
+[   32.454914] target2 systemd-logind[913]: Watching system buttons on /dev/input/event0 (Power Button)
+[   44.627645] target2 systemd[1]: Started unattended-upgrades.service - Unattended Upgrades Shutdown.
+[   45.841864] target2 unattended-upgrade-shutdown[1122]: /usr/share/unattended-upgrades/unattended-upgrade-shutdown:250: PyGIDeprecationWarning: GLib.unix_signal_add is deprecated; use GLibUnix.signal_add instead
+[   45.841864] target2 unattended-upgrade-shutdown[1122]:   GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, sig,
+[   77.668263] target2 systemd[1221]: Started indicator-session.service - Indicator Session Service.
+[  100.138850] target2 compiz[2817]: WARN  2026-12-01 21:09:00 unity.glib.dbus.server GLibDBusServer.cpp:600 Can't register object 'org.gnome.SessionManager.EndSessionDialog' yet as we don't have a connection, waiting for it...
+  uptime: 164.42
+  note (screenshots 23-lockmenu-dialog.png, 23-lockmenu-after-enter.png): after "power-off" was activated with Unity
+  locked, Unity's end-session dialog appeared ABOVE the lock screen, titled "Выйти из системы" (Log Out) with the
+  logout text and NO action buttons. Enter did nothing; Escape closed it (back to the lock screen). No logind
+  PowerOff/Reboot call in the journal; the session stayed locked and active; the app inhibitor stayed registered.
+  cinnamon-session holds no logind shutdown inhibitor for the app's logout inhibitor (list above), and was not
+  involved in this path.
