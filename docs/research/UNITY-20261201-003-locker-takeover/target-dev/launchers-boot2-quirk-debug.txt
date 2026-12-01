@@ -1,0 +1,18 @@
+== boot2-quirk-fixed 21:59:39 boot 2026-12-01 21:56:00 XDG_CURRENT_DESKTOP=Unity:Unity7:ubuntu
+light-locker 2842 parent 2310 (cinnamon-sessio) cgroup 0::/user.slice/user-1000.slice/user@1000.service/app.slice/unity-session.service
+light-locker count: 1
+-- systemd user units app-light-locker*:
+(end)
+-- cinnamon-session lines about light-locker:
+[  120.980398] mike-virtualbox cinnamon-session[2310]: cinnamon-session-binary[2310]: DEBUG(+): t+2.32611s: CsmManager: read /etc/xdg/autostart/light-locker.desktop
+[  120.985740] mike-virtualbox cinnamon-session[2310]: cinnamon-session-binary[2310]: DEBUG(+): t+2.33091s: CsmManager: read /etc/xdg/autostart/light-locker-unity.desktop
+[  120.979847] mike-virtualbox cinnamon-session-binary[2310]: DEBUG(+): t+2.32611s: CsmManager: read /etc/xdg/autostart/light-locker.desktop
+[  120.998369] mike-virtualbox cinnamon-session[2310]: cinnamon-session-binary[2310]: DEBUG(+): t+2.33883s: CsmManager:        ID: /org/gnome/SessionManager/App40        app-id:light-locker-unity.desk
+[  120.998369] mike-virtualbox cinnamon-session[2310]: cinnamon-session-binary[2310]: DEBUG(+): t+2.33893s: CsmManager:        ID: /org/gnome/SessionManager/App21        app-id:light-locker.desktop   
+[  120.984647] mike-virtualbox cinnamon-session-binary[2310]: DEBUG(+): t+2.33091s: CsmManager: read /etc/xdg/autostart/light-locker-unity.desktop
+[  120.992564] mike-virtualbox cinnamon-session-binary[2310]: DEBUG(+): t+2.33883s: CsmManager:        ID: /org/gnome/SessionManager/App40        app-id:light-locker-unity.desktop        is-disabled:1
+[  120.992664] mike-virtualbox cinnamon-session-binary[2310]: DEBUG(+): t+2.33893s: CsmManager:        ID: /org/gnome/SessionManager/App21        app-id:light-locker.desktop        is-disabled:0      
+[  125.700277] mike-virtualbox cinnamon-session[2310]: cinnamon-session-binary[2310]: DEBUG(+): t+7.04652s: CsmAutostartApp: starting light-locker.desktop: command=light-locker startup-id=10b50c1f4430
+[  125.700353] mike-virtualbox cinnamon-session-binary[2310]: DEBUG(+): t+7.04652s: CsmAutostartApp: starting light-locker.desktop: command=light-locker startup-id=10b50c1f4430ad7a3d179615508113403400
+-- light-locker journal lines:
+21:59:39.473 gnome.SS=2842:light-locker fd.SS=2842:light-locker LockedHint=no VT=tty7 light-locker=[2842 ] compiz=[2896 ]

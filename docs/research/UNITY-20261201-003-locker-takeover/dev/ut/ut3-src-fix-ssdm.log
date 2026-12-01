@@ -1,0 +1,154 @@
+
+(test-screensaver-dbus-manager:16): dbind-WARNING **: 20:02:18.152: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+
+Repeating all tests (iteration 1) . . .
+
+[==========] Running 19 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 17 tests from TestScreenSaverDBusManager
+[ RUN      ] TestScreenSaverDBusManager.Contructor
+[       OK ] TestScreenSaverDBusManager.Contructor (10 ms)
+[ RUN      ] TestScreenSaverDBusManager.ContructorLegacy
+[       OK ] TestScreenSaverDBusManager.ContructorLegacy (6 ms)
+[ RUN      ] TestScreenSaverDBusManager.ContructorNoLegacy
+[       OK ] TestScreenSaverDBusManager.ContructorNoLegacy (7 ms)
+[ RUN      ] TestScreenSaverDBusManager.Lock
+[       OK ] TestScreenSaverDBusManager.Lock (9 ms)
+[ RUN      ] TestScreenSaverDBusManager.SetActiveTrue
+[       OK ] TestScreenSaverDBusManager.SetActiveTrue (8 ms)
+[ RUN      ] TestScreenSaverDBusManager.SetActiveFalse
+[       OK ] TestScreenSaverDBusManager.SetActiveFalse (7 ms)
+[ RUN      ] TestScreenSaverDBusManager.GetActive
+[       OK ] TestScreenSaverDBusManager.GetActive (10 ms)
+[ RUN      ] TestScreenSaverDBusManager.GetActiveWhileLocked
+[       OK ] TestScreenSaverDBusManager.GetActiveWhileLocked (9 ms)
+[ RUN      ] TestScreenSaverDBusManager.ActiveChangedOnlyOnChange
+[       OK ] TestScreenSaverDBusManager.ActiveChangedOnlyOnChange (141 ms)
+[ RUN      ] TestScreenSaverDBusManager.WritesLockedHintOnlyAsOwner
+[       OK ] TestScreenSaverDBusManager.WritesLockedHintOnlyAsOwner (5 ms)
+[ RUN      ] TestScreenSaverDBusManager.ReplacingLockerTakesTheName
+[       OK ] TestScreenSaverDBusManager.ReplacingLockerTakesTheName (10 ms)
+[ RUN      ] TestScreenSaverDBusManager.WritesLockedHintForItsOwnLock
+[       OK ] TestScreenSaverDBusManager.WritesLockedHintForItsOwnLock (10 ms)
+[ RUN      ] TestScreenSaverDBusManager.LegacyWritesLockedHintOnlyForUnitysLock
+[       OK ] TestScreenSaverDBusManager.LegacyWritesLockedHintOnlyForUnitysLock (5 ms)
+[ RUN      ] TestScreenSaverDBusManager.LeavingLegacyRequestsTheNameAgain
+[       OK ] TestScreenSaverDBusManager.LeavingLegacyRequestsTheNameAgain (8 ms)
+[ RUN      ] TestScreenSaverDBusManager.LegacyUnexportsTheObject
+[       OK ] TestScreenSaverDBusManager.LegacyUnexportsTheObject (9 ms)
+[ RUN      ] TestScreenSaverDBusManager.GetActiveTime
+[       OK ] TestScreenSaverDBusManager.GetActiveTime (2014 ms)
+[ RUN      ] TestScreenSaverDBusManager.ActiveChanged
+[       OK ] TestScreenSaverDBusManager.ActiveChanged (10 ms)
+[----------] 17 tests from TestScreenSaverDBusManager (2287 ms total)
+
+[----------] 2 tests from TestScreenSaverDBusManagerOtherOwner
+[ RUN      ] TestScreenSaverDBusManagerOtherOwner.WritesNoLockedHint
+[       OK ] TestScreenSaverDBusManagerOtherOwner.WritesNoLockedHint (14 ms)
+[ RUN      ] TestScreenSaverDBusManagerOtherOwner.TakesTheNameWhenTheOwnerExits
+[       OK ] TestScreenSaverDBusManagerOtherOwner.TakesTheNameWhenTheOwnerExits (10 ms)
+[----------] 2 tests from TestScreenSaverDBusManagerOtherOwner (25 ms total)
+
+[==========] 19 tests from 2 test suites ran. (2313 ms total)
+[  PASSED  ] 19 tests.
+
+Repeating all tests (iteration 2) . . .
+
+[==========] Running 19 tests from 2 test suites.
+[----------] 17 tests from TestScreenSaverDBusManager
+[ RUN      ] TestScreenSaverDBusManager.Contructor
+[       OK ] TestScreenSaverDBusManager.Contructor (9 ms)
+[ RUN      ] TestScreenSaverDBusManager.ContructorLegacy
+[       OK ] TestScreenSaverDBusManager.ContructorLegacy (7 ms)
+[ RUN      ] TestScreenSaverDBusManager.ContructorNoLegacy
+[       OK ] TestScreenSaverDBusManager.ContructorNoLegacy (7 ms)
+[ RUN      ] TestScreenSaverDBusManager.Lock
+[       OK ] TestScreenSaverDBusManager.Lock (12 ms)
+[ RUN      ] TestScreenSaverDBusManager.SetActiveTrue
+[       OK ] TestScreenSaverDBusManager.SetActiveTrue (12 ms)
+[ RUN      ] TestScreenSaverDBusManager.SetActiveFalse
+[       OK ] TestScreenSaverDBusManager.SetActiveFalse (14 ms)
+[ RUN      ] TestScreenSaverDBusManager.GetActive
+[       OK ] TestScreenSaverDBusManager.GetActive (14 ms)
+[ RUN      ] TestScreenSaverDBusManager.GetActiveWhileLocked
+[       OK ] TestScreenSaverDBusManager.GetActiveWhileLocked (12 ms)
+[ RUN      ] TestScreenSaverDBusManager.ActiveChangedOnlyOnChange
+[       OK ] TestScreenSaverDBusManager.ActiveChangedOnlyOnChange (112 ms)
+[ RUN      ] TestScreenSaverDBusManager.WritesLockedHintOnlyAsOwner
+[       OK ] TestScreenSaverDBusManager.WritesLockedHintOnlyAsOwner (5 ms)
+[ RUN      ] TestScreenSaverDBusManager.ReplacingLockerTakesTheName
+[       OK ] TestScreenSaverDBusManager.ReplacingLockerTakesTheName (15 ms)
+[ RUN      ] TestScreenSaverDBusManager.WritesLockedHintForItsOwnLock
+[       OK ] TestScreenSaverDBusManager.WritesLockedHintForItsOwnLock (10 ms)
+[ RUN      ] TestScreenSaverDBusManager.LegacyWritesLockedHintOnlyForUnitysLock
+[       OK ] TestScreenSaverDBusManager.LegacyWritesLockedHintOnlyForUnitysLock (5 ms)
+[ RUN      ] TestScreenSaverDBusManager.LeavingLegacyRequestsTheNameAgain
+[       OK ] TestScreenSaverDBusManager.LeavingLegacyRequestsTheNameAgain (9 ms)
+[ RUN      ] TestScreenSaverDBusManager.LegacyUnexportsTheObject
+[       OK ] TestScreenSaverDBusManager.LegacyUnexportsTheObject (13 ms)
+[ RUN      ] TestScreenSaverDBusManager.GetActiveTime
+[       OK ] TestScreenSaverDBusManager.GetActiveTime (2018 ms)
+[ RUN      ] TestScreenSaverDBusManager.ActiveChanged
+[       OK ] TestScreenSaverDBusManager.ActiveChanged (7 ms)
+[----------] 17 tests from TestScreenSaverDBusManager (2290 ms total)
+
+[----------] 2 tests from TestScreenSaverDBusManagerOtherOwner
+[ RUN      ] TestScreenSaverDBusManagerOtherOwner.WritesNoLockedHint
+[       OK ] TestScreenSaverDBusManagerOtherOwner.WritesNoLockedHint (9 ms)
+[ RUN      ] TestScreenSaverDBusManagerOtherOwner.TakesTheNameWhenTheOwnerExits
+[       OK ] TestScreenSaverDBusManagerOtherOwner.TakesTheNameWhenTheOwnerExits (7 ms)
+[----------] 2 tests from TestScreenSaverDBusManagerOtherOwner (17 ms total)
+
+[==========] 19 tests from 2 test suites ran. (2307 ms total)
+[  PASSED  ] 19 tests.
+
+Repeating all tests (iteration 3) . . .
+
+[==========] Running 19 tests from 2 test suites.
+[----------] 17 tests from TestScreenSaverDBusManager
+[ RUN      ] TestScreenSaverDBusManager.Contructor
+[       OK ] TestScreenSaverDBusManager.Contructor (4 ms)
+[ RUN      ] TestScreenSaverDBusManager.ContructorLegacy
+[       OK ] TestScreenSaverDBusManager.ContructorLegacy (6 ms)
+[ RUN      ] TestScreenSaverDBusManager.ContructorNoLegacy
+[       OK ] TestScreenSaverDBusManager.ContructorNoLegacy (8 ms)
+[ RUN      ] TestScreenSaverDBusManager.Lock
+[       OK ] TestScreenSaverDBusManager.Lock (5 ms)
+[ RUN      ] TestScreenSaverDBusManager.SetActiveTrue
+[       OK ] TestScreenSaverDBusManager.SetActiveTrue (5 ms)
+[ RUN      ] TestScreenSaverDBusManager.SetActiveFalse
+[       OK ] TestScreenSaverDBusManager.SetActiveFalse (7 ms)
+[ RUN      ] TestScreenSaverDBusManager.GetActive
+[       OK ] TestScreenSaverDBusManager.GetActive (10 ms)
+[ RUN      ] TestScreenSaverDBusManager.GetActiveWhileLocked
+[       OK ] TestScreenSaverDBusManager.GetActiveWhileLocked (11 ms)
+[ RUN      ] TestScreenSaverDBusManager.ActiveChangedOnlyOnChange
+[       OK ] TestScreenSaverDBusManager.ActiveChangedOnlyOnChange (112 ms)
+[ RUN      ] TestScreenSaverDBusManager.WritesLockedHintOnlyAsOwner
+[       OK ] TestScreenSaverDBusManager.WritesLockedHintOnlyAsOwner (7 ms)
+[ RUN      ] TestScreenSaverDBusManager.ReplacingLockerTakesTheName
+[       OK ] TestScreenSaverDBusManager.ReplacingLockerTakesTheName (11 ms)
+[ RUN      ] TestScreenSaverDBusManager.WritesLockedHintForItsOwnLock
+[       OK ] TestScreenSaverDBusManager.WritesLockedHintForItsOwnLock (11 ms)
+[ RUN      ] TestScreenSaverDBusManager.LegacyWritesLockedHintOnlyForUnitysLock
+[       OK ] TestScreenSaverDBusManager.LegacyWritesLockedHintOnlyForUnitysLock (6 ms)
+[ RUN      ] TestScreenSaverDBusManager.LeavingLegacyRequestsTheNameAgain
+[       OK ] TestScreenSaverDBusManager.LeavingLegacyRequestsTheNameAgain (9 ms)
+[ RUN      ] TestScreenSaverDBusManager.LegacyUnexportsTheObject
+[       OK ] TestScreenSaverDBusManager.LegacyUnexportsTheObject (20 ms)
+[ RUN      ] TestScreenSaverDBusManager.GetActiveTime
+[       OK ] TestScreenSaverDBusManager.GetActiveTime (2016 ms)
+[ RUN      ] TestScreenSaverDBusManager.ActiveChanged
+[       OK ] TestScreenSaverDBusManager.ActiveChanged (8 ms)
+[----------] 17 tests from TestScreenSaverDBusManager (2265 ms total)
+
+[----------] 2 tests from TestScreenSaverDBusManagerOtherOwner
+[ RUN      ] TestScreenSaverDBusManagerOtherOwner.WritesNoLockedHint
+[       OK ] TestScreenSaverDBusManagerOtherOwner.WritesNoLockedHint (10 ms)
+[ RUN      ] TestScreenSaverDBusManagerOtherOwner.TakesTheNameWhenTheOwnerExits
+[       OK ] TestScreenSaverDBusManagerOtherOwner.TakesTheNameWhenTheOwnerExits (11 ms)
+[----------] 2 tests from TestScreenSaverDBusManagerOtherOwner (22 ms total)
+
+[----------] Global test environment tear-down
+[==========] 19 tests from 2 test suites ran. (2287 ms total)
+[  PASSED  ] 19 tests.
