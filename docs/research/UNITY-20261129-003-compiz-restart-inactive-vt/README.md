@@ -118,11 +118,11 @@ Verifier: PASS (branch 62adc60a; harness re-run, packaged file and manifest chec
 ## Residuals
 
 - A stop of unity7 alone while compiz waits on an inactive VT (X running)
-  takes TimeoutStopSec (90 s) and SIGKILL (`run5`); unchanged.
+  takes TimeoutStopSec (90 s) and SIGKILL (`run5`); unchanged (UNITY-20261202-002).
 - With no stored value (no X lock file, read-only runtime dir) a restart on an
   inactive VT waits for the 30 s timeout, falls back to low-gfx and
   `compiz-config-profile-setter` switches the profile in dconf mid-session.
 - GTK-NoCSD's parallel re-exec of compiz depends on timing (never won here);
-  tied to the preload decision of 2026-10-12.
+  tied to the preload decision of 2026-10-12 (UNITY-20261202-001).
 - The restart while the session is locked and no screen locker is running:
   UNITY-20261201-010.
