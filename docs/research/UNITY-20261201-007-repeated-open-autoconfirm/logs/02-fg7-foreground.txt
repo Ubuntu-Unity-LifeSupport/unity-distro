@@ -1,0 +1,32 @@
+== fg7 at 2026-12-02T15:22:06Z, boot 2026-12-02 17:19:34; 6.4.2-1+unity9; session manager 2240; session 3
+  [155.97 s] Logout(1)
+  [161.01 s] +5 s: alive
+  [166.04 s] +10 s: gone
+-- inhibit-hold
+      0.02 s  Inhibit(flags 1) cookie 509991539
+-- xsmp-slow
+      0.00 s  connected, client id 10eb50d644ced271c217962249278784600000022400052
+      0.00 s  SaveYourself (save_type 1, shutdown 0, interact_style 0, fast 0)
+      0.00 s  SaveYourselfDone(True)
+      0.00 s  SaveComplete
+      2.95 s  SaveYourself (save_type 0, shutdown 1, interact_style 2, fast 0)
+      7.99 s  InteractRequest(SmDialogNormal)
+      8.00 s  Interact granted; InteractDone(cancel=False), SaveYourselfDone(True)
+      8.00 s  SaveComplete
+      8.02 s  Die
+-- Unity (compiz) journal lines about the end-session dialog
+  [  161.083721] target2 systemd[1178]: Stopped target unity-session.target - User systemd services for the Unity graphical session.
+  [  161.244578] target2 systemd[1178]: Stopped unity-session.service - Unity Session Manager.
+  [  161.244785] target2 systemd[1178]: unity-session.service: Consumed 1.885s CPU time over 1min 13.839s wall clock time, 69.2M memory peak.
+-- journal (session manager, since the start of the step)
+  [  152.048933] target2 systemd-logind[848]: New session '18' of user 'mike' with class 'user' and type 'tty'.
+  [  152.298027] target2 systemd-logind[848]: Session 18 logged out. Waiting for processes to exit.
+  [  152.302660] target2 systemd-logind[848]: Removed session 18.
+  [  152.428290] target2 systemd-logind[848]: New session '19' of user 'mike' with class 'user' and type 'tty'.
+  [  156.943926] target2 cinnamon-session[2240]: cinnamon-session-binary[2240]: WARNING: t+66.20549s: Client '/org/gnome/SessionManager/Client6' failed to reply before timeout
+  [  156.943468] target2 cinnamon-session-binary[2240]: WARNING: t+66.20549s: Client '/org/gnome/SessionManager/Client6' failed to reply before timeout
+  [  161.981334] target2 systemd-logind[848]: Session 3 logged out. Waiting for processes to exit.
+  [  162.011508] target2 systemd-logind[848]: Removed session 3.
+  [  163.939416] target2 systemd-logind[848]: New session 'c1' of user 'lightdm' with class 'greeter' and type 'x11'.
+  [  164.052810] target2 systemd-logind[848]: New session '20' of user 'lightdm' with class 'manager-early' and type 'unspecified'.
+  note: REPRODUCED in the foreground on the live stack (cinnamon-session +unity9, unity +unity15). Logout(1) at 155.97 s with an app logout inhibitor held; xsmp-slow answered the query at 8.0 s after its start (about 160.9 s), and unity-session.service stopped at 161.08 s, about 0.1 s later. No key was sent and the inhibitor was still registered: the late answer re-entered query_end_session_complete, cinnamon-session opened Unity's dialog again, and Unity confirmed the repeated Open. Control (no late client, inhibitor only): UNITY-20261017-003 logs/08, the dialog stays and the session waits.
