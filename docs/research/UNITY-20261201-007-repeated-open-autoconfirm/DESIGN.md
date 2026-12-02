@@ -1,6 +1,6 @@
 # UNITY-20261201-007 + UNITY-20261201-006: a repeated end-session Open must not confirm; a cancelled request must not stay pending
 
-Agent B, 2026-12-02. **Round 2**, for the Design Challenger. Round 1 was REVISE (dc-round1.md); the table at the end maps its findings. No code yet.
+Agent B, 2026-12-02. **Round 3**, for the Design Challenger. Rounds 1 and 2 were REVISE (dc-round1.md, dc-round2.md); the round-3 changes are in the section "Round 3" at the end, and they replace the points they name. No code yet.
 
 Line numbers refer to live sources:
 - unity +unity15 (`ca2287d6`, `UnityCore/GnomeSessionManager.cpp`, `shutdown/SessionView.cpp`);
@@ -184,3 +184,116 @@ There is no conflict (DC #12):
 | 10 | line numbers corrected (fact 6; patched-tree numbers throughout) |
 | 11 | the Remaining -006 gap section |
 | 12 | the Overlap section |
+
+
+## Round 3 (replaces the named points; answers dc-round2.md)
+
+**R3-1: the pending action has three kinds** (replaces point 1's flag; DC round 2, #1 option (a)).
+`pending_kind_` is one of OWN, OWN_INHIBITED and EXTERNAL. The invariant: **every assignment of a non-NONE
+`pending_action_` also assigns `pending_kind_`.** Clearing the action needs no matching rule (DC #7).
+
+| where | kind |
+|---|---|
+| `GnomeManager::Logout/Reboot/Shutdown` | OWN |
+| the non-interactive branch (:392-400) | OWN |
+| the :418 branch: an OWN request whose Open carries inhibitors | OWN_INHIBITED |
+| the Open handler for an external request with inhibitors (:409) | EXTERNAL |
+
+**A repeated Open of the pending action**, in the order checked, before the :418 and confirm branches (DC #6):
+
+| kind | the Open carries inhibitors | the Open carries none |
+|---|---|---|
+| EXTERNAL | refresh: `RequestDialog` only if the inhibitor flag changed; never confirm | refresh (the dialog loses its inhibitor list); waits for the user |
+| OWN_INHIBITED | refresh only, never confirm (round-1 #2 stays fixed) | **confirm**: the user already confirmed this request, and nothing inhibits it any more |
+| OWN | the :418 branch (show the inhibitors, become OWN_INHIBITED) | confirm, as today |
+
+So an own Restart or Shut Down, with a client slower than 1 s that then answers, goes ahead without a second Enter,
+exactly as an own Log Out does.
+
+**R3-2: in non-interactive mode** an external request (EXTERNAL, which needs inhibitors) whose inhibitors go away now
+waits for a click; today it ends (DC #6). That is the consequence of "only the user confirms an external request". It
+is stated in Expected behaviour.
+
+**R3-3: point 5's placement and scope** (DC #3, #4).
+- The Close is sent after `cancel_end_session`'s early returns (`phase < QUERY_END_SESSION`, `terminating`), next to
+  `close_end_session_dialog`.
+- It does not depend on `shell_dialog_open`: -006's own `Logout(1)` has it FALSE.
+- `cancel_end_session` also clears `shell_dialog_wanted`. Today an own Reboot cancelled before its Open leaves it TRUE,
+  and a later `Logout(1)` would then get an Open.
+
+Classified callers:
+
+| caller | `from_shell` |
+|---|---|
+| :4342, the shell's Canceled | TRUE |
+| :3194, an XSMP or D-Bus client cancel | FALSE |
+| :2817, the dialog interface's Cancel | FALSE |
+| :4213, `launch_gtk_dialog`'s recovery | FALSE |
+| part 2's 2B | FALSE |
+
+**R3-4: point 6's code shape** (DC #5).
+- Inside the :1380 early return: if `shell_dialog_open && logout_mode == NORMAL`, fall through to the shell Open,
+  which already sends an empty inhibitor list when nothing inhibits (:4396-4398); otherwise `end_phase`.
+- It does not fire under the terminate latch: terminate clears `shell_dialog_open` and sets FORCE.
+
+**R3-5: more races, benign** (DC #5, #8).
+- A client answer queued just before a confirming Confirmed* re-enters first: the extra Open briefly shows a dialog,
+  then the Confirmed* (queued first) wins.
+- An Open from a sender other than the session manager, with inhibitors, while cinnamon-session holds an external
+  request: the silent stale-drop leaves cinnamon-session in QUERY, and later refreshes may switch the dialog back and
+  forth until the user's next click or Cancel.
+
+**R3-6: unit tests** (DC #9).
+- The existing `CancelRequested` test (test_gnome_session_manager.cpp:1275-1290) is rewritten with an EXTERNAL pending
+  first.
+- New tests:
+  - Close with nothing pending, or with an OWN pending, emits no `cancel_requested`;
+  - Close never emits Canceled;
+  - a refresh with changed inhibitors calls `RequestDialog`, and one with the same inhibitors emits nothing;
+  - EXTERNAL plus a repeated Open never confirms;
+  - OWN_INHIBITED plus a repeated Open with inhibitors does not confirm, and without inhibitors it confirms;
+  - non-interactive mode still confirms;
+  - a stale EXTERNAL is dropped without Canceled.
+- The existing `StalePendingActionDoesNotBlockRequests`, `SeenInhibitorsAreConfirmed`,
+  `InhibitorsSeenThenCancelledAreShownAgain` and `ImmediateLogout` must pass.
+
+**R3-7: target tests added** (DC #2, #10). Setup checks `org.cinnamon.SessionManager logout-prompt` = true (the
+default); otherwise Logout(0) sends no Open.
+
+Unity's dialog focuses a different button per mode (SessionView.cpp):
+- LOGOUT mode focuses Log Out;
+- the SHUTDOWN mode that a reboot or shutdown request opens focuses Shut Down;
+- FULL mode focuses nothing.
+
+| # | test (exact keys) |
+|---|---|
+| T10 | own Shut Down (the indicator's power-off action over D-Bus; then Enter on the focused Shut Down) with an XSMP client answering 3 s late: one Enter is enough, the guest powers off (a real poweroff, then a cold cycle: wait for `safe_to_snapshot`, then `start_vm`) |
+| T11 | own Restart up to the dialog: open SHUTDOWN mode, then Right to Restart (to be checked on screen), then Escape: the request is cancelled, the session runs on (no reboot from inside the guest) |
+| T12 | external RequestShutdown in the foreground with an app inhibitor and a late client: no poweroff without Enter; then Enter on Shut Down powers off (cold cycle) |
+
+**R3-8: rebase onto K2.** After A's K2 (+unity16) is published, the Unity line references are redone, and it is
+checked whether K2 touches GnomeSessionManager.cpp or SessionController.cpp (A said no C++).
+
+**Expected behaviour, additional rows:**
+
+| case | today | after |
+|---|---|---|
+| own Restart or Shut Down with a client slower than 1 s that then answers | proceeds | proceeds without a second Enter (OWN_INHIBITED, no inhibitors) |
+| own Restart or Shut Down whose Open carries an app inhibitor, then a late client answer | proceeds with no further click | refresh; waits for Enter |
+| non-interactive mode: an external request whose inhibitors go away | ends | waits for a click |
+
+**Round-2 findings:**
+
+| # | answer |
+|---|---|
+| 1 | R3-1 (option (a)), T10 |
+| 2 | R3-7 (T10-T12, key sequences) |
+| 3 | R3-3 |
+| 4 | R3-3 |
+| 5 | R3-4, R3-5 |
+| 6 | R3-1 ordering, R3-2 |
+| 7 | R3-1 invariant |
+| 8 | R3-5 |
+| 9 | R3-6 |
+| 10 | R3-7 setup check |
+| 11 | R3-8 |

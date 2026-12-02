@@ -11,7 +11,7 @@ title: cinnamon-session/unity - a late client answer re-opens Unity's end-sessio
   pending_action_ survives a cancel of a Unity-initiated request
 packages: cinnamon-session 6.4.2-1+unity9 (live), unity 7.7.1+26.04.20260306-0ubuntu3+unity15 (live)
 target_series: resolute
-status: reproduced in the foreground (logs/02); existing fix NOT_FIXED (upstream-sweep.md); DESIGN round 1 REVISE (dc-round1.md), round 2 to the DC
+status: reproduced in the foreground (logs/02); existing fix NOT_FIXED (upstream-sweep.md); DESIGN round 1 REVISE (dc-round1.md), round 2 REVISE (dc-round2.md), round 3 to the DC
 ```
 
 ## Code reading
