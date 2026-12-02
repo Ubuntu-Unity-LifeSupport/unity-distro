@@ -79,13 +79,16 @@ the changelog. It implements DESIGN.md points 5 and 6 with the round-3 condition
 C decided on 2026-12-02 that this ships first, as +unity10. Part 2 of UNITY-20261017-003 becomes +unity11. The Unity
 half follows as unity +unity17, on A's +unity16 (62adc60, published 2026-12-02 16:46:55Z).
 
-**Build** (`build-csm10/`): chroot 20261129T135236Z, successful, lintian pass, only the three existing warnings; orig
+**Build** (`build-csm10/`): chroot 20261129T135236Z, successful, lintian pass; in the changed files only the three warnings the +unity9 build had; orig
 from pristine-tar. Debs: cinnamon-session 9d6f8562…, -common caada767….
 
-**target2**, the published stack with unity **+unity15**, as C asked (logs/10). That is Clean-2 → live
-(cinnamon-session +unity9, unity +unity15, u-s-d +unity17, light-locker +unity6), then `dpkg -i` of +unity10,
-`dpkg -V` clean, logout-prompt true. The first full-upgrade failed with rc=100 (apt held at boot) and the retry
-succeeded; both are in logs/10. Each test ran in its own cold boot.
+**target2**, the published stack with unity **+unity15**, as C asked (logs/10).
+1. Clean-2, then the live archive. The first full-upgrade failed with rc=100; the log does not say why.
+2. `dpkg -i` of +unity10 then went onto the stock packages. +unity9 was never installed.
+3. The retry full-upgrade brought in unity +unity15, u-s-d +unity17, light-locker +unity6 and compiz +unity3.
+4. `dpkg -V` was clean after the retry, and logout-prompt was true.
+
+So the stack tested was cinnamon-session +unity10 on the published packages. Each test ran in its own cold boot.
 
 | C's condition | test | log | result |
 |---|---|---|---|
@@ -95,7 +98,7 @@ succeeded; both are in logs/10. Each test ran in its own cold boot.
 | (a) | Unity's own menu: the indicator's Log Out with an app inhibitor | 15 | first Enter → Unity shows the inhibitor (:418) → second Enter logs out; as before |
 | (a) | Unity's own menu: the indicator's Shut Down | 16 | the SHUTDOWN dialog, one Enter, the guest powers off in about 6 s |
 | (b) the foreground -007 reproduction | app inhibitor and a late client, Logout(1), no key | 11 | **unchanged: logout with no click** about 0.1 s after the late answer. Logout(1) is NO_CONFIRMATION, so point 6 does not apply; the re-Open carries the app inhibitor and Unity +unity15 confirms it. Fixed only by the Unity half |
-| (c) cancel → Close | an own logout (indicator, Enter) held by an XSMP client's interaction; the client then sends InteractDone(cancel=True) | 17 | the session is back in RUNNING; cinnamon-session sent Close; Unity's dialog was hidden (17-cc-after-cancel.png); a fresh logout from the indicator worked with one Enter |
+| (c) cancel → Close | an own logout (indicator, Enter) held by an XSMP client's interaction; the client then sends InteractDone(cancel=True) | 17 | the session is back in RUNNING (ShutdownCancelled, IsSessionRunning true), and a fresh logout from the indicator then worked with one Enter. **Not shown**: that cinnamon-session sent Close. No D-Bus capture was taken, and the screenshot after the cancel cannot tell, because Enter had already hidden Unity's dialog (Verifier, verifier-fad7453.md). To be repeated with dbus-monitor in the combined test with the Unity half |
 
 Not covered here:
 - A Reboot from Unity's menu: rebooting from inside the guest is not allowed. The shutdown path covers the same code.
