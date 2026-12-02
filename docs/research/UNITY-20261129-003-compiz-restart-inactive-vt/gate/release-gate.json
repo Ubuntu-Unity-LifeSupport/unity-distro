@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261129-003",
+  "package": "unity",
+  "target_series": "resolute",
+  "candidate_version": "7.7.1+26.04.20260306-0ubuntu3+unity16",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/a/unity-distro-1129-003/packages/unity",
+  "source_remote_ref": "origin/a/UNITY-20261129-003",
+  "source_commit": "62adc60add845b9ed1345910a8c9d165ea68fee6",
+  "source_tree_hash": "41833061a649d316656df97420430853972172e0",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261129-003"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261129-003-compiz-restart-inactive-vt/build-unity/UNITY-20261129-003-unity-build-manifest.json",
+    "sha256": "45cc17d1dce487bbec14defecd748aa6ac6543b93f654634b6179bd31c79ce12"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261129-003-compiz-restart-inactive-vt/gate/evidence-manifest.json",
+    "sha256": "5d7db504426ba319c721120219467b9c3203d6f2a3dd9ccacdcbd517b4080fab"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261129-003-compiz-restart-inactive-vt/gate/target-test.txt",
+        "sha256": "abba5651a6f5a0f8799256f9a0ae4a7c052f4d128b668e7291df51ddc5bd541e"
+      },
+      "debs": {
+        "libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity16_amd64.deb": "a4c38ad04c2b265b30f9891e2fd535145227542f0e2ef1f0640a7f77ad668461",
+        "unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity16_all.deb": "1ccc143228db63aab01e46f20ec9951c8c296c6ca193984f856cb2e7f65bcf2d",
+        "unity-services_7.7.1+26.04.20260306-0ubuntu3+unity16_amd64.deb": "b29a9ea0da6f8dca05b553978af2947b33803ce97ea6e1ce9e94d4714812aa66",
+        "unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity16_all.deb": "b004f4fa0b38110c2bbe5951a3fd615ddb0167aa0448096951be610849dcfbdd",
+        "unity_7.7.1+26.04.20260306-0ubuntu3+unity16_amd64.deb": "3e74942ca1e6b2f2c3d6e8fbd44665370591534f8b7444d6688a9d853e24adcd"
+      }
+    }
+  }
+}
