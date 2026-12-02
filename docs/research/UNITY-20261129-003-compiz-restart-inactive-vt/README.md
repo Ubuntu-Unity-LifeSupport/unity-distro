@@ -68,13 +68,16 @@ result on restarts:
   the previous behaviour (follow-up UNITY-20261201-010). If that state cannot
   be determined, the previous behaviour is kept too.
 - `UNITY_LOW_GFX_MODE` and the lowgfx gsetting are still read on every start;
-  only the probe result is stored.
+  only the probe result is stored. `UNITY_LOW_GFX_MODE=1` also affects the probe
+  itself, so the stored value reflects the environment of the first start under
+  that X server.
 
 The other ExecStartPre step (`systemd-prestart-check`) and the selector's
 helpers (`compiz-config-profile-setter`, `unity-active-plugins-safety-check`)
 make no X calls; with the stored value start-pre completes at once on VT 8.
 
 Design reviewed by the Design Challenger in four rounds (APPROVE on round 4).
+Verifier: PASS (branch 62adc60a; harness re-run, packaged file and manifest checked).
 
 ## Checks
 
@@ -87,13 +90,15 @@ Design reviewed by the Design Challenger in four rounds (APPROVE on round 4).
   reused; locked with a locker owning the name, and unlocked: stored value
   used. The unity +unity15 selector (`dev/harness/compiz-profile-selector.unity15`)
   fails 12 (it hangs, stores nothing or uses no stored value); a prototype without the locked-session
-  rule fails the 3 locked cases.
-- **Target, prototypes** (`target-dev/`, unity +unity15 with the selector
+  rule fails the 3 guard cases.
+- **Target, prototypes** (`target-dev/`; `run1-*` is unity +unity15 with light-locker's
+  greeter on VT 8 - the record's "segv-unlocked" header is the script's run label,
+  not the session state; unity +unity15 with the selector
   replaced, light-locker +unity6):
   - crash with light-locker's greeter on VT 8: 10 of 10 sessions survived,
     unity7 active again 5-19 s after the crash (`run7`); with the final rule 3
     of 3 (`run12`); after unlock and VT 7 compiz finishes starting. The first
-    crash of a boot is the slowest (the first core dump).
+    crash of a boot is the slowest.
   - crash with a text console active, away 6 min: session survived, compiz
     finished starting on return (`run9`).
   - logout with an ssh session open, new login: new Xorg, probe again (`run8`).
