@@ -1,6 +1,8 @@
 # UNITY-20261129-003: a compiz restart from another VT no longer ends the Unity session (unity +unity16)
 
 Agent A, target `target-desktop`. From UNITY-20261017-005 (K2). Follow-up: UNITY-20261201-010.
+Published 2026-12-02 16:46:55Z (snapshot unity-resolute-20261129-003, `gate/`); default branch
+`unity/resolute` fast-forwarded ca2287d6..62adc60a.
 
 ## What was wrong
 
