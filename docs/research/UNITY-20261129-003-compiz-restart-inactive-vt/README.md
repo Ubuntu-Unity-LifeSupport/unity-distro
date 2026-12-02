@@ -86,7 +86,7 @@ Design reviewed by the Design Challenger in four rounds (APPROVE on round 4).
   locker, loginctl failing and no Display session: probe as before, nothing
   reused; locked with a locker owning the name, and unlocked: stored value
   used. The unity +unity15 selector (`dev/harness/compiz-profile-selector.unity15`)
-  fails 9 (it hangs or stores nothing); a prototype without the locked-session
+  fails 12 (it hangs, stores nothing or uses no stored value); a prototype without the locked-session
   rule fails the 3 locked cases.
 - **Target, prototypes** (`target-dev/`, unity +unity15 with the selector
   replaced, light-locker +unity6):
