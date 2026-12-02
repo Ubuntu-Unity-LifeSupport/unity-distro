@@ -11,7 +11,7 @@ package: cinnamon-session 6.4.2-1+unity8 (live)
 target_series: resolute
 status: reproduced (2026-11-29); existing fix NOT_FIXED upstream; design rounds 1 and 2 REVISE (dc-round1.md,
   dc-round2.md); finding 3 re-measured (logs/20); round 3 REVISE (dc-round3.md);
-  split by C 2026-12-01: part 1 (EA + forced end, +unity9) under UNITY-20261129-001, this task keeps part 2 (+unity10).
+  split by C 2026-12-01: part 1 (EA + forced end, +unity9) under UNITY-20261129-001, this task keeps part 2, planned as +unity12 (C 2026-12-02: +unity10 = UNITY-20261201-007, +unity11 = UNITY-20261017-001; part 2 rebases on +unity11).
   The Unity pending_action_ reset is UNITY-20261201-006, the return notification UNITY-20261201-004
 architectural_task: true
 ```
