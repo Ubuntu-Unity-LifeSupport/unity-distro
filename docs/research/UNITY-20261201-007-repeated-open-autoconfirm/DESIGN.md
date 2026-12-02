@@ -297,3 +297,44 @@ checked whether K2 touches GnomeSessionManager.cpp or SessionController.cpp (A s
 | 9 | R3-6 |
 | 10 | R3-7 setup check |
 | 11 | R3-8 |
+
+
+## Round 3: APPROVE (dc-round3.md), with these conditions folded in before code
+
+1. **The keys in T10-T12 are corrected** (the round-3 claim about SHUTDOWN mode was wrong).
+   - `reboot_requested` opens SHUTDOWN mode, which focuses Shut Down. `shutdown_requested`, and an Open of type 1, open
+     **FULL** mode, which focuses the view itself (SessionController.cpp:44-50, SessionView.cpp:262-270). In FULL mode
+     **Right, then Enter** reaches Shut Down (the last button, SessionView.cpp:343-354).
+   - **T10:** the indicator's power-off action (`RequestShutdown`) with an XSMP client 3 s late; Right, Enter. One
+     confirmation is enough, and the guest powers off (cold cycle).
+   - **T11 (replaced):**
+     1. Hold an app inhibitor and start a late XSMP client.
+     2. Call `RequestReboot`; SHUTDOWN mode opens.
+     3. Press Left to Restart, then Enter.
+     4. The own Reboot's Open lists the inhibitor and takes the :418 path, so the dialog comes back, now
+        OWN_INHIBITED.
+     5. When the late client answers: only a refresh, no reboot.
+     6. Escape: the request is cancelled and the session runs on.
+   - **T12:** an external `org.gnome.SessionManager.Shutdown`, sent over gdbus to cinnamon-session, with an app
+     inhibitor and a late client: no poweroff without a key; then Right, Enter powers off (cold cycle). Unity's own
+     `com.canonical.Unity.Session.RequestShutdown` never reaches the session manager, so it is not an external request.
+2. **Close** emits `cancel_requested` when `pending_action_ != NONE` and the kind is EXTERNAL or OWN_INHIBITED. The
+   kind is tested before it is cleared. Close never emits Canceled.
+3. **The stale-drop rule** is silent for EXTERNAL and OWN_INHIBITED, and keeps Canceled only for OWN.
+4. **The OWN row with inhibitors keeps :418's `! inhibitors_shown_` guard.** With `inhibitors_shown_` TRUE it confirms:
+   that is the T7 click-through, since `Impl::CancelAction` does not reset the flag.
+5. **Unit tests:**
+   - the R3-6 list;
+   - Close with OWN_INHIBITED (emits `cancel_requested`, no Canceled);
+   - a stale OWN_INHIBITED is dropped silently;
+   - OWN with inhibitors and `inhibitors_shown_` TRUE confirms.
+
+   These existing tests must still pass: `PendingActionIsNotConfirmedByOtherCallers`,
+   `UnseenInhibitorsAreShownBeforeConfirming`, `ImmediateShutdown`, `ImmediateReboot`,
+   `StalePendingActionDoesNotBlockRequests`, `SeenInhibitorsAreConfirmed`, `InhibitorsSeenThenCancelledAreShownAgain`
+   and `ImmediateLogout`.
+6. **Every assignment** of a non-NONE `pending_action_` sets `pending_kind_`, including the non-interactive branch.
+7. **After the rebase onto K2:** redo the line references and recheck SessionController.cpp:44-50.
+
+**Recorded limitation** (unchanged from today, out of scope): `inhibitors_shown_` is one flag, not a set. A user who saw
+only "Not responding" and then clicks can confirm past an app inhibitor that appears later.
