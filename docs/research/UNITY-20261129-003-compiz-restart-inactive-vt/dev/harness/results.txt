@@ -1,0 +1,46 @@
+== 2026-12-02T16:05:06Z selector from build-unity/unity_...+unity16 deb (sha256 2d77a4bbae2a)
+PASS rc0 probed and stored true
+PASS restart reuses stored value
+PASS rc1 stored false, low-gfx
+PASS stored false reused
+PASS rc5 not stored, low-gfx
+PASS probe killed by SIGSEGV not stored
+PASS timeout not stored, low-gfx
+PASS garbage content re-probed
+PASS empty file re-probed
+PASS bad value re-probed
+PASS other X server re-probed
+PASS read-only cache dir: starts, 3D, nothing stored
+PASS no X lock file: probes, stores nothing
+PASS locked, no locker owns the name: stored value ignored, unbounded probe as before
+PASS locked, another locker owns the name: stored value used
+PASS unlocked: stored value used
+PASS loginctl fails: guarded, unbounded probe as before
+PASS no Display session: guarded, unbounded probe as before
+checks: 18
+failures: 0
+
+== 2026-12-02T16:05:32Z unity +unity15 selector (compiz-profile-selector.unity15)
+cat: /tmp/tmp.Yvzjvh7X7a/run/unity/compiz-supports-3d: No such file or directory
+FAIL rc0 probed and stored true (rc=0 calls=1 out=Using compiz profile 'ubuntu:unity' cache=)
+FAIL restart reuses stored value (rc=0 calls=1 out=Using compiz profile 'ubuntu:unity' cache=)
+cat: /tmp/tmp.Yvzjvh7X7a/run/unity/compiz-supports-3d: No such file or directory
+FAIL rc1 stored false, low-gfx (rc=0 calls=1 out=Using compiz profile 'ubuntu:unity-lowgfx' cache=)
+FAIL stored false reused (rc=0 calls=1 out=Using compiz profile 'ubuntu:unity' cache=)
+PASS rc5 not stored, low-gfx
+PASS probe killed by SIGSEGV not stored
+FAIL timeout not stored, low-gfx (rc=0 calls=1 out=Using compiz profile 'ubuntu:unity' cache=)
+FAIL garbage content re-probed (rc=0 calls=1 out=Using compiz profile 'ubuntu:unity' cache=garbage)
+FAIL empty file re-probed (rc=0 calls=1 out=Using compiz profile 'ubuntu:unity' cache=)
+FAIL bad value re-probed (rc=0 calls=1 out=Using compiz profile 'ubuntu:unity' cache=e33ab9b9-1458-45a9-9593-5f7c026badca :90 646283 10881139 maybe)
+FAIL other X server re-probed (rc=0 calls=1 out=Using compiz profile 'ubuntu:unity-lowgfx' cache=other-boot :90 1 2 true)
+PASS read-only cache dir: starts, 3D, nothing stored
+PASS no X lock file: probes, stores nothing
+cat: /tmp/tmp.Yvzjvh7X7a/run/unity/compiz-supports-3d: No such file or directory
+FAIL locked, no locker owns the name: stored value ignored, unbounded probe as before (rc=0 calls=1 out=Using compiz profile 'ubuntu:unity' cache=)
+FAIL locked, another locker owns the name: stored value used (rc=0 calls=1 out=Using compiz profile 'ubuntu:unity' cache=)
+FAIL unlocked: stored value used (rc=0 calls=1 out=Using compiz profile 'ubuntu:unity' cache=)
+PASS loginctl fails: guarded, unbounded probe as before
+PASS no Display session: guarded, unbounded probe as before
+checks: 18
+failures: 12
