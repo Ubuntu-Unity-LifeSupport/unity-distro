@@ -65,3 +65,42 @@ The repeated Open is taken in the first meaning.
    - Unity: a repeated Open of an external request refreshes the dialog and never confirms, and a cancel clears
      `pending_action_`;
    - the overlap with part 2's 2B (UNITY-20261017-003).
+
+## cinnamon-session 6.4.2-1+unity10 (the cinnamon-session half; package branch b/UNITY-20261201-007, fad7453)
+
+One patch on the published +unity9 (2e3bd31), `Tell-the-shell-when-a-request-ends-and-let-a-confirmed-re.patch`, plus
+the changelog. It implements DESIGN.md points 5 and 6 with the round-3 conditions:
+- `cancel_end_session_full (manager, from_shell)`: only the shell's own Canceled passes TRUE. A cancel from anywhere
+  else sends the shell's Close, asynchronously and only if the name has an owner. Both kinds clear
+  `shell_dialog_wanted` and `shell_dialog_open`, after the early returns.
+- In `end_session_or_report_inhibitors`, a NORMAL request with the shell's dialog open, which nothing inhibits any
+  more, asks the shell again instead of `end_phase`.
+
+C decided on 2026-12-02 that this ships first, as +unity10. Part 2 of UNITY-20261017-003 becomes +unity11. The Unity
+half follows as unity +unity17, on A's +unity16 (62adc60, published 2026-12-02 16:46:55Z).
+
+**Build** (`build-csm10/`): chroot 20261129T135236Z, successful, lintian pass, only the three existing warnings; orig
+from pristine-tar. Debs: cinnamon-session 9d6f8562…, -common caada767….
+
+**target2**, the published stack with unity **+unity15**, as C asked (logs/10). That is Clean-2 → live
+(cinnamon-session +unity9, unity +unity15, u-s-d +unity17, light-locker +unity6), then `dpkg -i` of +unity10,
+`dpkg -V` clean, logout-prompt true. The first full-upgrade failed with rc=100 (apt held at boot) and the retry
+succeeded; both are in logs/10. Each test ran in its own cold boot.
+
+| C's condition | test | log | result |
+|---|---|---|---|
+| (a) no regression | foreground Logout(1), no inhibitor | 12 | ends in 0.3 s |
+| (a) | foreground Logout(1) with an app inhibitor | 13 | Unity's dialog stays (20 s, no key); Enter logs out |
+| (a) | external Logout(0), no inhibitor | 14 | the dialog stays (15 s, IsSessionRunning true); Enter logs out |
+| (a) | Unity's own menu: the indicator's Log Out with an app inhibitor | 15 | first Enter → Unity shows the inhibitor (:418) → second Enter logs out; as before |
+| (a) | Unity's own menu: the indicator's Shut Down | 16 | the SHUTDOWN dialog, one Enter, the guest powers off in about 6 s |
+| (b) the foreground -007 reproduction | app inhibitor and a late client, Logout(1), no key | 11 | **unchanged: logout with no click** about 0.1 s after the late answer. Logout(1) is NO_CONFIRMATION, so point 6 does not apply; the re-Open carries the app inhibitor and Unity +unity15 confirms it. Fixed only by the Unity half |
+| (c) cancel → Close | an own logout (indicator, Enter) held by an XSMP client's interaction; the client then sends InteractDone(cancel=True) | 17 | the session is back in RUNNING; cinnamon-session sent Close; Unity's dialog was hidden (17-cc-after-cancel.png); a fresh logout from the indicator worked with one Enter |
+
+Not covered here:
+- A Reboot from Unity's menu: rebooting from inside the guest is not allowed. The shutdown path covers the same code.
+- -006 itself: on +unity15, Unity's Close does not clear `pending_action_`. That part needs the Unity half.
+
+target2 was restored to Clean-2 afterwards and checked from inside (logs/18).
+
+Known gap for +unity10: **the Unity half**. UNITY-20261201-007 stays open until unity +unity17.

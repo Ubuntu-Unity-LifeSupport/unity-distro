@@ -1,0 +1,28 @@
+== fg7 at 2026-12-02T16:51:07Z, boot 2026-12-02 18:48:24; 6.4.2-1+unity10; session manager 2376; session 3
+  [165.88 s] Logout(1)
+  [170.91 s] +5 s: alive
+  [175.94 s] +10 s: gone
+-- inhibit-hold
+      0.02 s  Inhibit(flags 1) cookie 1472087976
+-- xsmp-slow
+      0.00 s  connected, client id 106501de73f5067499179623026786112300000023760053
+      0.00 s  SaveYourself (save_type 1, shutdown 0, interact_style 0, fast 0)
+      0.00 s  SaveYourselfDone(True)
+      0.00 s  SaveComplete
+      2.82 s  SaveYourself (save_type 0, shutdown 1, interact_style 2, fast 0)
+      7.84 s  InteractRequest(SmDialogNormal)
+      7.85 s  Interact granted; InteractDone(cancel=False), SaveYourselfDone(True)
+      7.86 s  SaveComplete
+      7.91 s  Die
+-- Unity (compiz) journal lines about the end-session dialog
+  [  171.023790] target2 systemd[1189]: Stopped target unity-session.target - User systemd services for the Unity graphical session.
+  [  171.341444] target2 systemd[1189]: Stopped unity-session.service - Unity Session Manager.
+  [  171.341761] target2 systemd[1189]: unity-session.service: Consumed 2.371s CPU time over 1min 15.006s wall clock time, 104M memory peak.
+-- journal (session manager, since the start of the step)
+  [  166.950037] target2 cinnamon-session[2376]: cinnamon-session-binary[2376]: WARNING: t+67.61144s: Client '/org/gnome/SessionManager/Client7' failed to reply before timeout
+  [  166.949957] target2 cinnamon-session-binary[2376]: WARNING: t+67.61144s: Client '/org/gnome/SessionManager/Client7' failed to reply before timeout
+  [  171.991577] target2 systemd-logind[860]: Session 3 logged out. Waiting for processes to exit.
+  [  172.028333] target2 systemd-logind[860]: Removed session 3.
+  [  173.000261] target2 systemd-logind[860]: New session 'c1' of user 'lightdm' with class 'greeter' and type 'x11'.
+  [  173.118407] target2 systemd-logind[860]: New session '23' of user 'lightdm' with class 'manager-early' and type 'unspecified'.
+  note (condition (b)): UNCHANGED with cinnamon-session +unity10 on unity +unity15. Logout(1) is NO_CONFIRMATION, so +unity10's 'wait for the shell' rule does not apply, and the app inhibitor still inhibits; the late answer re-opens Unity's dialog with inhibitors and Unity +unity15 confirms the repeated Open (logout at 171.0 s, about 0.1 s after the answer, no key). The fix for this case is the Unity half (+unity17).
