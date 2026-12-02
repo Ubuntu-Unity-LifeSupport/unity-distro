@@ -10,8 +10,8 @@ title: cinnamon-session - in an inactive session, skip in END_SESSION (or give a
   already failed the query phase
 package: cinnamon-session 6.4.2-1+unity8 (live)
 target_series: resolute
-status: cinnamon-session 6.4.2-1+unity9 built and tested on target2 (2026-12-01); Design Challenger APPROVE
-  (round 5, dc-round5.md); Verifier next
+status: PUBLISHED - cinnamon-session 6.4.2-1+unity9 published 2026-12-01 22:45Z (snapshot
+  unity-resolute-20261129-001); live check on target2 PASS 2026-12-02 (gate/target-verification.txt)
 ```
 
 ## Facts (from UNITY-20261017-002 and UNITY-20261013-009)
@@ -172,3 +172,12 @@ On resume:
 3. PATCHES → published.
 4. The merge request.
 5. Then UNITY-20261201-007 together with -006.
+
+## Resumed 2026-12-02: the live check, PUBLISHED
+
+- The live VM check passed (gate/target-verification.txt): apt took 6.4.2-1+unity9 from the live repository with the
+  gated sha256s, both from Clean-2 and after a downgrade to +unity8. A switched-away logout took 31.4 s and a
+  foreground logout 0.4 s.
+- The board says PUBLISHED.
+- The package default branch `unity/resolute` is at 2e3bd31.
+- The PATCHES.md rows are `published`.
