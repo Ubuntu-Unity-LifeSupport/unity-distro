@@ -107,3 +107,13 @@ Not covered here:
 target2 was restored to Clean-2 afterwards and checked from inside (logs/18).
 
 Known gap for +unity10: **the Unity half**. UNITY-20261201-007 stays open until unity +unity17.
+
+## Stopping point (paused 2026-12-02)
+
+- unity +unity17 is built from packages/unity 64b04a1d (build-unity17/, Status: successful). The manifest lists our published libnux +unity3 (from /srv/aptly/public/pool) as extra build dependencies.
+- The unit-test proof is still running: test-only sbuilds of +unity17 and of 62adc60 + the tests commit, in /srv/build/B-1201-007-utest.
+  - unity's package build has unit tests off (UNITY-20261008-012). With them on, unrelated tests fail to compile on GCC 15 (IndicatorEntry.h: uint32_t undeclared).
+  - So the run configures a separate obj-utest tree with tests on, builds only test-gnome-session-manager and runs it under dbus-run-session + xvfb-run. The shipped configure is unchanged.
+  - Results not yet recorded.
+- Not started: the combined target2 test of cinnamon-session +unity10 + unity +unity17, the Verifier, the gates.
+- target2: Clean-2 (no ~/.dirty), idle, running.
