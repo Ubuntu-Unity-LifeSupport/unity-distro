@@ -168,6 +168,33 @@ fg7)   # UNITY-20261201-007 in the foreground: an app inhibitor and a client ans
   echo "-- Unity (compiz) journal lines about the end-session dialog"
   journalctl -b --no-pager -q -o short-monotonic --since "@$START" | grep -E "unity.session|Open request|pending action|Dropping stale|inhibited" | sed 's/^/  /' | tail -12
   journal ;;
+a1)   # +unity10 regression: foreground Logout(1), no inhibitor
+  start a1; logout1; wait_end 30; journal ;;
+a2)   # foreground Logout(1) with an app inhibitor: Unity's dialog; no key for 20 s; then (builder) Enter -> run 'after'
+  start a2
+  nohup /usr/bin/python3 $P/inhibit-hold.py 900 > /tmp/a2-ih.txt 2>&1 < /dev/null &
+  sleep 3; logout1; sleep 20; mark "20 s, no key: $(alive && echo alive || echo gone)"; echo "  (now Enter from builder)" ;;
+ind)  # Unity's own menu item: indicator-session action ARG (logout|power-off|reboot) over D-Bus, as a click does
+  start ind
+  [ "${2:-}" = inhibit ] && { nohup /usr/bin/python3 $P/inhibit-hold.py 900 > /tmp/ind-ih.txt 2>&1 < /dev/null & sleep 3; }
+  gdbus call --session -d com.canonical.indicator.session -o /com/canonical/indicator/session -m org.gtk.Actions.Activate ${3:-logout} '[]' '{}' 2>&1 | sed 's/^/  gdbus: /'
+  mark "indicator action ${3:-logout}${2:+ ($2)}"; sleep 3; mark "$(alive && echo alive || echo gone)"; echo "  (now keys from builder)" ;;
+l0)   # external Logout(0) (asks for confirmation), no inhibitor: dialog stays 15 s; then (builder) Enter
+  start l0
+  gdbus call --session -d org.gnome.SessionManager -o /org/gnome/SessionManager -m org.gnome.SessionManager.Logout 0 > /dev/null 2>&1; mark "Logout(0)"
+  sleep 15; mark "15 s, no key: $(alive && echo alive || echo gone); IsSessionRunning $(gdbus call --session -d org.gnome.SessionManager -o /org/gnome/SessionManager -m org.gnome.SessionManager.IsSessionRunning 2>&1)"; echo "  (now Enter from builder)" ;;
+cc)   # cancel -> Close: an own logout (indicator), whose XSMP client asks to interact and then cancels;
+      # then the dialog's state and a fresh logout request
+  start cc
+  nohup $P/xsmp-late-end interact 1 > /tmp/cc-int.txt 2>&1 < /dev/null & IP=$!
+  sleep 3
+  gdbus call --session -d com.canonical.indicator.session -o /com/canonical/indicator/session -m org.gtk.Actions.Activate logout '[]' '{}' > /dev/null 2>&1; mark "indicator logout"
+  echo "  (builder: Enter on Log Out now, then run 'cc2 $IP')" ;;
+cc2)
+  start cc2; kill -USR1 ${2}; sleep 3; mark "client cancelled: $(alive && echo alive || echo gone); IsSessionRunning $(gdbus call --session -d org.gnome.SessionManager -o /org/gnome/SessionManager -m org.gnome.SessionManager.IsSessionRunning 2>&1)"
+  echo "-- client"; sed 's/^/  /' /tmp/cc-int.txt
+  journalctl -b --no-pager -q -o short-monotonic --since "-2min" | grep -E "Cancelling|Close|Open request|pending action|Dropping stale|inhibited|Refreshing" | sed 's/^/  /' | tail -12
+  echo "  (builder: screenshot; then 'ind - logout' and Enter: a fresh logout must work)" ;;
 r1)   # regression: xsmp-slow answering inside the grace (3 s late), switched away, Logout(1)
   start r1
   nohup $P/xsmp-slow 3 45 > /tmp/r1-slow.txt 2>&1 < /dev/null &
