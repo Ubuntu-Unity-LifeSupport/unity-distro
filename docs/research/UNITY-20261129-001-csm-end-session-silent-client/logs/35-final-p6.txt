@@ -1,0 +1,21 @@
+== p6 at 2026-12-01T22:16:52Z, boot 2026-12-02 00:14:27; 6.4.2-1+unity9; session manager 2243; session 3
+  [153.44 s] switched away; session active no
+  [153.56 s] Logout(1)
+  [163.95 s] loginctl terminate-session 3
+  [164.63 s] session manager gone (1,0 s after the reference point)
+-- journal (session manager, since the start of the step)
+  [  144.225947] target2 systemd-logind[872]: New session '10' of user 'mike' with class 'user' and type 'tty'.
+  [  150.245532] target2 systemd-logind[872]: New session 'c1' of user 'lightdm' with class 'greeter' and type 'x11'.
+  [  150.439753] target2 systemd-logind[872]: New session '11' of user 'lightdm' with class 'manager-early' and type 'unspecified'.
+  [  164.116472] target2 systemd-logind[872]: Removed session 3.
+  [  164.136190] target2 cinnamon-session[2243]: cinnamon-session-binary[2243]: WARNING: t+33.99233s: logind session 3 (/org/freedesktop/login1/session/_33) was removed
+  [  164.136190] target2 cinnamon-session[2243]: cinnamon-session-binary[2243]: WARNING: t+33.99283s: The session is being ended from outside; ending it as a logout
+  [  164.135127] target2 cinnamon-session-binary[2243]: WARNING: t+33.99233s: logind session 3 (/org/freedesktop/login1/session/_33) was removed
+  [  164.143577] target2 cinnamon-session-binary[2243]: WARNING: t+33.99283s: The session is being ended from outside; ending it as a logout
+  [  164.248703] target2 cinnamon-session[2243]: cinnamon-session-binary[2243]: WARNING: t+34.10617s: could not get session class: No such device or address
+  [  164.248743] target2 cinnamon-session-binary[2243]: WARNING: t+34.10617s: could not get session class: No such device or address
+-- session source and removal (whole boot):
+  [  130.179453] target2 cinnamon-session-binary[2243]: WARNING: t+0.03700s: logind session 3 taken from User.Display
+  [  164.135127] target2 cinnamon-session-binary[2243]: WARNING: t+33.99233s: logind session 3 (/org/freedesktop/login1/session/_33) was removed
+  [  164.143577] target2 cinnamon-session-binary[2243]: WARNING: t+33.99283s: The session is being ended from outside; ending it as a logout
+  guest up: up 2 minutes

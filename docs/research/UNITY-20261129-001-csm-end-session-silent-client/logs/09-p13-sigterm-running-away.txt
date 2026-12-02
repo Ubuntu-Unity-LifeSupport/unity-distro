@@ -1,0 +1,13 @@
+== p13 at 2026-12-01T20:36:27Z, boot 2026-12-01 22:34:13; 6.4.2-1+unity9; session manager 2196; session 2
+  [139.82 s] switched away; session active no
+  unity-session.service MainPID 2196, session manager 2196: same
+  [144.88 s] SIGTERM to main
+  [146.31 s] session manager gone (1,4 s after the reference point)
+-- journal (session manager, since the start of the step)
+  [  134.282623] target2 systemd-logind[857]: New session '10' of user 'mike' with class 'user' and type 'tty'.
+  [  135.818521] target2 systemd-logind[857]: New session 'c1' of user 'lightdm' with class 'greeter' and type 'x11'.
+  [  135.952059] target2 systemd-logind[857]: New session '11' of user 'lightdm' with class 'manager-early' and type 'unspecified'.
+  [  144.876742] target2 cinnamon-session[2196]: cinnamon-session-binary[2196]: WARNING: t+64.73784s: The session is being ended from outside; ending it as a logout
+  [  144.870802] target2 cinnamon-session-binary[2196]: WARNING: t+64.73784s: The session is being ended from outside; ending it as a logout
+  [  145.943353] target2 cinnamon-session[2196]: cinnamon-session-binary[2196]: WARNING: t+65.81020s: Client '/org/gnome/SessionManager/Client5' failed to reply before timeout
+  [  145.943183] target2 cinnamon-session-binary[2196]: WARNING: t+65.81020s: Client '/org/gnome/SessionManager/Client5' failed to reply before timeout

@@ -1,0 +1,32 @@
+== p7 at 2026-12-01T20:39:48Z, boot 2026-12-01 22:37:35; 6.4.2-1+unity9; session manager 2259; session 3
+  [136.46 s] Logout(1)
+  [140.56 s] Unity's dialog should be up: alive; name owner :1.54; IsSessionRunning (false,)
+  unity-session.service MainPID 2259, session manager 2259: same
+  [140.60 s] SIGTERM to main
+  [142.85 s] after SIGTERM: alive; name owner :1.54; IsSessionRunning (false,)
+  dialog.IgnoreInhibitors: ()
+  [142.91 s] alive; name owner :1.54; IsSessionRunning (false,)
+  dialog.Cancel: ()
+  [142.98 s] alive; name owner :1.54; IsSessionRunning (false,)
+  dialog.Restart: ()
+  [143.03 s] alive; name owner :1.54; IsSessionRunning (false,)
+  [165.85 s] session manager gone (29,3 s after the reference point)
+-- xsmp-late-end
+      0.00 s  connected, client id 104c9ae3913bbeb096179615758859969500000022590051
+      0.00 s  SaveYourself (save_type 1, shutdown 0, interact_style 0, fast 0)
+      0.00 s  SaveYourselfDone(True)
+      0.00 s  SaveComplete
+      2.96 s  SaveYourself (save_type 0, shutdown 1, interact_style 2, fast 0)
+      2.96 s  SaveYourselfDone(True)
+      2.96 s  SaveComplete
+      7.11 s  SaveYourself (save_type 0, shutdown 1, interact_style 0, fast 1)
+      7.11 s  saving slowly
+     32.17 s  SaveYourselfDone(True) (slow save finished)
+     32.17 s  SaveComplete
+     32.17 s  Die
+-- journal (session manager, since the start of the step)
+  [  132.963547] target2 systemd-logind[873]: New session '10' of user 'mike' with class 'user' and type 'tty'.
+  [  140.595852] target2 cinnamon-session[2259]: cinnamon-session-binary[2259]: WARNING: t+60.73637s: The session is being ended from outside; ending it as a logout
+  [  140.596471] target2 cinnamon-session-binary[2259]: WARNING: t+60.73637s: The session is being ended from outside; ending it as a logout
+  guest up: up 2 minutes
+0

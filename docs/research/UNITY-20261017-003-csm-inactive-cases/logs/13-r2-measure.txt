@@ -1,0 +1,124 @@
+== round-2 measurements at 2026-12-01T17:20:53Z, boot 2026-12-01 19:18:45
+  cinnamon-session	6.4.2-1+unity8
+  libpam-systemd:amd64	259.9-0ubuntu0.1
+  light-locker	1.8.0-3ubuntu4+unity5
+  lightdm	1.32.0-6ubuntu4+unity2
+  polkitd	127-2ubuntu1.1
+  systemd	259.9-0ubuntu0.1
+  unity	7.7.1+26.04.20260306-0ubuntu3+unity14
+  unity-settings-daemon	15.04.1+21.10.20220802-0ubuntu7+unity16
+-- M3 cgroup
+  pid 2241: /usr/lib/x86_64-linux-gnu/cinnamon-session/cinnamon-session-binary --session=unity 
+    cgroup: /user.slice/user-1000.slice/user@1000.service/app.slice/unity-session.service
+  mike's display session 3 scope: session-3.scope
+  unity-session.service: ActiveState=active
+  unity-session.service: TimeoutStopUSec=1min 30s
+  unity-session.service: MainPID=2241
+  unity-session.service: KillMode=control-group
+-- M1a: can, mike active (control)
+== can (active) at 2026-12-01T17:20:53Z; mike's session 3 active yes
+  10 1000 mike -     3950 user    - no -
+   2 1000 mike -     1221 manager - no -
+   3 1000 mike seat0 1223 user    - no -
+  subject check: 0::/user.slice/user-1000.slice/session-3.scope
+  CanPowerOff: s "yes"
+  CanReboot: s "yes"
+  CanSuspend: s "yes"
+  logind inhibitors:
+    ModemManager                 0    root 1062 ModemManager    sleep                                                    ModemManager needs to reset devices                       delay
+    NetworkManager               0    root 1033 NetworkManager  sleep                                                    NetworkManager needs to turn off networks                 delay
+    Realtime Kit                 0    root 1305 rtkit-daemon    sleep                                                    Demote realtime scheduling and stop canary.               delay
+    UPower                       0    root 2728 upowerd         sleep                                                    Pause device polling                                      delay
+    Unattended Upgrades Shutdown 0    root 1104 unattended-upgr shutdown                                                 Stop ongoing upgrades or perform upgrades before shutdown delay
+    mike                         1000 mike 2244 unity-settings- handle-lid-switch                                        Multiple displays attached                                block
+    mike                         1000 mike 2244 unity-settings- handle-power-key:handle-suspend-key:handle-hibernate-key GNOME handling keypresses                                 block
+    mike                         1000 mike 2244 unity-settings- sleep                                                    GNOME needs to lock the screen                            delay
+-- M1b: can, switched away, greeter in front
+== can (greeter) at 2026-12-01T17:21:04Z; mike's session 3 active no
+  10 1000 mike    -     3950 user          - no -
+  11  109 lightdm -     4099 manager-early - no -
+   2 1000 mike    -     1221 manager       - no -
+   3 1000 mike    seat0 1223 user          - no -
+  c1  109 lightdm seat0 4091 greeter       - no -
+  subject check: 0::/user.slice/user-1000.slice/session-3.scope
+  CanPowerOff: s "yes"
+  CanReboot: s "yes"
+  CanSuspend: s "yes"
+  logind inhibitors:
+    ModemManager                 0    root 1062 ModemManager    sleep                                                    ModemManager needs to reset devices                       delay
+    NetworkManager               0    root 1033 NetworkManager  sleep                                                    NetworkManager needs to turn off networks                 delay
+    Realtime Kit                 0    root 1305 rtkit-daemon    sleep                                                    Demote realtime scheduling and stop canary.               delay
+    UPower                       0    root 2728 upowerd         sleep                                                    Pause device polling                                      delay
+    Unattended Upgrades Shutdown 0    root 1104 unattended-upgr shutdown                                                 Stop ongoing upgrades or perform upgrades before shutdown delay
+    mike                         1000 mike 2244 unity-settings- handle-lid-switch                                        Multiple displays attached                                block
+    mike                         1000 mike 2244 unity-settings- handle-power-key:handle-suspend-key:handle-hibernate-key GNOME handling keypresses                                 block
+    mike                         1000 mike 2244 unity-settings- sleep                                                    GNOME needs to lock the screen                            delay
+-- M2a: activity after loginctl activate (light-locker)
+== activity at 2026-12-01T17:21:04Z; mike's session 3
+  [139.79] loginctl activate rc=0
+  [139.86] Active=no seat0-active=c1
+  [140.20] Active=yes seat0-active=3
+  [175.01] end; sessions:
+    10 1000 mike    -     3950 user          - no -
+    11  109 lightdm -     4099 manager-early - no -
+     2 1000 mike    -     1221 manager       - no -
+     3 1000 mike    seat0 1223 user          - no -
+    c1  109 lightdm seat0 4091 greeter       - no -
+-- M2b: loginctl unlock-session, then activity
+  [175.07] loginctl unlock-session rc=0
+== activity at 2026-12-01T17:21:40Z; mike's session 3
+  [175.13] loginctl activate rc=0
+  [175.17] Active=yes seat0-active=3
+  [206.94] end; sessions:
+    10 1000 mike    -     3950 user          - no -
+    11  109 lightdm -     4099 manager-early - no -
+     2 1000 mike    -     1221 manager       - no -
+     3 1000 mike    seat0 1223 user          - no -
+    c1  109 lightdm seat0 4091 greeter       - no -
+-- M1c: utest active on tty3
+  seat0 active session: 12
+  10 1000 mike    -     3950 user          -    no -
+  11  109 lightdm -     4099 manager-early -    no -
+  12 1001 utest   seat0 5307 user          tty3 no -
+  13 1001 utest   -     5347 manager       -    no -
+   2 1000 mike    -     1221 manager       -    no -
+   3 1000 mike    seat0 1223 user          -    no -
+  c1  109 lightdm seat0 4091 greeter       -    no -
+== can (utest) at 2026-12-01T17:22:21Z; mike's session 3 active no
+  10 1000 mike    -     3950 user          -    no -
+  11  109 lightdm -     4099 manager-early -    no -
+  12 1001 utest   seat0 5307 user          tty3 no -
+  13 1001 utest   -     5347 manager       -    no -
+   2 1000 mike    -     1221 manager       -    no -
+   3 1000 mike    seat0 1223 user          -    no -
+  c1  109 lightdm seat0 4091 greeter       -    no -
+  subject check: 0::/user.slice/user-1000.slice/session-3.scope
+  CanPowerOff: s "yes"
+  CanReboot: s "yes"
+  CanSuspend: s "yes"
+  logind inhibitors:
+    ModemManager                 0    root 1062 ModemManager    sleep                                                    ModemManager needs to reset devices                       delay
+    NetworkManager               0    root 1033 NetworkManager  sleep                                                    NetworkManager needs to turn off networks                 delay
+    Realtime Kit                 0    root 1305 rtkit-daemon    sleep                                                    Demote realtime scheduling and stop canary.               delay
+    UPower                       0    root 2728 upowerd         sleep                                                    Pause device polling                                      delay
+    Unattended Upgrades Shutdown 0    root 1104 unattended-upgr shutdown                                                 Stop ongoing upgrades or perform upgrades before shutdown delay
+    Unity                        1000 mike 2816 compiz          sleep                                                    Unity needs to lock the screen                            delay
+    mike                         1000 mike 2244 unity-settings- handle-lid-switch                                        Multiple displays attached                                block
+    mike                         1000 mike 2244 unity-settings- handle-power-key:handle-suspend-key:handle-hibernate-key GNOME handling keypresses                                 block
+    mike                         1000 mike 2244 unity-settings- sleep                                                    GNOME needs to lock the screen                            delay
+-- seat0 active 12 (utest tty3); mike session 3 active no
+  cinnamon-session pid 2241 power-off: rc=0
+  cinnamon-session pid 2241 reboot: rc=0
+-- seat0 active 3; mike active yes; utest session 12 active no
+  cinnamon-session pid 2241 power-off: rc=0
+  utest bash pid 5371 (session 12, inactive, not admin) power-off: rc=2
+  cinnamon-session pid 2241 reboot: rc=0
+  utest bash pid 5371 (session 12, inactive, not admin) reboot: rc=2
+(pkcheck rc: 0 authorized, 1 not authorized, 2 challenge/dismissed)
+  utest bash pid 5371 (session 12, inactive) after usermod -aG sudo (the running process keeps its old groups) power-off: rc=2
+  utest bash pid 5371 (session 12, inactive) after usermod -aG sudo (the running process keeps its old groups) reboot: rc=2
+sudo:x:27:mike,utest
+  utest process groups: Groups:	1001 
+гру 01 19:19:13 target2 systemd[1]: Starting polkit.service - Authorization Manager...
+гру 01 19:19:13 target2 polkitd[873]: Started polkitd version 127
+гру 01 19:19:22 target2 systemd[1]: Started polkit.service - Authorization Manager.

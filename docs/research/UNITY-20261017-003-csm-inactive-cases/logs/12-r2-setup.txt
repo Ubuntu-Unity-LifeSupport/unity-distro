@@ -1,0 +1,47 @@
+  cinnamon-session	6.4.2-1
+  libpam-systemd:amd64	259.5-0ubuntu3.4
+  light-locker	1.8.0-3ubuntu4
+  lightdm	1.32.0-6ubuntu4
+  polkitd	127-2ubuntu1.1
+  systemd	259.5-0ubuntu3.4
+  unity	7.7.1+26.04.20260306-0ubuntu3
+  unity-settings-daemon	15.04.1+21.10.20220802-0ubuntu6
+== restore checked inside at 2026-12-01T16:54:02Z, boot 2026-12-01 18:51:42
+  ls: cannot access '/home/mike/.dirty': No such file or directory
+  mike password set
+  utest password set: uid=1001(utest) gid=1001(utest) groups=1001(utest)
+-- polkit defaults for the login1 power actions
+  org.freedesktop.login1.power-off: any: auth_admin_keep inactive: auth_admin_keep active: yes
+  org.freedesktop.login1.power-off-multiple-sessions: any: auth_admin_keep inactive: auth_admin_keep active: yes
+  org.freedesktop.login1.power-off-ignore-inhibit: any: auth_admin_keep inactive: auth_admin_keep active: auth_admin_keep
+  org.freedesktop.login1.reboot: any: auth_admin_keep inactive: auth_admin_keep active: yes
+  org.freedesktop.login1.reboot-multiple-sessions: any: auth_admin_keep inactive: auth_admin_keep active: yes
+  rules: 
+  rules: /usr/share/polkit-1/rules.d/:
+  rules: 01-unity-greeter.rules
+  rules: 10-systemd-logind-root-ignore-inhibitors.rules
+  rules: 10-systemd-logind-root-ignore-inhibitors.rules.example
+  rules: 49-ubuntu-admin.rules
+  rules: 50-default.rules
+  rules: com.ubuntu.desktop.rules
+  rules: empower.rules
+  rules: gnome-control-center.rules
+  rules: org.a11y.brlapi.rules
+  rules: org.freedesktop.NetworkManager.rules
+  rules: org.freedesktop.bolt.rules
+  rules: org.freedesktop.fwupd.rules
+  rules: org.freedesktop.packagekit.rules
+  rules: org.gtk.vfs.file-operations.rules
+  rules: systemd-networkd.rules
+  rules: unity-control-center.rules
+  update rc=0
+  Date: Tue, 01 Dec 2026 11:44:42 UTC
+  full-upgrade rc=0
+  cinnamon-session	6.4.2-1+unity8
+  libpam-systemd:amd64	259.9-0ubuntu0.1
+  light-locker	1.8.0-3ubuntu4+unity5
+  lightdm	1.32.0-6ubuntu4+unity2
+  polkitd	127-2ubuntu1.1
+  systemd	259.9-0ubuntu0.1
+  unity	7.7.1+26.04.20260306-0ubuntu3+unity14
+  unity-settings-daemon	15.04.1+21.10.20220802-0ubuntu7+unity16

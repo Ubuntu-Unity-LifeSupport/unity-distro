@@ -1,0 +1,19 @@
+== r3 at 2026-12-01T22:33:18Z, boot 2026-12-02 00:31:07; 6.4.2-1+unity9; session manager 2258; session 3
+  at-spi2-registryd 1974
+  [132.11 s] Logout(1)
+  [172.15 s] 40 s: alive
+  (screenshot from builder now)
+  [182.17 s] SIGCONT
+  [244.49 s] session manager STILL ALIVE (62,3 s after the reference point)
+-- journal (session manager, since the start of the step)
+  [  132.941518] target2 cinnamon-session[2258]: cinnamon-session-binary[2258]: WARNING: t+13.39284s: Client '/org/gnome/SessionManager/Client5' failed to reply before timeout
+  [  132.941452] target2 cinnamon-session-binary[2258]: WARNING: t+13.39284s: Client '/org/gnome/SessionManager/Client5' failed to reply before timeout
+  [  132.943651] target2 cinnamon-session[2258]: cinnamon-session-binary[2258]: WARNING: t+13.39307s: Client '/org/gnome/SessionManager/Client3' failed to reply before timeout
+  [  132.943651] target2 cinnamon-session[2258]: cinnamon-session-binary[2258]: WARNING: t+13.39313s: Failed to open the shell's end-session dialog, falling back to Gtk end-session dialog: Cannot invoke method; proxy is for the well-known name org.gnome.Shell without an owner, and proxy was constructed with the G_DBUS_PROXY_FLAGS_DO_NOT_AUTO_START flag
+  [  132.943651] target2 cinnamon-session[2258]: cinnamon-session-binary[2258]: CRITICAL: t+13.39314s: Session not in running phase, previous dialog may have exited unexpectedly
+  [  132.941654] target2 cinnamon-session-binary[2258]: WARNING: t+13.39307s: Client '/org/gnome/SessionManager/Client3' failed to reply before timeout
+  [  132.941711] target2 cinnamon-session-binary[2258]: WARNING: t+13.39313s: Failed to open the shell's end-session dialog, falling back to Gtk end-session dialog: Cannot invoke method; proxy is for the well-known name org.gnome.Shell without an owner, and proxy was constructed with the G_DBUS_PROXY_FLAGS_DO_NOT_AUTO_START flag
+  [  132.941719] target2 cinnamon-session-binary[2258]: CRITICAL: t+13.39314s: Session not in running phase, previous dialog may have exited unexpectedly
+  [  161.642368] target2 cinnamon-session-quit.py[3161]: AT-SPI: Could not obtain desktop path or name
+  note: INVALID RUN (test timing): Logout(1) was sent when the session manager was 13 s old (t+13.39), before Unity had registered its end-session dialog (org.gnome.Shell proxy without an owner), so the Gtk fallback path ran. The runner waited for 120 s since boot, not for a settled session; repeated in 41-final-r3 with the session manager at least 60 s old.
+  verifier follow-up: the session manager staying alive after SIGCONT here is the Gtk fallback's normal outcome, not a hang: launch_gtk_dialog's recovery cancelled the end of the session (CRITICAL 'Session not in running phase') and spawned cinnamon-session-quit, which then waits for the user (cinnamon-session-quit.py line at 161.6 s). The session was back in RUNNING with a dialog nobody answered; it is the same path as UNITY-20261017-003 logs/02-07, reached here because Unity's dialog was not yet registered at t+13 s.

@@ -1,0 +1,20 @@
+== p2 at 2026-12-01T22:06:37Z, boot 2026-12-02 00:04:34; 6.4.2-1+unity9; session manager 2224; session 3
+  [130.19 s] switched away; session active no
+  [130.25 s] Logout(1)
+  [162.27 s] session manager gone (32,0 s after the reference point)
+-- xsmp-slow
+      0.00 s  connected, client id 10352549e43aff65ad179616279760396700000022240052
+      0.00 s  SaveYourself (save_type 1, shutdown 0, interact_style 0, fast 0)
+      0.00 s  SaveYourselfDone(True)
+      0.00 s  SaveComplete
+      7.17 s  SaveYourself (save_type 0, shutdown 1, interact_style 2, fast 0)
+     38.90 s  Die
+-- journal (session manager, since the start of the step)
+  [  122.463385] target2 systemd-logind[896]: Removed session 14.
+  [  122.600403] target2 systemd-logind[896]: New session '15' of user 'mike' with class 'user' and type 'tty'.
+  [  126.696011] target2 systemd-logind[896]: New session 'c1' of user 'lightdm' with class 'greeter' and type 'x11'.
+  [  126.780015] target2 systemd-logind[896]: New session '16' of user 'lightdm' with class 'manager-early' and type 'unspecified'.
+  [  161.955826] target2 cinnamon-session[2224]: cinnamon-session-binary[2224]: WARNING: t+79.59656s: Client '/org/gnome/SessionManager/Client5' failed to reply before timeout
+  [  161.955826] target2 cinnamon-session[2224]: cinnamon-session-binary[2224]: WARNING: t+79.59661s: Client '/org/gnome/SessionManager/Client6' failed to reply before timeout
+  [  161.955671] target2 cinnamon-session-binary[2224]: WARNING: t+79.59656s: Client '/org/gnome/SessionManager/Client5' failed to reply before timeout
+  [  161.955682] target2 cinnamon-session-binary[2224]: WARNING: t+79.59661s: Client '/org/gnome/SessionManager/Client6' failed to reply before timeout

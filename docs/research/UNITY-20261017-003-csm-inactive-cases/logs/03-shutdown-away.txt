@@ -1,0 +1,91 @@
+== shutdown away at 2026-11-29T17:43:47Z, boot 2026-11-29 19:41:48; cinnamon-session 6.4.2-1+unity8; pid 2296; binary sha256 51516ce66cfe7aba
+  bpftrace: Attached 7 probes
+  [131.86 s since boot] switched to the greeter; session active no
+  [131.88 s since boot] RequestShutdown
+  gdbus: ()
+  [162.13 s since boot] +30 s: session active no, running
+  [192.18 s since boot] +60 s: session active no, running
+  [222.27 s since boot] +90 s: session active no, running
+  [252.35 s since boot] +120 s: session active no, running
+  [252.38 s since boot] after the wait: session active no; cinnamon-session 2296 running
+    IsSessionRunning: (true,)
+    inhibitors:
+    dialog processes: 4303 cinnamon-session-quit 4332 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/python3 /usr/s
+    windows on :0 (named):
+      "Панель IBus" 1x1+0+0  +0+0
+      "Рабочий стол" 1280x800+0+0  +0+0
+      "Сеанс" 802x150+0+0  +0+0
+      "a11y-profile-manager-indicator" 10x10+10+10  +10+10
+      "bamfdaemon" 10x10+10+10  +10+10
+      "cinnamon-session-quit.py" 10x10+10+10  +10+10
+      "Compiz" 1x1+-100+-100  +-100+-100
+      "evolution-alarm-notify" 10x10+10+10  +10+10
+      "ibus-extension-gtk3" 10x10+10+10  +10+10
+      "ibus-ui-gtk3" 10x10+10+10  +10+10
+      "ibus-x11" 10x10+10+10  +10+10
+      "ibus-xim" 1x1+0+0  +0+0
+      "indicator-keyboard-service" 10x10+10+10  +10+10
+      "indicator-printers-service" 10x10+10+10  +10+10
+      "light-locker" 10x10+10+10  +10+10
+  [267.75 s since boot] 15 s after loginctl activate: session active no; cinnamon-session 2296 running
+    IsSessionRunning: (true,)
+    inhibitors:
+    dialog processes: 4303 cinnamon-session-quit 4332 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/python3 /usr/s
+    windows on :0 (named):
+      "Панель IBus" 1x1+0+0  +0+0
+      "Рабочий стол" 1280x800+0+0  +0+0
+      "Сеанс" 802x150+0+0  +239+357
+      "a11y-profile-manager-indicator" 10x10+10+10  +10+10
+      "bamfdaemon" 10x10+10+10  +10+10
+      "cinnamon-session-quit.py" 10x10+10+10  +10+10
+      "Compiz" 1x1+-100+-100  +-100+-100
+      "evolution-alarm-notify" 10x10+10+10  +10+10
+      "ibus-extension-gtk3" 10x10+10+10  +10+10
+      "ibus-ui-gtk3" 10x10+10+10  +10+10
+      "ibus-x11" 10x10+10+10  +10+10
+      "ibus-xim" 1x1+0+0  +0+0
+      "indicator-keyboard-service" 10x10+10+10  +10+10
+      "indicator-printers-service" 10x10+10+10  +10+10
+      "light-locker" 10x10+10+10  +10+10
+-- trace (shutdown-away-174347), s since boot
+  131,93 end_phase
+  131,93 xsmp_query_end_session client=0x5e5a6f67def0
+  131,93 xsmp_query_end_session client=0x5e5a6f625ab0
+  132,94 _on_query_end_session_timeout
+  132,94 end_session_or_report_inhibitors
+  157,97 cancel_end_session
+  
+  
+-- journal (cinnamon-session, lightdm, logind)
+  [   29.430293] target2 systemd[1]: Listening on systemd-logind-varlink.socket - User Login Management Varlink Socket.
+  [   31.124232] target2 systemd[1]: Starting systemd-logind.service - User Login Management...
+  [   31.962700] target2 systemd-logind[903]: New seat seat0.
+  [   32.076702] target2 systemd-logind[903]: Watching system buttons on /dev/input/event0 (Power Button)
+  [   32.076772] target2 systemd-logind[903]: Watching system buttons on /dev/input/event1 (Sleep Button)
+  [   32.076926] target2 systemd-logind[903]: Watching system buttons on /dev/input/event2 (AT Translated Set 2 keyboard)
+  [   32.077755] target2 systemd[1]: Started systemd-logind.service - User Login Management.
+  [   58.897973] target2 systemd-logind[903]: Session 1 logged out. Waiting for processes to exit.
+  [   64.285991] target2 systemd-logind[903]: Session 4 logged out. Waiting for processes to exit.
+  [   69.723373] target2 systemd-logind[903]: Session 5 logged out. Waiting for processes to exit.
+  [   75.364906] target2 systemd-logind[903]: Session 6 logged out. Waiting for processes to exit.
+  [   81.351370] target2 systemd-logind[903]: Session 7 logged out. Waiting for processes to exit.
+  [   86.909343] target2 systemd-logind[903]: Session 8 logged out. Waiting for processes to exit.
+  [   92.538818] target2 systemd-logind[903]: Session 9 logged out. Waiting for processes to exit.
+  [  118.911531] target2 systemd-logind[903]: Session 10 logged out. Waiting for processes to exit.
+  [  132.943176] target2 cinnamon-session[2296]: cinnamon-session-binary[2296]: WARNING: t+50.17738s: Client '/org/gnome/SessionManager/Client6' failed to reply before timeout
+  [  132.942761] target2 cinnamon-session-binary[2296]: WARNING: t+50.17738s: Client '/org/gnome/SessionManager/Client6' failed to reply before timeout
+  [  157.968839] target2 cinnamon-session[2296]: cinnamon-session-binary[2296]: WARNING: t+75.20327s: Failed to open the shell's end-session dialog, falling back to Gtk end-session dialog: Timeout was reached
+  [  157.968839] target2 cinnamon-session[2296]: cinnamon-session-binary[2296]: CRITICAL: t+75.20331s: Session not in running phase, previous dialog may have exited unexpectedly
+  [  157.968577] target2 cinnamon-session-binary[2296]: WARNING: t+75.20327s: Failed to open the shell's end-session dialog, falling back to Gtk end-session dialog: Timeout was reached
+  [  157.968590] target2 cinnamon-session-binary[2296]: CRITICAL: t+75.20331s: Session not in running phase, previous dialog may have exited unexpectedly
+  [  158.978490] target2 cinnamon-session[4303]: /usr/share/cinnamon-session/cinnamon-session-quit.py:91: PyGIDeprecationWarning: GLib.unix_signal_add is deprecated; use GLibUnix.signal_add instead
+  [  158.978490] target2 cinnamon-session[4303]:   GLib.unix_signal_add(GLib.PRIORITY_HIGH, signal.SIGTERM, self.on_terminate, None)
+12  109 lightdm -     4133 manager-early - no -
+13 1000 mike    -     4648 user          - no -
+ 2 1000 mike    -     1224 manager       - no -
+ 3 1000 mike    seat0 1328 user          - no -
+c1  109 lightdm seat0 4124 greeter       - no -
+rc=0
+VTNr=7
+Active=yes
+  note: the first loginctl activate left the greeter in front; the second activated the session, and light-locker's lock screen came up (screenshots -1, -2). Not followed further.

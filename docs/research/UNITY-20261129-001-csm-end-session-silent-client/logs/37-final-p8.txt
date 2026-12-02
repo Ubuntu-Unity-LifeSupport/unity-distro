@@ -1,0 +1,39 @@
+== p8 at 2026-12-01T22:23:28Z, boot 2026-12-02 00:21:23; 6.4.2-1+unity9; session manager 2205; session 3
+  [128.57 s] Logout(1)
+  [132.63 s] alive; name owner :1.43; IsSessionRunning (false,)
+  unity-session.service MainPID 2205, session manager 2205: same
+  [132.67 s] SIGTERM to main
+  [134.72 s] after SIGTERM: alive; name owner :1.43; IsSessionRunning (false,)
+  [136.77 s] after InteractDone(cancel=True): alive; name owner :1.43; IsSessionRunning (false,)
+  [157.97 s] session manager gone (29,4 s after the reference point)
+-- late
+      0.00 s  connected, client id 10cd68e5be34b48afe179616380883223900000022050053
+      0.00 s  SaveYourself (save_type 1, shutdown 0, interact_style 0, fast 0)
+      0.00 s  SaveYourselfDone(True)
+      0.00 s  SaveComplete
+      3.01 s  SaveYourself (save_type 0, shutdown 1, interact_style 2, fast 0)
+      3.01 s  SaveYourselfDone(True)
+      3.01 s  SaveComplete
+      7.12 s  SaveYourself (save_type 0, shutdown 1, interact_style 0, fast 1)
+      7.12 s  saving slowly
+     32.20 s  SaveYourselfDone(True) (slow save finished)
+     32.20 s  SaveComplete
+     32.20 s  Die
+-- interact
+      0.00 s  connected, client id 10cd68e5be34b48afe179616380883125000000022050052
+      0.00 s  SaveYourself (save_type 1, shutdown 0, interact_style 0, fast 0)
+      0.00 s  SaveYourselfDone(True)
+      0.00 s  SaveComplete
+      3.01 s  SaveYourself (save_type 0, shutdown 1, interact_style 2, fast 0)
+      3.01 s  InteractRequest(SmDialogNormal)
+      3.01 s  Interact granted; holding until SIGUSR1
+      9.18 s  InteractDone(cancel=True), SaveYourselfDone(True)
+      9.18 s  SaveComplete
+     32.20 s  Die
+-- journal (session manager, since the start of the step)
+  [  124.815254] target2 systemd-logind[846]: New session '14' of user 'mike' with class 'user' and type 'tty'.
+  [  125.023537] target2 systemd-logind[846]: Session 14 logged out. Waiting for processes to exit.
+  [  125.028745] target2 systemd-logind[846]: Removed session 14.
+  [  125.146659] target2 systemd-logind[846]: New session '15' of user 'mike' with class 'user' and type 'tty'.
+  [  132.666598] target2 cinnamon-session[2205]: cinnamon-session-binary[2205]: WARNING: t+49.49874s: The session is being ended from outside; ending it as a logout
+  [  132.666513] target2 cinnamon-session-binary[2205]: WARNING: t+49.49874s: The session is being ended from outside; ending it as a logout

@@ -1,0 +1,45 @@
+== p3 at 2026-12-01T21:56:55Z, boot 2026-12-01 23:54:48; 6.4.2-1+unity8; session manager 2222; session 3
+  [135.17 s] switched away; session active no
+  [135.22 s] Logout(1)
+  [172.53 s] returned (activate, unlock) 35 s after Logout(1)
+  [180.55 s] 8 s after the return: gone
+  (a screenshot is taken from builder now; then confirm in Unity's dialog with the keyboard and run 'p1test.sh after')
+-- 28 s after the return:
+/home/mike/p1/p1test.sh: строка 27: /proc//environ: Нет такого файла или каталога
+declare -x DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/1000/bus"
+declare -x HOME="/home/mike"
+declare -x LANG="ru_UA.UTF-8"
+declare -x LC_ADDRESS="uk_UA.UTF-8"
+declare -x LC_IDENTIFICATION="uk_UA.UTF-8"
+declare -x LC_MEASUREMENT="uk_UA.UTF-8"
+declare -x LC_MONETARY="uk_UA.UTF-8"
+declare -x LC_NAME="uk_UA.UTF-8"
+declare -x LC_NUMERIC="uk_UA.UTF-8"
+declare -x LC_PAPER="uk_UA.UTF-8"
+declare -x LC_TELEPHONE="uk_UA.UTF-8"
+declare -x LC_TIME="uk_UA.UTF-8"
+declare -x LOGNAME="mike"
+declare -x OLDPWD
+declare -x PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin"
+declare -x PWD="/home/mike"
+declare -x SHELL="/bin/bash"
+declare -x SHLVL="1"
+declare -x SSH_CLIENT="192.168.56.10 37742 22"
+declare -x SSH_CONNECTION="192.168.56.10 37742 192.168.56.30 22"
+declare -x USER="mike"
+declare -x XDG_RUNTIME_DIR="/run/user/1000"
+declare -x XDG_SESSION_CLASS="user"
+declare -x XDG_SESSION_ID="15"
+declare -x XDG_SESSION_TYPE="tty"
+== after at 2026-12-01T21:58:09Z, boot 2026-12-01 23:54:48; 6.4.2-1+unity8; session manager ; session 15
+  [200.71 s] gone
+-- journal (session manager, since the start of the step)
+[  117.031043] target2 cinnamon-session-binary[2222]: WARNING: t+32.04135s: Application 'pulseaudio.desktop' failed to register before timeout
+[  166.944188] target2 cinnamon-session-binary[2222]: WARNING: t+81.95751s: Client '/org/gnome/SessionManager/Client3' failed to reply before timeout
+[  173.274485] target2 systemd[1228]: Stopped target unity-session.target - User systemd services for the Unity graphical session.
+[  173.491295] target2 systemd[1228]: Stopped unity-session.service - Unity Session Manager.
+  note: P3 on the PUBLISHED +unity8 (same stack as the +unity9 run except light-locker +unity6, which went live at
+  21:09:19Z; unity +unity14). The grace ended about 31 s after Logout(1); the return was at 170-172.5 s; the session
+  manager was gone within 8 s of the return with no key sent - the same outcome as +unity9 (logs/15). So the
+  no-click logout on return is pre-existing: UNITY-20261201-007 (Unity auto-confirms the repeated Open), not
+  introduced by +unity9. The 'after' step's environment noise (no compiz left) is harmless.

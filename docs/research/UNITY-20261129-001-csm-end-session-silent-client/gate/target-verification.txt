@@ -1,0 +1,23 @@
+UNITY-20261129-001: verification after publication of cinnamon-session 6.4.2-1+unity9 (2026-12-01 22:50Z)
+
+publish_aptly.py --gate (gate sha256 73a7cbc1855d...) switched ./resolute to snapshot unity-resolute-20261129-001;
+write-once record ~/coordinator/publish-records/UNITY-20261129-001.json.
+
+Served-file check (http://192.168.56.10:8080, InRelease Date: Tue, 01 Dec 2026 22:45:29 UTC):
+- dists/resolute/main/binary-amd64/Packages lists cinnamon-session 6.4.2-1+unity9 (SHA256 777e0a7e98262066e571acebcf4eabbe5457e126a7bf385444964d308a2ef11b)
+  and cinnamon-session-common 6.4.2-1+unity9 (SHA256 4f9e16905233362ce780d296fa9fa98df5d9728f85fbf708a679aa38cc7edff4),
+  equal to the gated build and to the debs tested on target2 (gate/target-test.txt).
+- The served files themselves hash to 777e0a7e98262066... and 4f9e16905233362c...
+
+Live VM check (2026-12-02, after the pause; target-verification-setup.txt, target-verification-live.txt, logs/50-52):
+- target2 Clean-2 -> live and full-upgrade (2026-12-01 22:51Z, InRelease 22:45:29 UTC): apt downloaded and installed
+  cinnamon-session 6.4.2-1+unity9 from the live repository; the downloaded debs hash to 777e0a7e98262066... and
+  4f9e16905233362c..., the gated build.
+- 2026-12-02 14:35Z: downgraded to 6.4.2-1+unity8 from the repository, removed the cached +unity9 debs, apt update
+  (InRelease 2026-12-02 09:08:36 UTC) and full-upgrade: 6.4.2-1+unity9 installed again, downloaded debs
+  777e0a7e98262066e571acebcf4eabbe5457e126a7bf385444964d308a2ef11b and
+  4f9e16905233362ce780d296fa9fa98df5d9728f85fbf708a679aa38cc7edff4 (= the gate); dpkg -V clean.
+- Cold boot, smoke: a switched-away Logout(1) ends in 31.4 s (logs/50); a foreground logout in 0.4 s (logs/51).
+- target2 restored to Clean-2 afterwards and checked from inside (logs/52).
+
+Result: PASS.

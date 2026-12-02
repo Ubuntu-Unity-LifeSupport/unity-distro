@@ -1,0 +1,53 @@
+== refuse away at 2026-11-29T17:49:30Z, boot 2026-11-29 19:47:36; cinnamon-session 6.4.2-1+unity8; pid 2227; binary sha256 51516ce66cfe7aba
+  bpftrace: Attached 7 probes
+  xsmp-refuse:     0.00 s  connected, client id 10fa7d68edb8f6c198179597457685047200000022270052
+  [128.23 s since boot] switched to the greeter; session active no
+  [128.24 s since boot] Logout(1)
+  gdbus: ()
+  [158.43 s since boot] +30 s: session active no, running
+  [188.47 s since boot] +60 s: session active no, running
+  [198.49 s since boot] cinnamon-session gone
+  [198.51 s since boot] after the wait: session active no; cinnamon-session 2227 gone
+-- trace (refuse-away-174930), s since boot
+  128,33 end_phase
+  128,35 xsmp_query_end_session client=0x5bcee7a28660
+  128,35 xsmp_query_end_session client=0x5bcee79dc420
+  128,35 xsmp_query_end_session client=0x5bcee79d3030
+  129,94 _on_query_end_session_timeout
+  159,95 _on_query_end_session_timeout
+  159,95 end_session_or_report_inhibitors
+  159,95 end_phase
+  189,97 end_phase
+  189,97 end_phase
+  
+  
+-- xsmp-refuse
+      0.00 s  connected, client id 10fa7d68edb8f6c198179597457685047200000022270052
+      0.00 s  SaveYourself (save_type 1, shutdown 0, interact_style 0, fast 0)
+      0.00 s  SaveYourselfDone(True)
+      0.00 s  SaveComplete
+      8.20 s  SaveYourself (save_type 0, shutdown 1, interact_style 2, fast 0)
+     23.22 s  SaveYourselfDone(False)
+     23.22 s  SaveComplete
+     39.80 s  SaveYourself (save_type 0, shutdown 1, interact_style 0, fast 1)
+     39.80 s  SaveYourselfDone(True)
+     39.81 s  SaveComplete
+     69.82 s  Die
+-- journal (cinnamon-session, lightdm, logind)
+  [   28.709684] target2 systemd[1]: Listening on systemd-logind-varlink.socket - User Login Management Varlink Socket.
+  [   29.762388] target2 systemd[1]: Starting systemd-logind.service - User Login Management...
+  [   31.021565] target2 systemd-logind[843]: New seat seat0.
+  [   31.082213] target2 systemd-logind[843]: Watching system buttons on /dev/input/event0 (Power Button)
+  [   31.082465] target2 systemd-logind[843]: Watching system buttons on /dev/input/event1 (Sleep Button)
+  [   31.082494] target2 systemd-logind[843]: Watching system buttons on /dev/input/event2 (AT Translated Set 2 keyboard)
+  [   31.083755] target2 systemd[1]: Started systemd-logind.service - User Login Management.
+  [   59.178466] target2 systemd-logind[843]: Session 1 logged out. Waiting for processes to exit.
+  [   64.894555] target2 systemd-logind[843]: Session 4 logged out. Waiting for processes to exit.
+  [   70.499574] target2 systemd-logind[843]: Session 5 logged out. Waiting for processes to exit.
+  [   76.121668] target2 systemd-logind[843]: Session 6 logged out. Waiting for processes to exit.
+  [   82.047824] target2 systemd-logind[843]: Session 7 logged out. Waiting for processes to exit.
+  [   87.829604] target2 systemd-logind[843]: Session 8 logged out. Waiting for processes to exit.
+  [  113.765859] target2 systemd-logind[843]: Session 9 logged out. Waiting for processes to exit.
+  [  159.956883] target2 cinnamon-session[2227]: cinnamon-session-binary[2227]: WARNING: t+78.65152s: Client '/org/gnome/SessionManager/Client6' failed to reply before timeout
+  [  159.953966] target2 cinnamon-session-binary[2227]: WARNING: t+78.65152s: Client '/org/gnome/SessionManager/Client6' failed to reply before timeout
+  note: csm-xsmp-client.c:1253 (save_yourself_done_callback) reports SaveYourselfDone(False) as is_ok=TRUE, so this client was an ordinary late answer; the logout ended as +unity8's grace path (Client6 compiz dropped at 159.95, END_SESSION 30 s, gone at 198.5). XSMP's is_ok=FALSE comes only from InteractRequest (csm-xsmp-client.c:1198).

@@ -1,0 +1,55 @@
+== inhibit fg at 2026-11-29T18:10:48Z, boot 2026-11-29 20:08:53; cinnamon-session 6.4.2-1+unity8; pid 2251; binary sha256 51516ce66cfe7aba
+  bpftrace: Attached 7 probes
+  inhibit-hold:     0.02 s  Inhibit(flags 1) cookie 1831098608
+    /org/gnome/SessionManager/Inhibitor1: ('b003-inhibit-hold',) ('UNITY-20261017-003 test',) flags (uint32 1,)
+  [124.13 s since boot] Logout(1)
+  gdbus: ()
+  [154.22 s since boot] +30 s: session active yes, running
+  [184.29 s since boot] +60 s: session active yes, running
+  [214.34 s since boot] +90 s: session active yes, running
+  [244.39 s since boot] +120 s: session active yes, running
+  [244.42 s since boot] after the wait: session active yes; cinnamon-session 2251 running
+    IsSessionRunning: (false,)
+    inhibitors:
+    /org/gnome/SessionManager/Inhibitor1: ('b003-inhibit-hold',) ('UNITY-20261017-003 test',) flags (uint32 1,)
+    dialog processes: 
+    windows on :0 (named):
+      "Панель IBus" 1x1+0+0  +0+0
+      "Рабочий стол" 1280x800+0+0  +0+0
+      "a11y-profile-manager-indicator" 10x10+10+10  +10+10
+      "bamfdaemon" 10x10+10+10  +10+10
+      "Compiz" 1x1+-100+-100  +-100+-100
+      "evolution-alarm-notify" 10x10+10+10  +10+10
+      "ibus-extension-gtk3" 10x10+10+10  +10+10
+      "ibus-ui-gtk3" 10x10+10+10  +10+10
+      "ibus-x11" 10x10+10+10  +10+10
+      "ibus-xim" 1x1+0+0  +0+0
+      "indicator-keyboard-service" 10x10+10+10  +10+10
+      "indicator-printers-service" 10x10+10+10  +10+10
+      "light-locker" 10x10+10+10  +10+10
+      "light-locker" 10x10+-100+-100  +-100+-100
+      "nemo-desktop" 10x10+10+10  +10+10
+-- trace (inhibit-fg-181048), s since boot
+  124,15 end_phase
+  124,15 xsmp_query_end_session client=0x63f730443950
+  124,15 xsmp_query_end_session client=0x63f730435670
+  124,18 end_session_or_report_inhibitors
+  
+  
+-- inhibit-hold
+      0.02 s  Inhibit(flags 1) cookie 1831098608
+-- journal (cinnamon-session, lightdm, logind)
+  [   31.239812] target2 systemd[1]: Listening on systemd-logind-varlink.socket - User Login Management Varlink Socket.
+  [   32.503714] target2 systemd[1]: Starting systemd-logind.service - User Login Management...
+  [   33.545999] target2 systemd-logind[843]: New seat seat0.
+  [   33.696731] target2 systemd-logind[843]: Watching system buttons on /dev/input/event0 (Power Button)
+  [   33.697433] target2 systemd-logind[843]: Watching system buttons on /dev/input/event1 (Sleep Button)
+  [   33.697472] target2 systemd-logind[843]: Watching system buttons on /dev/input/event2 (AT Translated Set 2 keyboard)
+  [   33.698307] target2 systemd[1]: Started systemd-logind.service - User Login Management.
+  [   60.688586] target2 systemd-logind[843]: Session 1 logged out. Waiting for processes to exit.
+  [   66.112689] target2 systemd-logind[843]: Session 4 logged out. Waiting for processes to exit.
+  [   71.554283] target2 systemd-logind[843]: Session 5 logged out. Waiting for processes to exit.
+  [   77.183782] target2 systemd-logind[843]: Session 6 logged out. Waiting for processes to exit.
+  [   83.171430] target2 systemd-logind[843]: Session 7 logged out. Waiting for processes to exit.
+  [   89.193340] target2 systemd-logind[843]: Session 8 logged out. Waiting for processes to exit.
+  [  114.930851] target2 systemd-logind[843]: Session 9 logged out. Waiting for processes to exit.

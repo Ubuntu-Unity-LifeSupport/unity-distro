@@ -1,0 +1,93 @@
+== refuse away at 2026-11-29T18:05:21Z, boot 2026-11-29 20:03:24; cinnamon-session 6.4.2-1+unity8; pid 2247; binary sha256 51516ce66cfe7aba
+  bpftrace: Attached 7 probes
+  client: interact 3 300:     0.00 s  connected, client id 10ce9f06b9a6bda971179597552818861600000022470052
+  [131.55 s since boot] switched to the greeter; session active no
+  [131.56 s since boot] Logout(1)
+  gdbus: ()
+  [161.70 s since boot] +30 s: session active no, running
+  [191.87 s since boot] +60 s: session active no, running
+  [222.03 s since boot] +90 s: session active no, running
+  [252.11 s since boot] +120 s: session active no, running
+  [252.13 s since boot] after the wait: session active no; cinnamon-session 2247 running
+    IsSessionRunning: (true,)
+    inhibitors:
+    dialog processes: 4231 cinnamon-session-quit 4241 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/python3 /usr/s
+    windows on :0 (named):
+      "Панель IBus" 1x1+0+0  +0+0
+      "Рабочий стол" 1280x800+0+0  +0+0
+      "Сеанс" 802x150+0+0  +0+0
+      "a11y-profile-manager-indicator" 10x10+10+10  +10+10
+      "bamfdaemon" 10x10+10+10  +10+10
+      "cinnamon-session-quit.py" 10x10+10+10  +10+10
+      "Compiz" 1x1+-100+-100  +-100+-100
+      "evolution-alarm-notify" 10x10+10+10  +10+10
+      "ibus-extension-gtk3" 10x10+10+10  +10+10
+      "ibus-ui-gtk3" 10x10+10+10  +10+10
+      "ibus-x11" 10x10+10+10  +10+10
+      "ibus-xim" 1x1+0+0  +0+0
+      "indicator-keyboard-service" 10x10+10+10  +10+10
+      "indicator-printers-service" 10x10+10+10  +10+10
+      "light-locker" 10x10+10+10  +10+10
+  [267.41 s since boot] 15 s after loginctl activate: session active no; cinnamon-session 2247 running
+    IsSessionRunning: (true,)
+    inhibitors:
+    dialog processes: 4231 cinnamon-session-quit 4241 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/python3 /usr/s
+    windows on :0 (named):
+      "Панель IBus" 1x1+0+0  +0+0
+      "Рабочий стол" 1280x800+0+0  +0+0
+      "Сеанс" 802x150+0+0  +239+357
+      "a11y-profile-manager-indicator" 10x10+10+10  +10+10
+      "bamfdaemon" 10x10+10+10  +10+10
+      "cinnamon-session-quit.py" 10x10+10+10  +10+10
+      "Compiz" 1x1+-100+-100  +-100+-100
+      "evolution-alarm-notify" 10x10+10+10  +10+10
+      "ibus-extension-gtk3" 10x10+10+10  +10+10
+      "ibus-ui-gtk3" 10x10+10+10  +10+10
+      "ibus-x11" 10x10+10+10  +10+10
+      "ibus-xim" 1x1+0+0  +0+0
+      "indicator-keyboard-service" 10x10+10+10  +10+10
+      "indicator-printers-service" 10x10+10+10  +10+10
+      "light-locker" 10x10+10+10  +10+10
+-- trace (refuse-away-180521), s since boot
+  131,60 end_phase
+  131,60 xsmp_query_end_session client=0x5b4caef8b0f0
+  131,60 xsmp_query_end_session client=0x5b4caef866d0
+  131,60 xsmp_query_end_session client=0x5b4caef96740
+  132,94 _on_query_end_session_timeout
+  162,99 _on_query_end_session_timeout
+  162,99 end_session_or_report_inhibitors
+  188,02 cancel_end_session
+  
+  
+-- client
+      0.00 s  connected, client id 10ce9f06b9a6bda971179597552818861600000022470052
+      0.00 s  SaveYourself (save_type 1, shutdown 0, interact_style 0, fast 0)
+      0.00 s  SaveYourselfDone(True)
+      0.00 s  SaveComplete
+      8.23 s  SaveYourself (save_type 0, shutdown 1, interact_style 2, fast 0)
+     11.30 s  InteractRequest(SmDialogNormal)
+     11.31 s  Interact granted; holding
+     64.65 s  ShutdownCancelled
+-- journal (cinnamon-session, lightdm, logind)
+  [   31.112983] target2 systemd[1]: Listening on systemd-logind-varlink.socket - User Login Management Varlink Socket.
+  [   32.264896] target2 systemd[1]: Starting systemd-logind.service - User Login Management...
+  [   33.394215] target2 systemd-logind[841]: New seat seat0.
+  [   33.501052] target2 systemd-logind[841]: Watching system buttons on /dev/input/event0 (Power Button)
+  [   33.501102] target2 systemd-logind[841]: Watching system buttons on /dev/input/event1 (Sleep Button)
+  [   33.501133] target2 systemd-logind[841]: Watching system buttons on /dev/input/event2 (AT Translated Set 2 keyboard)
+  [   33.501772] target2 systemd[1]: Started systemd-logind.service - User Login Management.
+  [   60.945821] target2 systemd-logind[841]: Session 1 logged out. Waiting for processes to exit.
+  [   66.713569] target2 systemd-logind[841]: Session 4 logged out. Waiting for processes to exit.
+  [   72.316945] target2 systemd-logind[841]: Session 5 logged out. Waiting for processes to exit.
+  [   78.077413] target2 systemd-logind[841]: Session 6 logged out. Waiting for processes to exit.
+  [   84.110741] target2 systemd-logind[841]: Session 7 logged out. Waiting for processes to exit.
+  [   90.214440] target2 systemd-logind[841]: Session 8 logged out. Waiting for processes to exit.
+  [  115.728214] target2 systemd-logind[841]: Session 9 logged out. Waiting for processes to exit.
+  [  162.989402] target2 cinnamon-session[2247]: cinnamon-session-binary[2247]: WARNING: t+77.71701s: Client '/org/gnome/SessionManager/Client6' failed to reply before timeout
+  [  162.988878] target2 cinnamon-session-binary[2247]: WARNING: t+77.71701s: Client '/org/gnome/SessionManager/Client6' failed to reply before timeout
+  [  188.019513] target2 cinnamon-session[2247]: cinnamon-session-binary[2247]: WARNING: t+102.74702s: Failed to open the shell's end-session dialog, falling back to Gtk end-session dialog: Timeout was reached
+  [  188.019513] target2 cinnamon-session[2247]: cinnamon-session-binary[2247]: CRITICAL: t+102.74706s: Session not in running phase, previous dialog may have exited unexpectedly
+  [  188.018793] target2 cinnamon-session-binary[2247]: WARNING: t+102.74702s: Failed to open the shell's end-session dialog, falling back to Gtk end-session dialog: Timeout was reached
+  [  188.018802] target2 cinnamon-session-binary[2247]: CRITICAL: t+102.74706s: Session not in running phase, previous dialog may have exited unexpectedly
+  [  188.766096] target2 cinnamon-session[4231]: /usr/share/cinnamon-session/cinnamon-session-quit.py:91: PyGIDeprecationWarning: GLib.unix_signal_add is deprecated; use GLibUnix.signal_add instead
+  [  188.766096] target2 cinnamon-session[4231]:   GLib.unix_signal_add(GLib.PRIORITY_HIGH, signal.SIGTERM, self.on_terminate, None)

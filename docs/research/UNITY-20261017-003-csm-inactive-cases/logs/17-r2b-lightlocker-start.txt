@@ -1,0 +1,26 @@
+== light-locker on the live stack at 2026-12-01T17:57:06Z, boot 2026-12-01 19:54:50
+  running: 0
+[  117.863965] target2 light-locker[3847]: хранитель экрана уже запущен в данной сессии
+-rw-r-----  1 mike whoopsie 1746758 Dec  1 19:30 _usr_bin_light-locker.1000.crash
+  org.freedesktop.ScreenSaver: PID=2172 Comm=unity-settings-
+  org.gnome.ScreenSaver: PID=2754 Comm=compiz
+  org.cinnamon.ScreenSaver: no owner
+  com.canonical.Unity.Session: no owner
+[   79.145844] target2 systemd[1168]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dscreensaver\x2dproxy@autostart.service - Cinnamon Settings Daemon - screensaver-proxy...
+[   79.789822] target2 systemd[1168]: app-cinnamon\x2dsettings\x2ddaemon\x2dscreensaver\x2dproxy@autostart.service: Skipped due to 'exec-condition'.
+[   79.789989] target2 systemd[1168]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dscreensaver\x2dproxy@autostart.service - Cinnamon Settings Daemon - screensaver-proxy being skipped.
+[  117.863965] target2 light-locker[3847]: хранитель экрана уже запущен в данной сессии
+-- polkit mechanism probe at 2026-12-01T17:57:35Z
+  my ssh shell: session 12 cgroup /user.slice/user-1000.slice/session-12.scope
+
+  mike ssh shell (remote session) login1.power-off: rc=2
+  mike ssh shell (remote session) login1.reboot: rc=2
+  mike ssh shell (remote session) login1.suspend: rc=2
+  mike ssh shell (remote session) login1.set-wall-message: rc=2
+  mike ssh shell timedate1.set-time (auth_admin_keep, no rule for remote): rc=2
+  vendor:            The systemd Project
+  vendor_url:        https://systemd.io
+  implicit any:      auth_admin_keep
+  implicit inactive: auth_admin_keep
+  implicit active:   yes
+  annotation:        org.freedesktop.policykit.imply -> org.freedesktop.login1.set-wall-message

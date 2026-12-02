@@ -1,0 +1,38 @@
+== p8 at 2026-12-01T20:43:41Z, boot 2026-12-01 22:41:28; 6.4.2-1+unity9; session manager 2245; session 3
+  [136.29 s] Logout(1)
+  [140.34 s] alive; name owner :1.42; IsSessionRunning (false,)
+  unity-session.service MainPID 2245, session manager 2245: same
+  [140.38 s] SIGTERM to main
+  [142.44 s] after SIGTERM: alive; name owner :1.42; IsSessionRunning (false,)
+  [144.50 s] after InteractDone(cancel=True): alive; name owner :1.42; IsSessionRunning (false,)
+  [165.79 s] session manager gone (29,5 s after the reference point)
+-- late
+      0.00 s  connected, client id 10bb5929d91ea59d10179615782153265800000022450053
+      0.00 s  SaveYourself (save_type 1, shutdown 0, interact_style 0, fast 0)
+      0.00 s  SaveYourselfDone(True)
+      0.00 s  SaveComplete
+      2.99 s  SaveYourself (save_type 0, shutdown 1, interact_style 2, fast 0)
+      2.99 s  SaveYourselfDone(True)
+      2.99 s  SaveComplete
+      7.08 s  SaveYourself (save_type 0, shutdown 1, interact_style 0, fast 1)
+      7.08 s  saving slowly
+     32.14 s  SaveYourselfDone(True) (slow save finished)
+     32.14 s  SaveComplete
+     32.15 s  Die
+-- interact
+      0.00 s  connected, client id 10bb5929d91ea59d10179615782152898600000022450052
+      0.00 s  SaveYourself (save_type 1, shutdown 0, interact_style 0, fast 0)
+      0.00 s  SaveYourselfDone(True)
+      0.00 s  SaveComplete
+      2.99 s  SaveYourself (save_type 0, shutdown 1, interact_style 2, fast 0)
+      2.99 s  InteractRequest(SmDialogNormal)
+      2.99 s  Interact granted; holding until SIGUSR1
+      9.15 s  InteractDone(cancel=True), SaveYourselfDone(True)
+      9.16 s  SaveComplete
+     32.15 s  Die
+-- journal (session manager, since the start of the step)
+  [  132.808879] target2 systemd-logind[846]: New session '10' of user 'mike' with class 'user' and type 'tty'.
+  [  140.374790] target2 cinnamon-session[2245]: cinnamon-session-binary[2245]: WARNING: t+61.64673s: The session is being ended from outside; ending it as a logout
+  [  140.375674] target2 cinnamon-session-binary[2245]: WARNING: t+61.64673s: The session is being ended from outside; ending it as a logout
+  guest up: up 2 minutes
+  cancel lines: 0

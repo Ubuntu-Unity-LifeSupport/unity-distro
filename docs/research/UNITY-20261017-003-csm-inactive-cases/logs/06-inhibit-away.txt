@@ -1,0 +1,89 @@
+== inhibit away at 2026-11-29T17:59:58Z, boot 2026-11-29 19:58:05; cinnamon-session 6.4.2-1+unity8; pid 2266; binary sha256 51516ce66cfe7aba
+  bpftrace: Attached 7 probes
+  inhibit-hold:     0.02 s  Inhibit(flags 1) cookie 271904479
+    /org/gnome/SessionManager/Inhibitor1: ('b003-inhibit-hold',) ('UNITY-20261017-003 test',) flags (uint32 1,)
+  [127.75 s since boot] switched to the greeter; session active no
+  [127.84 s since boot] Logout(1)
+  gdbus: ()
+  [158.09 s since boot] +30 s: session active no, running
+  [188.14 s since boot] +60 s: session active no, running
+  [218.20 s since boot] +90 s: session active no, running
+  [248.26 s since boot] +120 s: session active no, running
+  [248.29 s since boot] after the wait: session active no; cinnamon-session 2266 running
+    IsSessionRunning: (true,)
+    inhibitors:
+    /org/gnome/SessionManager/Inhibitor1: ('b003-inhibit-hold',) ('UNITY-20261017-003 test',) flags (uint32 1,)
+    dialog processes: 4320 cinnamon-session-quit 4330 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/python3 /usr/s
+    windows on :0 (named):
+      "Панель IBus" 1x1+0+0  +0+0
+      "Рабочий стол" 1280x800+0+0  +0+0
+      "Сеанс" 802x150+0+0  +0+0
+      "a11y-profile-manager-indicator" 10x10+10+10  +10+10
+      "bamfdaemon" 10x10+10+10  +10+10
+      "cinnamon-session-quit.py" 10x10+10+10  +10+10
+      "Compiz" 1x1+-100+-100  +-100+-100
+      "evolution-alarm-notify" 10x10+10+10  +10+10
+      "ibus-extension-gtk3" 10x10+10+10  +10+10
+      "ibus-ui-gtk3" 10x10+10+10  +10+10
+      "ibus-x11" 10x10+10+10  +10+10
+      "ibus-xim" 1x1+0+0  +0+0
+      "indicator-keyboard-service" 10x10+10+10  +10+10
+      "indicator-printers-service" 10x10+10+10  +10+10
+      "light-locker" 10x10+10+10  +10+10
+  [263.66 s since boot] 15 s after loginctl activate: session active no; cinnamon-session 2266 running
+    IsSessionRunning: (true,)
+    inhibitors:
+    /org/gnome/SessionManager/Inhibitor1: ('b003-inhibit-hold',) ('UNITY-20261017-003 test',) flags (uint32 1,)
+    dialog processes: 4320 cinnamon-session-quit 4330 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/python3 /usr/s
+    windows on :0 (named):
+      "Панель IBus" 1x1+0+0  +0+0
+      "Рабочий стол" 1280x800+0+0  +0+0
+      "Сеанс" 802x150+0+0  +239+357
+      "a11y-profile-manager-indicator" 10x10+10+10  +10+10
+      "bamfdaemon" 10x10+10+10  +10+10
+      "cinnamon-session-quit.py" 10x10+10+10  +10+10
+      "Compiz" 1x1+-100+-100  +-100+-100
+      "evolution-alarm-notify" 10x10+10+10  +10+10
+      "ibus-extension-gtk3" 10x10+10+10  +10+10
+      "ibus-ui-gtk3" 10x10+10+10  +10+10
+      "ibus-x11" 10x10+10+10  +10+10
+      "ibus-xim" 1x1+0+0  +0+0
+      "indicator-keyboard-service" 10x10+10+10  +10+10
+      "indicator-printers-service" 10x10+10+10  +10+10
+      "light-locker" 10x10+10+10  +10+10
+-- trace (inhibit-away-175958), s since boot
+  128,01 end_phase
+  128,01 xsmp_query_end_session client=0x574ef990ecd0
+  128,01 xsmp_query_end_session client=0x574ef9943fd0
+  128,94 _on_query_end_session_timeout
+  158,95 _on_query_end_session_timeout
+  158,95 end_session_or_report_inhibitors
+  183,98 cancel_end_session
+  
+  
+-- inhibit-hold
+      0.02 s  Inhibit(flags 1) cookie 271904479
+-- journal (cinnamon-session, lightdm, logind)
+  [   31.351549] target2 systemd-logind[881]: Watching system buttons on /dev/input/event0 (Power Button)
+  [   31.351593] target2 systemd-logind[881]: Watching system buttons on /dev/input/event1 (Sleep Button)
+  [   31.351622] target2 systemd-logind[881]: Watching system buttons on /dev/input/event2 (AT Translated Set 2 keyboard)
+  [   31.352344] target2 systemd[1]: Started systemd-logind.service - User Login Management.
+  [   58.838970] target2 systemd-logind[881]: Session 1 logged out. Waiting for processes to exit.
+  [   64.425430] target2 systemd-logind[881]: Session 4 logged out. Waiting for processes to exit.
+  [   69.802063] target2 systemd-logind[881]: Session 5 logged out. Waiting for processes to exit.
+  [   75.445065] target2 systemd-logind[881]: Session 6 logged out. Waiting for processes to exit.
+  [   81.289035] target2 systemd-logind[881]: Session 7 logged out. Waiting for processes to exit.
+  [   87.191862] target2 systemd-logind[881]: Session 8 logged out. Waiting for processes to exit.
+  [  113.051753] target2 systemd-logind[881]: Session 9 logged out. Waiting for processes to exit.
+  [  158.952530] target2 cinnamon-session[2266]: cinnamon-session-binary[2266]: WARNING: t+79.62203s: Client '/org/gnome/SessionManager/Client6' failed to reply before timeout
+  [  158.952527] target2 cinnamon-session-binary[2266]: WARNING: t+79.62203s: Client '/org/gnome/SessionManager/Client6' failed to reply before timeout
+  [  183.977608] target2 cinnamon-session[2266]: cinnamon-session-binary[2266]: WARNING: t+104.64694s: Failed to open the shell's end-session dialog, falling back to Gtk end-session dialog: Timeout was reached
+  [  183.977608] target2 cinnamon-session[2266]: cinnamon-session-binary[2266]: CRITICAL: t+104.64701s: Session not in running phase, previous dialog may have exited unexpectedly
+  [  183.977402] target2 cinnamon-session-binary[2266]: WARNING: t+104.64694s: Failed to open the shell's end-session dialog, falling back to Gtk end-session dialog: Timeout was reached
+  [  183.977414] target2 cinnamon-session-binary[2266]: CRITICAL: t+104.64701s: Session not in running phase, previous dialog may have exited unexpectedly
+  [  184.002751] target2 cinnamon-session[2266]: cinnamon-session-binary[2266]: WARNING: t+104.67217s: Unable to find desktop file 'b003-inhibit-hold.desktop'
+  [  184.002751] target2 cinnamon-session[2266]: cinnamon-session-binary[2266]: WARNING: t+104.67232s: Unable to find desktop file 'gnome-b003-inhibit-hold.desktop'
+  [  184.002621] target2 cinnamon-session-binary[2266]: WARNING: t+104.67217s: Unable to find desktop file 'b003-inhibit-hold.desktop'
+  [  184.002718] target2 cinnamon-session-binary[2266]: WARNING: t+104.67232s: Unable to find desktop file 'gnome-b003-inhibit-hold.desktop'
+  [  184.780557] target2 cinnamon-session[4320]: /usr/share/cinnamon-session/cinnamon-session-quit.py:91: PyGIDeprecationWarning: GLib.unix_signal_add is deprecated; use GLibUnix.signal_add instead
+  [  184.780557] target2 cinnamon-session[4320]:   GLib.unix_signal_add(GLib.PRIORITY_HIGH, signal.SIGTERM, self.on_terminate, None)

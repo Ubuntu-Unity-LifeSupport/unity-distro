@@ -1,0 +1,8 @@
+== p3 at 2026-12-01T20:54:46Z, boot 2026-12-01 22:52:05; 6.4.2-1+unity9; session manager 2275; session 3
+  [169.42 s] switched away; session active no
+  [169.66 s] Logout(1)
+  [226.03 s] 40 s after Logout(1): alive; name owner :1.31; IsSessionRunning (true,)
+  [228.48 s] returned (activate, unlock)
+  [236.53 s] 8 s after the return: alive; name owner :1.31; IsSessionRunning (true,)
+  (a screenshot is taken from builder now; then confirm in Unity's dialog with the keyboard and run 'p1test.sh after')
+  note: the first P3 attempt returned too late (the script's state query blocked while the session manager sat in its synchronous Open of Unity's dialog). It therefore records the unchanged round-1 behaviour (UNITY-20261017-003 logs/06): the request was dropped after the grace plus the 25 s Open timeout (IsSessionRunning true at 226 s), and two stale dialogs (Unity's and the Gtk fallback) waited on return (14-p3-late-return-stale-dialogs.png). Part 1 does not change this, as stated.

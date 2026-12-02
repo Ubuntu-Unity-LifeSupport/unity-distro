@@ -1,0 +1,9 @@
+== p4 at 2026-12-01T22:10:05Z, boot 2026-12-02 00:08:02; 6.4.2-1+unity9; session manager 2240; session 3
+  disable-log-out: true
+  unity-session.service MainPID 2240, session manager 2240: same
+  [123.42 s] SIGTERM to main
+  [123.81 s] session manager gone (0,5 s after the reference point)
+-- journal (session manager, since the start of the step)
+  [  122.764750] target2 systemd-logind[874]: New session '14' of user 'mike' with class 'user' and type 'tty'.
+  [  123.422339] target2 cinnamon-session[2240]: cinnamon-session-binary[2240]: WARNING: t+34.25646s: The session is being ended from outside; ending it as a logout
+  [  123.421966] target2 cinnamon-session-binary[2240]: WARNING: t+34.25646s: The session is being ended from outside; ending it as a logout

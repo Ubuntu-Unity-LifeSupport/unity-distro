@@ -1,0 +1,11 @@
+== p5 at 2026-12-01T22:12:57Z, boot 2026-12-02 00:10:52; 6.4.2-1+unity9; session manager 2249; session 3
+  [132.66 s] switched away; session active no
+  [132.71 s] Logout(1)
+  unity-session.service MainPID 2249, session manager 2249: same
+  [142.77 s] SIGTERM to main
+  [143.14 s] session manager gone (0,4 s after the reference point)
+-- journal (session manager, since the start of the step)
+  [  128.563418] target2 systemd-logind[870]: New session 'c1' of user 'lightdm' with class 'greeter' and type 'x11'.
+  [  128.660802] target2 systemd-logind[870]: New session '17' of user 'lightdm' with class 'manager-early' and type 'unspecified'.
+  [  142.765635] target2 cinnamon-session[2249]: cinnamon-session-binary[2249]: WARNING: t+63.82917s: The session is being ended from outside; ending it as a logout
+  [  142.765460] target2 cinnamon-session-binary[2249]: WARNING: t+63.82917s: The session is being ended from outside; ending it as a logout
