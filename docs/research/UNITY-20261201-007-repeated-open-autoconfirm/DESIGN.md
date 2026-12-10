@@ -321,6 +321,9 @@ checked whether K2 touches GnomeSessionManager.cpp or SessionController.cpp (A s
 2. **Close** emits `cancel_requested` when `pending_action_ != NONE` and the kind is EXTERNAL or OWN_INHIBITED. The
    kind is tested before it is cleared. Close never emits Canceled.
 3. **The stale-drop rule** is silent for EXTERNAL and OWN_INHIBITED, and keeps Canceled only for OWN.
+   **Changed in round 4 (dc-round4.md):** it is silent only when the caller is the session manager. Any other caller
+   replaces the request, so Canceled is sent for every kind. The R3-5 bullet about an Open from another sender leaving
+   cinnamon-session in QUERY no longer applies.
 4. **The OWN row with inhibitors keeps :418's `! inhibitors_shown_` guard.** With `inhibitors_shown_` TRUE it confirms:
    that is the T7 click-through, since `Impl::CancelAction` does not reset the flag.
 5. **Unit tests:**
