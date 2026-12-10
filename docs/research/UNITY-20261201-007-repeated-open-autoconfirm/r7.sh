@@ -208,4 +208,83 @@ r3)   # regression: foreground logout with at-spi2-registryd stopped (SIGSTOP), 
   kill -STOP $a; logout1; sleep 40; mark "40 s: $(alive && echo alive || echo gone)"
   echo "  (screenshot from builder now)"; sleep 10
   kill -CONT $a; mark "SIGCONT"; T0=$(up); wait_end 60; journal ;;
+install17)   # combined run: cinnamon-session +unity10 and unity +unity17 (rebuilt debs in ~/p1/csm and ~/p1/u17) over the live stack
+  sha256sum $P/csm/*.deb $P/u17/*.deb | cut -c1-16,65- | sed 's/^/  /'
+  U=""; for d in $P/u17/*.deb; do n=$(dpkg-deb -f $d Package); dpkg-query -W -f='${Status}' $n 2>/dev/null | grep -q "ok installed" && U="$U $d"; done
+  wait_apt; sudo dpkg -i $P/csm/*.deb $U > /tmp/dpkg.log 2>&1; echo "  dpkg -i rc=$?"
+  dpkg-query -W cinnamon-session cinnamon-session-common unity libunity-core-6.0-9 unity-services unity-schemas compiz-core | sed 's/^/  /'
+  dpkg -V cinnamon-session cinnamon-session-common unity libunity-core-6.0-9 unity-services; echo "  dpkg -V rc=$?"
+  echo "  logout-prompt: $(gsettings get org.cinnamon.SessionManager logout-prompt 2>&1)"
+  wait_apt; sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q libsm-dev gcc > /tmp/inst.log 2>&1; echo "  install rc=$?"
+  for c in xsmp-slow xsmp-late-end; do gcc -O2 -Wall -o $P/$c $P/$c.c $(pkg-config --cflags --libs sm ice) 2>&1 | sed "s/^/  cc $c: /"; done
+  ;;
+ver)   # what runs now: package versions and whether the running compiz/session manager map deleted (replaced) files
+  start ver
+  echo "  compiz $(pgrep -x compiz | head -1): $(grep -c '(deleted)' /proc/$(pgrep -x compiz | head -1)/maps) deleted mappings; session manager $CS: $(grep -c '(deleted)' /proc/$CS/maps)"
+  dpkg-query -W cinnamon-session unity libunity-core-6.0-9 | sed 's/^/  /' ;;
+mon)   # start a dbus-monitor on the session bus for the end-session dialog interface (Open/Close/Canceled/Closed/ConfirmedLogout...)
+  session_env
+  nohup dbus-monitor --session "interface='org.gnome.SessionManager.EndSessionDialog'" > /tmp/mon-${2:-x}.txt 2>&1 < /dev/null &
+  echo "  dbus-monitor $! -> /tmp/mon-${2:-x}.txt" ;;
+monshow)   # the member names seen so far, with sender/destination
+  grep -E "^(method call|signal|method return|error)" /tmp/mon-${2:-x}.txt | grep -E "member=" | sed -E 's/ serial=[0-9]+//; s/^/  /' | tail -${3:-20} ;;
+t8)   # own logout via com.canonical.Unity.Session.RequestLogout with an app inhibitor and a late client (5 s); no key: no auto-confirm
+  start t8
+  nohup /usr/bin/python3 $P/inhibit-hold.py 900 > /tmp/t8-ih.txt 2>&1 < /dev/null &
+  nohup $P/xsmp-slow 5 2 > /tmp/t8-slow.txt 2>&1 < /dev/null &
+  sleep 3
+  gdbus call --session -d com.canonical.Unity -o /com/canonical/Unity/Session -m com.canonical.Unity.Session.RequestLogout 2>&1 | sed 's/^/  gdbus: /'
+  mark "RequestLogout"; echo "  (builder: Enter on the focused Log Out within 3 s, before the late answer; then 't8b')" ;;
+t8b)
+  start t8b
+  for i in 1 2 3 4 5 6; do sleep 5; mark "+$((i*5)) s: $(alive && echo alive || echo gone)"; alive || break; done
+  journalctl -b --no-pager -q -o short-monotonic --since "-2min" | grep -E "unity.session|Open request|pending action|Dropping stale|inhibited|Refreshing" | sed 's/^/  /' | tail -12
+  echo "  (builder: screenshot; then Enter on Log Out: logs out)" ;;
+t9)   # Logout(0) with only a slow client (answers 20 s late): the dialog waits; no key for 30 s
+  start t9
+  nohup $P/xsmp-slow 20 2 > /tmp/t9-slow.txt 2>&1 < /dev/null &
+  sleep 2
+  gdbus call --session -d org.gnome.SessionManager -o /org/gnome/SessionManager -m org.gnome.SessionManager.Logout 0 > /dev/null 2>&1; mark "Logout(0)"
+  for i in 1 2 3 4 5 6; do sleep 5; mark "+$((i*5)) s: $(alive && echo alive || echo gone)"; alive || break; done
+  echo "-- xsmp-slow"; sed 's/^/  /' /tmp/t9-slow.txt
+  echo "  (builder: screenshot; then Enter on Log Out: logs out)" ;;
+t10)   # own Shut Down: the indicator's power-off action with an XSMP client answering 3 s late; builder: Right, Enter once
+  start t10
+  nohup $P/xsmp-slow 3 2 > /tmp/t10-slow.txt 2>&1 < /dev/null &
+  sleep 2
+  gdbus call --session -d com.canonical.indicator.session -o /com/canonical/indicator/session -m org.gtk.Actions.Activate power-off '[]' '{}' 2>&1 | sed 's/^/  gdbus: /'
+  mark "indicator power-off"; echo "  (builder: Right, Enter once; the guest must power off)" ;;
+t11)   # own Restart with an app inhibitor and a late client: RequestReboot; builder: Left, Enter; dialog returns; refresh only; Escape
+  start t11
+  nohup /usr/bin/python3 $P/inhibit-hold.py 900 > /tmp/t11-ih.txt 2>&1 < /dev/null &
+  nohup $P/xsmp-slow 8 2 > /tmp/t11-slow.txt 2>&1 < /dev/null &
+  sleep 3
+  gdbus call --session -d com.canonical.Unity -o /com/canonical/Unity/Session -m com.canonical.Unity.Session.RequestReboot 2>&1 | sed 's/^/  gdbus: /'
+  mark "RequestReboot"; echo "  (builder: screenshot, Left, Enter at once; then 't11b')" ;;
+t11b)
+  start t11b
+  for i in 1 2 3 4; do sleep 5; mark "+$((i*5)) s: $(alive && echo alive || echo gone); IsSessionRunning $(gdbus call --session -d org.gnome.SessionManager -o /org/gnome/SessionManager -m org.gnome.SessionManager.IsSessionRunning 2>&1)"; done
+  journalctl -b --no-pager -q -o short-monotonic --since "-2min" | grep -E "unity.session|Open request|pending action|Dropping stale|inhibited|Refreshing|Cancelling" | sed 's/^/  /' | tail -14
+  echo "  (builder: screenshot, Escape, then 't11c')" ;;
+t11c)
+  start t11c; sleep 3; mark "after Escape: $(sm_state)"
+  journalctl -b --no-pager -q -o short-monotonic --since "-1min" | grep -E "Cancel|cancel|Close|Closed" | sed 's/^/  /' | tail -8 ;;
+t12)   # external org.gnome.SessionManager.Shutdown with an app inhibitor and a late client: no poweroff without a key (30 s); builder: Right, Enter
+  start t12
+  nohup /usr/bin/python3 $P/inhibit-hold.py 900 > /tmp/t12-ih.txt 2>&1 < /dev/null &
+  nohup $P/xsmp-slow 5 2 > /tmp/t12-slow.txt 2>&1 < /dev/null &
+  sleep 3
+  gdbus call --session -d org.gnome.SessionManager -o /org/gnome/SessionManager -m org.gnome.SessionManager.Shutdown > /dev/null 2>&1 &
+  mark "org.gnome.SessionManager.Shutdown"
+  for i in 1 2 3 4 5 6; do sleep 5; mark "+$((i*5)) s: $(alive && echo alive || echo gone)"; done
+  journalctl -b --no-pager -q -o short-monotonic --since "@$START" | grep -E "unity.session|Open request|pending action|inhibited|Refreshing" | sed 's/^/  /' | tail -10
+  echo "  (builder: screenshot; then Right, Enter: the guest must power off)" ;;
+t5n)   # non-interactive mode (suppress-logout-restart-shutdown): the indicator's logout ends the session without a dialog
+  start t5n
+  gsettings set com.canonical.indicator.session suppress-logout-restart-shutdown true
+  echo "  suppress: $(gsettings get com.canonical.indicator.session suppress-logout-restart-shutdown)"
+  gdbus call --session -d com.canonical.indicator.session -o /com/canonical/indicator/session -m org.gtk.Actions.Activate logout '[]' '{}' > /dev/null 2>&1; mark "indicator logout"; T0=$(up)
+  wait_end 30; journal ;;
+t5r)   # reset the setting t5n changed (run in the next session)
+  gsettings reset com.canonical.indicator.session suppress-logout-restart-shutdown; echo "  suppress: $(gsettings get com.canonical.indicator.session suppress-logout-restart-shutdown)" ;;
 esac
