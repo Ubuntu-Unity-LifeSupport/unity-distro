@@ -11,7 +11,7 @@ title: cinnamon-session/unity - a late client answer re-opens Unity's end-sessio
   pending_action_ survives a cancel of a Unity-initiated request
 packages: cinnamon-session 6.4.2-1+unity9 (live), unity 7.7.1+26.04.20260306-0ubuntu3+unity15 (live)
 target_series: resolute
-status: reproduced in the foreground (logs/02); existing fix NOT_FIXED (upstream-sweep.md); DESIGN round 1 REVISE (dc-round1.md), round 2 REVISE (dc-round2.md), round 3 APPROVE with conditions (dc-round3.md); Unity part waits for K2 (+unity16), cinnamon-session part (+unity10) pending C
+status: reproduced in the foreground (logs/02); existing fix NOT_FIXED (upstream-sweep.md); DESIGN round 1 REVISE (dc-round1.md), round 2 REVISE (dc-round2.md), round 3 APPROVE with conditions (dc-round3.md); both halves implemented, +unity17 unit tests done (unit-tests/); release rebuilds, the combined target2 test and the Verifier are open
 ```
 
 ## Code reading
@@ -108,12 +108,59 @@ target2 was restored to Clean-2 afterwards and checked from inside (logs/18).
 
 Known gap for +unity10: **the Unity half**. UNITY-20261201-007 stays open until unity +unity17.
 
-## Stopping point (paused 2026-12-02)
+## unity +unity17 (the Unity half; package branch b/UNITY-20261201-007, f4a51334)
 
-- unity +unity17 is built from packages/unity 64b04a1d (build-unity17/, Status: successful). The manifest lists our published libnux +unity3 (from /srv/aptly/public/pool) as extra build dependencies.
-- The unit-test proof is still running: test-only sbuilds of +unity17 and of 62adc60 + the tests commit, in /srv/build/B-1201-007-utest.
-  - unity's package build has unit tests off (UNITY-20261008-012). With them on, unrelated tests fail to compile on GCC 15 (IndicatorEntry.h: uint32_t undeclared).
-  - So the run configures a separate obj-utest tree with tests on, builds only test-gnome-session-manager and runs it under dbus-run-session + xvfb-run. The shipped configure is unchanged.
-  - Results not yet recorded.
-- Not started: the combined target2 test of cinnamon-session +unity10 + unity +unity17, the Verifier, the gates.
-- target2: Clean-2 (no ~/.dirty), idle, running.
+On A's published +unity16 (62adc60a): the code 67800ecf, its tests 8395147b, the changelog 64b04a1d, and f4a51334, which
+changes one line of one test (see below). It implements the Unity points of DESIGN.md.
+
+### Unit tests (2026-12-10)
+
+**They do not run in the package build.** Unity's build has unit tests off (UNITY-20261008-012), and with them on,
+unrelated tests do not compile on GCC 15 (IndicatorEntry.h: uint32_t undeclared). A successful package build therefore
+says nothing about these tests. They ran in separate test-only sbuilds, whose packages are never published.
+
+Same 53 `TestGnomeSessionManager` tests, two trees. The full output, with every test name, is in `unit-tests/`:
+
+| tree | passed | failed | output |
+|---|---|---|---|
+| +unity17 | 53 | 0 | unit-tests/u17.txt |
+| 62adc60a (+unity16) with +unity17's test file | 48 | 5 | unit-tests/base.txt |
+
+| new or rewritten test | on 62adc60a | on +unity17 |
+|---|---|---|
+| RepeatedExternalOpenDoesNotConfirm (the -007 defect) | FAILED: confirmed | OK |
+| OwnInhibitedRequestConfirmsOnlyWithoutInhibitors | FAILED: confirmed | OK |
+| CloseForgetsOwnPendingAction (-006) | FAILED: confirmed, no dialog | OK |
+| CloseWithoutSessionManagerDialogKeepsOurs | FAILED: our dialog hidden | OK |
+| StaleExternalPendingIsDroppedSilently | FAILED: Canceled sent | OK |
+| CancelRequested (rewritten) | OK | OK |
+
+- CancelRequested is a regression guard, not proof of the fix: the old code already behaved this way there.
+- CloseForgetsOwnPendingAction first passed on 62adc60a as well. Its second request carried an inhibitor, and +unity16
+  shows unseen inhibitors before it confirms, which hid the leftover pending action. f4a51334 reopens without an
+  inhibitor, and the test now fails on 62adc60a.
+
+How the run differs from the package (scripts in `unit-tests/`):
+- `utest-rules.py`: debian/rules configures a second tree, obj-utest, with tests on, builds only
+  test-gnome-session-manager there and runs it under dbus-run-session and xvfb-run. The package's own configure is
+  unchanged.
+- `utest-fixture.py`: a change to the test fixture, the same in both trees. Without it the suite runs no test at all:
+  GnomeManager calls CanShutdown on the test bus name before its own server owns it, SetUpTestCase fails and gtest 1.17
+  skips everything. The fixture now owns the name first. This change is not in the package.
+- `run-utest2.sh`: the 20261210T000000Z chroot, but packages from archive.ubuntu.com, because snapshot.ubuntu.com was
+  failing.
+- `prep-utest.sh` made the trees on 2026-12-02 from 64b04a1d and 62adc60a. The utest-rules.py and utest-fixture.py
+  changes and the f4a51334 line were applied to both trees afterwards.
+- The log's "logind GetSession call failed: ... does not match expected type" comes from the test's mock logind and
+  appears in both trees.
+
+## State on 2026-12-10
+
+- Both packages must be rebuilt: the gate refuses builds older than 7 days. The builds above (chroot 20261129T135236Z)
+  are superseded and were not published.
+- The first cinnamon-session rebuild (chroot 20261210T000000Z) failed at install-deps: snapshot.ubuntu.com answered
+  502/503 for 18 packages. Nothing was compiled.
+- Not started: the combined target2 test of the rebuilt cinnamon-session +unity10 and unity +unity17, the Verifier, the
+  gates.
+- target2: restored to Clean-2 and checked from inside, then upgraded to the live stack (cinnamon-session +unity9, unity
+  +unity16).

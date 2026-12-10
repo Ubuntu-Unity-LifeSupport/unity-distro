@@ -1,0 +1,143 @@
+# from unity_7.7.1+26.04.20260306-0ubuntu3+unity17_amd64-2026-12-10T15:48:57Z.build, sha256 of the full log 6f9f39b4501cfa8c1adef6bc05f11c1c430f189f501fb6662837878f2c78ddd4
+Source-Version: 7.7.1+26.04.20260306-0ubuntu3+unity17
+Status: successful
+Version: 7.7.1+26.04.20260306-0ubuntu3+unity17
+cd obj-utest/tests && (dbus-run-session -- xvfb-run -a ./test-gnome-session-manager --gtest_filter='TestGnomeSessionManager.*' 2>&1; echo "test binary exit $?")
+
+(test-gnome-session-manager:3980): dbind-WARNING **: 16:12:43.853: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+Failed to create /sbuild-nonexistent for shader cache (Permission denied)---disabling.
+
+Fontconfig error: No writable cache directories
+	/var/cache/fontconfig
+	/sbuild-nonexistent/.cache/fontconfig
+	/sbuild-nonexistent/.fontconfig
+Note: Google Test filter = TestGnomeSessionManager.*
+[==========] Running 53 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 53 tests from TestGnomeSessionManager
+ERROR 2026-12-10 16:12:44 unity.glib.dbus.server GLibDBusServer.cpp:550 DBus name lost 'com.canonical.Unity.Test.GnomeManager'
+ERROR 2026-12-10 16:12:44 unity.session.gnome GnomeSessionManager.cpp:599 logind GetSession call failed: GDBus.Error:org.freedesktop.DBus.Error.InvalidArgs: Type of message, “(s)”, does not match expected type “()”
+[ RUN      ] TestGnomeSessionManager.CanShutdown
+[       OK ] TestGnomeSessionManager.CanShutdown (0 ms)
+[ RUN      ] TestGnomeSessionManager.CanHibernate
+[       OK ] TestGnomeSessionManager.CanHibernate (0 ms)
+[ RUN      ] TestGnomeSessionManager.CanSuspend
+[       OK ] TestGnomeSessionManager.CanSuspend (0 ms)
+[ RUN      ] TestGnomeSessionManager.RealName
+[       OK ] TestGnomeSessionManager.RealName (0 ms)
+[ RUN      ] TestGnomeSessionManager.UserName
+[       OK ] TestGnomeSessionManager.UserName (0 ms)
+[ RUN      ] TestGnomeSessionManager.HostName
+[       OK ] TestGnomeSessionManager.HostName (0 ms)
+[ RUN      ] TestGnomeSessionManager.SwitchToGreeter
+[       OK ] TestGnomeSessionManager.SwitchToGreeter (1 ms)
+[ RUN      ] TestGnomeSessionManager.ScreenSaverActivate
+[       OK ] TestGnomeSessionManager.ScreenSaverActivate (0 ms)
+[ RUN      ] TestGnomeSessionManager.ScreenSaverDeactivate
+[       OK ] TestGnomeSessionManager.ScreenSaverDeactivate (0 ms)
+[ RUN      ] TestGnomeSessionManager.LockScreen
+[       OK ] TestGnomeSessionManager.LockScreen (1 ms)
+[ RUN      ] TestGnomeSessionManager.PromptLockScreen
+[       OK ] TestGnomeSessionManager.PromptLockScreen (0 ms)
+[ RUN      ] TestGnomeSessionManager.Logout
+[       OK ] TestGnomeSessionManager.Logout (2 ms)
+[ RUN      ] TestGnomeSessionManager.LogoutFallbackLogind
+ERROR 2026-12-10 16:12:44 unity.session.gnome GnomeSessionManager.cpp:560 Gnome Session call failed: GDBus.Error:org.gnome.SessionManager.Error.NoHandlerSet: No handler set for method 'Logout' on path '/org/gnome/SessionManager'.
+[       OK ] TestGnomeSessionManager.LogoutFallbackLogind (5 ms)
+[ RUN      ] TestGnomeSessionManager.LogoutFallbackConsolekit
+ERROR 2026-12-10 16:12:44 unity.session.gnome GnomeSessionManager.cpp:560 Gnome Session call failed: GDBus.Error:org.gnome.SessionManager.Error.NoHandlerSet: No handler set for method 'Logout' on path '/org/gnome/SessionManager'.
+ERROR 2026-12-10 16:12:44 unity.session.gnome GnomeSessionManager.cpp:599 logind TerminateSession call failed: GDBus.Error:org.freedesktop.login1.Manager.Error.NoHandlerSet: No handler set for method 'TerminateSession' on path '/org/freedesktop/login1'.
+[       OK ] TestGnomeSessionManager.LogoutFallbackConsolekit (5 ms)
+[ RUN      ] TestGnomeSessionManager.LogoutFallbackConsolekitOnNoID
+ERROR 2026-12-10 16:12:44 unity.session.gnome GnomeSessionManager.cpp:560 Gnome Session call failed: GDBus.Error:org.gnome.SessionManager.Error.NoHandlerSet: No handler set for method 'Logout' on path '/org/gnome/SessionManager'.
+[       OK ] TestGnomeSessionManager.LogoutFallbackConsolekitOnNoID (4 ms)
+[ RUN      ] TestGnomeSessionManager.Reboot
+[       OK ] TestGnomeSessionManager.Reboot (1 ms)
+[ RUN      ] TestGnomeSessionManager.RebootFallbackLogind
+ERROR 2026-12-10 16:12:44 unity.session.gnome GnomeSessionManager.cpp:560 Gnome Session call failed: GDBus.Error:org.gnome.SessionManager.Error.NoHandlerSet: No handler set for method 'Reboot' on path '/org/gnome/SessionManager'.
+[       OK ] TestGnomeSessionManager.RebootFallbackLogind (4 ms)
+[ RUN      ] TestGnomeSessionManager.RebootFallbackConsoleKit
+ERROR 2026-12-10 16:12:44 unity.session.gnome GnomeSessionManager.cpp:560 Gnome Session call failed: GDBus.Error:org.gnome.SessionManager.Error.NoHandlerSet: No handler set for method 'Reboot' on path '/org/gnome/SessionManager'.
+ERROR 2026-12-10 16:12:44 unity.session.gnome GnomeSessionManager.cpp:599 logind Reboot call failed: GDBus.Error:org.freedesktop.login1.Manager.Error.NoHandlerSet: No handler set for method 'Reboot' on path '/org/freedesktop/login1'.
+[       OK ] TestGnomeSessionManager.RebootFallbackConsoleKit (6 ms)
+[ RUN      ] TestGnomeSessionManager.Shutdown
+[       OK ] TestGnomeSessionManager.Shutdown (1 ms)
+[ RUN      ] TestGnomeSessionManager.ShutdownFallbackLogind
+ERROR 2026-12-10 16:12:44 unity.session.gnome GnomeSessionManager.cpp:560 Gnome Session call failed: GDBus.Error:org.gnome.SessionManager.Error.NoHandlerSet: No handler set for method 'Shutdown' on path '/org/gnome/SessionManager'.
+[       OK ] TestGnomeSessionManager.ShutdownFallbackLogind (5 ms)
+[ RUN      ] TestGnomeSessionManager.ShutdownFallbackConsoleKit
+ERROR 2026-12-10 16:12:44 unity.session.gnome GnomeSessionManager.cpp:560 Gnome Session call failed: GDBus.Error:org.gnome.SessionManager.Error.NoHandlerSet: No handler set for method 'Shutdown' on path '/org/gnome/SessionManager'.
+ERROR 2026-12-10 16:12:44 unity.session.gnome GnomeSessionManager.cpp:599 logind PowerOff call failed: GDBus.Error:org.freedesktop.login1.Manager.Error.NoHandlerSet: No handler set for method 'PowerOff' on path '/org/freedesktop/login1'.
+[       OK ] TestGnomeSessionManager.ShutdownFallbackConsoleKit (12 ms)
+[ RUN      ] TestGnomeSessionManager.SuspendUPower
+ERROR 2026-12-10 16:12:44 unity.session.gnome GnomeSessionManager.cpp:599 logind Suspend call failed: GDBus.Error:org.freedesktop.login1.Manager.Error.NoHandlerSet: No handler set for method 'Suspend' on path '/org/freedesktop/login1'.
+[       OK ] TestGnomeSessionManager.SuspendUPower (7 ms)
+[ RUN      ] TestGnomeSessionManager.SuspendLogind
+[       OK ] TestGnomeSessionManager.SuspendLogind (4 ms)
+[ RUN      ] TestGnomeSessionManager.HibernateUPower
+ERROR 2026-12-10 16:12:44 unity.session.gnome GnomeSessionManager.cpp:599 logind Hibernate call failed: GDBus.Error:org.freedesktop.login1.Manager.Error.NoHandlerSet: No handler set for method 'Hibernate' on path '/org/freedesktop/login1'.
+[       OK ] TestGnomeSessionManager.HibernateUPower (7 ms)
+[ RUN      ] TestGnomeSessionManager.HibernateLogind
+[       OK ] TestGnomeSessionManager.HibernateLogind (4 ms)
+[ RUN      ] TestGnomeSessionManager.CancelAction
+[       OK ] TestGnomeSessionManager.CancelAction (7 ms)
+[ RUN      ] TestGnomeSessionManager.LogoutRequested
+[       OK ] TestGnomeSessionManager.LogoutRequested (5 ms)
+[ RUN      ] TestGnomeSessionManager.ImmediateLogout
+[       OK ] TestGnomeSessionManager.ImmediateLogout (102 ms)
+[ RUN      ] TestGnomeSessionManager.SimulateRealLogout
+[       OK ] TestGnomeSessionManager.SimulateRealLogout (5 ms)
+[ RUN      ] TestGnomeSessionManager.ShutdownRequested
+[       OK ] TestGnomeSessionManager.ShutdownRequested (2 ms)
+[ RUN      ] TestGnomeSessionManager.ImmediateShutdown
+[       OK ] TestGnomeSessionManager.ImmediateShutdown (102 ms)
+[ RUN      ] TestGnomeSessionManager.SimulateRealShutdown
+[       OK ] TestGnomeSessionManager.SimulateRealShutdown (6 ms)
+[ RUN      ] TestGnomeSessionManager.StalePendingActionDoesNotBlockRequests
+[       OK ] TestGnomeSessionManager.StalePendingActionDoesNotBlockRequests (6 ms)
+[ RUN      ] TestGnomeSessionManager.PendingActionIsNotConfirmedByOtherCallers
+[       OK ] TestGnomeSessionManager.PendingActionIsNotConfirmedByOtherCallers (114 ms)
+[ RUN      ] TestGnomeSessionManager.UnseenInhibitorsAreShownBeforeConfirming
+[       OK ] TestGnomeSessionManager.UnseenInhibitorsAreShownBeforeConfirming (106 ms)
+[ RUN      ] TestGnomeSessionManager.SeenInhibitorsAreConfirmed
+[       OK ] TestGnomeSessionManager.SeenInhibitorsAreConfirmed (7 ms)
+[ RUN      ] TestGnomeSessionManager.InhibitorsSeenThenCancelledAreShownAgain
+[       OK ] TestGnomeSessionManager.InhibitorsSeenThenCancelledAreShownAgain (107 ms)
+[ RUN      ] TestGnomeSessionManager.RebootRequested
+[       OK ] TestGnomeSessionManager.RebootRequested (3 ms)
+[ RUN      ] TestGnomeSessionManager.ImmediateReboot
+[       OK ] TestGnomeSessionManager.ImmediateReboot (101 ms)
+[ RUN      ] TestGnomeSessionManager.SimulateRealReboot
+[       OK ] TestGnomeSessionManager.SimulateRealReboot (6 ms)
+[ RUN      ] TestGnomeSessionManager.CancelRequested
+[       OK ] TestGnomeSessionManager.CancelRequested (105 ms)
+[ RUN      ] TestGnomeSessionManager.CloseWithoutSessionManagerDialogKeepsOurs
+[       OK ] TestGnomeSessionManager.CloseWithoutSessionManagerDialogKeepsOurs (106 ms)
+[ RUN      ] TestGnomeSessionManager.CloseForgetsOwnPendingAction
+[       OK ] TestGnomeSessionManager.CloseForgetsOwnPendingAction (141 ms)
+[ RUN      ] TestGnomeSessionManager.RepeatedExternalOpenDoesNotConfirm
+[       OK ] TestGnomeSessionManager.RepeatedExternalOpenDoesNotConfirm (238 ms)
+[ RUN      ] TestGnomeSessionManager.OwnInhibitedRequestConfirmsOnlyWithoutInhibitors
+[       OK ] TestGnomeSessionManager.OwnInhibitedRequestConfirmsOnlyWithoutInhibitors (108 ms)
+[ RUN      ] TestGnomeSessionManager.StaleExternalPendingIsDroppedSilently
+[       OK ] TestGnomeSessionManager.StaleExternalPendingIsDroppedSilently (105 ms)
+[ RUN      ] TestGnomeSessionManager.LogindLock
+[       OK ] TestGnomeSessionManager.LogindLock (2 ms)
+[ RUN      ] TestGnomeSessionManager.LogindUnLock
+[       OK ] TestGnomeSessionManager.LogindUnLock (2 ms)
+[ RUN      ] TestGnomeSessionManager.LogindLockedHint
+[       OK ] TestGnomeSessionManager.LogindLockedHint (2 ms)
+[ RUN      ] TestGnomeSessionManager.NoUnlockedHintWhenStartingToWrite
+[       OK ] TestGnomeSessionManager.NoUnlockedHintWhenStartingToWrite (191 ms)
+[ RUN      ] TestGnomeSessionManager.LockedHintOnlyWhileWriting
+[       OK ] TestGnomeSessionManager.LockedHintOnlyWhileWriting (494 ms)
+[ RUN      ] TestGnomeSessionManager.NoLockWhenLockingDisabled
+[       OK ] TestGnomeSessionManager.NoLockWhenLockingDisabled (1 ms)
+[ RUN      ] TestGnomeSessionManager.PresenceStatusChanged
+[       OK ] TestGnomeSessionManager.PresenceStatusChanged (2 ms)
+[----------] 53 tests from TestGnomeSessionManager (2287 ms total)
+
+[----------] Global test environment tear-down
+[==========] 53 tests from 1 test suite ran. (2401 ms total)
+[  PASSED  ] 53 tests.
+test binary exit 0
