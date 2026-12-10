@@ -228,13 +228,13 @@ mon)   # start a dbus-monitor on the session bus for the end-session dialog inte
   echo "  dbus-monitor $! -> /tmp/mon-${2:-x}.txt" ;;
 monshow)   # the member names seen so far, with sender/destination
   grep -E "^(method call|signal|method return|error)" /tmp/mon-${2:-x}.txt | grep -E "member=" | sed -E 's/ serial=[0-9]+//; s/^/  /' | tail -${3:-20} ;;
-t8)   # own logout via com.canonical.Unity.Session.RequestLogout with an app inhibitor and a late client (5 s); no key: no auto-confirm
+t8)   # own logout via com.canonical.Unity.Session.Logout (no first dialog) with an app inhibitor and a late client (5 s); no key: no auto-confirm
   start t8
   nohup /usr/bin/python3 $P/inhibit-hold.py 900 > /tmp/t8-ih.txt 2>&1 < /dev/null &
   nohup $P/xsmp-slow 5 2 > /tmp/t8-slow.txt 2>&1 < /dev/null &
   sleep 3
-  gdbus call --session -d com.canonical.Unity -o /com/canonical/Unity/Session -m com.canonical.Unity.Session.RequestLogout 2>&1 | sed 's/^/  gdbus: /'
-  mark "RequestLogout"; echo "  (builder: Enter on the focused Log Out within 3 s, before the late answer; then 't8b')" ;;
+  gdbus call --session -d com.canonical.Unity -o /com/canonical/Unity/Session -m com.canonical.Unity.Session.Logout 2>&1 | sed 's/^/  gdbus: /'
+  mark "Unity.Session.Logout"; echo "  (no key; then 't8b')" ;;
 t8b)
   start t8b
   for i in 1 2 3 4 5 6; do sleep 5; mark "+$((i*5)) s: $(alive && echo alive || echo gone)"; alive || break; done
