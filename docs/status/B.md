@@ -3,6 +3,32 @@
 Test desktop: `target2` (192.168.56.30, VM `target-desktop-2`, snapshot `Clean-2`)
 Build directory: `~/work/b`
 
+## Paused 2026-12-10 18:20Z: UNITY-20261201-007 with UNITY-20261201-006
+
+Do not resume until C writes. Scope: finish this task, then pause again. No further improvements; those go to C as
+backlog candidates.
+
+- **Heads:** meta-repo branch b/UNITY-20261201-007 (worktree ~/work/b/unity-distro-1201-007). Package branches of the same
+  name in its packages/: cinnamon-session fad7453 (final), unity f4a51334 (one change still to come).
+- **Patch, partly tested, not committed:** ~/work/b/1201-007-unity-delta/ (code.patch, tests.patch, README.txt), on
+  unity f4a51334. C agreed to its form.
+- **Unit-test trees:** f4a51334 has results (62 pass, 2 fail as expected). The proposed head and 62adc60a do not. Trees
+  are ready in /srv/build/B-1201-007-utest; run run-utest3.sh with `for v in u17 base`. These test-only builds use
+  archive.ubuntu.com and may run at any time after the resume.
+- **Remaining, in order:**
+  1. The two test runs. Record the results by name in the card and explain each new test that fails on 62adc60a.
+  2. Commit the change, the tests and a changelog sentence to unity.
+  3. Verifier on that head. Its brief must name what the DC has not seen as code: the single IsSessionManager call, the
+     non-interactive test and the Close-with-nothing-pending test. It also checks the four-case call table in the card,
+     including a failed or timed-out call.
+  4. After C's "cache ready": release rebuilds, cinnamon-session first, then unity with the three libnux +unity3 debs.
+     /srv/build/B-1201-007/rebuild.sh does both. Check that the chroot is still at most 7 days old (20261210T000000Z).
+  5. The combined target2 run (r7.sh: install17 and the steps in the card), then the Verifier on that evidence.
+  6. Two gates, C's approve-publication for each, publish cinnamon-session first, live checks, default branches, PATCHES,
+     merge request, DONE, one line to C.
+- **target2:** powered off. Clean-2 plus the live stack, `~/.dirty` set, r7.sh and the clients in ~/p1.
+- **Nothing of mine runs.** /srv/build/sbuild has none of my directories.
+
 ## Handoff, 2026-09-29 ~01:20Z (session fa14e5f5 ends; May starts new sessions)
 
 Written so a new agent B can continue without the old chat. The live board

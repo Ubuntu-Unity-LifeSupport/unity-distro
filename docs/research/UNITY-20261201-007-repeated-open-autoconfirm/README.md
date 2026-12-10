@@ -163,13 +163,47 @@ OWN_INHIBITED pending, and a stale OWN_INHIBITED dropped silently. It also found
 caller other than the session manager can replace an external request without the session manager being told Canceled.
 Both are being addressed; the package head will change.
 
-## State on 2026-12-10
+### Proposed change after the Verifier (not committed, the fix itself not yet run)
 
-- Both packages must be rebuilt: the gate refuses builds older than 7 days. The builds above (chroot 20261129T135236Z)
-  are superseded and were not published.
-- The first cinnamon-session rebuild (chroot 20261210T000000Z) failed at install-deps: snapshot.ubuntu.com answered
-  502/503 for 18 packages. Nothing was compiled.
-- Not started: the combined target2 test of the rebuilt cinnamon-session +unity10 and unity +unity17, the Verifier, the
-  gates.
-- target2: restored to Clean-2 and checked from inside, then upgraded to the live stack (cinnamon-session +unity9, unity
-  +unity16).
+Approved by the Design Challenger in its one-condition form (dc-round4.md); C agreed to the form below. It is a patch on
+f4a51334, not yet on the package branch.
+- **Code:** a pending external or inhibited request is dropped silently only if the session manager is the caller. For
+  any other caller Unity sends Canceled, as +unity16 does.
+- **Tests, five:** CloseHidesOwnInhibitedDialog and StaleOwnInhibitedPendingIsDroppedSilently (round-3 condition 5),
+  ExternalPendingReplacedByOtherCallerIsCanceled and its non-interactive variant (the fix), and
+  CloseWithNothingPendingRequestsNoCancel (R3-6).
+
+IsSessionManager is a synchronous bus call (500 ms timeout). It is made at most once per Open:
+
+| pending | Open for | f4a51334 | proposed |
+|---|---|---|---|
+| nothing | any action | no call | no call |
+| any request | the same action | one call | one call |
+| own request | another action | no call | no call |
+| external or inhibited | another action | no call | one call: the fix needs the caller |
+
+If the call fails or times out, it returns false: the caller counts as not the session manager and Canceled is sent.
+
+Test-only sbuilds (packages from archive.ubuntu.com, `unit-tests/run-utest3.sh`, filter widened to the six
+InteractiveMode cases, 64 tests):
+
+| tree | result |
+|---|---|
+| f4a51334 + the five tests | 62 passed, 2 failed (unit-tests/f4a51334-newtests.txt) |
+| f4a51334 + the fix + the five tests | **not run**: stopped while compiling, pause |
+| 62adc60a + all new tests | **not run** |
+
+The two failures on f4a51334 are the expected ones: ExternalPendingReplacedByOtherCallerIsCanceled (no Canceled) and
+ExternalPendingReplacedByOtherCallerIsCanceledFirstWhenNotInteractive ("ConfirmedReboot Closed" instead of
+"Canceled ConfirmedReboot Closed").
+
+## State on 2026-12-10 (paused)
+
+- Both packages must be rebuilt: the gate refuses builds older than 7 days. build-csm10/ and build-unity17/ are the
+  superseded 2026-12-02 builds (chroot 20261129T135236Z; unity from 64b04a1d), not published.
+- The rebuild of cinnamon-session (chroot 20261210T000000Z) failed at install-deps: snapshot.ubuntu.com answered 502/503
+  for 18 packages. The unity rebuild, from f4a51334, was stopped at install-deps. Neither compiled anything.
+- Open, in order: unit tests on the two remaining trees; commit the change and the changelog sentence; Verifier on the
+  final head; release rebuilds once C says the snapshot cache is ready (cinnamon-session fad7453, then unity); the
+  combined target2 test; Verifier on the target evidence; two gates.
+- target2: Clean-2 plus the live stack (cinnamon-session +unity9, unity +unity16), `~/.dirty` set, powered off.
