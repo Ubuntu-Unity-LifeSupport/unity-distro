@@ -2,13 +2,14 @@
 """utest-fixture.py TEST_CPP - UNITY-20261201-007 test-run-only change to
 tests/test_gnome_session_manager.cpp, applied identically to both trees.
 
-Without it the suite never runs: GnomeManager calls CanShutdown on the test
-bus name from its constructor, before its own server has acquired that name,
-dbus answers ServiceUnknown, EXPECT_TRUE(shutdown_called) fails in
+Without it the suite may not run: GnomeManager calls CanShutdown on the test
+bus name from its constructor; if its own server has not acquired that name
+yet (a race, lost in our sbuilds), dbus answers ServiceUnknown, EXPECT_TRUE(shutdown_called) fails in
 SetUpTestCase and gtest 1.17 skips every test of the suite. The fixture now
 owns the test name itself (on the same shared session connection) before the
-manager is created; GDBus reports ALREADY_OWNER as acquired, so the manager's
-own server still gets it. Nothing else in the test or the code changes.
+manager is created. The manager's own server then loses the name ("DBus name
+lost" in the log), which is harmless: its objects are registered when the bus
+connects, on the same connection. Nothing else in the test or the code changes.
 """
 import sys
 

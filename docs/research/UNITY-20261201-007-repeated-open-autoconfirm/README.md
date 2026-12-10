@@ -144,15 +144,24 @@ How the run differs from the package (scripts in `unit-tests/`):
 - `utest-rules.py`: debian/rules configures a second tree, obj-utest, with tests on, builds only
   test-gnome-session-manager there and runs it under dbus-run-session and xvfb-run. The package's own configure is
   unchanged.
-- `utest-fixture.py`: a change to the test fixture, the same in both trees. Without it the suite runs no test at all:
-  GnomeManager calls CanShutdown on the test bus name before its own server owns it, SetUpTestCase fails and gtest 1.17
-  skips everything. The fixture now owns the name first. This change is not in the package.
+- `utest-fixture.py`: a change to the test fixture, the same in both trees. GnomeManager can call CanShutdown on the test
+  bus name before its own server owns it; SetUpTestCase then fails and gtest 1.17 skips every test. This is a race: it
+  happened in our sbuilds of both trees on 2026-12-02, but not in the Verifier's native build. The fixture now owns the
+  name first. This change is not in the package.
+- The filter `TestGnomeSessionManager.*` leaves out the six parameterised InteractiveMode cases of the same file.
 - `run-utest2.sh`: the 20261210T000000Z chroot, but packages from archive.ubuntu.com, because snapshot.ubuntu.com was
   failing.
 - `prep-utest.sh` made the trees on 2026-12-02 from 64b04a1d and 62adc60a. The utest-rules.py and utest-fixture.py
   changes and the f4a51334 line were applied to both trees afterwards.
 - The log's "logind GetSession call failed: ... does not match expected type" comes from the test's mock logind and
   appears in both trees.
+
+### Verifier at f4a51334: INCOMPLETE (verifier-f4a51334.md)
+
+No blocking defect in the code, but two unit tests that round-3 condition 5 requires are missing: Close with an
+OWN_INHIBITED pending, and a stale OWN_INHIBITED dropped silently. It also found a small regression from +unity16: a
+caller other than the session manager can replace an external request without the session manager being told Canceled.
+Both are being addressed; the package head will change.
 
 ## State on 2026-12-10
 
