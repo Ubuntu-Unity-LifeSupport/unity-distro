@@ -485,7 +485,8 @@ Aptly freeze. A freeze protects the live publication state and
 /srv/aptly.
 
 - **Lifecycle.** Only May declares and lifts a freeze. C records the fact,
-  the start and end times and the scope in the coordinator log. Agents and
+  the start and end times and the scope in the coordinator log
+  (`~/coordinator/PENDING-MAY.md`). Agents and
   subagents never treat a freeze as lifted and never widen its exceptions.
 - **Default.** While a freeze is in force, an agent or subagent must not
   call `aptly publish` directly in any form, including `show` and `list`,
@@ -841,7 +842,8 @@ caused it.
     source package (the approval then carries his reference in
     `--may-reference`), for the exceptional operations of section 6a, and
     for a publication that would point at the defect of a private-security
-    case he has not released (rule S, `docs/LIAISON.md`).
+    case he has not released (rule S, `docs/LIAISON.md`; this last case is
+    **[process]**, no tool checks it).
     **[tool]**
     - The approval (`~/coordinator/publication-approvals/<task>.json`,
       written by C, mode 0600) binds the task, the task branch, the gate
