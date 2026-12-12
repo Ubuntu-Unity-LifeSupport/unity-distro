@@ -118,9 +118,18 @@ menu reader that missed submenus):
   removes such temporary devices after 30 s anyway, and GNOME hides them entirely.
 
 **Build note.** Ubuntu's 0ubuntu7 is source format 1.0 non-native: orig.tar.gz plus diff.gz. Built from the git tree
-alone, the source came out native, and lintian flagged the version for a native package. The build used here has
-Ubuntu's orig tarball, verified against Ubuntu's .dsc sha256 (d67cf068...), placed beside the source tree. The first,
-native build was discarded and not tested.
+alone, the source came out native, and lintian flagged the version for a native package. That first, native build was
+discarded and not tested.
+
+The build used here (build/) has Ubuntu's orig tarball placed beside the source tree:
+- downloaded 2026-12-12 over HTTPS from
+  https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/indicator-bluetooth/0.0.6+17.10.20170605-0ubuntu7/indicator-bluetooth_0.0.6+17.10.20170605.orig.tar.gz
+- sha256 d67cf0687526c9e9e70c451242fd6f3db0588ce052d2ef498680fcea0083e846, equal to the Checksums-Sha256 entry of
+  Ubuntu's indicator-bluetooth_0.0.6+17.10.20170605-0ubuntu7.dsc, fetched from the same Launchpad directory;
+- the same sha256 appears in build/indicator-bluetooth_0.0.6+17.10.20170605-0ubuntu7+unity2.dsc.
+
+**First source upload.** +unity2 is our first source upload of indicator-bluetooth. The published +unity1 was a binary-only
+upload; only its .deb is in our pool.
 
 Residual items, on the board:
 - UNITY-20261212-010: per-device actions are never removed and ids are not reused (pair/unpair cycles, BlueZ restarts).
