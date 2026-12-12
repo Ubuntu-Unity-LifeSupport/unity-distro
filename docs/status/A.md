@@ -10,10 +10,15 @@ unity-settings-daemon +unity18 (01:50:31Z), cinnamon-session +unity11 (UNITY-202
 +unity3 (UNITY-20261212-005, 07:09:35Z); main 3ff8dc0. Residual UNITY-20261212-012; gaps UNITY-20261202-004/-005.
 `/srv/build/A-1017-001` removed.
 
-**UNITY-20261212-009** (review of sanchox's unity-control-center PR #1, sound panel abort with PipeWire 1.6), CLAIMED,
-worktree `~/work/a/unity-distro-1212-009`, branch `a/UNITY-20261212-009`. Order: Design Challenger on the PR first, then
-reproduce on target, then build with his commits unchanged. Gate not before 2026-12-13 UTC (publication limit). After
--009: pause (May, via C).
+**UNITY-20261212-009** (sanchox's unity-control-center PR #1, Sound panel and PipeWire port changes), REVIEW, on hold
+until C starts the gate (May needed at the signer console: first source upload of u-c-c, new dbgsym names).
+Worktree `~/work/a/unity-distro-1212-009`, meta branch `a/UNITY-20261212-009` (77f4dd3), package branch
+`a/UNITY-20261212-009` at 3d86c16 (his 624fa5d, e6c0a5b unchanged; ours 06687df, 3d86c16). Design Challenger APPROVE,
+Verifier PASS (round 2). Build in the card's `build/` (deb/tar.gz git-ignored, kept in the worktree).
+Next: merge main; aptly db backup, repo add, snapshot from the then-live base, version safety, peer notice to B; gate as
+the last commit; READY_TO_PUBLISH. Not before 2026-12-13 UTC; chroot 20261210 usable until 2026-12-17. Before the
+unity/resolute fast-forward tell C (GitHub closes PR #1). Then pause (May, via C).
+Private notes: `~/work/a/drafts-1212-009`. Scratch `/srv/build/A-1212-009` (Ubuntu source copy, build script).
 
 ## State of `target`
 
