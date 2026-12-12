@@ -62,3 +62,9 @@ Test plan: [`test-plan.md`](test-plan.md). Publication order: unity-settings-dae
   this build added (`snapshot-diff.txt`).
 - Version safety: SAFE (`version-safety.json`); every built binary is apt's candidate at its own version.
 - Peer notice: B's ACK (`peer-ack.txt`).
+
+## Published
+
+unity-settings-daemon +unity18 published 2026-12-12 01:50:31Z (snapshot `unity-resolute-20261017-001`). Served debs equal
+the build; upgrade from the live repository and a cold boot on target: as S1 (`gate-usd/target-verification.txt`,
+`target/S1-live-usd18.txt`). In this boot the AT-SPI bus was started by cinnamon-session, as in S0b with +unity17.
