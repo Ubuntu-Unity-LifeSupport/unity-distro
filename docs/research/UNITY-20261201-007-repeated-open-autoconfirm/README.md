@@ -253,8 +253,8 @@ Setup (logs/20-22):
 | T7: foreground Logout(1) with an app inhibitor | 28 | **pass**: 20 s with no key; one Enter logs out, no loop |
 | T8: Unity.Session.Logout, app inhibitor, a client 5 s late, no key | 30 | **pass**: alive 30 s, the dialog lists the inhibitor; one Enter logs out |
 | T9: Logout(0) with only a client 20 s late | 31 | **pass**: the dialog keeps waiting after the answer; one Enter logs out |
-| T10: the indicator's power-off, a client 3 s late | 34, 55 | **pass** (rerun, logs/55): the client answered 3 s after the query; one Enter on the focused Shut Down; the session manager logs "Requesting system shutdown" with no second dialog; the vbox tool saw the poweroff 8 s after the Enter; the previous boot's journal ends in poweroff.target. The first try used the wrong key (below) |
-| T11: RequestReboot, app inhibitor, a client 8 s late; Restart | 32, 54 | **pass** (rerun, logs/54, screenshots 54-T11-1..4): Restart focused, Enter, the dialog closes; after the late answer the session manager's first Open of the inhibited own request brings the dialog back with the inhibitor; no reboot without a key; Escape, the session runs again. The refresh of an inhibited dialog already shown is covered by the unit test OwnInhibitedRequestConfirmsOnlyWithoutInhibitors, not on target. logs/32's "dialog back" screenshot is identical to the one before the keys and proves nothing |
+| T10: the indicator's power-off, a client 3 s late | 34, 55 | **pass** (rerun, logs/55): the client answered 3 s after the query; one Enter on the focused Shut Down; the session manager logs "Requesting system shutdown" at the late answer, with no second Enter needed (the dialog may have shown for about 1.5 s after the query's 1 s timeout, DESIGN R3-1's expected path); the vbox tool saw the poweroff 8 s after the Enter; the previous boot's journal ends in poweroff.target. The first try used the wrong key (below) |
+| T11: RequestReboot, app inhibitor, a client 8 s late; Restart | 32, 54 | **pass** (rerun, logs/54, screenshots 54-T11-1..4): Restart focused, Enter, the dialog closes; by +23 s, after the late answer, the dialog is back with the inhibitor; no reboot without a key; Escape, the session runs again. The order of the Opens between the query's 1 s timeout and the late answer was not captured. logs/32's "dialog back" screenshot is identical to the one before the keys and proves nothing |
 | T12: external org.gnome.SessionManager.Shutdown, app inhibitor, a client 5 s late | 35 | **pass**: no poweroff in 30 s with no key; Shut Down + Enter: the vbox tool saw the poweroff 8 s after the Enter (wait_for_state 05:19:59-05:20:07 +02:00) |
 | T5: foreground Logout(1), no inhibitor (a1) | 27 | **pass**: ends in 0.3 s |
 | T5: non-interactive mode | 53 | **pass** (rerun in its own boot, r7.sh t5x): an external Logout(0) without inhibitors gets Open, then ConfirmedLogout and Closed at once (capture 53-rerun-T5-mon-t5x.txt); the session ends in 0.3 s with no dialog. The indicator's own logout shows the dialog anyway, see below (logs/33) |
@@ -330,7 +330,8 @@ logout-prompt true; logs/50). Every log went to an absolute path on the builder,
 Each rerun had its own cold boot with the session manager 63-67 s old (logs/51-55).
 - logs/51 checks the running versions: the session manager maps no deleted file; compiz only xshmfence memfds.
 - logs/52 is P7, logs/53 the non-interactive check with its capture, logs/54 T11 with four screenshots, and logs/55
-  T10 with the late client's output read in the next boot.
+  T10 with the late client's output read in the next boot. logs/54's "Order seen" note was withdrawn: the order of
+  the Opens was not captured.
 - logs/56: target2 restored to Clean-2 and checked from inside.
 
 unity +unity17 for its publication under UNITY-20261201-006 was rebuilt from e23e3905 with that task ID

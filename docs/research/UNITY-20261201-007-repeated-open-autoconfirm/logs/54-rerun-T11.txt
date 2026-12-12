@@ -26,8 +26,7 @@
   [181.88 s] after Escape: alive; name owner :1.27; IsSessionRunning (true,)
   screenshots (builder, vbox): 54-T11-1 after Left (Restart focused, SHUTDOWN-mode dialog from RequestReboot);
   54-T11-2 right after Enter (the dialog closed, Unity's own Reboot request sent); 54-T11-3 at +23 s, after the late
-  client's answer (17.85 s on its clock): the dialog is back, listing the inhibitor (the session manager's first Open of
-  the inhibited own request, sent when the query completed); 54-T11-4 after Escape: dialog gone.
-  Order seen: the session manager Opens only after the late answer, so this run exercises the inhibited own request's
-  first Open, not a refresh of a dialog already shown; the refresh path is covered by the unit test
-  OwnInhibitedRequestConfirmsOnlyWithoutInhibitors. No reboot without a key; after Escape IsSessionRunning true.
+  client's answer (17.85 s on its clock): the dialog is back, listing the inhibitor; 54-T11-4 after Escape: dialog gone.
+  No reboot without a key; after Escape IsSessionRunning true. The order of the session manager's Opens between the
+  query's 1 s timeout and the late answer was not captured (an earlier note here claimed it and was withdrawn after
+  the Verifier: cinnamon-session opens the dialog at the 1 s query timeout).

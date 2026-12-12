@@ -1,32 +1,45 @@
 UNITY-20261201-007: target test of cinnamon-session 6.4.2-1+unity10 (source commit fad7453), together with unity
-7.7.1+26.04.20260306-0ubuntu3+unity17 (source e23e3905, published under UNITY-20261201-006); 2026-12-12 02:26-03:52Z,
-target2
+7.7.1+26.04.20260306-0ubuntu3+unity17 (source e23e3905, published under UNITY-20261201-006), target2, 2026-12-12:
+combined run 02:26-03:52Z (logs/20-42), reruns after the Verifier 04:04-04:37Z (logs/50-56).
 
-Target: target-desktop-2 at Clean-2 plus the live archive at 2026-12-12 02:26Z (InRelease 01:45:20 UTC: cinnamon-session
-+unity9, unity +unity16, unity-settings-daemon +unity18, compiz-core +unity3; logs/20). Then this build was installed
-with dpkg -i (dpkg -V clean, logout-prompt true; logs/21):
+Target: target-desktop-2 at Clean-2 plus the live archive (InRelease 2026-12-12 01:45:20 UTC: cinnamon-session +unity9,
+unity +unity16, unity-settings-daemon +unity18, compiz-core +unity3; logs/20, logs/50). Then this build was installed
+with dpkg -i (dpkg -V clean, logout-prompt true; logs/21, logs/50):
   9d6f8562229007efc5896c91440b77467642ad60c38a824c6d33bf4d85a0c925  cinnamon-session_6.4.2-1+unity10_amd64.deb
   caada767c1509e14dbb5379640502c1a6c4fea9f08b7d435003da9c6df1bb52f  cinnamon-session-common_6.4.2-1+unity10_all.deb
-These are the files of build-csm10/UNITY-20261201-007-cinnamon-session-build-manifest.json (source_commit fad7453); the
-install log (logs/21) prints the first 16 hex digits of each, which match; the files copied to target2 were taken from
-build-csm10/ directly.
-After a cold cycle the running session manager maps no deleted file (logs/22). Every test ran in its own cold boot
-with the session manager at least 60 s old. Full table: README "Combined target2 run".
+These are the files of build-csm10/UNITY-20261201-007-cinnamon-session-build-manifest.json (source_commit fad7453).
+The install logs print the first 16 hex digits of each, which match. The files were copied to target2 from
+build-csm10/. After a cold cycle the running session manager maps no deleted file (logs/22, logs/51).
 
-Results (logs/23-37):
-1. T1, the -007 foreground reproduction (Logout(1), app inhibitor, a client 5 s late): no logout for 30 s after the
-   late answer; one Enter logs out.
-2. T2 (switched away, back after 40 s): the dialog is up and the session waits (before: logout with no click). The
-   dialog then takes no input: UNITY-20261212-003, pre-existing (control on unity +unity16, logs/41).
-3. T3, T7, T8, T9: the dialog waits; one confirmation (two for the indicator's own Log Out with an unseen inhibitor)
-   ends the session, no loop.
+Test conditions: each test was meant to run in its own cold boot with the session manager at least 60 s old. The
+exceptions are listed in the README ("Combined target2 run"): no recorded age for T2 and T4/T6; the first
+non-interactive check (logs/33) and the valid -003 control (logs/39) shared a boot with another step. The
+Verifier's findings were rerun in their own cold boots with recorded ages of 63-67 s (logs/51-55).
+
+Results (README "Combined target2 run" has the full table):
+1. T1, the -007 foreground reproduction (Logout(1), app inhibitor, a client 5 s late): alive 30 s after Logout(1),
+   about 25 s after the late answer, with Unity's dialog waiting; one Enter logs out (logs/23).
+2. T2 (switched away, back after 40 s): the dialog is up and the session waits; before, it logged out with no click
+   (logs/24, logs/38). The dialog then takes no input: UNITY-20261212-003, pre-existing (control on unity +unity16,
+   logs/41).
+3. T3, T7, T8, T9: the dialog waits; one confirmation ends the session, or two for the indicator's own Log Out with an
+   unseen inhibitor; no loop (logs/28-31).
 4. T4 / -006 / condition (c): after an XSMP client's cancel, dbus-monitor shows cinnamon-session's Close and Unity's
    Closed; the session runs again; a later external Logout(0) is shown, not confirmed (logs/25-26).
-5. T10, T12: one Enter on Shut Down powers off in about 8 s; with an inhibitor and a late client, no poweroff without a
-   key. T11: Restart with an inhibitor only refreshes on the late answer; Escape returns to the session.
-6. T5 regressions: foreground logout 0.3 s; non-interactive external Logout(0) 0.3 s, no dialog; UNITY-20261129-001 P1
-   31 s (+unity9 about 31 s) and P7 latch as on +unity9.
+5. T10: one Enter on the focused Shut Down; no second Enter needed; the vbox tool saw the poweroff 8 s later; the
+   previous boot's journal ends in poweroff.target (rerun, logs/55).
+   T12: with an inhibitor and a late client, no poweroff without a key; Shut Down + Enter powers off (logs/35).
+   T11: Restart with an inhibitor and a late client: by +23 s the dialog is back with the inhibitor, there is no
+   reboot without a key, and Escape returns the session to RUNNING (rerun, logs/54).
+6. T5 regressions:
+   - foreground logout 0.3 s (logs/27);
+   - non-interactive: an external Logout(0) gets ConfirmedLogout at once and ends in 0.3 s with no dialog (rerun,
+     logs/53, with a capture);
+   - UNITY-20261129-001 P1 31 s (logs/36; +unity9 about 31 s);
+   - P7's latch holds as on +unity9 (rerun, logs/52).
 
-Limitations: T10's first try sent the wrong key and restarted the guest from inside (logs/34); repeated after a cold
-cycle. The non-interactive check uses an external Logout(0), because the indicator's own logout always shows Unity's
-dialog (unchanged, SessionDBusManager.cpp:128-131).
+Limitations:
+- T10's first try sent the wrong key and restarted the guest from inside (logs/34).
+- The indicator's own logout always shows Unity's dialog in non-interactive mode (unchanged,
+  SessionDBusManager.cpp:128-131), so that check uses an external Logout(0).
+- T4's control on unpatched Unity was not run on target; the unit tests cover it.
