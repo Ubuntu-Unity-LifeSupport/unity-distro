@@ -24,6 +24,14 @@ You do not remember previous sessions. This repository is your memory.
    record decisions and patches in their project records, then commit and push
    repository changes. A task is not complete until its terminal state and
    evidence are recorded.
+4. If an MCP server is marked failed at session start, probe its endpoint
+   before you report it down. For `vbox`:
+   `curl -s -m 5 -o /dev/null -w '%{http_code}' http://192.168.56.1:8765/mcp`.
+   A `400` to this bare GET means the server is alive and only this
+   session lost its connection; a session does not retry. Tell C exactly
+   that; C asks May for `/mcp` -> reconnect in this session. Afterwards
+   confirm with `list_vms`, and repeat any target check made without the
+   server.
 
 If a session is interrupted, the private task board gives the current owner
 and state; the agent status file gives its assigned machine/workspace state.
@@ -53,14 +61,62 @@ and state; the agent status file gives its assigned machine/workspace state.
   `/srv/build/<A|B|C>-<task>/`, for example build trees, unpacked sources and
   test runs. The SSD is small, so clean up after yourself:
   - remove your `/srv/build` directories when the task is merged or closed;
-  - after an interrupted sbuild, remove the leftover
-    `/srv/build/sbuild/sbuild-unshare-*` directory. Its files belong to subuid
-    100000, so use `sudo rm -rf -- "${DIR:?}"`.
+  - `/srv/build/sbuild` is shared by A and B. When you start an sbuild,
+    record its PID and the `sbuild-unshare-*` directory it creates. sbuild
+    removes its own directory; after an interrupted build remove only the
+    directory you recorded, and only when that exact PID is gone
+    (`kill -0 PID` fails). Never pick a directory by name pattern or age,
+    or because `ps` or `lsof` shows nothing. Without a recorded PID, ask C.
+    The files belong to subuid 100000, so use `sudo rm -rf -- "${DIR:?}"`.
 
   Results that are evidence stay in the task worktree or `~/work`, not in
   `/srv/build`.
 - Communicate with May in Russian; write code, commits and documentation in
   English so the project stays open to outside contributors.
+
+## Pause and resume
+
+Only May pauses the work, and only May resumes it; C passes his word on.
+Apart from that, work waits only where a step needs his decision. It does
+not stop for the night or for "tomorrow". C's side is in
+`docs/COORDINATOR.md`.
+
+**A safe stop** is the nearest point where nothing is half-changed: no
+repository or snapshot step, package installation or VM restore is in
+flight, and your work is committed (and pushed, unless it is rule S
+material). Start nothing new to reach a "better" point. When May says
+"now", stop now and record what is half-done. One exception: a
+`publish_aptly.py` run is not interrupted once it has consumed C's approval.
+The script writes its own `START` line to the activity log immediately
+before that; from that line on let it finish, which takes minutes. Stopping
+it there leaves a used approval, a half-made switch or a live package with
+no publish record. Before that point it may be stopped. A run that has not
+been started is not started, and its approval is left to expire. The target
+check after the publication is not part of the exception; it waits for the
+resume.
+
+**Before you stop**, record the resume point and send C the rest:
+
+- in the task evidence: `resume_state`, the state to resume from, and
+  beside it the next step;
+- in your stop report to C, who writes it into the coordinator's log: what
+  is left on your target (temporary drop-ins, debug files, test helpers,
+  kernel arguments), the snapshot it sits on, powered on or off; and the
+  background work still running (tmux session, log path, PID and, for an
+  sbuild, its `sbuild-unshare-*` directory);
+- in the same report: a publication that is in flight, and anything live
+  but not yet `PUBLISHED` - package, version, which check is missing.
+
+**On resume**, in this order:
+
+1. Do the session-start steps above.
+2. Read the results of the background work that finished meanwhile and
+   report them to C, test counts included, before anything is built on
+   them.
+3. Cold-cycle a target that sat for days before you measure on it (power
+   off, then `start_vm`; see `$vbox-recovery`), and check its clock.
+4. Remove what your stop report listed as left on the target.
+5. Close what is live but not `PUBLISHED` before you take new work.
 
 ## Environment
 

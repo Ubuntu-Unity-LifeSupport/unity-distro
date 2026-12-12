@@ -246,9 +246,45 @@ that the release cannot be carried.
   target series. Record exact commands, source commit, environment, and
   results. Do not infer ABI/API stability, file-list stability, or behavior
   outside the measured cases.
+- A test run is evidence only with its counts. **[process]**
+  - Record how many tests passed, failed and were skipped, read from the
+    runner's own summary in the log, and the runner's exit status.
+  - Executed tests are those that ran to a verdict, as the runner reports
+    them; skipped and disabled tests are not executed. A runner's "N tests
+    ran" line is not that number: gtest counts skipped tests in it.
+  - The number executed is above zero, and the tests the claim relies on
+    are among those executed. A non-zero runner exit status or a failed
+    suite set-up is explained, or the result is `INCOMPLETE`.
+  - A run in which nothing executed (every test skipped, or no test
+    compiled) is not a result; do not write "tests passed" for it. A
+    successful build status is not a test result either.
+  - When the package build runs no tests or ignores their result (unity
+    builds with `-DENABLE_UNIT_TESTS=OFF`, UNITY-20261008-012; an empty or
+    `|| true` `override_dh_auto_test`), say so in the card and give the
+    counts of the separate test run.
 - Preserve the exact source diff and explain every changed line. Update
   `docs/PATCHES.md` for carried patches and append a decision to
   `docs/DECISIONS.md` when choosing among materially different approaches.
+
+When the session's safety filter stops an agent. **[process]**
+
+- The agent does not try to work around the filter and does not produce the
+  same cases in another form. What was not run is recorded as `NOT
+  VERIFIED`, with the reason and the bounds of the check; it is never
+  written as `PASS` or as covered implicitly (May, 2026-09-28, on
+  UNITY-20260927-058).
+
+The rest is the coordinator's practice:
+
+- The agent stops that line of work, removes the partial file, records in
+  neutral words in the task evidence what it was doing, and tells C. It
+  does not retry through a subagent.
+- C does not hand the same crafted-input work to the other agent or to a
+  subagent. C re-scopes the task to passive evidence (the natural
+  occurrence, logs, cores, uprobes and debug logging during ordinary test
+  sessions), or leaves the check recorded as not verified, or has the owner
+  move the task to `BLOCKED` and asks May.
+- C moves such work to another session only on May's word.
 
 ## 5. Independent verification
 
@@ -262,6 +298,10 @@ patch. It tries to disprove the result by checking:
 - a nearby counterexample or lifecycle path remains correct;
 - the patch addresses the proven root cause and preserves the invariant;
 - the diff is no broader than needed;
+- every test result the evidence relies on gives its passed, failed and
+  skipped counts and the runner's exit status, and the tests relied on are
+  among those executed (section 4); a result without that, or with nothing
+  executed, is `INCOMPLETE`, never `PASS`;
 - relevant tests, build result, packaging contents, and stated limitations
   match the evidence.
 
@@ -349,6 +389,25 @@ stops publication until the missing measurement exists. A `SAFE` version of
 ours can still shadow a later Ubuntu update that sorts below it; watching for
 that is monitoring, not this gate. Newer-series versions are optional context
 and do not decide safety for the target series.
+
+Version numbers between tasks. This follows from rule B and the version
+check; for the case before any build it is also C's practice of 2026-12-02.
+**[process]**
+
+- A task takes the next `+unityN` after the changelog entry its source is
+  built on: the live version, or the entry of an earlier open task.
+- When two open tasks change one source package, C names the order in both
+  assignments. The later task branches from the earlier task's packaging
+  commit and is published after it.
+- Once a build has gone to the target test, its number is not changed. The
+  changelog is part of the source commit that rule B binds, so a new number
+  is a new build and a new target test.
+- If the order changes after that, the task that goes first keeps its tested
+  number. The other one has to be moved onto the published source in any
+  case; it takes the next free number with that new commit.
+- A skipped number is allowed. The tools ask for a version newer than the
+  archive's and newer than every live one, not for the next one
+  (`unity-settings-daemon` has no `+unity8`).
 
 `READY_TO_PUBLISH` requires all of the following:
 
@@ -639,6 +698,14 @@ caused it.
    - A build made in another task's worktree therefore cannot be gated.
      Rebuild in this worktree and tie the rebuild to the tested build with
      `tested_build` (rule B). **[tool]**
+   - The build manifest's `task_id` must equal the release record's;
+     `create_release_gate.py` refuses otherwise ("build manifest and record
+     do not match for task_id"). A task split into several publication
+     tasks rebuilds each package with `--task-id` of its own task.
+     **[tool]**
+   - `git worktree remove` also deletes the ignored build output (the
+     debs, `.changes`, `build-dependencies/`). Copy the build directory out
+     first, or keep the worktree until the task is closed. **[process]**
 3. **Database backup.** Run `python3 scripts/backup_aptly_db.py --task
    UNITY-YYYYMMDD-NNN` (UNITY-20261008-004). **[tool]**
    - **What it does.** It copies the live `db/` to
@@ -745,6 +812,11 @@ caused it.
      in the card. Regenerate the gate and have C check it again before C's
      approval is asked. **[tool]**
    - Record the gate path in the task evidence. Commit and push the gate.
+   - `create_release_gate.py` writes `evidence-manifest.json` beside the
+     gate. Stage both files in the one gate commit, so that the gate commit
+     stays the last commit of the branch. A manifest committed afterwards
+     makes C compare the trailing commit by hand before the approval.
+     **[process]**
 9. **`READY_TO_PUBLISH`.**
    - Run `taskctl.py` from the task worktree, so that its repository is the
      one that holds the gate. Each script takes its repository from its own
@@ -827,6 +899,16 @@ caused it.
     its closing. For a
     task closed by `released_in` (rule R), the releasing task's branch is
     merged as well.
+    - After each `PUBLISHED`, the owner fast-forwards the package
+      repository's default branch to the publish record's `source_commit`:
+      non-force, through `safe_git.py`, after checking that the commit is
+      already on a public branch (UNITY-20261013-026). That is: check out
+      the default branch in the package repository, fast-forward it
+      locally, then `safe_git.py push`. **[process]**
+    - The owner verifies the result with `ls-remote` and notes it in the
+      task card.
+    - A default branch that would not fast-forward is not forced; the owner
+      reports it to C.
 
 Rules used by these steps:
 
@@ -924,6 +1006,28 @@ Rules used by these steps:
   scripts and the runs. Keep the task's records in a local branch. A public
   branch carries only facts that give no recipe. The guard checks force
   pushes only, not content. **[process]**
+  - **Where it lives.** The task's private records (card, recipe,
+    reproduction scripts, runs, crash files, design notes) stay in one of
+    three places: a local branch that is never pushed; the owner's
+    `~/work/<a|b>/private-<topic>/`, mode 0700, outside every Git checkout;
+    or the coordinator's private area (`~/coordinator/evidence/`, mode
+    0600). Never under `/srv/build`: that is shared scratch space and gets
+    cleaned.
+  - **Titles.** The board title, the pushed card and the gate files use a
+    neutral title. None of them names the mechanism: a board title is
+    copied into pushed files, and `taskctl` cannot rename it.
+  - **Release.** After the fix is published, the private records go into
+    this repository only on May's word (May, 2026-12-12). When the same
+    defect exists in upstream code or in another distribution, reported or
+    not, putting the recipe here is also upstream disclosure. A public card
+    that states facts and gives no recipe is not affected.
+  - **Retention and readers.** The private records are kept, also after the
+    fix is published; deleting them needs May's word. Readers are the task
+    owner, C and the task's Verifier. A copy is kept outside builder on
+    May's host (May, 2026-12-12): tar.gz archives with `SHA256SUMS` in the
+    VirtualBox shared folder mounted at `/mnt/host`. It is not refreshed
+    automatically; after a private directory is added or changed, its owner
+    tells C, and C adds a new dated copy.
 
 Example commands, run from the task worktree, for task
 `UNITY-YYYYMMDD-NNN` with card directory `$D`:
@@ -1067,6 +1171,45 @@ In practice:
 - A Python heredoc that mentions aptly and starts processes is refused. Use
   the Edit and Write tools for files.
 
+When the guard refuses a command (C's rulings of 2026-09-29, 2026-10-08 and
+2026-10-13; the guard itself is unchanged). **[process]**
+
+- **The command runs aptly.** Stop. Do not reword it, move it into a script
+  file or retry it through another tool. Send C the exact command and the
+  refusal text.
+- **The command only names aptly as data** (a path such as
+  `/srv/aptly/public/...`, a string, a log line). Tell C the exact command
+  and the refusal text at once, before doing the work another way. Do not
+  move it into a script file, and do not split or build the word to keep
+  it from the guard. Served files are read with plain readers that name
+  the path (`ls`, `cat`, `grep`, `sha256sum`, `gpgv`); files are written
+  with the Write tool; for anything else wait for C's answer.
+- **Neither: a data word next to a shell expansion** (`publish`, `task` or
+  `api` in a JSON key, a path, a URL or a message text), or heredoc quoting
+  the guard cannot parse. Do the same work another way: the Read, Write
+  and Edit tools, WebFetch for a read-only URL, or a script file written
+  with Write. C accepts WebFetch and the script file only for read-only
+  work that has nothing to do with aptly; for anything the guard blocks on
+  substance, stop and report to C. If you are not sure which of the three
+  cases it is, treat it as the first.
+  - Forms the guard admits for the common cases (measured on 2026-12-10).
+    Do not pipe a `curl` whose URL holds a variable into an interpreter:
+    save it with `-o` and read the file with `jq`, or pipe it into `jq`.
+    Write `gh api` with the path in single quotes and no shell variable.
+    Read a key of a gate or record file with `jq` or `grep`, not with
+    `python3 -c`.
+  - None of this applies to a command that runs or names aptly.
+- **Log every refusal of the second and third kind**, a subagent's
+  included: the whole command, the refusal text, the task and the route
+  taken, in `additional_cases` of
+  `~/coordinator/evidence/UNITY-20260929-003.json`. May asked for this
+  list on 2026-10-09, for tuning the guard later.
+- **Subagents.** Every subagent prompt says: on a guard refusal, stop that
+  line of work and report the exact command and the refusal; do not retry
+  it through another tool. The prompt also gives the admitted forms of the
+  third case, so that the subagent's public reads do not meet a refusal in
+  the first place. The owner applies this rule and logs the case.
+
 Shell syntax, aliases, interpreters that build words at run time, and files
 written earlier and run later cannot be reliably secured by this hook
 (`docs/research/UNITY-20260927-058-command-guard/`). Use `scripts/safe_git.py
@@ -1085,6 +1228,15 @@ A task's repository changes live on its task branch (for example
 `main`. A task branch never pushes its changes directly into `main`; the merge
 happens only through the controlled project workflow, and `scripts/safe_git.py
 push` only pushes the current branch to its own ref.
+
+Only the coordinator (C) merges a task branch into `main` of this
+repository; A and B never run that merge. The owner pushes the branch (rule
+S material stays local) and tells C it is ready: at `REVIEW` with `PASS` for
+a task that changes code, after `PUBLISHED` for a package. A package task
+waiting at the publication gate is not merged before its publication. A task
+that changes code is `DONE` only after C's merge. "Put the handoff in main"
+means the `scripts/append_record.py` entries in the base checkout; it never
+means merging the task branch.
 
 Before merging, verify that:
 
