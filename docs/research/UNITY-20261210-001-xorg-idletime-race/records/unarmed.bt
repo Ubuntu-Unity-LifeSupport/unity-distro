@@ -1,0 +1,26 @@
+// UNITY-20261210-001 (private): passive. For Xorg pid $1: an IDLETIME/DEVICEIDLETIME counter is "unarmed" when
+// IdleTimeBlockHandler returns without AdjustWaitForDelay although the counter has a greater bracket.
+// U = unarmed window closed by the next IdleTimeWakeupHandler of that counter: dev, gap ms, greater, less, cached value
+// F = SyncAlarmTriggerFired (ms since start)
+BEGIN { @t0 = nsecs; printf("start\n"); }
+uprobe:/usr/lib/xorg/Xorg:0x104280 /pid == $1/ {
+  $c = (uint64)arg0; $i = *(uint64 *)($c + 40); $p = *(uint64 *)($i + 64);
+  @in[tid] = 1; @adj[tid] = -1; @c[tid] = $c; @g[tid] = *(uint64 *)($p + 8); @l[tid] = *(uint64 *)$p;
+  @dev[tid] = *(int32 *)($p + 16); @val[tid] = *(int64 *)($c + 32);
+}
+uprobe:/usr/lib/xorg/Xorg:0x1ec230 /pid == $1 && @in[tid]/ { @adj[tid] = (int64)arg1; }
+uretprobe:/usr/lib/xorg/Xorg:0x104280 /pid == $1/ {
+  @in[tid] = 0; @blocks++;
+  if (@adj[tid] < 0 && @g[tid] != 0 && @since[@c[tid]] == 0) {
+    @since[@c[tid]] = nsecs; @gv[@c[tid]] = *(int64 *)@g[tid];
+    @lv[@c[tid]] = @l[tid] ? *(int64 *)@l[tid] : -1; @dv[@c[tid]] = @dev[tid]; @vv[@c[tid]] = @val[tid]; @unarmed++;
+  }
+}
+uprobe:/usr/lib/xorg/Xorg:0x105e30 /pid == $1 && @since[arg0]/ {
+  $gap = (nsecs - @since[arg0]) / 1000000;
+  if ($gap >= 20) { printf("U t=%d dev=%d gap=%d greater=%d less=%d value=%d\n", (nsecs - @t0) / 1000000, @dv[arg0], $gap, @gv[arg0], @lv[arg0], @vv[arg0]); }
+  @gaps = hist($gap); delete(@since[arg0]);
+}
+uprobe:/usr/lib/xorg/Xorg:0x104960 /pid == $1/ { printf("F t=%d\n", (nsecs - @t0) / 1000000); }
+END { printf("end t=%d blocks=%d unarmed=%d\n", (nsecs - @t0) / 1000000, @blocks, @unarmed); print(@gaps);
+  clear(@t0); clear(@in); clear(@adj); clear(@c); clear(@g); clear(@l); clear(@dev); clear(@val); clear(@since); clear(@gv); clear(@lv); clear(@dv); clear(@vv); clear(@blocks); clear(@unarmed); clear(@gaps); }
