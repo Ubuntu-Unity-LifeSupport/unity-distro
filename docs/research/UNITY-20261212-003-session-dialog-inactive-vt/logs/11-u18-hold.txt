@@ -1,0 +1,22 @@
+  (session manager age 66 s)
+== hold at 2026-12-12T12:38:01Z, boot 2026-12-12 14:35:48, session manager age 66 s
+  bpftrace pid 4473: Attached 15 probes tracing from 14:38:08 
+  [12:38:10Z] unity 7.7.1+26.04.20260306-0ubuntu3+unity18; session manager 2249; Active yes; LockedHint no
+  focus: 29360168 Рабочий стол ; active:  0x1c00028
+  SessionManager windows: none
+  grabtest: keyboard 0, pointer 0; X focus 0x1c00029
+  -- RequestLogout (foreground, grabs held by grabtest) at 12:38:12Z
+  RequestLogout: ()
+    grabtest hold: keyboard 0, pointer 0 at 12:38:10
+    grabtest: keyboard 0, pointer 0; X focus 0x1c00029
+  [12:38:49Z] unity 7.7.1+26.04.20260306-0ubuntu3+unity18; session manager 2249; Active yes; LockedHint no
+  focus: 56623111 SessionManager ; active:  0x3600007
+  SessionManager windows: 56623111 
+     Absolute upper-left X: 100; Absolute upper-left Y: 100; Width: 320; Height: 200; Map State: IsViewable; Override Redirect State: no;
+  grabtest: keyboard 1, pointer 1; X focus 0x3600007
+  -- Escape at 12:38:49Z
+  [12:38:52Z] unity 7.7.1+26.04.20260306-0ubuntu3+unity18; session manager 2249; Active yes; LockedHint no
+  focus: 29360168 Рабочий стол ; active:  0x1c00028
+  SessionManager windows: none
+  grabtest: keyboard 0, pointer 0; X focus 0x1c00029
+  bt lines 478

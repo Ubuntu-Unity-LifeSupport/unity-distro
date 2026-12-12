@@ -44,6 +44,43 @@ away)
   echo "  -- unlock-session at $(date -u +%T)Z"; sudo loginctl unlock-session "$SID"; sleep 6
   echo "  returned 40 s after the switch"; state
   escape; bt_stop away ;;
+awayenter)
+  # as away, then Enter on the focused button (Log Out): the session must end
+  bt_start awayenter; state
+  dm-tool switch-to-greeter; sleep 5; echo "  switched away at $(date -u +%T)Z; Active $(loginctl show-session "$SID" -p Active --value); LockedHint $(loginctl show-session "$SID" -p LockedHint --value)"
+  req; sleep 35
+  echo "  -- activate at $(date -u +%T)Z"; sudo loginctl activate "$SID"; sleep 2
+  echo "  -- unlock-session at $(date -u +%T)Z"; sudo loginctl unlock-session "$SID"; sleep 6
+  echo "  returned 40 s after the switch"; state
+  echo "  -- Enter at $(date -u +%T)Z"; xdotool key Return; sleep 12
+  echo "  session after Enter: $(loginctl show-session "$SID" -p State --value 2>&1); session manager $(cs || echo gone)"
+  bt_stop awayenter ;;
+awaygreeter)
+  # as away, but the return is a real login at the greeter (typed from outside); waits up to 5 min for it
+  bt_start awaygreeter; state
+  dm-tool switch-to-greeter; sleep 5; echo "  switched away at $(date -u +%T)Z; Active $(loginctl show-session "$SID" -p Active --value); LockedHint $(loginctl show-session "$SID" -p LockedHint --value)"
+  req
+  for i in $(seq 300); do [ "$(loginctl show-session "$SID" -p Active --value)" = yes ] && [ "$(loginctl show-session "$SID" -p LockedHint --value)" = no ] && break; sleep 1; done
+  echo "  returned through the greeter at $(date -u +%T)Z"; sleep 3; state
+  escape; bt_stop awaygreeter ;;
+awaykeys)
+  # as away, but the return is Ctrl+Alt+F<session VT> pressed at the greeter (sent from outside); then waits up to
+  # 3 min for the session to be active and unlocked, recording what it sees on the way
+  bt_start awaykeys; state
+  dm-tool switch-to-greeter; sleep 5; echo "  switched away at $(date -u +%T)Z; Active $(loginctl show-session "$SID" -p Active --value); LockedHint $(loginctl show-session "$SID" -p LockedHint --value)"
+  req
+  for i in $(seq 180); do [ "$(loginctl show-session "$SID" -p Active --value)" = yes ] && break; sleep 1; done
+  echo "  session active again at $(date -u +%T)Z; LockedHint $(loginctl show-session "$SID" -p LockedHint --value)"; sleep 8; state
+  for i in $(seq 180); do [ "$(loginctl show-session "$SID" -p Active --value)" = yes ] && [ "$(loginctl show-session "$SID" -p LockedHint --value)" = no ] && break; sleep 1; done
+  echo "  active and unlocked at $(date -u +%T)Z"; sleep 3; state
+  escape; bt_stop awaykeys ;;
+hold)
+  # another client (grabtest hold 30) holds both grabs when the dialog opens in the foreground; it lets go after 30 s
+  bt_start hold; state
+  /usr/bin/python3 $P/grabtest.py hold 30 > $P/hold.txt 2>&1 & sleep 2
+  echo "  -- RequestLogout (foreground, grabs held by grabtest) at $(date -u +%T)Z"; req; sleep 36
+  sed 's/^/  /' $P/hold.txt; state
+  escape; bt_stop hold ;;
 lockfg)
   bt_start lockfg; state
   echo "  -- RequestLogout (foreground) at $(date -u +%T)Z"; req; sleep 5; state

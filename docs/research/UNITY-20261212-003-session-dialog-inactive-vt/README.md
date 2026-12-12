@@ -96,3 +96,38 @@ client holds the grab. The component is unity, shutdown/SessionController.cpp. c
 
 Next (fix direction, before the Design Challenger): check the grab results in Show, retry while the view is shown and a
 grab is missing, and retry also on a repeated request for the visible view.
+
+### Correction after the greeter runs (logs/15, logs/16)
+
+On a real greeter return (unlock at the greeter, logs/15), light-locker releases its grabs before the VT switches back,
+so Unity's first try already succeeds. The dead dialog needs the session's VT to become active while the session is
+still locked. A user reaches that with Ctrl+Alt+F<session VT> at the greeter (logs/16): the VT shows light-locker's
+"Сессия заблокирована" screen for a few seconds and then goes back to the greeter. Unity handles the pending request in
+that window, and its grabs are refused (logs/16, +unity18: XGrab* 1 at 12:48:35.85Z). `loginctl activate` in m3.sh
+`away` produces the same window.
+
+## Fix: unity 7.7.1+26.04.20260306-0ubuntu3+unity18
+
+Design: DESIGN.md, revision 2. Design Challenger: REVISE (dc-round1.md), then APPROVE (dc-round2.md).
+
+Package branch b/UNITY-20261212-003:
+- 3ee8acf7 "SessionController: retry the grabs the end-session dialog did not get".
+- cc3e71e9 changelog +unity18.
+
+Build: build-unity18/, chroot 20261210T000000Z, nux +unity3 build-deps from the live archive (build-deps/), sbuild
+EXIT=0.
+
+### Target results, +unity18 (target2: Clean-2, live stack, dpkg -i of the built debs, logs/08)
+
+| Run | Log | Result |
+|-----|-----|--------|
+| away (activate, then unlock-session) | logs/10 | First try refused (1/1). 0 attempts while locked. Light-locker ungrabs at 12:34:56.2359Z; 7 ms later the LockedHint change kicks the retry (stack: DBusProxy OnPropertyChanged, then GrabInput) and both grabs succeed (0/0). X focus moves to the dialog. Escape closes it; grabtest 0/0 afterwards. |
+| hold (grabtest holds both grabs for 30 s, dialog in the foreground) | logs/11 | First try refused. The retries come at intervals of 0.33, 0.21, 0.41, 0.84 and 1.62 s, then every 2.0 s at the cap: 17 refused retries between 12:38:13.44Z and 12:38:40.76Z. The first 100 ms interval came late; why was not measured. After the release, compiz screen_ungrabbed (UnityScreen::handleEvent) kicks the regrab 0.2 s later. Escape closes the dialog. |
+| fg | logs/12 | One XGrabPointer/XGrabKeyboard pair, 0/0, no retry: the same X calls as +unity17 (logs/03). Escape closes. The GrabPointerRemove/GrabKeyboardRemove pairs after Show also appear on +unity17 fg (logs/03). |
+| lockfg (dialog in the foreground, then lock-session and unlock-session) | logs/13 | Unity holds the grabs from the first try. light-locker's XIGrabDevice gets AlreadyGrabbed every second and the session does not lock (LockedHint stays no). Unity makes no further grab call. This is the existing behaviour of a dialog that holds the grab, as +unity17 holds the same grabs (logs/03); the patch adds nothing in this path. Escape still closes the dialog. |
+| awayenter (away, then Enter) | logs/14 | After the regrab (12:43:38.18Z), Enter activates Log Out and the session ends (session 3 gone). |
+| awaygreeter (real greeter login) | logs/15 | light-locker ungrabs before Show; the first try succeeds. Escape closes the dialog. |
+| awaykeys (Ctrl+Alt+F8 at the greeter, then a greeter login) | logs/16 | First try refused while the locked VT is shown. 0 attempts while locked, back at the greeter. After the login, light-locker ungrabs at 12:48:54.7288Z and the retry gets 0/0 at 12:48:55.2198Z. The dialog has focus and Escape closes it. |
+
+The test password of target2 was set to a known value (`chpasswd`) for logs/15-16; target2 is restored to Clean-2
+afterwards.
