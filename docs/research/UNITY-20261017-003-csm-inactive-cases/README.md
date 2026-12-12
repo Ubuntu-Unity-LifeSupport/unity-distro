@@ -160,7 +160,9 @@ Results:
 Design: DESIGN.md, rounds 4-6. Rounds 4 and 5 were REVISE, round 6 APPROVE with conditions (dc-round4/5/6.md); the
 conditions are applied in code. M1 was measured before the gate code was final (DESIGN.md, "M1"; logs/30 INVALID, logs/32).
 
-**Source.** cinnamon-session `b/UNITY-20261017-003` 20e74cc, on the live +unity11 56c1f79:
+**Source.** cinnamon-session `b/UNITY-20261017-003` 4cf58c2, on the live +unity11 56c1f79:
+- 4cf58c2: after a failed Open, an unreadable presence leads to the cancel only after a timeout or no reply
+  (Verifier finding 5).
 - b262d1c: three patches:
   - `Track-whether-the-session-is-present-and-settled`;
   - `Decide-an-end-session-query-only-when-the-user-has-settled`;
@@ -174,35 +176,45 @@ restore, about 3 minutes behind builder (seen at 16:34Z). M1 (logs/32) and the t
 the clock checked.
 
 **Build.** `build-unity12/` was made with `scripts/build_sbuild.py --task-id UNITY-20261017-003`. The unit test passed
-(1/1). No new compiler warnings. The deb sha256 is 2449b15f…; cinnamon-session-common is b0a1eae5….
+(1/1). No new compiler warnings. The deb sha256 is 98f10f8a…; cinnamon-session-common is b0a1eae5….
 
 **Target tests.**
-- Setup: target2 on the live stack: unity +unity18, light-locker +unity6, systemd 259.9-0ubuntu0.1, polkitd
-  127-2ubuntu1.1. The gated debs were installed with `dpkg -i` (logs/50, dpkg -V clean).
-- The binary was replaced by its unstripped copy for the uprobes; `.text` is identical, checked with objcopy.
-- cinnamon-session ran with `--debug` through a user drop-in.
-- Cold cycle; the session manager was more than 60 s old at the start (logs/51).
-- Scripts: t12.sh, t12b.sh, gated-run.sh.
-- The development build (logs/33-49) differs from the gated one only in the log level of one line.
+- **Setup:** target2 on the live stack: unity +unity18, light-locker +unity6, systemd 259.9-0ubuntu0.1, polkitd
+  127-2ubuntu1.1. The gated debs were installed with `dpkg -i` (dpkg -V clean).
+- **Instrumentation:**
+  - the binary was replaced by its unstripped copy for the uprobes (`.text` identical, checked with objcopy);
+  - cinnamon-session ran with `--debug` through a user drop-in.
+- **Before each batch:** a cold cycle; the session manager was more than 60 s old; NTP was synchronised.
+- **Scripts:** t12.sh, t12b.sh, gated-run.sh, gated-run2.sh.
+- **Three builds were tested:**
+  - **r2, the gated build 4cf58c2** (deb 98f10f8a…), after the Verifier's finding 5: logs/70-93. **These runs are the
+    record.**
+  - the first gated build 20e74cc (deb 2449b15f…): logs/50-65, superseded;
+  - the development build 7a90c9f: logs/33-49.
+  The three differ only in the warning level of one line (20e74cc) and in the Open-failure fallback (4cf58c2).
 
-| test | log (gated build) | result |
+| claim | record (r2, 4cf58c2) | result |
 |---|---|---|
-| T1b: switched away (light-locker), Unity's own Shutdown | 52 | Unity runs the method only when its VT is back (compiz is suspended while away). csm then gets it with the session active and locked, and cancels it at once: "the session is locked and the request needs confirmation", requester "Shutdown from :1.90, pid … (compiz)". Close sent to the shell; nothing on return |
-| T1: switched away, external RequestReboot, logind asked because of a root-held block inhibitor | 53 | grace 30 s, then CanReboot "challenge", then cancelled: "the system would not reboot without asking (challenge). In its way: compiz (not responding)". The guest stays up |
-| T2: the same without the blocker (logind "yes", M1) | 65 | grace 30 s, "unattended reboot: yes", END_SESSION ends at once (EA), the guest reboots 31.5 s after the request |
-| T3: switched away, an application's logout inhibitor, Logout(0) | 54 | cancelled after the grace; the warning names the inhibitor and compiz (not responding); the inhibitor stays |
-| T4: switched away, a refusing D-Bus client, Logout(1) | 55 | cancelled after the grace; the warning names the client ("client: … unsaved work") |
-| Unity's lock, Logout(0) with an inhibitor | 57 | cancelled 21 ms after the request (compiz answers, so there is no grace): "the session is locked"; nothing over the lock screen |
-| T5: Unity's lock comes up after activation | 60; dev 44 | dev: compiz's reply landed in the 0.55 s before the lock, so the decision was deferred, then cancelled as locked. Gated: the lock came 0.18 s after activation, before compiz's reply, and the grace was kept. No Open was made while the session was not settled in either run |
-| T6: back and unlocked during the grace | 64 (61 INVALID: it started with T5's dialog still open); dev 45 | the dialog opens 3.0 s after the unlock, without waiting for the grace to end |
-| T7a: the dialog opened in front, light-locker switches away, the inhibitor released | 56 | nothing happens while away (the dialog is still there 20 s after the release); 3 s after the return the request is decided again (NORMAL: the shell is asked again and the request waits) |
-| T7b: the dialog opened in front, then Unity's lock | 62; 61 | Unity cancels its dialog. The "shell cancelled" warning appears only when logind's LockedHint arrives before Unity's Canceled (61: "while the user was present, not settled"). In 62 the Canceled came 0.1 s earlier and the line was not written (limitation) |
-| T10: in front, Unity's own Shutdown | dev 38 | Open, then ConfirmedShutdown at once, then the guest powers off: unchanged |
-| T11: SaveYourself traffic after 13 cancels | dev 49 | at most 6 lines a minute; no ping-pong with compiz |
-| T12: the power key | 63; control on +unity11: 67 | unlocked: the same as +unity11 (see the side finding). Under Unity's lock, +unity11 shows Unity's dialog over the lock screen, and it is still there after the unlock. +unity12 cancels with "the session is locked", requester unity-settings-daemon |
-| T13: a request 1 s and 2.7 s after an unlock | 58; dev 40, 41 | deferred, then the dialog when the session settles (3.0 s after the presence change); no "Not responding" inhibitor |
-| T15: `unity --replace` with the dialog open | dev 48 | the old compiz leaving as a client re-ran the decision. The second Open got NoReply, the fresh presence read said present, so the Gtk fallback cancelled the request. Nothing was left on screen and the next request got Unity's dialog. The owner-change escape was not reached on this path |
-| T16: a request 0.5 s after an unlock, cancelled by an XSMP client (interact-cancel) before the session settled | 59; dev 43 | the cancel happens while not settled; the settle timer still fires 3.0 s after the presence change, and the next request gets the dialog |
+| T1b: Unity's own Shutdown while switched away (light-locker) is cancelled, nothing on return | 72 | Unity runs the method only when its VT is back; csm gets it with the session active and locked and cancels it at once ("the session is locked …", requester compiz); Close sent; nothing on return |
+| T1: a switched-away no-dialog RequestReboot is cancelled when logind would ask (a root-held block inhibitor) | 73 | grace 30 s, CanReboot "challenge", then cancelled ("… (challenge). In its way: compiz (not responding)"); the guest stays up |
+| T2: the same with nothing in the way goes on (M1: logind "yes") | 93 | grace 30 s, "unattended reboot: yes", END_SESSION at once, then a reboot |
+| T8: an application's suspend inhibitor; csm's own logind lock does not change the gate | 92 | the lock is "block-weak"; grace, "unattended reboot: yes", then a reboot (the answer M1 predicts) |
+| T3: an application's logout inhibitor, switched away, Logout(0) | 74 | cancelled after the grace; the warning names the inhibitor and compiz (not responding) |
+| T4: a refusing D-Bus client, switched away, Logout(1) | 75 | cancelled after the grace; the warning names the client |
+| Unity's lock: a request that needs a dialog is cancelled at once | 77 | cancelled right after the request; nothing over the lock screen |
+| T5: no Open while the session is not settled when Unity's lock follows an activation | 81 | the lock came before compiz's reply, so the grace was kept; the unlock inside the grace led to the dialog 3 s later. The window where compiz answers before the lock was seen only in dev log 44 (deferred, then cancelled as locked) |
+| T6: back and unlocked during the grace, the dialog without waiting for the grace to end | 82 | the dialog opens when the session settles, 3 s after the unlock |
+| T7a: a dialog opened in front stays and decides nothing while away (light-locker) | 76 | still there 20 s after the inhibitor ended; 3 s after the return the request is decided again and the shell asked again |
+| T7b: a dialog opened in front, then Unity's lock | 83 | Unity cancels its dialog. The "shell cancelled" warning was not written: Unity's Canceled came before logind's LockedHint, so the user still counted as settled. Limitation; the warning was seen only in log 61 (first gated build, INVALID as T6, cancelling T5's leftover request) |
+| T10: SIGTERM during the grace ends the session as a logout, the machine stays up (part 1) | 89 | "ending it as a logout", then QUERY_END_SESSION, END_SESSION, EXIT |
+| T10: -014's switched-away Logout(1) | 90 | ends 31 s after the request (grace, then EA skips the silent client) |
+| T10: Logout(1) in front | 91 | ends at once (16 ms) |
+| T10: Unity's own Shutdown in front | dev 38 | Open, ConfirmedShutdown, then the guest powers off (not rerun on 4cf58c2: it is the unchanged settled path) |
+| T11: no SaveYourself ping-pong with compiz after cancels | 86 | at most 8 lines a minute across the boot's cancels |
+| T12: the power key | 87 (84 FAILED as a test: the session was still locked before the "unlocked" key); control on +unity11: 67 | unlocked: Open, then Unity's Canceled 1.7 ms later, the same as +unity11 (side finding). Under Unity's lock, +unity11 shows Unity's dialog over the lock screen; +unity12 cancels it ("the session is locked", requester unity-settings-daemon) |
+| T13: a request 1 s and 2.7 s after an unlock is deferred until settled, then the dialog | 78, 88 (79 does not test it: the guest stalled about 2 s and the request came after the settle) | "deferring …", then the dialog when csm's own settle timer fires 3.000 s after the presence change; no "Not responding" inhibitor |
+| T15: `unity --replace` with the dialog open | 85 | the old compiz leaving re-ran the decision; the second Open got NoReply; the fresh read said present, so the Gtk fallback cancelled; the next request got Unity's dialog. The owner-change escape was not reached on this path |
+| T16: a cancel before the session settles does not lose the settle timer | 80 | an XSMP client's InteractDone(cancel) while not settled; the next request gets the dialog at once |
 | T9 (last-client exit), T14 (switch during Open) | — | not run; covered by review only, as the design allows |
 
 **Behaviour change**, also in the changelog: with Unity's lock screen up, a request that needs a confirmation dialog is
@@ -211,7 +223,7 @@ control, logs/67).
 
 **Side finding, not changed by +unity12:** the power key while unlocked. unity-settings-daemon calls csm Shutdown, csm
 opens Unity's dialog, and Unity answers Canceled 1-3 ms later while its dialog stays on screen. This is the same on
-+unity11 (logs/67) and +unity12 (logs/63), for C.
++unity11 (logs/67) and +unity12 (logs/87, dev 47), for C.
 
 ## Files
 
@@ -220,6 +232,6 @@ opens Unity's dialog, and Unity answers Canceled 1-3 ms later while its dialog s
 - `upstream-sweep.md`
 - `dc-round1.md`, `dc-round2.md`, `dc-round3.md`
 - `b003r3.sh` (finding-3 re-measurement, root timer)
-- logs/01-24 (part 1 and earlier rounds), logs/30-67 (part 2)
-- `m1.sh`, `t12.sh`, `t12b.sh`, `gated-run.sh` (part 2)
+- logs/01-24 (part 1 and earlier rounds), logs/30-93 (part 2)
+- `m1.sh`, `t12.sh`, `t12b.sh`, `gated-run.sh`, `gated-run2.sh` (part 2)
 - `dc-round4.md`, `dc-round5.md`, `dc-round6.md`

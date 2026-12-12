@@ -1,0 +1,31 @@
+== t12b t12  at 2026-12-12T19:10:31Z, boot 2026-12-12 20:56:01; cinnamon-session 6.4.2-1+unity12; cs 2282 age 744 s; Active yes LockedHint no
+  [875.33 s, 19:10:36.79Z] before the key: Active yes LockedHint no
+  [875.33 s, 19:10:36.80Z] XF86PowerOff, unlocked
+  [879.40 s, 19:10:40.87Z] Active yes LockedHint no; dialog windows: 56623112; running: (true,)
+  [879.41 s, 19:10:40.88Z] Escape
+  [881.47 s, 19:10:42.93Z] dialog windows: ; running: (true,)
+  [887.54 s, 19:10:49.90Z] locked: Active yes LockedHint yes
+  [887.54 s, 19:10:49.15Z] XF86PowerOff, under Unity's lock
+  [891.61 s, 19:10:53.86Z] Active yes LockedHint yes; dialog windows: ; running: (true,)
+  [895.68 s, 19:10:57.15Z] unlocked: Active yes LockedHint no; dialog windows: ; running: (true,)
+-- the shell's dialog and name on the session bus (time: dbus-monitor's epoch seconds)
+  1797102636.820913 member=Open
+  1797102636.822621 member=Canceled
+  1797102640.884910 member=Canceled
+  1797102649.039530 member=Close
+  1797102649.043801 member=Closed
+-- journal, cinnamon-session
+  [  875.349615] target2 cinnamon-session[2282]: DEBUG(+): t+745.66474s: CsmManager: requested by Shutdown from :1.37
+  [  875.350983] target2 cinnamon-session[2282]: DEBUG(+): t+745.66596s: CsmManager: ending phase RUNNING
+  [  875.351962] target2 cinnamon-session[2282]: DEBUG(+): t+745.66619s: CsmManager: requested by Shutdown from :1.37, pid 2283 (unity-settings-)
+  [  875.358109] target2 cinnamon-session[2282]: DEBUG(+): t+745.67268s: Requesting the shell's end-session dialog, type 1
+  [  875.418975] target2 cinnamon-session[2282]: DEBUG(+): t+745.73419s: Shell end-session dialog: Canceled
+  [  875.418975] target2 cinnamon-session[2282]: DEBUG(+): t+745.73422s: CsmManager: Cancelling the end of session
+  [  881.642705] target2 cinnamon-session[2282]: DEBUG(+): t+751.95762s: CsmManager: the user is absent
+  [  887.559189] target2 cinnamon-session[2282]: DEBUG(+): t+757.87386s: CsmManager: requested by Shutdown from :1.37
+  [  887.561347] target2 cinnamon-session[2282]: DEBUG(+): t+757.87615s: CsmManager: ending phase RUNNING
+  [  887.562412] target2 cinnamon-session[2282]: DEBUG(+): t+757.87654s: CsmManager: requested by Shutdown from :1.37, pid 2283 (unity-settings-)
+  [  887.575145] target2 cinnamon-session[2282]: WARNING: t+757.89016s: Cancelling the shutdown requested by Shutdown from :1.37, pid 2283 (unity-settings-): the session is locked and the request needs confirmation. In its way: nothing
+  [  887.575145] target2 cinnamon-session[2282]: DEBUG(+): t+757.89016s: CsmManager: Cancelling the end of session
+  [  892.046166] target2 cinnamon-session[2282]: DEBUG(+): t+762.36122s: CsmManager: the user is present, not settled
+  [  895.048438] target2 cinnamon-session[2282]: DEBUG(+): t+765.36368s: CsmManager: the user is present

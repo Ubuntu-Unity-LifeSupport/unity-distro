@@ -108,7 +108,8 @@ t7b)
   finish t7b ;;
 t12)
   monitor t12
-  sudo loginctl unlock-session "$SID"; sleep 4; mark "before the key: $(state)"
+  for i in 1 2 3; do [ "$(loginctl show-session "$SID" -p LockedHint --value)" = no ] && break; sudo loginctl unlock-session "$SID"; sleep 4; done
+  sleep 4; mark "before the key: $(state)"
   mark "XF86PowerOff, unlocked"; xdotool key XF86PowerOff; sleep 4; mark "$(state); $(dialogs)"
   escape
   ulock

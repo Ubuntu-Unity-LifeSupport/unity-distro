@@ -1,0 +1,52 @@
+== RequestShutdown MODE=away INHIBIT=none REFUSE=none BLOCK=0 WAIT=30 BACK=none at 2026-12-12T19:11:31Z, boot 2026-12-12 20:56:01
+  cinnamon-session 6.4.2-1+unity12; pid 2282, age 803 s; binary sha256 7282d60d9b47c14a; Active yes LockedHint no
+  sessions: 2:mike:- 28:lightdm:- 4:mike:seat0 58:mike:- 82:mike:- c1:lightdm:seat0
+  bpftrace: Attached 7 probes
+  [936.85 s since boot, 19:11:38.32Z] switched to the greeter; Active no LockedHint no
+  [936.86 s since boot, 19:11:38.33Z] RequestShutdown
+  request: ()
+  unity-session.service MainPID 2282, cinnamon-session 2282
+  [946.90 s since boot, 19:11:48.37Z] SIGTERM to unity-session.service's main process
+  [956.95 s since boot, 19:11:58.41Z] cinnamon-session gone
+  [956.96 s since boot, 19:11:58.43Z] after 30 s: Active no LockedHint no; cinnamon-session 2282 gone
+  [956.98 s since boot, 19:11:58.44Z] after the return: Active no LockedHint no; cinnamon-session 2282 gone
+  [962.01 s since boot, 19:12:03.47Z] 5 s later: Active no LockedHint no; cinnamon-session 2282 gone
+-- trace (s since boot)
+  931,82 presence notify
+  937,94 query timeout
+  
+  
+-- the shell's dialog on the session bus
+-- logind calls on the system bus
+-- journal, cinnamon-session (warnings, messages and the end-session debug lines)
+  [  931.821126] target2 cinnamon-session[2282]: cinnamon-session-binary[2282]: DEBUG(+): t+802.13445s: CsmManager: the user is absent
+  [  936.883567] target2 cinnamon-session[2282]: cinnamon-session-binary[2282]: DEBUG(+): t+807.19600s: CsmManager: requested by RequestShutdown from :1.274
+  [  936.883567] target2 cinnamon-session[2282]: cinnamon-session-binary[2282]: DEBUG(+): t+807.19617s: CsmManager: ending phase RUNNING
+  [  936.886353] target2 cinnamon-session[2282]: cinnamon-session-binary[2282]: DEBUG(+): t+807.19673s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [  936.886353] target2 cinnamon-session[2282]: cinnamon-session-binary[2282]: DEBUG(+): t+807.19711s: CsmManager: requested by RequestShutdown from :1.274, pid 12771 (gdbus)
+  [  936.886353] target2 cinnamon-session[2282]: cinnamon-session-binary[2282]: DEBUG(+): t+807.19968s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [  936.886353] target2 cinnamon-session[2282]: cinnamon-session-binary[2282]: DEBUG(+): t+807.19971s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [  936.886353] target2 cinnamon-session[2282]: cinnamon-session-binary[2282]: DEBUG(+): t+807.20023s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [  936.887231] target2 cinnamon-session[2282]: cinnamon-session-binary[2282]: DEBUG(+): t+807.20025s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [  937.941747] target2 cinnamon-session[2282]: cinnamon-session-binary[2282]: DEBUG(+): t+808.25696s: CsmManager: query end session timed out
+  [  946.916168] target2 cinnamon-session[2282]: cinnamon-session-binary[2282]: DEBUG(+): t+817.23113s: CsmManager: ending phase QUERY_END_SESSION
+  [  946.918334] target2 cinnamon-session[2282]: cinnamon-session-binary[2282]: DEBUG(+): t+817.23215s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [  946.918334] target2 cinnamon-session[2282]: cinnamon-session-binary[2282]: DEBUG(+): t+817.23244s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [  946.918334] target2 cinnamon-session[2282]: cinnamon-session-binary[2282]: DEBUG(+): t+817.23270s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [  946.920444] target2 cinnamon-session[2282]: cinnamon-session-binary[2282]: DEBUG(+): t+817.23547s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [  946.920444] target2 cinnamon-session[2282]: cinnamon-session-binary[2282]: DEBUG(+): t+817.23568s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [  946.920444] target2 cinnamon-session[2282]: cinnamon-session-binary[2282]: DEBUG(+): t+817.23569s: CsmManager: ending phase END_SESSION
+  [  946.920948] target2 cinnamon-session[2282]: cinnamon-session-binary[2282]: DEBUG(+): t+817.23600s: CsmManager: ending phase EXIT
+== after: 19:12:05 up up 16 minutes; sessions: 2:mike:- 28:lightdm:- 4:mike:seat0 85:mike:- c1:lightdm:seat0
+[  908.810742] DEBUG(+): t+779.12601s: CsmManager: sending query-end-session to clients (logout mode: normal)
+[  908.811794] DEBUG(+): t+779.12691s: CsmManager: requested by Logout(0) from :1.263, pid 12445 (gdbus)
+[  913.228986] DEBUG(+): t+783.54408s: CsmManager: Cancelling the end of session
+[  936.883567] DEBUG(+): t+807.19600s: CsmManager: requested by RequestShutdown from :1.274
+[  936.883567] DEBUG(+): t+807.19617s: CsmManager: ending phase RUNNING
+[  936.883567] DEBUG(+): t+807.19624s: CsmManager: sending query-end-session to clients (logout mode: normal)
+[  936.886353] DEBUG(+): t+807.19711s: CsmManager: requested by RequestShutdown from :1.274, pid 12771 (gdbus)
+[  946.916168] DEBUG(+): t+817.23108s: Caught SIGINT/SIGTERM, shutting down normally.
+[  946.916168] WARNING: t+817.23112s: The session is being ended from outside; ending it as a logout
+[  946.916168] DEBUG(+): t+817.23113s: CsmManager: ending phase QUERY_END_SESSION
+[  946.920444] DEBUG(+): t+817.23569s: CsmManager: ending phase END_SESSION
+[  946.920948] DEBUG(+): t+817.23600s: CsmManager: ending phase EXIT
