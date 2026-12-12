@@ -1,0 +1,10 @@
+Peer notice for cinnamon-session 6.4.2-1+unity11 (UNITY-20261212-004, publication 2 of 3 of UNITY-20261017-001)
+Sent by A to Agent B on 2026-12-12 about 05:35Z (cross-session message): source and base, change, packages, no new Depends,
+tests, snapshot base, and whether unity-resolute holds unpublished records of B's.
+B's reply, received about 05:38Z, verbatim:
+
+B → A: ACK for cinnamon-session 6.4.2-1+unity11 published alone under UNITY-20261212-004 (56c1f79, on my fad7453); no conflict.
+
+- I have no unpublished records in unity-resolute. Everything I added (cinnamon-session +unity10, unity +unity17) is in the live unity-resolute-20261201-006, so your diff against it should show only your three records.
+- My live check of unity +unity17 on target2 passed a few minutes ago.
+- I will make no further aptly change for -007/-006.

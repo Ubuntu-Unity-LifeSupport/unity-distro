@@ -143,3 +143,14 @@ Remarks:
   has `OnlyShowIn=;`; Unity's `DesktopName=Unity:Unity7:ubuntu` has none, so it cannot occur.
 - The directory mode of the test copies the desktop checks of `is_disabled()`; blacklist, `Hidden`,
   `X-GNOME-Autostart-enabled` and TryExec are not part of it.
+
+### Gate for cinnamon-session +unity11 (`gate-csm-004/`)
+
+- aptly db backup: `/home/claude/backups/UNITY-20261212-004-20261212T053602Z`, list sha256
+  `736ed494e4c3221eb00cef4084f25abe73ca1b547f5d4f0bf3f90cbc47ec6c9c`.
+- Added to `unity-resolute`: the `.dsc` with its two tarballs, two `.deb` and the `.ddeb`; every pool file equals the
+  manifest's sha256.
+- Snapshot `unity-resolute-20261212-004`, taken after B's unity +unity17 was live; diff against the live
+  `unity-resolute-20261201-006`: only the four records of this build added (`snapshot-diff.txt`).
+- Version safety: SAFE (`version-safety.json`); every built binary is apt's candidate at its own version.
+- Peer notice: B's ACK (`peer-ack.txt`).
