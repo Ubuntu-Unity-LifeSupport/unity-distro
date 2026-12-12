@@ -1,0 +1,15 @@
+UNITY-20261212-005: live check of unity-session 49.4+unity3 after publication (2026-12-12T07:09:35Z, snapshot
+unity-resolute-20261212-005).
+
+Served file (http://192.168.56.10:8080/pool/main/u/unity-session/) equals the gated build by sha256:
+  unity-session_49.4+unity3_all.deb  eaf186ba1380facbe3b578a5c1067cfa8ac23963ed4dae2a5039173de7ffc8e9
+Packages also lists cinnamon-session +unity11, unity-settings-daemon +unity18 and unity +unity17.
+
+target-desktop: apt-get update; downgrade to +unity2 from the repository; apt's candidate 49.4+unity3; upgrade from the
+live repository (the downloaded deb has the sha256 above); apt-get check and dpkg --audit clean; cold cycle; capture
+3 min after boot: ../target/S4-live-us3.txt.
+
+Result: as S4: one unity-settings-daemon, the main process of its service, NRestarts=0; one light-locker, started by
+cinnamon-session; print-applet not running; no app unit restarted; the key is in unity.session and the restart
+drop-ins are in place; the only cinnamon-session warning is "logind session ... taken from User.Display". The only
+difference from S4 is zeitgeist-datahub's unit (failed in this boot), which varies between boots in every state.

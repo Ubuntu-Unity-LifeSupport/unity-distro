@@ -1,0 +1,40 @@
+== after logout, before new login
+17 1000 mike    -     4833 user          - no -
+ 2 1000 mike    -     1190 manager       - no -
+ 7  109 lightdm -     4033 manager-early - no -
+c1  109 lightdm seat0 4026 greeter       - no -
+ActiveState=inactive Result=success 
+субота, 12 грудень UTC 2026 06:52:36 +0000
+== after the new login
+субота, 12 грудень UTC 2026 06:55:07 +0000
+cinnamon-session 6.4.2-1+unity11
+pulseaudio 1:17.0+dfsg1-2ubuntu4
+unity-session 49.4+unity3
+SESSION_MANAGER in the user manager: 1
+app-pulseaudio@autostart.service: ActiveState=failed Result=exit-code ExecMainStartTimestampMonotonic=837714508 ExecMainStatus=1 
+pulseaudio-x11.service: ActiveState=inactive Result=success ExecMainStartTimestampMonotonic=0 ExecMainStatus=0 
+pulseaudio.service: ActiveState=active Result=success ExecMainStartTimestampMonotonic=59136843 ExecMainStatus=0 
+== journal app-pulseaudio@autostart (this boot)
+[   75.488846] mike-virtualbox systemd[1190]: Starting app-pulseaudio@autostart.service - PulseAudio Sound System...
+[   76.053549] mike-virtualbox systemd[1190]: Started app-pulseaudio@autostart.service - PulseAudio Sound System.
+[  837.481685] mike-virtualbox systemd[1190]: Starting app-pulseaudio@autostart.service - PulseAudio Sound System...
+[  837.823151] mike-virtualbox systemd[1190]: Started app-pulseaudio@autostart.service - PulseAudio Sound System.
+[  838.430666] mike-virtualbox start-pulseaudio-x11[5921]: Произошла ошибка: Не удалось инициализировать модуль
+[  838.434600] mike-virtualbox systemd[1190]: app-pulseaudio@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  838.434711] mike-virtualbox systemd[1190]: app-pulseaudio@autostart.service: Failed with result 'exit-code'.
+== journal pulseaudio-x11.service (this boot)
+-- No entries --
+== start-pulseaudio-x11 processes started by cinnamon-session (this boot)
+1
+== modules
+24	module-x11-publish	display=:0 xauthority=/home/mike/.Xauthority	
+25	module-x11-cork-request	display=:0 xauthority=/home/mike/.Xauthority	
+== app-pulseaudio journal, last lines
+[   76.053549] mike-virtualbox systemd[1190]: Started app-pulseaudio@autostart.service - PulseAudio Sound System.
+[  837.481685] mike-virtualbox systemd[1190]: Starting app-pulseaudio@autostart.service - PulseAudio Sound System...
+[  837.823151] mike-virtualbox systemd[1190]: Started app-pulseaudio@autostart.service - PulseAudio Sound System.
+[  838.430666] mike-virtualbox start-pulseaudio-x11[5921]: Произошла ошибка: Не удалось инициализировать модуль
+[  838.434600] mike-virtualbox systemd[1190]: app-pulseaudio@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  838.434711] mike-virtualbox systemd[1190]: app-pulseaudio@autostart.service: Failed with result 'exit-code'.
+[  838.397748] mike-virtualbox pulseaudio[1226]: Failed to load module "module-x11-xsmp" (argument: "display=:0 xauthority=/home/mike/.Xauthority session_manager=local/mike-virtualbox:@/tmp/.ICE-unix/2107,unix/mike-virtualbox:/tmp/.ICE-unix/2107"): initialization failed.
+[  838.430666] mike-virtualbox start-pulseaudio-x11[5921]: Произошла ошибка: Не удалось инициализировать модуль

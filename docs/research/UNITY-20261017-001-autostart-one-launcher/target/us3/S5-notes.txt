@@ -1,0 +1,4 @@
+S5 (cinnamon-session +unity10, unity-session +unity3 forced), 2026-12-12 about 06:33Z, in the S5 boot after the capture:
+$ ssh target 'systemctl --user cat "app-nemo\x2dunity\x2dautostart@autostart.service" | grep -c 50-unity-restart'
+1
+(only the drop-in file was checked in S5; the restart behaviour itself was tested in S4, us3/restart-test.txt)

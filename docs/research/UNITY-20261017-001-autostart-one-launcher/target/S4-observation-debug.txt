@@ -1,0 +1,278 @@
+ 07:54:41 up 3 min,  2 users,  load average: 1,29, 1,79, 0,81
+== time
+субота, 12 грудень UTC 2026 05:54:41 +0000
+ 07:54:41 up 3 min,  2 users,  load average: 1,29, 1,79, 0,81
+== kernel
+7.0.0-48-generic
+== versions
+cinnamon-session 6.4.2-1+unity11
+compiz-core 1:0.9.14.2+25.10.20250930-0ubuntu3+unity3
+libunity-settings-daemon1 15.04.1+21.10.20220802-0ubuntu7+unity18
+light-locker 1.8.0-3ubuntu4+unity6
+lightdm 1.32.0-6ubuntu4+unity2
+unity 7.7.1+26.04.20260306-0ubuntu3+unity17
+unity-session 49.4+unity3
+unity-settings-daemon 15.04.1+21.10.20220802-0ubuntu7+unity18
+unity-settings-daemon-schemas 15.04.1+21.10.20220802-0ubuntu7+unity18
+xserver-xorg-core 2:21.1.22-1ubuntu1.3+unity2
+== session
+2 1000 mike -     1135 manager - no -
+4 1000 mike seat0 1212 user    - no -
+5 1000 mike -     3721 user    - no -
+Seat=
+Type=unspecified
+Active=yes
+State=active
+LockedHint=no
+Seat=seat0
+Type=x11
+Active=yes
+State=active
+LockedHint=no
+Seat=
+Type=tty
+Active=yes
+State=active
+LockedHint=no
+== debug drop-ins (must be none)
+# /usr/lib/systemd/user/unity-session.service
+# /home/mike/.config/systemd/user/unity-session.service.d/90-observation-debug.conf
+# /run/user/1000/systemd/user/unity-session.service.d/graphical-session-pre.conf
+90-observation-debug.conf
+== unity-settings-daemon
+ActiveState=active
+SubState=running
+MainPID=2070
+NRestarts=0
+2070 ppid=1135 parent=systemd cgroup=unity-settings-daemon.service cmd=/usr/lib/unity-settings-daemon/unity-settings-daemon 
+== light-locker
+2511 parent=cinnamon-sessio cgroup=unity-session.service
+== failed user units
+== app units with restarts
+(end)
+== GetClients
+app=org.NemoDesktop pid=2079 comm=nemo-desktop
+app= pid=2553 comm=compiz
+app=at-spi-bus-launcher pid=2331 comm=at-spi-bus-laun
+app=at-spi-registryd.desktop pid=2358 comm=at-spi2-registr
+app=gnome-settings-daemon pid=2070 comm=unity-settings-
+== cinnamon-session journal: warnings
+[   79.787232] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+6.34874s: exporting dbus client to object path: /org/gnome/SessionManager/Client3
+[   79.787243] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+6.34876s: CsmStore: Adding object id /org/gnome/SessionManager/Client3 to store
+[   79.787252] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+6.34877s: CsmManager: Client added: /org/gnome/SessionManager/Client3
+[   80.553282] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+7.11436s: CsmAutostartApp: (pid:2512) done (status:0)
+[   83.604848] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+10.16634s: CsmXsmpServer: accept_ice_connection()
+[   83.604877] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+10.16639s: CsmXsmpServer: auth_ice_connection()
+[   83.605261] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+10.16673s: exporting client to object path: /org/gnome/SessionManager/Client4
+[   83.605284] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+10.16680s: CsmXSMPClient: Setting up new connection
+[   83.605297] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+10.16681s: CsmXSMPClient: New client '0x5a2ed981fc30 []'
+[   83.605303] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+10.16682s: CsmStore: Adding object id /org/gnome/SessionManager/Client4 to store
+[   83.605311] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+10.16683s: CsmManager: Client added: /org/gnome/SessionManager/Client4
+[   83.605356] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+10.16687s: CsmXSMPClient: Initializing client 0x5a2ed981fc30 []
+[   83.605439] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+10.16695s: CsmXSMPClient: Client '0x5a2ed981fc30 []' received RegisterClient(NULL)
+[   83.605448] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+10.16696s: CsmManager: Adding new client 10a0bff6befe851e2f179705475874785400000020690050 to session
+[   83.605457] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+10.16697s: CsmXSMPClient: Sending RegisterClientReply to '0x5a2ed981fc30 [10a0bff6befe851e2f179705475874785400000020690050]'
+[   83.606084] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+10.16759s: CsmXSMPClient: Sending initial SaveYourself
+[   83.606113] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+10.16763s: CsmXSMPClient: Set properties from client '0x5a2ed981fc30 [10a0bff6befe851e2f179705475874785400000020690050]'
+[   83.606119] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+10.16763s: CsmXSMPClient:   RestartStyleHint = 2
+[   84.533147] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+11.09465s: CsmManager: RegisterClient
+[   84.533156] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+11.09467s: CsmManager: Adding new client 10a0bff6befe851e2f179705475967556100000020690051 to session
+[   84.535475] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+11.09696s: uid = 1000
+[   84.535483] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+11.09700s: pid = 2070
+[   84.535509] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+11.09702s: exporting client to object path: /org/gnome/SessionManager/Client5
+[   84.535636] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+11.09715s: exporting dbus client to object path: /org/gnome/SessionManager/Client5
+[   84.535645] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+11.09716s: CsmStore: Adding object id /org/gnome/SessionManager/Client5 to store
+[   84.535652] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+11.09717s: CsmManager: Client added: /org/gnome/SessionManager/Client5
+[   94.758052] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+21.31951s: CsmXSMPClient: Set properties from client '0x5a2ed981fc30 [10a0bff6befe851e2f179705475874785400000020690050]'
+[   94.758064] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+21.31958s: CsmXSMPClient:   CloneCommand = '/usr/bin/compiz'
+[   94.758082] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+21.31960s: CsmXSMPClient: Set properties from client '0x5a2ed981fc30 [10a0bff6befe851e2f179705475874785400000020690050]'
+[   94.758088] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+21.31960s: CsmXSMPClient:   RestartCommand = '/usr/bin/compiz' '--sm-client-id' '10a0bff6befe851e2f179705475874785400000020690050'
+[   94.758101] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+21.31962s: CsmXSMPClient: Set properties from client '0x5a2ed981fc30 [10a0bff6befe851e2f179705475874785400000020690050]'
+[   94.758105] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+21.31962s: CsmXSMPClient:   RestartStyleHint = 2
+[   94.758118] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+21.31963s: CsmXSMPClient: Set properties from client '0x5a2ed981fc30 [10a0bff6befe851e2f179705475874785400000020690050]'
+[   94.758123] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+21.31964s: CsmXSMPClient:   Program = 'compiz'
+[   94.758129] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+21.31964s: CsmXSMPClient:   ProcessID = '2553'
+[   94.758133] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+21.31965s: CsmXSMPClient:   UserID = 'mike'
+[   94.758144] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+21.31966s: CsmXSMPClient: Client '0x5a2ed981fc30 [compiz 10a0bff6befe851e2f179705475874785400000020690050]' received SaveYourselfDone(success = True)
+[   95.348944] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+21.91044s: CsmManager: CanShutdown called
+[   96.013093] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+22.57459s: CsmXsmpServer: sms_error_handler (0x5a2ed97d42f0, FALSE, 3, 9, 32771, 0)
+[  206.576495] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+133.13797s: CsmXSMPClient: getting pid
+[   74.706689] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+1.26805s: CsmUtil: found in XDG dirs: '/etc/xdg/autostart/unity-settings-daemon.desktop'
+[   74.706720] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+1.26822s: fill: *** Done checking required components and providers
+[   74.715858] mike-virtualbox cinnamon-session[2069]: cinnamon-session-binary[2069]: DEBUG(+): t+1.27716s: fill: *** Adding required components
+[   74.715858] mike-virtualbox cinnamon-session[2069]: cinnamon-session-binary[2069]: DEBUG(+): t+1.27733s: CsmUtil: Looking for file 'unity-settings-daemon.desktop'
+[   74.715700] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+1.27716s: fill: *** Adding required components
+[   74.715834] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+1.27733s: CsmUtil: Looking for file 'unity-settings-daemon.desktop'
+[   74.784268] mike-virtualbox cinnamon-session[2069]: cinnamon-session-binary[2069]: DEBUG(+): t+1.34569s: CsmUtil: found in XDG dirs: '/etc/xdg/autostart/unity-settings-daemon.desktop'
+[   74.784193] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+1.34569s: CsmUtil: found in XDG dirs: '/etc/xdg/autostart/unity-settings-daemon.desktop'
+[   74.786557] mike-virtualbox cinnamon-session[2069]: cinnamon-session-binary[2069]: DEBUG(+): t+1.34802s: CsmManager: read /etc/xdg/autostart/unity-settings-daemon.desktop
+[   74.786557] mike-virtualbox cinnamon-session[2069]: cinnamon-session-binary[2069]: DEBUG(+): t+1.34806s: CsmManager: adding required app unity-settings-daemon.desktop
+[   74.786557] mike-virtualbox cinnamon-session[2069]: cinnamon-session-binary[2069]: DEBUG(+): t+1.34806s: fill: *** Done adding required components
+[   74.786523] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+1.34802s: CsmManager: read /etc/xdg/autostart/unity-settings-daemon.desktop
+[   74.786540] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+1.34806s: CsmManager: adding required app unity-settings-daemon.desktop
+[   74.786547] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+1.34806s: fill: *** Done adding required components
+[   74.939358] mike-virtualbox cinnamon-session[2069]: cinnamon-session-binary[2069]: DEBUG(+): t+1.50070s: CsmManager: read /etc/xdg/autostart/unity-settings-daemon.desktop
+[   74.939358] mike-virtualbox cinnamon-session[2069]: cinnamon-session-binary[2069]: DEBUG(+): t+1.50071s: CsmManager: not adding app: app-id 'unity-settings-daemon.desktop' already exists
+[   74.944078] mike-virtualbox cinnamon-session[2069]: cinnamon-session-binary[2069]: DEBUG(+): t+1.50412s: CsmManager:        ID: /org/gnome/SessionManager/App1        app-id:unity-settings-daemon.desktop        is-disabled:1        is-conditionally-disabled:0        is-delayed:0
+[   74.939186] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+1.50070s: CsmManager: read /etc/xdg/autostart/unity-settings-daemon.desktop
+[   74.939192] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+1.50071s: CsmManager: not adding app: app-id 'unity-settings-daemon.desktop' already exists
+[   74.942602] mike-virtualbox cinnamon-session-binary[2069]: DEBUG(+): t+1.50412s: CsmManager:        ID: /org/gnome/SessionManager/App1        app-id:unity-settings-daemon.desktop        is-disabled:1        is-conditionally-disabled:0        is-delayed:0
+== inventory
+a11y-profile-manager-indicator-autostart.desktop | not-for | on | active/running | 2073:systemd:app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service 2370:a11y-profile-ma:app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service | true | OnlyShowIn=Unity; AutostartCondition=GSettings org.gnome.desktop.a11y always-show-universal-access-status | a11y-profile-manager-indicator
+at-spi-dbus-bus.desktop | started | on | none | 2331:systemd:at-spi-dbus-bus.service | true | X-systemd-skip=true X-GNOME-Autostart-Phase=Initialization | /usr/libexec/at-spi-bus-launcher --launch-immediately
+ayatana-indicator-messages.desktop | not-for | on | active/running | 2074:systemd:app-ayatana\x2dindicator\x2dmessages@autostart.service |  | OnlyShowIn=Unity;MATE;XFCE;Budgie | /usr/libexec/ayatana-indicator-messages/ayatana-indicator-messages-service
+cinnamon-settings-daemon-a11y-settings.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-a11y-settings
+cinnamon-settings-daemon-automount.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-automount
+cinnamon-settings-daemon-background.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-background
+cinnamon-settings-daemon-clipboard.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-clipboard
+cinnamon-settings-daemon-color.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-color
+cinnamon-settings-daemon-housekeeping.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-housekeeping
+cinnamon-settings-daemon-keyboard.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-keyboard
+cinnamon-settings-daemon-media-keys.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-media-keys
+cinnamon-settings-daemon-power.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-power
+cinnamon-settings-daemon-print-notifications.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | /usr/lib/x86_64-linux-gnu/cinnamon-settings-daemon/csd-print-notifications
+cinnamon-settings-daemon-screensaver-proxy.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-screensaver-proxy
+cinnamon-settings-daemon-settings-remap.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-settings-remap
+cinnamon-settings-daemon-smartcard.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-smartcard
+cinnamon-settings-daemon-wacom.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-wacom
+cinnamon-settings-daemon-xsettings.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-xsettings
+fcitx-qimpanel-autostart.desktop | - | on | inactive/dead |  | false | X-GNOME-Autostart-Phase=Applications | /usr/share/fcitx-qimpanel/fcitx-qimpanel-autostart
+gnome-keyring-pkcs11.desktop | - | on | inactive/dead | 1962:systemd:gnome-keyring-daemon.service | false | OnlyShowIn=GNOME;Unity;MATE; X-GNOME-Autostart-Phase=PreDisplayServer | /usr/bin/gnome-keyring-daemon --start --components=pkcs11
+gnome-keyring-secrets.desktop | - | on | inactive/dead | 1962:systemd:gnome-keyring-daemon.service | false | OnlyShowIn=GNOME;Unity;MATE; X-GNOME-Autostart-Phase=PreDisplayServer | /usr/bin/gnome-keyring-daemon --start --components=secrets
+im-launch.desktop | - | on | inactive/dead |  |  |  | /usr/bin/true
+indicator-application.desktop | - | on | active/running | 2078:systemd:app-indicator\x2dapplication@autostart.service |  | OnlyShowIn=Unity;GNOME; NotShowIn=ubuntu; AutostartCondition=GNOME3 unless-session gnome | /usr/lib/x86_64-linux-gnu/indicator-application/indicator-application-service
+light-locker-unity.desktop | started | on | none | 2511:cinnamon-sessio:unity-session.service |  | OnlyShowIn=Unity; X-systemd-skip=true | light-locker
+light-locker.desktop | - | off | inactive/dead | 2511:cinnamon-sessio:unity-session.service |  | NotShowIn=GNOME;Unity; | light-locker
+nemo-unity-autostart.desktop | not-for | on | active/running | 2079:systemd:app-nemo\x2dunity\x2dautostart@autostart.service 2521:nemo-desktop:app-nemo\x2dunity\x2dautostart@autostart.service | true | OnlyShowIn=Unity; AutostartCondition=GSettings org.nemo.desktop show-desktop-icons | nemo-desktop
+nm-applet.desktop | - | on | active/running | 2080:systemd:app-nm\x2dapplet@autostart.service 2581:nm-applet:app-nm\x2dapplet@autostart.service |  | NotShowIn=KDE;GNOME; | nm-applet
+notify-osd.desktop | - | on | active/running | 2081:systemd:app-notify\x2dosd@autostart.service |  | NotShowIn=KDE; X-GNOME-Autostart-enabled=false | /usr/libexec/notify-osd
+onboard-autostart.desktop | not-for | on | active/running | 2082:systemd:app-onboard\x2dautostart@autostart.service | true | OnlyShowIn=Unity;MATE; AutostartCondition=GSettings org.gnome.desktop.a11y.applications screen-keyboard-enabled | onboard --not-show-in=GNOME,GNOME-Classic:GNOME --startup-delay=3.0
+orca-autostart.desktop | - | on | none |  | true | OnlyShowIn=GNOME;MATE;Unity;Cinnamon; X-systemd-skip=true AutostartCondition=GSettings org.gnome.desktop.a11y.applications screen-reader-enabled | orca --replace
+org.gnome.Evolution-alarm-notify.desktop | - | on | active/running | 2004:systemd:app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service 2533:evolution-alarm:app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service |  |  | /usr/libexec/evolution-data-server/evolution-alarm-notify
+org.gnome.SettingsDaemon.DiskUtilityNotify.desktop | - | on | inactive/dead |  | true | OnlyShowIn=GNOME; | /usr/libexec/gsd-disk-utility-notify
+polkit-gnome-authentication-agent-1.desktop | not-for | on | active/running | 2083:systemd:app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service |  | OnlyShowIn=XFCE;Unity;X-Cinnamon; | /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1
+print-applet.desktop | - | off | inactive/dead |  |  | NotShowIn=KDE;GNOME;Cinnamon;LXDE;Unity; | system-config-printer-applet
+pulseaudio.desktop | - | on | inactive/dead |  |  | X-GNOME-HiddenUnderSystemd=true X-GNOME-Autostart-Phase=Initialization | start-pulseaudio-x11
+snap-userd-autostart.desktop | - | on | inactive/dead |  |  |  | /usr/bin/snap userd --autostart
+spice-vdagent.desktop | started | on | none |  |  | X-systemd-skip=true X-GNOME-Autostart-Phase=WindowManager | /usr/bin/spice-vdagent
+ubuntu-advantage-notification.desktop | - | on | inactive/dead |  |  |  | /usr/lib/update-notifier/ubuntu-advantage-notification
+unity-fallback-mount-helper.desktop | not-for | on | active/running | 2085:systemd:app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service |  | OnlyShowIn=Unity; AutostartCondition=GNOME3 unless-session gnome | /usr/lib/unity-settings-daemon/unity-fallback-mount-helper
+unity-indicator-appearance.desktop | not-for | on | active/running | 2086:systemd:app-unity\x2dindicator\x2dappearance@autostart.service | true | OnlyShowIn=Unity | unity-indicator-appearance
+unity-settings-daemon.desktop | not-for | on | none |  | true | OnlyShowIn=Unity; X-systemd-skip=true X-GNOME-HiddenUnderSystemd=true X-GNOME-Autostart-Phase=Initialization | /usr/lib/unity-settings-daemon/unity-settings-daemon-localeexec
+update-notifier.desktop | - | on | active/running | 2087:systemd:app-update\x2dnotifier@autostart.service 2457:update-notifier:app-update\x2dnotifier@autostart.service |  | NotShowIn=KDE; | update-notifier
+user-dirs-update-gtk.desktop | started | on | none |  |  | NotShowIn=KDE;LXQt; X-systemd-skip=true | xdg-user-dirs-gtk-update
+uwidgets-runner.desktop | not-for | on | inactive/dead |  | true | OnlyShowIn=Unity | uwidgets-runner
+xapp-sn-watcher.desktop | - | on | inactive/dead |  |  | X-GNOME-Autostart-Phase=Panel | /usr/lib/x86_64-linux-gnu/xapps/xapp-sn-watcher
+xdg-user-dirs.desktop | started | on | none |  |  | X-systemd-skip=true X-GNOME-Autostart-Phase=Initialization | xdg-user-dirs-update
+zeitgeist-datahub.desktop | - | on | active/running | 2045:systemd:app-zeitgeist\x2ddatahub@autostart.service |  |  | zeitgeist-datahub
+== csm decisions and registrations
+DEBUG(+): t+1.03369s: fill: *** Checking required components and providers
+DEBUG(+): t+1.26822s: fill: *** Done checking required components and providers
+DEBUG(+): t+1.27716s: fill: *** Adding required components
+DEBUG(+): t+1.34806s: CsmManager: adding required app unity-settings-daemon.desktop
+DEBUG(+): t+1.34806s: fill: *** Done adding required components
+DEBUG(+): t+1.49730s: app /org/gnome/SessionManager/App2 is disabled by X-GNOME-Autostart-enabled
+DEBUG(+): t+1.49786s: CsmManager: read /etc/xdg/autostart/im-launch.desktop
+DEBUG(+): t+1.49796s: app /org/gnome/SessionManager/App7 is left to systemd
+DEBUG(+): t+1.49951s: app /org/gnome/SessionManager/App20 is left to systemd
+DEBUG(+): t+1.49997s: app /org/gnome/SessionManager/App24 is left to systemd
+DEBUG(+): t+1.50060s: app /org/gnome/SessionManager/App30 is left to systemd
+DEBUG(+): t+1.50103s: app /org/gnome/SessionManager/App34 is left to systemd
+DEBUG(+): t+1.50405s: app /org/gnome/SessionManager/App41 is left to systemd
+DEBUG(+): t+1.50407s: app /org/gnome/SessionManager/App27 is left to systemd
+DEBUG(+): t+1.50410s: app /org/gnome/SessionManager/App25 is left to systemd
+DEBUG(+): t+1.50411s: app /org/gnome/SessionManager/App1 is left to systemd
+DEBUG(+): t+1.50414s: app /org/gnome/SessionManager/App46 is left to systemd
+DEBUG(+): t+1.50416s: app /org/gnome/SessionManager/App10 is left to systemd
+DEBUG(+): t+1.50419s: app /org/gnome/SessionManager/App8 is left to systemd
+DEBUG(+): t+1.50420s: app /org/gnome/SessionManager/App37 is left to systemd
+DEBUG(+): t+1.50422s: app /org/gnome/SessionManager/App17 is left to systemd
+DEBUG(+): t+1.50423s: app /org/gnome/SessionManager/App22 is left to systemd
+DEBUG(+): t+1.50425s: app /org/gnome/SessionManager/App9 is left to systemd
+DEBUG(+): t+1.50428s: app /org/gnome/SessionManager/App38 is left to systemd
+DEBUG(+): t+1.50430s: app /org/gnome/SessionManager/App43 is left to systemd
+DEBUG(+): t+1.50432s: app /org/gnome/SessionManager/App18 is left to systemd
+DEBUG(+): t+1.50434s: app /org/gnome/SessionManager/App33 is left to systemd
+DEBUG(+): t+1.50435s: app /org/gnome/SessionManager/App23 is left to systemd
+DEBUG(+): t+1.50437s: app /org/gnome/SessionManager/App39 is left to systemd
+DEBUG(+): t+1.50438s: app /org/gnome/SessionManager/App13 is left to systemd
+DEBUG(+): t+1.50440s: app /org/gnome/SessionManager/App19 is left to systemd
+DEBUG(+): t+1.50444s: app /org/gnome/SessionManager/App12 is left to systemd
+DEBUG(+): t+1.50446s: app /org/gnome/SessionManager/App35 is left to systemd
+DEBUG(+): t+1.50449s: app /org/gnome/SessionManager/App30 is left to systemd
+DEBUG(+): t+1.50451s: app /org/gnome/SessionManager/App20 is left to systemd
+DEBUG(+): t+1.50453s: app /org/gnome/SessionManager/App7 is left to systemd
+DEBUG(+): t+1.50455s: app /org/gnome/SessionManager/App36 is left to systemd
+DEBUG(+): t+1.50457s: app /org/gnome/SessionManager/App26 is left to systemd
+DEBUG(+): t+1.50458s: app /org/gnome/SessionManager/App2 is disabled by X-GNOME-Autostart-enabled
+DEBUG(+): t+1.50460s: app /org/gnome/SessionManager/App21 is left to systemd
+DEBUG(+): t+1.50467s: app /org/gnome/SessionManager/App42 is left to systemd
+DEBUG(+): t+1.50469s: app /org/gnome/SessionManager/App3 is left to systemd
+DEBUG(+): t+1.50471s: app /org/gnome/SessionManager/App32 is left to systemd
+DEBUG(+): t+1.50472s: app /org/gnome/SessionManager/App28 is left to systemd
+DEBUG(+): t+1.50474s: app /org/gnome/SessionManager/App4 is left to systemd
+DEBUG(+): t+1.50475s: app /org/gnome/SessionManager/App29 is left to systemd
+DEBUG(+): t+1.50477s: app /org/gnome/SessionManager/App44 is left to systemd
+DEBUG(+): t+1.50479s: app /org/gnome/SessionManager/App34 is left to systemd
+DEBUG(+): t+1.50481s: app /org/gnome/SessionManager/App24 is left to systemd
+DEBUG(+): t+1.50483s: app /org/gnome/SessionManager/App14 is left to systemd
+DEBUG(+): t+1.50484s: app /org/gnome/SessionManager/App45 is disabled by X-GNOME-Autostart-enabled
+DEBUG(+): t+1.50486s: app /org/gnome/SessionManager/App6 is left to systemd
+DEBUG(+): t+1.50486s: CsmManager:	ID: /org/gnome/SessionManager/App6	app-id:im-launch.desktop	is-disabled:1	is-conditionally-disabled:0	is-delayed:0
+DEBUG(+): t+1.50489s: app /org/gnome/SessionManager/App41 is left to systemd
+DEBUG(+): t+1.50491s: app /org/gnome/SessionManager/App27 is left to systemd
+DEBUG(+): t+1.50494s: app /org/gnome/SessionManager/App25 is left to systemd
+DEBUG(+): t+1.51971s: app /org/gnome/SessionManager/App1 is left to systemd
+DEBUG(+): t+1.51974s: Starting app: /org/gnome/SessionManager/App15
+DEBUG(+): t+1.56711s: app /org/gnome/SessionManager/App46 is left to systemd
+DEBUG(+): t+1.56713s: app /org/gnome/SessionManager/App10 is left to systemd
+DEBUG(+): t+1.56716s: Starting app: /org/gnome/SessionManager/App16
+DEBUG(+): t+1.56717s: CsmAutostartApp: starting at-spi-dbus-bus.desktop: command=/usr/libexec/at-spi-bus-launcher --launch-immediately startup-id=10a0bff6befe851e2f17970547508001700000020690015
+DEBUG(+): t+1.57097s: app /org/gnome/SessionManager/App8 is left to systemd
+DEBUG(+): t+1.57100s: app /org/gnome/SessionManager/App37 is left to systemd
+DEBUG(+): t+1.57102s: app /org/gnome/SessionManager/App17 is left to systemd
+DEBUG(+): t+1.57104s: app /org/gnome/SessionManager/App22 is left to systemd
+DEBUG(+): t+1.57106s: app /org/gnome/SessionManager/App9 is left to systemd
+DEBUG(+): t+1.57107s: app /org/gnome/SessionManager/App38 is left to systemd
+DEBUG(+): t+1.57109s: app /org/gnome/SessionManager/App43 is left to systemd
+DEBUG(+): t+1.57111s: app /org/gnome/SessionManager/App18 is left to systemd
+DEBUG(+): t+1.57113s: app /org/gnome/SessionManager/App33 is left to systemd
+DEBUG(+): t+1.57115s: app /org/gnome/SessionManager/App23 is left to systemd
+DEBUG(+): t+1.57117s: app /org/gnome/SessionManager/App39 is left to systemd
+DEBUG(+): t+1.57119s: app /org/gnome/SessionManager/App13 is left to systemd
+DEBUG(+): t+1.57121s: app /org/gnome/SessionManager/App19 is left to systemd
+DEBUG(+): t+1.99499s: Starting app: /org/gnome/SessionManager/App47
+DEBUG(+): t+2.34894s: CsmManager: RegisterClient
+DEBUG(+): t+2.34897s: CsmManager: Adding new client 10a0bff6befe851e2f179705475092985600000020690047 to session
+DEBUG(+): t+2.38697s: CsmManager: RegisterClient
+DEBUG(+): t+2.38698s: CsmManager: Adding new client 10a0bff6befe851e2f179705475096786900000020690048 to session
+DEBUG(+): t+6.32878s: app /org/gnome/SessionManager/App12 is left to systemd
+DEBUG(+): t+6.32883s: app /org/gnome/SessionManager/App35 is left to systemd
+DEBUG(+): t+6.32886s: Starting app: /org/gnome/SessionManager/App40
+DEBUG(+): t+6.33303s: app /org/gnome/SessionManager/App30 is left to systemd
+DEBUG(+): t+6.33330s: app /org/gnome/SessionManager/App20 is left to systemd
+DEBUG(+): t+6.33332s: app /org/gnome/SessionManager/App7 is left to systemd
+DEBUG(+): t+6.33334s: app /org/gnome/SessionManager/App36 is left to systemd
+DEBUG(+): t+6.33336s: app /org/gnome/SessionManager/App26 is left to systemd
+DEBUG(+): t+6.33338s: app /org/gnome/SessionManager/App2 is disabled by X-GNOME-Autostart-enabled
+DEBUG(+): t+6.33339s: app /org/gnome/SessionManager/App21 is left to systemd
+DEBUG(+): t+6.33343s: app /org/gnome/SessionManager/App42 is left to systemd
+DEBUG(+): t+6.33419s: app /org/gnome/SessionManager/App3 is left to systemd
+DEBUG(+): t+6.33423s: app /org/gnome/SessionManager/App32 is left to systemd
+DEBUG(+): t+6.33425s: app /org/gnome/SessionManager/App28 is left to systemd
+DEBUG(+): t+6.33428s: app /org/gnome/SessionManager/App4 is left to systemd
+DEBUG(+): t+6.33430s: app /org/gnome/SessionManager/App29 is left to systemd
+DEBUG(+): t+6.33432s: app /org/gnome/SessionManager/App44 is left to systemd
+DEBUG(+): t+6.33435s: Starting app: /org/gnome/SessionManager/App5
+DEBUG(+): t+6.33840s: app /org/gnome/SessionManager/App34 is left to systemd
+DEBUG(+): t+6.33843s: app /org/gnome/SessionManager/App24 is left to systemd
+DEBUG(+): t+6.33845s: app /org/gnome/SessionManager/App14 is left to systemd
+DEBUG(+): t+6.33847s: app /org/gnome/SessionManager/App45 is disabled by X-GNOME-Autostart-enabled
+DEBUG(+): t+6.33849s: app /org/gnome/SessionManager/App6 is left to systemd
+DEBUG(+): t+6.34635s: CsmManager: RegisterClient
+DEBUG(+): t+6.34679s: CsmManager: Adding new client 10a0bff6befe851e2f179705475492768000000020690049 to session
+DEBUG(+): t+10.16695s: CsmXSMPClient: Client '0x5a2ed981fc30 []' received RegisterClient(NULL)
+DEBUG(+): t+10.16696s: CsmManager: Adding new client 10a0bff6befe851e2f179705475874785400000020690050 to session
+DEBUG(+): t+10.16697s: CsmXSMPClient: Sending RegisterClientReply to '0x5a2ed981fc30 [10a0bff6befe851e2f179705475874785400000020690050]'
+DEBUG(+): t+11.09465s: CsmManager: RegisterClient
+DEBUG(+): t+11.09467s: CsmManager: Adding new client 10a0bff6befe851e2f179705475967556100000020690051 to session
