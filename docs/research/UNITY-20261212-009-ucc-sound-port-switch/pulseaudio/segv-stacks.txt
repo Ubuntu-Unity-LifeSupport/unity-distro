@@ -1,0 +1,52 @@
+===== unity2-nofatal-profile-switch
+#0  g_type_check_instance_is_fundamentally_a () from /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
+#0  g_type_check_instance_is_fundamentally_a () at /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
+#1  g_object_set_data () at /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
+#2  ??? () at /usr/lib/x86_64-linux-gnu/unity-control-center-1/panels/libsound.so
+#3  g_closure_invoke () at /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
+#4  ??? () at /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
+#5  ??? () at /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
+#6  g_signal_emit_valist () at /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
+#7  g_signal_emit () at /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
+#8  ??? () at /usr/lib/x86_64-linux-gnu/unity-control-center-1/panels/libsound.so
+#9  ??? () at /usr/lib/x86_64-linux-gnu/libpulse.so.0
+#10 ??? () at /usr/lib/x86_64-linux-gnu/pulseaudio/libpulsecommon-17.0.so
+#11 pa_pdispatch_run () at /usr/lib/x86_64-linux-gnu/pulseaudio/libpulsecommon-17.0.so
+#12 ??? () at /usr/lib/x86_64-linux-gnu/libpulse.so.0
+#13 ??? () at /usr/lib/x86_64-linux-gnu/pulseaudio/libpulsecommon-17.0.so
+===== unity3-nofatal-profile-switch  (read while +unity2 was installed: libsound.so frames unresolved)
+#0  g_type_check_instance_is_fundamentally_a () from /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
+#0  g_type_check_instance_is_fundamentally_a () at /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
+#1  g_object_set_data () at /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
+#2  ??? ()
+#3  ??? ()
+#4  g_private_set () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#5  g_closure_invoke () at /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
+#6  ??? () at /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
+#7  ??? () at /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
+#8  g_signal_emit_valist () at /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
+#9  g_signal_emit () at /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
+#10 ??? ()
+#11 ??? ()
+#12 ??? ()
+#13 ??? ()
+===== unity3-nofatal-profile-switch, read again with unity-control-center +unity3 and its dbgsym installed (apt output first)
+Обрабатываются триггеры для man-db (2.13.1-1build1) …
+Настраивается пакет unity-control-center-dbgsym (15.04.0+23.04.20230220-0ubuntu13+unity3) …
+#0  0x000076a4bd53e301 in g_type_check_instance_is_fundamentally_a () from /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
+#0  0x000076a4bd53e301 in g_type_check_instance_is_fundamentally_a () at /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
+#1  0x000076a4bd5238e4 in g_object_set_data () at /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
+#2  0x000076a4a9067ffd in stop_monitor_stream_for_source (dialog=0x5736524b6690) at /usr/src/unity-control-center-15.04.0+23.04.20230220-0ubuntu13+unity3/panels/sound/gvc-mixer-dialog.c:415
+#3  active_input_update (dialog=0x5736524b6690, active_input=0x5736529652b0) at /usr/src/unity-control-center-15.04.0+23.04.20230220-0ubuntu13+unity3/panels/sound/gvc-mixer-dialog.c:802
+#4  0x000076a4bd51668c in g_closure_invoke () at /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
+#5  0x000076a4bd534bc9 in ??? () at /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
+#6  0x000076a4bd536b66 in ??? () at /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
+#7  0x000076a4bd536dc8 in g_signal_emit_valist () at /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
+#8  0x000076a4bd536e83 in g_signal_emit () at /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
+#9  0x000076a4a90765ac in _set_default_source (control=<optimized out>, stream=<optimized out>) at /usr/src/unity-control-center-15.04.0+23.04.20230220-0ubuntu13+unity3/panels/sound/gvc-mixer-control.
+#10 0x000076a4a90766a4 in update_default_source_from_name (control=0x573652940f80, name=0x57365296a587 "alsa_input.pci-0000_00_05.0.analog-stereo") at /usr/src/unity-control-center-15.04.0+23.04.20230
+#11 update_server (control=0x573652940f80, info=0x7fff0aea1460) at /usr/src/unity-control-center-15.04.0+23.04.20230220-0ubuntu13+unity3/panels/sound/gvc-mixer-control.c:1152
+#12 _pa_context_get_server_info_cb (context=<optimized out>, i=0x7fff0aea1460, userdata=0x573652940f80) at /usr/src/unity-control-center-15.04.0+23.04.20230220-0ubuntu13+unity3/panels/sound/gvc-mixer-
+#13 0x000076a4a8fffea0 in ??? () at /usr/lib/x86_64-linux-gnu/libpulse.so.0
+#14 0x000076a4a8f80ba2 in ??? () at /usr/lib/x86_64-linux-gnu/pulseaudio/libpulsecommon-17.0.so
+#15 0x000076a4a8f81e10 in pa_pdispatch_run () at /usr/lib/x86_64-linux-gnu/pulseaudio/libpulsecommon-17.0.so
