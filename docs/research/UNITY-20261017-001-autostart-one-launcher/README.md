@@ -68,3 +68,62 @@ Test plan: [`test-plan.md`](test-plan.md). Publication order: unity-settings-dae
 unity-settings-daemon +unity18 published 2026-12-12 01:50:31Z (snapshot `unity-resolute-20261017-001`). Served debs equal
 the build; upgrade from the live repository and a cold boot on target: as S1 (`gate-usd/target-verification.txt`,
 `target/S1-live-usd18.txt`). In this boot the AT-SPI bus was started by cinnamon-session, as in S0b with +unity17.
+
+## cinnamon-session +unity11 (UNITY-20261212-004, publication 2 of 3)
+
+publish_aptly.py writes one publish record per task ID, so publications 2 and 3 have their own task IDs
+(UNITY-20261212-004, UNITY-20261212-005); design, review and records stay in this card.
+
+Change: `cinnamon-session` `56c1f79` on B's published +unity10 (`fad7453`), one quilt patch,
+`Leave-autostart-entries-to-systemd-when-the-session-file-as.patch`:
+
+- `csm-session-fill.c` reads the boolean `X-Unity-AutostartBySystemd` from the session file.
+- `is_disabled()` (`csm-autostart-app.c`), only when the key is true: an entry without `X-systemd-skip=true`, or with
+  `X-GNOME-HiddenUnderSystemd=true`, is disabled ("left to systemd"); OnlyShowIn/NotShowIn are matched name by name
+  against `Unity:Unity7:ubuntu` in order, as GLib does for `XDG_CURRENT_DESKTOP`. The `GNOME` fallback is unchanged.
+  The hidden required `unity-settings-daemon.desktop` takes the existing disabled path in `_start_app`.
+- Without the key every check is today's code. unity-session +unity3 sets the key.
+- The rules are in a new `csm-autostart-skip.c` (GIO only), so they can be tested without the session manager.
+
+Unit test `meson test autostart-skip` (runs in the package build):
+- the per-name match equals GLib's own `g_desktop_app_info_get_show_in(info, NULL)` for 121 OnlyShowIn/NotShowIn
+  combinations;
+- the `X-systemd-skip` / `X-GNOME-HiddenUnderSystemd` rules; skip mode is off until the session file sets it.
+
+The same program with a directory argument prints the decision with and without the key for every `.desktop` file.
+Run on builder over target's 47 `/etc/xdg/autostart` entries (u-s-d +unity18 installed;
+[`unit-csm-004/`](unit-csm-004/)):
+- without the key: 43 entries give the decision cinnamon-session `--debug` logged on 2026-12-02, none differs; four
+  have no logged decision that day (nm-applet, notify-osd, orca, DiskUtilityNotify);
+- with the key: cinnamon-session starts at-spi-dbus-bus, light-locker-unity, orca, spice-vdagent, user-dirs-update-gtk
+  and xdg-user-dirs, as in the design; every other entry is left to systemd or not for Unity.
+
+Build: `sbuild` PASS in the 20261210T000000Z chroot with `--task-id UNITY-20261212-004`, `build-csm-004/`; the test
+passes (1 Ok, 0 Fail), lintian passes. The first attempt stopped before the build: the `.orig.tar.gz` was missing
+from the worktree; `pristine-tar checkout` produced it (sha256 `c2021caa…9d5b`, equal to B's +unity10 build).
+
+### On target (states S0c, S2, S1c, S3)
+
+Records in [`target/`](target/); compared with `norm.sh` (PIDs removed). Every run: cold cycle, capture 3 min after
+boot, no drop-in on `unity-session.service`; unity-session +unity2.
+
+| Record | cinnamon-session | u-s-d | unity |
+|---|---|---|---|
+| `S0c-csm10-usd17.txt` | +unity10 (live) | +unity17 (served pool) | +unity16 |
+| `S2-csm11-usd17.txt`, `S2b-csm11-usd17.txt` | +unity11 (this build) | +unity17 | +unity16 |
+| `S3-csm11-usd18.txt`, `S3b-csm11-usd18.txt` | +unity11 | +unity18 (live) | +unity16 |
+| `S1c-csm10-usd18.txt` | +unity10 | +unity18 | +unity16 |
+| `S3c-csm11-usd18-unity17.txt` | +unity11 | +unity18 | +unity17 (live since 05:12:16Z) |
+
+- One unity-settings-daemon in every state, the main process of `unity-settings-daemon.service`, `NRestarts=0`; no
+  app unit restarted; the same launcher for every entry.
+- S0c against the earlier +unity9 records: only zeitgeist-datahub differs (which copy survives).
+- S2 against S0c: the first S2 boot had the AT-SPI bus from systemd (with its two AT-SPI clients) and no nemo-desktop
+  client; the repeated boot S2b equals S0c line for line. Boot-to-boot variation, as in S0/S0b.
+- S3 and S3b against S1-live: zeitgeist-datahub, and evolution-alarm-notify: its systemd unit `inactive/dead` and the
+  copy started by cinnamon-session running (both launchers start it; one copy exits). S1c with cinnamon-session
+  +unity10 shows exactly the same (S3b equals S1c line for line), so it is not from +unity11.
+- S3c with unity +unity17 against S3b: only zeitgeist-datahub.
+- Observation run (not pass/fail; `cinnamon-session --debug` through a drop-in in `~/.config`, removed afterwards and
+  checked gone after the next cold boot): `S3-observation-debug.txt`. The decision of cinnamon-session for each of the
+  47 entries equals the 2026-12-02 `--debug` inventory with +unity9; no "left to systemd" line (no key).
