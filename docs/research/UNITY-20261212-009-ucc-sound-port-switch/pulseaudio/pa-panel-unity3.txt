@@ -1,0 +1,75 @@
+seat0 session: Active=yes LockedHint=no  vt=tty7
+Sat Dec 12 07:54:37 UTC 2026
+libunity-control-center1 15.04.0+23.04.20230220-0ubuntu13+unity3
+pulseaudio 1:17.0+dfsg1-2ubuntu4
+unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity3
+Server Name: pulseaudio
+Server Version: 17.0
+Default Sink: alsa_output.pci-0000_00_05.0.analog-stereo
+Default Source: alsa_input.pci-0000_00_05.0.analog-stereo
+== sinks and ports
+Sink #0
+	Name: alsa_output.pci-0000_00_05.0.analog-stereo
+		analog-output;output-amplifier-on: Аналоговый выход / Усилитель (type: Analog, priority: 9910, availability unknown)
+		analog-output;output-amplifier-off: Аналоговый выход / Нет усилителя (type: Analog, priority: 9900, availability unknown)
+	Active Port: analog-output;output-amplifier-off
+Running as unit: ucc-sound-test.service; invocation ID: 0a76c6ce409b4ef2a981ab2f0330755b
+panel pid 5736
+-- set-sink-port analog-output;output-amplifier-on
+   panel: ActiveState=active SubState=running MainPID=5736 
+-- set-sink-port analog-output;output-amplifier-off
+   panel: ActiveState=active SubState=running MainPID=5736 
+-- volume 60%
+   panel: ActiveState=active SubState=running MainPID=5736 
+-- volume 75%
+   panel: ActiveState=active SubState=running MainPID=5736 
+-- load null-sink (22)
+   panel: ActiveState=active SubState=running MainPID=5736 
+-- default -> null sink
+   panel: ActiveState=active SubState=running MainPID=5736 
+-- default -> alsa_output.pci-0000_00_05.0.analog-stereo
+   panel: ActiveState=active SubState=running MainPID=5736 
+-- load remap-sink (cardless, 23)
+   panel: ActiveState=active SubState=running MainPID=5736 
+-- unload remap-sink
+   panel: ActiveState=active SubState=running MainPID=5736 
+-- unload null-sink
+   panel: ActiveState=active SubState=running MainPID=5736 
+-- set-source-port analog-input-mic;input-microphone-1
+   panel: ActiveState=active SubState=running MainPID=5736 
+-- set-source-port analog-input-mic;input-microphone-2
+   panel: ActiveState=active SubState=running MainPID=5736 
+-- set-source-port analog-input-linein
+   panel: ActiveState=active SubState=running MainPID=5736 
+-- set-source-port analog-input-aux
+   panel: ActiveState=active SubState=running MainPID=5736 
+-- set-source-port analog-input-video
+   panel: ActiveState=active SubState=running MainPID=5736 
+-- card profile input:analog-stereo
+   panel: ActiveState=active SubState=running MainPID=5736 
+-- card profile output:analog-stereo
+   panel: ActiveState=active SubState=running MainPID=5736 
+-- card profile output:analog-stereo+input:analog-stereo
+   panel: ActiveState=active SubState=running MainPID=5736 
+-- card profile output:analog-surround-21
+   panel: ActiveState=inactive SubState=dead MainPID=0 
+-- card profile off
+   panel: ActiveState=inactive SubState=dead MainPID=0 
+-- card profile output:analog-stereo+input:analog-stereo
+   panel: ActiveState=inactive SubState=dead MainPID=0 
+-- pulseaudio restarted
+   panel: ActiveState=inactive SubState=dead MainPID=0 
+-- after restart settle
+   panel: ActiveState=inactive SubState=dead MainPID=0 
+== result
+ActiveState=inactive SubState=dead Result=success ExecMainStatus=0 
+== panel log (CRITICAL/WARNING/ERROR)
+      1 Unable to find stream for bar '(null)'
+      1 active_input_update - couldn't find a stream from the supposed active input
+      1 active_output_update - couldn't find a stream from the supposed active output
+      1 pa_stream_disconnect failed, res = -15
+      1 ucc-sound-test.service: Consumed 1.108s CPU time over 1min 2.347s wall clock time, 212.2M memory peak.
+      1 ucc-sound-test.service: Failed with result 'core-dump'.
+      1 ucc-sound-test.service: Main process exited, code=dumped, status=11/SEGV
+== apport/coredump
+_usr_bin_unity-control-center.1000.crash
