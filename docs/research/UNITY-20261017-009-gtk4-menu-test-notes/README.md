@@ -26,13 +26,14 @@ the behaviour they are named for. The code was correct by inspection; no test pi
     - it checks that the relook printed the Doc menu's candidate line itself (one more than after realize);
     - it checks that showing the followed button again causes **no** relook.
   - The first version of the new check expected a second relook there. That was the old case's expectation, and the
-    old wait had always hidden it. It failed (logs/01, first run): `late_mapped` skips the followed owner by design
-    (src/unity-gtk4-menu.c, `widget == rec->owner`).
+    old wait had always hidden it. It failed in a first dev run, which was not kept (logs/01 is the rerun after the
+    correction): `late_mapped` skips the followed owner by design (src/unity-gtk4-menu.c, `widget == rec->owner`);
+    0.14, with the same follow code, passes the corrected case (logs/03).
 - **Case 27(c).**
   - Before: the window's destroy handler and `rebuild_idle` printed the same "no longer followed" text.
   - Now: `rebuild_idle` logs "the menu's window was gone at a rebuild; the menu is no longer followed". The case checks
-    the destroy handler's line and the absence of the rebuild line. Case 18's count of "no longer followed" still
-    matches both texts.
+    the destroy handler's line and the absence of the rebuild line. Case 17's count of "no longer followed" (`tests/latetest.c`) still
+    matches both texts, and stays 1: the destroy handler's `stop_following` removes a pending rebuild (Verifier).
 - **Case 28.** It now also checks that the `demo.flag` property action's stand-in mirrors the page shown and not the
   hidden one. The demo box class got a boolean `flag` property with `gtk_widget_class_install_property_action`.
 - **New case 36: compare-then-clear.**
@@ -62,3 +63,10 @@ sides). Stack: libgtk-4-1 4.22.4+ds-0ubuntu0.2, libgtk-nocsd0 4.8-1+unity6, from
 
 `build-0.15/`: `scripts/build_sbuild.py --task-id UNITY-20261017-009` of bac27f6 in the 2026-12-10 resolute chroot; the
 manifest lists every artifact's sha256. The source tarball is not committed (as for other cards).
+
+## Verifier (verifier-bac27f6.md): PASS, REVIEWED
+
+No blocking finding. Corrected in this card: the "no longer followed" count is case 17's, and the first failing dev
+run of case 24 was not kept. Only case 36 was mutation-tested; for cases 24, 27(c) and 28's flag check the Verifier
+checked by reasoning that each fails without its behaviour. Log headers print the guest boot time in the guest's
+local time (EET) beside UTC times.
