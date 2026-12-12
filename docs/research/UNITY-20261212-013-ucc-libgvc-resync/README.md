@@ -146,3 +146,14 @@ install record, unlabelled cleanup values, no hash tying the harness tree to the
 
 Round 2 (b0c2fea, card ae3d570): **PASS**, REVIEWED. All round-1 points resolved; two wording points (which records
 carry the session line, the wording of DC condition 3 above) corrected afterwards.
+
+## Gate (`gate/`)
+
+- aptly db backup: `/home/claude/backups/UNITY-20261212-013-20261212T203841Z`, list sha256
+  `76504ef5067db540f2191a6f9f6803237916c75216f540256503895f72fb1bac`.
+- Added to `unity-resolute`: the `.dsc` with its tarball, five `.deb` and two `.ddeb`; every pool file equals the
+  manifest's sha256.
+- Snapshot `unity-resolute-20261212-013`; diff against the live `unity-resolute-20261212-003`: only the seven records of
+  this build added (`snapshot-diff.txt`).
+- Version safety: SAFE (`version-safety.json`).
+- Peer notice: B's ACK (`peer-ack.txt`).
