@@ -85,6 +85,11 @@ unloaded, the live +unity4 installed from the repository (the downloaded debs ha
 clean), the test packages purged (0 left; `apt-get -s autoremove` lists the same six packages as before the tests), the
 idle lock back to 300 s, no crash file.
 
+Clock: the target's NTP client had been off since 2026-12-10 and its clock ran behind builder's, by at least 2.5 min
+during these runs (the install record says 16:02:33 UTC, after the build that finished at 16:05:02Z on builder) and by
+6 min 45 s at 17:57Z. The UTC times printed on target in `runs/` are target clock, not builder time; every duration and
+order in the records is unaffected. Time sync was switched on again on 2026-12-12 18:00Z.
+
 ### Synthetic harness
 
 [`harness/`](harness/): sanchox's `test-port-switch.c` (3f21fb4, with a proplist added to the synthetic card ports,
