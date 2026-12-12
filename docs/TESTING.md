@@ -1,7 +1,9 @@
 # Testing on target
 
-`target` is the throwaway desktop VM: Ubuntu Unity 26.04, user `mike`,
-192.168.56.20, reachable as `ssh target`.
+`target` is agent A's throwaway desktop VM: Ubuntu Unity 26.04, user `mike`,
+192.168.56.20, reachable as `ssh target`. Agent B's `target2`
+(192.168.56.30, VM `target-desktop-2`, clean snapshot `Clean-2`) is the same
+image; ownership is in `docs/TWO-AGENTS.md`.
 
 ## Snapshots
 
@@ -11,6 +13,9 @@ Rebuilt 2026-09-23. The old layout is gone.
 Clean                         base: clean system + autologin + passwordless sudo
  └─ Clean-updated-2026-09-23  + all pending updates.  ROLL BACK TO THIS ONE
 ```
+
+Since 2026-10-08 agent A's target tests against the published stack start
+from the snapshot `Published-stack-2026-10-08`.
 
 `Clean` is permanent and not to be touched. Note that its contents changed: the
 original as-installed snapshot was deleted and `Clean-autologin` was renamed to
@@ -199,4 +204,4 @@ indicators:
 - [ ] shutdown menu works, and the dialog appears exactly once
 - [ ] wallpaper is drawn
 
-Record what you saw in `docs/STATUS.md`, not only what you fixed.
+Record what you saw in the task's card or evidence, not only what you fixed.

@@ -1,20 +1,26 @@
 ---
 name: upstream-contribution
-description: Rules and checklist for sending anything out of this project to Launchpad, the Ubuntu SRU process, or gitlab.com/ubuntu-unity. Use whenever preparing a bug report, SRU, merge request, patch description or reply to upstream review - and before claiming a bug is reproduced or already fixed.
+description: Rules and checklist for sending anything out of this project to any tracker, repository, mailing list or security contact outside it - Launchpad, the Ubuntu SRU process, gitlab.com/ubuntu-unity, another project's forge - and for replies to outside people in our own tracker. Use whenever preparing a bug report, SRU, merge request, patch description or reply to upstream review - and before claiming a bug is reproduced or already fixed.
 ---
 
 # Sending work upstream
 
 Full text: `docs/CONTRIBUTING-UPSTREAM.md`. This is the operating summary.
+Who drafts, where threads and drafts are kept, private security reports:
+`docs/LIAISON.md`.
 
 ## Hard rules
 
 1. **Nothing goes out without May reading the final text and agreeing.** Every
-   contribution carries his name. Neither the builder agent nor the host session
-   sends anything outward on its own.
+   contribution carries his name. No session and no subagent sends anything
+   outward: May sends it himself. The coordinator drafts, or has the Upstream
+   Liaison draft (`docs/LIAISON.md`); the task owner supplies the facts.
 2. **`Signed-off-by:` is May's alone.** It signs the DCO - a legal statement.
-   Never add it for an AI, and never add it for May unprompted. Mark AI
-   involvement with a separate `Assisted-by: LLM <model>` trailer.
+   Never add it for an AI, and never add it for May unprompted: he adds it
+   himself or directs it. If the target repository requires it and it is
+   missing, the conformance verdict is `REVISE`. Mark AI involvement with a
+   separate `Assisted-by: LLM <model>` trailer, unless May chose another form
+   for that repository (recorded in its profile).
 3. **Never write "None" or "Low" under `[Where problems could occur]`.** That
    section is an SRU rejection trigger.
 
@@ -76,7 +82,9 @@ A bug that fails to hold up is a good outcome, not a wasted afternoon.
 ## Deferred drafts
 
 Finished contributions wait in `docs/upstream/<package>-<topic>/` until May is
-ready to send them. Before sending one that has been sitting, re-run the
+ready to send them. For a contribution started from 2026-12-10 on, the unsent
+text itself waits in the correspondence area (`docs/LIAISON.md`), not in this
+repository. Before sending one that has been sitting, re-run the
 reproduction and existing-fix search today: newer package version, someone
 else's bug, patch drift, and whether the exact scenario still reproduces. Each
 directory's `README.md` carries its own re-check list.
@@ -93,8 +101,18 @@ batch.
   evidence card must explain why. Side findings go to `docs/PATCHES.md` as
   separate candidates.
 - You must be able to explain every line without AI help.
-- Commit: summary under 79 columns, blank line, body explains *why*,
-  `(LP: #NNN)`.
+- Commit: the target repository's own form. For Debian/Ubuntu: summary under
+  79 columns, blank line, body explains *why*, `(LP: #NNN)`.
+
+## Conformance with the target repository
+
+Code for a foreign repository is checked against that repository's own rules
+before May sees it as ready, and only for a case May opened: a profile of
+the repository (`~/correspondence/profiles/<host>__<owner>__<repo>.md`,
+template `docs/liaison/repo-profile.md`) and the per-patch checklist
+`docs/liaison/conformance-checklist.md`. The verdict is `CONFORMS`, `REVISE`
+or `INCOMPLETE`. The temporary `upstream-liaison` subagent runs it
+(`docs/LIAISON.md`).
 
 ## Tone
 

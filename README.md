@@ -47,5 +47,7 @@ pipx install vcstool && pipx inject vcstool 'setuptools<81'
 vcs import . < manifest.repos
 ```
 
-Start with [docs/STATUS.md](docs/STATUS.md) for the current front of work, and
-[UNITY-DISTRO-HANDOFF.md](UNITY-DISTRO-HANDOFF.md) for the full project brief.
+For recent work see [docs/DECISIONS.md](docs/DECISIONS.md) and
+[docs/PATCHES.md](docs/PATCHES.md); [docs/STATUS.md](docs/STATUS.md) is a dated
+summary, last updated on 2026-09-26. The full project brief is
+[UNITY-DISTRO-HANDOFF.md](UNITY-DISTRO-HANDOFF.md).

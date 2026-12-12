@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "_filled_by": {
+    "C (creates the file)": ["case_id", "kind", "sensitivity", "may_authorisation", "target", "out_of_scope"],
+    "task owner, when C asks, as part of a task C assigned": ["task_ids", "claims", "code", "valid_until_utc"],
+    "liaison (these two fields and no other)": ["promises_open", "repo_profile"]
+  },
+  "_private_security_cases": "Private-security cases. The material stays under `~/correspondence/private/`. Until the case is released, nothing beyond three facts leaves that area: the package, that a report exists, and its status. Rule S of `docs/ENGINEERING-PROCESS.md` applies as written. Who releases a case: May, and no one else; his words are recorded as `RELEASED`. Disclosure to the outside party, and its timing, is May's decision.",
+  "case_id": "YYYYMMDD-project-topic",
+  "kind": "reply | issue | pr-text | private-advisory | mail-report | sru",
+  "sensitivity": "public | private-security",
+  "may_authorisation": {
+    "what": "prepare this case: read the thread, build the profile, check the patch, draft (not: send)",
+    "where": "path:line or decision-page item where May said it",
+    "said_at_utc": "YYYY-MM-DDTHH:MMZ"
+  },
+  "target": {
+    "repository": "host/owner/repo (a foreign one or our own tracker), or mailing list address",
+    "channel": "issue | pull request | mail | advisory form",
+    "channel_confirmed_by": "file and commit in the target repository that names this channel, or URL",
+    "thread_url": "URL, or null for a first message",
+    "correspondent": "name or handle, or null"
+  },
+  "task_ids": ["UNITY-YYYYMMDD-NNN"],
+  "claims": [
+    {
+      "id": 1,
+      "text": "one sentence-level fact, as it could be said to the recipient",
+      "kind": "MEASURED | CODE_READ | ASSUMPTION",
+      "source_path": "evidence manifest, research card, Verifier verdict or DECISIONS record",
+      "commit": "commit of the record, and of the foreign tree if the claim is about their code",
+      "measured_at_utc": "YYYY-MM-DDTHH:MMZ"
+    }
+  ],
+  "code": {
+    "patch_path": "absolute path, or null when no code is sent",
+    "patch_sha256": "",
+    "upstream_base_commit": "",
+    "build_record_on_upstream_head": "path to the owner's build record",
+    "tests_run": "path to the owner's test record, or the name of a required test we lack",
+    "conformance_verdict": "CONFORMS | REVISE | INCOMPLETE, with UTC and the path of the filled checklist; null before the check",
+    "patches_row": "docs/PATCHES.md row id"
+  },
+  "out_of_scope": ["what this text does not cover: anything rule S applies to; topics that belong to another thread"],
+  "promises_open": ["what we already told them we would do, with the THREAD.md entry"],
+  "repo_profile": "/home/claude/correspondence/profiles/<host>__<owner>__<repo>.md",
+  "valid_until_utc": "YYYY-MM-DDTHH:MMZ; after it the claims are re-verified before any draft is sent"
+}

@@ -10,9 +10,11 @@ this table is its searchable index. Record `ALREADY_FIXED` and
 is no patch to list.
 
 Status moves `draft` -> `ready` -> `sent` -> `merged` / `rejected`. A row is
-`ready` only when its directory under `docs/upstream/` is complete and the
-checklist in `CONTRIBUTING-UPSTREAM.md` section 9 passes. `sent` is set by
-whoever sends it, which is always May.
+`ready` only when its directory under `docs/upstream/` is complete, the text to
+send exists (in that directory for rows opened before 2026-12-10, in the
+correspondence area of `LIAISON.md` from then on), and the checklist in
+`CONTRIBUTING-UPSTREAM.md` section 9 passes. `sent` is set by whoever sends it,
+which is always May.
 
 | Package | Patch / change | What it does | Upstream | Where | Status |
 |---|---|---|---|---|---|

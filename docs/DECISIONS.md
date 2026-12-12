@@ -2426,3 +2426,23 @@ what we publish: work lands on task branches and only those were pushed. On 2026
 
 **Reviews.** Design Challenger: rounds 1-3 REVISE on the joint design, round 4 REVISE and round 5 APPROVE on part 1,
 round 6 APPROVE on the 2e3bd31 delta. Verifier: PASS on 131b643 and on the delta to 2e3bd31.
+
+
+## 2026-12-12 - Publication run: how C reads "the final record" of decision 2 (2026-10-09) (coordinator C)
+
+This is C's own statement, not a new decision by May.
+
+Decision 2 of 2026-10-09 makes C responsible for the final record of a
+publication run ("C … writes the final record"). Permission-model phase 4
+(main 258dc46) gave that record its form without a separate text by C: the
+publisher writes the write-once publish record; the consumed approval under
+`~/coordinator/publication-approvals/used/` with `outcome: published` is C's
+authorization and its result; C's merge of the task branch closes the run
+(`docs/research/permission-model-2026-10-09/phase4-publication-authority.md`,
+"C's final record"; ENGINEERING-PROCESS section 6, step 12). C works by this
+reading; a line in C's private log is a note, not part of the record.
+
+The status report of 2026-10-09 10:54Z described the approval mechanism; the
+point that C writes no closing text was not put to May separately. If May
+reads decision 2 differently, his word replaces this record. The rest of
+decision 2 is unchanged.

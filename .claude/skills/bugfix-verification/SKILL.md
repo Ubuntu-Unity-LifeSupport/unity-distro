@@ -40,6 +40,16 @@ Try to disprove the result:
    and every compatibility/ABI/API/file-list claim made in the record.
 7. Separate observed facts from inference and name anything not checked.
 
+A test log counts only when it shows how many tests passed, failed and were
+skipped, and the runner's exit status. The tests the claim relies on must be
+among those that ran to a verdict; skipped and disabled tests are not
+executed, and gtest's "N tests ran" line includes the skipped ones. Nothing
+executed - every test `SKIPPED`, or a build that compiled no tests - is
+`INCOMPLETE`, not `PASS`: name the missing run. So is a non-zero runner exit
+status or a failed suite set-up that the evidence does not explain. Check
+that the package build runs the tests, and does not ignore their result,
+before reading its green result as one.
+
 Record `review_status: REVIEWED` or `review_status: INDEPENDENTLY_REPRODUCED` separately from the verdict. Mark `independent_reproduction_required: true` for a complex behavior bug when an independent reproduction can be performed; do not claim it from supplied logs.
 
 Return exactly one verdict:
