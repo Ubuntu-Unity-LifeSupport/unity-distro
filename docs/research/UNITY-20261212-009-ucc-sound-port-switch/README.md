@@ -145,3 +145,14 @@ source, it later calls `g_object_set_data()` on the freed stream. Separate task 
 2026-12-12: round 1 **FAIL** on the card (a PulseAudio table cell not supported by its record; the fatal-criticals runs
 without a recorded G_DEBUG value); commits, follow-up, changelog, build and harness checked out. After the runs were
 redone with the published script and the card corrected, round 2 **PASS**, REVIEWED.
+
+## Gate (`gate/`)
+
+- aptly db backup: `/home/claude/backups/UNITY-20261212-009-20261212T100002Z`, list sha256
+  `9da34f358e4dc390005704d7fb02c6f0e2729d12896dec512b65c64d97f48169`.
+- Added to `unity-resolute`: the `.dsc` with its tarball, five `.deb` and two `.ddeb`; every pool file equals the
+  manifest's sha256.
+- Snapshot `unity-resolute-20261212-009`; diff against the live `unity-resolute-20261212-008`: only the seven records of
+  this build added (`snapshot-diff.txt`).
+- Version safety: SAFE (`version-safety.json`).
+- Peer notice: B's ACK (`peer-ack.txt`).
