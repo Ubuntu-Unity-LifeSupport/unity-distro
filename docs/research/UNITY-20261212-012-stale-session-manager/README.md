@@ -14,9 +14,9 @@ XSMP socket, which is gone; the module fails and the script exits 1 (`module-x11
 
 - cinnamon-session (6.4.2-1+unity11) exports `SESSION_MANAGER`, the address of its XSMP socket, through
   `csm_util_setenv` (`csm-xsmp-server.c:669`) to its own environment, to the D-Bus activation environment and to the
-  systemd user manager (`SetEnvironment`, `csm-util.c:767`). Nothing removes it. Its start-time
+  systemd user manager (`csm_util_setenv`, `csm-util.c:767`, calls `SetEnvironment` at `csm-util.c:747`). Nothing removes it. Its start-time
   `UnsetAndSetEnvironment` list (`csm-util.c:78`) does not include it.
-- unity-session's `run-systemd-session` (taken over from Ubuntu's gnome-session in 2016) clears only
+- unity-session's `run-systemd-session` (Ubuntu's gnome-session packaging script from 2016, 9445e079 in that history; our package history starts at the 2025 import `2febab2`) clears only
   `GNOME_DESKTOP_SESSION_ID` at the end.
 - The user manager (`user@1000.service`) outlives the session when the user has another session (ssh, a TTY), when the
   old session is slow to close, or for logind's `UserStopDelaySec` (10 s) after the last session. The next session's
@@ -35,7 +35,7 @@ used an earlier version without the "after the session" line.)
 
 | run | case | result |
 |---|---|---|
-| `unity3-d3b` | session gone 1.6 s after Logout, new login 3 s later | same user manager PID; app unit **failed** with the old socket |
+| `unity3-d3b` | session gone 1.6 s after Logout, new login 3 s later | same user manager PID; app unit **failed** (that it used the old address is inferred: the same manager still held it, no xsmp module loaded, and with the address removed first the unit works, `u4-d3b-1`; the address the unit read was not recorded) |
 | `unity3-d20` | new login 20 s later | the user manager had stopped; app unit ok |
 | `unity3-d3` | the old session still not gone 60 s after Logout, then new login | app unit **failed** |
 
@@ -78,7 +78,7 @@ the workaround rejected in Debian #935194).
 | `u4-other` | another session of the user kept open (a PAM session of `mike` started with `systemd-run -p PAMName=login`), Logout, new login 3 s later | unset after the end ran; app unit **ok** |
 | `u4-coldboot` | reboot | app unit ok, 0 failed user units, `SESSION_MANAGER` = the session's socket |
 
-Afterwards the live +unity3 was reinstalled (sha256 equal to the published deb), the test files removed
+Afterwards the live +unity3 was reinstalled (sha256 eaf186ba..., equal to the pool file of our repository), the test files removed
 (`target-after-cleanup.txt`).
 
 ## Known gaps
@@ -91,11 +91,15 @@ Afterwards the live +unity3 was reinstalled (sha256 equal to the published deb),
   XSMP connection, not an error.
 - Two graphical sessions of one user in one user manager stay unsupported, as before: `run-systemd-session` stops the
   running session's graphical targets when the next one starts, and the last session to write `SESSION_MANAGER`,
-  `DISPLAY` or `XAUTHORITY` wins.
+  `DISPLAY` or `XAUTHORITY` wins. One ordering case: if an old session's script still waits in `start --wait` when
+  the new session's script stops `graphical-session.target`, the old script goes on to its unset after the end; were
+  that later than the new cinnamon-session's export, it would remove the new value (the existing
+  `GNOME_DESKTOP_SESSION_ID=` line has the same race). In the runs the old script was always past that point first.
 - Seen on the way, not part of this change: a session started by the +unity3 script hung for over 60 s in
   `systemctl --user stop graphical-session-pre.target` after the Logout (`u4-d3b-1`, `unity3-d3`); the cause was not
   traced.
 
 ## Verifier
 
-Pending.
+2026-12-12: **PASS**, REVIEWED. Minor points corrected afterwards: the `SetEnvironment` line number, the old
+address stated as an inference, the ordering case in the known gaps, the source of "2016".
