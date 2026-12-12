@@ -1,6 +1,6 @@
-# UNITY-20261202-001: GTK-NoCSD does nothing in compiz (gtk-nocsd 4.8-1+unity7), design round 1
+# UNITY-20261202-001: GTK-NoCSD does nothing in compiz (gtk-nocsd 4.8-1+unity7), design round 2
 
-Agent B, 2026-12-12. No code yet.
+Agent B, 2026-12-12. Round 1 was REVISE (dc-round1.md); round 2 answers it. No code yet.
 
 ## Decision being implemented
 
@@ -41,55 +41,101 @@ Agent B, 2026-12-12. No code yet.
   - `g_type_register_static(_simple)`.
 - **The crash handler** is installed at the top of `GTKNoCSDMagic` (2195-2207), the first time a window is processed.
 
-## Design
+## Design (round 2)
 
-One patch in our gtk-nocsd series, `0003-do-nothing-in-compiz.patch`:
+One patch in our gtk-nocsd series: `0003-do-nothing-in-compiz.patch`.
 
-1. **`bool GTKNoCSDInert`.** The constructor sets it, after `GTKNoCSDSaveArguments()`, when the basename of
-   `GTKNoCSDBinary` (`/proc/self/exe`) is `compiz`.
-   - When inert, the constructor skips the AppImage, merengue/sbuild and GNOME checks and never calls
-     `GTKNoCSDInitDLSym(true)`. It reads none of the `GTK_NOCSD_*` variables.
-   - It still sets `GTK_CSD=0`, as today. Applications that compiz starts already inherit that value, and they set
-     it themselves anyway.
-   - `LD_PRELOAD` is never touched.
-2. **Every exported hook passes straight through when inert.** Each one checks the flag right after its existing
-   `GTKNoCSDGetReferences(...)` / `GTKNoCSDInitDLSym(false)` call and returns the original's result through the `o_`
-   pointer that call has just loaded:
-   - `dlsym` and `g_module_symbol` return the next definition without `GET_SYMBOLS`, so introspected callers also get
-     the real functions;
-   - `g_object_new` returns the object it has created without the window check;
-   - the variadic hooks (`gtk_show_about_dialog`) fall back to the code path that already re-implements GTK, minus
-     every GTK-NoCSD step. The DC is asked to check this one in particular.
-3. **`GTKNoCSDMagic` returns 0 at its first line when inert,** as a second guard. Nothing reaches it when the hooks
-   return early, but this makes it certain that no crash handler is ever installed in compiz.
-4. **Logging:** a single line to stderr in the constructor, "GTK-NoCSD: inactive in compiz", so the journal of
-   unity7.service shows it.
+1. **`static bool GTKNoCSDIsInert(void)`** (DC round 1, findings 4 and 5).
+   - It caches a tri-state (unknown, yes, no) and on first use does its own `readlink("/proc/self/exe")`. It does not
+     reuse `GTKNoCSDBinary`, because `GTKNoCSDSaveArguments` returns before the readlink when `cmdline` cannot be read.
+   - The answer is yes when the basename is exactly `compiz`.
+   - It is evaluated lazily, so the answer does not depend on constructor order. Hooks reached before `GTKNoCSDInit`
+     get the right answer too.
+   - A failed readlink gives "no", so the library behaves as today.
+2. **`GTKNOCSD_PASS(Name, ...)` at the very top of every exported hook**, before `GTKNoCSDGetReferences` and before
+   anything else (findings 1 and 2).
+   - When inert, it resolves the real function lazily with `o_dlsym(RTLD_NEXT, "<name>")` into a `static` pointer
+     inside the hook, and returns the call through it.
+   - This is independent of the GTK version and of the `o_` pointers. It chains to a later preload, such as
+     unity-gtk4-menu, and never calls GetReferences, so in compiz nothing is `dlopen`ed (libhandy), no
+     `*_get_type()` runs and nothing is printed.
+   - `o_dlsym` itself comes from `GTKNoCSDInitDLSym(false)`, which only resolves dlsym through glibc's versioned
+     lookup (386-394). Its unload branch is never taken in inert mode.
+   - It covers every symbol in `GET_SYMBOLS` (4042-4089) and every other exported definition. The list is checked
+     with `nm -D --defined-only` on the built library against the macro's uses.
+   - **Hooks with no original to call** (the re-implemented ones):
+     - `gtk_builder_add_from_file`, `gtk_builder_add_from_resource`, `gtk_builder_new_from_{string,resource,file}`:
+       they get their real GTK functions through `RTLD_NEXT` like the others. GTK has them all; only GTK-NoCSD's `o_`
+       table lacked them.
+     - `g_object_new`: inert, it forwards to `g_object_new_valist`/`g_object_new_with_properties` resolved through
+       `RTLD_NEXT`, before `GTKNoCSDHooker()` and the `GTKNoCSDGTKGObject` latch.
+     - The three `*_set_decoration_layout` hooks are empty bodies today. Inert, they call the real function.
+     - `gtk_show_about_dialog` cannot forward a variadic list. Inert, it creates the dialog with the real
+       `gtk_about_dialog_new` (`RTLD_NEXT`, not the hooked one), sets the properties with the real
+       `g_object_set_valist`, keeps GTK 3's `response` → close connection (`GTKNoCSDAboutClose`, 3517-3521) and
+       presents it with the real `gtk_window_present`. It differs from GTK only in not caching the dialog per parent
+       (finding 6). compiz and unity are not known to call it.
+     - `dlsym` and `g_module_symbol`: inert, they return the next definition without `GET_SYMBOLS`. Limitation
+       (finding 7): `RTLD_NEXT` requested through our `dlsym` resolves relative to libgtk-nocsd, not to the real
+       caller. That is not new, and compiz is not known to use it. It is documented, not claimed transparent.
+3. **`GTKNoCSDMagic` returns 0 at its first line when inert,** as a second guard, so no crash handler can be installed
+   in compiz.
+4. **The constructor, when inert** (finding 3): it calls `GTKNoCSDInitDLSym(false)` and returns. It does not touch
+   environ: no `GTK_CSD`, no `GTK-NoCSDAppImage`, no `LD_PRELOAD`. A user's `GTK_CSD=1` opt-out therefore still reaches
+   applications started from Unity, as today. It prints one line to stderr: "GTK-NoCSD: inactive in compiz".
+5. **Symbols** (finding 5): the helper, the cache and the per-hook pointers are `static`, so
+   `debian/libgtk-nocsd0.symbols` does not change and `DPKG_GENSYMBOLS_CHECK_LEVEL=4` passes. Exported hooks keep their
+   names.
 
-In every other process the cost is one branch per hook call.
+0001/0002 are not touched. The macro sits above their code (finding 8).
+
+In every other process the cost is one cached branch per hook call.
 
 ### Why not the alternatives
 
 - **A unity7.service drop-in or a wrapper that filters `LD_PRELOAD`:** applications started from Unity lose NoCSD
   (logs/01).
 - **`GTK_CSD=1` on unity7.service:** the library re-execs compiz with `LD_PRELOAD` blanked and passes `GTK_CSD=1`
-  down, so the children lose NoCSD.
-- **Guarding only `GTKNoCSDMagic`:** this removes the crash handler, but the builder, header-bar and type-registration
-  hooks would still act in compiz. That is not "does nothing".
+  down.
+- **A central switch (spoofing the GTK version):** it leaves the GTK 3 `o_` pointers NULL (1154-1270). It does not
+  gate `gtk_window_set_titlebar` (Magic with no version gate, 3079), the builder hooks or the header-bar hooks. Magic
+  installs the crash handler whatever the version (2195). (DC round 1, answer 2.)
+
+## Identity (DC round 1, answer 1; the coordinator's wrapper question)
+
+An exact match on the basename of `/proc/self/exe`, with no argv[0] fallback. argv[0] is set by the caller, so a
+fallback could make any application inert.
+
+| case | `/proc/self/exe` | caught |
+|---|---|---|
+| unity7.service, `ExecStart=/usr/bin/compiz` | `/usr/bin/compiz` | yes |
+| `unity --replace` (`compiz --replace`) | `/usr/bin/compiz` | yes |
+| a selector that execs compiz | `/usr/bin/compiz` | yes |
+| a shell wrapper itself | `/usr/bin/dash` | no; it is not GTK |
+| a `compiz.real` behind a wrapper | `…/compiz.real` | no |
+| under valgrind | the tool binary | no; acceptable |
+
+- On target2, `/usr/bin/compiz` is the ELF itself, and the running process's exe and argv[0] are both
+  `/usr/bin/compiz`.
+- `compiz-profile-selector` is an ExecStartPre bash script that does not exec compiz.
+- `/usr/bin/compiz-decorator` is a separate script, and gtk-window-decorator a separate binary; both stay matched by
+  exact name only.
+- A missed wrapper shows in G1 as a missing "inactive in compiz" line.
 
 ## Tests (target2, a 4.8-1+unity7 build over the live stack)
 
 | # | test |
 |---|---|
-| G1 | compiz under unity7.service: the journal has "GTK-NoCSD: inactive in compiz"; no watcher process (no `ld.so … compiz` child); compiz's `LD_PRELOAD` still contains libgtk-nocsd |
-| G2 | a GTK 3 application (gnome-calculator) and a GTK 4 one (gnome-text-editor), each started once from the launcher or dash: NoCSD active in them (no client-side title bar, checked on a screenshot), `LD_PRELOAD` with libgtk-nocsd and `GTK_CSD=0` inherited |
-| G3 | a compiz crash (`kill -SEGV` of compiz, ordinary signal, not crafted input): only systemd's Restart=on-failure brings compiz back; no second compiz started by a watcher (bpftrace on execve, or the journal) |
-| G4 | regressions: the panel, launcher and dash work; a GTK3 and a GTK4 application started from a terminal keep NoCSD; the -1013-029 and -1013-030 adw dialog cases (popped-out AdwDialog) still pass with the package's own tests |
-| G5 | the package's build-time tests pass, plus a new unit test: a process whose `/proc/self/exe` basename is compiz gets the inert path (if the test harness can fake it; otherwise covered by G1) |
+| G1 | compiz under unity7.service, after the dash, the launcher and a panel menu have each been opened once. The journal has "GTK-NoCSD: inactive in compiz". `readlink /proc/<pid>/exe` and the cmdline are recorded. There is no watcher process. compiz's `LD_PRELOAD` still holds libgtk-nocsd, and its environ has no `GTK_CSD` that the library added |
+| G1b | "no change to compiz's windows": passive bpftrace uprobes on `libgtk-nocsd.so.0:GTKNoCSDMagic` and `:GTKNoCSDGetReferences`, filtered `/pid == <compiz>/` (no `-p`), while the dash, the launcher and the panel menus are used: zero hits. Control: the same probes hit in a GTK 3 application |
+| G2 | a GTK 3 application (gnome-calculator) and a GTK 4 one (gnome-text-editor), each started from the launcher or dash: NoCSD active (no client-side title bar, on a screenshot); `LD_PRELOAD` with libgtk-nocsd inherited |
+| G3 | `kill -SEGV` to compiz: only systemd's Restart=on-failure brings compiz back, with no second compiz from a watcher (the journal and the process list). The restarted compiz's `LD_PRELOAD` still holds libgtk-nocsd, and an application started after the restart has NoCSD |
+| G4 | regressions: panel, launcher and dash work; GTK 3 and GTK 4 applications started from a terminal keep NoCSD; the package's own tests (including 0001/0002's popped-out AdwDialog cases) pass at build time |
+| G5 | mandatory build-time or target test. A small GTK 3 test binary is copied to `$tmp/compiz` and run under Xvfb with the built library preloaded. Checked: `sigaction(SIGSEGV, NULL, &a)` is still the default after a window is shown; the window's child is not GTK-NoCSD's box; `LD_PRELOAD` and `GTK_CSD` are unchanged; the stderr line is printed. The same binary under another name is the control |
 
-## Questions for the Challenger
+## Questions for the Challenger (round 2)
 
-1. Is matching the basename of `/proc/self/exe` the right identity? (`unity --replace` runs `compiz --replace`, and
-   unity7.service runs `/usr/bin/compiz`.)
-2. Is a per-hook early return the right shape, or is there a smaller central switch in this code that keeps every hook
-   inert?
-3. The variadic hooks: is falling back to the re-implemented path safe?
+1. Is lazy `RTLD_NEXT` resolution from inside our library correct for every hook, given that libgtk-nocsd is preloaded
+   first? It should find GTK's definition, or unity-gtk4-menu's for the two symbols that library also interposes.
+2. Is the inert `gtk_show_about_dialog` path complete?
+3. Are G1b and G5 enough to show "does nothing"?
