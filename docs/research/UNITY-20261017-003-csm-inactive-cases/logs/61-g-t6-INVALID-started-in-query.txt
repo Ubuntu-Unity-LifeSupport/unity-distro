@@ -1,0 +1,28 @@
+== t12b t6  at 2026-12-12T17:40:46Z, boot 2026-12-12 19:30:38; cinnamon-session 6.4.2-1+unity12; cs 2264 age 543 s; Active yes LockedHint no
+  [611.10 s, 17:40:49.50Z] inhibit-hold:     0.01 s  Inhibit(flags 1) cookie 351654175
+  [616.20 s, 17:40:54.60Z] switched away: Active no LockedHint no
+  [616.21 s, 17:40:54.61Z] Logout(0)
+    Ошибка: GDBus.Error:org.gnome.SessionManager.NotInRunning: Logout interface is only available during the Running phase
+  [627.26 s, 17:41:05.67Z] activate, unlock: Active yes LockedHint yes
+  [627.80 s, 17:41:06.21Z] Active yes LockedHint yes; dialog windows: ; running: (true,)
+  [628.34 s, 17:41:06.75Z] Active yes LockedHint yes; dialog windows: ; running: (true,)
+  [628.88 s, 17:41:07.29Z] Active yes LockedHint yes; dialog windows: ; running: (true,)
+  [629.43 s, 17:41:07.83Z] Active yes LockedHint yes; dialog windows: ; running: (true,)
+  [629.97 s, 17:41:08.37Z] Active yes LockedHint yes; dialog windows: ; running: (true,)
+  [630.51 s, 17:41:08.92Z] Active yes LockedHint yes; dialog windows: ; running: (true,)
+  [631.05 s, 17:41:09.46Z] Active yes LockedHint yes; dialog windows: ; running: (true,)
+  [631.60 s, 17:41:10.11Z] Active yes LockedHint yes; dialog windows: ; running: (true,)
+  [632.15 s, 17:41:10.55Z] Active yes LockedHint yes; dialog windows: ; running: (true,)
+  [632.69 s, 17:41:11.10Z] Active yes LockedHint yes; dialog windows: ; running: (true,)
+  [632.70 s, 17:41:11.10Z] Escape
+  [634.75 s, 17:41:13.15Z] dialog windows: ; running: (true,)
+-- the shell's dialog and name on the session bus (time: dbus-monitor's epoch seconds)
+  1797097264.839632 member=Canceled
+-- journal, cinnamon-session
+  [  611.174230] target2 cinnamon-session[2264]: DEBUG(+): t+544.12281s: CsmManager: the user is absent
+  [  626.417687] target2 cinnamon-session[2264]: DEBUG(+): t+559.36633s: CsmManager: the user is present, not settled
+  [  626.436438] target2 cinnamon-session[2264]: DEBUG(+): t+559.38509s: Shell end-session dialog: Canceled
+  [  626.436438] target2 cinnamon-session[2264]: WARNING: t+559.38513s: The shell cancelled the logout requested by Logout(0) from :1.189, pid 8399 (gdbus) while the user was present, not settled
+  [  626.436438] target2 cinnamon-session[2264]: DEBUG(+): t+559.38514s: CsmManager: Cancelling the end of session
+  [  626.593492] target2 cinnamon-session[2264]: DEBUG(+): t+559.54207s: CsmManager: the user is absent
+  [  633.141380] target2 cinnamon-session[2264]: DEBUG(+): t+566.09010s: CsmManager: the user is present, not settled

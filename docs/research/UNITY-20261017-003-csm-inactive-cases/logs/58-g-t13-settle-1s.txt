@@ -1,0 +1,28 @@
+== t12b settle 1 at 2026-12-12T17:39:26Z, boot 2026-12-12 19:30:38; cinnamon-session 6.4.2-1+unity12; cs 2264 age 463 s; Active yes LockedHint yes
+  [530.78 s, 17:39:29.18Z] inhibit-hold:     0.01 s  Inhibit(flags 1) cookie 1127244246
+  [536.82 s, 17:39:35.23Z] locked: Active yes LockedHint no
+  [536.84 s, 17:39:35.25Z] unlock-session
+  [537.86 s, 17:39:36.26Z] Logout(0)
+    ()
+  [538.41 s, 17:39:36.82Z] Active yes LockedHint no; dialog windows: 56623114; running: (false,)
+  [538.95 s, 17:39:37.36Z] Active yes LockedHint no; dialog windows: 56623114; running: (false,)
+  [539.49 s, 17:39:37.90Z] Active yes LockedHint no; dialog windows: 56623114; running: (false,)
+  [540.04 s, 17:39:38.45Z] Active yes LockedHint no; dialog windows: 56623114; running: (false,)
+  [540.58 s, 17:39:38.99Z] Active yes LockedHint no; dialog windows: 56623114; running: (false,)
+  [541.12 s, 17:39:39.53Z] Active yes LockedHint no; dialog windows: 56623114; running: (false,)
+  [541.67 s, 17:39:40.81Z] Active yes LockedHint no; dialog windows: 56623114; running: (false,)
+  [542.21 s, 17:39:40.62Z] Active yes LockedHint no; dialog windows: 56623114; running: (false,)
+  [542.22 s, 17:39:40.62Z] Escape
+  [544.28 s, 17:39:42.68Z] dialog windows: ; running: (true,)
+-- the shell's dialog and name on the session bus (time: dbus-monitor's epoch seconds)
+  1797097176.280998 member=Open
+  1797097180.634776 member=Canceled
+-- journal, cinnamon-session
+  [  531.216211] target2 cinnamon-session[2264]: DEBUG(+): t+464.16493s: CsmManager: the user is present, not settled
+  [  534.220157] target2 cinnamon-session[2264]: DEBUG(+): t+467.16882s: CsmManager: the user is present
+  [  537.869677] target2 cinnamon-session[2264]: DEBUG(+): t+470.81833s: CsmManager: requested by Logout(0) from :1.169
+  [  537.870626] target2 cinnamon-session[2264]: DEBUG(+): t+470.81915s: CsmManager: ending phase RUNNING
+  [  537.870626] target2 cinnamon-session[2264]: DEBUG(+): t+470.81935s: CsmManager: requested by Logout(0) from :1.169, pid 7765 (gdbus)
+  [  537.877286] target2 cinnamon-session[2264]: DEBUG(+): t+470.82603s: Requesting the shell's end-session dialog, type 0
+  [  542.232495] target2 cinnamon-session[2264]: DEBUG(+): t+475.18117s: Shell end-session dialog: Canceled
+  [  542.232495] target2 cinnamon-session[2264]: DEBUG(+): t+475.18120s: CsmManager: Cancelling the end of session

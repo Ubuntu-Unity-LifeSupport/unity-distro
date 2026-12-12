@@ -1,0 +1,35 @@
+before: running (true,); LockedHint no
+== t12b t6  at 2026-12-12T17:42:41Z, boot 2026-12-12 19:30:38; cinnamon-session 6.4.2-1+unity12; cs 2264 age 659 s; Active yes LockedHint no
+  [726.35 s, 17:42:44.76Z] inhibit-hold:     0.01 s  Inhibit(flags 1) cookie 199404221
+  [731.46 s, 17:42:49.86Z] switched away: Active no LockedHint no
+  [731.46 s, 17:42:49.87Z] Logout(0)
+    ()
+  [742.52 s, 17:43:00.93Z] activate, unlock: Active yes LockedHint yes
+  [743.10 s, 17:43:01.51Z] Active yes LockedHint no; dialog windows: ; running: (false,)
+  [743.65 s, 17:43:02.63Z] Active yes LockedHint no; dialog windows: ; running: (false,)
+  [744.21 s, 17:43:02.62Z] Active yes LockedHint no; dialog windows: ; running: (false,)
+  [744.76 s, 17:43:03.16Z] Active yes LockedHint no; dialog windows: ; running: (false,)
+  [745.30 s, 17:43:03.71Z] Active yes LockedHint no; dialog windows: ; running: (false,)
+  [745.86 s, 17:43:04.27Z] Active yes LockedHint no; dialog windows: ; running: (false,)
+  [746.40 s, 17:43:04.81Z] Active yes LockedHint no; dialog windows: 56623130; running: (false,)
+  [746.95 s, 17:43:05.35Z] Active yes LockedHint no; dialog windows: 56623130; running: (false,)
+  [747.49 s, 17:43:05.89Z] Active yes LockedHint no; dialog windows: 56623130; running: (false,)
+  [748.03 s, 17:43:06.44Z] Active yes LockedHint no; dialog windows: 56623130; running: (false,)
+  [748.04 s, 17:43:06.44Z] Escape
+  [750.09 s, 17:43:08.50Z] dialog windows: ; running: (true,)
+-- the shell's dialog and name on the session bus (time: dbus-monitor's epoch seconds)
+  1797097384.330443 member=Open
+  1797097386.453290 member=Canceled
+-- journal, cinnamon-session
+  [  726.434285] target2 cinnamon-session[2264]: DEBUG(+): t+659.38225s: CsmManager: the user is absent
+  [  731.478122] target2 cinnamon-session[2264]: DEBUG(+): t+664.42682s: CsmManager: requested by Logout(0) from :1.232
+  [  731.479453] target2 cinnamon-session[2264]: DEBUG(+): t+664.42816s: CsmManager: ending phase RUNNING
+  [  731.480565] target2 cinnamon-session[2264]: DEBUG(+): t+664.42885s: CsmManager: requested by Logout(0) from :1.232, pid 10063 (gdbus)
+  [  741.678771] target2 cinnamon-session[2264]: DEBUG(+): t+674.62741s: CsmManager: the user is present, not settled
+  [  741.857177] target2 cinnamon-session[2264]: DEBUG(+): t+674.80590s: CsmManager: the user is absent
+  [  742.925723] target2 cinnamon-session[2264]: DEBUG(+): t+675.87444s: CsmManager: the user is present, not settled
+  [  745.926648] target2 cinnamon-session[2264]: DEBUG(+): t+678.87536s: CsmManager: the user is present
+  [  745.927149] target2 cinnamon-session[2264]: DEBUG(+): t+678.87544s: CsmManager: deciding the end-session request again, the user is present
+  [  745.927149] target2 cinnamon-session[2264]: DEBUG(+): t+678.87546s: Requesting the shell's end-session dialog, type 0
+  [  748.049861] target2 cinnamon-session[2264]: DEBUG(+): t+680.99858s: Shell end-session dialog: Canceled
+  [  748.050224] target2 cinnamon-session[2264]: DEBUG(+): t+680.99874s: CsmManager: Cancelling the end of session

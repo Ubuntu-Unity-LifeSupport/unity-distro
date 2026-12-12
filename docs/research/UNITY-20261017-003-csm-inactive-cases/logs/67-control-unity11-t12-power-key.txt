@@ -1,0 +1,24 @@
+== t12b t12  at 2026-12-12T17:49:28Z, boot 2026-12-12 19:47:14; cinnamon-session 6.4.2-1+unity11; cs 2234 age 63 s; Active yes LockedHint no
+  [135.84 s, 17:49:30.48Z] XF86PowerOff, unlocked
+  [139.99 s, 17:49:34.19Z] Active yes LockedHint no; dialog windows: 56623111; running: (true,)
+  [140.00 s, 17:49:34.20Z] Escape
+  [142.05 s, 17:49:36.25Z] dialog windows: ; running: (true,)
+  [148.26 s, 17:49:42.47Z] locked: Active yes LockedHint yes
+  [148.27 s, 17:49:42.47Z] XF86PowerOff, under Unity's lock
+  [152.33 s, 17:49:46.53Z] Active yes LockedHint yes; dialog windows: 56623114; running: (true,)
+  [156.38 s, 17:49:50.59Z] unlocked: Active yes LockedHint no; dialog windows: 56623114; running: (true,)
+-- the shell's dialog and name on the session bus (time: dbus-monitor's epoch seconds)
+  1797097770.145124 member=Open
+  1797097770.145953 member=Canceled
+  1797097774.208973 member=Canceled
+  1797097782.493792 member=Open
+  1797097782.495823 member=Canceled
+-- journal, cinnamon-session
+  [  135.920820] target2 cinnamon-session[2234]: DEBUG(+): t+61.67154s: CsmManager: ending phase RUNNING
+  [  135.942238] target2 cinnamon-session[2234]: DEBUG(+): t+61.69583s: Requesting the shell's end-session dialog, type 1
+  [  136.083681] target2 cinnamon-session[2234]: DEBUG(+): t+61.83751s: Shell end-session dialog: Canceled
+  [  136.086262] target2 cinnamon-session[2234]: DEBUG(+): t+61.84010s: CsmManager: Cancelling the end of session
+  [  148.284136] target2 cinnamon-session[2234]: DEBUG(+): t+74.03756s: CsmManager: ending phase RUNNING
+  [  148.292067] target2 cinnamon-session[2234]: DEBUG(+): t+74.04572s: Requesting the shell's end-session dialog, type 1
+  [  148.310879] target2 cinnamon-session[2234]: DEBUG(+): t+74.06471s: Shell end-session dialog: Canceled
+  [  148.311773] target2 cinnamon-session[2234]: DEBUG(+): t+74.06549s: CsmManager: Cancelling the end of session

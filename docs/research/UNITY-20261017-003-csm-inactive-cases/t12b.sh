@@ -77,7 +77,7 @@ t5)
   for i in 1 2 3 4 5 6 7 8; do sleep 0.5; mark "$(state); $(dialogs)"; done
   sleep 3; mark "$(state); $(dialogs)"
   sudo loginctl unlock-session "$SID"; sleep 5; mark "unlocked: $(state); $(dialogs)"
-  finish t5 ;;
+  escape; finish t5 ;;
 t6)
   monitor t6; inhibit
   dm-tool switch-to-greeter; sleep 5; mark "switched away: $(state)"
@@ -95,7 +95,7 @@ t7a)
   uninhibit; sleep 20; mark "away 20 s after the inhibitor ended: $(state); $(dialogs)"
   sudo loginctl activate "$SID"; sleep 1; sudo loginctl unlock-session "$SID"; mark "activate, unlock: $(state)"
   for i in 1 2 3 4 5 6 7 8 9 10; do sleep 0.5; mark "$(state); $(dialogs)"; done
-  finish t7a ;;
+  escape; finish t7a ;;
 t7b)
   monitor t7b; inhibit
   for p in $(pgrep -x light-locker); do kill $p; done
