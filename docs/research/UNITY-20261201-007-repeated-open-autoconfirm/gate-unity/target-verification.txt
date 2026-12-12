@@ -1,0 +1,33 @@
+== restore check at 2026-12-12T05:14:19Z, boot 2026-12-12 07:13:18
+ls: cannot access '/home/mike/.dirty': No such file or directory
+ls: cannot access '/home/mike/p1': No such file or directory
+cinnamon-session	6.4.2-1
+unity	7.7.1+26.04.20260306-0ubuntu3
+== live check at 2026-12-12T05:14:22Z, boot 2026-12-12 07:13:18, target2 at Clean-2
+  update rc=0
+  Date: Sat, 12 Dec 2026 05:06:49 UTC
+  unity:
+    Установлен: 7.7.1+26.04.20260306-0ubuntu3
+    Кандидат:   7.7.1+26.04.20260306-0ubuntu3+unity17
+  full-upgrade rc=0
+  cinnamon-session	6.4.2-1+unity10
+  compiz-core	1:0.9.14.2+25.10.20250930-0ubuntu3+unity3
+  libunity-core-6.0-9:amd64	7.7.1+26.04.20260306-0ubuntu3+unity17
+  unity	7.7.1+26.04.20260306-0ubuntu3+unity17
+  unity-schemas	7.7.1+26.04.20260306-0ubuntu3+unity17
+  unity-services	7.7.1+26.04.20260306-0ubuntu3+unity17
+  unity-settings-daemon	15.04.1+21.10.20220802-0ubuntu7+unity18
+  unity:
+    Установлен: 7.7.1+26.04.20260306-0ubuntu3+unity17
+    Кандидат:   7.7.1+26.04.20260306-0ubuntu3+unity17
+  dpkg -V rc=0
+  f9277f4fa2eb963389040da12777adcfbb5e38c02417e6e5916a28b645d16ddf  unity_7.7.1+26.04.20260306-0ubuntu3+unity17_amd64.deb
+  fb7af45ef6ac8d0d421dfbf2d825bbbf8d9dcc0370dca57d11ba79e318c7d0e9  libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity17_amd64.deb
+  03be2607af97bba6233561d431159a99e4ec4570d193e2cc961cd1882b7f8dbc  unity-services_7.7.1+26.04.20260306-0ubuntu3+unity17_amd64.deb
+  97b63f84dfe33d4a36cd64ccfb16a444b0efe0998e4be2a17137320603f4f839  unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity17_all.deb
+  (session manager age 65 s)
+== natural boot 2026-12-12 07:34:06, check at 2026-12-12T05:36:19Z: compiz 2712 maps /usr/lib/x86_64-linux-gnu/compiz/libunityshell.so /usr/lib/x86_64-linux-gnu/libunity-core-6.0.so.9.0.0 ; deleted library mappings 0; unity 7.7.1+26.04.20260306-0ubuntu3+unity17
+  IsSessionRunning (true,)
+  [05:36:19Z] the indicator Log Out (as a menu click does)
+  dialog shown (target-verification-logout-dialog.png); one Enter on Log Out: session manager gone (1 s after the Enter)
+Result: PASS. unity 7.7.1+26.04.20260306-0ubuntu3+unity17 from the live repository (snapshot unity-resolute-20261201-006) through apt full-upgrade on Clean-2 (with the live cinnamon-session +unity10 and unity-settings-daemon +unity18): installed = candidate, dpkg -V clean, the downloaded debs equal the gated sha256; after a natural boot compiz maps the new libunityshell and libunity-core with no deleted library; the menu's Log Out shows Unity's dialog and one Enter ends the session. No drop-in, override, test configuration or test helper of ours on the target.
