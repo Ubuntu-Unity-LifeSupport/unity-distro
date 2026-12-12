@@ -4,7 +4,7 @@
 task: UNITY-20261202-001
 from: UNITY-20261129-003 (K2): GTK-NoCSD's crash handler re-executes a crashed compiz in parallel with unity7.service's Restart=on-failure
 decision: May, 2026-12-12 20:33Z: "Да, согласен, для compiz не подгружать" (option 1: drop libgtk-nocsd from compiz's preload, after a VM check); refines the preload decision (b') of 2026-10-12
-status: May chose option (d) at about 20:55Z (DECISIONS 2026-12-12, main f431ebf); design APPROVE with conditions (dc-round2.md); gtk-nocsd 4.8-1+unity7 built and tested on target2; Verifier next
+status: May chose option (d) at about 20:55Z (DECISIONS 2026-12-12, main f431ebf); design APPROVE with conditions (dc-round2.md); gtk-nocsd 4.8-1+unity7 built and tested on target2; Verifier PASS on de51f57 (verifier-de51f57.md); environment check strengthened and rebuilt from 3be7f2e (same library), Verifier re-check next
 ```
 
 ## Existing component (2026-12-12)
@@ -42,10 +42,12 @@ GTK-NoCSD 4.8 (`Source/GTK-NoCSD.c`, tag 4.8 = 0fcd023; read from the 4.8 orig t
 
 ## gtk-nocsd 4.8-1+unity7 (2026-12-12)
 
-**Source.** gtk-nocsd `b/UNITY-20261202-001` de51f57 (on the published +unity6 e42e03a):
+**Source.** gtk-nocsd `b/UNITY-20261202-001` 3be7f2e (on the published +unity6 e42e03a):
 - 80e1b38: `d/p/0003-do-nothing-in-compiz.patch`, plus the build-time test (`debian/tests-src/test-inert-loader.c`,
   `test-inert-plugin.c`, `run-inert.sh`, `debian/rules`);
-- de51f57: the changelog.
+- de51f57: the changelog;
+- 3437e7d, 1a44e41, 3be7f2e: the environment check from outside the process (`test-env-toucher.c`, `run-inert.sh`,
+  `test-inert-plugin.c`, `debian/rules`) and its changelog lines. The patch is unchanged.
 
 **Code** (DESIGN.md round 2 and conditions C1-C6):
 - `GTKNoCSDIsInert()`: a cached tri-state with atomics, from the basename of `/proc/self/exe`.
@@ -57,17 +59,24 @@ GTK-NoCSD 4.8 (`Source/GTK-NoCSD.c`, tag 4.8 = 0fcd023; read from the 4.8 orig t
 - The constructor returns after `GTKNoCSDInitDLSym(false)`, and `GTKNoCSDMagic` has a guard.
 - Everything new is `static`, so the symbols file is unchanged.
 
-**Build** (`build-unity7/`, `scripts/build_sbuild.py --task-id UNITY-20261202-001`): status successful, no compiler
-warnings.
-- Every build-time test passes: the dialog cases of 0001/0002, and the new inert case with its control (G5, C5).
+**Build** (`build-unity7-3be7f2e/`, `scripts/build_sbuild.py --task-id UNITY-20261202-001`): status successful, no
+compiler warnings. This is the build for the gate. `build-unity7/` (de51f57) is the build tested in logs/02-07; the
+library in both debs is the same file (sha256 6cf84430…), only the build-time tests differ.
+- Every build-time test passes: the dialog cases of 0001/0002, and the inert cases (G5, C5).
 - G5 runs GTK 3 from a plugin loaded without `RTLD_GLOBAL`, as compiz loads it. In a process named compiz:
+  - GTK_CSD and LD_PRELOAD as `run-inert.sh` exported them (GTK_CSD unset, LD_PRELOAD the library), compared from
+    outside the process after every preloaded constructor has run;
   - no SIGSEGV handler;
-  - GTK_CSD and LD_PRELOAD the same before and after the GTK calls (see Limitations: this does not show the
-    constructor left them alone);
   - the titlebar left as set;
   - `g_module_symbol` gives GTK's own `gtk_window_present`;
   - "inactive in compiz" on stderr.
-- The control under another name is active (`GTK_CSD=0`, the library's `gtk_window_present`).
+- The control under another name is active (`GTK_CSD=0`, the library's `gtk_window_present`), and the same comparison
+  sees GTK_CSD change there.
+- A second control runs as compiz with `test-env-toucher.so` preloaded as well, whose constructor sets both
+  variables; the comparison sees both change (`GTK_CSD=touched`, `LD_PRELOAD=touched`).
+- The first build of the new check (1a44e41, logs/08) failed in the compiz case with GTK_CSD=0. The cause was the
+  test script: `LD_PRELOAD` was set on `timeout`, so the library was active in `timeout` and passed `GTK_CSD=0` on.
+  3be7f2e preloads into the loader only.
 
 **Target2** (logs/02-07; live archive: unity +unity18, compiz-core 1:0.9.14.2+25.10.20250930-0ubuntu3; gedit 48.1 is
 GTK 3, gnome-calculator 50.0 is GTK 4; cold cycle before each package):
@@ -79,13 +88,15 @@ GTK 3, gnome-calculator 50.0 is GTK 4; cold cycle before each package):
 | G2: applications started from Unity | LibreOffice (launcher) in unity7's cgroup with libgtk-nocsd | gnome-calculator (dash) and LibreOffice (launcher) in unity7's cgroup with libgtk-nocsd in LD_PRELOAD and mapped; the calculator has Unity's server-side title bar (logs/shots) |
 | G3: `kill -SEGV` to compiz | systemd restarts it (NRestarts 1); the new compiz gets a watcher again | only systemd restarts it (NRestarts 1); no watcher; the new compiz is inert again, its LD_PRELOAD still has libgtk-nocsd, and gedit started afterwards maps it |
 
+**Reinstall check of the 3be7f2e build** (logs/09-11, 2026-12-12 21:56-22:03Z): target2 from Clean-2 on the live
+archive, then the deb from `build-unity7-3be7f2e/` (sha256 ea2f15df…; dpkg -V clean; installed library 6cf84430…),
+cold cycle, compiz 61 s old: SigCgt 0000000100014003 (SIGSEGV not caught), no watcher of compiz, one "inactive in
+compiz" line in unity7's journal.
+
 **Limitations:**
 - The `GTK_CSD` check of C6 cannot tell anything on this system. `GTK_CSD=0` is already in the user manager's
   environment (`systemctl --user show-environment`), so compiz and every child have it whatever the library does
-  (logs/07). G5 does not show it either: it reads GTK_CSD only after the constructor has run, so its check passes
-  on +unity6 too. That the inert library leaves the environment alone rests on the code: the inert constructor
-  returns before any `setenv`, and the only other environment writes are on the crash and unload paths, which an
-  inert process does not reach.
+  (logs/07). That the inert library leaves the environment alone is shown by G5 in the build (3be7f2e).
 - The G5 control checks only that the library is active (`GTK_CSD=0`, its own `gtk_window_present`). It does not
   check the titlebar or the SIGSEGV handler, so those two inert checks have no positive counterpart in the same
   setup. G5 still fails on the unpatched library: the "inactive in compiz" line is missing and `g_module_symbol`

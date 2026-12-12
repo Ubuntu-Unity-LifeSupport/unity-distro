@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261202-001",
+  "package": "gtk-nocsd",
+  "candidate_version": "4.8-1+unity7",
+  "target_series": "resolute",
+  "source_repo": "/home/claude/work/b/unity-distro-1202-001/packages/gtk-nocsd",
+  "source_commit": "3be7f2e2be623b870e3bebf060f339f536a9c9ad",
+  "source_tree_hash": "7f9f375e64c526f75100166982f99f7dbfb96e7f",
+  "build_command": [
+    "sbuild",
+    "-d",
+    "resolute",
+    "--no-clean-source",
+    "--verbose",
+    "--dpkg-source-opt=-i",
+    "--dpkg-source-opt=-I",
+    "--chroot-mode=unshare",
+    "--chroot=/home/claude/.cache/sbuild/chroots/resolute-amd64-20261210T000000Z.tar.zst"
+  ],
+  "build_started": "2026-12-12T21:50:49.909893+00:00",
+  "build_finished": "2026-12-12T21:55:32.962599+00:00",
+  "result": "PASS",
+  "log": {
+    "file": "UNITY-20261202-001-gtk-nocsd-4.8-1+unity7-sbuild.log",
+    "sha256": "86b28d855123ad5e8e7e76e3dfeff63170e641ec8a63856ae7860380a48dc4f4"
+  },
+  "artifacts": [
+    {
+      "file": "gtk-nocsd_4.8-1+unity7.dsc",
+      "sha256": "e905be75dbc71400e243138f6042267e184865a966422156dbdf7a1d713e78b7",
+      "size": 1286,
+      "kind": "source",
+      "package": "gtk-nocsd",
+      "version": "4.8-1+unity7"
+    },
+    {
+      "file": "gtk-nocsd_4.8-1+unity7_amd64.changes",
+      "sha256": "e78b96c55440bd1358cdbb767c412eead8b5e973d423014e76e3bcc174387a68",
+      "size": 2901,
+      "kind": "changes"
+    },
+    {
+      "file": "gtk-nocsd_4.8.orig.tar.gz",
+      "sha256": "2be0214c37a57d1e0bcd7d217310c2af1307955710077f41db928fb40d33fa68",
+      "size": 719696,
+      "kind": "source_file",
+      "package": "gtk-nocsd",
+      "version": "4.8-1+unity7"
+    },
+    {
+      "file": "gtk-nocsd_4.8-1+unity7.debian.tar.xz",
+      "sha256": "78a7bdd8397b1a0cfb9b8cd05329c8e3cf58cfb3a7e70b83c366c9a70469c405",
+      "size": 25856,
+      "kind": "source_file",
+      "package": "gtk-nocsd",
+      "version": "4.8-1+unity7"
+    },
+    {
+      "file": "gtk-nocsd_4.8-1+unity7_amd64.buildinfo",
+      "sha256": "97a18a6db2f8296650d0071bb2d8b790ae7b8479b1f8942c9227289243b88bcb",
+      "size": 17965,
+      "kind": "buildinfo"
+    },
+    {
+      "file": "gtk3-nocsd_4.8-1+unity7_all.deb",
+      "sha256": "2cd4fe83eb6af0f0b9ae2282e0cbc2bf5fcb5a5f0777fddf254c5a67bff7cc6c",
+      "size": 4426,
+      "kind": "binary",
+      "package": "gtk3-nocsd",
+      "version": "4.8-1+unity7",
+      "architecture": "all"
+    },
+    {
+      "file": "libgtk-nocsd0-dbgsym_4.8-1+unity7_amd64.ddeb",
+      "sha256": "cfc3216fecc6827ca31d8dce08485d12cf8bb40a4dd4a2cc95ac6d2381ecd820",
+      "size": 98732,
+      "kind": "binary",
+      "package": "libgtk-nocsd0-dbgsym",
+      "version": "4.8-1+unity7",
+      "architecture": "amd64"
+    },
+    {
+      "file": "libgtk-nocsd0_4.8-1+unity7_amd64.deb",
+      "sha256": "ea2f15df8e5a1fcd5048a4189a232910edd9661b41e558f3c20ff6e34278cc11",
+      "size": 45740,
+      "kind": "binary",
+      "package": "libgtk-nocsd0",
+      "version": "4.8-1+unity7",
+      "architecture": "amd64"
+    },
+    {
+      "file": "libgtk3-nocsd0_4.8-1+unity7_all.deb",
+      "sha256": "57fd94d4b7bc78f4020c802322786b9179958484a15c1c3aeb16e30aabc4446f",
+      "size": 4206,
+      "kind": "binary",
+      "package": "libgtk3-nocsd0",
+      "version": "4.8-1+unity7",
+      "architecture": "all"
+    }
+  ],
+  "chroot": {
+    "tarball": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20261210T000000Z.tar.zst",
+    "sha256": "32e9939d42b8517f580c351c7ecaf08b6e7e0dbf1eb09b74a78ea695b11a9e33",
+    "size": 143373936,
+    "sidecar": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20261210T000000Z.json",
+    "sidecar_sha256": "f0b087d57757b8ab7e4eb7238e4348f30ead15f8c836587151a7c9602d724873",
+    "snapshot": "20261210T000000Z",
+    "sources": [
+      "deb https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute-updates main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute-security main universe restricted"
+    ],
+    "inrelease": {
+      "resolute": {
+        "date": "Thu, 23 Apr 2026 17:07:15 UTC",
+        "sha256": "45f95ce276cdba3e41870516a130e03c58b8b7a79e9546b0efe9e526d255740c"
+      },
+      "resolute-updates": {
+        "date": "Wed, 09 Dec 2026 20:48:59 UTC",
+        "sha256": "2c14f93cecd4b867ced5c09f599664db51ad6fc70d06697453e895d88a42862e"
+      },
+      "resolute-security": {
+        "date": "Wed, 09 Dec 2026 22:03:28 UTC",
+        "sha256": "afa677d186c141c12898057810799ddd6fbe6017227c4d30a656762affc92fd4"
+      }
+    },
+    "allow_old_chroot": false,
+    "older_than_max_age": false,
+    "log_inrelease": [
+      "Get:1 https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute InRelease [136 kB]",
+      "Get:2 https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute-updates InRelease [137 kB]",
+      "Get:3 https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute-security InRelease [137 kB]"
+    ],
+    "sbuild_config": {
+      "file": "/home/claude/work/b/unity-distro-1202-001/build/sbuild-config.pl",
+      "sha256": "9f65e2d27494d46cd3dc99a5eef7ded8d7efddcfd3af328718bb260b6befbe43"
+    }
+  }
+}
