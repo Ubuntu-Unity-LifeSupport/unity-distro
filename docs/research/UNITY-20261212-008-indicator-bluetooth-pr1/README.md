@@ -58,8 +58,6 @@ The contributor's claims, not yet checked by us:
    the same measurements on the fixed build; checks that paired, trusted and connected devices still appear and
    update; Verifier; gate; publication.
 
-Replies to the contributor go through May; findings for him are collected under "Facts for the contributor".
-
 ## Results (2026-12-12, target2)
 
 Setup (logs/01): Clean-2 plus the live archive (cinnamon-session +unity11, unity +unity17, the published
@@ -127,15 +125,3 @@ native build was discarded and not tested.
 Residual items, on the board:
 - UNITY-20261212-010: per-device actions are never removed and ids are not reused (pair/unpair cycles, BlueZ restarts).
 - UNITY-20261212-011: the Connection switch stays on after a failed connect_(); connect_() is synchronous.
-
-## Facts for the contributor (for May; not posted)
-
-- The PR was taken as is: commits e36f07b and 89585ed, with his authorship. Our follow-up commit 0349094 changes only
-  debian/changelog: a "[ Aleksandr Gusarov ]" credit, the listing change as its own bullet with (LP: #1557331), and our
-  uploader trailer in UTC.
-- Our review found no defect in the code. Change 3 also stops an action leak: every scan device used to leave an
-  exported action.
-- With a mock BlueZ we measured 63 466 org.gtk.Menus.Changed from 3 600 PropertiesChanged in 120 s before the change,
-  and 0 after. We did not reproduce the gigabyte growth of unity-panel-service in our VM.
-- Two older issues found on the way are on our board: per-device actions never removed, and a stale Connection switch
-  after a failed connect.
