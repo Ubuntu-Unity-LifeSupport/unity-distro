@@ -1,0 +1,78 @@
+Sat Dec 12 10:06:17 UTC 2026
+Reading package lists...
+  Installed: 15.04.0+23.04.20230220-0ubuntu13+unity2
+  Candidate: 15.04.0+23.04.20230220-0ubuntu13+unity3
+Processing triggers for man-db (2.13.1-1build1) ...
+libunity-control-center1 15.04.0+23.04.20230220-0ubuntu13+unity3
+unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity3
+166215d8d5299efb73dd857f1714093af20069578be8e0648346154e8ba6cc9f  /var/cache/apt/archives/libunity-control-center1_15.04.0+23.04.20230220-0ubuntu13+unity3_amd64.deb
+9e776e6f4438f6f407eaa06efea368f080401a9936608d825c30746e502a5ad0  /var/cache/apt/archives/unity-control-center_15.04.0+23.04.20230220-0ubuntu13+unity3_amd64.deb
+Reading state information...
+Active=yes LockedHint=no 
+seat0 session: Active=yes LockedHint=no  vt=tty7
+Sat Dec 12 10:06:56 UTC 2026
+libunity-control-center1 15.04.0+23.04.20230220-0ubuntu13+unity3
+pulseaudio 1:17.0+dfsg1-2ubuntu4
+unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity3
+Server Name: pulseaudio
+Server Version: 17.0
+Default Sink: alsa_output.pci-0000_00_05.0.analog-stereo
+Default Source: alsa_input.pci-0000_00_05.0.analog-stereo
+== sinks and ports
+Sink #24
+	Name: alsa_output.pci-0000_00_05.0.analog-stereo
+		analog-output;output-amplifier-on: Аналоговый выход / Усилитель (type: Analog, priority: 9910, availability unknown)
+		analog-output;output-amplifier-off: Аналоговый выход / Нет усилителя (type: Analog, priority: 9900, availability unknown)
+	Active Port: analog-output;output-amplifier-off
+G_DEBUG=unset
+Running as unit: ucc-sound-test.service; invocation ID: 1c2e67d379674867b8b9022a23f9b424
+panel pid 7146
+-- set-sink-port analog-output;output-amplifier-on
+   panel: ActiveState=active SubState=running MainPID=7146 
+-- set-sink-port analog-output;output-amplifier-off
+   panel: ActiveState=active SubState=running MainPID=7146 
+-- volume 60%
+   panel: ActiveState=active SubState=running MainPID=7146 
+-- volume 75%
+   panel: ActiveState=active SubState=running MainPID=7146 
+-- load null-sink (34)
+   panel: ActiveState=active SubState=running MainPID=7146 
+-- default -> null sink
+   panel: ActiveState=active SubState=running MainPID=7146 
+-- default -> alsa_output.pci-0000_00_05.0.analog-stereo
+   panel: ActiveState=active SubState=running MainPID=7146 
+-- load remap-sink (cardless, 35)
+   panel: ActiveState=active SubState=running MainPID=7146 
+-- unload remap-sink
+   panel: ActiveState=active SubState=running MainPID=7146 
+-- unload null-sink
+   panel: ActiveState=active SubState=running MainPID=7146 
+-- set-source-port analog-input-mic;input-microphone-1
+   panel: ActiveState=active SubState=running MainPID=7146 
+-- set-source-port analog-input-mic;input-microphone-2
+   panel: ActiveState=active SubState=running MainPID=7146 
+-- set-source-port analog-input-linein
+   panel: ActiveState=active SubState=running MainPID=7146 
+-- set-source-port analog-input-aux
+   panel: ActiveState=active SubState=running MainPID=7146 
+-- set-source-port analog-input-video
+   panel: ActiveState=active SubState=running MainPID=7146 
+-- card profile output:analog-stereo+input:analog-stereo
+   panel: ActiveState=active SubState=running MainPID=7146 
+-- card profile output:analog-surround-21+input:analog-stereo
+   panel: ActiveState=active SubState=running MainPID=7146 
+-- card profile output:analog-stereo+input:analog-stereo
+   panel: ActiveState=active SubState=running MainPID=7146 
+-- pulseaudio restarted
+   panel: ActiveState=active SubState=running MainPID=7146 
+-- after restart settle
+   panel: ActiveState=active SubState=running MainPID=7146 
+== result
+ActiveState=active SubState=running Result=success ExecMainStatus=0 
+== panel log (CRITICAL/WARNING/ERROR)
+      1 Unable to find stream for bar '(null)'
+      1 active_input_update - couldn't find a stream from the supposed active input
+      1 active_output_update - couldn't find a stream from the supposed active output
+      1 g_object_set_data: assertion 'G_IS_OBJECT (object)' failed
+      1 pa_stream_disconnect failed, res = -15
+== apport/coredump

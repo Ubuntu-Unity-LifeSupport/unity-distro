@@ -1,0 +1,15 @@
+UNITY-20261212-009: live check of unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity3 after publication
+(2026-12-12T10:05:53Z, snapshot unity-resolute-20261212-009; the signer console stopped once on the two new dbgsym
+names and May approved proposal d063fa7fa9f71ca3).
+
+Served files (http://192.168.56.10:8080/pool/main/u/unity-control-center/) equal the gated build by sha256:
+unity-control-center and libunity-control-center1 debs. Our publication carries binaries only (amd64; no source
+files in the public pool for any package), so the .dsc is not served.
+Packages lists unity-control-center +unity1, +unity2, +unity3.
+
+target-desktop (record: target-verification-run.txt): apt-get update; apt's candidate +unity3 over the installed +unity2;
+upgrade from the live repository; the downloaded debs have the build's sha256 (166215d8..., 9e776e6f...); apt-get check
+and dpkg --audit clean. Sound panel opened from the upgraded package and driven through ports, volume, null and remap
+sinks, default-sink moves, source ports, profiles that keep the input and a PulseAudio restart: panel running at the
+end, no crash file; log as in pulseaudio/pa-panel-unity3-duplex.txt (no gvc_mixer_card_get_index CRITICAL; one
+g_object_set_data CRITICAL from the dangling level-bar stream, UNITY-20261212-014).

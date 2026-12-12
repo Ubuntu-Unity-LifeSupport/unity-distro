@@ -5,21 +5,26 @@ Build directory: `~/work/a`
 
 ## Now (2026-12-12)
 
-**UNITY-20261017-001** (one launcher for autostart entries), BLOCKED: waiting for B's cinnamon-session +unity10
-(UNITY-20261201-007) to be live; C says when. Branch `a/UNITY-20261017-001`, worktree `~/work/a/unity-distro-1017-001`.
+**UNITY-20261017-001 DONE** (one launcher for autostart entries): three publications live and merged -
+unity-settings-daemon +unity18 (01:50:31Z), cinnamon-session +unity11 (UNITY-20261212-004, 05:39:01Z), unity-session
++unity3 (UNITY-20261212-005, 07:09:35Z); main 3ff8dc0. Residual UNITY-20261212-012; gaps UNITY-20261202-004/-005.
+`/srv/build/A-1017-001` removed.
 
-- Publication 1 of 3 done: unity-settings-daemon +unity18 live 2026-12-12 01:50:31Z, merged (main e37d9fa).
-  UNITY-20261202-006 DONE with it.
-- Next: cinnamon-session +unity11 on B's published +unity10 (record S0 again with +unity10 first), states S2/S3, gate.
-- Then unity-session +unity3 (`d908ae1`, built 2026-12-10, `build-unity-session/` uncommitted in the worktree): S4,
-  restart and session-end checks on the gated debs, gate. Then DONE and pause.
-- Chroot 20261210T000000Z usable for gates until 2026-12-17. Merge origin/main before each gate.
+**UNITY-20261212-009** (sanchox's unity-control-center PR #1, Sound panel and PipeWire port changes), REVIEW, on hold
+until C starts the gate (May needed at the signer console: first source upload of u-c-c, new dbgsym names).
+Worktree `~/work/a/unity-distro-1212-009`, meta branch `a/UNITY-20261212-009` (77f4dd3), package branch
+`a/UNITY-20261212-009` at 3d86c16 (his 624fa5d, e6c0a5b unchanged; ours 06687df, 3d86c16). Design Challenger APPROVE,
+Verifier PASS (round 2). Build in the card's `build/` (deb/tar.gz git-ignored, kept in the worktree).
+Next: merge main; aptly db backup, repo add, snapshot from the then-live base, version safety, peer notice to B; gate as
+the last commit; READY_TO_PUBLISH. Not before 2026-12-13 UTC; chroot 20261210 usable until 2026-12-17. Before the
+unity/resolute fast-forward tell C (GitHub closes PR #1). Then pause (May, via C).
+Private notes: `~/work/a/drafts-1212-009`. Scratch `/srv/build/A-1212-009` (Ubuntu source copy, build script).
 
 ## State of `target`
 
-2026-12-12: live stack with unity-settings-daemon +unity18 (from the repository), cinnamon-session +unity9,
-light-locker +unity6, unity +unity16, unity-session +unity2, kernel 7.0.0-48; running. No debug drop-in. `~/.dirty`
-present. Restored from `Published-stack-2026-10-08` on 2026-12-10.
+2026-12-12 07:20Z: live stack from the repository: unity-settings-daemon +unity18, cinnamon-session +unity11,
+unity-session +unity3, unity +unity17, light-locker +unity6, kernel 7.0.0-48; running. No debug drop-in; test files
+removed (capture scripts stay in `~`). `~/.dirty` present. Restored from `Published-stack-2026-10-08` on 2026-12-10.
 Earlier states below are history:
 
 2026-10-08 03:15Z: published stack from our repository, including u-s-d
