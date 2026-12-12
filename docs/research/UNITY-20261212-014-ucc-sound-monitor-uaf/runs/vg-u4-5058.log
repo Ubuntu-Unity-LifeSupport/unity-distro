@@ -1,0 +1,36 @@
+==5058== Memcheck, a memory error detector
+==5058== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==5058== Using Valgrind-3.26.0 and LibVEX; rerun with -h for copyright info
+==5058== Command: /usr/bin/unity-control-center sound
+==5058== Parent PID: 1202
+==5058== 
+--5058-- WARNING: unhandled amd64-linux syscall: 317
+--5058-- You may be able to write your own handler.
+--5058-- Read the file README_MISSING_SYSCALL_OR_IOCTL.
+--5058-- Nevertheless we consider this a bug.  Please report
+--5058-- it at http://valgrind.org/support/bug_reports.html.
+==5058== 
+==5058== Process terminating with default action of signal 15 (SIGTERM)
+==5058==    at 0x57448E2: __syscall_cancel_arch (syscall_cancel.S:56)
+==5058==    by 0x573847B: __internal_syscall_cancel (cancellation.c:49)
+==5058==    by 0x573847B: __syscall_cancel (cancellation.c:75)
+==5058==    by 0x57C0275: ppoll (ppoll.c:42)
+==5058==    by 0x55A2370: ??? (in /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8800.0)
+==5058==    by 0x55A2442: g_main_context_iteration (in /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8800.0)
+==5058==    by 0x53EAACC: g_application_run (in /usr/lib/x86_64-linux-gnu/libgio-2.0.so.0.8800.0)
+==5058==    by 0x40082A9: main (control-center.c:316)
+==5058== 
+==5058== HEAP SUMMARY:
+==5058==     in use at exit: 8,746,303 bytes in 105,541 blocks
+==5058==   total heap usage: 906,326 allocs, 800,785 frees, 73,827,187 bytes allocated
+==5058== 
+==5058== LEAK SUMMARY:
+==5058==    definitely lost: 157,144 bytes in 598 blocks
+==5058==    indirectly lost: 429,738 bytes in 9,207 blocks
+==5058==      possibly lost: 135,911 bytes in 1,664 blocks
+==5058==    still reachable: 7,447,974 bytes in 89,660 blocks
+==5058==         suppressed: 128 bytes in 1 blocks
+==5058== Rerun with --leak-check=full to see details of leaked memory
+==5058== 
+==5058== For lists of detected and suppressed errors, rerun with: -s
+==5058== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
