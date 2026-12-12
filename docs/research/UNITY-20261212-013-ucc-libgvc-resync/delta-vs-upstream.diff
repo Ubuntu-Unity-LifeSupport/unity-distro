@@ -1,0 +1,113 @@
+--- libgnome-volume-control-0a4eda0/gvc-mixer-control.c
++++ unity-control-center-unity5/panels/sound/gvc-mixer-control.c
+@@ -918,14 +918,16 @@
+         input = gvc_mixer_control_lookup_device_from_stream (control,
+                                                              GVC_MIXER_STREAM (object));
+ 
+-        g_debug ("on_default_source_port_notify - moved to port '%s' which SHOULD ?? correspond to output '%s'",
+-                 port,
+-                 gvc_mixer_ui_device_get_description (input));
+-
+-        g_signal_emit (G_OBJECT (control),
+-                       signals[ACTIVE_INPUT_UPDATE],
+-                       0,
+-                       gvc_mixer_ui_device_get_id (input));
++        if (input != NULL) {
++                g_debug ("on_default_source_port_notify - moved to port '%s' which SHOULD ?? correspond to output '%s'",
++                         port,
++                         gvc_mixer_ui_device_get_description (input));
++
++                g_signal_emit (G_OBJECT (control),
++                               signals[ACTIVE_INPUT_UPDATE],
++                               0,
++                               gvc_mixer_ui_device_get_id (input));
++        }
+ 
+         g_free (port);
+ }
+@@ -1065,10 +1067,11 @@
+ 
+                 g_debug ("active_sink change");
+ 
+-                g_signal_emit (G_OBJECT (control),
+-                               signals[ACTIVE_OUTPUT_UPDATE],
+-                               0,
+-                               gvc_mixer_ui_device_get_id (output));
++                if (output != NULL)
++                        g_signal_emit (G_OBJECT (control),
++                                       signals[ACTIVE_OUTPUT_UPDATE],
++                                       0,
++                                       gvc_mixer_ui_device_get_id (output));
+         }
+ }
+ 
+diff --git a/panels/sound/Makefile.am b/panels/sound/Makefile.am
+index ed758a1..b4d3ca1 100644
+--- a/panels/sound/Makefile.am
++++ b/panels/sound/Makefile.am
+@@ -18,7 +18,41 @@ AM_CPPFLAGS =					\
+ 	-DICON_DATA_DIR="\"$(pkgdatadir)/icons\"" \
+ 	$(NULL)
+ 
++gvc_enum_headers =				\
++	gvc-channel-map.h			\
++	gvc-mixer-card.h			\
++	gvc-mixer-control.h			\
++	gvc-mixer-event-role.h			\
++	gvc-mixer-sink.h			\
++	gvc-mixer-sink-input.h			\
++	gvc-mixer-source.h			\
++	gvc-mixer-source-output.h		\
++	gvc-mixer-stream.h			\
++	gvc-mixer-ui-device.h			\
++	$(NULL)
++
++gvc-enum-types.h: $(gvc_enum_headers) Makefile
++	$(AM_V_GEN) (cd $(srcdir) && $(GLIB_MKENUMS) \
++		--fhead "#pragma once\n\n#include <glib-object.h>\n\nG_BEGIN_DECLS\n" \
++		--fprod "\n/* enumerations from \"@basename@\" */\n" \
++		--vhead "GType @enum_name@_get_type (void) G_GNUC_CONST;\n#define @ENUMPREFIX@_TYPE_@ENUMSHORT@ (@enum_name@_get_type ())\n" \
++		--ftail "G_END_DECLS\n" \
++		$(gvc_enum_headers)) > $@
++
++gvc-enum-types.c: $(gvc_enum_headers) Makefile gvc-enum-types.h
++	$(AM_V_GEN) (cd $(srcdir) && $(GLIB_MKENUMS) \
++		--fhead "#include \"gvc-enum-types.h\"\n\n#define C_ENUM(v) ((gint) v)\n#define C_FLAGS(v) ((guint) v)\n" \
++		--fprod "\n/* enumerations from \"@basename@\" */\n#include \"@basename@\"\n" \
++		--vhead "GType\n@enum_name@_get_type (void)\n{\n  static gsize gtype_id = 0;\n  static const G@Type@Value values[] = {" \
++		--vprod "    { C_@TYPE@ (@VALUENAME@), \"@VALUENAME@\", \"@valuenick@\" }," \
++		--vtail "    { 0, NULL, NULL }\n  };\n  if (g_once_init_enter (&gtype_id)) {\n    GType new_type = g_@type@_register_static (g_intern_static_string (\"@EnumName@\"), values);\n    g_once_init_leave (&gtype_id, new_type);\n  }\n  return (GType) gtype_id;\n}\n" \
++		$(gvc_enum_headers)) > $@
++
+ noinst_LTLIBRARIES = libgnomevolumecontrol.la
++nodist_libgnomevolumecontrol_la_SOURCES =	\
++	gvc-enum-types.h			\
++	gvc-enum-types.c			\
++	$(NULL)
+ libgnomevolumecontrol_la_SOURCES =		\
+ 	gvc-mixer-card.h			\
+ 	gvc-mixer-card.c			\
+@@ -80,6 +114,8 @@ libsound_la_SOURCES =				\
+ 	$(NULL)
+ 
+ BUILT_SOURCES =				\
++	gvc-enum-types.h			\
++	gvc-enum-types.c			\
+ 	$(NULL)
+ 
+ CLEANFILES =				\
+diff --git a/panels/sound/gvc-channel-bar.c b/panels/sound/gvc-channel-bar.c
+index 545773c..e5e009b 100644
+--- a/panels/sound/gvc-channel-bar.c
++++ b/panels/sound/gvc-channel-bar.c
+@@ -35,8 +35,8 @@
+ #include "gvc-mixer-control.h"
+ 
+ #define SCALE_SIZE 128
+-#define ADJUSTMENT_MAX_NORMAL gvc_mixer_control_get_vol_max_norm(NULL)
+-#define ADJUSTMENT_MAX_AMPLIFIED gvc_mixer_control_get_vol_max_amplified(NULL)
++#define ADJUSTMENT_MAX_NORMAL ((gdouble) PA_VOLUME_NORM)
++#define ADJUSTMENT_MAX_AMPLIFIED ((gdouble) PA_VOLUME_UI_MAX)
+ #define ADJUSTMENT_MAX (bar->priv->is_amplified ? ADJUSTMENT_MAX_AMPLIFIED : ADJUSTMENT_MAX_NORMAL)
+ #define SCROLLSTEP (ADJUSTMENT_MAX / 100.0 * 5.0)
+ 

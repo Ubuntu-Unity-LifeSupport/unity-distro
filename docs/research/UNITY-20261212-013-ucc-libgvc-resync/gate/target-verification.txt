@@ -1,0 +1,12 @@
+UNITY-20261212-013: live check of unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity5 after publication
+(2026-12-12T21:03:17Z, snapshot unity-resolute-20261212-013; the signer stopped on the daily limit of automatic
+approvals and May approved proposal 34ff020ea02a0a63).
+
+Served debs (http://192.168.56.10:8080/pool/main/u/unity-control-center/) equal the gated build by sha256:
+unity-control-center 5f9c0a72..., libunity-control-center1 0602d404... (binaries only are published).
+
+target-desktop from a clean published state (unity +unity18 from the repository, fresh session, light-locker running,
+NTP synchronised): apt-get update; apt's candidate +unity5 over the installed live +unity4; upgrade from the live
+repository; the downloaded debs have the build's sha256; apt-get check clean, dpkg --audit empty. The UNITY-20261212-014
+reproduction sequence (repro.sh, session unlocked): no crash, panel running 20 s after the last step
+(target-verification-run.txt). Idle delay back to 300 s afterwards.
