@@ -276,3 +276,17 @@ corrections and the new measurements, second round **PASS**, REVIEWED.
   this build added (`snapshot-diff.txt`).
 - Version safety: SAFE (`version-safety.json`).
 - Peer notice: B's ACK (`peer-ack.txt`).
+
+### Published
+
+unity-session +unity3 published 2026-12-12 07:09:35Z (snapshot `unity-resolute-20261212-005`). Served deb equals the
+build; downgrade to +unity2, upgrade from the live repository and a cold boot on target: as S4
+(`gate-us-005/target-verification.txt`, `target/S4-live-us3.txt`). With this, all three publications of
+UNITY-20261017-001 are live: unity-settings-daemon +unity18, cinnamon-session +unity11, unity-session +unity3.
+
+Residual items:
+- UNITY-20261212-012: after a logout and a new login without a reboot, `app-pulseaudio@autostart.service` fails (the
+  user manager keeps the old session's `SESSION_MANAGER`); also on unity-session +unity2, so not from this change.
+- Known gaps named at the gate: UNITY-20261202-004 (AutostartCondition lost for entries systemd launches) and
+  UNITY-20261202-005 (`X-GNOME-Autostart-enabled=false` and `X-GNOME-Autostart-Delay` ignored by the generator); with
+  one launcher they concern every autostart entry systemd launches.
