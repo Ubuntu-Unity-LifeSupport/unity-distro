@@ -3,9 +3,11 @@
 ```yaml
 task: UNITY-20261017-007
 title: unity-gtk4-menu gives no stand-ins to actions of groups inserted with gtk_widget_insert_action_group
-package: unity-gtk4-menu (0.13 live; 0.14 in design)
+package: unity-gtk4-menu (0.14 live; 0.15 at the gate under UNITY-20261017-009)
 target_series: resolute
-status: BACKLOG, unassigned. Facts from UNITY-20261013-028 only; nothing measured for this task yet
+status: claimed by B; existing-component/existing-fix check 2026-12-12 (existing-component-2026-12-12.md): NOT_FIXED in
+  GTK up to 4.25.1; the measured code exists only in upstream GTK-NoCSD main (opt-in) and our nocsd-gaps split; next a
+  0.15 survey of the applications whose primary menus name inserted groups, then a design
 ```
 
 ## Facts so far (agent B, 2026-10-17, from UNITY-20261013-028)
