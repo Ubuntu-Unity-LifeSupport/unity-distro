@@ -11,7 +11,7 @@ title: cinnamon-session/unity - a late client answer re-opens Unity's end-sessio
   pending_action_ survives a cancel of a Unity-initiated request
 packages: cinnamon-session 6.4.2-1+unity9 (live), unity 7.7.1+26.04.20260306-0ubuntu3+unity15 (live)
 target_series: resolute
-status: reproduced in the foreground (logs/02); existing fix NOT_FIXED (upstream-sweep.md); DESIGN round 1 REVISE (dc-round1.md), round 2 REVISE (dc-round2.md), round 3 APPROVE with conditions (dc-round3.md); both halves implemented, +unity17 unit tests done (unit-tests/); release rebuilds, the combined target2 test and the Verifier are open
+status: PUBLISHED (cinnamon-session +unity10 under UNITY-20261201-007, unity +unity17 under UNITY-20261201-006, 2026-12-12); reproduced in the foreground (logs/02); existing fix NOT_FIXED (upstream-sweep.md); DESIGN round 1 REVISE (dc-round1.md), round 2 REVISE (dc-round2.md), round 3 APPROVE with conditions (dc-round3.md); both halves implemented, +unity17 unit tests done (unit-tests/); release rebuilds, the combined target2 test and the Verifier are open
 ```
 
 ## Code reading
@@ -348,3 +348,27 @@ unity +unity17 for its publication under UNITY-20261201-006 was rebuilt from e23
   final head; release rebuilds once C says the snapshot cache is ready (cinnamon-session fad7453, then unity); the
   combined target2 test; Verifier on the target evidence; two gates.
 - target2: Clean-2 plus the live stack (cinnamon-session +unity9, unity +unity16), `~/.dirty` set, powered off.
+
+## Publication (2026-12-12)
+
+Both publications came from branch b/UNITY-20261201-007. Each had its own slot and was approved by C.
+
+| | cinnamon-session 6.4.2-1+unity10 | unity 7.7.1+26.04.20260306-0ubuntu3+unity17 |
+|---|---|---|
+| task | UNITY-20261201-007 | UNITY-20261201-006 |
+| source | fad7453 | e23e3905 |
+| build | build-csm10/ | build-unity17-006/ (byte-identical to the tested build-unity17/) |
+| db backup | ~/backups/UNITY-20261201-007-20261212T035529Z | ~/backups/UNITY-20261201-006-20261212T050817Z |
+| snapshot | unity-resolute-20261201-007 (diff against 20261017-001: the four +unity10 records) | unity-resolute-20261201-006 (diff against 20261201-007: the eleven +unity17 records) |
+| gate | gate-csm/release-gate.json, commit 6ee1661 | gate-unity/release-gate.json, commit 50789da |
+| approval gaps | UNITY-20261212-003 | UNITY-20261212-003, -001, -002, -006, -007 |
+| published | 2026-12-12T04:45:41Z | 2026-12-12T05:12:16Z |
+| live check on target2 | gate-csm/target-verification.txt: PASS | gate-unity/target-verification.txt: PASS |
+| default branch | cinnamon-session unity/resolute 2e3bd31 -> fad7453 | unity unity/resolute 62adc60a -> e23e3905 |
+
+Live checks:
+- Each ran from Clean-2 through apt full-upgrade from the live repository, with no helper or configuration of ours.
+- Installed equals the candidate, dpkg -V is clean, and the downloaded debs equal the gated sha256.
+- After a natural boot the new binaries run, and the menu's Log Out ends the session with one Enter.
+
+target2 was restored to Clean-2 afterwards and checked from inside (logs/57).

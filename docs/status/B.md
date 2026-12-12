@@ -3,31 +3,25 @@
 Test desktop: `target2` (192.168.56.30, VM `target-desktop-2`, snapshot `Clean-2`)
 Build directory: `~/work/b`
 
-## Paused 2026-12-10 18:20Z: UNITY-20261201-007 with UNITY-20261201-006
+## 2026-12-12: UNITY-20261201-007 and UNITY-20261201-006 published; merge request to C, then pause
 
-Do not resume until C writes. Scope: finish this task, then pause again. No further improvements; those go to C as
-backlog candidates.
+May's order: finish -007/-006, then pause and start nothing new.
 
-- **Heads:** meta-repo branch b/UNITY-20261201-007 (worktree ~/work/b/unity-distro-1201-007). Package branches of the same
-  name in its packages/: cinnamon-session fad7453 (final), unity f4a51334 (one change still to come).
-- **Patch, partly tested, not committed:** ~/work/b/1201-007-unity-delta/ (code.patch, tests.patch, README.txt), on
-  unity f4a51334. C agreed to its form.
-- **Unit-test trees:** f4a51334 has results (62 pass, 2 fail as expected). The proposed head and 62adc60a do not. Trees
-  are ready in /srv/build/B-1201-007-utest; run run-utest3.sh with `for v in u17 base`. These test-only builds use
-  archive.ubuntu.com and may run at any time after the resume.
-- **Remaining, in order:**
-  1. The two test runs. Record the results by name in the card and explain each new test that fails on 62adc60a.
-  2. Commit the change, the tests and a changelog sentence to unity.
-  3. Verifier on that head. Its brief must name what the DC has not seen as code: the single IsSessionManager call, the
-     non-interactive test and the Close-with-nothing-pending test. It also checks the four-case call table in the card,
-     including a failed or timed-out call.
-  4. After C's "cache ready": release rebuilds, cinnamon-session first, then unity with the three libnux +unity3 debs.
-     /srv/build/B-1201-007/rebuild.sh does both. Check that the chroot is still at most 7 days old (20261210T000000Z).
-  5. The combined target2 run (r7.sh: install17 and the steps in the card), then the Verifier on that evidence.
-  6. Two gates, C's approve-publication for each, publish cinnamon-session first, live checks, default branches, PATCHES,
-     merge request, DONE, one line to C.
-- **target2:** powered off. Clean-2 plus the live stack, `~/.dirty` set, r7.sh and the clients in ~/p1.
-- **Nothing of mine runs.** /srv/build/sbuild has none of my directories.
+- **Published:**
+  - cinnamon-session 6.4.2-1+unity10 under UNITY-20261201-007 (2026-12-12T04:45:41Z, snapshot
+    unity-resolute-20261201-007);
+  - unity 7.7.1+26.04.20260306-0ubuntu3+unity17 under UNITY-20261201-006 (05:12:16Z, snapshot
+    unity-resolute-20261201-006).
+  - Both are live-checked on target2 and PUBLISHED on the board.
+- **Default branches** fast-forwarded: cinnamon-session unity/resolute -> fad7453, unity unity/resolute -> e23e3905.
+- **Card:** docs/research/UNITY-20261201-007-repeated-open-autoconfirm/README.md, section "Publication".
+- **Residual tasks**, on the board, not mine: UNITY-20261212-001, -002, -003, -006, -007.
+- **Open:**
+  - C's merge of b/UNITY-20261201-007 into main;
+  - then DONE for both tasks;
+  - then removing my /srv/build/B-1201-007* directories.
+- **target2:** Clean-2, checked from inside (card logs/57), running and idle.
+- **Nothing of mine runs**; /srv/build/sbuild holds no directory of mine.
 
 ## Handoff, 2026-09-29 ~01:20Z (session fa14e5f5 ends; May starts new sessions)
 
