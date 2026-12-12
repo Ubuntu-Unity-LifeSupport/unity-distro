@@ -12,14 +12,16 @@ You do not remember previous sessions. This repository is your memory.
 1. Run `ListAgents` and `scripts/agent_registry.py list`; register your
    explicitly assigned role with `scripts/agent_registry.py register`, then
    read the private `~/coordinator/TASKS.md` board and the last 20 lines of
-   `~/AGENTS-LOG.md`. If you are A or B, read only your own
-   `docs/status/A.md` or `docs/status/B.md`; if you are C, read
+   `~/AGENTS-LOG.md`. If you are A or B, resume from your task's board row,
+   evidence and card (your own `docs/status/A.md` or `docs/status/B.md` is
+   optional); if you are C, read
    `~/coordinator/PENDING-MAY.md` and your coordinator inbox. `docs/STATUS.md`
    is a dated summary, not a live task board.
 2. Do not start package work without an assigned task ID and owner entry on
    the board. Follow the evidence gates in `docs/ENGINEERING-PROCESS.md`.
    Replies, external comments, and questions for May go through the coordinator.
-3. A/B update only their own status file; C updates private coordinator notes
+3. A/B update only their own task records (and their own status file, if
+   they keep one); C updates private coordinator notes
    and assignment fields on the task board. Append activity to `AGENTS-LOG.md`,
    record decisions and patches in their project records, then commit and push
    repository changes. A task is not complete until its terminal state and
@@ -34,7 +36,9 @@ You do not remember previous sessions. This repository is your memory.
    server.
 
 If a session is interrupted, the private task board gives the current owner
-and state; the agent status file gives its assigned machine/workspace state.
+and state, and the task's evidence and card give the resume point. What a
+paused agent left on its machine is in its stop report, in the coordinator's
+log.
 
 ## Conventions
 
@@ -122,7 +126,8 @@ resume.
 
 - You are on `builder` (192.168.56.10, user `claude`, passwordless sudo).
 - There are **two** test desktops, one per agent. Agent A uses `ssh target`
-  (192.168.56.20, VM `target-desktop`, clean snapshot `Clean-updated-2026-09-23`).
+  (192.168.56.20, VM `target-desktop`, clean snapshot `Clean-updated-2026-09-23`;
+  published-stack snapshot `Published-stack-2026-10-08`).
   Agent B uses `ssh target2` (192.168.56.30, VM `target-desktop-2`, clean
   snapshot `Clean-2`). Both are user `mike` with passwordless sudo. Use only the
   one that is yours - see `docs/TWO-AGENTS.md`.

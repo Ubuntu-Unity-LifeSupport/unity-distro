@@ -1104,12 +1104,15 @@ architecturally misplaced patch is not taught as the preferred solution.
 - **Knowledge:** `docs/research/`, `docs/DECISIONS.md`, `docs/PATCHES.md`, and
   canonical examples in the repository.
 - **Agent identity:** `~/coordinator/AGENT-REGISTRY.json` contains current A/B/C
-  identities; `~/AGENTS-HISTORY.md` is append-only. The legacy `~/AGENTS.md` is
-  retained as historical data, never consulted as the live registry.
-- **Session state:** `docs/status/A.md` and `docs/status/B.md` record each
-  assigned desktop and work-in-progress details. They do not assign tasks.
-- **Project summary:** `docs/STATUS.md` is dated and maintained by the
-  coordinator; it is not the live task board.
+  identities; `~/AGENTS-HISTORY.md` is append-only and holds the old lines of
+  the legacy `~/AGENTS.md`, which is now only a pointer to the registry and is
+  never consulted as the live registry.
+- **Session state:** a task resumes from its board row (`resume_state` when
+  `BLOCKED`), its evidence and its card. `docs/status/A.md` and
+  `docs/status/B.md` are optional notes of each assigned desktop and
+  work-in-progress details. They do not assign tasks.
+- **Project summary:** `docs/STATUS.md` is a dated historical summary
+  (last updated 2026-09-26); it is not the live task board.
 
 Keep private coordination notes, credentials, and correspondent drafts out of
 the public repository. If a credential was committed, removing it from the
@@ -1121,9 +1124,10 @@ repository owner's history-removal process separately.
 A `PreToolUse` guard is installed for Claude Code's `Bash` and `Monitor`
 tools (both run shell text). The effective handler is the one in the user
 settings file `~/.claude/settings.json`: agent sessions are rooted at
-`/home/claude`, so that file is also their project settings, and the copy in
-this repository's `.claude/settings.json` is a byte-identical record of it
-(UNITY-20260928-012; `scripts/install_command_guard.py --check` verifies
+`/home/claude`, so that file is also their project settings, and this
+repository's `.claude/settings.json` records the same `hooks` and
+`permissions` blocks (UNITY-20260928-012;
+`scripts/install_command_guard.py --check` verifies
 both). The guard is a safety net against accidents, not a security boundary:
 every session runs as one OS user and can edit the settings; the publication
 boundary is the signing key (UNITY-20260929-019). It tokenizes shell

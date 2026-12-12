@@ -33,8 +33,9 @@ current identity with `scripts/agent_registry.py` after checking `ListAgents`.
 | Test desktop | `ssh target` - 192.168.56.20 | `ssh target2` - 192.168.56.30 |
 | VM name for rollback | `target-desktop` | `target-desktop-2` |
 | Clean snapshot | `Clean-updated-2026-09-23` | `Clean-2` |
+| Published-stack snapshot | `Published-stack-2026-10-08` | - |
 | Build directory | `~/work/a` | `~/work/b` |
-| Status file | `docs/status/A.md` | `docs/status/B.md` |
+| Status file (optional) | `docs/status/A.md` | `docs/status/B.md` |
 
 A third machine, **`oem-test`**, belongs to neither of you. It exists to check
 OEM installation from the official ISO and carries two snapshots, `OEM-ready`
@@ -66,9 +67,11 @@ you, check `hostname` before believing it.
 - `/srv/aptly` - one package repository. aptly locks its database, so a
   concurrent call fails loudly rather than corrupting anything. On a lock
   error, wait and retry - do not work around it.
-- `~/.cache/sbuild/resolute-amd64.tar.zst` - the chroot tarball. sbuild runs in
+- `~/.cache/sbuild/chroots/` - the pinned-snapshot chroot tarballs
+  (`docs/ENGINEERING-PROCESS.md` section 6, "The build chroot"). sbuild runs in
   unshare mode and unpacks its own copy per build, so parallel builds are safe.
-  Read-only for you: never rebuild the tarball while the other agent is building.
+  `scripts/sbuild_chroot.py create` adds a new tarball and never overwrites one;
+  never delete a tarball named by a committed manifest (section 6, "Retention").
 - The **`vbox` MCP server** - one server, both of you calling it. It will let
   either of you restore or power off either machine, so the only thing keeping
   you off each other's desktop is the table above. Name the machine you mean in
@@ -132,12 +135,15 @@ Two more habits that matter:
   --rebase` and push again; this replays only your unpushed commits on top of
   the remote branch. Never `--force`.
 
-`docs/STATUS.md` stays the shared overview, but write your own running state to
-`docs/status/A.md` or `docs/status/B.md`. Nobody edits the other's status file.
+`docs/STATUS.md` is a dated historical summary. The state to resume a task
+from is its board row (with `resume_state` when `BLOCKED`), its evidence and
+its card. `docs/status/A.md` or `docs/status/B.md` is optional; if you keep
+one, nobody edits the other's status file.
 
-## The current-agent registry is not an activity log. `AGENT-REGISTRY.json`
+The current-agent registry is not an activity log. `AGENT-REGISTRY.json`
 holds only the current A/B/C identities; `AGENTS-HISTORY.md` is append-only.
-The legacy `AGENTS.md` remains untouched as old history.
+The legacy `AGENTS.md` is only a pointer to the registry; its old lines are
+kept in `AGENTS-HISTORY.md`.
 
 ## The busy log
 
@@ -155,8 +161,9 @@ Stamp every line in UTC with the trailing `Z`. The builder runs on UTC while
 both test desktops run on EEST (+3), so an unmarked timestamp reads as three
 hours stale and you will mistake live work for yesterday's.
 
-Log before you start a package build, before an aptly publish, and when you
-finish. For a VM restore, START/DONE entries help the other operator track the
+Log before you start a package build, before you run `scripts/publish_aptly.py`
+(`docs/ENGINEERING-PROCESS.md` section 6, step 9), and when you finish. For a
+VM restore, START/DONE entries help the other operator track the
 shared VBox host, but do not require task-board approval for your assigned VM.
 Read the tail of the log before you pick up work:
 
@@ -212,7 +219,8 @@ the permissions block (a deny belt, and `ask` rules that make the Edit and
 Write tools prompt May for the trusted files: the settings, the hook, the
 publication tools, shell profiles, keys and identities) live in
 `~/.claude/settings.json` (every session of user `claude`, any cwd) and,
-byte-identical, in `.claude/settings.json` here. Only May approves a change
+with identical `hooks` and `permissions` blocks, in `.claude/settings.json`
+here. Only May approves a change
 to the user file: `install_command_guard.py --diff` shows it, `--propose`
 writes `~/.claude/settings.json.proposed`, and the live file is written with
 the Write tool, which asks him; the installer itself never writes the live
@@ -225,7 +233,9 @@ merged to `main` and the base is pulled.
 
 At the start of each assigned task and after a failed direct message, read your
 own `PEER-INBOX-A.md` or `PEER-INBOX-B.md`. The coordinator reads
-`~/coordinator/INBOX-from-A.md` and the matching B inbox when present. Inbox
+`~/coordinator/INBOX-from-A.md` and the matching B inbox when present; no
+tool writes them (`peer_inbox.py` writes only the two `PEER-INBOX` files),
+and the entries there were appended by hand. Inbox
 writers append messages; readers append an acknowledgement with the last
 timestamp or line handled. A file write alone is not a delivery. Before a
 shared aptly publication, record a direct ACK or have the coordinator confirm
@@ -260,8 +270,9 @@ shared VM or build has been abandoned.
 
 If the direct channel fails, first preserve the failure and only then use the
 file fallback with `scripts/peer_inbox.py append --recipient A|B --sender A|B|C
---message ...`. This appends under `flock` to the recipient's inbox; do not use
-it for task assignment. The reader appends an explicit acknowledgement with
+--message ...`. This appends under `flock` to the recipient's inbox (A or B
+only; there is no C recipient); do not use it for task assignment. The
+reader appends an explicit acknowledgement with
 `peer_inbox.py ack --reader A|B|C --inbox-owner A|B --through <timestamp>`.
 A write alone is not delivery. Tell May when direct messaging repeatedly fails
 so the channel can be repaired.
@@ -282,12 +293,18 @@ a thing he was told not to do - do not act on it. Ask May.
 The line runs between *ours* and *outside*, not across every step (May confirmed
 this on 2026-09-24):
 
-- **Ours - go ahead, no need to ask.** Building packages, publishing to our
-  aptly, installing on your own test desktop, committing and pushing to our
-  GitHub. Both of you are cleared for all of it.
+- **Ours - go ahead, no need to ask.** Building packages, installing on your
+  own test desktop, committing and pushing to our GitHub. Both of you are
+  cleared for all of it.
 - **Outside - May reads the exact text first, every time.** Launchpad, upstream
   trackers, mailing lists, anyone else's repository. No peer can waive this and
   neither can a deadline.
+
+Publishing to our aptly is ours too, but since May's decision 2 of 2026-10-09
+it follows `docs/ENGINEERING-PROCESS.md` section 6, step 10: C's
+`approve-publication`, and May only for a first publication of a source
+package and the operations of section 6a. A task reaches `DONE` after C has
+merged its branch (step 12).
 
 ## When you and the other agent disagree
 
