@@ -108,7 +108,8 @@ package version may not have a revision". Lintian: one error, `malformed-debian-
 and `odd-historical-debian-changelog-version` for +unity2; both come from a native source with a Debian revision, which
 is how Ubuntu ships this package. The other warnings (long file names, gnome-common, appdata location, soname) are not
 from this change. Ubuntu's own 0ubuntu13 source gives the same error and `odd-historical-debian-changelog-version`
-with the same lintian 2.129.0ubuntu2.1 (`build/lintian-ubuntu-0ubuntu13-source.txt`). dpkg-source also warns that there
+(`build/lintian-ubuntu-0ubuntu13-source.txt`, lintian 2.129.0ubuntu2.1 on builder; our build's lintian in the chroot
+was 2.129.0ubuntu2.2). dpkg-source also warns that there
 is no `XSBC-Original-Maintainer` field, as for Ubuntu's `.dsc`.
 
 ## Sound panel under PulseAudio (target-desktop, built debs)
@@ -126,8 +127,7 @@ back to 300 afterwards); the first attempt ran while the session had locked itse
 | profiles that keep the input, then PulseAudio restart (`pa-panel-unity*-duplex.txt`) | survives; 16 of those CRITICALs, 1 `g_object_set_data` CRITICAL | survives; 1 `g_object_set_data` CRITICAL |
 
 Records: `pulseaudio/pa-panel-*.txt`, each with its `G_DEBUG` line, all from the published script. The panel log of a run
-is summed over the whole run (`uniq -c`), so messages are not tied to steps; the three messages logged at the panel's
-start ("Unable to find stream for bar", "couldn't find a stream from the supposed active input/output") appear in every
+is summed over the whole run (`uniq -c`), so messages are not tied to steps; the three messages ("Unable to find stream for bar", "couldn't find a stream from the supposed active input/output") appear in every
 run on both versions. The panel survived the port, volume, null-sink, remap-sink and default-sink steps on both
 versions.
 
