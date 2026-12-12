@@ -1,0 +1,13 @@
+UNITY-20261212-014: unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity4 on target-desktop, 2026-12-12 (card
+section "Tests on target with the built debs").
+
+Debs installed on target (copied from build/, sha256 printed on target before apt install, runs/install-unity4.txt):
+2a30233ce2a46d7bf15eb67658089670c921e233552d1652519028a541c5a1f7  unity-control-center_15.04.0+23.04.20230220-0ubuntu13+unity4_amd64.deb
+814ad21b76fcebac42337e69e40ee7b9de6b224595f9c18d2cb5c416f709b04d  libunity-control-center1_15.04.0+23.04.20230220-0ubuntu13+unity4_amd64.deb
+(plus unity-control-center-dbgsym of the same build, for valgrind; removed afterwards)
+
+Control: the live +unity3 crashes in the default sequence (runs/unity3-default.txt); +unity2 3 of 3 (repro-unity2-b*.txt).
++unity4: default sequence x3, MALLOC_PERTURB_=165 x3, a three-cycle sequence, duplex <-> output-only, the full
+UNITY-20261212-009 sequence without and with G_DEBUG=fatal-criticals, valgrind memcheck: no crash, no CRITICAL,
+0 valgrind errors; the level meter is re-created on each new source. PipeWire not tested.
+After the runs the target went back to the live +unity3 (runs/target-after-cleanup.txt).
