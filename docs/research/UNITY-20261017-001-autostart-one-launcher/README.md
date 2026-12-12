@@ -52,3 +52,13 @@ AT-SPI bus started by systemd, which no +unity17 boot in these records shows.
 Known gap for this publication: UNITY-20261210-001 (the X server IDLETIME race behind UNITY-20261202-006).
 
 Test plan: [`test-plan.md`](test-plan.md). Publication order: unity-settings-daemon, cinnamon-session, unity-session.
+
+## Gate for unity-settings-daemon +unity18 (`gate-usd/`)
+
+- aptly db backup: `/home/claude/backups/UNITY-20261017-001-20261212T014458Z`, list sha256
+  `365d444b7a6587d98bbb53a4a34d918ca68a9e475be0621703c4742a232c1ce8`.
+- Added to `unity-resolute`: the `.dsc` with its tarball, seven `.deb`/`.ddeb`; every pool file equals the manifest's sha256.
+- Snapshot `unity-resolute-20261017-001`; diff against the live `unity-resolute-20261129-003`: only the eight records of
+  this build added (`snapshot-diff.txt`).
+- Version safety: SAFE (`version-safety.json`); every built binary is apt's candidate at its own version.
+- Peer notice: B's ACK (`peer-ack.txt`).
