@@ -1,0 +1,25 @@
+== 20:13:23.992 before
+VT 7 LockedHint yes Active yes IdleHint no unity-locked (true,)
+gnome.GetActive Ошибка: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.ScreenSaver was not provided by any .service files
+gnome.ScreenSaver owner Ошибка: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Could not get PID of name 'org.gnome.ScreenSaver': no such name light-locker 
+  timeout:  600    cycle:  600
+  Monitor is On
+== 20:13:24 trigger: gsettings set org.gnome.desktop.a11y.applications screen-reader-enabled false
+== 20:13:26.802 t+2
+VT 7 LockedHint yes Active yes IdleHint no unity-locked (true,)
+gnome.GetActive (true,)
+gnome.ScreenSaver owner (uint32 50600,) light-locker 
+  timeout:  600    cycle:  600
+  Monitor is On
+== 20:13:29.163 t+5
+VT 7 LockedHint yes Active yes IdleHint no unity-locked (true,)
+gnome.GetActive (true,)
+gnome.ScreenSaver owner (uint32 50600,) light-locker 
+  timeout:  600    cycle:  600
+  Monitor is On
+== 20:13:36.254 t+12
+VT 7 LockedHint yes Active yes IdleHint no unity-locked (true,)
+gnome.GetActive (true,)
+gnome.ScreenSaver owner (uint32 50600,) light-locker 
+  timeout:  600    cycle:  600
+  Monitor is On
