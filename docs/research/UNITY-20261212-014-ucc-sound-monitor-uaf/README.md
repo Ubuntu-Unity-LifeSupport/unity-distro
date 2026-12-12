@@ -99,3 +99,14 @@ the idle lock set back to 300 s (`runs/target-after-cleanup.txt`). PipeWire: not
 runs did not); diff, changelog, build and the red/green records checked out. Card corrected and the target state after
 cleanup recorded; round 2 FAIL on one remaining wording (stack offsets),
 corrected; round 3 **PASS**, REVIEWED.
+
+## Gate (`gate/`)
+
+- aptly db backup: `/home/claude/backups/UNITY-20261212-014-20261212T120141Z`, list sha256
+  `ab50710ac4f6c9e8ec32bdd46629e4e6da17406cb579ee6404e7f9e0c155313b`.
+- Added to `unity-resolute`: the `.dsc` with its tarball, five `.deb` and two `.ddeb`; every pool file equals the
+  manifest's sha256.
+- Snapshot `unity-resolute-20261212-014`; diff against the live `unity-resolute-20261212-009`: only the seven records of
+  this build added (`snapshot-diff.txt`).
+- Version safety: SAFE (`version-safety.json`).
+- Peer notice: B's ACK (`peer-ack.txt`).
