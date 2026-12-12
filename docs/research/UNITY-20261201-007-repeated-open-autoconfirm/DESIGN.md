@@ -305,6 +305,12 @@ checked whether K2 touches GnomeSessionManager.cpp or SessionController.cpp (A s
    - `reboot_requested` opens SHUTDOWN mode, which focuses Shut Down. `shutdown_requested`, and an Open of type 1, open
      **FULL** mode, which focuses the view itself (SessionController.cpp:44-50, SessionView.cpp:262-270). In FULL mode
      **Right, then Enter** reaches Shut Down (the last button, SessionView.cpp:343-354).
+     **Corrected on target, 2026-12-12 (README, "Combined target2 run"; logs/34, logs/35):** both key notes are wrong.
+     - SHUTDOWN mode (the indicator's power-off) opens with Shut Down focused, and Right wraps to Restart, so
+       "Right, Enter" restarts. Enter alone confirms Shut Down.
+     - In FULL mode Right focuses Lock, the first button; Shut Down is four Rights away.
+     - The screenshots before each key are logs/34-T10-dialog-before-keys.png, logs/35-T12-right-focuses-lock.png and
+       logs/35-T12-shutdown-focused.png.
    - **T10:** the indicator's power-off action (`RequestShutdown`) with an XSMP client 3 s late; Right, Enter. One
      confirmation is enough, and the guest powers off (cold cycle).
    - **T11 (replaced):**

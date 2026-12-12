@@ -275,9 +275,28 @@ inactive, it takes no input after the return:
 - A fresh request from the indicator does not bring the keyboard back.
 - Before this task the case was not reachable: the session logged out on return with no click, which is the -007
   defect.
-- Not tested on +unity16 itself.
+- **Pre-existing, shown on +unity16 (logs/41).** The control downgraded only unity to the published +unity16, from our
+  live archive, keeping cinnamon-session +unity10 and unity-settings-daemon +unity18. compiz mapped the +unity16
+  libraries, none of them deleted. The dialog was opened with RequestLogout while switched away, and was just as dead
+  after the return.
+- Tracked as **UNITY-20261212-003** ("unity: end-session dialog opened while the session's VT is inactive takes no
+  keyboard or mouse input after the user returns"). It is a known gap of this task, not a regression.
 
-target2 was off after the run and not yet restored.
+What the user can still do with the dead dialog (`ctl.sh`; logs/40 on +unity17, logs/41 on +unity16, the same in both):
+
+| action | result |
+|---|---|
+| Enter, Escape | nothing; keyboard focus stays on the desktop window |
+| a click on Log Out, on the close button, or outside the dialog | nothing |
+| Super | the Dash opens behind the dialog |
+| a click on a launcher icon | the application opens and gets the focus; the dialog stays drawn on top |
+| Ctrl+Alt+L | the session locks; after unlocking, the dialog is still there and still dead |
+| the indicator's Log Out, then Enter | the session does not end |
+| an external Logout(0) | the session does not end; the session manager is back in RUNNING (IsSessionRunning true), not stuck in a request |
+
+So the rest of the desktop stays usable, but in that session the user cannot end it through the UI.
+
+target2 was restored to Clean-2 afterwards and checked from inside (logs/42).
 
 ## Earlier state, 2026-12-10 (paused; superseded)
 
