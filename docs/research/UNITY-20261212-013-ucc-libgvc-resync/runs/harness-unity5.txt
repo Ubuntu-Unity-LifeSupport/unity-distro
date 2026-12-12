@@ -1,0 +1,97 @@
+apt=0
+субота, 12 грудень UTC 2026 15:30:24 +0000
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+17.0
+2.88.0
+===== final / test-port-switch
+ok 1 /port-switch/bt
+ok 2 /port-switch/bt-late-ports
+ok 3 /port-switch/pci
+ok 4 /port-switch/bt-ports-lost
+ok 5 /port-switch/network
+ok 6 /port-switch/network-and-bt
+ok 7 /port-switch/bt-source
+exit 0
+===== final / dc-tests
+sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:445:x1_portless_card_portless_sink: assertion failed (bound_outputs (control, gvc_mixer_stream_get_id (sink_for_index (control, BT_SINK))) == 1)
+sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:446:x1_portless_card_portless_sink: 'gvc_mixer_control_lookup_device_from_stream (control, sink_for_index (control, BT_SINK))' should not be NUL
+# child process (/dc/x1-portless-card-portless-sink/subprocess [17369]) stderr: "**\nsound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:445:x1_portless_card_portless_sink: assertion failed (bound
+sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:729:run_in_subprocess: child process (/dc/x1-portless-card-portless-sink/subprocess [17369]) failed unexpectedly
+# sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:729:run_in_subprocess: child process (/dc/x1-portless-card-portless-sink/subprocess [17369]) failed unexpectedly
+not ok 1 /dc/x1-portless-card-portless-sink
+sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:630:x1b_portless_card_portless_sink_update: assertion failed (bound_outputs (control, gvc_mixer_stream_get_id (sink_for_index (control, BT_SINK)
+sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:631:x1b_portless_card_portless_sink_update: 'gvc_mixer_control_lookup_device_from_stream (control, sink_for_index (control, BT_SINK))' should no
+# child process (/dc/x1b-portless-card-portless-sink-update/subprocess [17370]) stderr: "**\nsound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:630:x1b_portless_card_portless_sink_update: asserti
+sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:729:run_in_subprocess: child process (/dc/x1b-portless-card-portless-sink-update/subprocess [17370]) failed unexpectedly
+# sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:729:run_in_subprocess: child process (/dc/x1b-portless-card-portless-sink-update/subprocess [17370]) failed unexpectedly
+not ok 2 /dc/x1b-portless-card-portless-sink-update
+sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:478:x2_portless_card_sink_gets_ports: assertion failed (bound_outputs (control, gvc_mixer_stream_get_id (sink_for_index (control, BT_SINK))) >= 
+# child process (/dc/x2-portless-card-sink-gets-ports/subprocess [17371]) stderr: "\n(/home/mike/h013/out-final-dc-tests/t:17371): sound-cc-panel-WARNING **: 17:30:30.287: Sync_devices: Failed to matc
+sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:729:run_in_subprocess: child process (/dc/x2-portless-card-sink-gets-ports/subprocess [17371]) failed unexpectedly
+# sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:729:run_in_subprocess: child process (/dc/x2-portless-card-sink-gets-ports/subprocess [17371]) failed unexpectedly
+not ok 3 /dc/x2-portless-card-sink-gets-ports
+ok 4 /dc/x2r-card-update-brings-port
+ok 5 /dc/x3-source-port-without-ui-device
+ok 6 /dc/x3b-sink-port-without-ui-device
+ok 7 /dc/x4-bt-two-ports
+sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:216:assert_active: 'found == expected' should be TRUE
+sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:217:assert_active: assertion failed (last_active_output == gvc_mixer_ui_device_get_id (expected)): (0 == 2)
+# child process (/dc/x4b-bt-two-ports-second-active/subprocess [17376]) stderr: "**\nsound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:216:assert_active: 'found == expected' should be TRUE\n**\n
+sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:729:run_in_subprocess: child process (/dc/x4b-bt-two-ports-second-active/subprocess [17376]) failed unexpectedly
+# sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:729:run_in_subprocess: child process (/dc/x4b-bt-two-ports-second-active/subprocess [17376]) failed unexpectedly
+not ok 8 /dc/x4b-bt-two-ports-second-active
+sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:216:assert_active: 'found == expected' should be TRUE
+sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:217:assert_active: assertion failed (last_active_output == gvc_mixer_ui_device_get_id (expected)): (0 == 2)
+# child process (/dc/x4c-bt-two-ports-second-active-consistent-profile/subprocess [17377]) stderr: "**\nsound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:216:assert_active: 'found == expected' s
+sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:729:run_in_subprocess: child process (/dc/x4c-bt-two-ports-second-active-consistent-profile/subprocess [17377]) failed unexpectedly
+# sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:729:run_in_subprocess: child process (/dc/x4c-bt-two-ports-second-active-consistent-profile/subprocess [17377]) failed unexpectedly
+not ok 9 /dc/x4c-bt-two-ports-second-active-consistent-profile
+ok 10 /dc/x4d-bt-hfp-sink-one-port
+ok 11 /dc/x5-pa-bt-profile-switch
+ok 12 /dc/x6-pa-wired-and-hdmi
+exit 1
+===== live / test-port-switch
+ok 1 /port-switch/bt
+ok 2 /port-switch/bt-late-ports
+ok 3 /port-switch/pci
+ok 4 /port-switch/bt-ports-lost
+ok 5 /port-switch/network
+ok 6 /port-switch/network-and-bt
+ok 7 /port-switch/bt-source
+exit 0
+===== live / dc-tests
+ok 1 /dc/x1-portless-card-portless-sink
+ok 2 /dc/x1b-portless-card-portless-sink-update
+sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:478:x2_portless_card_sink_gets_ports: assertion failed (bound_outputs (control, gvc_mixer_stream_get_id (sink_for_index (control, BT_SINK))) >= 
+# child process (/dc/x2-portless-card-sink-gets-ports/subprocess [17484]) stderr: "\n(/home/mike/h013/out-live-dc-tests/t:17484): sound-cc-panel-WARNING **: 17:30:35.630: Sync_devices: Failed to match
+sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:729:run_in_subprocess: child process (/dc/x2-portless-card-sink-gets-ports/subprocess [17484]) failed unexpectedly
+# sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:729:run_in_subprocess: child process (/dc/x2-portless-card-sink-gets-ports/subprocess [17484]) failed unexpectedly
+not ok 3 /dc/x2-portless-card-sink-gets-ports
+sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:463:x2r_card_update_brings_port: assertion failed (bound_outputs (control, gvc_mixer_stream_get_id (sink_for_index (control, BT_SINK))) == 1): (
+sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:183:output_for_port: 'found' should not be NULL
+# child process (/dc/x2r-card-update-brings-port/subprocess [17485]) stderr: "\n(/home/mike/h013/out-live-dc-tests/t:17485): sound-cc-panel-WARNING **: 17:30:35.634: Sync_devices: Failed to match stre
+sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:729:run_in_subprocess: child process (/dc/x2r-card-update-brings-port/subprocess [17485]) failed unexpectedly
+# sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:729:run_in_subprocess: child process (/dc/x2r-card-update-brings-port/subprocess [17485]) failed unexpectedly
+not ok 4 /dc/x2r-card-update-brings-port
+ok 5 /dc/x3-source-port-without-ui-device
+ok 6 /dc/x3b-sink-port-without-ui-device
+ok 7 /dc/x4-bt-two-ports
+sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:216:assert_active: 'found == expected' should be TRUE
+sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:217:assert_active: assertion failed (last_active_output == gvc_mixer_ui_device_get_id (expected)): (0 == 2)
+# child process (/dc/x4b-bt-two-ports-second-active/subprocess [17489]) stderr: "**\nsound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:216:assert_active: 'found == expected' should be TRUE\n**\n
+sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:729:run_in_subprocess: child process (/dc/x4b-bt-two-ports-second-active/subprocess [17489]) failed unexpectedly
+# sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:729:run_in_subprocess: child process (/dc/x4b-bt-two-ports-second-active/subprocess [17489]) failed unexpectedly
+not ok 8 /dc/x4b-bt-two-ports-second-active
+sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:216:assert_active: 'found == expected' should be TRUE
+sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:217:assert_active: assertion failed (last_active_output == gvc_mixer_ui_device_get_id (expected)): (0 == 2)
+# child process (/dc/x4c-bt-two-ports-second-active-consistent-profile/subprocess [17490]) stderr: "**\nsound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:216:assert_active: 'found == expected' s
+sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:729:run_in_subprocess: child process (/dc/x4c-bt-two-ports-second-active-consistent-profile/subprocess [17490]) failed unexpectedly
+# sound-cc-panel:ERROR:/home/mike/h013/harness/dc-tests.c:729:run_in_subprocess: child process (/dc/x4c-bt-two-ports-second-active-consistent-profile/subprocess [17490]) failed unexpectedly
+not ok 9 /dc/x4c-bt-two-ports-second-active-consistent-profile
+ok 10 /dc/x4d-bt-hfp-sink-one-port
+ok 11 /dc/x5-pa-bt-profile-switch
+ok 12 /dc/x6-pa-wired-and-hdmi
+exit 1
+purge=0
+0
+6
