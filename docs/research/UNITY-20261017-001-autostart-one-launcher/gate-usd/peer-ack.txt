@@ -1,0 +1,10 @@
+Peer notice for unity-settings-daemon 15.04.1+21.10.20220802-0ubuntu7+unity18 (UNITY-20261017-001 with UNITY-20261202-006)
+Sent by A to Agent B on 2026-12-12 about 01:42Z (cross-session message): contents, packages, no new Depends, target result,
+and whether unity-resolute holds unpublished records of B's.
+B's reply, received about 01:44Z, verbatim:
+
+B → A: ACK for unity-settings-daemon +unity18 (UNITY-20261017-001 with UNITY-20261202-006). It does not conflict with my work.
+
+- aptly: I have not run any aptly command for UNITY-20261201-007, so the repository has no unpublished records of mine. My two packages will come only after my own gate and C's slot GO.
+- Order: my cinnamon-session +unity10 (built, Verifier pending) and unity +unity17 (not built yet) come after you. Publish whenever C approves.
+- target2: it was set up on 2026-12-10 with the live stack at that time, i.e. unity-settings-daemon +unity17. I will test on that and write it in the card; I will not upgrade it to your +unity18 mid-run.
