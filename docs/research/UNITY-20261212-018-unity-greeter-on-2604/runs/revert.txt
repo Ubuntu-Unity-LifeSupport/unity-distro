@@ -1,0 +1,10 @@
+/etc/lightdm/lightdm.conf: OK
+/etc/lightdm/lightdm.conf.d/50-autologin.conf: OK
+-rw-r--r-- 1 root root 6638 Sep 22 16:13 /etc/lightdm/lightdm.conf
+-rw-r--r-- 1 root root   54 Sep 23 01:10 /etc/lightdm/lightdm.conf.d/50-autologin.conf
+G  greeter-session=lightdm-greeter
+E  greeter-wrapper=/usr/lib/lightdm/lightdm-greeter-session
+F  autologin-user=mike
+F  autologin-user-timeout=0
+ProblemType: Crash
+Date: Sat Dec 12 20:11:45 2026
