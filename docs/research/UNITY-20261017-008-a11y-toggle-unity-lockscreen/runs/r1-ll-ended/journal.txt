@@ -1,0 +1,29 @@
+гру 12 20:12:17.227014 mike-virtualbox sshd-session[51879]: Accepted publickey for mike from 192.168.56.10 port 49912 ssh2: ED25519 SHA256:t/1KUIIlQRfSPlqpCqGg/OCEcULSXjiMwUxaO4zp7eU
+гру 12 20:12:17.229384 mike-virtualbox sshd-session[51879]: pam_unix(sshd:session): session opened for user mike(uid=1000) by mike(uid=0)
+гру 12 20:12:17.232948 mike-virtualbox systemd-logind[881]: New session '310' of user 'mike' with class 'user' and type 'tty'.
+гру 12 20:12:17.235938 mike-virtualbox systemd[1]: Started session-310.scope - Session 310 of User mike.
+гру 12 20:12:17.356240 mike-virtualbox sudo[51931]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+гру 12 20:12:17.356341 mike-virtualbox sudo[51931]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/dbus-monitor --system interface=\'org.freedesktop.login1.Session\' interface=\'org.freedesktop.login1.Manager\',member=\'LockSession\' interface=\'org.freedesktop.login1.Manager\',member=\'UnlockSession\' interface=\'org.freedesktop.login1.Manager\',member=\'PrepareForSleep\'
+гру 12 20:12:17.426531 mike-virtualbox dbus-daemon[844]: [system] Connection :1.3451 (uid=0 pid=51934 comm="dbus-monitor --system interface='org.freedesktop.l" label="unconfined") became a monitor.
+гру 12 20:12:17.428348 mike-virtualbox dbus-daemon[1252]: [session uid=1000 pid=1252 pidfd=5] Connection :1.285 (uid=1000 pid=51930 comm="dbus-monitor --session interface='org.gnome.Screen" label="unconfined") became a monitor.
+гру 12 20:12:18.364620 mike-virtualbox sudo[51936]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+гру 12 20:12:18.364801 mike-virtualbox sudo[51936]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+гру 12 20:12:18.386175 mike-virtualbox sudo[51936]: pam_unix(sudo:session): session closed for user root
+гру 12 20:12:18.490626 mike-virtualbox compiz[50600]: WARN  2026-12-12 20:12:18 unity.lockscreen.dbus ScreenSaverDBusManager.cpp:129 Unity's lockscreen is the screen locker: it owns org.gnome.ScreenSaver
+гру 12 20:12:20.478798 mike-virtualbox sudo[51974]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+гру 12 20:12:20.478891 mike-virtualbox sudo[51974]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+гру 12 20:12:20.480378 mike-virtualbox sudo[51974]: pam_unix(sudo:session): session closed for user root
+гру 12 20:12:23.572092 mike-virtualbox sudo[52008]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+гру 12 20:12:23.572198 mike-virtualbox sudo[52008]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+гру 12 20:12:23.573657 mike-virtualbox sudo[52008]: pam_unix(sudo:session): session closed for user root
+гру 12 20:12:24.996073 mike-virtualbox /usr/libexec/xdg-desktop-portal[49963]: Choosing gtk.portal for org.freedesktop.impl.portal.Access as a last-resort fallback
+гру 12 20:12:26.718726 mike-virtualbox dbus-daemon[844]: [system] Failed to activate service 'org.bluez': timed out (service_start_timeout=25000ms)
+гру 12 20:12:30.655295 mike-virtualbox sudo[52043]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+гру 12 20:12:30.655381 mike-virtualbox sudo[52043]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+гру 12 20:12:30.656661 mike-virtualbox sudo[52043]: pam_unix(sudo:session): session closed for user root
+гру 12 20:12:30.732143 mike-virtualbox sudo[52075]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+гру 12 20:12:30.732238 mike-virtualbox sudo[52075]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/kill 51931
+гру 12 20:12:30.749289 mike-virtualbox dbus-daemon[844]: [system] Monitoring connection :1.3451 closed.
+гру 12 20:12:30.749315 mike-virtualbox sudo[52075]: pam_unix(sudo:session): session closed for user root
+гру 12 20:12:30.749663 mike-virtualbox sudo[51931]: pam_unix(sudo:session): session closed for user root
+гру 12 20:12:30.751234 mike-virtualbox dbus-daemon[1252]: [session uid=1000 pid=1252 pidfd=5] Monitoring connection :1.285 closed.

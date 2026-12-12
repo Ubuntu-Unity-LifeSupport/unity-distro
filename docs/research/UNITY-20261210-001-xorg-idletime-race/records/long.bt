@@ -1,0 +1,32 @@
+// UNITY-20261210-001 (private): passive long run on two Xorg servers ($1 = session :0, $2 = greeter :1).
+// G = gap between two consecutive dix WakeupHandler calls of one server (>= 10 s printed), per pid histogram in s.
+// U = unarmed IDLETIME window (IdleTimeBlockHandler returned without a timer while a greater bracket exists), closed
+//     by the next IdleTimeWakeupHandler of that counter. F = SyncAlarmTriggerFired.
+BEGIN { @t0 = nsecs; printf("start\n"); }
+uprobe:/usr/lib/xorg/Xorg:0x6d3c0 /pid == $1/ {
+  if (@lw0) { $g = (nsecs - @lw0) / 1000000; if ($g >= 10000) { printf("G t=%d x0 gap_ms=%d\n", (nsecs - @t0) / 1000000, $g); }
+    @gap0_s = hist($g / 1000); @max0 = max($g); }
+  @lw0 = nsecs; @wakes0 = count();
+}
+uprobe:/usr/lib/xorg/Xorg:0x6d3c0 /pid == $2/ {
+  if (@lw1) { $g = (nsecs - @lw1) / 1000000; if ($g >= 10000) { printf("G t=%d x1 gap_ms=%d\n", (nsecs - @t0) / 1000000, $g); }
+    @gap1_s = hist($g / 1000); @max1 = max($g); }
+  @lw1 = nsecs; @wakes1 = count();
+}
+uprobe:/usr/lib/xorg/Xorg:0x104280 /pid == $1 || pid == $2/ {
+  $c = (uint64)arg0; $i = *(uint64 *)($c + 40); $p = *(uint64 *)($i + 64);
+  @in[tid] = 1; @adj[tid] = -1; @c[tid] = $c; @g[tid] = *(uint64 *)($p + 8);
+}
+uprobe:/usr/lib/xorg/Xorg:0x1ec230 /(pid == $1 || pid == $2) && @in[tid]/ { @adj[tid] = (int64)arg1; }
+uretprobe:/usr/lib/xorg/Xorg:0x104280 /pid == $1 || pid == $2/ {
+  @in[tid] = 0; @blocks[pid]++;
+  if (@adj[tid] < 0 && @g[tid] != 0 && @since[@c[tid]] == 0) { @since[@c[tid]] = nsecs; @unarmed[pid]++; }
+}
+uprobe:/usr/lib/xorg/Xorg:0x105e30 /(pid == $1 || pid == $2) && @since[arg0]/ {
+  $gap = (nsecs - @since[arg0]) / 1000000;
+  if ($gap >= 20) { printf("U t=%d pid=%d gap_ms=%d\n", (nsecs - @t0) / 1000000, pid, $gap); }
+  @ugap = hist($gap); delete(@since, arg0);
+}
+uprobe:/usr/lib/xorg/Xorg:0x104960 /pid == $1 || pid == $2/ { printf("F t=%d pid=%d\n", (nsecs - @t0) / 1000000, pid); }
+END { printf("end t=%d\n", (nsecs - @t0) / 1000000); print(@wakes0); print(@wakes1); print(@max0); print(@max1); print(@blocks); print(@unarmed); print(@gap0_s); print(@gap1_s); print(@ugap);
+  clear(@t0); clear(@lw0); clear(@lw1); clear(@in); clear(@adj); clear(@c); clear(@g); clear(@since); clear(@wakes0); clear(@wakes1); clear(@max0); clear(@max1); clear(@blocks); clear(@unarmed); clear(@gap0_s); clear(@gap1_s); clear(@ugap); }

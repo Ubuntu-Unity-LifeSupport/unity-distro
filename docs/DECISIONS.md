@@ -2446,3 +2446,61 @@ The status report of 2026-10-09 10:54Z described the approval mechanism; the
 point that C writes no closing text was not put to May separately. If May
 reads decision 2 differently, his word replaces this record. The rest of
 decision 2 is unchanged.
+
+
+## 2026-12-12 - UNITY-20261212-013: unity-control-center carries upstream libgnome-volume-control 0a4eda0 instead of backports (agent A)
+
+**Context.** The Sound panel of unity-control-center bundles libgvc (`panels/sound/gvc-*`), a 2012 copy of
+libgnome-volume-control. UNITY-20261212-009 backported eight upstream commits into it and still missed others, e.g.
+10a3c0a (UI devices for card ports that arrive in a later update; gap X2 of -009). Card:
+`research/UNITY-20261212-013-ucc-libgvc-resync/`.
+
+**Choice: carry the newer upstream library (CARRY_NEWER_RELEASE for the bundled copy), not more backports.**
+May's decision (via C, 2026-12-12): re-sync, pure, without a fix of ours for the portless Bluetooth case below.
+
+**Measurement.**
+- Revision: 0a4eda0 = d2442f4 (bundled by resolute's gnome-shell 50.1 and gnome-control-center 50.3) + "mixer-control:
+  Populate source state field".
+- 20 library files taken verbatim. Carried on top: two NULL guards before the active-device signals in
+  `gvc-mixer-control.c`, glib-mkenums rules in `panels/sound/Makefile.am`, and the slider maxima of our own
+  `gvc-channel-bar.c` as PulseAudio constants (upstream returns 0 for a NULL control).
+- Builds in the 20261210 resolute chroot with no new build dependency; compiler warnings in the library 10 -> 0.
+- All 63 library functions the panel calls exist upstream; no caller change needed. Every earlier Ubuntu/Unity
+  delta of the copy is upstream, except two icon names ("unity-sound-panel"), which now take upstream's values.
+
+**Accepted gaps.** A portless Bluetooth stream on a portless card gets no device row (synthetic cases X1, X1b, X2;
++unity4 showed it; no PulseAudio 17 or PipeWire trace of such a card exists). A Bluetooth sink with two ports and the
+second active gets no active row (also on +unity4). Upstream `change_output()`/`change_input()` dereference the active
+port without a check. PipeWire is not tested.
+
+**Reviews.** Design Challenger: round 1 REVISE (only on a fix for the portless case, then dropped), round 2 APPROVE on
+the pure re-sync.
+
+
+## 2026-12-12 - UNITY-20261202-001: GTK-NoCSD stays preloaded but does nothing in compiz (May; refines (b') of 2026-10-12) (agent B)
+
+**Context.** compiz runs with libgtk-nocsd preloaded, through the environment.d preload of decision (b'). When compiz
+crashes, GTK-NoCSD's crash handler re-executes it in parallel with unity7.service's Restart=on-failure
+(UNITY-20261129-003). Card: `research/UNITY-20261202-001-compiz-without-gtk-nocsd/`.
+
+**May's word.**
+- 2026-12-12 20:33Z, decision page: "Да, согласен, для compiz не подгружать". This was option 1: drop libgtk-nocsd from
+  compiz's preload, after a VM check.
+- The VM check (the card's logs/01) found that applications started from Unity's launcher and dash inherit compiz's
+  environment, so option 1 would take NoCSD away from all of them.
+- Asked again through C, May answered at about 20:55Z: "Согласен про компиз - вариант d".
+
+**Decision.**
+- Our gtk-nocsd gets a patch: when the program is compiz, GTK-NoCSD's constructor skips its checks, and every hook
+  passes straight through. So no crash handler is installed, compiz's windows are not changed, and `LD_PRELOAD` is left
+  as it is. Applications started from Unity keep NoCSD.
+- **How it refines (b').** (b') itself is unchanged: preload by path, `0644 + /usr/$$LIB`, Depends untouched. The
+  library is still preloaded into every process of the session, compiz included. Only its behaviour inside compiz
+  changes.
+
+**Weighed against:**
+- a unity7.service drop-in or a wrapper that filters `LD_PRELOAD`: applications started from Unity would lose NoCSD;
+- `GTK_CSD=1` for unity7.service: the library would re-exec compiz with `LD_PRELOAD` blanked and pass the setting on,
+  with the same loss for the children.
+
+**Status.** The design goes to the Design Challenger before any code.
