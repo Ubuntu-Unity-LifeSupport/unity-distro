@@ -1,0 +1,19 @@
+субота, 12 грудень UTC 2026 06:52:11 +0000
+cinnamon-session 6.4.2-1+unity11
+pulseaudio 1:17.0+dfsg1-2ubuntu4
+unity-session 49.4+unity3
+SESSION_MANAGER in the user manager: 1
+app-pulseaudio@autostart.service: ActiveState=inactive Result=success ExecMainStartTimestampMonotonic=75622840 ExecMainStatus=0 
+pulseaudio-x11.service: ActiveState=inactive Result=success ExecMainStartTimestampMonotonic=0 ExecMainStatus=0 
+pulseaudio.service: ActiveState=active Result=success ExecMainStartTimestampMonotonic=59136843 ExecMainStatus=0 
+== journal app-pulseaudio@autostart (this boot)
+[   75.488846] mike-virtualbox systemd[1190]: Starting app-pulseaudio@autostart.service - PulseAudio Sound System...
+[   76.053549] mike-virtualbox systemd[1190]: Started app-pulseaudio@autostart.service - PulseAudio Sound System.
+== journal pulseaudio-x11.service (this boot)
+-- No entries --
+== start-pulseaudio-x11 processes started by cinnamon-session (this boot)
+0
+== modules
+22	module-x11-publish	display=:0 xauthority=/home/mike/.Xauthority	
+23	module-x11-cork-request	display=:0 xauthority=/home/mike/.Xauthority	
+unity-session.service started at 75550862 us; SESSION_MANAGER set by: 

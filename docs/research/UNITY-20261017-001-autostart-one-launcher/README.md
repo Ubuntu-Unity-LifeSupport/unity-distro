@@ -184,34 +184,60 @@ Records in [`target/`](target/) (`S4*`, `S5*`, `S6*`, `S3d*`) and [`target/us3/`
   (`us3/running-upgrade-*`).
 - S4 (`S4-us3.txt`, `S4b-us3.txt`, `S4c`, `S4f`; cold boots): one unity-settings-daemon, the main process of its service,
   `NRestarts=0`; one light-locker, child of cinnamon-session; print-applet not running; no app unit restarted. Between
-  boots the known differences remain (AT-SPI bus owner, zeitgeist-datahub's unit, pulseaudio's unit).
+  boots the known differences remain (AT-SPI bus owner, zeitgeist-datahub's unit, pulseaudio's unit). The test plan
+  expected zeitgeist-datahub's unit active in S4: it is failed in S4b, S4c and S4f, as in some boots of every state, so
+  that expectation was wrong, not the package. In every non-debug S4 capture the only cinnamon-session warning is
+  "logind session ... taken from User.Display": no "required" and no "failed to register".
 - Observation run (`S4-observation-debug.txt`, `cinnamon-session --debug` through a drop-in, removed and checked gone
   after the next boot): cinnamon-session starts exactly at-spi-dbus-bus, light-locker-unity, spice-vdagent,
-  user-dirs-update-gtk and xdg-user-dirs (orca's condition is false); 18 entries are "left to systemd"; the rest are
-  not for Unity. No "required" or "failed to register" warning; the hidden required `unity-settings-daemon.desktop`
-  is not started by cinnamon-session and the session is accepted.
-- Session clients: compared with the states without the key, one client is gone: a client without an app id and
-  with pid 0. It is pulseaudio's `module-x11-xsmp` (its ICE peer on cinnamon-session's socket, `us3/clients-us2.txt`),
-  loaded by the copy of `start-pulseaudio-x11` that cinnamon-session runs today. `pulseaudio.desktop` has
-  `X-GNOME-HiddenUnderSystemd=true` and no `X-systemd-skip`, so in skip mode neither launcher runs it; systemd's
-  `pulseaudio-x11.service` loads `module-x11-publish` and `module-x11-cork-request` once (today they are loaded twice)
-  and no `module-x11-xsmp` (`us3/pulseaudio-x11-S4.txt`), as in a GNOME session under systemd.
-- Lock and unlock once with light-locker (`us3/lock-unlock.txt`): light-locker's lock screen; unlocked through logind.
+  user-dirs-update-gtk and xdg-user-dirs (orca's condition is false); 38 distinct apps are logged "left to systemd"
+  (the check comes before OnlyShowIn, so this includes entries that are not for Unity anyway, such as the
+  cinnamon-settings-daemon ones). The unit-level table puts 41 there; notify-osd is disabled earlier by
+  `X-GNOME-Autostart-enabled=false`, and two more do not reach the check in this boot (not identified in the log). The
+  hidden required `unity-settings-daemon.desktop` is not started by cinnamon-session and the session is accepted. The
+  warning section of this capture is truncated (`tail`), so the warning check rests on the non-debug captures above.
+- Session clients: the test plan expected the same client list as without the key; one client is gone: a client
+  without an app id and with pid 0. It is pulseaudio's `module-x11-xsmp` (its ICE peer on cinnamon-session's socket,
+  `us3/clients-us2.txt`). `pulseaudio.desktop` (`X-GNOME-HiddenUnderSystemd=true`, no `X-systemd-skip`) has two
+  launchers today: systemd's generated `app-pulseaudio@autostart.service` and cinnamon-session. Measured
+  (`us3/pa.sh`):
+  - unity-session +unity2, cold boot (`us3/pulseaudio-us2.txt`): `module-x11-publish` and `module-x11-cork-request`
+    loaded twice, `module-x11-xsmp` once. The app unit starts 0.8 s after `unity-session.service`, before
+    cinnamon-session exports `SESSION_MANAGER`, so its `start-pulseaudio-x11` loads no XSMP module; cinnamon-session's
+    copy loads all three.
+  - unity-session +unity3 (`us3/pulseaudio-S4f.txt`): only the app unit runs it: publish and cork once, no
+    `module-x11-xsmp`, so pulseaudio is no longer a session client. `pulseaudio-x11.service` is not started in either
+    state (it is only `PartOf=gnome-session-x11.target`).
+- Lock and unlock once with light-locker (`us3/lock-unlock-2.txt`): `loginctl lock-session` on the seat0 user session:
+  light-locker's lock, `LockedHint=yes`, LightDM's greeter on VT 8; `loginctl unlock-session` of that session (rc 0):
+  `LockedHint=no`; back on VT 7 (Ctrl+Alt+F7 from the host, as LightDM leaves its greeter on VT 8 after a logind
+  unlock) the session is active, the same light-locker process running. The first record, `us3/lock-unlock.txt`,
+  passed two seat0 sessions to loginctl (the user session and LightDM's greeter session `c1`); the "Access denied"
+  in it is for the greeter session.
 - Restart drop-ins (`us3/restart-test.txt`, `us3/crash-loop.txt`): `systemctl --user cat` shows
   `50-unity-restart.conf` for all four; SIGKILL to the main PID: new PID, `NRestarts=1` for each; SIGTERM, a clean
   signal for `Restart=on-failure`: not restarted, for each; crash loop on unity-indicator-appearance, SIGKILL to every
   new PID: after the 5th restart the unit is `failed` ("Start request repeated too quickly", `StartLimitBurst=5` in
-  10 s); the session goes on. At login all four have `NRestarts=0`.
+  10 s); the session goes on. A first crash-loop try in `restart-test.txt` killed too slowly (8 kills, `NRestarts=8`,
+  still active, under 5 restarts in any 10 s); `crash-loop.txt` kills each new PID at once. At login all four have
+  `NRestarts=0`. The clean exit was tested with SIGTERM, not with each application's own quit action.
+  As the design says, a user copy of one of these entries with `X-GNOME-AutoRestart=false` is still restarted after a
+  crash (not measured: the drop-in belongs to the generated unit, which systemd names after the file name, whatever
+  the copy says).
 - Package relations (`us3/package-relations.txt`, `apt-get -s`): unity-session +unity3 with cinnamon-session +unity10,
   with unity-settings-daemon +unity17, and with light-locker +unity5: each refused.
 - light-locker absent (`us3/ll-absent.txt`, removed, not purged): no locker process, compiz owns
-  `org.gnome.ScreenSaver`, no error dialog; cinnamon-session logs that it cannot read the two light-locker autostart
-  files (their binary is gone), as without this change; `loginctl lock-session` shows Unity's own lock screen,
-  unlocked. light-locker reinstalled.
+  `org.gnome.ScreenSaver`; no error dialog on the screen (screenshot checked, not kept); cinnamon-session logs that it
+  cannot read the two light-locker autostart files (their binary is gone); `loginctl lock-session` shows Unity's own
+  lock screen (screenshot, not kept), `loginctl unlock-session` unlocks it. light-locker reinstalled.
 - Session end (`us3/session-end-*`):
   - Logout from the Unity dialog: the greeter comes back; no app unit active afterwards, only the user manager's
     services (kept by the ssh session). A new login without a reboot (LightDM restarted, autologin): one copy of every
-    autostart program (`S4d-us3-after-logout-relogin.txt`).
+    autostart program (`S4d-us3-after-logout-relogin.txt`); `app-pulseaudio@autostart.service` is failed in it. Cause
+    (`us3/pulseaudio-S4-relogin.txt`): the user manager outlives the first session and keeps its `SESSION_MANAGER`, so
+    the new `start-pulseaudio-x11` asks for `module-x11-xsmp` with the old, gone socket and exits 1 (publish and cork
+    are loaded). The same logout and new login on unity-session +unity2 fails the same way
+    (`us3/pulseaudio-us2-relogin.txt`), so it is not from this change.
   - Logout with an inhibitor (`Inhibit` flag 1 held by a test process): the dialog shows the inhibitor warning; after
     the confirmation the session ends.
   - Shutdown from the full dialog (Shut Down focused, Enter): the machine powered off in 7 s, the journal ends with a
@@ -226,7 +252,8 @@ Records in [`target/`](target/) (`S4*`, `S5*`, `S6*`, `S3d*`) and [`target/us3/`
   launchers; the pulseaudio client is back), apart from the known boot-to-boot differences.
 - Forced, for information only:
   - S5, cinnamon-session +unity10 with unity-session +unity3 (`S5-forced-csm10-us3.txt`): cinnamon-session ignores the
-    key and launches as today; the restart drop-ins are active.
+    key and launches as today; the drop-in file is in place (`us3/S5-notes.txt`); its behaviour was not retested in S5.
+    S5's capture also lacks the nemo-desktop session client, seen once before in S2.
   - S6, unity-settings-daemon +unity17 with unity-session +unity3 (`S6-forced-usd17-us3.txt`, `us3/S6-notes.txt`): the
     entry has no `X-GNOME-HiddenUnderSystemd`, so cinnamon-session starts unity-settings-daemon itself; the service's
     copy starts too and exits ("Name taken or bus went away"), leaving the service inactive. This is what the

@@ -1,0 +1,24 @@
+== us +unity2, cold boot
+субота, 12 грудень UTC 2026 06:59:24 +0000
+cinnamon-session 6.4.2-1+unity11
+pulseaudio 1:17.0+dfsg1-2ubuntu4
+unity-session 49.4+unity2
+SESSION_MANAGER in the user manager: 1
+app-pulseaudio@autostart.service: ActiveState=inactive Result=success ExecMainStartTimestampMonotonic=72941159 ExecMainStatus=0 
+pulseaudio-x11.service: ActiveState=inactive Result=success ExecMainStartTimestampMonotonic=0 ExecMainStatus=0 
+pulseaudio.service: ActiveState=active Result=success ExecMainStartTimestampMonotonic=55424888 ExecMainStatus=0 
+== journal app-pulseaudio@autostart (this boot)
+[   72.120251] mike-virtualbox systemd[1184]: Starting app-pulseaudio@autostart.service - PulseAudio Sound System...
+[   73.558722] mike-virtualbox systemd[1184]: Started app-pulseaudio@autostart.service - PulseAudio Sound System.
+== journal pulseaudio-x11.service (this boot)
+-- No entries --
+== start-pulseaudio-x11 processes started by cinnamon-session (this boot)
+0
+== modules
+23	module-x11-publish	display=:0 xauthority=/home/mike/.Xauthority	
+24	module-x11-cork-request	display=:0 xauthority=/home/mike/.Xauthority	
+25	module-x11-publish	display=:0 xauthority=/home/mike/.Xauthority	
+26	module-x11-cork-request	display=:0 xauthority=/home/mike/.Xauthority	
+27	module-x11-xsmp	display=:0 xauthority=/home/mike/.Xauthority session_manager=local/mike-virtualbox:@/tmp/.ICE-unix/2125,unix/mike-virtualbox:/tmp/.ICE-unix/2125	
+unity-session.service started at 72168038 us
+== start-pulseaudio-x11 processes now or in the journal by launcher
