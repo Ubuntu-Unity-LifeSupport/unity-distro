@@ -62,7 +62,8 @@ warnings.
 - Every build-time test passes: the dialog cases of 0001/0002, and the new inert case with its control (G5, C5).
 - G5 runs GTK 3 from a plugin loaded without `RTLD_GLOBAL`, as compiz loads it. In a process named compiz:
   - no SIGSEGV handler;
-  - GTK_CSD and LD_PRELOAD unchanged;
+  - GTK_CSD and LD_PRELOAD the same before and after the GTK calls (see Limitations: this does not show the
+    constructor left them alone);
   - the titlebar left as set;
   - `g_module_symbol` gives GTK's own `gtk_window_present`;
   - "inactive in compiz" on stderr.
@@ -81,7 +82,16 @@ GTK 3, gnome-calculator 50.0 is GTK 4; cold cycle before each package):
 **Limitations:**
 - The `GTK_CSD` check of C6 cannot tell anything on this system. `GTK_CSD=0` is already in the user manager's
   environment (`systemctl --user show-environment`), so compiz and every child have it whatever the library does
-  (logs/07). That the inert library does not touch the environment is shown by G5.
+  (logs/07). G5 does not show it either: it reads GTK_CSD only after the constructor has run, so its check passes
+  on +unity6 too. That the inert library leaves the environment alone rests on the code: the inert constructor
+  returns before any `setenv`, and the only other environment writes are on the crash and unload paths, which an
+  inert process does not reach.
+- The G5 control checks only that the library is active (`GTK_CSD=0`, its own `gtk_window_present`). It does not
+  check the titlebar or the SIGSEGV handler, so those two inert checks have no positive counterpart in the same
+  setup. G5 still fails on the unpatched library: the "inactive in compiz" line is missing and `g_module_symbol`
+  gives the library's `gtk_window_present`.
+- The GTK 3 control step of G1b (gedit started from the shell) produced no gedit hits in either run, and the cause
+  was not investigated. The probes are shown to work by the hits in other GTK processes listed in the table.
 - gedit is D-Bus activated (`session.slice/dbus.service`), so it is not a child of compiz. The GTK 3 child of compiz is
   LibreOffice; the GTK 4 one is gnome-calculator.
 - The SEGV of compiz was sent with `kill`. A real crash inside compiz takes the same path.
