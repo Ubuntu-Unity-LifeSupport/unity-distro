@@ -4,7 +4,7 @@
 task: UNITY-20261202-001
 from: UNITY-20261129-003 (K2): GTK-NoCSD's crash handler re-executes a crashed compiz in parallel with unity7.service's Restart=on-failure
 decision: May, 2026-12-12 20:33Z: "Да, согласен, для compiz не подгружать" (option 1: drop libgtk-nocsd from compiz's preload, after a VM check); refines the preload decision (b') of 2026-10-12
-status: May chose option (d) at about 20:55Z (DECISIONS 2026-12-12, main f431ebf); design APPROVE with conditions (dc-round2.md); gtk-nocsd 4.8-1+unity7 built and tested on target2; Verifier PASS on de51f57 (verifier-de51f57.md); environment check strengthened (C's request) and rebuilt from 7287453 (same library), reinstall check on target2; Verifier re-check of 3be7f2e PASS, of 7287453 next
+status: May chose option (d) at about 20:55Z (DECISIONS 2026-12-12, main f431ebf); design APPROVE with conditions (dc-round2.md); gtk-nocsd 4.8-1+unity7 built and tested on target2; Verifier PASS on de51f57 (verifier-de51f57.md); environment check strengthened (C's request) and rebuilt from 7287453 (same library), reinstall check on target2; Verifier re-checks of 3be7f2e and 7287453 PASS (verifier-7287453.md); a boot-series comparison with +unity6 for UNITY-20261212-023 before the gate
 ```
 
 ## Existing component (2026-12-12)
@@ -97,18 +97,18 @@ GTK 3, gnome-calculator 50.0 is GTK 4; cold cycle before each package):
   0000000100014003 (SIGSEGV not caught), no watcher of compiz, one "inactive in compiz" line in unity7's journal.
 - 7287453, the gate build (logs/12-15, 22:11-22:20Z): deb 91a656ec…; dpkg -V clean; installed library 6cf84430…;
   SigCgt 0000000100014003, no watcher of compiz.
-  - In this boot compiz crashed on its own, 12 s after it started (SIGSEGV at uptime 95 s, logs/15). Only systemd
+  - In this boot compiz crashed on its own, 13.6 s after systemd started unity7 (SIGSEGV at uptime 95.2 s, logs/15). Only systemd
     restarted it (NRestarts 1, a new compiz 3993 that printed "inactive in compiz" again, no watcher). This is the
     case the task is about, met for real once.
   - The crash is in Unity's panel: `PanelIndicatorEntryView::DrawEntryContent` (libunityshell) into
-    `gtk_style_context_save_named` and GTK's CSS node code. No GTK-NoCSD frame is on the stack, and no function the
+    `gtk_style_context_save_named` and GTK's CSS node code. No GTK-NoCSD frame is in frames 0-7 (logs/15), and no function the
     library exports lies on that path. It is reported to C as a separate defect; the core and its analysis are kept
     outside this repository.
 
 **Limitations:**
 - The `GTK_CSD` check of C6 cannot tell anything on this system. `GTK_CSD=0` is already in the user manager's
   environment (`systemctl --user show-environment`), so compiz and every child have it whatever the library does
-  (logs/07). That the inert library leaves the environment alone is shown by G5 in the build (3be7f2e).
+  (logs/07). That the inert library leaves the environment alone is shown by G5 in the gate build (7287453).
 - The G5 control checks only that the library is active (`GTK_CSD=0`, its own `gtk_window_present`). It does not
   check the titlebar or the SIGSEGV handler, so those two inert checks have no positive counterpart in the same
   setup. G5 still fails on the unpatched library: the "inactive in compiz" line is missing and `g_module_symbol`
@@ -117,4 +117,4 @@ GTK 3, gnome-calculator 50.0 is GTK 4; cold cycle before each package):
   was not investigated. The probes are shown to work by the hits in other GTK processes listed in the table.
 - gedit is D-Bus activated (`session.slice/dbus.service`), so it is not a child of compiz. The GTK 3 child of compiz is
   LibreOffice; the GTK 4 one is gnome-calculator.
-- The SEGV of compiz was sent with `kill`. A real crash inside compiz takes the same path.
+- In G3 the SEGV of compiz was sent with `kill`. A real crash took the same path in the 7287453 boot (logs/15).
