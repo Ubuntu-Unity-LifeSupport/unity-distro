@@ -1,0 +1,19 @@
+UNITY-20261017-009: target test of unity-gtk4-menu 0.15 (source bac27f6), target2, 2026-12-12 16:27-16:30Z
+(logs/05-07 in this card).
+
+Target: target-desktop-2 on the live archive (libgtk-4-1 4.22.4+ds-0ubuntu0.2, libgtk-nocsd0 4.8-1+unity6, xvfb
+2:21.1.22-1ubuntu1.3+unity2). The gated build's deb was installed with `apt-get install ./…deb` (rc 0, dpkg -V clean):
+  65e12e94afa8580308ec5aa202c750511a1fa523f16940a4ec1177afadfd961d  libunity-gtk4-menu0_0.15_amd64.deb
+Installed library sha256 3cd0a321… (logs/05); it carries the new rebuild log text.
+
+Results:
+- tests/latetest.c (sha256 79d1a04a…, the committed file) against the installed library: 38 of 38 cases PASS
+  (logs/06).
+- valgrind on cases 18, 22, 28, 35, 36: 5 of 5 PASS (logs/07).
+- Development runs on target2 (logs/01-04): the dev build, 38/38; a mutant build without proxy_free's compare, where
+  case 36 fails and case 28 passes; the installed 0.14 as control; valgrind 28/36.
+
+Limitations:
+- logs/05-07 named INVALID ran 0.14 while dpkg was locked by unattended-upgrade, and are not used.
+- The headers of logs/01-07 carry target2's own clock, which ran about 3 minutes behind builder in that boot.
+- The library's code changes only in one log text, so no application survey was rerun.
