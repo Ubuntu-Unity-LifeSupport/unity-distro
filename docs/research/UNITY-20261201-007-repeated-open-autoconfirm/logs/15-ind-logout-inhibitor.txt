@@ -1,0 +1,13 @@
+== ind at 2026-12-02T17:06:04Z, boot 2026-12-02 19:03:22; 6.4.2-1+unity10; session manager 2284; session 3
+  gdbus: ()
+  [164.63 s] indicator action logout (inhibit)
+  [167.65 s] alive
+  (now keys from builder)
+  [182.72 s] session manager alive; IsSessionRunning (false,)
+  [   97.556743] target2 systemd[1219]: Started unity-session.service - Unity Session Manager.
+  [   99.941354] target2 cinnamon-session[2284]: cinnamon-session-binary[2284]: WARNING: t+0.21988s: logind session 3 taken from User.Display
+  [   99.941762] target2 cinnamon-session-binary[2284]: WARNING: t+0.21988s: logind session 3 taken from User.Display
+  [  110.327217] target2 systemd[1219]: Reached target unity-session.target - User systemd services for the Unity graphical session.
+  [209.52 s] after the second Enter: session manager gone
+  [  203.937012] target2 systemd[1219]: Stopped unity-session.service - Unity Session Manager.
+  note: first Enter (indicator's dialog, which listed no inhibitors) -> Unity's own Logout(1) -> the session manager found the app inhibitor -> Unity showed the dialog again with it (:418 path, 15-ind-logout-second-dialog.png; about 1-2 s later than the first screenshot, which caught the gap) -> second Enter logged out. Expected behaviour on +unity15, unchanged by +unity10.

@@ -1,0 +1,39 @@
+== p7 at 2026-12-12T04:24:04Z, boot 2026-12-12 06:21:50; 6.4.2-1+unity10; session manager 2185; session 4
+  [137.90 s] Logout(1)
+  [141.94 s] Unity's dialog should be up: alive; name owner :1.37; IsSessionRunning (false,)
+  unity-session.service MainPID 2185, session manager 2185: same
+  [141.96 s] SIGTERM to main
+  [143.99 s] after SIGTERM: alive; name owner :1.37; IsSessionRunning (false,)
+  dialog.IgnoreInhibitors: ()
+  [144.01 s] alive; name owner :1.37; IsSessionRunning (false,)
+  dialog.Cancel: ()
+  [144.03 s] alive; name owner :1.37; IsSessionRunning (false,)
+  dialog.Restart: ()
+  [144.06 s] alive; name owner :1.37; IsSessionRunning (false,)
+  [167.23 s] session manager gone (29,3 s after the reference point)
+-- xsmp-late-end
+      0.00 s  connected, client id 10c8f608acf557f013179704944495347500000021850051
+      0.00 s  SaveYourself (save_type 1, shutdown 0, interact_style 0, fast 0)
+      0.00 s  SaveYourselfDone(True)
+      0.00 s  SaveComplete
+      3.02 s  SaveYourself (save_type 0, shutdown 1, interact_style 2, fast 0)
+      3.02 s  SaveYourselfDone(True)
+      3.02 s  SaveComplete
+      7.07 s  SaveYourself (save_type 0, shutdown 1, interact_style 0, fast 1)
+      7.07 s  saving slowly
+     32.16 s  SaveYourselfDone(True) (slow save finished)
+     32.16 s  SaveComplete
+     32.16 s  Die
+-- journal (session manager, since the start of the step)
+  [  133.995963] target2 systemd-logind[881]: New session '19' of user 'mike' with class 'user' and type 'tty'.
+  [  134.072382] target2 systemd-logind[881]: Session 19 logged out. Waiting for processes to exit.
+  [  134.074008] target2 systemd-logind[881]: Removed session 19.
+  [  134.165182] target2 systemd-logind[881]: New session '20' of user 'mike' with class 'user' and type 'tty'.
+  [  134.437197] target2 systemd-logind[881]: Session 20 logged out. Waiting for processes to exit.
+  [  134.438803] target2 systemd-logind[881]: Removed session 20.
+  [  134.529141] target2 systemd-logind[881]: New session '21' of user 'mike' with class 'user' and type 'tty'.
+  [  134.631467] target2 systemd-logind[881]: Session 21 logged out. Waiting for processes to exit.
+  [  134.633138] target2 systemd-logind[881]: Removed session 21.
+  [  134.725842] target2 systemd-logind[881]: New session '22' of user 'mike' with class 'user' and type 'tty'.
+  [  141.959299] target2 cinnamon-session[2185]: cinnamon-session-binary[2185]: WARNING: t+71.58655s: The session is being ended from outside; ending it as a logout
+  [  141.960036] target2 cinnamon-session-binary[2185]: WARNING: t+71.58655s: The session is being ended from outside; ending it as a logout

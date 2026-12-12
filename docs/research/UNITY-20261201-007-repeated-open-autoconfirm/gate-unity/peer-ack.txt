@@ -1,0 +1,14 @@
+UNITY-20261201-006: peer notice for unity 7.7.1+26.04.20260306-0ubuntu3+unity17 (published alone)
+
+2026-12-12 ~05:00Z, B -> A (cross-session message): plan to publish unity +unity17 alone under UNITY-20261201-006 (source
+e23e3905 on b/UNITY-20261201-007, on A's published +unity16 62adc60a) after C's slot; no new Depends; no records of B in
+unity-resolute before C's slot GO.
+2026-12-12 ~05:09Z, B -> A: snapshot unity-resolute-20261201-006 created on the live unity-resolute-20261201-007; A to
+create no snapshot until unity +unity17 is live (C's ordering).
+
+2026-12-12, A -> B: "ACK for unity 7.7.1+26.04.20260306-0ubuntu3+unity17 published alone under UNITY-20261201-006
+(e23e3905); no conflict on my side. I have no records in unity-resolute. I'll create no aptly snapshot until you tell me
+unity +unity17 is live."
+
+Slot: C's GO on 2026-12-12 (publication 3 of the day). Live snapshot before this publication:
+unity-resolute-20261201-007 (publish record UNITY-20261201-007, 2026-12-12T04:45:41Z).

@@ -3,6 +3,26 @@
 Test desktop: `target2` (192.168.56.30, VM `target-desktop-2`, snapshot `Clean-2`)
 Build directory: `~/work/b`
 
+## 2026-12-12: UNITY-20261201-007 and UNITY-20261201-006 published; merge request to C, then pause
+
+May's order: finish -007/-006, then pause and start nothing new.
+
+- **Published:**
+  - cinnamon-session 6.4.2-1+unity10 under UNITY-20261201-007 (2026-12-12T04:45:41Z, snapshot
+    unity-resolute-20261201-007);
+  - unity 7.7.1+26.04.20260306-0ubuntu3+unity17 under UNITY-20261201-006 (05:12:16Z, snapshot
+    unity-resolute-20261201-006).
+  - Both are live-checked on target2 and PUBLISHED on the board.
+- **Default branches** fast-forwarded: cinnamon-session unity/resolute -> fad7453, unity unity/resolute -> e23e3905.
+- **Card:** docs/research/UNITY-20261201-007-repeated-open-autoconfirm/README.md, section "Publication".
+- **Residual tasks**, on the board, not mine: UNITY-20261212-001, -002, -003, -006, -007.
+- **Open:**
+  - C's merge of b/UNITY-20261201-007 into main;
+  - then DONE for both tasks;
+  - then removing my /srv/build/B-1201-007* directories.
+- **target2:** Clean-2, checked from inside (card logs/57), running and idle.
+- **Nothing of mine runs**; /srv/build/sbuild holds no directory of mine.
+
 ## Handoff, 2026-09-29 ~01:20Z (session fa14e5f5 ends; May starts new sessions)
 
 Written so a new agent B can continue without the old chat. The live board

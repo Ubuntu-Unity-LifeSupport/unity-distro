@@ -1,0 +1,25 @@
+  dbus-monitor 4409 -> /tmp/mon-cc.txt
+== cc at 2026-12-12T02:39:33Z, boot 2026-12-12 04:37:21; 6.4.2-1+unity10; session manager 2142; session 3
+  [135.22 s] indicator logout
+  (builder: Enter on Log Out now, then run 'cc2 4428')
+== cc2 at 2026-12-12T02:39:56Z, boot 2026-12-12 04:37:21; 6.4.2-1+unity10; session manager 2142; session 3
+  [158.02 s] client cancelled: alive; IsSessionRunning (true,)
+-- client
+      0.00 s  connected, client id 102b052d565bfda24e179704317326518700000021420051
+      0.00 s  SaveYourself (save_type 1, shutdown 0, interact_style 0, fast 0)
+      0.00 s  SaveYourselfDone(True)
+      0.00 s  SaveComplete
+     10.76 s  SaveYourself (save_type 0, shutdown 1, interact_style 2, fast 0)
+     10.76 s  InteractRequest(SmDialogNormal)
+     10.76 s  Interact granted; holding until SIGUSR1
+     22.77 s  InteractDone(cancel=True), SaveYourselfDone(True)
+     22.77 s  ShutdownCancelled
+  (builder: screenshot; then 'ind - logout' and Enter: a fresh logout must work)
+-- bus
+  signal time=1797043172.196620 sender=org.freedesktop.DBus -> destination=:1.88 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+  signal time=1797043172.196671 sender=org.freedesktop.DBus -> destination=:1.88 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+  method call time=1797043176.267374 sender=:1.21 -> destination=:1.82 path=/org/gnome/SessionManager/EndSessionDialog; interface=org.gnome.SessionManager.EndSessionDialog; member=Open
+  signal time=1797043176.269438 sender=:1.82 -> destination=(null destination) path=/org/gnome/SessionManager/EndSessionDialog; interface=org.gnome.SessionManager.EndSessionDialog; member=Canceled
+  method call time=1797043184.038145 sender=:1.27 -> destination=:1.82 path=/org/gnome/SessionManager/EndSessionDialog; interface=org.gnome.SessionManager.EndSessionDialog; member=Open
+  method call time=1797043196.034036 sender=:1.27 -> destination=:1.82 path=/org/gnome/SessionManager/EndSessionDialog; interface=org.gnome.SessionManager.EndSessionDialog; member=Close
+  signal time=1797043196.035474 sender=:1.82 -> destination=(null destination) path=/org/gnome/SessionManager/EndSessionDialog; interface=org.gnome.SessionManager.EndSessionDialog; member=Closed

@@ -1,0 +1,25 @@
+== cc at 2026-12-02T17:13:46Z, boot 2026-12-02 19:11:23; 6.4.2-1+unity10; session manager 2251; session 3
+  [146.69 s] indicator logout
+  (builder: Enter on Log Out now, then run 'cc2 4442')
+== cc2 at 2026-12-02T17:13:59Z, boot 2026-12-02 19:11:23; 6.4.2-1+unity10; session manager 2251; session 3
+  [159.76 s] client cancelled: alive; IsSessionRunning (true,)
+-- client
+      0.00 s  connected, client id 102009a79fb9476f2e179623162672799000000022510053
+      0.00 s  SaveYourself (save_type 1, shutdown 0, interact_style 0, fast 0)
+      0.00 s  SaveYourselfDone(True)
+      0.00 s  SaveComplete
+      7.29 s  SaveYourself (save_type 0, shutdown 1, interact_style 2, fast 0)
+      7.29 s  InteractRequest(SmDialogNormal)
+      7.30 s  Interact granted; holding until SIGUSR1
+     13.05 s  InteractDone(cancel=True), SaveYourselfDone(True)
+     13.05 s  ShutdownCancelled
+  (builder: screenshot; then 'ind - logout' and Enter: a fresh logout must work)
+== ind at 2026-12-02T17:14:18Z, boot 2026-12-02 19:11:23; 6.4.2-1+unity10; session manager 2251; session 3
+  gdbus: ()
+  [175.38 s] indicator action logout (-)
+  [178.40 s] alive
+  (now keys from builder)
+  [185.74 s] after Enter on the fresh logout: session manager gone
+  [   82.964589] target2 cinnamon-session[2251]: cinnamon-session-binary[2251]: WARNING: t+0.26874s: logind session 3 taken from User.Display
+  [   82.964476] target2 cinnamon-session-binary[2251]: WARNING: t+0.26874s: logind session 3 taken from User.Display
+  [  179.217879] target2 systemd[1179]: Stopped unity-session.service - Unity Session Manager.

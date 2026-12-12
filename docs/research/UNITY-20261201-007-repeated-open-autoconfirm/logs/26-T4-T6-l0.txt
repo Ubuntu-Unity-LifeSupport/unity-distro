@@ -1,0 +1,15 @@
+== l0 at 2026-12-12T02:40:05Z, boot 2026-12-12 04:37:21; 6.4.2-1+unity10; session manager 2142; session 3
+  [164.12 s] Logout(0)
+  [179.25 s] 15 s, no key: alive; IsSessionRunning (true,)
+  (now Enter from builder)
+session manager gone
+-- bus
+  signal time=1797043176.269438 sender=:1.82 -> destination=(null destination) path=/org/gnome/SessionManager/EndSessionDialog; interface=org.gnome.SessionManager.EndSessionDialog; member=Canceled
+  method call time=1797043184.038145 sender=:1.27 -> destination=:1.82 path=/org/gnome/SessionManager/EndSessionDialog; interface=org.gnome.SessionManager.EndSessionDialog; member=Open
+  method call time=1797043196.034036 sender=:1.27 -> destination=:1.82 path=/org/gnome/SessionManager/EndSessionDialog; interface=org.gnome.SessionManager.EndSessionDialog; member=Close
+  signal time=1797043196.035474 sender=:1.82 -> destination=(null destination) path=/org/gnome/SessionManager/EndSessionDialog; interface=org.gnome.SessionManager.EndSessionDialog; member=Closed
+  method call time=1797043205.171547 sender=:1.27 -> destination=:1.82 path=/org/gnome/SessionManager/EndSessionDialog; interface=org.gnome.SessionManager.EndSessionDialog; member=Open
+  signal time=1797043205.173048 sender=:1.82 -> destination=(null destination) path=/org/gnome/SessionManager/EndSessionDialog; interface=org.gnome.SessionManager.EndSessionDialog; member=Canceled
+[  187.838941] target2 systemd-logind[854]: Session 25 logged out. Waiting for processes to exit.
+[  187.840780] target2 systemd-logind[854]: Removed session 25.
+[  187.937082] target2 systemd-logind[854]: New session '26' of user 'mike' with class 'user' and type 'tty'.

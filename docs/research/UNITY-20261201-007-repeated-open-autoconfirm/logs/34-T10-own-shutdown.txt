@@ -1,0 +1,11 @@
+== t10 at 2026-12-12T03:11:44Z, boot 2026-12-12 05:09:30; 6.4.2-1+unity10; session manager 2167; session 3
+  gdbus: ()
+  [135.77 s] indicator power-off
+  (builder: Right, Enter once; the guest must power off)
+  RESULT of Right, Enter: the dialog was in SHUTDOWN mode with Shut Down focused (logs/34-T10-dialog-before-keys.png); Right wrapped to Restart and Enter restarted the guest (previous boot ended in reboot.target, 2026-12-12T03:13:45Z check). Wrong key in the test, not a defect. One confirmation was enough: no second dialog despite the client 3 s late. Repeated below with Enter only.
+  (session manager age 64 s)
+== t10 at 2026-12-12T03:16:25Z, boot 2026-12-12 05:14:12; 6.4.2-1+unity10; session manager 2191; session 4
+  gdbus: ()
+  [134.95 s] indicator power-off
+  (builder: Right, Enter once; the guest must power off)
+  repeat: one Enter on the focused Shut Down at 2026-12-12T03:16:43Z; the guest reached poweroff in about 8 s (vbox wait_for_state, 5 polls), no second dialog
