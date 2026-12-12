@@ -27,7 +27,8 @@ the default source and the panel's level-meter record streams. Earlier versions 
 `repro-unity2*.txt`, `v2-unity2-default.txt` and `full-sequence-unity2.txt` records (without the per-step state).
 
 - +unity2 (live then): input-only -> output-only -> duplex -> surround-2.1 -> duplex: SIGSEGV, 3 of 3
-  (`repro-unity2-b*.txt`; stack `repro-unity2-b-stack.txt`, same frames as above). The full -009 sequence crashes too
+  (`repro-unity2-b*.txt`; `repro-unity2-b-stack.txt` is the unsymbolized stack of one of them, with the same frame
+shape and offsets as the symbolized one above). The full -009 sequence crashes too
   (`full-sequence-unity2.txt`).
 - Without the input-only step (duplex <-> output-only, surround-2.1) no crash, also with `MALLOC_PERTURB_=165`
   (`repro-unity2.txt`, `repro-unity2-perturb.txt`), although the freed stream is written there as well: the fault
@@ -76,13 +77,14 @@ live +unity3 (`runs/install-unity4.txt`, sha256 there).
 | default sequence with `MALLOC_PERTURB_=165`, 3 runs (`unity4-perturb-*.txt`) | no crash |
 | input-only / output-only / duplex / surround-2.1 three times, `MALLOC_PERTURB_=165` (`unity4-long.txt`) | no crash |
 | duplex <-> output-only, surround-2.1 (`unity4-duplex-outonly.txt`) | no crash |
-| the full UNITY-20261212-009 sequence (ports, volume, null and remap sinks, default sinks, source ports, all profiles including `off`, PulseAudio restart), without G_DEBUG and with `G_DEBUG=fatal-criticals` (`unity4-full-*.txt`) | panel running at the end, no crash file; no CRITICAL (on +unity3 the same run crashed at a profile without input, and the input-keeping run logged one `g_object_set_data` CRITICAL) |
+| the full UNITY-20261212-009 sequence (ports, volume, null and remap sinks, default sinks, source ports, all profiles including `off`, PulseAudio restart), without G_DEBUG and with `G_DEBUG=fatal-criticals` (`unity4-full-*.txt`) | panel running at the end, no crash file; no CRITICAL (on +unity3 the same two runs crashed at the switch to `output:analog-surround-21`, UNITY-20261212-009 `pulseaudio/pa-panel-unity3-nofatal.txt` and `-fatal.txt`) |
 | valgrind memcheck, default sequence (`unity4-valgrind.txt`, `vg-u4-5058.log`) | `ERROR SUMMARY: 0 errors`; no invalid read or write. The other `vg-u4-*.log` files are forks of the panel that exec other programs and hold only valgrind's header |
 
 The level meter follows the input: after each return to duplex the panel has one record stream on the new source
-(`level-meter streams` lines), none left on removed sources. Every run used `G_SLICE=always-malloc`; the session's
-idle lock was off for the runs and set back to 300 s afterwards. valgrind and the test debs were removed and the live
-+unity3 reinstalled after the runs. PipeWire: not tested (no PipeWire target).
+(`level-meter streams` lines), none left on removed sources. The runs made with the current `repro.sh` set
+`G_SLICE=always-malloc` for the panel; the two full-sequence runs used the -009 script, which does not. The session's
+idle lock was off for the runs. Afterwards valgrind and the test debs were removed, the live +unity3 reinstalled and
+the idle lock set back to 300 s (`runs/target-after-cleanup.txt`). PipeWire: not tested (no PipeWire target).
 
 ## Known gaps
 
@@ -90,3 +92,9 @@ idle lock was off for the runs and set back to 300 s afterwards. valgrind and th
   profile without input, moving the input slider or mute could touch a freed stream. Not reproduced. Also
   `add_stream()` reads an old stream pointer (`:1076`). With the libgvc and panel re-sync, UNITY-20261212-013.
 - The level meter's `pa_stream` is not disconnected when the dialog is destroyed (not verified).
+
+## Verifier
+
+2026-12-12: round 1 **FAIL** on the card (a sentence said every run used `G_SLICE=always-malloc`; the two full-sequence
+runs did not); diff, changelog, build and the red/green records checked out. Card corrected and the target state after
+cleanup recorded.

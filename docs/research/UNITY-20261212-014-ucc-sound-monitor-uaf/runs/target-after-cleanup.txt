@@ -1,0 +1,17 @@
+Sat Dec 12 11:59:19 UTC 2026
+libunity-control-center1 15.04.0+23.04.20230220-0ubuntu13+unity3
+unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity3
+valgrind: dpkg-query: no packages found matching valgrind
+unity-control-center-dbgsym: dpkg-query: no packages found matching unity-control-center-dbgsym
+idle-delay: uint32 300
+~/u4 absent
+~/c014 absent
+~/repro.sh absent
+~/pa-panel-check.sh absent
+~/paparse.py absent
+Commandline: apt-get install -y -q --no-install-recommends valgrind
+Install: valgrind:amd64 (1:3.26.0-0ubuntu1)
+Commandline: apt-get purge -y -q valgrind unity-control-center-dbgsym
+Purge: unity-control-center-dbgsym:amd64 (15.04.0+23.04.20230220-0ubuntu13+unity4), valgrind:amd64 (1:3.26.0-0ubuntu1)
+Commandline: apt-get install -y -q --allow-downgrades unity-control-center=15.04.0+23.04.20230220-0ubuntu13+unity3 libunity-control-center1=15.04.0+23.04.20230220-0ubuntu13+unity3
+Downgrade: unity-control-center:amd64 (15.04.0+23.04.20230220-0ubuntu13+unity4, 15.04.0+23.04.20230220-0ubuntu13+unity3), libunity-control-center1:amd64 (15.04.0+23.04.20230220-0ubuntu13+unity4, 15.04
