@@ -1,0 +1,16 @@
+UNITY-20261212-004: live check of cinnamon-session 6.4.2-1+unity11 after publication (2026-12-12T05:39:01Z, snapshot
+unity-resolute-20261212-004).
+
+Served files (http://192.168.56.10:8080/pool/main/c/cinnamon-session/) equal the gated build by sha256:
+  cinnamon-session_6.4.2-1+unity11_amd64.deb      90c4c6a79b0dd3ecb943392d8ed97d3c16116d2e301dbfaa99975eafee4901aa
+  cinnamon-session-common_6.4.2-1+unity11_all.deb  702acecc2e11e247dd832f325388a38cefcaea208b3bf6be7ed9ee31d48e9cae
+Packages also still lists unity +unity17 and cinnamon-session +unity10.
+
+target-desktop: apt-get update; downgrade to +unity10 from the repository; apt's candidate 6.4.2-1+unity11; upgrade
+from the live repository (the downloaded debs have the sha256 above); dpkg --audit empty; cold cycle; capture 3 min
+after boot: ../target/S3-live-csm11.txt (cinnamon-session +unity11, u-s-d +unity18, unity +unity17, unity-session +unity2).
+
+Result: one unity-settings-daemon, the main process of its service, NRestarts=0; no failed user unit; no app unit
+restarted. Against S3c the only differences are the ones seen between earlier boots: the AT-SPI bus started by systemd
+(with its two clients, as in S2 and S1-usd18), evolution-alarm-notify's systemd copy surviving (as in S0c, S2b and
+every record before S3) and zeitgeist-datahub's unit running.

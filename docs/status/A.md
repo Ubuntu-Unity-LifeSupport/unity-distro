@@ -3,30 +3,23 @@
 Test desktop: `target` (192.168.56.20, VM `target-desktop`, snapshot `Clean-updated-2026-09-23`)
 Build directory: `~/work/a`
 
-## Now (2026-12-10, paused)
+## Now (2026-12-12)
 
-Paused by May's order (through C); resume only when C writes.
+**UNITY-20261017-001** (one launcher for autostart entries), BLOCKED: waiting for B's cinnamon-session +unity10
+(UNITY-20261201-007) to be live; C says when. Branch `a/UNITY-20261017-001`, worktree `~/work/a/unity-distro-1017-001`.
 
-**UNITY-20261017-001** (one launcher for autostart entries), with UNITY-20261202-006 as far as its u-s-d gate needs it.
-Branch `a/UNITY-20261017-001`, worktree `~/work/a/unity-distro-1017-001`. Package commits are local, not pushed:
-unity-settings-daemon `32358e4` (+unity18), unity-session `d908ae1` (+unity3, built).
-
-Resume, in this order:
-1. After C's "cache ready": build unity-settings-daemon +unity18 (`/srv/build/A-1017-001/rebuild-usd.sh` in tmux, copy
-   in `~/work/a/drafts-1017-001/rebuild-20261210/`). Check that the chroot is not older than the gate's 7 days.
-2. State S1 of the test plan on target, card, PATCHES, Verifier, gate (known gap: UNITY-20261210-001), C's approval,
-   publication, live check.
-3. cinnamon-session +unity11, not started: after B's +unity10 is live.
-4. unity-session +unity3 last. Then pause again.
-
-Plan and draft card: `docs/research/UNITY-20261017-001-autostart-one-launcher/`.
+- Publication 1 of 3 done: unity-settings-daemon +unity18 live 2026-12-12 01:50:31Z, merged (main e37d9fa).
+  UNITY-20261202-006 DONE with it.
+- Next: cinnamon-session +unity11 on B's published +unity10 (record S0 again with +unity10 first), states S2/S3, gate.
+- Then unity-session +unity3 (`d908ae1`, built 2026-12-10, `build-unity-session/` uncommitted in the worktree): S4,
+  restart and session-end checks on the gated debs, gate. Then DONE and pause.
+- Chroot 20261210T000000Z usable for gates until 2026-12-17. Merge origin/main before each gate.
 
 ## State of `target`
 
-2026-12-10: restored from `Published-stack-2026-10-08`, full-upgraded to the live versions, cold-cycled, then shut
-down for the pause. cinnamon-session +unity9, light-locker +unity6, unity +unity16, unity-session +unity2,
-unity-settings-daemon +unity17, compiz-core +unity3, lightdm +unity2, xserver-xorg-core +unity2, kernel 7.0.0-48.
-No test packages, no cinnamon-session debug drop-in. `~/.dirty` present (it is part of that snapshot).
+2026-12-12: live stack with unity-settings-daemon +unity18 (from the repository), cinnamon-session +unity9,
+light-locker +unity6, unity +unity16, unity-session +unity2, kernel 7.0.0-48; running. No debug drop-in. `~/.dirty`
+present. Restored from `Published-stack-2026-10-08` on 2026-12-10.
 Earlier states below are history:
 
 2026-10-08 03:15Z: published stack from our repository, including u-s-d
