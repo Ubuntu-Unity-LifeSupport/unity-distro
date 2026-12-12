@@ -1,0 +1,43 @@
+== listed at 2026-12-12T06:47:45Z: indicator 0.0.6+17.10.20170605-0ubuntu7+unity2
+  labels: Bluetooth|Видимый|Connected mouse|Trusted speaker|Paired headset|Параметры Bluetooth…|Подключение|Подключение|Подключение|Отправить файлы…|
+  root: 'accessible-desc': <'Bluetooth (connections)'> 'icon': <('themed', <['bluetooth-paired', 'bluetooth', 'bluetooth-paired-symbolic', 'bluetooth-symbolic']> 'title': <'Bluetooth'> 
+-- 1 Alias rename of the paired device
+  Changed signals since the previous step: 4
+  labels: Bluetooth|Видимый|Connected mouse|Trusted speaker|Paired headset (renamed)|Параметры Bluetooth…|Подключение|Подключение|Подключение|Отправить файлы…|
+  root: 'accessible-desc': <'Bluetooth (connections)'> 'icon': <('themed', <['bluetooth-paired', 'bluetooth', 'bluetooth-paired-symbolic', 'bluetooth-symbolic']> 'title': <'Bluetooth'> 
+-- 2 RSSI on the paired device
+  Changed signals since the previous step: 0
+  labels: Bluetooth|Видимый|Connected mouse|Trusted speaker|Paired headset (renamed)|Параметры Bluetooth…|Подключение|Подключение|Подключение|Отправить файлы…|
+  root: 'accessible-desc': <'Bluetooth (connections)'> 'icon': <('themed', <['bluetooth-paired', 'bluetooth', 'bluetooth-paired-symbolic', 'bluetooth-symbolic']> 'title': <'Bluetooth'> 
+-- 3 Alias set to its current value
+  Changed signals since the previous step: 0
+  labels: Bluetooth|Видимый|Connected mouse|Trusted speaker|Paired headset (renamed)|Параметры Bluetooth…|Подключение|Подключение|Подключение|Отправить файлы…|
+  root: 'accessible-desc': <'Bluetooth (connections)'> 'icon': <('themed', <['bluetooth-paired', 'bluetooth', 'bluetooth-paired-symbolic', 'bluetooth-symbolic']> 'title': <'Bluetooth'> 
+-- 4 PairDevice of scan-5 (Paired true, UUIDs with OPP)
+  Changed signals since the previous step: 6
+  labels: Bluetooth|Видимый|Connected mouse|scan-5|Trusted speaker|Paired headset (renamed)|Параметры Bluetooth…|Подключение|Подключение|Отправить файлы…|
+  root: 'accessible-desc': <'Bluetooth (connections)'> 'icon': <('themed', <['bluetooth-paired', 'bluetooth', 'bluetooth-paired-symbolic', 'bluetooth-symbolic']> 'title': <'Bluetooth'> 
+-- 5 UUIDs of the trusted speaker gain OPP
+  Changed signals since the previous step: 5
+  labels: Bluetooth|Видимый|Connected mouse|scan-5|Trusted speaker|Paired headset (renamed)|Параметры Bluetooth…|
+  root: 'accessible-desc': <'Bluetooth (connections)'> 'icon': <('themed', <['bluetooth-paired', 'bluetooth', 'bluetooth-paired-symbolic', 'bluetooth-symbolic']> 'title': <'Bluetooth'> 
+-- 6a the connected-only mouse disconnects
+  Changed signals since the previous step: 5
+  labels: Bluetooth|Видимый|scan-5|Trusted speaker|Paired headset (renamed)|Параметры Bluetooth…|
+  root: 'accessible-desc': <'Bluetooth (on)'> 'icon': <('themed', <['bluetooth-active', 'bluetooth', 'bluetooth-active-symbolic', 'bluetooth-symbolic']> 'title': <'Bluetooth'> 
+-- 6b it connects again
+  Changed signals since the previous step: 6
+  labels: Bluetooth|Видимый|Connected mouse|scan-5|Trusted speaker|Paired headset (renamed)|Параметры Bluetooth…|
+  root: 'accessible-desc': <'Bluetooth (connections)'> 'icon': <('themed', <['bluetooth-paired', 'bluetooth', 'bluetooth-paired-symbolic', 'bluetooth-symbolic']> 'title': <'Bluetooth'> 
+-- 7 RemoveDevice of the connected mouse
+  Changed signals since the previous step: 5
+  labels: Bluetooth|Видимый|scan-5|Trusted speaker|Paired headset (renamed)|Параметры Bluetooth…|
+  root: 'accessible-desc': <'Bluetooth (on)'> 'icon': <('themed', <['bluetooth-active', 'bluetooth', 'bluetooth-active-symbolic', 'bluetooth-symbolic']> 'title': <'Bluetooth'> 
+-- 8a mock stopped (pid 4501)
+  Changed signals since the previous step: 2
+  labels: Bluetooth|Видимый|Параметры Bluetooth…|
+  root: 'accessible-desc': <'Bluetooth (off)'> 'icon': <('themed', <['bluetooth-disabled', 'bluetooth', 'bluetooth-disabled-symbolic', 'bluetooth-symbolic']> 'title': <'Bluetooth'> 
+-- 8b mock restarted with 4 scan devices and the paired headset
+  Changed signals since the previous step: 4
+  labels: Bluetooth|Видимый|Paired headset|Параметры Bluetooth…|
+  root: 'accessible-desc': <'Bluetooth (on)'> 'icon': <('themed', <['bluetooth-active', 'bluetooth', 'bluetooth-active-symbolic', 'bluetooth-symbolic']> 'title': <'Bluetooth'> 
