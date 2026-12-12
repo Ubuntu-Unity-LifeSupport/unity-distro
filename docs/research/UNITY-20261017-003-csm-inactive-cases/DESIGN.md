@@ -1,6 +1,7 @@
 # UNITY-20261017-003 part 2: end-session requests in a session nobody is in front of (cinnamon-session +unity12)
 
-Agent B. **Round 6**, 2026-12-12 (round 4 REVISE, dc-round4.md; round 5 REVISE, dc-round5.md). No code yet. Round 6
+Agent B. **Round 6**, 2026-12-12: **APPROVE with conditions** (dc-round6.md; round 4 REVISE, dc-round4.md; round 5 REVISE,
+dc-round5.md). The conditions are listed at the end and are applied in code. Round 6
 changes only the rules DC round 5 named; they are marked "(round 6)".
 
 History:
@@ -297,3 +298,19 @@ lock's mode recorded, never dropping the lock; patch B's list complete apart fro
 
 Round 4's questions were answered in dc-round4.md: a timed settle, waiting under rule 1 with re-evaluation and the
 escape, and ConsoleKit2's strict Can*.
+
+## Conditions of the APPROVE (dc-round6.md), applied in code
+
+1. `deciding` is a depth counter, raised and lowered in each of the three guarded functions. The gate's Can* calls
+   and `csm_system_refresh_presence()` are plain synchronous calls with no nested main loop.
+2. The guard suppresses only the `query_reevaluate` call. The presence handler always arms or removes the settle
+   timer. The invariant "UNSETTLED ⇔ `settle_timeout_id != 0`" is checked with `g_warn_if_fail` in the handler and
+   in the settle callback.
+3. The last-client exit forces LOGOUT when `shell_dialog_wanted || shell_dialog_open ||
+   csm_manager_is_logout_inhibited ()`, the set that branch 3 would cancel. It asks the gate only otherwise.
+4. The shell's owner is taken from `g_dbus_proxy_get_name_owner (shell_dialog_proxy)` after a successful Open. If
+   that is NULL, the Open counts as failed.
+5. The settle timer uses `g_timeout_add (3000)`. T13 passes when no "Not responding" inhibitor appears before the
+   query timer's own callback.
+6. At the outermost exit of `deciding`: if a presence change was recorded during it and the phase is still
+   QUERY_END_SESSION with `query_deferred` or `shell_dialog_open` set, log a `g_warning`.
