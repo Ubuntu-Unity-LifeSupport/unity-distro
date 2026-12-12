@@ -1,0 +1,32 @@
+UNITY-20261201-007: target test of cinnamon-session 6.4.2-1+unity10 (source commit fad7453), together with unity
+7.7.1+26.04.20260306-0ubuntu3+unity17 (source e23e3905, published under UNITY-20261201-006); 2026-12-12 02:26-03:52Z,
+target2
+
+Target: target-desktop-2 at Clean-2 plus the live archive at 2026-12-12 02:26Z (InRelease 01:45:20 UTC: cinnamon-session
++unity9, unity +unity16, unity-settings-daemon +unity18, compiz-core +unity3; logs/20). Then this build was installed
+with dpkg -i (dpkg -V clean, logout-prompt true; logs/21):
+  9d6f8562229007efc5896c91440b77467642ad60c38a824c6d33bf4d85a0c925  cinnamon-session_6.4.2-1+unity10_amd64.deb
+  caada767c1509e14dbb5379640502c1a6c4fea9f08b7d435003da9c6df1bb52f  cinnamon-session-common_6.4.2-1+unity10_all.deb
+These are the files of build-csm10/UNITY-20261201-007-cinnamon-session-build-manifest.json (source_commit fad7453); the
+install log (logs/21) prints the first 16 hex digits of each, which match; the files copied to target2 were taken from
+build-csm10/ directly.
+After a cold cycle the running session manager maps no deleted file (logs/22). Every test ran in its own cold boot
+with the session manager at least 60 s old. Full table: README "Combined target2 run".
+
+Results (logs/23-37):
+1. T1, the -007 foreground reproduction (Logout(1), app inhibitor, a client 5 s late): no logout for 30 s after the
+   late answer; one Enter logs out.
+2. T2 (switched away, back after 40 s): the dialog is up and the session waits (before: logout with no click). The
+   dialog then takes no input: UNITY-20261212-003, pre-existing (control on unity +unity16, logs/41).
+3. T3, T7, T8, T9: the dialog waits; one confirmation (two for the indicator's own Log Out with an unseen inhibitor)
+   ends the session, no loop.
+4. T4 / -006 / condition (c): after an XSMP client's cancel, dbus-monitor shows cinnamon-session's Close and Unity's
+   Closed; the session runs again; a later external Logout(0) is shown, not confirmed (logs/25-26).
+5. T10, T12: one Enter on Shut Down powers off in about 8 s; with an inhibitor and a late client, no poweroff without a
+   key. T11: Restart with an inhibitor only refreshes on the late answer; Escape returns to the session.
+6. T5 regressions: foreground logout 0.3 s; non-interactive external Logout(0) 0.3 s, no dialog; UNITY-20261129-001 P1
+   31 s (+unity9 about 31 s) and P7 latch as on +unity9.
+
+Limitations: T10's first try sent the wrong key and restarted the guest from inside (logs/34); repeated after a cold
+cycle. The non-interactive check uses an external Logout(0), because the indicator's own logout always shows Unity's
+dialog (unchanged, SessionDBusManager.cpp:128-131).

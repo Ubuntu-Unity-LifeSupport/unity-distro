@@ -235,12 +235,17 @@ Setup (logs/20-22):
   build-unity17/; dpkg -V is clean; logout-prompt is true.
 - After a cold cycle, compiz and the session manager run the new files. compiz's "(deleted)" mappings are xshmfence
   memfds, gvfs metadata and a SysV segment, not libraries.
-- Each test ran in its own cold boot, with the session manager at least 60 s old. Keys were sent with the vbox tool.
-  logs/38-39 are the T2 repeat and its control.
+- Keys were sent with the vbox tool. Each test was meant to run in its own cold boot with the session manager at least
+  60 s old. The exceptions are listed here, and the Verifier's findings were rerun (logs/50-56, below):
+  - The age line is recorded from logs/27 on, through boot-wait.sh. T1's session manager was about 69 s old (logs/22,
+    23). For T2 (logs/24) and T4/T6 (logs/25-26) the age was waited for but not recorded.
+  - t5n and its replacement ran in the T11 boot (logs/33). They are superseded by logs/53.
+  - logs/39's valid control ran in the same boot as its invalid first attempt.
+  - logs/38-39 are the T2 repeat and its control.
 
 | test | log | result |
 |---|---|---|
-| T1, the -007 foreground reproduction: Logout(1), app inhibitor, a client 5 s late, no key | 23 | **pass**: alive 30 s after the late answer, Unity's dialog waiting; one Enter logs out |
+| T1, the -007 foreground reproduction: Logout(1), app inhibitor, a client 5 s late, no key | 23 | **pass**: alive 30 s after Logout(1), about 25 s after the late answer, Unity's dialog waiting; one Enter logs out |
 | T2, switched away, Logout(1) with an app inhibitor, return after 40 s | 24, 38 | **first half pass**: the dialog is up on return and the session waits (+unity9/+unity15: logout with no click). **Second half fails**: the dialog takes no input after the return (below) |
 | T3, the indicator's Log Out with an app inhibitor | 29 | **pass**: the first Enter shows a second dialog that lists the inhibitor; the second Enter logs out |
 | T4 / -006 / (c): an own logout held by an XSMP client's interaction, then the client cancels | 25 | **pass**: dbus-monitor shows the session manager's Close and Unity's Closed; the dialog is hidden; IsSessionRunning true |
@@ -248,12 +253,13 @@ Setup (logs/20-22):
 | T7: foreground Logout(1) with an app inhibitor | 28 | **pass**: 20 s with no key; one Enter logs out, no loop |
 | T8: Unity.Session.Logout, app inhibitor, a client 5 s late, no key | 30 | **pass**: alive 30 s, the dialog lists the inhibitor; one Enter logs out |
 | T9: Logout(0) with only a client 20 s late | 31 | **pass**: the dialog keeps waiting after the answer; one Enter logs out |
-| T10: the indicator's power-off, a client 3 s late | 34 | **pass**: one Enter on Shut Down powers off in about 8 s, no second dialog. The first try used the wrong key (below) |
-| T11: RequestReboot, app inhibitor, a client 8 s late; Restart | 32 | **pass**: the dialog comes back with the inhibitor; the late answer only refreshes it, no reboot; Escape, the session runs again |
-| T12: external org.gnome.SessionManager.Shutdown, app inhibitor, a client 5 s late | 35 | **pass**: no poweroff in 30 s with no key; Shut Down + Enter powers off in about 8 s |
+| T10: the indicator's power-off, a client 3 s late | 34, 55 | **pass** (rerun, logs/55): the client answered 3 s after the query; one Enter on the focused Shut Down; the session manager logs "Requesting system shutdown" with no second dialog; the vbox tool saw the poweroff 8 s after the Enter; the previous boot's journal ends in poweroff.target. The first try used the wrong key (below) |
+| T11: RequestReboot, app inhibitor, a client 8 s late; Restart | 32, 54 | **pass** (rerun, logs/54, screenshots 54-T11-1..4): Restart focused, Enter, the dialog closes; after the late answer the session manager's first Open of the inhibited own request brings the dialog back with the inhibitor; no reboot without a key; Escape, the session runs again. The refresh of an inhibited dialog already shown is covered by the unit test OwnInhibitedRequestConfirmsOnlyWithoutInhibitors, not on target. logs/32's "dialog back" screenshot is identical to the one before the keys and proves nothing |
+| T12: external org.gnome.SessionManager.Shutdown, app inhibitor, a client 5 s late | 35 | **pass**: no poweroff in 30 s with no key; Shut Down + Enter: the vbox tool saw the poweroff 8 s after the Enter (wait_for_state 05:19:59-05:20:07 +02:00) |
 | T5: foreground Logout(1), no inhibitor (a1) | 27 | **pass**: ends in 0.3 s |
-| T5: non-interactive mode | 33 | **pass**: an external Logout(0) without inhibitors ends in 0.3 s with no dialog. The indicator's own logout shows the dialog anyway, see below |
-| T5: UNITY-20261129-001 P1 and P7 | 36, 37 | **pass**: P1 ends in 31 s (+unity9 about 31 s); P7's latch holds through IgnoreInhibitors, Cancel and Restart |
+| T5: non-interactive mode | 53 | **pass** (rerun in its own boot, r7.sh t5x): an external Logout(0) without inhibitors gets Open, then ConfirmedLogout and Closed at once (capture 53-rerun-T5-mon-t5x.txt); the session ends in 0.3 s with no dialog. The indicator's own logout shows the dialog anyway, see below (logs/33) |
+| T5: UNITY-20261129-001 P1 and P7 | 36, 52 | **pass**: P1 ends in 31 s (+unity9 about 31 s); P7 (rerun, logs/52; the first run's log was lost to a relative path) holds the latch through IgnoreInhibitors, Cancel and Restart and ends 29 s later after the slow client, as on +unity9 |
+| T4's control on unpatched Unity (DESIGN T4, "first on +unity15") | - | **not run on target**; the unit tests cover it (CloseForgetsOwnPendingAction fails on +unity16) |
 
 Corrections to the design's test steps, found on target:
 - **Keys in the dialogs.** SHUTDOWN mode (T10) opens with Shut Down focused, and Right wraps to Restart. In FULL mode
@@ -271,7 +277,8 @@ inactive, it takes no input after the return:
 - Keys reach the X server on the session's VT, but keyboard focus stays on the desktop window. A mouse click on
   Log Out does nothing, and nothing goes out on the bus. compiz is alive (logs/38).
 - The same happens when the dialog is opened by Unity's own com.canonical.Unity.Session.RequestLogout while switched
-  away, without any session-manager request (logs/39). Neither path goes through the code this task changes.
+  away, without any session-manager request (logs/39). That path does not go through the code this task changes. The
+  T2 dialog itself is opened from the changed Open handler (an external request with inhibitors).
 - A fresh request from the indicator does not bring the keyboard back.
 - Before this task the case was not reachable: the session logged out on return with no click, which is the -007
   defect.
@@ -294,19 +301,41 @@ What the user can still do with the dead dialog (`ctl.sh`; logs/40 on +unity17, 
 | the indicator's Log Out, then Enter | the session does not end |
 | an external Logout(0) | the session does not end; the session manager is back in RUNNING (IsSessionRunning true), not stuck in a request |
 
-So the rest of the desktop stays usable, but the session cannot be ended from the UI until restart.
+So the rest of the desktop stays usable, but the session cannot be ended from the UI until restart. Not tried: the
+indicator's Shut Down or Restart, and a second switch away and back.
 
-**How +unity17 changes its reach.** With +unity17, an external logout request that arrives while the session's VT is
-inactive (the -007 path, T2) ends in this dead dialog. Before, it ended in an unrequested logout. UNITY-20261212-003 is
-pre-existing, but this path now reaches it more often. The trade is accepted for this task: no work is lost and the
-desktop stays usable.
+**How +unity17 changes its reach.** With +unity17, an external logout request with an app inhibitor that arrives while
+the session's VT is inactive (the -007 path, T2) ends in this dead dialog. Before, it ended in an unrequested logout.
+Without an inhibitor, a switched-away Logout(1) still ends in about 31 s (P1). UNITY-20261212-003 is pre-existing, but
+this path now reaches it more often. The trade was accepted by C on 2026-12-12 and reported to May the same day: no
+work is lost and the desktop stays usable.
+
+**User-visible behaviour change (intended, DESIGN R3-2).** In non-interactive mode, an external request whose
+inhibitors go away now waits for a click instead of going ahead.
 
 Residual items of this task, on the board:
 - UNITY-20261212-001: a unit test for Close after a user-cancelled external dialog.
 - UNITY-20261212-002: the wording of the +unity17 changelog.
 - UNITY-20261212-003: the end-session dialog opened while the VT is inactive takes no input.
+- UNITY-20261212-006: an end-session request routed to the Gtk dialog (KEY_FORCE_GTK_END_SESSION) leaves Unity's own
+  pending action set (the remaining -006 gap in DESIGN.md).
+- UNITY-20261212-007: inhibitors_shown_ is a single flag, not a per-request set (the recorded limitation).
 
 target2 was restored to Clean-2 afterwards and checked from inside (logs/42).
+
+### Reruns after the Verifier (2026-12-12 04:04-04:37Z, logs/50-56)
+
+target2 was set up again from Clean-2 with the same live archive and the same gated debs (hashes, dpkg -V clean,
+logout-prompt true; logs/50). Every log went to an absolute path on the builder, and every guest-side output to ~/p1.
+Each rerun had its own cold boot with the session manager 63-67 s old (logs/51-55).
+- logs/51 checks the running versions: the session manager maps no deleted file; compiz only xshmfence memfds.
+- logs/52 is P7, logs/53 the non-interactive check with its capture, logs/54 T11 with four screenshots, and logs/55
+  T10 with the late client's output read in the next boot.
+- logs/56: target2 restored to Clean-2 and checked from inside.
+
+unity +unity17 for its publication under UNITY-20261201-006 was rebuilt from e23e3905 with that task ID
+(build-unity17-006/). All ten binaries and the .dsc are byte-identical to the tested build-unity17/
+(build-unity17-006/compare-with-tested.txt).
 
 ## Earlier state, 2026-12-10 (paused; superseded)
 

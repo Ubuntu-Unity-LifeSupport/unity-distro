@@ -1,0 +1,33 @@
+  (session manager age 65 s)
+  suppress: false
+== t11 at 2026-12-12T04:30:07Z, boot 2026-12-12 06:27:54; 6.4.2-1+unity10; session manager 2141; session 3
+  gdbus: ()
+  [135.52 s] RequestReboot
+  (builder: screenshot, Left, Enter at once; then 't11b')
+== t11b at 2026-12-12T04:30:19Z, boot 2026-12-12 06:27:54; 6.4.2-1+unity10; session manager 2141; session 3
+  [149.43 s] +5 s: alive; IsSessionRunning (false,)
+  [154.47 s] +10 s: alive; IsSessionRunning (false,)
+  [159.57 s] +15 s: alive; IsSessionRunning (false,)
+  [164.86 s] +20 s: alive; IsSessionRunning (false,)
+  [   65.866319] target2 systemd[1172]: Started unity-session.service - Unity Session Manager.
+  [   75.431491] target2 systemd[1172]: Reached target unity-session.target - User systemd services for the Unity graphical session.
+  (builder: screenshot, Escape, then 't11c')
+-- xsmp-slow (late client)
+      0.00 s  connected, client id 10f6f813a7c739b734179704980714372300000021410051
+      0.00 s  SaveYourself (save_type 1, shutdown 0, interact_style 0, fast 0)
+      0.00 s  SaveYourselfDone(True)
+      0.00 s  SaveComplete
+      9.67 s  SaveYourself (save_type 0, shutdown 1, interact_style 2, fast 0)
+     17.85 s  InteractRequest(SmDialogNormal)
+     17.85 s  Interact granted; InteractDone(cancel=False), SaveYourselfDone(True)
+     17.85 s  SaveComplete
+     20.03 s  SmcCloseConnection
+== t11c at 2026-12-12T04:30:53Z, boot 2026-12-12 06:27:54; 6.4.2-1+unity10; session manager 2141; session 3
+  [181.88 s] after Escape: alive; name owner :1.27; IsSessionRunning (true,)
+  screenshots (builder, vbox): 54-T11-1 after Left (Restart focused, SHUTDOWN-mode dialog from RequestReboot);
+  54-T11-2 right after Enter (the dialog closed, Unity's own Reboot request sent); 54-T11-3 at +23 s, after the late
+  client's answer (17.85 s on its clock): the dialog is back, listing the inhibitor (the session manager's first Open of
+  the inhibited own request, sent when the query completed); 54-T11-4 after Escape: dialog gone.
+  Order seen: the session manager Opens only after the late answer, so this run exercises the inhibited own request's
+  first Open, not a refresh of a dialog already shown; the refresh path is covered by the unit test
+  OwnInhibitedRequestConfirmsOnlyWithoutInhibitors. No reboot without a key; after Escape IsSessionRunning true.

@@ -1,0 +1,13 @@
+UNITY-20261201-007: peer notice for cinnamon-session 6.4.2-1+unity10 (published alone)
+
+2026-12-12 ~03:55Z, B -> A (cross-session message): plan to publish cinnamon-session 6.4.2-1+unity10 (source fad7453 on
+b/UNITY-20261201-007) alone after C's slot; one quilt patch on +unity9; no new Depends; no records of B in unity-resolute.
+
+2026-12-12 ~03:57Z, A -> B: "ACK for cinnamon-session 6.4.2-1+unity10 (UNITY-20261201-007, fad7453) published alone;
+no conflict. I have no pending records in unity-resolute (u-s-d +unity18 is live). My next aptly step is
+cinnamon-session +unity11 (now UNITY-20261212-004), built on your published +unity10 after you say it is live."
+
+Slot: C's GO on 2026-12-12 (publication 2 of the day). Live snapshot before this publication:
+unity-resolute-20261017-001 (publish record UNITY-20261017-001, 2026-12-12T01:50:31Z), cross-checked with
+/srv/aptly/public/dists/resolute/main/binary-amd64/Packages (unity-settings-daemon +unity18 served, cinnamon-session at
+most +unity9).

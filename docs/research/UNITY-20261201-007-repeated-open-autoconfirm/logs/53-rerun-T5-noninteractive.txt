@@ -1,0 +1,14 @@
+  (session manager age 63 s)
+== t5x at 2026-12-12T04:27:20Z, boot 2026-12-12 06:25:08; 6.4.2-1+unity10; session manager 2186; session 4
+  suppress: true
+  [133.33 s] external Logout(0)
+  [133.62 s] session manager gone (0,3 s after the reference point)
+-- bus (EndSessionDialog)
+  method call time=1797049641.523115 sender=:1.44 -> destination=:1.96 path=/org/gnome/SessionManager/EndSessionDialog; interface=org.gnome.SessionManager.EndSessionDialog; member=Open
+  signal time=1797049641.523830 sender=:1.96 -> destination=(null destination) path=/org/gnome/SessionManager/EndSessionDialog; interface=org.gnome.SessionManager.EndSessionDialog; member=ConfirmedLogout
+  signal time=1797049641.523840 sender=:1.96 -> destination=(null destination) path=/org/gnome/SessionManager/EndSessionDialog; interface=org.gnome.SessionManager.EndSessionDialog; member=Closed
+-- journal (session manager, since the start of the step)
+  [  131.914846] target2 systemd-logind[941]: New session '19' of user 'mike' with class 'user' and type 'tty'.
+  [  131.993787] target2 systemd-logind[941]: Session 19 logged out. Waiting for processes to exit.
+  [  131.995295] target2 systemd-logind[941]: Removed session 19.
+  [  132.087282] target2 systemd-logind[941]: New session '20' of user 'mike' with class 'user' and type 'tty'.
