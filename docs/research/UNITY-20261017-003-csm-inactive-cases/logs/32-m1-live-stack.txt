@@ -1,0 +1,77 @@
+== m1 live at 2026-12-12T16:54:43Z, boot 2026-12-12 18:50:17
+  [266.02] A: in front, no lock
+    mike: active 5 2
+    2 1000 mike -     1209 manager - no -
+    5 1000 mike seat0 1388 user    - no -
+    inhibitor: ModemManager                 0    root 1058 ModemManager    sleep                                                    ModemManager needs to reset devices                       delay
+    inhibitor: NetworkManager               0    root 1028 NetworkManager  sleep                                                    NetworkManager needs to turn off networks                 delay
+    inhibitor: Realtime Kit                 0    root 1288 rtkit-daemon    sleep                                                    Demote realtime scheduling and stop canary.               delay
+    inhibitor: UPower                       0    root 2850 upowerd         sleep                                                    Pause device polling                                      delay
+    inhibitor: Unattended Upgrades Shutdown 0    root 1088 unattended-upgr shutdown                                                 Stop ongoing upgrades or perform upgrades before shutdown delay
+    inhibitor: mike                         1000 mike 2332 unity-settings- sleep                                                    GNOME needs to lock the screen                            delay
+    inhibitor: Блокировщик экрана           1000 mike 2872 light-locker    sleep                                                    Заблокировать экран при спящем/ждущем режимах             delay
+    inhibitor: Блокировщик экрана           1000 mike 2872 light-locker    sleep                                                    Заблокировать экран при спящем/ждущем режимах             delay
+    CanPowerOff: s "yes"
+    CanReboot: s "yes"
+  [270.71] B: in front, an application's suspend inhibitor (csm's lock expected)
+    mike: active 5 2
+    2 1000 mike -     1209 manager - no -
+    5 1000 mike seat0 1388 user    - no -
+    inhibitor: ModemManager                 0    root 1058 ModemManager    sleep                                                    ModemManager needs to reset devices                       delay
+    inhibitor: NetworkManager               0    root 1028 NetworkManager  sleep                                                    NetworkManager needs to turn off networks                 delay
+    inhibitor: Realtime Kit                 0    root 1288 rtkit-daemon    sleep                                                    Demote realtime scheduling and stop canary.               delay
+    inhibitor: UPower                       0    root 2850 upowerd         sleep                                                    Pause device polling                                      delay
+    inhibitor: Unattended Upgrades Shutdown 0    root 1088 unattended-upgr shutdown                                                 Stop ongoing upgrades or perform upgrades before shutdown delay
+    inhibitor: mike                         1000 mike 2331 cinnamon-sessio shutdown:sleep                                           user session inhibited                                    block-weak
+    inhibitor: mike                         1000 mike 2332 unity-settings- sleep                                                    GNOME needs to lock the screen                            delay
+    inhibitor: Блокировщик экрана           1000 mike 2872 light-locker    sleep                                                    Заблокировать экран при спящем/ждущем режимах             delay
+    inhibitor: Блокировщик экрана           1000 mike 2872 light-locker    sleep                                                    Заблокировать экран при спящем/ждущем режимах             delay
+    CanPowerOff: s "yes"
+    CanReboot: s "yes"
+  [279.37] C: switched away, lock held
+    mike: online 5 2
+     2 1000 mike    -     1209 manager       - no -
+    39  109 lightdm -     5135 manager-early - no -
+     5 1000 mike    seat0 1388 user          - no -
+    c1  109 lightdm seat0 5129 greeter       - no -
+    inhibitor: ModemManager                 0    root 1058 ModemManager    sleep                                                    ModemManager needs to reset devices                       delay
+    inhibitor: NetworkManager               0    root 1028 NetworkManager  sleep                                                    NetworkManager needs to turn off networks                 delay
+    inhibitor: Realtime Kit                 0    root 1288 rtkit-daemon    sleep                                                    Demote realtime scheduling and stop canary.               delay
+    inhibitor: UPower                       0    root 2850 upowerd         sleep                                                    Pause device polling                                      delay
+    inhibitor: Unattended Upgrades Shutdown 0    root 1088 unattended-upgr shutdown                                                 Stop ongoing upgrades or perform upgrades before shutdown delay
+    inhibitor: mike                         1000 mike 2331 cinnamon-sessio shutdown:sleep                                           user session inhibited                                    block-weak
+    inhibitor: mike                         1000 mike 2332 unity-settings- sleep                                                    GNOME needs to lock the screen                            delay
+    inhibitor: Блокировщик экрана           1000 mike 2872 light-locker    sleep                                                    Заблокировать экран при спящем/ждущем режимах             delay
+    CanPowerOff: s "yes"
+    CanReboot: s "yes"
+  [329.96] D: switched away, inhibitor released
+    mike: online 5 2
+     2 1000 mike    -     1209 manager       - no -
+    39  109 lightdm -     5135 manager-early - no -
+     5 1000 mike    seat0 1388 user          - no -
+    c1  109 lightdm seat0 5129 greeter       - no -
+    inhibitor: ModemManager                 0    root 1058 ModemManager    sleep                                                    ModemManager needs to reset devices                       delay
+    inhibitor: NetworkManager               0    root 1028 NetworkManager  sleep                                                    NetworkManager needs to turn off networks                 delay
+    inhibitor: Realtime Kit                 0    root 1288 rtkit-daemon    sleep                                                    Demote realtime scheduling and stop canary.               delay
+    inhibitor: UPower                       0    root 2850 upowerd         sleep                                                    Pause device polling                                      delay
+    inhibitor: Unattended Upgrades Shutdown 0    root 1088 unattended-upgr shutdown                                                 Stop ongoing upgrades or perform upgrades before shutdown delay
+    inhibitor: mike                         1000 mike 2332 unity-settings- sleep                                                    GNOME needs to lock the screen                            delay
+    inhibitor: Блокировщик экрана           1000 mike 2872 light-locker    sleep                                                    Заблокировать экран при спящем/ждущем режимах             delay
+    CanPowerOff: s "yes"
+    CanReboot: s "yes"
+  [333.21] E: activated again
+    mike: active 5 2
+     2 1000 mike    -     1209 manager       - no -
+    39  109 lightdm -     5135 manager-early - no -
+     5 1000 mike    seat0 1388 user          - no -
+    c1  109 lightdm seat0 5129 greeter       - no -
+    inhibitor: ModemManager                 0    root 1058 ModemManager    sleep                                                    ModemManager needs to reset devices                       delay
+    inhibitor: NetworkManager               0    root 1028 NetworkManager  sleep                                                    NetworkManager needs to turn off networks                 delay
+    inhibitor: Realtime Kit                 0    root 1288 rtkit-daemon    sleep                                                    Demote realtime scheduling and stop canary.               delay
+    inhibitor: UPower                       0    root 2850 upowerd         sleep                                                    Pause device polling                                      delay
+    inhibitor: Unattended Upgrades Shutdown 0    root 1088 unattended-upgr shutdown                                                 Stop ongoing upgrades or perform upgrades before shutdown delay
+    inhibitor: mike                         1000 mike 2332 unity-settings- sleep                                                    GNOME needs to lock the screen                            delay
+    inhibitor: Блокировщик экрана           1000 mike 2872 light-locker    sleep                                                    Заблокировать экран при спящем/ждущем режимах             delay
+    CanPowerOff: s "yes"
+    CanReboot: s "yes"
+== end

@@ -1,0 +1,25 @@
+== fg UnityShutdown at 2026-12-12T17:08:39Z
+()
+Connection to 192.168.56.30 closed by remote host.
+  (builder note, 2026-12-12 ~17:08:50Z: the ssh connection closed and target-desktop-2 reached poweroff at 17:08:51Z
+   (vbox wait_for_state). com.canonical.Unity.Session.Shutdown is Unity's own confirmed shutdown: in front of the
+   session the request goes on and powers the guest off, as before the patch. The journal of that boot is read below
+   after the restart.)
+  previous boot: [  494.601228] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+419.21392s: CsmManager: requested by Shutdown from :1.83
+  previous boot: [  494.603214] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+419.21561s: Cinnamon is not running, asking the shell after the query phase
+  previous boot: [  494.603214] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+419.21564s: CsmManager: ending phase RUNNING
+  previous boot: [  494.606211] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+419.21590s: CsmManager: requested by Shutdown from :1.83, pid 2942 (compiz)
+  previous boot: [  494.612806] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+419.22591s: CsmManager: query end session complete
+  previous boot: [  494.612806] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+419.22592s: Requesting the shell's end-session dialog, type 1
+  previous boot: [  494.619628] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+419.23269s: Shell end-session dialog: ConfirmedShutdown
+  previous boot: [  494.619628] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+419.23274s: CsmManager: ending phase QUERY_END_SESSION
+  previous boot: [  494.629150] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+419.24201s: CsmManager: ending phase END_SESSION
+  previous boot: [  494.631806] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+419.24259s: CsmManager: ending phase EXIT
+  previous boot: [  494.687158] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+419.30012s: CsmManager: ending phase EXIT
+  previous boot: [  494.688256] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+419.30102s: CsmManager: ending phase EXIT
+  previous boot: [  494.688256] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+419.30106s: CsmManager: ending phase EXIT
+  previous boot: [  494.688256] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+419.30109s: CsmManager: ending phase EXIT
+  previous boot: [  494.707673] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+419.31664s: CsmManager: ending phase EXIT
+  previous boot system: [  149.438478] target2 sudo[4683]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/nohup dbus-monitor --system interface=\'org.freedesktop.login1.Manager\',member=\'PowerOff\' interface=\'org.freedesktop.login1.Manager\',member=\'Reboot\' interface=\'org.freedesktop.login1.Manager\',member=\'CanPowerOff\' interface=\'org.freedesktop.login1.Manager\',member=\'CanReboot\'
+  previous boot system: [  254.516710] target2 sudo[5347]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/nohup dbus-monitor --system interface=\'org.freedesktop.login1.Manager\',member=\'PowerOff\' interface=\'org.freedesktop.login1.Manager\',member=\'Reboot\' interface=\'org.freedesktop.login1.Manager\',member=\'CanPowerOff\' interface=\'org.freedesktop.login1.Manager\',member=\'CanReboot\'
+  previous boot system: [  255.518591] target2 sudo[5351]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/nohup systemd-inhibit --what=shutdown --mode=block --who=t12 --why=UNITY-20261017-003: no guest power-off sleep 900

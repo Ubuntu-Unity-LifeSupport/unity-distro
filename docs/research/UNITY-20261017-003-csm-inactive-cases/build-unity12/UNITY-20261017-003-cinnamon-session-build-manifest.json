@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261017-003",
+  "package": "cinnamon-session",
+  "candidate_version": "6.4.2-1+unity12",
+  "target_series": "resolute",
+  "source_repo": "/home/claude/work/b/unity-distro-1017-003/packages/cinnamon-session",
+  "source_commit": "20e74cc5227971e08b9131995571d0182a719275",
+  "source_tree_hash": "6fdd7e9090fc6795b1a90ea716bd2ed3c9b89ea1",
+  "build_command": [
+    "sbuild",
+    "-d",
+    "resolute",
+    "--no-clean-source",
+    "--verbose",
+    "--dpkg-source-opt=-i",
+    "--dpkg-source-opt=-I",
+    "--chroot-mode=unshare",
+    "--chroot=/home/claude/.cache/sbuild/chroots/resolute-amd64-20261210T000000Z.tar.zst"
+  ],
+  "build_started": "2026-12-12T17:21:07.855036+00:00",
+  "build_finished": "2026-12-12T17:29:23.774623+00:00",
+  "result": "PASS",
+  "log": {
+    "file": "UNITY-20261017-003-cinnamon-session-6.4.2-1+unity12-sbuild.log",
+    "sha256": "b38da9bcef4e4032fcbf92bdff4ffade61a925d9f96b4894e7c9900cb051d4e9"
+  },
+  "artifacts": [
+    {
+      "file": "cinnamon-session_6.4.2-1+unity12.dsc",
+      "sha256": "4e4b82dd10fe8680381129072d4ea04c45afcfd51276329a211be85e2bc251f9",
+      "size": 1798,
+      "kind": "source",
+      "package": "cinnamon-session",
+      "version": "6.4.2-1+unity12"
+    },
+    {
+      "file": "cinnamon-session_6.4.2-1+unity12_amd64.changes",
+      "sha256": "18f6f4d14a20d92f0813d61784802ee6f7d4f0fcfb2e4671bd75452fb46bbc3e",
+      "size": 3116,
+      "kind": "changes"
+    },
+    {
+      "file": "cinnamon-session_6.4.2.orig.tar.gz",
+      "sha256": "c2021caa966a1ed34b1646e9603170d4a326501a6d6e616b28fc460e579e9d5b",
+      "size": 162134,
+      "kind": "source_file",
+      "package": "cinnamon-session",
+      "version": "6.4.2-1+unity12"
+    },
+    {
+      "file": "cinnamon-session_6.4.2-1+unity12.debian.tar.xz",
+      "sha256": "e135b617954609457113527930dab480e87fb99e7d28fe2dd011e87bbff8af4e",
+      "size": 44452,
+      "kind": "source_file",
+      "package": "cinnamon-session",
+      "version": "6.4.2-1+unity12"
+    },
+    {
+      "file": "cinnamon-session-common_6.4.2-1+unity12_all.deb",
+      "sha256": "b0a1eae5967464a29c362af4f11cadc87e243b6b3e14c362bba203ae0f3a17a0",
+      "size": 16202,
+      "kind": "binary",
+      "package": "cinnamon-session-common",
+      "version": "6.4.2-1+unity12",
+      "architecture": "all"
+    },
+    {
+      "file": "cinnamon-session-dbgsym_6.4.2-1+unity12_amd64.ddeb",
+      "sha256": "c1837d6fd02003df788c63302c42542d160b487b07e3eff97ceb855731db7259",
+      "size": 378324,
+      "kind": "binary",
+      "package": "cinnamon-session-dbgsym",
+      "version": "6.4.2-1+unity12",
+      "architecture": "amd64"
+    },
+    {
+      "file": "cinnamon-session_6.4.2-1+unity12_amd64.buildinfo",
+      "sha256": "ccf98fecb19637a0b0b7add8503a7d0c640780dc0278a1ed8a2ec78aa9a499e1",
+      "size": 19782,
+      "kind": "buildinfo"
+    },
+    {
+      "file": "cinnamon-session_6.4.2-1+unity12_amd64.deb",
+      "sha256": "2449b15f0b3f8de71cd93299ce64043ea95f977077c8ad8d528657e75f89c4cd",
+      "size": 115020,
+      "kind": "binary",
+      "package": "cinnamon-session",
+      "version": "6.4.2-1+unity12",
+      "architecture": "amd64"
+    }
+  ],
+  "chroot": {
+    "tarball": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20261210T000000Z.tar.zst",
+    "sha256": "32e9939d42b8517f580c351c7ecaf08b6e7e0dbf1eb09b74a78ea695b11a9e33",
+    "size": 143373936,
+    "sidecar": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20261210T000000Z.json",
+    "sidecar_sha256": "f0b087d57757b8ab7e4eb7238e4348f30ead15f8c836587151a7c9602d724873",
+    "snapshot": "20261210T000000Z",
+    "sources": [
+      "deb https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute-updates main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute-security main universe restricted"
+    ],
+    "inrelease": {
+      "resolute": {
+        "date": "Thu, 23 Apr 2026 17:07:15 UTC",
+        "sha256": "45f95ce276cdba3e41870516a130e03c58b8b7a79e9546b0efe9e526d255740c"
+      },
+      "resolute-updates": {
+        "date": "Wed, 09 Dec 2026 20:48:59 UTC",
+        "sha256": "2c14f93cecd4b867ced5c09f599664db51ad6fc70d06697453e895d88a42862e"
+      },
+      "resolute-security": {
+        "date": "Wed, 09 Dec 2026 22:03:28 UTC",
+        "sha256": "afa677d186c141c12898057810799ddd6fbe6017227c4d30a656762affc92fd4"
+      }
+    },
+    "allow_old_chroot": false,
+    "older_than_max_age": false,
+    "log_inrelease": [
+      "Get:1 https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute InRelease [136 kB]",
+      "Get:2 https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute-updates InRelease [137 kB]",
+      "Get:3 https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute-security InRelease [137 kB]"
+    ],
+    "sbuild_config": {
+      "file": "/home/claude/work/b/unity-distro-1017-003/build/sbuild-config.pl",
+      "sha256": "9f65e2d27494d46cd3dc99a5eef7ded8d7efddcfd3af328718bb260b6befbe43"
+    }
+  }
+}

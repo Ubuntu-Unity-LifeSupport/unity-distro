@@ -1,0 +1,39 @@
+== t12b settle 2.7 at 2026-12-12T17:13:48Z, boot 2026-12-12 19:09:16; cinnamon-session 6.4.2-1+unity12; cs 2266 age 205 s; Active yes LockedHint no
+  [274.47 s, 17:13:51.31Z] inhibit-hold:     0.01 s  Inhibit(flags 1) cookie 707591634
+  [280.52 s, 17:13:57.37Z] locked: Active yes LockedHint yes
+  [280.56 s, 17:13:57.41Z] unlock-session
+  [283.28 s, 17:14:00.12Z] Logout(0)
+    ()
+  [283.83 s, 17:14:00.68Z] Active yes LockedHint no; dialog windows: ; running: (false,)
+  [284.38 s, 17:14:01.23Z] Active yes LockedHint no; dialog windows: 58720270; running: (false,)
+  [284.93 s, 17:14:01.78Z] Active yes LockedHint no; dialog windows: 58720270; running: (false,)
+  [285.48 s, 17:14:02.33Z] Active yes LockedHint no; dialog windows: 58720270; running: (false,)
+  [286.03 s, 17:14:02.88Z] Active yes LockedHint no; dialog windows: 58720270; running: (false,)
+  [286.59 s, 17:14:03.44Z] Active yes LockedHint no; dialog windows: 58720270; running: (false,)
+  [287.15 s, 17:14:03.99Z] Active yes LockedHint no; dialog windows: 58720270; running: (false,)
+  [287.69 s, 17:14:04.54Z] Active yes LockedHint no; dialog windows: 58720270; running: (false,)
+  [287.70 s, 17:14:04.54Z] Escape
+  [289.77 s, 17:14:06.61Z] dialog windows: ; running: (true,)
+-- the shell's dialog and name on the session bus (time: dbus-monitor's epoch seconds)
+  1797095640.796678 member=Open
+  1797095644.553046 member=Canceled
+-- journal, cinnamon-session
+  [  274.642175] target2 cinnamon-session[2266]: DEBUG(+): t+206.14484s: CsmManager: the user is absent
+  [  280.955584] target2 cinnamon-session[2266]: DEBUG(+): t+212.45841s: CsmManager: the user is present, not settled
+  [  283.289991] target2 cinnamon-session[2266]: DEBUG(+): t+214.79280s: CsmManager: requested by Logout(0) from :1.120
+  [  283.291829] target2 cinnamon-session[2266]: DEBUG(+): t+214.79438s: CsmManager: ending phase RUNNING
+  [  283.291829] target2 cinnamon-session[2266]: DEBUG(+): t+214.79460s: CsmManager: requested by Logout(0) from :1.120, pid 5886 (gdbus)
+  [  283.299445] target2 cinnamon-session[2266]: DEBUG(+): t+214.80226s: CsmManager: deferring the end-session decision until the user's presence settles
+  [  283.955978] target2 cinnamon-session[2266]: DEBUG(+): t+215.45869s: CsmManager: the user is present
+  [  283.955978] target2 cinnamon-session[2266]: DEBUG(+): t+215.45872s: CsmManager: deciding the end-session request again, the user is present
+  [  283.955978] target2 cinnamon-session[2266]: DEBUG(+): t+215.45874s: Requesting the shell's end-session dialog, type 0
+  [  287.713044] target2 cinnamon-session[2266]: DEBUG(+): t+219.21551s: Shell end-session dialog: Canceled
+  [  287.713835] target2 cinnamon-session[2266]: DEBUG(+): t+219.21649s: CsmManager: Cancelling the end of session
+[  258.225113] target2 cinnamon-session[2266]: cinnamon-session-binary[2266]: DEBUG(+): t+189.72779s: CsmManager: query end session complete
+[  260.569965] target2 cinnamon-session[2266]: cinnamon-session-binary[2266]: DEBUG(+): t+192.07275s: CsmManager: query end session complete
+[  283.292823] target2 cinnamon-session[2266]: cinnamon-session-binary[2266]: DEBUG(+): t+214.79550s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+[  283.294202] target2 cinnamon-session[2266]: cinnamon-session-binary[2266]: DEBUG(+): t+214.79696s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+[  283.297530] target2 cinnamon-session[2266]: cinnamon-session-binary[2266]: DEBUG(+): t+214.80040s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+[  283.299445] target2 cinnamon-session[2266]: cinnamon-session-binary[2266]: DEBUG(+): t+214.80225s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+[  283.299445] target2 cinnamon-session[2266]: cinnamon-session-binary[2266]: DEBUG(+): t+214.80226s: CsmManager: query end session complete
+[  283.955978] target2 cinnamon-session[2266]: cinnamon-session-binary[2266]: DEBUG(+): t+215.45873s: CsmManager: query end session complete

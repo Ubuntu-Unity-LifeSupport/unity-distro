@@ -8,17 +8,20 @@
  *   done-false: with SaveYourselfDone(False), as a client that cannot save does;
  *   interact:   with an InteractRequest, as an editor with unsaved work does; when Interact is granted, the client
  *               "asks its user" for SECONDS2 more (the logout is held meanwhile), then InteractDone(cancel=False) and
- *               SaveYourselfDone(True).
+ *               SaveYourselfDone(True);
+ *   interact-cancel: as interact, but the user "cancels the logout": InteractDone(cancel=True) and
+ *               SaveYourselfDone(True), as an editor's "Cancel" button in its save prompt does.
  * Any later SaveYourself is answered at once with True; Die closes the connection. Nothing is built by hand on the
  * wire, and the connection is never broken mid-phase. Every event is printed with a timestamp.
  *
  *   cc -o xsmp-refuse xsmp-refuse.c $(pkg-config --cflags --libs sm ice)
- *   ./xsmp-refuse done-false SECONDS | interact SECONDS SECONDS2   (in the session's environment)
+ *   ./xsmp-refuse done-false SECONDS | interact[-cancel] SECONDS SECONDS2   (in the session's environment)
  */
 #include <X11/ICE/ICElib.h>
 #include <X11/SM/SMlib.h>
 #include <poll.h>
 #include <stdio.h>
+#include <string.h>
 #include <stdlib.h>
 #include <time.h>
 
@@ -26,6 +29,7 @@ static double t0;
 static double delay_s, hold_s;
 static double refuse_at = -1, done_at = -1;
 static int refused, interact_mode;
+static int cancel_mode;
 static SmcConn conn;
 
 static double now(void)
@@ -81,6 +85,7 @@ static void shutdown_cancelled(SmcConn c, SmPointer data)
 int main(int argc, char **argv)
 {
 	interact_mode = argc > 1 && argv[1][0] == 'i';
+	cancel_mode = argc > 1 && strcmp(argv[1], "interact-cancel") == 0;
 	delay_s = argc > 2 ? atof(argv[2]) : 0;
 	hold_s = argc > 3 ? atof(argv[3]) : 300;
 	t0 = now();
@@ -123,8 +128,9 @@ int main(int argc, char **argv)
 		}
 		if (done_at > 0 && now() >= done_at) {
 			done_at = 0;
-			say("InteractDone(cancel=False), SaveYourselfDone(True)");
-			SmcInteractDone(conn, False);
+			say(cancel_mode ? "InteractDone(cancel=True), SaveYourselfDone(True)"
+					: "InteractDone(cancel=False), SaveYourselfDone(True)");
+			SmcInteractDone(conn, cancel_mode ? True : False);
 			SmcSaveYourselfDone(conn, True);
 		}
 	}

@@ -1,0 +1,54 @@
+== Logout1 MODE=away INHIBIT=none REFUSE=dbus BLOCK=0 WAIT=50 BACK=unlock at 2026-12-12T17:07:13Z, boot 2026-12-12 19:00:24
+  cinnamon-session 6.4.2-1+unity12; pid 2335, age 336 s; binary sha256 990ba52b9b44f531; Active yes LockedHint no
+  sessions: 2:mike:- 27:lightdm:- 3:mike:seat0 43:mike:- c1:lightdm:seat0
+  bpftrace: Attached 7 probes
+  dbus-refuse:     0.01 s  registered as /org/gnome/SessionManager/Client6 (bus name :1.120)
+  [418.11 s since boot, 17:07:22.91Z] switched to the greeter; Active no LockedHint yes
+  [418.12 s since boot, 17:07:22.93Z] Logout1
+  request: ()
+  [468.30 s since boot, 17:08:13.10Z] after 50 s: Active no LockedHint yes; cinnamon-session 2335 running
+    IsSessionRunning: (true,)
+    inhibitors:
+    dialog processes: 
+    shell dialog windows: 
+  [470.48 s since boot, 17:08:15.28Z] activated; Active yes LockedHint yes
+  [474.55 s since boot, 17:08:19.35Z] unlocked; Active yes LockedHint no
+  [474.58 s since boot, 17:08:19.38Z] after the return: Active yes LockedHint no; cinnamon-session 2335 running
+    IsSessionRunning: (true,)
+    inhibitors:
+    dialog processes: 
+    shell dialog windows: 
+  [479.70 s since boot, 17:08:24.50Z] 5 s later: Active yes LockedHint no; cinnamon-session 2335 running
+    IsSessionRunning: (true,)
+    inhibitors:
+    dialog processes: 
+    shell dialog windows: 
+-- trace (s since boot)
+  413,05 presence notify
+  413,09 presence notify
+  418,94 query timeout
+  449,00 query timeout
+  469,01 presence notify
+  470,53 presence notify
+  473,55 settled
+-- the shell's dialog on the session bus
+      1   member=Close
+      1   member=Closed
+-- logind calls on the system bus
+-- journal, cinnamon-session (warnings, messages and the end-session debug lines)
+  [  413.053429] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+337.66125s: CsmManager: the user is absent
+  [  418.158952] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+342.77159s: CsmManager: requested by Logout(1) from :1.121
+  [  418.161698] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+342.77246s: CsmManager: ending phase RUNNING
+  [  418.164030] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+342.77533s: CsmManager: requested by Logout(1) from :1.121, pid 6371 (gdbus)
+  [  418.167507] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+342.77994s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [  418.167507] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+342.78025s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [  418.168685] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+342.78172s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [  418.170885] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+342.78399s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [  418.944580] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+343.55760s: CsmManager: query end session timed out
+  [  420.170943] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+344.78405s: CsmManager: Response from end session request: is-ok=0 do-last=0 cancel=0 reason=UNITY-20261017-003 test: unsaved work
+  [  449.002232] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+373.61531s: CsmManager: query end session timed out
+  [  449.003159] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+373.61568s: CsmManager: query end session complete
+  [  449.003159] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: WARNING: t+373.61570s: Cancelling the logout requested by Logout(1) from :1.121, pid 6371 (gdbus): the session is inactive and the request needs confirmation. In its way: b003-dbus-refuse (client: UNITY-20261017-003 test: unsaved work), compiz (not responding)
+  [  449.003159] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+373.61570s: CsmManager: Cancelling the end of session
+  [  470.533581] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+395.14485s: CsmManager: the user is present, not settled
+  [  473.546154] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+398.15891s: CsmManager: the user is present

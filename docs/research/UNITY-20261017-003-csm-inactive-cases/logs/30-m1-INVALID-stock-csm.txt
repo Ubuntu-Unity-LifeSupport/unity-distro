@@ -1,0 +1,72 @@
+== m1 noother at 2026-12-12T16:34:10Z, boot 2026-12-12 17:21:06
+  [4384.00] A: in front, no lock
+    mike: active 4 2
+    2 1000 mike -     1192 manager - no -
+    4 1000 mike seat0 1359 user    - no -
+    inhibitor: ModemManager                 0    root 1042  ModemManager    sleep                                                    ModemManager needs to reset devices                       delay
+    inhibitor: NetworkManager               0    root 20742 NetworkManager  sleep                                                    NetworkManager needs to turn off networks                 delay
+    inhibitor: Realtime Kit                 0    root 1257  rtkit-daemon    sleep                                                    Demote realtime scheduling and stop canary.               delay
+    inhibitor: UPower                       0    root 2626  upowerd         sleep                                                    Pause device polling                                      delay
+    inhibitor: Unattended Upgrades Shutdown 0    root 1069  unattended-upgr shutdown                                                 Stop ongoing upgrades or perform upgrades before shutdown delay
+    inhibitor: mike                         1000 mike 2103  unity-settings- sleep                                                    GNOME needs to lock the screen                            delay
+    CanPowerOff: s "yes"
+    CanReboot: s "yes"
+  [4389.73] B: in front, an application's suspend inhibitor (csm's lock expected)
+    mike: active 4 2
+    2 1000 mike -     1192 manager - no -
+    4 1000 mike seat0 1359 user    - no -
+    inhibitor: ModemManager                 0    root 1042  ModemManager    sleep                                                    ModemManager needs to reset devices                       delay
+    inhibitor: NetworkManager               0    root 20742 NetworkManager  sleep                                                    NetworkManager needs to turn off networks                 delay
+    inhibitor: Realtime Kit                 0    root 1257  rtkit-daemon    sleep                                                    Demote realtime scheduling and stop canary.               delay
+    inhibitor: UPower                       0    root 2626  upowerd         sleep                                                    Pause device polling                                      delay
+    inhibitor: Unattended Upgrades Shutdown 0    root 1069  unattended-upgr shutdown                                                 Stop ongoing upgrades or perform upgrades before shutdown delay
+    inhibitor: mike                         1000 mike 2102  cinnamon-sessio shutdown:sleep                                           user session inhibited                                    block
+    inhibitor: mike                         1000 mike 2103  unity-settings- sleep                                                    GNOME needs to lock the screen                            delay
+    CanPowerOff: s "challenge"
+    CanReboot: s "challenge"
+  [4398.80] C: switched away, lock held
+    mike: online 4 2
+    115  109 lightdm -     64060 manager-early - no -
+      2 1000 mike    -     1192  manager       - no -
+      4 1000 mike    seat0 1359  user          - no -
+     c1  109 lightdm seat0 64035 greeter       - no -
+    inhibitor: ModemManager                 0    root 1042  ModemManager    sleep                                                    ModemManager needs to reset devices                       delay
+    inhibitor: NetworkManager               0    root 20742 NetworkManager  sleep                                                    NetworkManager needs to turn off networks                 delay
+    inhibitor: Realtime Kit                 0    root 1257  rtkit-daemon    sleep                                                    Demote realtime scheduling and stop canary.               delay
+    inhibitor: UPower                       0    root 2626  upowerd         sleep                                                    Pause device polling                                      delay
+    inhibitor: Unattended Upgrades Shutdown 0    root 1069  unattended-upgr shutdown                                                 Stop ongoing upgrades or perform upgrades before shutdown delay
+    inhibitor: mike                         1000 mike 2102  cinnamon-sessio shutdown:sleep                                           user session inhibited                                    block
+    inhibitor: mike                         1000 mike 2103  unity-settings- sleep                                                    GNOME needs to lock the screen                            delay
+    CanPowerOff: s "challenge"
+    CanReboot: s "challenge"
+  [4449.11] D: switched away, inhibitor released
+    mike: online 4 2
+    115  109 lightdm -     64060 manager-early - no -
+      2 1000 mike    -     1192  manager       - no -
+      4 1000 mike    seat0 1359  user          - no -
+     c1  109 lightdm seat0 64035 greeter       - no -
+    inhibitor: ModemManager                 0    root 1042  ModemManager    sleep                                                    ModemManager needs to reset devices                       delay
+    inhibitor: NetworkManager               0    root 20742 NetworkManager  sleep                                                    NetworkManager needs to turn off networks                 delay
+    inhibitor: Realtime Kit                 0    root 1257  rtkit-daemon    sleep                                                    Demote realtime scheduling and stop canary.               delay
+    inhibitor: UPower                       0    root 2626  upowerd         sleep                                                    Pause device polling                                      delay
+    inhibitor: Unattended Upgrades Shutdown 0    root 1069  unattended-upgr shutdown                                                 Stop ongoing upgrades or perform upgrades before shutdown delay
+    inhibitor: mike                         1000 mike 2103  unity-settings- sleep                                                    GNOME needs to lock the screen                            delay
+    CanPowerOff: s "yes"
+    CanReboot: s "yes"
+  [4452.48] E: activated again
+    mike: active 4 2
+    115  109 lightdm -     64060 manager-early - no -
+      2 1000 mike    -     1192  manager       - no -
+      4 1000 mike    seat0 1359  user          - no -
+     c1  109 lightdm seat0 64035 greeter       - no -
+    inhibitor: ModemManager                 0    root 1042  ModemManager    sleep                                                    ModemManager needs to reset devices                       delay
+    inhibitor: NetworkManager               0    root 20742 NetworkManager  sleep                                                    NetworkManager needs to turn off networks                 delay
+    inhibitor: Realtime Kit                 0    root 1257  rtkit-daemon    sleep                                                    Demote realtime scheduling and stop canary.               delay
+    inhibitor: UPower                       0    root 2626  upowerd         sleep                                                    Pause device polling                                      delay
+    inhibitor: Unattended Upgrades Shutdown 0    root 1069  unattended-upgr shutdown                                                 Stop ongoing upgrades or perform upgrades before shutdown delay
+    inhibitor: Unity                        1000 mike 2638  compiz          sleep                                                    Unity needs to lock the screen                            delay
+    inhibitor: Unity                        1000 mike 2638  compiz          sleep                                                    Unity needs to lock the screen                            delay
+    inhibitor: mike                         1000 mike 2103  unity-settings- sleep                                                    GNOME needs to lock the screen                            delay
+    CanPowerOff: s "yes"
+    CanReboot: s "yes"
+== end

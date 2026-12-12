@@ -314,3 +314,24 @@ escape, and ConsoleKit2's strict Can*.
    query timer's own callback.
 6. At the outermost exit of `deciding`: if a presence change was recorded during it and the phase is still
    QUERY_END_SESSION with `query_deferred` or `shell_dialog_open` set, log a `g_warning`.
+
+## M1, measured before the gate code was final (2026-12-12)
+
+- **logs/30 is INVALID.** target2 ran stock cinnamon-session 6.4.2-1 there, not +unity11. The run still showed two
+  things:
+  - stock csm takes its logind lock in mode "block", and while it holds it CanPowerOff/CanReboot answer "challenge"
+    even in front;
+  - switched away, with no lock and no other session, a process of mike's user manager got "yes".
+- **logs/32 is the live stack:** cinnamon-session +unity11, systemd 259.9-0ubuntu0.1, polkitd 127-2ubuntu1.1. A process
+  in mike's user manager (where cinnamon-session runs) asked logind, with mike's only session in front, then switched
+  away, with and without csm's own lock:
+  - csm's lock is "block-weak";
+  - CanPowerOff and CanReboot answered **"yes" in every state**: in front, switched away, lock held or not.
+- **Conclusions:**
+  - The lock does not change the answer, so the gate does not need to handle it, and the design stands.
+  - Fact 9 (logs/20, pkcheck against cinnamon-session's pid, "challenge" when switched away) does not hold for
+    logind's own Can* answer to cinnamon-session's process: that answer is "yes". The strict gate therefore does not
+    depend on "challenge". It cancels only when logind really would ask, for example when another session holds a
+    block inhibitor on shutdown (T1, made with a root-held `systemd-inhibit --what=shutdown --mode=block`) or when
+    another user is logged in. A switched-away no-dialog RequestShutdown/RequestReboot with no blocker goes on after
+    the grace period (T2).
