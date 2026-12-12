@@ -161,3 +161,74 @@ cinnamon-session +unity11 published 2026-12-12 05:39:01Z (snapshot `unity-resolu
 the build; downgrade to +unity10, upgrade from the live repository and a cold boot on target: one unity-settings-daemon,
 nothing failed or restarted, the same launchers as in S3c apart from the known boot-to-boot differences
 (`gate-csm-004/target-verification.txt`, `target/S3-live-csm11.txt`).
+
+## unity-session +unity3 (UNITY-20261212-005, publication 3 of 3)
+
+Change: `unity-session` `d908ae1` on branch `a/UNITY-20261212-005` (on `unity/resolute` `e137fb1`):
+- `unity.session`: `X-Unity-AutostartBySystemd=true`, which turns on the skip mode of cinnamon-session +unity11;
+- restart drop-ins `50-unity-restart.conf` (`Restart=on-failure`, `RestartSec=1s`) for the generated units of
+  a11y-profile-manager-indicator-autostart, nemo-unity-autostart, onboard-autostart and unity-indicator-appearance;
+- `Depends: cinnamon-session (>= 6.4.2-1+unity11)`, `unity-settings-daemon (>= 15.04.1+21.10.20220802-0ubuntu7+unity18)`;
+  `Breaks: light-locker (<< 1.8.0-3ubuntu4+unity6)`.
+
+Build: rebuilt with `--task-id UNITY-20261212-005` (`build-us-005/`); the source package and the deb equal the
+2026-12-10 build by sha256 (deb `eaf186ba…c8e9`); lintian ran inside sbuild this time: one warning, `no-manual-page`.
+
+### On target (states S4, S5, S6), all with the gated deb
+
+Records in [`target/`](target/) (`S4*`, `S5*`, `S6*`, `S3d*`) and [`target/us3/`](target/us3/). Base: cinnamon-session
++unity11 and unity-settings-daemon +unity18 (live), unity +unity17 (live), light-locker +unity6.
+
+- Upgrade in a running session (S3 to S4 with apt, before any reboot): PIDs of unity-settings-daemon,
+  cinnamon-session, light-locker and the four units unchanged; the set of app units unchanged
+  (`us3/running-upgrade-*`).
+- S4 (`S4-us3.txt`, `S4b-us3.txt`, `S4c`, `S4f`; cold boots): one unity-settings-daemon, the main process of its service,
+  `NRestarts=0`; one light-locker, child of cinnamon-session; print-applet not running; no app unit restarted. Between
+  boots the known differences remain (AT-SPI bus owner, zeitgeist-datahub's unit, pulseaudio's unit).
+- Observation run (`S4-observation-debug.txt`, `cinnamon-session --debug` through a drop-in, removed and checked gone
+  after the next boot): cinnamon-session starts exactly at-spi-dbus-bus, light-locker-unity, spice-vdagent,
+  user-dirs-update-gtk and xdg-user-dirs (orca's condition is false); 18 entries are "left to systemd"; the rest are
+  not for Unity. No "required" or "failed to register" warning; the hidden required `unity-settings-daemon.desktop`
+  is not started by cinnamon-session and the session is accepted.
+- Session clients: compared with the states without the key, one client is gone: a client without an app id and
+  with pid 0. It is pulseaudio's `module-x11-xsmp` (its ICE peer on cinnamon-session's socket, `us3/clients-us2.txt`),
+  loaded by the copy of `start-pulseaudio-x11` that cinnamon-session runs today. `pulseaudio.desktop` has
+  `X-GNOME-HiddenUnderSystemd=true` and no `X-systemd-skip`, so in skip mode neither launcher runs it; systemd's
+  `pulseaudio-x11.service` loads `module-x11-publish` and `module-x11-cork-request` once (today they are loaded twice)
+  and no `module-x11-xsmp` (`us3/pulseaudio-x11-S4.txt`), as in a GNOME session under systemd.
+- Lock and unlock once with light-locker (`us3/lock-unlock.txt`): light-locker's lock screen; unlocked through logind.
+- Restart drop-ins (`us3/restart-test.txt`, `us3/crash-loop.txt`): `systemctl --user cat` shows
+  `50-unity-restart.conf` for all four; SIGKILL to the main PID: new PID, `NRestarts=1` for each; SIGTERM, a clean
+  signal for `Restart=on-failure`: not restarted, for each; crash loop on unity-indicator-appearance, SIGKILL to every
+  new PID: after the 5th restart the unit is `failed` ("Start request repeated too quickly", `StartLimitBurst=5` in
+  10 s); the session goes on. At login all four have `NRestarts=0`.
+- Package relations (`us3/package-relations.txt`, `apt-get -s`): unity-session +unity3 with cinnamon-session +unity10,
+  with unity-settings-daemon +unity17, and with light-locker +unity5: each refused.
+- light-locker absent (`us3/ll-absent.txt`, removed, not purged): no locker process, compiz owns
+  `org.gnome.ScreenSaver`, no error dialog; cinnamon-session logs that it cannot read the two light-locker autostart
+  files (their binary is gone), as without this change; `loginctl lock-session` shows Unity's own lock screen,
+  unlocked. light-locker reinstalled.
+- Session end (`us3/session-end-*`):
+  - Logout from the Unity dialog: the greeter comes back; no app unit active afterwards, only the user manager's
+    services (kept by the ssh session). A new login without a reboot (LightDM restarted, autologin): one copy of every
+    autostart program (`S4d-us3-after-logout-relogin.txt`).
+  - Logout with an inhibitor (`Inhibit` flag 1 held by a test process): the dialog shows the inhibitor warning; after
+    the confirmation the session ends.
+  - Shutdown from the full dialog (Shut Down focused, Enter): the machine powered off in 7 s, the journal ends with a
+    normal shutdown; the next boot is S4 (`S4e-us3-after-dialog-shutdown.txt`).
+  - Restart: the dialog offers it and focuses it (Left from Shut Down); it was cancelled with Escape and the session went
+    on. It was not run to the end: our target rule forbids a reboot from inside the guest (the Guru Meditations on
+    target2 came from in-guest reboots), and +unity3 and +unity11 do not touch the end-session code, where restart and
+    shutdown differ only in the final logind call. The restart path through the dialog was run by B on cinnamon-session
+    +unity10 with unity +unity17 (UNITY-20261201-007 card: T11, Restart with an app inhibitor, the dialog came back, no
+    reboot; and T10's first try, where a dialog Restart rebooted target2 cleanly).
+- Downgrade to unity-session +unity2 from S4, cold cycle (`S3d-us2-downgraded-from-S4.txt`): as the live S3 again (two
+  launchers; the pulseaudio client is back), apart from the known boot-to-boot differences.
+- Forced, for information only:
+  - S5, cinnamon-session +unity10 with unity-session +unity3 (`S5-forced-csm10-us3.txt`): cinnamon-session ignores the
+    key and launches as today; the restart drop-ins are active.
+  - S6, unity-settings-daemon +unity17 with unity-session +unity3 (`S6-forced-usd17-us3.txt`, `us3/S6-notes.txt`): the
+    entry has no `X-GNOME-HiddenUnderSystemd`, so cinnamon-session starts unity-settings-daemon itself; the service's
+    copy starts too and exits ("Name taken or bus went away"), leaving the service inactive. This is what the
+    versioned Depends prevents.
+- Afterwards the target was restored to S4 (`S4f-us3-restored.txt`).

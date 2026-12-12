@@ -1,0 +1,25 @@
+субота, 12 грудень UTC 2026 06:00:54 +0000
+seat0 session 4
+   2520    2078 /usr/bin/light-locker
+   5294    5293 bash -c export LANG=C; S=$(loginctl list-sessions --no-legend | awk "\$4==\"seat0\"{print \$1}"); date -u; echo "seat0 session $S"; ps -eo pid,ppid,args | grep -E "[l]ight-locker"; loginctl lock-session $S; sleep 6; loginctl show-session $S -p LockedHint -p Active -p VTNr; ps -eo pid,args | grep -cE "[l]ightdm-gtk-greeter|[l]ightdm --session-child"; journalctl -b --no-pager -o short-monotonic --since "-30s" | grep -iE "light-locker|lock" | tail -5
+VTNr=7
+Active=yes
+LockedHint=yes
+1
+[  315.557067] mike-virtualbox systemd[1]: session-11.scope: Consumed 5.618s CPU time over 5.827s wall clock time, 128M memory peak.
+субота, 12 грудень UTC 2026 06:01:07 +0000
+Failed to issue method call: Access denied as the requested operation requires interactive authentication. However, interactive authentication has not been enabled by the calling program.
+Active=no
+LockedHint=no
+
+Active=yes
+LockedHint=no
+tty8
+tty7
+   2520    2078 /usr/bin/light-locker
+   5303    2520 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/light-locker
+Active=yes
+LockedHint=no
+
+Active=no
+LockedHint=no

@@ -1,0 +1,61 @@
+субота, 12 грудень UTC 2026 05:59:06 +0000
+== drop-ins and login state
+app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service
+Restart=no
+# /usr/lib/systemd/user/app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service.d/50-unity-restart.conf
+Restart=on-failure
+RestartSec=1s
+ActiveState=active SubState=running MainPID=2084 Result=success NRestarts=0 
+app-nemo\x2dunity\x2dautostart@autostart.service
+Restart=no
+# /usr/lib/systemd/user/app-nemo\x2dunity\x2dautostart@autostart.service.d/50-unity-restart.conf
+Restart=on-failure
+RestartSec=1s
+ActiveState=active SubState=running MainPID=2103 Result=success NRestarts=0 
+app-onboard\x2dautostart@autostart.service
+Restart=no
+# /usr/lib/systemd/user/app-onboard\x2dautostart@autostart.service.d/50-unity-restart.conf
+Restart=on-failure
+RestartSec=1s
+ActiveState=active SubState=running MainPID=2113 Result=success NRestarts=0 
+app-unity\x2dindicator\x2dappearance@autostart.service
+Restart=no
+# /usr/lib/systemd/user/app-unity\x2dindicator\x2dappearance@autostart.service.d/50-unity-restart.conf
+Restart=on-failure
+RestartSec=1s
+ActiveState=active SubState=running MainPID=2112 Result=success NRestarts=0 
+== SIGKILL to the main PID: expect a new PID, NRestarts=1
+app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service killed 2084 ->
+ActiveState=active SubState=running MainPID=4083 Result=success NRestarts=1 
+app-nemo\x2dunity\x2dautostart@autostart.service killed 2103 ->
+ActiveState=active SubState=running MainPID=4168 Result=success NRestarts=1 
+app-onboard\x2dautostart@autostart.service killed 2113 ->
+ActiveState=active SubState=running MainPID=4250 Result=success NRestarts=1 
+app-unity\x2dindicator\x2dappearance@autostart.service killed 2112 ->
+ActiveState=active SubState=running MainPID=4375 Result=success NRestarts=1 
+== SIGTERM (a clean signal for Restart=on-failure): expect no restart
+app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service term 4083 ->
+ActiveState=inactive SubState=dead MainPID=0 Result=success NRestarts=1 
+app-nemo\x2dunity\x2dautostart@autostart.service term 4168 ->
+ActiveState=inactive SubState=dead MainPID=0 Result=success NRestarts=1 
+app-onboard\x2dautostart@autostart.service term 4250 ->
+ActiveState=inactive SubState=dead MainPID=0 Result=success NRestarts=1 
+app-unity\x2dindicator\x2dappearance@autostart.service term 4375 ->
+ActiveState=inactive SubState=dead MainPID=0 Result=success NRestarts=1 
+== crash loop, unity-indicator-appearance only: start it again, then SIGKILL until the start limit
+StartLimitIntervalUSec=10s StartLimitBurst=5 
+ActiveState=active SubState=running MainPID=4552 Result=success NRestarts=0 
+round 1 killed 4552 -> ActiveState=active SubState=running MainPID=4611 Result=success NRestarts=1 
+round 2 killed 4611 -> ActiveState=active SubState=running MainPID=4626 Result=success NRestarts=2 
+round 3 killed 4626 -> ActiveState=active SubState=running MainPID=4681 Result=success NRestarts=3 
+round 4 killed 4681 -> ActiveState=active SubState=running MainPID=4735 Result=success NRestarts=4 
+round 5 killed 4735 -> ActiveState=active SubState=running MainPID=4747 Result=success NRestarts=5 
+round 6 killed 4747 -> ActiveState=active SubState=running MainPID=4761 Result=success NRestarts=6 
+round 7 killed 4761 -> ActiveState=active SubState=running MainPID=4816 Result=success NRestarts=7 
+round 8 killed 4816 -> ActiveState=active SubState=running MainPID=4831 Result=success NRestarts=8 
+final:
+ActiveState=active SubState=running MainPID=4831 Result=success NRestarts=8 
+== session still running
+ActiveState=active SubState=running NRestarts=0 
+Active=yes State=active 
+app-zeitgeist\x2ddatahub@autostart.service loaded failed failed Zeitgeist Datahub

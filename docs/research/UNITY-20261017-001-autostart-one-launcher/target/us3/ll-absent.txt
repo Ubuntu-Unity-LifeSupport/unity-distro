@@ -1,0 +1,27 @@
+субота, 12 грудень UTC 2026 06:05:52 +0000
+ 08:05:52 up 3 min,  2 users,  load average: 1,06, 1,36, 0,61
+light-locker deinstall ok config-files
+== locker processes
+   3707    3706 bash -c export LANG=C XDG_RUNTIME_DIR=/run/user/1000; date -u; uptime; dpkg-query -W -f "\${Package} \${Status}\n" light-locker; echo "== locker processes"; ps -eo pid,ppid,args | grep -E "[l]ight-locker|[x]screensaver|[g]nome-screensaver" ; echo "(end)"; echo "== ScreenSaver owner"; busctl --user call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus GetNameOwner s org.gnome.ScreenSaver; busctl --user status org.gnome.ScreenSaver 2>/dev/null | grep -E "^(PID|Comm)="; echo "== failed"; systemctl --user --failed --no-legend --plain; echo "== csm journal"; journalctl -b --no-pager -o cat -t cinnamon-session-binary -p warning | tail -5; journalctl -b --no-pager -o cat | grep -iE "light-locker" | head -5
+(end)
+== ScreenSaver owner
+s ":1.77"
+PID=2570
+Comm=compiz
+== failed
+app-zeitgeist\x2ddatahub@autostart.service loaded failed failed Zeitgeist Datahub
+== csm journal
+WARNING: t+0.58150s: logind session 4 taken from User.Display
+WARNING: t+1.94699s: Could not read /etc/xdg/autostart/light-locker.desktop: Could not parse desktop file light-locker.desktop or it references a not found TryExec binary
+WARNING: t+1.94902s: Could not read /etc/xdg/autostart/light-locker-unity.desktop: Could not parse desktop file light-locker-unity.desktop or it references a not found TryExec binary
+Exec binary 'light-locker' does not exist: No such file or directory
+/etc/xdg/autostart/light-locker.desktop: not generating unit, executable specified in Exec= does not exist.
+Exec binary 'light-locker' does not exist: No such file or directory
+/etc/xdg/autostart/light-locker.desktop: not generating unit, executable specified in Exec= does not exist.
+cinnamon-session-binary[2065]: WARNING: t+1.94699s: Could not read /etc/xdg/autostart/light-locker.desktop: Could not parse desktop file light-locker.desktop or it references a not found TryExec binary
+== lock without light-locker, session 4
+субота, 12 грудень UTC 2026 06:05:58 +0000
+LockedHint=yes
+after unlock-session: LockedHint=no vt=tty7
+  '\d+', screenoff_timeout_grep.group(1))
+light-locker 1.8.0-3ubuntu4+unity6

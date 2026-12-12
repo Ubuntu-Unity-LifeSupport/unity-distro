@@ -1,0 +1,12 @@
+субота, 12 грудень UTC 2026 06:22:02 +0000
+[  624.706888] mike-virtualbox systemd[1]: snapd.system-shutdown.service - Ubuntu core (all-snaps) system shutdown helper setup service skipped, unmet condition check ConditionPathExists=/usr/lib/snapd/system-shutdown
+[  624.955295] mike-virtualbox systemd[1190]: Requested transaction contradicts existing jobs: Transaction for sound.target/start is destructive (shutdown.target has 'start' job queued, but 'stop' is included in transaction).
+[  624.955304] mike-virtualbox systemd[1190]: sys-devices-pci0000:00-0000:00:05.0-sound-card0-controlC0.device: Failed to enqueue SYSTEMD_USER_WANTS job, ignoring: Transaction for sound.target/start is destructive (shutdown.target has 'start' job queued, but 'stop' is included in transaction).
+[  625.297088] mike-virtualbox systemd[1190]: Reached target shutdown.target - Shutdown.
+[  627.805904] mike-virtualbox systemd[1]: Reached target shutdown.target - System Shutdown.
+[  627.806084] mike-virtualbox systemd[1]: Reached target final.target - Late Shutdown Services.
+[  627.890290] mike-virtualbox systemd-shutdown[1]: Syncing filesystems and block devices.
+[  628.258180] mike-virtualbox systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+[  628.258180] mike-virtualbox systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+[  628.258257] mike-virtualbox systemd-journald[248]: Received SIGTERM from PID 1 (systemd-shutdow).
+[  628.258346] mike-virtualbox systemd-journald[248]: Journal stopped

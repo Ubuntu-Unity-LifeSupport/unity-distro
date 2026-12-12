@@ -1,0 +1,41 @@
+субота, 12 грудень UTC 2026 06:00:31 +0000
+cinnamon-session 6.4.2-1+unity11
+light-locker 1.8.0-3ubuntu4+unity6
+unity-session 49.4+unity3
+unity-settings-daemon 15.04.1+21.10.20220802-0ubuntu7+unity18
+light-locker:
+  Installed: 1.8.0-3ubuntu4+unity6
+  Candidate: 1.8.0-3ubuntu4+unity6
+  Version table:
+ *** 1.8.0-3ubuntu4+unity6 500
+        500 http://192.168.56.10:8080 resolute/main amd64 Packages
+        100 /var/lib/dpkg/status
+     1.8.0-3ubuntu4+unity5 500
+        500 http://192.168.56.10:8080 resolute/main amd64 Packages
+     1.8.0-3ubuntu4+unity4 500
+        500 http://192.168.56.10:8080 resolute/main amd64 Packages
+     1.8.0-3ubuntu4+unity3 500
+== 1. unity-session +unity3 with cinnamon-session +unity10
+        - unity-session:amd64=49.4 is not selected for install
+   2. unity-session:amd64=49.4+unity3 Depends cinnamon-session (>= 6.4.2-1+unity11)
+      but none of the choices are installable:
+      - cinnamon-session:amd64=6.4.2-1+unity11 is not selected for install because:
+        1. cinnamon-session:amd64=6.4.2-1+unity10 is selected as a downgrade
+        2. cinnamon-session:amd64=6.4.2-1+unity11 conflicts with other versions of itself
+== 2. unity-session +unity3 with unity-settings-daemon +unity17 (version not in the served index; local debs)
+/home/mike/s0c/libunity-settings-daemon1_15.04.1+21.10.20220802-0ubuntu7+unity17_amd64.deb
+/home/mike/s0c/unity-settings-daemon-schemas_15.04.1+21.10.20220802-0ubuntu7+unity17_all.deb
+/home/mike/s0c/unity-settings-daemon_15.04.1+21.10.20220802-0ubuntu7+unity17_amd64.deb
+        - unity-session:amd64=49.4 is not selected for install
+   2. unity-session:amd64=49.4+unity3 Depends unity-settings-daemon (>= 15.04.1+21.10.20220802-0ubuntu7+unity18)
+      but none of the choices are installable:
+      - unity-settings-daemon:amd64=15.04.1+21.10.20220802-0ubuntu7+unity18 is not selected for install because:
+        1. unity-settings-daemon:amd64=15.04.1+21.10.20220802-0ubuntu7+unity17 is selected as a downgrade
+        2. unity-settings-daemon:amd64=15.04.1+21.10.20220802-0ubuntu7+unity18 conflicts with other versions of itself
+== 3. unity-session +unity3 with light-locker +unity5
+        - unity-session:amd64=49.4+unity1 is not selected for install
+        - unity-session:amd64=49.4 is not selected for install
+   2. unity-session:amd64=49.4+unity3 is not selected for install because:
+      1. light-locker:amd64=1.8.0-3ubuntu4+unity5 is selected as a downgrade
+      2. unity-session:amd64=49.4+unity3 Breaks light-locker (< 1.8.0-3ubuntu4+unity6)
+         [selected light-locker:amd64=1.8.0-3ubuntu4+unity5]
