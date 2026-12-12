@@ -28,7 +28,7 @@ the default source and the panel's level-meter record streams. Earlier versions 
 
 - +unity2 (live then): input-only -> output-only -> duplex -> surround-2.1 -> duplex: SIGSEGV, 3 of 3
   (`repro-unity2-b*.txt`; `repro-unity2-b-stack.txt` is the unsymbolized stack of one of them, with the same frame
-shape and offsets as the symbolized one above). The full -009 sequence crashes too
+  shape: `g_object_set_data` <- libsound <- signal emission <- libsound <- libpulse). The full -009 sequence crashes too
   (`full-sequence-unity2.txt`).
 - Without the input-only step (duplex <-> output-only, surround-2.1) no crash, also with `MALLOC_PERTURB_=165`
   (`repro-unity2.txt`, `repro-unity2-perturb.txt`), although the freed stream is written there as well: the fault
@@ -83,7 +83,7 @@ live +unity3 (`runs/install-unity4.txt`, sha256 there).
 The level meter follows the input: after each return to duplex the panel has one record stream on the new source
 (`level-meter streams` lines), none left on removed sources. The runs made with the current `repro.sh` set
 `G_SLICE=always-malloc` for the panel; the two full-sequence runs used the -009 script, which does not. The session's
-idle lock was off for the runs. Afterwards valgrind and the test debs were removed, the live +unity3 reinstalled and
+idle lock was switched off for the runs (every record shows the session unlocked at its start). Afterwards valgrind and the test debs were removed, the live +unity3 reinstalled and
 the idle lock set back to 300 s (`runs/target-after-cleanup.txt`). PipeWire: not tested (no PipeWire target).
 
 ## Known gaps
@@ -97,4 +97,4 @@ the idle lock set back to 300 s (`runs/target-after-cleanup.txt`). PipeWire: not
 
 2026-12-12: round 1 **FAIL** on the card (a sentence said every run used `G_SLICE=always-malloc`; the two full-sequence
 runs did not); diff, changelog, build and the red/green records checked out. Card corrected and the target state after
-cleanup recorded.
+cleanup recorded; round 2 FAIL on one remaining wording (stack offsets), corrected.
