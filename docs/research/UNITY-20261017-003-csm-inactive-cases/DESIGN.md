@@ -1,6 +1,7 @@
 # UNITY-20261017-003 part 2: end-session requests in a session nobody is in front of (cinnamon-session +unity12)
 
-Agent B. **Round 5**, 2026-12-12 (round 4 REVISE, dc-round4.md). No code yet.
+Agent B. **Round 6**, 2026-12-12 (round 4 REVISE, dc-round4.md; round 5 REVISE, dc-round5.md). No code yet. Round 6
+changes only the rules DC round 5 named; they are marked "(round 6)".
 
 History:
 - Rounds 1-3 were REVISE (dc-round1.md, dc-round2.md, dc-round3.md). Round 3's design covered both tasks; it is in git
@@ -55,6 +56,8 @@ Three patches on top of +unity11, kept separate for review and upstream.
 - `session_proxy_properties_changed` (:155-175) handles `Active` and `LockedHint` each on its own:
   - The early return when `Active` is absent goes.
   - A name in `invalidated` is re-read from the cache. If the cache has no value, the last value is kept.
+  - It stores both values under `g_object_freeze_notify`, then thaws, so one logind signal carrying both gives one
+    consistent view (round 6).
   - It notifies `active` and `locked` on a change.
 - When no session was found (:398), `locked` is FALSE.
 - After SessionRemoved (:576-584), `locked` keeps its last value, as `active` does.
@@ -70,16 +73,26 @@ Three patches on top of +unity11, kept separate for review and upstream.
 - `SETTLED`: present for at least that long.
 
 How the state changes:
-- The manager connects to `notify::active` and `notify::locked`.
+- The manager connects to `notify::active` and `notify::locked`. It acts only on a change of the derived presence
+  (`active && ! locked`): a `notify::locked` while inactive does nothing (round 6).
 - On a change to present, the state becomes UNSETTLED and a one-shot `settle_timeout_id` is armed for 3 s. Any earlier
   one is removed first.
 - On a change to not present, the state becomes ABSENT, and the settle timer is removed.
-- When the settle timer fires, the state becomes SETTLED, and in QUERY_END_SESSION it calls `query_reevaluate`
-  (patch B).
+- When the settle timer fires, it first sets `settle_timeout_id = 0` (a nested presence change during the
+  callback must not remove the source being dispatched). The state becomes SETTLED. In QUERY_END_SESSION it calls
+  `query_reevaluate` **only** when `query_deferred` is set, the grace is pending (`query_grace_used &&
+  query_timeout_id`), or `shell_dialog_open` is set (rule 1's wait). Otherwise the running 1 s query timer decides,
+  so a request made 2.9 s after an unlock still gives its clients their 1 s (round 6).
 - On a change to ABSENT while QUERY_END_SESSION is deferred, it also calls `query_reevaluate`.
 - At construction the state is SETTLED if present, otherwise ABSENT. This is a flag set at that point, not a time
   computation.
-- The timer is removed in finalize.
+- **The settle timer belongs to presence** (round 6). Only a presence change and finalize remove it. `end_phase` and
+  the cancel never touch it: every request enters QUERY through `end_phase` from RUNNING (:4056, :4067, :4106), and
+  removing it there would leave the state UNSETTLED for good.
+- **No re-entry while deciding** (round 6). A `deciding` flag is set around `_on_query_end_session_timeout`,
+  `query_end_session_complete` and `end_session_or_report_inhibitors`. A presence change that would call
+  `query_reevaluate` while it is set (for example `csm_system_refresh_presence()` inside the Open-failure path) only
+  records the new state; the decision in progress reads the state itself.
 
 Why 3 s: Unity's lock follows activation by 1.2 s (logs/13). With light-locker the session is already locked or
 inactive before the return. DC round 4 answered question 1 with this rule.
@@ -120,7 +133,9 @@ A user who comes back during the grace is settled 3 s later. At that point:
 A request made 0.5-2 s after an unlock waits until the session settles, then gets the normal dialog. It is never
 cancelled.
 
-`query_deferred`, the settle timer and the grace are all cleared in `cancel_end_session_full` and `end_phase`.
+`query_deferred` is cleared in `cancel_end_session_full` and `end_phase`; the grace is `query_timeout_id`, which
+`end_phase` already removes (:549-552) and the cancel's `start_phase` too. The settle timer is not touched (patch A,
+round 6).
 
 ### Patch C: decide (2B), with the gate, rule 1 and the escapes
 
@@ -146,15 +161,21 @@ cancelled.
      3. not present, or the read failed after a timeout or NoReply: an unattended cancel, reason "the shell's
         end-session dialog did not answer and the session is no longer in front".
    - A Cinnamon or Gtk dialog already shown keeps today's path (DC round 3, note 7).
-4. **The last-client exit** (:2702-2706, :3086-3091) with a reboot or shutdown type while not SETTLED asks the gate.
-   Anything other than "yes" makes `logout_type` LOGOUT. There is nobody left to cancel to.
+4. **The last-client exit** (:2702-2706, :3086-3091), only in QUERY_END_SESSION (in END_SESSION the decision has been
+   taken), with a reboot or shutdown type while not SETTLED (round 6):
+   - a request that needs a dialog (`shell_dialog_wanted`, or the shell's dialog open, for example Unity's own
+     Shutdown): `logout_type` becomes LOGOUT whatever logind says, as 2B would have cancelled it;
+   - otherwise the gate; anything other than "yes" makes it LOGOUT. There is nobody left to cancel to.
 
 **The shell's dialog vanishing** (round 4, finding 5):
-- The manager watches the name owner of `shell_dialog_proxy` (`notify::g-name-owner`).
-- If the owner goes away while `shell_dialog_open` is set and the phase is QUERY_END_SESSION:
+- `open_shell_dialog` records the unique name that owns the shell's name when Open succeeds.
+- The manager watches the name owner of `shell_dialog_proxy` (`notify::g-name-owner`). Unity owns its name without
+  replacement flags, so `unity --replace` may hand the name straight to the new owner without passing through none
+  (round 6). Any change away from the recorded owner counts.
+- If that happens while `shell_dialog_open` is set and the phase is QUERY_END_SESSION:
   - clear `shell_dialog_open`;
-  - in ABSENT, an unattended cancel, reason "the shell's end-session dialog went away";
-  - in SETTLED, the same cancel, because the user can ask again. Today's code waits for good there.
+  - in any presence state, an unattended cancel, reason "the shell's end-session dialog went away". The user can ask
+    again. A Gtk fallback would cancel through `launch_gtk_dialog` anyway (:4255-4258) and show a second dialog.
 
 **The shell's own Canceled while not SETTLED** (round 4, finding 4): Unity's lock cancels its pending request. That
 is the user's lock, so it stays a cancel. `on_shell_dialog_signal` adds a `g_message` with the action and the
@@ -180,13 +201,20 @@ requester.
   - This is **measured before any code (M1).** A process of mike outside any session is started by a root timer, as
     in logs/20. Switched away, it calls CanPowerOff and CanReboot with and without an app inhibitor that makes csm
     take its lock. The same is done in the foreground.
+  - M1 includes a run where logind would otherwise answer "yes" (mike's ssh session open), since with "challenge" as
+    the baseline the lock could not make a visible difference, and records `systemd-inhibit --list` showing csm's
+    lock in mode block-weak (round 6).
+  - The gate never drops the lock itself: EXIT drops it and takes a delay lock (csm-systemd.c:520-522), and dropping
+    it in the gate would leave suspend uninhibited after a cancel.
   - If the lock changes the answer, the design comes back to the Challenger before code.
 
 **Requester** (round 4, finding 8):
-- recorded after the NotInRunning and lockdown checks (:2322-2337 and the same in each entry point), so a refused
-  second request does not overwrite it;
+- recorded after each entry point's refusal checks, so a refused second request does not overwrite it. Shutdown,
+  Reboot and Logout check NotInRunning and lockdown (:2322-2337); RequestShutdown/RequestReboot check neither
+  (:2466-2512) and are recorded at entry;
 - the D-Bus sender name at once, the pid and comm through an asynchronous `GetConnectionUnixProcessID`, filled in
-  when the reply arrives; an XSMP logout-request's client id and app name;
+  when the reply arrives. The reply carries a request generation number, and a reply for an older request is dropped
+  (round 6). An XSMP logout-request's client id and app name;
 - cleared on the return to RUNNING.
 
 **Re-entry, not changed, and the remaining gap:** the same as round 4. The gap is that the gate's answer can change
@@ -199,6 +227,9 @@ before EXIT.
 | `org.gnome.SessionManager.RequestShutdown` / `RequestReboot` (external) | `request_*` directly (:2481, :2505), no dialog wanted | with light-locker compiz is silent: grace, then the silent branch and the gate. With Unity's lock compiz answers: no grace, the gate at once |
 | Unity's own Shutdown/Reboot/Logout (`com.canonical.Unity.Session.Shutdown` etc.) | csm `Shutdown`/`Reboot`/`Logout` → `show_*_dialog` → `shell_dialog_wanted` (:4489-4503, :4516-4526) | grace with light-locker, then the dialog branch: cancelled whatever logind says |
 | `org.gnome.SessionManager.Logout(1)` | `request_logout(NO_CONFIRMATION)` | as +unity8/+unity9: grace, then the silent logout |
+| `org.gnome.SessionManager.Logout(0)` | logout-prompt on: `show_logout_dialog`, a dialog wanted; off: a silent NORMAL logout (:4543-4566) | prompt on: grace, then the dialog branch, cancelled; prompt off: grace, then the silent logout |
+| `org.gnome.SessionManager.Logout(2)` | FORCE | not changed: no grace, no dialog |
+| XSMP logout-request | NORMAL or NO_CONFIRMATION by its flags (:3433-3451) | as the matching D-Bus mode |
 | `com.canonical.Unity.Session.RequestShutdown` etc. | never reaches csm (SessionDBusManager.cpp:144-146): Unity shows its own dialog | not changed by this design. Unity's dialog is still up on return; this is a Unity-side leftover for a backlog task |
 | u-s-d's power key, `interactive` | csm `Shutdown`, but not on the lock screen (gsd-media-keys-manager.c:2229-2231) | measured in T12 |
 
@@ -238,7 +269,7 @@ Rules for every test:
 | T2 | T1 with mike's ssh session open (logind "yes"): powers off; a second run reboots (cold cycles) |
 | T3 | an app inhibitor, switched away, NORMAL logout: cancelled after the grace; the warning names the inhibitor; nothing on return; the next logout works |
 | T4 | a refusing D-Bus client and a held XSMP interaction (the card's dbus-refuse.py and xsmp-refuse.c): as T3, the warning names the client |
-| T5 | with Unity's lock (light-locker leaves LockedHint yes and would not exercise the settle rule): switched away, a request, then `loginctl activate` so Unity's lock comes up about 1.2 s later; the trace shows compiz's reply landing in that window (UNSETTLED), the decision deferred, and no Open; then cancelled as ABSENT (locked) |
+| T5 | with Unity's lock (light-locker leaves LockedHint yes and would not exercise the settle rule): switched away, a request that needs a dialog (Unity's own Shutdown, or a NORMAL logout with an app inhibitor), then `loginctl activate` so Unity's lock comes up about 1.2 s later; the trace shows compiz's reply landing in that window (UNSETTLED), the decision deferred, and no Open; then cancelled as ABSENT (locked) |
 | T6 | back during the grace and unlocked: the normal dialog within 3-4 s of the unlock (trace times). Back and Unity-locked: cancelled, nothing over the lock |
 | T7a | light-locker: a dialog opened in the foreground with an app inhibitor, switched away, the inhibitor released: no end and no cancel; on return the dialog is there, and 3 s later NORMAL waits for the answer while `NO_CONFIRMATION` ends |
 | T7b | the same with Unity's lock: Unity cancels its request; the journal names it |
@@ -247,16 +278,20 @@ Rules for every test:
 | T10 | regressions: -014's switched-away Logout(1); EA (only compiz silent); part 1's SIGTERM during the grace; -003's away scenario; foreground NORMAL logout, reboot dialog cancel, Logout(1) |
 | T11 | after each cancel, no SaveYourself ping-pong with compiz for 60 s |
 | T12 | the power key (`xdotool key XF86PowerOff`) with Unity's lock up and with the session unlocked, on +unity11 and +unity12: record what reaches csm and what the user sees |
-| T13 | a request 0.5-2 s after an unlock: the normal dialog within about 3 s, no cancel |
+| T13 | a request 0.5-2 s after an unlock: the normal dialog within about 3 s, no cancel; and a run at 2.5-3 s: the clients get their full 1 s before any "Not responding" inhibitor (trace) |
+| T16 | the dialog cancelled within 3 s of an unlock, then a request 10 s later: the normal dialog (the settle timer survived the cancel) |
 | T14 | switch to the greeter while Open is in flight (request and `dm-tool switch-to-greeter` together, repeated): for any run where the trace shows the switch inside Open, no `launch_gtk_dialog` and a logged cancel. If no run overlaps, that is recorded and the branch rests on review |
-| T15 | Unity restarted (`unity --replace` from mike's session) while its dialog is open: the request is cancelled and logged, and a later logout works |
+| T15 | Unity restarted (`unity --replace` from mike's session) while its dialog is open, with dbus-monitor recording `NameOwnerChanged` for the shell's name (a direct handover or a gap): the request is cancelled and logged, and a later logout works |
 
-## Questions for the Challenger (round 5)
+## Questions for the Challenger (round 6)
 
-1. Is cancelling in SETTLED when the shell's name owner vanishes right, or should a SETTLED session fall back to the Gtk
-   dialog there?
-2. Is M1 enough for the inhibitor question, or should the gate drop csm's own lock before asking regardless?
-3. Is any decision point missing from patch B's list?
+1. Is the `deciding` guard enough for every re-entry path, or should a presence change during a decision schedule an
+   idle re-evaluation instead of only recording the state?
+
+## Earlier answers kept
+
+Round 5's answers (dc-round5.md): cancel when the shell vanishes in any state; M1 with a "yes" baseline and the
+lock's mode recorded, never dropping the lock; patch B's list complete apart from the settle-timer condition.
 
 ## Round 4's answers kept
 
