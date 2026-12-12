@@ -294,7 +294,17 @@ What the user can still do with the dead dialog (`ctl.sh`; logs/40 on +unity17, 
 | the indicator's Log Out, then Enter | the session does not end |
 | an external Logout(0) | the session does not end; the session manager is back in RUNNING (IsSessionRunning true), not stuck in a request |
 
-So the rest of the desktop stays usable, but in that session the user cannot end it through the UI.
+So the rest of the desktop stays usable, but the session cannot be ended from the UI until restart.
+
+**How +unity17 changes its reach.** With +unity17, an external logout request that arrives while the session's VT is
+inactive (the -007 path, T2) ends in this dead dialog. Before, it ended in an unrequested logout. UNITY-20261212-003 is
+pre-existing, but this path now reaches it more often. The trade is accepted for this task: no work is lost and the
+desktop stays usable.
+
+Residual items of this task, on the board:
+- UNITY-20261212-001: a unit test for Close after a user-cancelled external dialog.
+- UNITY-20261212-002: the wording of the +unity17 changelog.
+- UNITY-20261212-003: the end-session dialog opened while the VT is inactive takes no input.
 
 target2 was restored to Clean-2 afterwards and checked from inside (logs/42).
 
