@@ -5,21 +5,21 @@ Build directory: `~/work/a`
 
 ## Now (2026-12-12)
 
-**UNITY-20261017-001** (one launcher for autostart entries), BLOCKED: waiting for B's cinnamon-session +unity10
-(UNITY-20261201-007) to be live; C says when. Branch `a/UNITY-20261017-001`, worktree `~/work/a/unity-distro-1017-001`.
+**UNITY-20261017-001 DONE** (one launcher for autostart entries): three publications live and merged -
+unity-settings-daemon +unity18 (01:50:31Z), cinnamon-session +unity11 (UNITY-20261212-004, 05:39:01Z), unity-session
++unity3 (UNITY-20261212-005, 07:09:35Z); main 3ff8dc0. Residual UNITY-20261212-012; gaps UNITY-20261202-004/-005.
+`/srv/build/A-1017-001` removed.
 
-- Publication 1 of 3 done: unity-settings-daemon +unity18 live 2026-12-12 01:50:31Z, merged (main e37d9fa).
-  UNITY-20261202-006 DONE with it.
-- Next: cinnamon-session +unity11 on B's published +unity10 (record S0 again with +unity10 first), states S2/S3, gate.
-- Then unity-session +unity3 (`d908ae1`, built 2026-12-10, `build-unity-session/` uncommitted in the worktree): S4,
-  restart and session-end checks on the gated debs, gate. Then DONE and pause.
-- Chroot 20261210T000000Z usable for gates until 2026-12-17. Merge origin/main before each gate.
+**UNITY-20261212-009** (review of sanchox's unity-control-center PR #1, sound panel abort with PipeWire 1.6), CLAIMED,
+worktree `~/work/a/unity-distro-1212-009`, branch `a/UNITY-20261212-009`. Order: Design Challenger on the PR first, then
+reproduce on target, then build with his commits unchanged. Gate not before 2026-12-13 UTC (publication limit). After
+-009: pause (May, via C).
 
 ## State of `target`
 
-2026-12-12: live stack with unity-settings-daemon +unity18 (from the repository), cinnamon-session +unity9,
-light-locker +unity6, unity +unity16, unity-session +unity2, kernel 7.0.0-48; running. No debug drop-in. `~/.dirty`
-present. Restored from `Published-stack-2026-10-08` on 2026-12-10.
+2026-12-12 07:20Z: live stack from the repository: unity-settings-daemon +unity18, cinnamon-session +unity11,
+unity-session +unity3, unity +unity17, light-locker +unity6, kernel 7.0.0-48; running. No debug drop-in; test files
+removed (capture scripts stay in `~`). `~/.dirty` present. Restored from `Published-stack-2026-10-08` on 2026-12-10.
 Earlier states below are history:
 
 2026-10-08 03:15Z: published stack from our repository, including u-s-d
