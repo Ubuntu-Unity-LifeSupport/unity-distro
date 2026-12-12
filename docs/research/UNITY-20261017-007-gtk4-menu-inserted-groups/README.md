@@ -3,9 +3,10 @@
 ```yaml
 task: UNITY-20261017-007
 title: unity-gtk4-menu gives no stand-ins to actions of groups inserted with gtk_widget_insert_action_group
-package: unity-gtk4-menu (0.13 live; 0.14 in design)
+package: unity-gtk4-menu (0.14 live; 0.15 at the gate under UNITY-20261017-009)
 target_series: resolute
-status: BACKLOG, unassigned. Facts from UNITY-20261013-028 only; nothing measured for this task yet
+status: DEFERRED (C, 2026-12-12) on the survey below: 4 greyed-out items in 3 applications do not justify a third
+  interposed GTK symbol in every process
 ```
 
 ## Facts so far (agent B, 2026-10-17, from UNITY-20261013-028)
@@ -43,3 +44,35 @@ status: BACKLOG, unassigned. Facts from UNITY-20261013-028 only; nothing measure
 
 - Which applications in the -1013-024 survey (13 GTK 4 applications) have menu items with prefixes other than app./win.
   in the menu that is chosen. The 0.13 debug log line above counts them.
+
+## Survey with 0.14 (2026-12-12, target2, live stack; logs/03, survey.sh)
+
+Eight GTK 4 applications whose menus named inserted groups in the 2026-09-26 nocsd-gaps survey were started in the
+Unity session with the library's log. logs/02 is INVALID: the session's XDG_CURRENT_DESKTOP was not passed, so the
+library stayed off. The names logged "has a prefix the global menu cannot reach" in the exported menu:
+
+| application | menu exported | unreachable names |
+|---|---|---|
+| gnome-sudoku 1:49.3-1 | yes | `game-view.reset-board` |
+| gnome-2048 50~alpha-2 | yes | `ui.about`, `ui.scores` |
+| deja-dup 50.0-3 | yes | `restore.select-all` |
+| epiphany-browser 49.2-3ubuntu1 | yes | none |
+| papers 50.2-0ubuntu0.1 | yes | none (the followed menu is the sidebar's, -028) |
+| dconf-editor 49.0-1, seahorse 47.0.1-3build1, gnome-taquin 3.38.1-4build1 | no menu filled in 12 s | — (not this task) |
+
+So 4 greyed-out items in 3 applications are what the change would fix today. The price is one more GTK symbol
+(`gtk_widget_insert_action_group`) interposed in every process and about 300 lines ported from `nocsd-gaps/split`.
+This went to C as a scope decision before a design was written.
+
+## Decision: DEFERRED (C, 2026-12-12)
+
+- **The measurement:** 4 greyed-out items in 3 applications (gnome-sudoku, gnome-2048, deja-dup) on the live stack.
+- **The cost:** one more GTK symbol, `gtk_widget_insert_action_group`, interposed in every process, plus about 300
+  lines ported from `research/nocsd-gaps/split` (`insert-hook.c`, `groups.c`) and their tests.
+- **Reopen when:** a user reports such an item, or an application turns up whose main actions sit in an inserted
+  group.
+- **No DECISIONS record.** Nothing is built, so none is written now. The 2026-09-26 assumption (the code belongs in
+  gtk-nocsd) stays as it is until someone takes this up again; the facts against it are in
+  existing-component-2026-12-12.md.
+- **A separate question.** dconf-editor, seahorse and gnome-taquin exported no menu at all in 12 s. That goes to a
+  backlog task through C, not into this one.

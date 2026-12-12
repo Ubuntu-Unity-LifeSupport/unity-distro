@@ -1,0 +1,24 @@
+#0  __pthread_kill_implementation (threadid=<optimized out>, signo=6, no_tid=0) at ./nptl/pthread_kill.c:44
+
+warning: 44	./nptl/pthread_kill.c: No such file or directory
+[Current thread is 1 (Thread 0x79a493165cc0 (LWP 49217))]
+[Switching to thread 1 (Thread 0x79a493165cc0 (LWP 49217))]
+#0  __pthread_kill_implementation (threadid=<optimized out>, signo=6, no_tid=0) at ./nptl/pthread_kill.c:44
+44	in ./nptl/pthread_kill.c
+#0  __pthread_kill_implementation (threadid=<optimized out>, signo=6, no_tid=0) at ./nptl/pthread_kill.c:44
+#1  __pthread_kill_internal (threadid=<optimized out>, signo=6) at ./nptl/pthread_kill.c:89
+#2  __GI___pthread_kill (threadid=<optimized out>, signo=signo@entry=6) at ./nptl/pthread_kill.c:100
+#3  0x000079a494645b7e in __GI_raise (sig=sig@entry=6) at ../sysdeps/posix/raise.c:26
+#4  0x000079a4946288ec in __GI_abort () at ./stdlib/abort.c:77
+#5  0x000079a49380cfe2 in ??? () at /usr/lib/x86_64-linux-gnu/libdbus-1.so.3
+#6  0x000079a493838541 in _dbus_warn_check_failed () at /usr/lib/x86_64-linux-gnu/libdbus-1.so.3
+#7  0x000079a493816adf in dbus_connection_send_with_reply () at /usr/lib/x86_64-linux-gnu/libdbus-1.so.3
+#8  0x000079a493ebbb74 in ??? () at /usr/lib/x86_64-linux-gnu/libatk-bridge-2.0.so.0
+#9  0x000079a4938147c2 in ??? () at /usr/lib/x86_64-linux-gnu/libdbus-1.so.3
+#10 0x000079a493818ea5 in dbus_connection_dispatch () at /usr/lib/x86_64-linux-gnu/libdbus-1.so.3
+#11 0x000079a493871f01 in ??? () at /usr/lib/x86_64-linux-gnu/libatspi.so.0
+#12 0x000079a49492bc1b in ??? () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#13 0x000079a49492d257 in ??? () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#14 0x000079a49492d5f7 in g_main_loop_run () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#15 0x000079a494e0fc05 in gtk_main () at /usr/lib/x86_64-linux-gnu/libgtk-3.so.0
+#16 0x00005e7facf8f09a in main (argc=<optimized out>, argv=<optimized out>) at /usr/src/unity-settings-daemon-15.04.1+21.10.20220802-0ubuntu7+unity18/gnome-settings-daemon/main.c:483

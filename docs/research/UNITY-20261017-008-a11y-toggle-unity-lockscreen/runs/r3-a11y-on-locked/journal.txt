@@ -1,0 +1,32 @@
+гру 12 20:13:09.448468 mike-virtualbox sshd-session[52692]: Accepted publickey for mike from 192.168.56.10 port 47400 ssh2: ED25519 SHA256:t/1KUIIlQRfSPlqpCqGg/OCEcULSXjiMwUxaO4zp7eU
+гру 12 20:13:09.450259 mike-virtualbox sshd-session[52692]: pam_unix(sshd:session): session opened for user mike(uid=1000) by mike(uid=0)
+гру 12 20:13:09.453052 mike-virtualbox systemd-logind[881]: New session '313' of user 'mike' with class 'user' and type 'tty'.
+гру 12 20:13:09.456865 mike-virtualbox systemd[1]: Started session-313.scope - Session 313 of User mike.
+гру 12 20:13:09.571848 mike-virtualbox dbus-daemon[1252]: [session uid=1000 pid=1252 pidfd=5] Connection :1.325 (uid=1000 pid=52743 comm="dbus-monitor --session interface='org.gnome.Screen" label="unconfined") became a monitor.
+гру 12 20:13:09.575650 mike-virtualbox sudo[52744]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+гру 12 20:13:09.576068 mike-virtualbox sudo[52744]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/dbus-monitor --system interface=\'org.freedesktop.login1.Session\' interface=\'org.freedesktop.login1.Manager\',member=\'LockSession\' interface=\'org.freedesktop.login1.Manager\',member=\'UnlockSession\' interface=\'org.freedesktop.login1.Manager\',member=\'PrepareForSleep\'
+гру 12 20:13:09.578293 mike-virtualbox dbus-daemon[844]: [system] Connection :1.3496 (uid=0 pid=52747 comm="dbus-monitor --system interface='org.freedesktop.l" label="unconfined") became a monitor.
+гру 12 20:13:10.581961 mike-virtualbox sudo[52749]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+гру 12 20:13:10.582053 mike-virtualbox sudo[52749]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+гру 12 20:13:10.583600 mike-virtualbox sudo[52749]: pam_unix(sudo:session): session closed for user root
+гру 12 20:13:10.720465 mike-virtualbox compiz[50600]: WARN  2026-12-12 20:13:10 unity.glib.dbus.proxy GLibDBusProxy.cpp:487 Calling method "SimulateUserActivity" on object path: "/org/gnome/ScreenSaver" failed: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.ScreenSaver was not provided by any .service files
+гру 12 20:13:12.673217 mike-virtualbox sudo[52806]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+гру 12 20:13:12.673312 mike-virtualbox sudo[52806]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+гру 12 20:13:12.674655 mike-virtualbox sudo[52806]: pam_unix(sudo:session): session closed for user root
+гру 12 20:13:12.947854 mike-virtualbox systemd[1202]: Started speech-dispatcher.service - Common interface to speech synthesizers.
+гру 12 20:13:13.029916 mike-virtualbox speech-dispatcher[52847]: [Sat Dec 12 20:13:13 2026 : 29850] speechd: Speech Dispatcher 0.12.1 starting
+гру 12 20:13:15.044463 mike-virtualbox /usr/libexec/xdg-desktop-portal[49963]: Failed to create settings proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Timeout was reached
+гру 12 20:13:15.044473 mike-virtualbox /usr/libexec/xdg-desktop-portal[49963]: Not providing Settings portal: No working backend
+гру 12 20:13:15.044499 mike-virtualbox /usr/libexec/xdg-desktop-portal[49963]: Choosing gtk.portal for org.freedesktop.impl.portal.FileChooser as a last-resort fallback
+гру 12 20:13:15.763449 mike-virtualbox sudo[52886]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+гру 12 20:13:15.764028 mike-virtualbox sudo[52886]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+гру 12 20:13:15.765519 mike-virtualbox sudo[52886]: pam_unix(sudo:session): session closed for user root
+гру 12 20:13:22.852995 mike-virtualbox sudo[52925]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+гру 12 20:13:22.853087 mike-virtualbox sudo[52925]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+гру 12 20:13:22.854639 mike-virtualbox sudo[52925]: pam_unix(sudo:session): session closed for user root
+гру 12 20:13:22.933047 mike-virtualbox sudo[52957]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+гру 12 20:13:22.933507 mike-virtualbox sudo[52957]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/kill 52744
+гру 12 20:13:22.934999 mike-virtualbox dbus-daemon[844]: [system] Monitoring connection :1.3496 closed.
+гру 12 20:13:22.935400 mike-virtualbox sudo[52957]: pam_unix(sudo:session): session closed for user root
+гру 12 20:13:22.936111 mike-virtualbox sudo[52744]: pam_unix(sudo:session): session closed for user root
+гру 12 20:13:22.937080 mike-virtualbox dbus-daemon[1252]: [session uid=1000 pid=1252 pidfd=5] Monitoring connection :1.325 closed.
