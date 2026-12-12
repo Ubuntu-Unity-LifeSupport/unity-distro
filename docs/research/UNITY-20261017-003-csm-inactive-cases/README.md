@@ -13,6 +13,7 @@ status: reproduced (2026-11-29); existing fix NOT_FIXED upstream; design rounds 
   dc-round2.md); finding 3 re-measured (logs/20); round 3 REVISE (dc-round3.md);
   split by C 2026-12-01: part 1 (EA + forced end, +unity9) under UNITY-20261129-001, this task keeps part 2, planned as +unity12 (C 2026-12-02: +unity10 = UNITY-20261201-007, +unity11 = UNITY-20261017-001; part 2 rebases on +unity11).
   The Unity pending_action_ reset is UNITY-20261201-006, the return notification UNITY-20261201-004
+  2026-12-12: design round 4 for part 2 on the live +unity11 (DESIGN.md), to the Design Challenger.
 architectural_task: true
 ```
 
