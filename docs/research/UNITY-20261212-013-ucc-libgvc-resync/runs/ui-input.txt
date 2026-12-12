@@ -1,6 +1,7 @@
-Sat Dec 12 15:32:23 UTC 2026
-(the output sink was left muted by the Home step of ui-output; restored at the end)
+Sat Dec 12 16:08:34 UTC 2026
+seat0 session: Active=yes LockedHint=no 
    default source=alsa_input.pci-0000_00_05.0.analog-stereo port=analog-input-video volume=67% panel=running
+-- Input tab: click 382,373
 -- row Microphone / Microphone 1: click 390,453
    default source=alsa_input.pci-0000_00_05.0.analog-stereo port=analog-input-mic;input-microphone-1 volume=67% panel=running
 -- row TestNullSrc: click 343,655
@@ -13,3 +14,8 @@ Sat Dec 12 15:32:23 UTC 2026
    default source=alsa_input.pci-0000_00_05.0.analog-stereo port=analog-input-video volume=153% panel=running
    default source=alsa_input.pci-0000_00_05.0.analog-stereo port=analog-input-video volume=67% panel=running
    sink mute: Mute: no
+== panel journal, priority warning and above (journalctl -p warning):
+== panel journal, all lines:
+      1 Stopped ucc-ui-check.service - [systemd-run] /usr/bin/unity-control-center sound.
+      1 Stopping ucc-ui-check.service - [systemd-run] /usr/bin/unity-control-center sound...
+      1 ucc-ui-check.service: Consumed 1.360s CPU time over 50.166s wall clock time, 21.2M memory peak.

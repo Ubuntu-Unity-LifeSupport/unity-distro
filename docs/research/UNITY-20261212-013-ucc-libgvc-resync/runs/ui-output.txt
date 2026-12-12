@@ -1,4 +1,8 @@
-Sat Dec 12 15:31:24 UTC 2026
+null sink and source modules loaded: 2
+Sat Dec 12 16:08:02 UTC 2026
+seat0 session: Active=yes LockedHint=no 
+unity-control-center	15.04.0+23.04.20230220-0ubuntu13+unity5
+panel started with G_DEBUG=fatal-criticals: a CRITICAL ends it
    default sink=alsa_output.pci-0000_00_05.0.analog-stereo port=analog-output;output-amplifier-off volume=75% panel=running
 -- row TestNull: click 330,530
    default sink=testnull port= volume=100% panel=running
@@ -19,3 +23,12 @@ Sat Dec 12 15:31:24 UTC 2026
 -- output slider: Home
    default sink=alsa_output.pci-0000_00_05.0.analog-stereo port=analog-output;output-amplifier-off volume=0% panel=running
    default sink=alsa_output.pci-0000_00_05.0.analog-stereo port=analog-output;output-amplifier-off volume=75% panel=running
+== panel journal, priority warning and above (journalctl -p warning):
+      1 Unable to find stream for bar '(null)'
+      1 active_input_update - couldn't find a stream from the supposed active input
+      1 active_output_update - couldn't find a stream from the supposed active output
+== panel journal, all lines:
+      1 Started ucc-ui-check.service - [systemd-run] /usr/bin/unity-control-center sound.
+      1 Unable to find stream for bar '(null)'
+      1 active_input_update - couldn't find a stream from the supposed active input
+      1 active_output_update - couldn't find a stream from the supposed active output

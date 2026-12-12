@@ -1,5 +1,7 @@
-Sat Dec 12 15:32:53 UTC 2026
+Sat Dec 12 16:08:55 UTC 2026
+seat0 session: Active=yes LockedHint=no 
 unity-control-center	15.04.0+23.04.20230220-0ubuntu13+unity5
+panel started with G_DEBUG=fatal-criticals: a CRITICAL ends it
    sink volume=75% Mute: no source volume=67% panel=running
 -- output slider End
    sink volume=100% Mute: no source volume=67% panel=running
@@ -10,3 +12,15 @@ unity-control-center	15.04.0+23.04.20230220-0ubuntu13+unity5
 -- Input tab, input slider End
    sink volume=153% Mute: no source volume=153% panel=running
    sink volume=75% Mute: no source volume=67% panel=running
+== panel journal, priority warning and above (journalctl -p warning):
+      1 Unable to find stream for bar '(null)'
+      1 active_input_update - couldn't find a stream from the supposed active input
+      1 active_output_update - couldn't find a stream from the supposed active output
+== panel journal, all lines:
+      1 Started ucc-ui-check.service - [systemd-run] /usr/bin/unity-control-center sound.
+      1 Stopped ucc-ui-check.service - [systemd-run] /usr/bin/unity-control-center sound.
+      1 Stopping ucc-ui-check.service - [systemd-run] /usr/bin/unity-control-center sound...
+      1 Unable to find stream for bar '(null)'
+      1 active_input_update - couldn't find a stream from the supposed active input
+      1 active_output_update - couldn't find a stream from the supposed active output
+      1 ucc-ui-check.service: Consumed 1.051s CPU time over 20.084s wall clock time, 21.3M memory peak.

@@ -540,7 +540,7 @@ unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity4 (UNITY-20261212-014
 |---|---|---|---|---|---|
 | unity-control-center | `sound: hold a reference to the monitored input stream` (+unity4, `bb0c1a3`, UNITY-20261212-014) | The Sound dialog's level meter kept its input `GvcMixerStream` without a reference; after a card profile switch removed the input, `stop_monitor_stream_for_source()` wrote to the freed stream and the panel crashed (SIGSEGV). The level bar now holds a reference until the monitor stops. Design Challenger APPROVE. | none (GNOME removed this code in its 3.31.90 rewrite) | [`research/UNITY-20261212-014-ucc-sound-monitor-uaf/`](research/UNITY-20261212-014-ucc-sound-monitor-uaf/) | published |
 
-unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity5 (UNITY-20261212-013). Source commit 22754c6 on Ubuntu-Unity-LifeSupport/unity-control-center branch `a/UNITY-20261212-013`, on the published +unity4 `ce0be5d` (direct commits, format 1.0). Built on chroot snapshot 20261210T000000Z; the built debs were tested on target.
+unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity5 (UNITY-20261212-013). Source commit b0c2fea on Ubuntu-Unity-LifeSupport/unity-control-center branch `a/UNITY-20261212-013`, on the published +unity4 `ce0be5d` (direct commits, format 1.0). Built on chroot snapshot 20261210T000000Z; the built debs were tested on target.
 
 | Package | Patch / change | What it does | Upstream | Where | Status |
 |---|---|---|---|---|---|
