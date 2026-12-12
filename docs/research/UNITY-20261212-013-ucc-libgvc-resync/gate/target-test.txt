@@ -1,0 +1,14 @@
+UNITY-20261212-013: unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity5 on target-desktop, 2026-12-12 (card
+section "Tests on target with the built debs").
+
+Debs installed on target (copied from build/, sha256 printed on target before dpkg -i, runs/install-unity5.txt):
+5f9c0a728379967fc26749b874eee8281cefa5842355b11b58a38ab5bf30d31e  unity-control-center_15.04.0+23.04.20230220-0ubuntu13+unity5_amd64.deb
+0602d4043b200e410e21b65ccec3d881e207690863870550a16bceedb884899a  libunity-control-center1_15.04.0+23.04.20230220-0ubuntu13+unity5_amd64.deb
+(plus unity-control-center-dbgsym and libunity-control-center1-dbgsym of the same build; removed afterwards)
+
+PulseAudio 17.0: the UNITY-20261212-014 reproduction and the full UNITY-20261212-009 sequence without and with
+G_DEBUG=fatal-criticals: panel running, no crash file, no CRITICAL. UI check by clicking (outputs, inputs, slider
+ranges) with the panel under G_DEBUG=fatal-criticals: each selection reaches PulseAudio, ranges as on +unity4 (100 %,
+153 %). Synthetic harness on the source tarball of this build: X2r ok (fails on +unity4); X1, X1b, X2, X4b, X4c are
+the known gaps. PipeWire not tested. After the runs the target went back to the live +unity4
+(runs/target-after-cleanup.txt).
