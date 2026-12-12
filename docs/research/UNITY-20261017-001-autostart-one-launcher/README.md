@@ -118,12 +118,28 @@ boot, no drop-in on `unity-session.service`; unity-session +unity2.
 - One unity-settings-daemon in every state, the main process of `unity-settings-daemon.service`, `NRestarts=0`; no
   app unit restarted; the same launcher for every entry.
 - S0c against the earlier +unity9 records: only zeitgeist-datahub differs (which copy survives).
-- S2 against S0c: the first S2 boot had the AT-SPI bus from systemd (with its two AT-SPI clients) and no nemo-desktop
-  client; the repeated boot S2b equals S0c line for line. Boot-to-boot variation, as in S0/S0b.
-- S3 and S3b against S1-live: zeitgeist-datahub, and evolution-alarm-notify: its systemd unit `inactive/dead` and the
-  copy started by cinnamon-session running (both launchers start it; one copy exits). S1c with cinnamon-session
-  +unity10 shows exactly the same (S3b equals S1c line for line), so it is not from +unity11.
+- S2 against S0c: the first S2 boot had the AT-SPI bus from systemd (with its two AT-SPI clients), as in the +unity9
+  records S0-20261210 and S1-usd18, and no nemo-desktop session client (nemo-desktop ran, started by systemd, but was
+  not registered), which no other record shows. The repeated boot S2b equals S0c line for line. Without the key the
+  code path is today's, so neither difference comes from +unity11; the missing client was seen once only.
+- S3 and S3b against S1-live: zeitgeist-datahub, the order of the session clients, and evolution-alarm-notify: its
+  systemd unit `inactive/dead` and the copy started by cinnamon-session running (cinnamon-session logs it as started,
+  so both launchers start it and one copy is gone). cinnamon-session's copy survived in S3, S3b, S1c and S3c, systemd's
+  in every earlier record and in the observation run. S1c with cinnamon-session +unity10 equals S3b line for line, so
+  it is not from +unity11.
 - S3c with unity +unity17 against S3b: only zeitgeist-datahub.
 - Observation run (not pass/fail; `cinnamon-session --debug` through a drop-in in `~/.config`, removed afterwards and
   checked gone after the next cold boot): `S3-observation-debug.txt`. The decision of cinnamon-session for each of the
   47 entries equals the 2026-12-02 `--debug` inventory with +unity9; no "left to systemd" line (no key).
+
+All these runs have unity-session +unity2, so the key is off: skip mode itself is tested at unit level only. Its effect
+on target (one launcher per entry; no "failed to register" or "required" warning for the hidden required
+unity-settings-daemon in the `--debug` log) is measured with unity-session +unity3, UNITY-20261212-005.
+
+Verifier (2026-12-12): **PASS**, REVIEWED (patched tree exported and read; the test rebuilt with ASan/UBSan and run;
+extra GLib cases compared; the directory run repeated, byte-identical; target records rechecked with `norm.sh`).
+Remarks:
+- The per-name match differs from GLib only when the desktop list has an empty part (`Unity::ubuntu`) and the entry
+  has `OnlyShowIn=;`; Unity's `DesktopName=Unity:Unity7:ubuntu` has none, so it cannot occur.
+- The directory mode of the test copies the desktop checks of `is_disabled()`; blacklist, `Hidden`,
+  `X-GNOME-Autostart-enabled` and TryExec are not part of it.
