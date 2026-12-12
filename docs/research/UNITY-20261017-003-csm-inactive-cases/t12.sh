@@ -16,7 +16,10 @@
 #              csm for a dialog) | Logout0 | Logout1
 #     MODE     away (dm-tool switch-to-greeter: light-locker locks, the session is inactive) |
 #              ulock (light-locker stopped, `loginctl lock-session`: Unity's own lock, the session stays active) | fg
-#     INHIBIT  none | logout (an application's logout inhibitor, held 900 s)
+#     INHIBIT  none | logout (an application's logout inhibitor, held 900 s) | suspend (a suspend inhibitor: csm then
+#              holds its own logind lock, T8)
+#     SIGTERM  seconds after the request at which unity-session.service's main process (cinnamon-session) gets SIGTERM
+#              (systemctl --user kill --kill-whom=main), T10; unset: none
 #     REFUSE   none | dbus (dbus-refuse.py: EndSessionResponse(false) after 2 s)
 #     BLOCK    0 | 1 (a root-held logind block inhibitor on shutdown: logind would ask, and the guest stays up)
 #     WAIT     seconds to watch before the return (default 50)
@@ -134,6 +137,7 @@ run)
   trace_start
   HELPERS=
   [ "$INHIBIT" = logout ] && { nohup /usr/bin/python3 $P/inhibit-hold.py 900 1 > /tmp/t12-inh-$TAG.txt 2>&1 < /dev/null & HELPERS="$HELPERS $!"; sleep 2; echo "  inhibit-hold: $(head -1 /tmp/t12-inh-$TAG.txt)"; }
+  [ "$INHIBIT" = suspend ] && { nohup /usr/bin/python3 $P/inhibit-hold.py 900 4 > /tmp/t12-inh-$TAG.txt 2>&1 < /dev/null & HELPERS="$HELPERS $!"; sleep 2; echo "  inhibit-hold: $(head -1 /tmp/t12-inh-$TAG.txt)"; echo "  logind locks of cinnamon-session: $(systemd-inhibit --list --no-legend 2>/dev/null | grep cinnamon-sessio | awk '{print $NF}' | xargs echo)"; }
   [ "$REFUSE" = dbus ] && { nohup /usr/bin/python3 $P/dbus-refuse.py 2 > /tmp/t12-ref-$TAG.txt 2>&1 < /dev/null & HELPERS="$HELPERS $!"; sleep 2; echo "  dbus-refuse: $(head -1 /tmp/t12-ref-$TAG.txt)"; }
   if [ "$BLOCK" = 1 ]; then
     sudo nohup systemd-inhibit --what=shutdown --mode=block --who=t12 --why="UNITY-20261017-003: no guest power-off" sleep 900 > /dev/null 2>&1 < /dev/null &
@@ -142,6 +146,11 @@ run)
   [ "$MODE" = ulock ] && { for p in $(pgrep -x light-locker); do kill $p; done; sleep 1; echo "  light-locker running: $(pgrep -x light-locker | xargs echo)"; }
   go_away
   mark "$METHOD"; request
+  if [ -n "${SIGTERM:-}" ]; then
+    sleep $SIGTERM
+    echo "  unity-session.service MainPID $(systemctl --user show -p MainPID --value unity-session.service), cinnamon-session $CS"
+    mark "SIGTERM to unity-session.service's main process"; systemctl --user kill --kill-whom=main -s TERM unity-session.service
+  fi
   for i in $(seq $((WAIT / 10))); do sleep 10; kill -0 $CS 2>/dev/null || { mark "cinnamon-session gone"; break; }; done
   look "after $WAIT s"
   come_back

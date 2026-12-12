@@ -34,6 +34,12 @@ inhibit() { nohup /usr/bin/python3 $P/inhibit-hold.py 900 1 > /tmp/t12b-inh.txt 
 uninhibit() { kill $INH 2>/dev/null; sleep 1; mark "inhibit-hold ended"; }
 logout0() { mark "Logout(0)"; gdbus call --session -d org.gnome.SessionManager -o /org/gnome/SessionManager -m org.gnome.SessionManager.Logout 0 2>&1 | sed 's/^/    /'; }
 dlgcancel() { mark "dialog interface Cancel"; gdbus call --session -d org.gnome.SessionManager -o /org/gnome/SessionManager -m org.cinnamon.SessionManager.EndSessionDialog.Cancel 2>&1 | sed 's/^/    /'; }
+ulock() {   # Unity's lock (light-locker stopped), retried once if LockedHint did not come
+  for p in $(pgrep -x light-locker); do kill $p; done
+  sudo loginctl lock-session "$SID"; sleep 6
+  [ "$(loginctl show-session "$SID" -p LockedHint --value)" = yes ] || { mark "not locked yet, lock-session again"; sudo loginctl lock-session "$SID"; sleep 6; }
+  mark "locked: $(state)"
+}
 escape() { mark "Escape"; xdotool key Escape; sleep 2; mark "$(dialogs)"; }
 monitor() { nohup dbus-monitor --session "interface='org.gnome.SessionManager.EndSessionDialog'" "type='signal',interface='org.freedesktop.DBus',member='NameOwnerChanged',arg0='org.gnome.Shell'" > /tmp/t12b-$1.dbus 2>&1 < /dev/null & MON=$!; sleep 1; }
 finish() {
@@ -49,8 +55,7 @@ echo "== t12b $1 ${2:-} at $(date -u +%FT%TZ), boot $(uptime -s); $(dpkg-query -
 case $1 in
 settle)
   monitor settle; inhibit
-  for p in $(pgrep -x light-locker); do kill $p; done
-  sudo loginctl lock-session "$SID"; sleep 6; mark "locked: $(state)"
+  ulock
   sudo loginctl unlock-session "$SID"; mark "unlock-session"
   sleep $2; logout0
   for i in 1 2 3 4 5 6 7 8; do sleep 0.5; mark "$(state); $(dialogs)"; done
@@ -61,8 +66,7 @@ t16)
   monitor t16; inhibit
   ( cd $P && SESSION_MANAGER=$(tr '\0' '\n' < /proc/$cp/environ | sed -n 's/^SESSION_MANAGER=//p') nohup ./xsmp-refuse interact-cancel 0.3 0.3 > /tmp/t12b-xsmp.txt 2>&1 < /dev/null & echo $! > /tmp/t12b-xsmp.pid )
   sleep 2; mark "xsmp-refuse: $(head -1 /tmp/t12b-xsmp.txt)"
-  for p in $(pgrep -x light-locker); do kill $p; done
-  sudo loginctl lock-session "$SID"; sleep 6; mark "locked: $(state)"
+  ulock
   sudo loginctl unlock-session "$SID"; mark "unlock-session"
   sleep 0.5; logout0; sleep 1.5; mark "$(dialogs)"
   kill $(cat /tmp/t12b-xsmp.pid) 2>/dev/null; sleep 1; echo "-- xsmp-refuse"; sed 's/^/    /' /tmp/t12b-xsmp.txt
@@ -98,17 +102,16 @@ t7a)
   escape; finish t7a ;;
 t7b)
   monitor t7b; inhibit
-  for p in $(pgrep -x light-locker); do kill $p; done
   logout0; sleep 3; mark "in front: $(dialogs)"
-  sudo loginctl lock-session "$SID"; sleep 5; mark "locked: $(state); $(dialogs)"
+  ulock; mark "$(dialogs)"
   sudo loginctl unlock-session "$SID"; sleep 5; mark "unlocked: $(state); $(dialogs)"
   finish t7b ;;
 t12)
   monitor t12
+  sudo loginctl unlock-session "$SID"; sleep 4; mark "before the key: $(state)"
   mark "XF86PowerOff, unlocked"; xdotool key XF86PowerOff; sleep 4; mark "$(state); $(dialogs)"
   escape
-  for p in $(pgrep -x light-locker); do kill $p; done
-  sudo loginctl lock-session "$SID"; sleep 6; mark "locked: $(state)"
+  ulock
   mark "XF86PowerOff, under Unity's lock"; xdotool key XF86PowerOff; sleep 4; mark "$(state); $(dialogs)"
   sudo loginctl unlock-session "$SID"; sleep 4; mark "unlocked: $(state); $(dialogs)"
   finish t12 ;;

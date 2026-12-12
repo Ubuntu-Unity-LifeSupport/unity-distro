@@ -169,6 +169,10 @@ conditions are applied in code. M1 was measured before the gate code was final (
 - 20e74cc: the shell's own cancel is logged at warning level. cinnamon-session's log handler drops message-level lines
   (mdm-log.c); this was found in T7.
 
+Clock note: the header of logs/31 (and logs/30, INVALID) is target2's own clock in the boot after the 15:22Z Clean-2
+restore, about 3 minutes behind builder (seen at 16:34Z). M1 (logs/32) and the test runs came after a cold cycle with
+the clock checked.
+
 **Build.** `build-unity12/` was made with `scripts/build_sbuild.py --task-id UNITY-20261017-003`. The unit test passed
 (1/1). No new compiler warnings. The deb sha256 is 2449b15f…; cinnamon-session-common is b0a1eae5….
 

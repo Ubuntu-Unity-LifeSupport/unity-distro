@@ -15,10 +15,10 @@ Package-List:
  cinnamon-session-common deb x11 optional arch=all
 Checksums-Sha1:
  9f6205c4d368c18cb3d7f6a72f346c92805592a6 162134 cinnamon-session_6.4.2.orig.tar.gz
- 362322fb0d50da976444f53908e20420fd4e8dec 44452 cinnamon-session_6.4.2-1+unity12.debian.tar.xz
+ c8c83347d8b3d2cb1f3af5c81fb720bd3c54159e 44624 cinnamon-session_6.4.2-1+unity12.debian.tar.xz
 Checksums-Sha256:
  c2021caa966a1ed34b1646e9603170d4a326501a6d6e616b28fc460e579e9d5b 162134 cinnamon-session_6.4.2.orig.tar.gz
- e135b617954609457113527930dab480e87fb99e7d28fe2dd011e87bbff8af4e 44452 cinnamon-session_6.4.2-1+unity12.debian.tar.xz
+ 599255175c4956e99c91700e98aa4164820b93d1d603f1a664888541699aa973 44624 cinnamon-session_6.4.2-1+unity12.debian.tar.xz
 Files:
  df4d5d175685bb7bd9af0bafe2852376 162134 cinnamon-session_6.4.2.orig.tar.gz
- 06b651b485c7a3574602838faf655bef 44452 cinnamon-session_6.4.2-1+unity12.debian.tar.xz
+ d8e6ff827772800c5613c4d45025a3a4 44624 cinnamon-session_6.4.2-1+unity12.debian.tar.xz
