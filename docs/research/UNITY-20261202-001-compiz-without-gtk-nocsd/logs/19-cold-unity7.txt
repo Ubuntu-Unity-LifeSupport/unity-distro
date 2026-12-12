@@ -1,0 +1,20 @@
+== unity7 boot 1: 2026-12-12T23:18:38Z, boot 2026-12-13 01:15:36, uptime 182.25 s, libgtk-nocsd0 4.8-1+unity7
+  compiz 2718, age 104 s; unity7: ActiveState=active NRestarts=0
+  watcher of compiz: 0
+  journal: [   79.228490] target2 compiz[2718]: GTK-NoCSD: inactive in compiz
+== unity7 boot 2: 2026-12-12T23:22:11Z, boot 2026-12-13 01:19:06, uptime 184.46 s, libgtk-nocsd0 4.8-1+unity7
+  compiz 2741, age 104 s; unity7: ActiveState=active NRestarts=0
+  watcher of compiz: 0
+  journal: [   81.232604] target2 compiz[2741]: GTK-NoCSD: inactive in compiz
+== unity7 boot 3: 2026-12-12T23:25:43Z, boot 2026-12-13 01:22:40, uptime 182.35 s, libgtk-nocsd0 4.8-1+unity7
+  compiz 2695, age 105 s; unity7: ActiveState=active NRestarts=0
+  watcher of compiz: 0
+  journal: [   77.876987] target2 compiz[2695]: GTK-NoCSD: inactive in compiz
+== unity7 boot 4: 2026-12-12T23:29:15Z, boot 2026-12-13 01:26:11, uptime 184.59 s, libgtk-nocsd0 4.8-1+unity7
+  compiz 4022, age 71 s; unity7: ActiveState=active NRestarts=1
+  watcher of compiz: 0
+  kernel: [   95.919132] compiz[2604]: segfault at 70897c008 ip 00007089acb41aea sp 00007fff8f4fb330 error 4 in libgtk-3.so.0.2420.32[141aea,7089aca8b000+3b4000] likely on CPU 0 (core 0, socket 0)
+  journal: [   82.516714] target2 compiz[2604]: GTK-NoCSD: inactive in compiz
+  journal: [  112.768398] target2 systemd[1228]: unity7.service: Main process exited, code=dumped, status=11/SEGV
+  journal: [  113.341092] target2 compiz[4022]: GTK-NoCSD: inactive in compiz
+  crash report: /home/mike/p1/crashes/unity7-4.crash
