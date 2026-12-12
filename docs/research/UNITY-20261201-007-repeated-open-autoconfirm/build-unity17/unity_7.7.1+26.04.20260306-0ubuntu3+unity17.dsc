@@ -17,8 +17,8 @@ Package-List:
  unity-services deb gnome optional arch=any
  unity-uwidgets deb python optional arch=all
 Checksums-Sha1:
- 374e1b768a4808e7715b126bfe577dd8f8460c7c 2115448 unity_7.7.1+26.04.20260306-0ubuntu3+unity17.tar.xz
+ b5083ab5280d7ccd79c094698a2e65ea069fc08b 2116072 unity_7.7.1+26.04.20260306-0ubuntu3+unity17.tar.xz
 Checksums-Sha256:
- 174e4940f95b71df2f0b092b60f25ef48e20f4b823398e2088bce63778356e80 2115448 unity_7.7.1+26.04.20260306-0ubuntu3+unity17.tar.xz
+ 1af4dce1667486a813f039718e49ee342d4f2a41a5cb49fd99d03864b4d1c3bc 2116072 unity_7.7.1+26.04.20260306-0ubuntu3+unity17.tar.xz
 Files:
- fa11cd0fca1961c466dcdfbfc7aaa26d 2115448 unity_7.7.1+26.04.20260306-0ubuntu3+unity17.tar.xz
+ 5341c06702a795d16ae6402ca4214c49 2116072 unity_7.7.1+26.04.20260306-0ubuntu3+unity17.tar.xz
