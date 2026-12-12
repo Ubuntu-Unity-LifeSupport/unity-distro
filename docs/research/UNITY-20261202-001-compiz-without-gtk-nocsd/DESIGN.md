@@ -1,6 +1,7 @@
 # UNITY-20261202-001: GTK-NoCSD does nothing in compiz (gtk-nocsd 4.8-1+unity7), design round 2
 
-Agent B, 2026-12-12. Round 1 was REVISE (dc-round1.md); round 2 answers it. No code yet.
+Agent B, 2026-12-12. Round 1 was REVISE (dc-round1.md); round 2 **APPROVE with conditions C1-C6** (dc-round2.md), applied
+in code as listed at the end.
 
 ## Decision being implemented
 
@@ -139,3 +140,39 @@ fallback could make any application inert.
    first? It should find GTK's definition, or unity-gtk4-menu's for the two symbols that library also interposes.
 2. Is the inert `gtk_show_about_dialog` path complete?
 3. Are G1b and G5 enough to show "does nothing"?
+
+## Conditions of the APPROVE (dc-round2.md), applied in code
+
+- **C1. `GTKNoCSDNext(name, self, owners)`.** It tries `o_dlsym(RTLD_NEXT)` first. If that finds nothing or finds
+  itself, it falls back to `dlopen(owner, RTLD_LAZY|RTLD_NOLOAD)` and `o_dlsym(handle)`, keeping the handle open.
+  - Owners by prefix:
+    - `gtk_` → libgtk-3.so.0, then libgtk-4.so.1;
+    - `gdk_` → libgdk-3.so.0;
+    - `hdy_` → libhandy-1.so.0;
+    - `adw_` → libadwaita-1.so.0;
+    - `g_type_*` and `g_object_*` → libgobject-2.0.so.0;
+    - `g_module_symbol` → libgmodule-2.0.so.0.
+  - If nothing is found, it never calls NULL: one stderr line, and a return of 0, NULL or nothing.
+  - The reason: compiz opens its plugins without `RTLD_GLOBAL`, so GTK is local to libunityshell.
+- **C2. Thread safety and early hooks.** The macro calls `GTKNoCSDInitDLSym(false)` when `o_dlsym` is NULL. The
+  tri-state and the per-hook pointers use `__atomic_load_n` and `__atomic_store_n`.
+- **C3. The inert `gtk_show_about_dialog`.** Every GTK call goes through `GTKNoCSDNext`, and its own response callback
+  calls the real `gtk_widget_destroy`. Under GTK 4 it uses `gtk_window_set_hide_on_close(TRUE)` instead. It uses no
+  `o_` pointer at all.
+- **C4. Where the macro goes.** On every exported function that does not start with `GTKNoCSD`: the 43 in
+  `GET_SYMBOLS` plus `dlsym`, 44 in all. Inert `dlsym` returns `o_dlsym(Handle, Name)`.
+- **C5. G5 loads GTK the way compiz does.** The test executable named `compiz` links only libdl and `dlopen`s a GTK 3
+  test plugin `RTLD_NOW` without `RTLD_GLOBAL`. The plugin calls:
+  - `gtk_window_present`, `gtk_widget_show_all`, `gtk_window_set_titlebar`;
+  - `gtk_builder_new_from_string`, `gtk_about_dialog_new`;
+  - `gdk_window_get_frame_extents`;
+  - `g_object_new`, `g_module_symbol`.
+
+  It is built in `execute_after_dh_auto_test` and copied, not symlinked. The control is the same binary under another
+  name.
+- **C6. G1 and G1b.**
+  - The `GTK_CSD` check reads the environ of an xterm launched from the dash: no `GTK_CSD`, where today it has 0.
+  - The uprobes use the full library path, are attached before `systemctl --user restart unity7.service` and are
+    filtered by comm `compiz`.
+  - The SEGV bit of `SigCgt` is compared between the old package and the new one.
+  - The readlink result is NUL-terminated at its length; a " (deleted)" suffix leaves the flag false.
