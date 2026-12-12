@@ -1,0 +1,52 @@
+{
+  "schema": 2,
+  "result": "SAFE",
+  "reasons": [
+    "candidate 6.4.2-1+unity11 is newer than resolute 6.4.2-1",
+    "every built binary is apt's candidate at its own version in the target view"
+  ],
+  "target_series": "resolute",
+  "source_package": "cinnamon-session",
+  "source_commit": "56c1f799b1cdcd52d95e555eba3c3d7793196b9e",
+  "candidate_source_version": "6.4.2-1+unity11",
+  "pockets": {
+    "resolute": "6.4.2-1"
+  },
+  "in_archive": true,
+  "checked_at": "2026-12-12T05:36:25Z",
+  "mode": "full",
+  "binaries": [
+    {
+      "package": "cinnamon-session-common",
+      "version": "6.4.2-1+unity11",
+      "architecture": "all",
+      "apt_candidate": "6.4.2-1+unity11"
+    },
+    {
+      "package": "cinnamon-session-dbgsym",
+      "version": "6.4.2-1+unity11",
+      "architecture": "amd64",
+      "apt_candidate": "6.4.2-1+unity11"
+    },
+    {
+      "package": "cinnamon-session",
+      "version": "6.4.2-1+unity11",
+      "architecture": "amd64",
+      "apt_candidate": "6.4.2-1+unity11"
+    }
+  ],
+  "snapshot": {
+    "name": "unity-resolute-20261212-004",
+    "packages": 722,
+    "list_sha256": "007412e5393426495defce84b3e95df67653c37d5e3987496a2ddba5dfd2534b",
+    "content_sha256": "08f670d5f60060e5e1e3bf93831ed9a316f5cd6ef994480131acc927fd69a7a9",
+    "model_entries": 641,
+    "model_release": {
+      "Origin": ". resolute",
+      "Label": ". resolute",
+      "Suite": "resolute",
+      "Codename": "resolute"
+    }
+  },
+  "view_sha256": "dd54a0f92a5d00e3897a38a299b33cd490fb2de94c61a728e985d7ce97d75447"
+}

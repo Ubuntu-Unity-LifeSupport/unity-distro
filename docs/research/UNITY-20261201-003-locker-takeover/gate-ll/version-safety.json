@@ -1,0 +1,46 @@
+{
+  "schema": 2,
+  "result": "SAFE",
+  "reasons": [
+    "candidate 1.8.0-3ubuntu4+unity6 is newer than resolute 1.8.0-3ubuntu4",
+    "every built binary is apt's candidate at its own version in the target view"
+  ],
+  "target_series": "resolute",
+  "source_package": "light-locker",
+  "source_commit": "669eb6945683af75aec50be1644801dcf389a5c0",
+  "candidate_source_version": "1.8.0-3ubuntu4+unity6",
+  "pockets": {
+    "resolute": "1.8.0-3ubuntu4"
+  },
+  "in_archive": true,
+  "checked_at": "2026-12-01T21:02:16Z",
+  "mode": "full",
+  "binaries": [
+    {
+      "package": "light-locker-dbgsym",
+      "version": "1.8.0-3ubuntu4+unity6",
+      "architecture": "amd64",
+      "apt_candidate": "1.8.0-3ubuntu4+unity6"
+    },
+    {
+      "package": "light-locker",
+      "version": "1.8.0-3ubuntu4+unity6",
+      "architecture": "amd64",
+      "apt_candidate": "1.8.0-3ubuntu4+unity6"
+    }
+  ],
+  "snapshot": {
+    "name": "unity-resolute-20261201-003",
+    "packages": 669,
+    "list_sha256": "e9dc830c5e191417cd13e202bf9bfab9b783daf1ca3e4e8beea0be278d399674",
+    "content_sha256": "ec5985359ac23ebbc45a17c6a5d8d9c4703e23dfba8db3ceecb238dcc4b3950e",
+    "model_entries": 595,
+    "model_release": {
+      "Origin": ". resolute",
+      "Label": ". resolute",
+      "Suite": "resolute",
+      "Codename": "resolute"
+    }
+  },
+  "view_sha256": "2f586073be7b6b2ea6dac326406a1ff67ab9107313fe123d8f167334ead27aa3"
+}

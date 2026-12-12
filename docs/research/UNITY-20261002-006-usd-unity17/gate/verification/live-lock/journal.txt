@@ -1,0 +1,115 @@
+гру 01 19:55:15.287515 mike-virtualbox dbus-daemon[1213]: [session uid=1000 pid=1213 pidfd=5] Connection :1.105 (uid=1000 pid=3905 comm="dbus-monitor --session interface='org.gnome.Screen" label="unconfined") became a monitor.
+гру 01 19:55:15.671828 mike-virtualbox sudo[3906]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+гру 01 19:55:15.671921 mike-virtualbox sudo[3906]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/dbus-monitor --system interface=\'org.freedesktop.login1.Session\' interface=\'org.freedesktop.login1.Manager\',member=\'LockSession\' interface=\'org.freedesktop.login1.Manager\',member=\'UnlockSession\' interface=\'org.freedesktop.login1.Manager\',member=\'PrepareForSleep\'
+гру 01 19:55:15.677682 mike-virtualbox dbus-daemon[809]: [system] Connection :1.87 (uid=0 pid=3909 comm="dbus-monitor --system interface='org.freedesktop.l" label="unconfined") became a monitor.
+гру 01 19:55:15.907702 mike-virtualbox sudo[3911]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+гру 01 19:55:15.908660 mike-virtualbox sudo[3911]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+гру 01 19:55:15.937577 mike-virtualbox sudo[3911]: pam_unix(sudo:session): session closed for user root
+гру 01 19:55:18.398024 mike-virtualbox sudo[3948]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+гру 01 19:55:18.398155 mike-virtualbox sudo[3948]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+гру 01 19:55:18.402505 mike-virtualbox sudo[3948]: pam_unix(sudo:session): session closed for user root
+гру 01 19:55:21.626161 mike-virtualbox sudo[4073]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+гру 01 19:55:21.626967 mike-virtualbox sudo[4073]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+гру 01 19:55:21.631939 mike-virtualbox sudo[4073]: pam_unix(sudo:session): session closed for user root
+гру 01 19:55:21.829651 mike-virtualbox update-notifier[4068]: already running?
+гру 01 19:55:26.681573 mike-virtualbox kernel: audit: type=1400 audit(1796147726.680:222): apparmor="ALLOWED" operation="capable" class="cap" profile="Xorg_wrap" pid=4118 comm="Xorg.wrap" capability=21  capname="sys_admin"
+гру 01 19:55:26.966588 mike-virtualbox kernel: [drm:vmw_msg_ioctl [vmwgfx]] *ERROR* Failed to open channel.
+гру 01 19:55:26.966646 mike-virtualbox kernel: [drm:vmw_msg_ioctl [vmwgfx]] *ERROR* Failed to open channel.
+гру 01 19:55:27.072608 mike-virtualbox kernel: [drm:vmw_msg_ioctl [vmwgfx]] *ERROR* Failed to open channel.
+гру 01 19:55:27.072769 mike-virtualbox kernel: [drm:vmw_msg_ioctl [vmwgfx]] *ERROR* Failed to open channel.
+гру 01 19:55:27.638707 mike-virtualbox lightdm[4145]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=109) by (uid=0)
+гру 01 19:55:27.649265 mike-virtualbox systemd[1]: Created slice user-109.slice - User Slice of UID 109.
+гру 01 19:55:27.655157 mike-virtualbox systemd[1]: Starting user-runtime-dir@109.service - User Runtime Directory /run/user/109...
+гру 01 19:55:27.658595 mike-virtualbox systemd-logind[846]: New session 'c1' of user 'lightdm' with class 'greeter' and type 'x11'.
+гру 01 19:55:27.710603 mike-virtualbox systemd[1]: Finished user-runtime-dir@109.service - User Runtime Directory /run/user/109.
+гру 01 19:55:27.720699 mike-virtualbox systemd[1]: Starting user@109.service - User Manager for UID 109...
+гру 01 19:55:27.759216 mike-virtualbox (systemd)[4153]: pam_unix(systemd-user:session): session opened for user lightdm(uid=109) by lightdm(uid=0)
+гру 01 19:55:27.767092 mike-virtualbox systemd-logind[846]: New session '6' of user 'lightdm' with class 'manager-early' and type 'unspecified'.
+гру 01 19:55:27.886992 mike-virtualbox systemd-xdg-autostart-generator[4163]: Configuration file /etc/xdg/autostart/uwidgets-runner.desktop is marked executable. Please remove executable permission bits. Proceeding anyway.
+гру 01 19:55:28.021719 mike-virtualbox systemd[4153]: /usr/lib/systemd/user/spice-vdagent.service:23: Unknown key 'StandardError' in section [Install], ignoring.
+гру 01 19:55:28.036985 mike-virtualbox systemd[4153]: Queued start job for default target default.target.
+гру 01 19:55:28.044991 mike-virtualbox systemd[4153]: Created slice app.slice - User Application Slice.
+гру 01 19:55:28.045723 mike-virtualbox systemd[4153]: Created slice session.slice - User Core Session Slice.
+гру 01 19:55:28.045785 mike-virtualbox systemd[4153]: Started launchpadlib-cache-clean.timer - Clean up old files in the Launchpadlib cache.
+гру 01 19:55:28.045803 mike-virtualbox systemd[4153]: Reached target paths.target - Paths.
+гру 01 19:55:28.045933 mike-virtualbox systemd[4153]: Reached target timers.target - Timers.
+гру 01 19:55:28.047623 mike-virtualbox systemd[4153]: Starting dbus.socket - D-Bus User Message Bus Socket...
+гру 01 19:55:28.047714 mike-virtualbox systemd[4153]: Listening on dirmngr.socket - GnuPG network certificate management daemon.
+гру 01 19:55:28.047927 mike-virtualbox systemd[4153]: Listening on gnome-keyring-daemon.socket - GNOME Keyring daemon.
+гру 01 19:55:28.048027 mike-virtualbox systemd[4153]: Listening on gpg-agent-browser.socket - GnuPG cryptographic agent and passphrase cache (access for web browsers).
+гру 01 19:55:28.048084 mike-virtualbox systemd[4153]: Listening on gpg-agent-extra.socket - GnuPG cryptographic agent and passphrase cache (restricted).
+гру 01 19:55:28.051717 mike-virtualbox systemd[4153]: Starting gpg-agent.socket - GnuPG cryptographic agent and passphrase cache...
+гру 01 19:55:28.051934 mike-virtualbox systemd[4153]: Listening on keyboxd.socket - GnuPG public key management service.
+гру 01 19:55:28.051995 mike-virtualbox systemd[4153]: Listening on pk-debconf-helper.socket - debconf communication socket.
+гру 01 19:55:28.052517 mike-virtualbox systemd[4153]: Listening on pulseaudio.socket - Sound System.
+гру 01 19:55:28.052685 mike-virtualbox systemd[4153]: Listening on snapd.session-agent.socket - REST API socket for snapd user session agent.
+гру 01 19:55:28.052868 mike-virtualbox systemd[4153]: Listening on speech-dispatcher.socket - Speech Dispatcher Socket.
+гру 01 19:55:28.055020 mike-virtualbox systemd[4153]: Starting ssh-agent.socket - OpenSSH Agent socket...
+гру 01 19:55:28.057065 mike-virtualbox systemd[4153]: Listening on systemd-ask-password.socket - Query the User Interactively for a Password.
+гру 01 19:55:28.090636 mike-virtualbox systemd[4153]: Listening on dbus.socket - D-Bus User Message Bus Socket.
+гру 01 19:55:28.090862 mike-virtualbox systemd[4153]: Listening on ssh-agent.socket - OpenSSH Agent socket.
+гру 01 19:55:28.092980 mike-virtualbox systemd[4153]: Listening on gpg-agent.socket - GnuPG cryptographic agent and passphrase cache.
+гру 01 19:55:28.096536 mike-virtualbox systemd[4153]: Starting gcr-ssh-agent.socket - GCR ssh-agent wrapper...
+гру 01 19:55:28.126895 mike-virtualbox systemd[4153]: Listening on gcr-ssh-agent.socket - GCR ssh-agent wrapper.
+гру 01 19:55:28.128855 mike-virtualbox systemd[4153]: Starting gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation)...
+гру 01 19:55:28.160072 mike-virtualbox systemd[4153]: Listening on gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation).
+гру 01 19:55:28.160543 mike-virtualbox systemd[4153]: Reached target sockets.target - Sockets.
+гру 01 19:55:28.160601 mike-virtualbox systemd[4153]: Reached target basic.target - Basic System.
+гру 01 19:55:28.160644 mike-virtualbox systemd[4153]: mpris-proxy.service - Bluetooth mpris proxy skipped, unmet condition check ConditionUser=!@system
+гру 01 19:55:28.161566 mike-virtualbox systemd[1]: Started user@109.service - User Manager for UID 109.
+гру 01 19:55:28.163640 mike-virtualbox systemd[4153]: Starting pulseaudio.service - Sound Service...
+гру 01 19:55:28.168164 mike-virtualbox systemd[1]: Started session-c1.scope - Session c1 of User lightdm.
+гру 01 19:55:28.171777 mike-virtualbox lightdm[4145]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=109) by (uid=0)
+гру 01 19:55:28.285319 mike-virtualbox rtkit-daemon[1246]: Successfully made thread 4179 of process 4179 owned by '109' high priority at nice level -11.
+гру 01 19:55:28.619709 mike-virtualbox systemd[4153]: Starting dbus.service - D-Bus User Message Bus...
+гру 01 19:55:28.647675 mike-virtualbox dbus-daemon[4184]: [session uid=109 pid=4184 pidfd=5] AppArmor D-Bus mediation is enabled
+гру 01 19:55:28.648687 mike-virtualbox systemd[4153]: Started dbus.service - D-Bus User Message Bus.
+гру 01 19:55:28.659866 mike-virtualbox pulseaudio[4179]: The decibel volume range for element 'Center' (-4650 dB - -2400 dB) has negative maximum. Disabling the decibel range.
+гру 01 19:55:28.659914 mike-virtualbox pulseaudio[4179]: The decibel volume range for element 'LFE' (-4650 dB - -2400 dB) has negative maximum. Disabling the decibel range.
+гру 01 19:55:28.659937 mike-virtualbox pulseaudio[4179]: The decibel volume range for element 'Center' (-4650 dB - -2400 dB) has negative maximum. Disabling the decibel range.
+гру 01 19:55:28.659943 mike-virtualbox pulseaudio[4179]: The decibel volume range for element 'LFE' (-4650 dB - -2400 dB) has negative maximum. Disabling the decibel range.
+гру 01 19:55:28.659960 mike-virtualbox pulseaudio[4179]: The decibel volume range for element 'Center' (-4650 dB - -2400 dB) has negative maximum. Disabling the decibel range.
+гру 01 19:55:28.659965 mike-virtualbox pulseaudio[4179]: The decibel volume range for element 'LFE' (-4650 dB - -2400 dB) has negative maximum. Disabling the decibel range.
+гру 01 19:55:28.659980 mike-virtualbox pulseaudio[4179]: The decibel volume range for element 'Center' (-4650 dB - -2400 dB) has negative maximum. Disabling the decibel range.
+гру 01 19:55:28.659985 mike-virtualbox pulseaudio[4179]: The decibel volume range for element 'LFE' (-4650 dB - -2400 dB) has negative maximum. Disabling the decibel range.
+гру 01 19:55:28.659997 mike-virtualbox pulseaudio[4179]: The decibel volume range for element 'Center' (-4650 dB - -2400 dB) has negative maximum. Disabling the decibel range.
+гру 01 19:55:28.660004 mike-virtualbox pulseaudio[4179]: The decibel volume range for element 'LFE' (-4650 dB - -2400 dB) has negative maximum. Disabling the decibel range.
+гру 01 19:55:28.754285 mike-virtualbox pulseaudio[4179]: Disabling timer-based scheduling because running inside a VM.
+гру 01 19:55:28.763913 mike-virtualbox rtkit-daemon[1246]: Successfully made thread 4185 of process 4179 owned by '109' RT at priority 5.
+гру 01 19:55:28.765069 mike-virtualbox pulseaudio[4179]: Disabling timer-based scheduling because running inside a VM.
+гру 01 19:55:28.774764 mike-virtualbox rtkit-daemon[1246]: Successfully made thread 4187 of process 4179 owned by '109' RT at priority 5.
+гру 01 19:55:28.877703 mike-virtualbox kernel: [drm:vmw_msg_ioctl [vmwgfx]] *ERROR* Failed to open channel.
+гру 01 19:55:28.877753 mike-virtualbox kernel: [drm:vmw_msg_ioctl [vmwgfx]] *ERROR* Failed to open channel.
+гру 01 19:55:28.899166 mike-virtualbox sudo[4191]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+гру 01 19:55:28.900979 mike-virtualbox sudo[4191]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/fgconsole
+гру 01 19:55:28.901668 mike-virtualbox dbus-daemon[4184]: [session uid=109 pid=4184 pidfd=5] Activating via systemd: service name='org.a11y.Bus' unit='at-spi-dbus-bus.service' requested by ':1.2' (uid=109 pid=4181 comm="/usr/sbin/lightdm-gtk-greeter" label="unconfined")
+гру 01 19:55:28.907240 mike-virtualbox sudo[4191]: pam_unix(sudo:session): session closed for user root
+гру 01 19:55:28.907737 mike-virtualbox systemd[4153]: Starting at-spi-dbus-bus.service - Accessibility services bus...
+гру 01 19:55:28.968067 mike-virtualbox dbus-daemon[4184]: [session uid=109 pid=4184 pidfd=5] Successfully activated service 'org.a11y.Bus'
+гру 01 19:55:28.971545 mike-virtualbox systemd[4153]: Started at-spi-dbus-bus.service - Accessibility services bus.
+гру 01 19:55:28.990828 mike-virtualbox dbus-daemon[4184]: [session uid=109 pid=4184 pidfd=5] Activating via systemd: service name='org.gtk.vfs.Daemon' unit='gvfs-daemon.service' requested by ':1.4' (uid=109 pid=4181 comm="/usr/sbin/lightdm-gtk-greeter" label="unconfined")
+гру 01 19:55:28.994576 mike-virtualbox systemd[4153]: Starting gvfs-daemon.service - Virtual filesystem service...
+гру 01 19:55:29.019817 mike-virtualbox dbus-daemon[4184]: [session uid=109 pid=4184 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+гру 01 19:55:29.019971 mike-virtualbox systemd[4153]: Started gvfs-daemon.service - Virtual filesystem service.
+гру 01 19:55:29.048750 mike-virtualbox kernel: audit: type=1400 audit(1796147729.047:223): apparmor="DENIED" operation="capable" class="cap" profile="fusermount3" pid=4221 comm="fusermount3" capability=1  capname="dac_override"
+гру 01 19:55:29.048809 mike-virtualbox kernel: audit: type=1400 audit(1796147729.047:224): apparmor="DENIED" operation="capable" class="cap" profile="fusermount3" pid=4221 comm="fusermount3" capability=7  capname="setuid"
+гру 01 19:55:29.048838 mike-virtualbox kernel: audit: type=1400 audit(1796147729.047:225): apparmor="DENIED" operation="capable" class="cap" profile="fusermount3" pid=4222 comm="fusermount3" capability=7  capname="setuid"
+гру 01 19:55:29.356165 mike-virtualbox dbus-daemon[809]: [system] Activating via systemd: service name='org.bluez' unit='dbus-org.bluez.service' requested by ':1.108' (uid=109 pid=4179 comm="/usr/bin/pulseaudio --daemonize=no --log-target=jo" label="unconfined")
+гру 01 19:55:29.359054 mike-virtualbox systemd[1]: bluetooth.service - Bluetooth service skipped, unmet condition check ConditionPathIsDirectory=/sys/class/bluetooth
+гру 01 19:55:29.508917 mike-virtualbox systemd[4153]: Started pulseaudio.service - Sound Service.
+гру 01 19:55:29.509012 mike-virtualbox systemd[4153]: Reached target default.target - Main User Target.
+гру 01 19:55:29.509405 mike-virtualbox systemd[4153]: Startup finished in 1.724s.
+гру 01 19:55:30.784625 mike-virtualbox kernel: vmwgfx 0000:00:02.0: [drm] Cursor dimensions (64, 64) exceed device max 0
+гру 01 19:55:30.785669 mike-virtualbox kernel: vmwgfx 0000:00:02.0: [drm] Cursor dimensions (64, 64) exceed device max 0
+гру 01 19:55:30.786009 mike-virtualbox kernel: vmwgfx 0000:00:02.0: [drm] Cursor dimensions (64, 64) exceed device max 0
+гру 01 19:55:30.786733 mike-virtualbox kernel: vmwgfx 0000:00:02.0: [drm] Cursor dimensions (64, 64) exceed device max 0
+гру 01 19:55:31.891805 mike-virtualbox dbus-daemon[4184]: [session uid=109 pid=4184 pidfd=5] Activating via systemd: service name='org.gtk.vfs.Metadata' unit='gvfs-metadata.service' requested by ':1.4' (uid=109 pid=4181 comm="/usr/sbin/lightdm-gtk-greeter" label="unconfined")
+гру 01 19:55:31.896022 mike-virtualbox systemd[4153]: Starting gvfs-metadata.service - Virtual filesystem metadata service...
+гру 01 19:55:31.928022 mike-virtualbox dbus-daemon[4184]: [session uid=109 pid=4184 pidfd=5] Successfully activated service 'org.gtk.vfs.Metadata'
+гру 01 19:55:31.928439 mike-virtualbox systemd[4153]: Started gvfs-metadata.service - Virtual filesystem metadata service.
+гру 01 19:55:32.092864 mike-virtualbox sudo[4297]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+гру 01 19:55:32.093004 mike-virtualbox sudo[4297]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/kill 3906
+гру 01 19:55:32.312989 mike-virtualbox sudo[4297]: pam_unix(sudo:session): session closed for user root
+гру 01 19:55:32.313912 mike-virtualbox sudo[3906]: pam_unix(sudo:session): session closed for user root
+гру 01 19:55:32.314499 mike-virtualbox dbus-daemon[809]: [system] Monitoring connection :1.87 closed.
+гру 01 19:55:32.317513 mike-virtualbox dbus-daemon[1213]: [session uid=1000 pid=1213 pidfd=5] Monitoring connection :1.105 closed.

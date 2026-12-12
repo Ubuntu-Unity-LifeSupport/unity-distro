@@ -1,0 +1,20 @@
+Sat Dec 12 09:46:55 UTC 2026
+libunity-control-center1 15.04.0+23.04.20230220-0ubuntu13+unity2
+pulseaudio 1:17.0+dfsg1-2ubuntu4
+unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity2
+seat0 session: Active=yes LockedHint=no  vt=tty7
+card alsa_card.pci-0000_00_05.0, profile output:analog-stereo+input:analog-stereo, default source alsa_input.pci-0000_00_05.0.analog-stereo
+Running as unit: ucc-014.service; invocation ID: 7cab0ca3e41d4315b97563baee92cf2e
+-- profile output:analog-stereo: panel ActiveState=active SubState=running MainPID=4199 
+-- profile output:analog-stereo+input:analog-stereo: panel ActiveState=active SubState=running MainPID=4199 
+-- profile output:analog-stereo: panel ActiveState=active SubState=running MainPID=4199 
+-- profile output:analog-stereo+input:analog-stereo: panel ActiveState=active SubState=running MainPID=4199 
+-- profile output:analog-surround-21: panel ActiveState=active SubState=running MainPID=4199 
+-- profile output:analog-stereo+input:analog-stereo: panel ActiveState=active SubState=running MainPID=4199 
+== result: ActiveState=active Result=success ExecMainCode=0 ExecMainStatus=0 
+[ 5743.779070] mike-virtualbox unity-control-center[4199]: Unable to find stream for bar '(null)'
+[ 5744.673872] mike-virtualbox unity-control-center[4199]: active_output_update - couldn't find a stream from the supposed active output
+[ 5744.673972] mike-virtualbox unity-control-center[4199]: active_input_update - couldn't find a stream from the supposed active input
+[ 5751.729982] mike-virtualbox unity-control-center[4199]: pa_stream_disconnect failed, res = -15
+[ 5759.794686] mike-virtualbox unity-control-center[4199]: pa_stream_disconnect failed, res = -15
+[ 5767.903277] mike-virtualbox unity-control-center[4199]: pa_stream_disconnect failed, res = -15

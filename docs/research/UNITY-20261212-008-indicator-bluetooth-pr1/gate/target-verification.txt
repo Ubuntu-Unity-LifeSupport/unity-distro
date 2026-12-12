@@ -1,0 +1,36 @@
+ls: cannot access '/home/mike/.dirty': No such file or directory
+ls: cannot access '/home/mike/p1': No such file or directory
+ls: cannot access '/home/mike/bt': No such file or directory
+indicator-bluetooth	0.0.6+17.10.20170605-0ubuntu7
+== live check at 2026-12-12T07:34:09Z, boot 2026-12-12 08:51:27, target2 at Clean-2 (logs/10)
+  update rc=0
+  Date: Sat, 12 Dec 2026 07:28:39 UTC
+  indicator-bluetooth:
+    Установлен: 0.0.6+17.10.20170605-0ubuntu7
+    Кандидат:   0.0.6+17.10.20170605-0ubuntu7+unity2
+  full-upgrade rc=0
+  cinnamon-session	6.4.2-1+unity11
+  indicator-bluetooth	0.0.6+17.10.20170605-0ubuntu7+unity2
+  unity	7.7.1+26.04.20260306-0ubuntu3+unity17
+  unity-session	49.4+unity3
+  indicator-bluetooth:
+    Установлен: 0.0.6+17.10.20170605-0ubuntu7+unity2
+    Кандидат:   0.0.6+17.10.20170605-0ubuntu7+unity2
+  dpkg -V rc=0
+  886a998ac5d93f584fc626d4849c717f36f3a6d78b3aa32defead48b211257a2  /var/cache/apt/archives/indicator-bluetooth_0.0.6+17.10.20170605-0ubuntu7+unity2_amd64.deb
+== natural boot 2026-12-12 09:51:38, check at 2026-12-12T07:53:48Z: session manager 66 s old
+  indicator-bluetooth-service pid 2153, exe /usr/lib/x86_64-linux-gnu/indicator-bluetooth/indicator-bluetooth-service, deleted mappings 2, RSS 8204 kB
+  user unit: active (2153)
+  bluetooth.service: inactive; /sys/class/bluetooth: ls: cannot access '/sys/class/bluetooth': No such file or directory
+  menu: label': <'Bluetooth'> label': <'Видимый'> label': <'Параметры Bluetooth…'> 
+  root: visible': <false> accessible-desc': <'Bluetooth (off)'> 
+  journal: гру 12 09:52:42 target2 systemd[1205]: Started indicator-bluetooth.service - Indicator Bluetooth Backend.
+  the two deleted mappings are the dconf databases (/home/mike/.config/dconf/user, /run/user/1000/dconf/user), which a
+  GSettings client keeps mapped after dconf rewrites them; no library is deleted.
+Result: PASS. indicator-bluetooth 0.0.6+17.10.20170605-0ubuntu7+unity2 from the live repository (snapshot
+unity-resolute-20261212-008) through apt full-upgrade on Clean-2, with the live cinnamon-session +unity11, unity +unity17
+and unity-session +unity3: installed = candidate, dpkg -V clean, the downloaded deb equals the gated sha256; after a
+natural boot indicator-bluetooth-service runs the new file from its systemd user unit and exports its menu and root
+action. target2 has no Bluetooth adapter, so the live check shows only that the new version installs, starts and
+serves its menu ("Bluetooth (off)", root hidden); the device-menu behaviour was tested with a mock BlueZ on the same
+build (gate/target-test.txt). No helper, drop-in or test configuration of ours on the target.

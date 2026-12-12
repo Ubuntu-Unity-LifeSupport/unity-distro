@@ -149,6 +149,8 @@ def permissions_block():
         "Bash(curl -T *)", "Bash(curl --upload-file *)",
         "Bash(wget --post-data *)", "Bash(wget --post-file *)",
         "Bash(dput *)", "Bash(debsign *)", "Bash(bzr push *)",
+        # mail and GitLab: no agent uses them; any use asks (May, 2026-12-12)
+        "Bash(git send-email *)", "Bash(glab *)",
         # privileged changes of trust state (visudo and sudoers writes are the guard's denials)
         "Bash(sudo usermod *)", "Bash(sudo useradd *)", "Bash(sudo passwd *)", "Bash(sudo chpasswd)", "Bash(sudo chpasswd *)",
         "Bash(gpg --gen-key)", "Bash(gpg --gen-key *)", "Bash(gpg --full-generate-key)", "Bash(gpg --full-generate-key *)",

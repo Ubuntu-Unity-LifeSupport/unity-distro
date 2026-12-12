@@ -1,0 +1,32 @@
+субота, 12 грудень UTC 2026 07:31:29 +0000
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+17.0
+2.88.0
+===== fu / test-port-switch
+ok 1 /port-switch/bt
+ok 2 /port-switch/bt-late-ports
+ok 3 /port-switch/pci
+ok 4 /port-switch/bt-ports-lost
+ok 5 /port-switch/network
+ok 6 /port-switch/network-and-bt
+ok 7 /port-switch/bt-source
+exit 0
+===== fu / dc-tests
+ok 1 /dc/x1-portless-card-portless-sink
+sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:459:x2_portless_card_sink_gets_ports: assertion failed (bound_outputs (control, gvc_mixer_stream_get_id (sink_for_index (control, BT_SINK))) >= 
+# child process (/dc/x2-portless-card-sink-gets-ports/subprocess [4996]) stderr: "\n(~/h009/out-fu-dc-tests/t:4996): sound-cc-panel-WARNING **: 09:31:34.722: Sync_devices: Failed to match str
+sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:569:run_in_subprocess: child process (/dc/x2-portless-card-sink-gets-ports/subprocess [4996]) failed unexpectedly
+# sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:569:run_in_subprocess: child process (/dc/x2-portless-card-sink-gets-ports/subprocess [4996]) failed unexpectedly
+not ok 2 /dc/x2-portless-card-sink-gets-ports
+ok 3 /dc/x3-source-port-without-ui-device
+ok 4 /dc/x3b-sink-port-without-ui-device
+ok 5 /dc/x4-bt-two-ports
+sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:215:assert_active: 'found == expected' should be TRUE
+sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:216:assert_active: assertion failed (last_active_output == gvc_mixer_ui_device_get_id (expected)): (0 == 2)
+# child process (/dc/x4b-bt-two-ports-second-active/subprocess [5000]) stderr: "**\nsound-cc-panel:ERROR:~/h009/harness/dc-tests.c:215:assert_active: 'found == expected' should be TRUE\n**\ns
+sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:569:run_in_subprocess: child process (/dc/x4b-bt-two-ports-second-active/subprocess [5000]) failed unexpectedly
+# sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:569:run_in_subprocess: child process (/dc/x4b-bt-two-ports-second-active/subprocess [5000]) failed unexpectedly
+not ok 6 /dc/x4b-bt-two-ports-second-active
+ok 7 /dc/x5-pa-bt-profile-switch
+ok 8 /dc/x6-pa-wired-and-hdmi
+exit 1

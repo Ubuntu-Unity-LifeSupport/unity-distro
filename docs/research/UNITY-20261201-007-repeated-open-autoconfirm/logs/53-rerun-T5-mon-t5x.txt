@@ -1,0 +1,12 @@
+signal time=1797049640.540187 sender=org.freedesktop.DBus -> destination=:1.103 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+   string ":1.103"
+signal time=1797049640.540220 sender=org.freedesktop.DBus -> destination=:1.103 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+   string ":1.103"
+method call time=1797049641.523115 sender=:1.44 -> destination=:1.96 serial=113 path=/org/gnome/SessionManager/EndSessionDialog; interface=org.gnome.SessionManager.EndSessionDialog; member=Open
+   uint32 0
+   uint32 0
+   uint32 60
+   array [
+   ]
+signal time=1797049641.523830 sender=:1.96 -> destination=(null destination) serial=909 path=/org/gnome/SessionManager/EndSessionDialog; interface=org.gnome.SessionManager.EndSessionDialog; member=ConfirmedLogout
+signal time=1797049641.523840 sender=:1.96 -> destination=(null destination) serial=910 path=/org/gnome/SessionManager/EndSessionDialog; interface=org.gnome.SessionManager.EndSessionDialog; member=Closed

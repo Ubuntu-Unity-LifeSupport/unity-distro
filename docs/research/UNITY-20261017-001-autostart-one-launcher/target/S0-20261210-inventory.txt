@@ -1,0 +1,50 @@
+7.0.0-48-generic
+2296 /usr/lib/unity-settings-daemon/unity-settings-daemon
+4046 /usr/bin/light-locker
+a11y-profile-manager-indicator-autostart.desktop | not-for | on | active/running | 2300:systemd:app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service 2527:a11y-profile-ma:app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service | true | OnlyShowIn=Unity; AutostartCondition=GSettings org.gnome.desktop.a11y always-show-universal-access-status | a11y-profile-manager-indicator
+at-spi-dbus-bus.desktop | - | on | none | 2364:systemd:at-spi-dbus-bus.service | true | X-systemd-skip=true X-GNOME-Autostart-Phase=Initialization | /usr/libexec/at-spi-bus-launcher --launch-immediately
+ayatana-indicator-messages.desktop | not-for | on | active/running | 2302:systemd:app-ayatana\x2dindicator\x2dmessages@autostart.service |  | OnlyShowIn=Unity;MATE;XFCE;Budgie | /usr/libexec/ayatana-indicator-messages/ayatana-indicator-messages-service
+cinnamon-settings-daemon-a11y-settings.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-a11y-settings
+cinnamon-settings-daemon-automount.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-automount
+cinnamon-settings-daemon-background.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-background
+cinnamon-settings-daemon-clipboard.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-clipboard
+cinnamon-settings-daemon-color.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-color
+cinnamon-settings-daemon-housekeeping.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-housekeeping
+cinnamon-settings-daemon-keyboard.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-keyboard
+cinnamon-settings-daemon-media-keys.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-media-keys
+cinnamon-settings-daemon-power.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-power
+cinnamon-settings-daemon-print-notifications.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | /usr/lib/x86_64-linux-gnu/cinnamon-settings-daemon/csd-print-notifications
+cinnamon-settings-daemon-screensaver-proxy.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-screensaver-proxy
+cinnamon-settings-daemon-settings-remap.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-settings-remap
+cinnamon-settings-daemon-smartcard.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-smartcard
+cinnamon-settings-daemon-wacom.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-wacom
+cinnamon-settings-daemon-xsettings.desktop | not-for | off | inactive/dead |  | true | OnlyShowIn=X-Cinnamon; X-GNOME-Autostart-Phase=Initialization | csd-xsettings
+fcitx-qimpanel-autostart.desktop | - | on | inactive/dead |  | false | X-GNOME-Autostart-Phase=Applications | /usr/share/fcitx-qimpanel/fcitx-qimpanel-autostart
+gnome-keyring-pkcs11.desktop | - | on | inactive/dead | 2178:systemd:gnome-keyring-daemon.service | false | OnlyShowIn=GNOME;Unity;MATE; X-GNOME-Autostart-Phase=PreDisplayServer | /usr/bin/gnome-keyring-daemon --start --components=pkcs11
+gnome-keyring-secrets.desktop | - | on | inactive/dead | 2178:systemd:gnome-keyring-daemon.service | false | OnlyShowIn=GNOME;Unity;MATE; X-GNOME-Autostart-Phase=PreDisplayServer | /usr/bin/gnome-keyring-daemon --start --components=secrets
+im-launch.desktop | - | on | inactive/dead |  |  |  | /usr/bin/true
+indicator-application.desktop | - | on | active/running | 2315:systemd:app-indicator\x2dapplication@autostart.service |  | OnlyShowIn=Unity;GNOME; NotShowIn=ubuntu; AutostartCondition=GNOME3 unless-session gnome | /usr/lib/x86_64-linux-gnu/indicator-application/indicator-application-service
+light-locker-unity.desktop | not-for | on | none | 4046:cinnamon-sessio:unity-session.service |  | OnlyShowIn=Unity; X-systemd-skip=true | light-locker
+light-locker.desktop | - | off | inactive/dead | 4046:cinnamon-sessio:unity-session.service |  | NotShowIn=GNOME;Unity; | light-locker
+nemo-unity-autostart.desktop | not-for | on | active/running | 2316:systemd:app-nemo\x2dunity\x2dautostart@autostart.service 2838:nemo-desktop:app-nemo\x2dunity\x2dautostart@autostart.service | true | OnlyShowIn=Unity; AutostartCondition=GSettings org.nemo.desktop show-desktop-icons | nemo-desktop
+nm-applet.desktop | - | on | active/running | 2324:systemd:app-nm\x2dapplet@autostart.service 2894:nm-applet:app-nm\x2dapplet@autostart.service |  | NotShowIn=KDE;GNOME; | nm-applet
+notify-osd.desktop | - | on | active/running | 2326:systemd:app-notify\x2dosd@autostart.service |  | NotShowIn=KDE; X-GNOME-Autostart-enabled=false | /usr/libexec/notify-osd
+onboard-autostart.desktop | not-for | on | active/running | 2327:systemd:app-onboard\x2dautostart@autostart.service | true | OnlyShowIn=Unity;MATE; AutostartCondition=GSettings org.gnome.desktop.a11y.applications screen-keyboard-enabled | onboard --not-show-in=GNOME,GNOME-Classic:GNOME --startup-delay=3.0
+orca-autostart.desktop | - | on | none |  | true | OnlyShowIn=GNOME;MATE;Unity;Cinnamon; X-systemd-skip=true AutostartCondition=GSettings org.gnome.desktop.a11y.applications screen-reader-enabled | orca --replace
+org.gnome.Evolution-alarm-notify.desktop | - | on | active/running | 2253:systemd:app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service 2912:evolution-alarm:app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service |  |  | /usr/libexec/evolution-data-server/evolution-alarm-notify
+org.gnome.SettingsDaemon.DiskUtilityNotify.desktop | - | on | inactive/dead |  | true | OnlyShowIn=GNOME; | /usr/libexec/gsd-disk-utility-notify
+polkit-gnome-authentication-agent-1.desktop | not-for | on | active/running | 2328:systemd:app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service |  | OnlyShowIn=XFCE;Unity;X-Cinnamon; | /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1
+print-applet.desktop | - | off | inactive/dead |  |  | NotShowIn=KDE;GNOME;Cinnamon;LXDE;Unity; | system-config-printer-applet
+pulseaudio.desktop | - | on | failed/failed |  |  | X-GNOME-HiddenUnderSystemd=true X-GNOME-Autostart-Phase=Initialization | start-pulseaudio-x11
+snap-userd-autostart.desktop | - | on | inactive/dead |  |  |  | /usr/bin/snap userd --autostart
+spice-vdagent.desktop | - | on | none |  |  | X-systemd-skip=true X-GNOME-Autostart-Phase=WindowManager | /usr/bin/spice-vdagent
+ubuntu-advantage-notification.desktop | - | on | inactive/dead |  |  |  | /usr/lib/update-notifier/ubuntu-advantage-notification
+unity-fallback-mount-helper.desktop | not-for | on | active/running | 2330:systemd:app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service |  | OnlyShowIn=Unity; AutostartCondition=GNOME3 unless-session gnome | /usr/lib/unity-settings-daemon/unity-fallback-mount-helper
+unity-indicator-appearance.desktop | not-for | on | active/running | 2331:systemd:app-unity\x2dindicator\x2dappearance@autostart.service | true | OnlyShowIn=Unity | unity-indicator-appearance
+unity-settings-daemon.desktop | not-for | on | none |  | true | OnlyShowIn=Unity; X-systemd-skip=true X-GNOME-Autostart-Phase=Initialization | /usr/lib/unity-settings-daemon/unity-settings-daemon-localeexec
+update-notifier.desktop | - | on | active/running | 2332:systemd:app-update\x2dnotifier@autostart.service 2738:update-notifier:app-update\x2dnotifier@autostart.service |  | NotShowIn=KDE; | update-notifier
+user-dirs-update-gtk.desktop | - | on | none |  |  | NotShowIn=KDE;LXQt; X-systemd-skip=true | xdg-user-dirs-gtk-update
+uwidgets-runner.desktop | not-for | on | inactive/dead |  | true | OnlyShowIn=Unity | uwidgets-runner
+xapp-sn-watcher.desktop | - | on | inactive/dead |  |  | X-GNOME-Autostart-Phase=Panel | /usr/lib/x86_64-linux-gnu/xapps/xapp-sn-watcher
+xdg-user-dirs.desktop | - | on | none |  |  | X-systemd-skip=true X-GNOME-Autostart-Phase=Initialization | xdg-user-dirs-update
+zeitgeist-datahub.desktop | - | on | failed/failed | 2599:systemd:zeitgeist.service |  |  | zeitgeist-datahub

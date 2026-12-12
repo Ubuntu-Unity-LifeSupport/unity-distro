@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261212-014",
+  "package": "unity-control-center",
+  "target_series": "resolute",
+  "candidate_version": "15.04.0+23.04.20230220-0ubuntu13+unity4",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/a/unity-distro-1212-014/packages/unity-control-center",
+  "source_remote_ref": "origin/a/UNITY-20261212-014",
+  "source_commit": "ce0be5dcb269dbaadb15244307e5db50d24104de",
+  "source_tree_hash": "632e1f3217497cc28c9868458c9ba8acf6896e94",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261212-014"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261212-014-ucc-sound-monitor-uaf/build/UNITY-20261212-014-unity-control-center-build-manifest.json",
+    "sha256": "6c60dead5c7c4ea3dcc68dd4600235d6a036dd34848013ada63c9abc6155e093"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261212-014-ucc-sound-monitor-uaf/gate/evidence-manifest.json",
+    "sha256": "cf2efa3b1ea324524bcc662379a8fcc23bcf76876e74461eeb85c056da6fe166"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261212-014-ucc-sound-monitor-uaf/gate/target-test.txt",
+        "sha256": "b24b463a139f83837ae6db244284758847e238e6819190396717b9409ffa6371"
+      },
+      "debs": {
+        "libunity-control-center1_15.04.0+23.04.20230220-0ubuntu13+unity4_amd64.deb": "814ad21b76fcebac42337e69e40ee7b9de6b224595f9c18d2cb5c416f709b04d",
+        "unity-control-center_15.04.0+23.04.20230220-0ubuntu13+unity4_amd64.deb": "2a30233ce2a46d7bf15eb67658089670c921e233552d1652519028a541c5a1f7"
+      }
+    }
+  }
+}

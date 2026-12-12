@@ -1,0 +1,36 @@
+субота, 12 грудень UTC 2026 06:59:31 +0000
+method return time=1797058771.311829 sender=:1.28 -> destination=:1.90 serial=100 reply_serial=2
+== after logout
+ 2 1000 mike    -     1184 manager       - no -
+ 7 1000 mike    -     3971 user          - no -
+ 8  109 lightdm -     4111 manager-early - no -
+c1  109 lightdm seat0 4104 greeter       - no -
+== after the new login (us +unity2)
+субота, 12 грудень UTC 2026 07:02:14 +0000
+cinnamon-session 6.4.2-1+unity11
+pulseaudio 1:17.0+dfsg1-2ubuntu4
+unity-session 49.4+unity2
+SESSION_MANAGER in the user manager: 1
+app-pulseaudio@autostart.service: ActiveState=failed Result=exit-code ExecMainStartTimestampMonotonic=226923405 ExecMainStatus=1 
+pulseaudio-x11.service: ActiveState=inactive Result=success ExecMainStartTimestampMonotonic=0 ExecMainStatus=0 
+pulseaudio.service: ActiveState=active Result=success ExecMainStartTimestampMonotonic=55424888 ExecMainStatus=0 
+== journal app-pulseaudio@autostart (this boot)
+[   72.120251] mike-virtualbox systemd[1184]: Starting app-pulseaudio@autostart.service - PulseAudio Sound System...
+[   73.558722] mike-virtualbox systemd[1184]: Started app-pulseaudio@autostart.service - PulseAudio Sound System.
+[  226.640502] mike-virtualbox systemd[1184]: Starting app-pulseaudio@autostart.service - PulseAudio Sound System...
+[  227.232838] mike-virtualbox systemd[1184]: Started app-pulseaudio@autostart.service - PulseAudio Sound System.
+[  227.640136] mike-virtualbox start-pulseaudio-x11[5313]: Произошла ошибка: Не удалось инициализировать модуль
+[  227.651372] mike-virtualbox systemd[1184]: app-pulseaudio@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  227.651642] mike-virtualbox systemd[1184]: app-pulseaudio@autostart.service: Failed with result 'exit-code'.
+== journal pulseaudio-x11.service (this boot)
+-- No entries --
+== start-pulseaudio-x11 processes started by cinnamon-session (this boot)
+1
+== modules
+28	module-x11-publish	display=:0 xauthority=/home/mike/.Xauthority	
+29	module-x11-cork-request	display=:0 xauthority=/home/mike/.Xauthority	
+31	module-x11-publish	display=:0 xauthority=/home/mike/.Xauthority	
+32	module-x11-cork-request	display=:0 xauthority=/home/mike/.Xauthority	
+33	module-x11-xsmp	display=:0 xauthority=/home/mike/.Xauthority session_manager=local/mike-virtualbox:@/tmp/.ICE-unix/5145,unix/mike-virtualbox:/tmp/.ICE-unix/5145	
+[  227.638058] mike-virtualbox pulseaudio[1226]: Failed to load module "module-x11-xsmp" (argument: "display=:0 xauthority=/home/mike/.Xauthority session_manager=local/mike-virtualbox:@/tmp/.ICE-unix/2125,unix/mike-virtualbox:/tmp/.ICE-unix/2125"): initialization failed.
+[  227.640136] mike-virtualbox start-pulseaudio-x11[5313]: Произошла ошибка: Не удалось инициализировать модуль

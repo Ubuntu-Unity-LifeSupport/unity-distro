@@ -67,7 +67,8 @@ a Plymouth theme, and a separate `lomiri` subgroup that is not our concern.
 ## Layer A - keep Unity 7 on X11 alive
 
 Fix the build against current Ubuntu, close known 26.04 bugs, keep GTK4 and
-libadwaita window decorations working. Send everything upstream.
+libadwaita window decorations working. Fix locally first, upstream last
+(May, 2026-09-24; DECISIONS.md).
 
 Lifespan of this path: as long as `xserver-xorg` stays in the archive and GTK
 and Qt keep their X11 backends. GTK5 will not have one. Estimate: 2-4 years.
@@ -163,6 +164,8 @@ manifest.repos  --vcstool-->  packages/*  --sbuild-->  .deb  --aptly-->  apt rep
                                                              target installs over host-only
 ```
 
-`sbuild` runs in unshare mode against `~/.cache/sbuild/resolute-amd64.tar.zst`.
+`sbuild` runs in unshare mode against a chroot tarball made from a pinned
+archive snapshot (`~/.cache/sbuild/chroots/`; ENGINEERING-PROCESS.md
+section 6, "The build chroot").
 Publishing outward later means either a Launchpad PPA or the same sbuild+aptly
 under GitLab CI; the sources and the result are identical either way.

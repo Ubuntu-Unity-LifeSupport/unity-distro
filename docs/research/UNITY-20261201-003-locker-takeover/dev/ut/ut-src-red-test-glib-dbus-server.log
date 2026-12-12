@@ -1,0 +1,70 @@
+
+(test-glib-dbus-server:16): dbind-WARNING **: 19:53:14.926: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+[==========] Running 23 tests from 5 test suites.
+[----------] Global test environment set-up.
+[----------] 2 tests from TestGLibDBusServerUnnamed
+[ RUN      ] TestGLibDBusServerUnnamed.Connects
+[       OK ] TestGLibDBusServerUnnamed.Connects (71 ms)
+[ RUN      ] TestGLibDBusServerUnnamed.AddsObjectWhenConnected
+[       OK ] TestGLibDBusServerUnnamed.AddsObjectWhenConnected (1 ms)
+[----------] 2 tests from TestGLibDBusServerUnnamed (72 ms total)
+
+[----------] 6 tests from TestGLibDBusServer
+[ RUN      ] TestGLibDBusServer.Connects
+[       OK ] TestGLibDBusServer.Connects (55 ms)
+[ RUN      ] TestGLibDBusServer.OwnsName
+[       OK ] TestGLibDBusServer.OwnsName (85 ms)
+[ RUN      ] TestGLibDBusServer.AddsObjectWhenOwingName
+[       OK ] TestGLibDBusServer.AddsObjectWhenOwingName (64 ms)
+[ RUN      ] TestGLibDBusServer.AddsObjectsWhenOwingName
+[       OK ] TestGLibDBusServer.AddsObjectsWhenOwingName (54 ms)
+[ RUN      ] TestGLibDBusServer.RemovingObjectWontRegisterIt
+[       OK ] TestGLibDBusServer.RemovingObjectWontRegisterIt (55 ms)
+[ RUN      ] TestGLibDBusServer.RemovingObjectsUnregistersThem
+[       OK ] TestGLibDBusServer.RemovingObjectsUnregistersThem (70 ms)
+[----------] 6 tests from TestGLibDBusServer (386 ms total)
+
+[----------] 9 tests from TestGLibDBusServerInteractions
+[ RUN      ] TestGLibDBusServerInteractions.VoidMethodCall
+[       OK ] TestGLibDBusServerInteractions.VoidMethodCall (4 ms)
+[ RUN      ] TestGLibDBusServerInteractions.MethodWithParametersCall
+[       OK ] TestGLibDBusServerInteractions.MethodWithParametersCall (1 ms)
+[ RUN      ] TestGLibDBusServerInteractions.MethodWithReturnValueCall
+[       OK ] TestGLibDBusServerInteractions.MethodWithReturnValueCall (1 ms)
+[ RUN      ] TestGLibDBusServerInteractions.MethodWithParametersAndReturnValueCall
+[       OK ] TestGLibDBusServerInteractions.MethodWithParametersAndReturnValueCall (1 ms)
+[ RUN      ] TestGLibDBusServerInteractions.NotHandledMethod
+[       OK ] TestGLibDBusServerInteractions.NotHandledMethod (1 ms)
+[ RUN      ] TestGLibDBusServerInteractions.NullReturnOnMethodWithReturn
+ERROR 2026-12-01 19:53:15 unity.glib.dbus.object GLibDBusServer.cpp:102 Retuning NULL on method call 'MethodWithReturnValue' while its interface requires a value
+[       OK ] TestGLibDBusServerInteractions.NullReturnOnMethodWithReturn (1 ms)
+[ RUN      ] TestGLibDBusServerInteractions.EmptyReturnOnMethodWithReturn
+ERROR 2026-12-01 19:53:15 unity.glib.dbus.object GLibDBusServer.cpp:102 Retuning NULL on method call 'MethodWithReturnValue' while its interface requires a value
+[       OK ] TestGLibDBusServerInteractions.EmptyReturnOnMethodWithReturn (1 ms)
+[ RUN      ] TestGLibDBusServerInteractions.SignalWithNoParametersEmission
+[       OK ] TestGLibDBusServerInteractions.SignalWithNoParametersEmission (1 ms)
+[ RUN      ] TestGLibDBusServerInteractions.SignalWithParameterEmission
+[       OK ] TestGLibDBusServerInteractions.SignalWithParameterEmission (1 ms)
+[----------] 9 tests from TestGLibDBusServerInteractions (15 ms total)
+
+[----------] 4 tests from TestGLibDBusServerInteractions/ReadableProperties
+[ RUN      ] TestGLibDBusServerInteractions/ReadableProperties.PropertyGetter/0
+[       OK ] TestGLibDBusServerInteractions/ReadableProperties.PropertyGetter/0 (6 ms)
+[ RUN      ] TestGLibDBusServerInteractions/ReadableProperties.PropertyGetter/1
+[       OK ] TestGLibDBusServerInteractions/ReadableProperties.PropertyGetter/1 (2 ms)
+[ RUN      ] TestGLibDBusServerInteractions/ReadableProperties.EmitPropertyChanged/0
+[       OK ] TestGLibDBusServerInteractions/ReadableProperties.EmitPropertyChanged/0 (1 ms)
+[ RUN      ] TestGLibDBusServerInteractions/ReadableProperties.EmitPropertyChanged/1
+[       OK ] TestGLibDBusServerInteractions/ReadableProperties.EmitPropertyChanged/1 (1 ms)
+[----------] 4 tests from TestGLibDBusServerInteractions/ReadableProperties (10 ms total)
+
+[----------] 2 tests from TestGLibDBusServerInteractions/WritableProperties
+[ RUN      ] TestGLibDBusServerInteractions/WritableProperties.PropertySetter/0
+[       OK ] TestGLibDBusServerInteractions/WritableProperties.PropertySetter/0 (3 ms)
+[ RUN      ] TestGLibDBusServerInteractions/WritableProperties.PropertySetter/1
+[       OK ] TestGLibDBusServerInteractions/WritableProperties.PropertySetter/1 (0 ms)
+[----------] 2 tests from TestGLibDBusServerInteractions/WritableProperties (3 ms total)
+
+[----------] Global test environment tear-down
+[==========] 23 tests from 5 test suites ran. (494 ms total)
+[  PASSED  ] 23 tests.

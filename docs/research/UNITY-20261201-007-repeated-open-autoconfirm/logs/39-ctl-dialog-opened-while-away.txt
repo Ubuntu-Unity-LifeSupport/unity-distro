@@ -1,0 +1,20 @@
+  (session manager age 64 s)
+== ctl at 2026-12-12T03:36:22Z: no session-manager request, Unity.Session.RequestLogout while switched away
+Not running inside a display manager, XDG_SEAT_PATH not defined
+  switched away; active yes
+()
+  returned; active yes; IsSessionRunning (true,)
+  focus: Рабочий стол
+  (first attempt invalid: dm-tool needs XDG_SEAT_PATH; the dialog opened in the foreground and was closed with Escape)
+== ctl at 2026-12-12T03:37:19Z: Unity.Session.RequestLogout while switched away
+  switched away; active no
+Ошибка: Истекло время ожидания
+  returned; active yes; IsSessionRunning (true,)
+  focus: Рабочий стол
+  after one Enter: session manager STILL ALIVE
+== ind at 2026-12-12T03:38:55Z, boot 2026-12-12 05:34:11; 6.4.2-1+unity10; session manager 2165; session 4
+  gdbus: ()
+  [284.58 s] indicator action logout (-)
+  [287.59 s] alive
+  (now keys from builder)
+  after the indicator again and Enter: session manager STILL ALIVE; focus: Рабочий стол

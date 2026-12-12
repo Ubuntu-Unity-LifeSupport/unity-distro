@@ -1,0 +1,18 @@
+== churn at 2026-12-12T06:45:26Z, boot 2026-12-12 08:42:57: 120 s, 30 updates/s over 60 scan devices, limits RSS 1500000 kB / MemAvailable 500000 kB; indicator 0.0.6+17.10.20170605-0ubuntu7+unity2
+  -- counts before at 06:45:27Z: indicator-bluetooth-service 2153, session :1.33, system :1.47
+  actions exported: 12
+  system-bus match rules: 131
+  indicator-bluetooth-service 2153 RSS 8880 kB
+  unity-panel-service 2725 RSS 41480 kB
+  MemAvailable 2883040 kB
+  churn.py sent: rssi 2095, rssi+manufacturer 652, name+alias same 374, invalidated rssi 329, added 21, removed 20; ran 121 s
+  session bus, from indicator-bluetooth-service: org.gtk.Menus.Changed 0, org.gtk.Actions.Changed 0
+  system bus, from the mock: PropertiesChanged 3450, InterfacesAdded 21, InterfacesRemoved 20
+  -- counts after at 06:47:35Z: indicator-bluetooth-service 2153, session :1.33, system :1.47
+  actions exported: 12
+  system-bus match rules: 133
+  indicator-bluetooth-service 2153 RSS 8904 kB
+  unity-panel-service 2725 RSS 41480 kB
+  MemAvailable 2884440 kB
+-rw-rw-r-- 1 mike mike     372 Dec 12 08:45 /home/mike/bt/session-signals.txt
+-rw-rw-r-- 1 mike mike 1511559 Dec 12 08:47 /home/mike/bt/system-signals.txt

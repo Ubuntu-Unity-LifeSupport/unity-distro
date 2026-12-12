@@ -1,0 +1,65 @@
+== 2026-12-01T21:16:45Z boot 2026-12-01 23:12:41 (local), uptime 243.85 s
+libunity-core-6.0-9:amd64	7.7.1+26.04.20260306-0ubuntu3+unity15
+light-locker	1.8.0-3ubuntu4+unity6
+unity	7.7.1+26.04.20260306-0ubuntu3+unity15
+unity-schemas	7.7.1+26.04.20260306-0ubuntu3+unity15
+unity-services	7.7.1+26.04.20260306-0ubuntu3+unity15
+unity-uwidgets	7.7.1+26.04.20260306-0ubuntu3+unity15
+-- installed debs (sha256):
+5652262a6bc5143ce12537b8ab0f3fcc10ba0f99aa659f9e5a2e4b94512982d3  libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity15_amd64.deb
+f274774e245a72181196e1331d7433203493a383db4151f80f4f1ddcd4f25b3e  light-locker_1.8.0-3ubuntu4+unity6_amd64.deb
+83e8ba707bfc4a3c68ab69e3bb9167f0d94b85895d0b0860ae535b07e80176a3  unity_7.7.1+26.04.20260306-0ubuntu3+unity15_amd64.deb
+6e9c06d71acd9c176136d7626302f1fc6e4aa02123cf5ab2a23deffb8c9d5fda  unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity15_all.deb
+e99df038558ef2c4a5b2c1e6a71dd690b034e142e61a1c0d9745d9cd20e6b369  unity-services_7.7.1+26.04.20260306-0ubuntu3+unity15_amd64.deb
+601619000518efcba5a178a23f7ba5d283ca76e92f9446e3ded36b6c8a355069  unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity15_all.deb
+-- running binaries (no '(deleted)' maps expected):
+compiz pid 2948 deleted-maps: 41
+light-locker pid 2842 deleted-maps: 0
+
+## 1 launchers
+light-locker 2842 parent 2328 (cinnamon-sessio) cgroup 0::/user.slice/user-1000.slice/user@1000.service/app.slice/unity-session.service
+light-locker count: 1
+-- systemd user units app-light-locker*:
+(end)
+
+## 2 K1: light-locker ended, started again
+23:16:46.991 gnome.SS=2842:light-locker fd.SS=2842:light-locker LockedHint=no VT=tty7 light-locker=[2842 ] compiz=[2948 ]
+killed 2842 with TERM
+23:16:50.789 gnome.SS=2948:compiz fd.SS=2329:unity-settings- LockedHint=no VT=tty7 light-locker=[] compiz=[2948 ]
+Running as unit: ll-test-231651.service; invocation ID: f2b29ac2a14b491a80eff587a3a8b1a2
+started unit ll-test-231651 pid 4401
+гру 01 23:16:51 mike-virtualbox systemd[1228]: Started ll-test-231651.service - [systemd-run] /usr/bin/light-locker.
+23:16:56.785 gnome.SS=4401:light-locker fd.SS=2329:unity-settings- LockedHint=no VT=tty7 light-locker=[4401 ] compiz=[2948 ]
+
+## 3 lock through light-locker
+23:17:03.388 gnome.SS=4401:light-locker fd.SS=2329:unity-settings- LockedHint=yes VT=tty7 light-locker=[4401 ] compiz=[2948 ]
+
+## 4 kill -9 light-locker while locked
+killed 4401 with KILL
+23:17:07.256 gnome.SS=2948:compiz fd.SS=2329:unity-settings- LockedHint=yes VT=tty7 light-locker=[] compiz=[2948 ]
+Unity IsLocked: (true,)
+23:17:11.213 gnome.SS=2948:compiz fd.SS=2329:unity-settings- LockedHint=no VT=tty7 light-locker=[] compiz=[2948 ]
+Unity IsLocked: (false,)
+
+## 5 light-locker takes the name while Unity's lock is up
+23:17:14.817 gnome.SS=2948:compiz fd.SS=2329:unity-settings- LockedHint=yes VT=tty7 light-locker=[] compiz=[2948 ]
+Unity IsLocked: (true,)
+Running as unit: ll-test-231715.service; invocation ID: 8890aa7e150f4ab6a90fd6c86382f331
+started unit ll-test-231715 pid 4973
+гру 01 23:17:15 mike-virtualbox systemd[1228]: Started ll-test-231715.service - [systemd-run] /usr/bin/light-locker.
+23:17:20.732 gnome.SS=4973:light-locker fd.SS=2329:unity-settings- LockedHint=yes VT=tty7 light-locker=[4973 ] compiz=[2948 ]
+Unity IsLocked: (true,)
+23:17:25.112 gnome.SS=4973:light-locker fd.SS=2329:unity-settings- LockedHint=yes VT=tty7 light-locker=[4973 ] compiz=[2948 ]
+Unity IsLocked: (true,) (after Unity Lock/PromptLock)
+23:17:28.583 gnome.SS=4973:light-locker fd.SS=2329:unity-settings- LockedHint=no VT=tty7 light-locker=[4973 ] compiz=[2948 ]
+Unity IsLocked: (false,)
+
+## 6 second light-locker
+Running as unit: ll-test-231728.service; invocation ID: 57deb2a34e404e03b9b80211e86a5663
+started unit ll-test-231728 pid 0
+гру 01 23:17:29 mike-virtualbox light-locker[5184]: хранитель экрана GNOME уже запущен в данной сессии
+хранитель экрана GNOME уже запущен в данной сессии
+23:17:34.330 gnome.SS=4973:light-locker fd.SS=2329:unity-settings- LockedHint=no VT=tty7 light-locker=[4973 ] compiz=[2948 ]
+
+## 7 crash files
+none for compiz/unity/light-locker

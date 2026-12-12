@@ -1,0 +1,24 @@
+UNITY-20261129-003: target test of unity 7.7.1+26.04.20260306-0ubuntu3+unity16 (the gated build, build-unity/,
+source 62adc60a)
+
+Times EET on the target. Raw file: target-test-raw.txt. Development runs: ../target-dev/.
+
+target-desktop full-upgraded from the live repository on 2026-12-02 (cinnamon-session 6.4.2-1+unity9, light-locker
+1.8.0-3ubuntu4+unity6, unity-settings-daemon +unity17), with the gated unity debs installed (sha256 as in
+build-unity/'s manifest):
+  libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity16_amd64.deb  a4c38ad04c2b265b30f9891e2fd535145227542f0e2ef1f0640a7f77ad668461
+  unity_7.7.1+26.04.20260306-0ubuntu3+unity16_amd64.deb                3e74942ca1e6b2f2c3d6e8fbd44665370591534f8b7444d6688a9d853e24adcd
+  unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity16_all.deb          1ccc143228db63aab01e46f20ec9951c8c296c6ca193984f856cb2e7f65bcf2d
+  unity-services_7.7.1+26.04.20260306-0ubuntu3+unity16_amd64.deb       b29a9ea0da6f8dca05b553978af2947b33803ce97ea6e1ce9e94d4714812aa66
+  unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity16_all.deb         b004f4fa0b38110c2bbe5951a3fd615ddb0167aa0448096951be610849dcfbdd
+Cold cycle, boot 2026-12-02 18:33:34; compiz runs the installed files ("(deleted)" maps are memfd:xshmfence and SysV
+shm only).
+
+1. First start: the probe result is stored with the X server's key (`<boot id> :0 1181 5257 true`, Xorg pid 1181);
+   profile ubuntu:unity.
+2. Three times: lock through light-locker (greeter on VT 8), SIGSEGV to compiz: unity7 active again 8.3-10.5 s after
+   the crash, the session stays; after unlock and VT 7 compiz finishes starting (unityshell). Session present 60 s
+   after the last crash; no crash file other than compiz's.
+3. A restart while the session is locked and no screen locker is running: same outcome as unity +unity15.
+
+Result: PASS.

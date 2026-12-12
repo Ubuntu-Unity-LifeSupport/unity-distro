@@ -1,0 +1,23 @@
+UNITY-20261212-003: live check of unity 7.7.1+26.04.20260306-0ubuntu3+unity18 after publication
+(published 2026-12-12T14:52:46Z, snapshot unity-resolute-20261212-003; the signer stopped at the console for May, who
+approved proposal f3df8dd22570b5e1).
+
+Served InRelease: sha256 6cc032059a9753614ff3e06b93e69eb7e39eefd0c07ee288a1efb41af45fe024, the same as the publish
+record; its Date (14:47:26 UTC) is the signer proposal's time.
+
+target-desktop-2, from Clean-2 (restored and confirmed at 13:00Z, logs/18; no ~/.dirty at the start of logs/19):
+- setup.sh (logs/19-live-setup.txt): archive key and source added, apt-get update rc=0 (InRelease Date 14:47:26 UTC),
+  full-upgrade from the live repository rc=0, xdotool/x11-utils/python3-xlib installed. unity +unity18 installed;
+  dpkg -V unity rc=0. sshd restarted during the upgrade (one refused connection); apt-get went on and finished.
+- logs/20-live-check.txt: for unity, libunity-core-6.0-9, unity-services, unity-schemas and unity-uwidgets the
+  installed version is apt's candidate, +unity18 from http://192.168.56.10:8080. The debs apt downloaded have the
+  gated build's sha256 (166ec5d0... unity, eae5ffa3... libunity-core-6.0-9, 5747f1aa... unity-services, e793c32d...
+  unity-schemas, 4e20f030... unity-uwidgets). dpkg -V of the five rc=0; apt-get check and dpkg --audit clean.
+- Cold cycle (guest poweroff, wait_for_state poweroff, start_vm), then the away step (logs/21-live-away.txt, trace
+  logs/21-bt-live-away.txt) with the session manager 67 s old: switch to the greeter (Active no, LockedHint yes),
+  RequestLogout, activate and unlock-session 35-37 s later. Unity's Show after the activate gets AlreadyGrabbed for
+  both grabs (light-locker holds them); light-locker releases its grabs at 17:18:22.151 (guest local time) and
+  GrabInput gets XGrabPointer 0 and XGrabKeyboard 0 at 17:18:22.717, from a logind property change, then
+  XSetInputFocus on the dialog. The dialog has the X focus and both grabs (grabtest 1/1); Escape closes it and leaves
+  no grab (grabtest 0/0). The same pattern as logs/10 before publication (there the regrab followed the release by 7 ms).
+

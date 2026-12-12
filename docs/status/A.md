@@ -3,26 +3,29 @@
 Test desktop: `target` (192.168.56.20, VM `target-desktop`, snapshot `Clean-updated-2026-09-23`)
 Build directory: `~/work/a`
 
-## Now (2026-10-12 14:25Z)
+## Now (2026-12-12)
 
-New session of A (2026-10-12), after the permission-model freeze was lifted.
+**UNITY-20261017-001 DONE** (one launcher for autostart entries): three publications live and merged -
+unity-settings-daemon +unity18 (01:50:31Z), cinnamon-session +unity11 (UNITY-20261212-004, 05:39:01Z), unity-session
++unity3 (UNITY-20261212-005, 07:09:35Z); main 3ff8dc0. Residual UNITY-20261212-012; gaps UNITY-20261202-004/-005.
+`/srv/build/A-1017-001` removed.
 
-In progress:
-- **UNITY-20261009-001** (SECURITY, details private): unity-settings-daemon
-  `+unity14`, IMPLEMENTING. Local package and meta branches
-  `a/UNITY-20261009-001`, nothing pushed. Next: the gate build passes its
-  tests, then target, Verifier, publication slot.
-
-Queued for A after it:
-- **UNITY-20261008-023** (INVESTIGATING): cinnamon-session presence idle in
-  the Unity session (org.cinnamon.Muffin.IdleMonitor in u-s-d); May chose
-  idle blank+lock with the delay from `org.gnome.desktop.session idle-delay`.
-- **UNITY-20260928-008** (BLOCKED, waits for May): research for his decision.
-
-Finished since the last update (DONE): UNITY-20261002-012, UNITY-20260927-053,
-UNITY-20261008-024; UNITY-20261002-013 closed as ALREADY_FIXED.
+**UNITY-20261212-009** (sanchox's unity-control-center PR #1, Sound panel and PipeWire port changes), REVIEW, on hold
+until C starts the gate (May needed at the signer console: first source upload of u-c-c, new dbgsym names).
+Worktree `~/work/a/unity-distro-1212-009`, meta branch `a/UNITY-20261212-009` (77f4dd3), package branch
+`a/UNITY-20261212-009` at 3d86c16 (his 624fa5d, e6c0a5b unchanged; ours 06687df, 3d86c16). Design Challenger APPROVE,
+Verifier PASS (round 2). Build in the card's `build/` (deb/tar.gz git-ignored, kept in the worktree).
+Next: merge main; aptly db backup, repo add, snapshot from the then-live base, version safety, peer notice to B; gate as
+the last commit; READY_TO_PUBLISH. Not before 2026-12-13 UTC; chroot 20261210 usable until 2026-12-17. Before the
+unity/resolute fast-forward tell C (GitHub closes PR #1). Then pause (May, via C).
+Private notes: `~/work/a/drafts-1212-009`. Scratch `/srv/build/A-1212-009` (Ubuntu source copy, build script).
 
 ## State of `target`
+
+2026-12-12 07:20Z: live stack from the repository: unity-settings-daemon +unity18, cinnamon-session +unity11,
+unity-session +unity3, unity +unity17, light-locker +unity6, kernel 7.0.0-48; running. No debug drop-in; test files
+removed (capture scripts stay in `~`). `~/.dirty` present. Restored from `Published-stack-2026-10-08` on 2026-12-10.
+Earlier states below are history:
 
 2026-10-08 03:15Z: published stack from our repository, including u-s-d
 +unity11 (the three debs taken from the repository with apt-get download,

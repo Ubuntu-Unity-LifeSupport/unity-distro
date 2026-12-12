@@ -1,0 +1,11 @@
+UNITY-20261212-003: peer notice for unity 7.7.1+26.04.20260306-0ubuntu3+unity18 (published alone)
+
+2026-12-12 ~13:00Z, B -> A (cross-session message): plan to publish unity +unity18 alone under UNITY-20261212-003
+(source cc3e71e9 on b/UNITY-20261212-003, on the live +unity17 e23e3905) with C's slot GO; same package names, no new
+Depends; snapshot unity-resolute-20261212-003 created on the live unity-resolute-20261212-014, diff = the 11 +unity18
+records; A to create no snapshot until +unity18 is live.
+
+2026-12-12, A -> B: "ACK for unity 7.7.1+26.04.20260306-0ubuntu3+unity18, published alone under UNITY-20261212-003. It
+doesn't conflict with my work. I have no records in unity-resolute. My UNITY-20261212-013 (u-c-c libgvc re-sync) is
+only a prototype build in scratch, and its result goes to C as a measurement. I add nothing to aptly and take no snapshot
+until you tell me +unity18 is live."

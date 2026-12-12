@@ -1,0 +1,32 @@
+  (session manager age 63 s)
+== t10 at 2026-12-12T04:33:43Z, boot 2026-12-12 06:31:32; 6.4.2-1+unity10; session manager 2166; session 4
+  gdbus: ()
+  [133.30 s] indicator power-off
+  (builder: Right, Enter once; the guest must power off)
+  vbox: Enter sent at 2026-12-12 06:33:48+02:00 (screenshot), wait_for_state poweroff started_at 06:33:49+02:00, finished_at 06:33:57+02:00 (reached poweroff, 5 polls)
+-- read in the next boot (2026-12-12T04:35:11Z): the late client (~/p1/t10-slow.txt)
+      0.00 s  connected, client id 1099133cad9a0ab6f8179705002372766300000021660053
+      0.00 s  SaveYourself (save_type 1, shutdown 0, interact_style 0, fast 0)
+      0.00 s  SaveYourselfDone(True)
+      0.00 s  SaveComplete
+      5.07 s  SaveYourself (save_type 0, shutdown 1, interact_style 2, fast 0)
+      8.08 s  InteractRequest(SmDialogNormal)
+      8.08 s  Interact granted; InteractDone(cancel=False), SaveYourselfDone(True)
+      8.09 s  SaveComplete
+      8.09 s  SaveYourself (save_type 0, shutdown 1, interact_style 0, fast 1)
+      8.09 s  SaveYourselfDone(True)
+      8.09 s  SaveComplete
+      8.11 s  Die
+-- previous boot: end-session lines
+[  137.941594] target2 cinnamon-session-binary[2166]: WARNING: t+67.32535s: Client '/org/gnome/SessionManager/Client7' failed to reply before timeout
+[  139.425431] target2 cinnamon-session-binary[2166]: WARNING: t+68.80926s: Requesting system shutdown...
+[  139.426326] target2 cinnamon-session[2166]: cinnamon-session-binary[2166]: WARNING: t+68.80926s: Requesting system shutdown...
+[  139.426326] target2 cinnamon-session[2166]: cinnamon-session-binary[2166]: WARNING: t+68.80929s: Attempting to shutdown using systemd...
+[  139.425443] target2 cinnamon-session-binary[2166]: WARNING: t+68.80929s: Attempting to shutdown using systemd...
+[  139.449665] target2 systemd-logind[877]: The system will power off now!
+[  139.509638] target2 systemd-logind[877]: System is powering down.
+[  139.852194] target2 systemd[1]: Requested transaction contradicts existing jobs: Transaction for sound.target/start is destructive (poweroff.target has 'start' job queued, but 'stop' is included in
+[  139.852201] target2 systemd[1]: sys-devices-pci0000:00-0000:00:05.0-sound-card0-controlC0.device: Failed to enqueue SYSTEMD_WANTS job, ignoring: Transaction for sound.target/start is destructive (p
+[  142.819435] target2 systemd[1]: Finished systemd-poweroff.service - System Power Off.
+[  142.819560] target2 systemd[1]: Reached target poweroff.target - System Power Off.
+[  142.820471] target2 systemd[1]: Shutting down.

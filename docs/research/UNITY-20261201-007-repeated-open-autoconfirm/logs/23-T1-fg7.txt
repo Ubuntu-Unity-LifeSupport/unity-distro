@@ -1,0 +1,40 @@
+== fg7 at 2026-12-12T02:32:13Z, boot 2026-12-12 04:29:57; 6.4.2-1+unity10; session manager 2163; session 3
+  [139.52 s] Logout(1)
+  [144.54 s] +5 s: alive
+  [149.55 s] +10 s: alive
+  [154.56 s] +15 s: alive
+  [159.58 s] +20 s: alive
+  [164.60 s] +25 s: alive
+  [169.61 s] +30 s: alive
+-- inhibit-hold
+      0.01 s  Inhibit(flags 1) cookie 1011009727
+-- xsmp-slow
+      0.00 s  connected, client id 102abc6ffc8b8a0836179704273395566000000021630052
+      0.00 s  SaveYourself (save_type 1, shutdown 0, interact_style 0, fast 0)
+      0.00 s  SaveYourselfDone(True)
+      0.00 s  SaveComplete
+      2.97 s  SaveYourself (save_type 0, shutdown 1, interact_style 2, fast 0)
+      7.99 s  InteractRequest(SmDialogNormal)
+      8.00 s  Interact granted; InteractDone(cancel=False), SaveYourselfDone(True)
+      8.00 s  SaveComplete
+     10.01 s  SmcCloseConnection
+-- Unity (compiz) journal lines about the end-session dialog
+-- journal (session manager, since the start of the step)
+  [  136.163770] target2 systemd-logind[893]: New session '6' of user 'mike' with class 'user' and type 'tty'.
+  [  136.251989] target2 systemd-logind[893]: Session 6 logged out. Waiting for processes to exit.
+  [  136.253639] target2 systemd-logind[893]: Removed session 6.
+  [  136.348091] target2 systemd-logind[893]: New session '7' of user 'mike' with class 'user' and type 'tty'.
+  [  140.942754] target2 cinnamon-session[2163]: cinnamon-session-binary[2163]: WARNING: t+71.25987s: Client '/org/gnome/SessionManager/Client6' failed to reply before timeout
+  [  140.942698] target2 cinnamon-session-binary[2163]: WARNING: t+71.25987s: Client '/org/gnome/SessionManager/Client6' failed to reply before timeout
+session manager gone
+ 2 1000 mike    -     1216 manager       - no -
+ 7 1000 mike    -     3991 user          - no -
+ 8  109 lightdm -     4248 manager-early - no -
+ 9 1000 mike    -     4402 user          - no -
+c1  109 lightdm seat0 4242 greeter       - no -
+[  169.668705] target2 systemd-logind[893]: Session 7 logged out. Waiting for processes to exit.
+[  177.961408] target2 systemd-logind[893]: Session 3 logged out. Waiting for processes to exit.
+[  177.977282] target2 systemd-logind[893]: Removed session 3.
+[  178.622389] target2 systemd-logind[893]: New session 'c1' of user 'lightdm' with class 'greeter' and type 'x11'.
+[  178.662542] target2 systemd-logind[893]: New session '8' of user 'lightdm' with class 'manager-early' and type 'unspecified'.
+[  184.742809] target2 systemd-logind[893]: New session '9' of user 'mike' with class 'user' and type 'tty'.

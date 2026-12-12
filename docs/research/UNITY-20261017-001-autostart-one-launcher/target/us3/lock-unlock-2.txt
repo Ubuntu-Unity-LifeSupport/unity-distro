@@ -1,0 +1,17 @@
+субота, 12 грудень UTC 2026 06:51:34 +0000
+seat0 session 4
+c1; light-locker:    2557    2107 /usr/bin/light-locker
+Failed to issue method call: Access denied as the requested operation requires interactive authentication. However, interactive authentication has not been enabled by the calling program.
+lock-session rc=1
+Active=no LockedHint=yes  Active=yes LockedHint=no vt=tty8
+субота, 12 грудень UTC 2026 06:51:49 +0000
+11 1000 mike    -     4434 user          - no  -
+ 2 1000 mike    -     1190 manager       - no  -
+ 4 1000 mike    seat0 1232 user          - yes 6min ago
+ 7  109 lightdm -     4033 manager-early - no  -
+c1  109 lightdm seat0 4026 greeter       - no  -
+unlock-session 4 rc=0
+Active=no LockedHint=no vt=tty8
+after Ctrl+Alt+F7 (sent from the host; LightDM leaves its greeter on VT 8 after a logind unlock):
+Active=yes LockedHint=no vt=tty7
+   2557    2107 /usr/bin/light-locker

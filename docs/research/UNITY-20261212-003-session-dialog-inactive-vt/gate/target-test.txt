@@ -1,0 +1,44 @@
+UNITY-20261212-003: target test of unity 7.7.1+26.04.20260306-0ubuntu3+unity18 (source cc3e71e9), target2, 2026-12-12
+12:30-12:51Z (logs/08, logs/10-17).
+
+Target: target-desktop-2 restored to Clean-2 and confirmed from inside (logs/06: no ~/.dirty, no ~/p1, stock unity,
+NTP synchronized). Then the live archive (InRelease 2026-12-12 10:00:35 UTC: unity +unity17, compiz-core +unity3,
+libnux +unity3, light-locker +unity6, cinnamon-session +unity11; logs/07) and xdotool, x11-utils, python3-xlib for the
+measurement. The tested debs were installed with dpkg -i over the live packages of the same names (logs/08: dpkg -i
+rc=0, dpkg -V clean). They are the files of this gate's build (build-unity18/, --task-id UNITY-20261212-003), by sha256:
+  eae5ffa31ac773ae78dd33b6766b42c6f93aee50fe79d4eba84750e6ebcbaedf  libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity18_amd64.deb
+  166ec5d0a58d19e8e2759786ec2235f4a0de7ff90f9865d6f969c3e5265a52b9  unity_7.7.1+26.04.20260306-0ubuntu3+unity18_amd64.deb
+  e793c32d00bd9e2da2bcb11b34c0a43104c40fb9adbc9ac1f1b3cb6d8111c136  unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity18_all.deb
+  5747f1aae99a559b136160ec086dbebd0e1515accc85f9ad0bd430ce30b1e125  unity-services_7.7.1+26.04.20260306-0ubuntu3+unity18_amd64.deb
+  4e20f0301c8969261a4de4f6e2457b3c4464eff0a63e4afc185b4a3028fd370a  unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity18_all.deb
+The install log prints the first 16 hex digits of each; they match. dpkg -i installed the five packages already present
+on the target. libunity-core-6.0-dev and unity-autopilot were not installed: they are not part of the desktop. Every run
+was in a boot after the install. In the last boot, compiz maps libunityshell, libunity-core and libunity-protocol-private
+from /usr/lib. Its only deleted mappings are gvfs metadata, xshmfence memfds and SysV shm (logs/17).
+
+Results (card README, "Target results, +unity18"; the traces are the bt-*.txt beside each log):
+- away (logs/10): pass. First try refused while locked; no attempt while locked; the regrab 7 ms after light-locker's
+  release (kicked by a logind property change, by timing LockedHint); the dialog takes focus; Escape closes it; no grab left behind.
+- hold (logs/11): pass. Backoff to the 2 s cap while another client holds the grabs; after the release (not traced, between
+  12:38:40.76Z and 40.97Z) screen_ungrabbed kicks the regrab at 40.97Z; Escape closes it.
+- fg (logs/12): pass. The same X calls as +unity17 (logs/03): one grab pair, no retry.
+- lockfg (logs/13): unchanged. The dialog holds the grabs from the first try and the patch makes no further call
+  in this path. Escape closes the dialog.
+- awayenter (logs/14): pass. Enter on the regrabbed dialog logs out (the session ends).
+- awaygreeter, a real greeter login (logs/15): pass. The first try succeeds, because light-locker releases its grabs
+  before the dialog appears.
+- awaykeys, Ctrl+Alt+F8 at the greeter while locked, then a greeter login (logs/16, with
+  16-side-observations.txt): pass. The first try is refused on
+  the locked VT; the retry gets the grabs after the login; Escape closes the dialog.
+
+Unpatched control: +unity17 on the same base (logs/03-05): the first try is refused in away, and nothing retries.
+
+Limitations:
+- Not run: a repeated request after the unlock (the early-return path), Logout(0) while a retry is pending, a mouse
+  click on a button; covered by the code review only (Verifier).
+- The Ctrl+Alt+F8 path was run on +unity18 only; its failure on +unity17 follows from the same refused first try
+  (logs/04-05) and the absence of a retry.
+- logs/12-13 ran in the boot of logs/11, and logs/15-16 in the boot of logs/14, after a greeter login. Each started with
+  the session manager more than 60 s old.
+- The test password of target2 was set with chpasswd for the greeter logins (logs/15-16).
+- Unity's own lock screen (instead of light-locker) was not tested.

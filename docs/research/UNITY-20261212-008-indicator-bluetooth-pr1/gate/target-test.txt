@@ -1,0 +1,25 @@
+UNITY-20261212-008: target test of indicator-bluetooth 0.0.6+17.10.20170605-0ubuntu7+unity2 (source commit 0349094),
+target2, 2026-12-12 06:10-06:52Z (logs/01-10).
+
+Target: target-desktop-2 at Clean-2 plus the live archive (cinnamon-session +unity11, unity +unity17, the published
+indicator-bluetooth +unity1; logs/01) and python3-dbusmock 0.38.1. target2 has no Bluetooth adapter; a mock BlueZ
+(dbusmock bluez5 template) owned org.bluez on the system bus in place of bluetoothd (Design Challenger round 1:
+accepted). After the +unity1 runs, this build was installed with dpkg -i (dpkg -V clean; logs/05):
+  886a998ac5d93f584fc626d4849c717f36f3a6d78b3aa32defead48b211257a2  indicator-bluetooth_0.0.6+17.10.20170605-0ubuntu7+unity2_amd64.deb
+This is the file of build/UNITY-20261212-008-indicator-bluetooth-build-manifest.json (source_commit 0349094). After a
+cold cycle the running indicator-bluetooth-service is the installed file (logs/06).
+
+Results (README "Results" has the full tables):
+1. Published +unity1 (logs/02-04): all 60 mock scan devices listed (LP #1557331); 120 s of scan churn: 3600
+   PropertiesChanged gave 63 466 org.gtk.Menus.Changed and 23 org.gtk.Actions.Changed; exported actions 72 -> 95;
+   system-bus match rules 131 -> 177.
+2. +unity2 (logs/06-07): only the paired, trusted-only and connected-only devices listed; the same churn (3450
+   PropertiesChanged) gave 0 Menus.Changed and 0 Actions.Changed; actions 12 -> 12; match rules 131 -> 133 (one net
+   device).
+3. +unity2 listed devices (logs/09): a rename updates the label; RSSI and an unchanged Alias change nothing; a paired
+   scan device appears; a device gaining OPP gets "Send files..."; the connected-only device leaves the menu on
+   disconnect and returns on connect with the right root icon; removing the connected device clears the root's
+   "connections" state; after a BlueZ restart only the paired device is listed.
+
+Limitations: mock BlueZ only (no adapter); the contributor's gigabyte growth of unity-panel-service did not reproduce
+(+2.4 MB in 120 s on +unity1). Known gaps UNITY-20261212-010 and -011 (pre-existing).

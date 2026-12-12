@@ -1,0 +1,42 @@
+UNITY-20261129-001: target test of cinnamon-session 6.4.2-1+unity9 (source commit 2e3bd31; 2026-12-01 21:59-22:41Z,
+target2)
+
+Target: target-desktop-2 restored to Clean-2, then the live repository and apt full-upgrade (InRelease 2026-12-01
+21:04:06 UTC: cinnamon-session 6.4.2-1+unity8, light-locker +unity6, unity-settings-daemon +unity17, unity +unity14,
+compiz-core +unity3). Then this build was installed with dpkg -i (dpkg -V clean; logs/30):
+  777e0a7e98262066e571acebcf4eabbe5457e126a7bf385444964d308a2ef11b  cinnamon-session_6.4.2-1+unity9_amd64.deb
+  4f9e16905233362ce780d296fa9fa98df5d9728f85fbf708a679aa38cc7edff4  cinnamon-session-common_6.4.2-1+unity9_all.deb
+These are the same files as in build-unity9/UNITY-20261129-001-cinnamon-session-build-manifest.json (source_commit
+2e3bd31). Every test ran in its own cold boot.
+
+1. P1 (logs/31): switched away (dm-tool switch-to-greeter), Logout(1): the session ends 31.4 s later, right after the
+   30 s grace (+unity8: about 62 s).
+2. P2 (logs/32): an XSMP client answering only after the grace (35 s) is not waited for (accepted trade-off): Die at
+   38.9 s, the session ends in 32.0 s.
+3. P4 (logs/33): SIGTERM to the session manager only (systemctl --user kill --kill-whom=main; MainPID checked) in
+   RUNNING with org.cinnamon.desktop.lockdown disable-log-out=true: "The session is being ended from outside", gone in
+   0.5 s.
+4. P5 (logs/34): the same SIGTERM 10 s into the grace of a switched-away Logout(1) with an app inhibitor: gone in
+   0.4 s, no END_SESSION wait for compiz.
+5. P6 (logs/35): loginctl terminate-session during that grace: "logind session 3 taken from User.Display" at start,
+   then "was removed" and "being ended from outside" at once; gone in 1.0 s; the guest stays up.
+6. P7 (logs/36): the latch. A foreground Logout(1) with an app inhibitor and a client saving slowly in END_SESSION;
+   SIGTERM; then the end-session dialog interface's IgnoreInhibitors, Cancel and Restart: the session manager stays
+   alive in END_SESSION (IsSessionRunning false) through all three, ends after the slow client (25 s); no logind call.
+7. P8 (logs/37): SIGTERM, then an XSMP InteractDone(cancel=True): no return to RUNNING; ends after the slow client.
+8. P13 (logs/38): SIGTERM in RUNNING while switched away (X stays): gone in 1.1 s (compiz dropped at the 1 s query
+   timeout, not after 30 s).
+9. Foreground logout (logs/39): 0.4 s. Foreground logout with at-spi2-registryd stopped (logs/41; logs/40 invalid,
+   sent before Unity's dialog was registered): Unity's dialog, the session waits; after SIGCONT it ends in 0.4 s.
+
+On the previous build 131b643, whose only code difference is one line in terminate's before-RUNNING branch that these
+tests do not reach: P9 once-only (logs/12), P10 saves kept in END_SESSION (logs/13), R1 slow client inside the grace
+(logs/16), R4 -009/-010 via probes (logs/20).
+
+Known gaps (not changed by this build): UNITY-20261201-007 (a return to a switched-away session with an app inhibitor
+logs out with no click: Unity auto-confirms a repeated Open; the same on the published +unity8, logs/23),
+UNITY-20261201-006 (Unity's pending_action_), UNITY-20261201-011 (on_name_lost and logout_type), part 2 of the design
+(UNITY-20261017-003: non-forced requests in an inactive session are still dropped with stale dialogs). Untested: P11
+(a confirmed reboot waiting on polkit, then terminate), P12 (a Cinnamon session), P9 in the reverse order.
+
+target2 was restored to Clean-2 afterwards and checked from inside (logs/42).

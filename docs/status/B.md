@@ -3,6 +3,34 @@
 Test desktop: `target2` (192.168.56.30, VM `target-desktop-2`, snapshot `Clean-2`)
 Build directory: `~/work/b`
 
+## 2026-12-12 08:05Z: paused by May's order
+
+B starts no new task until C writes.
+
+**Done today:**
+- **UNITY-20261201-007** (cinnamon-session 6.4.2-1+unity10, published 04:45:41Z) and **UNITY-20261201-006** (unity
+  7.7.1+26.04.20260306-0ubuntu3+unity17, published 05:12:16Z): DONE, merged in main 15e46ef. Card:
+  docs/research/UNITY-20261201-007-repeated-open-autoconfirm/.
+- **UNITY-20261212-008** (indicator-bluetooth 0.0.6+17.10.20170605-0ubuntu7+unity2): DONE, published 07:33:55Z, merged
+  in main 615c623. It is the external PR #1 by Aleksandr Gusarov, which GitHub shows as merged. Card:
+  docs/research/UNITY-20261212-008-indicator-bluetooth-pr1/.
+- Their residual tasks are on the board and not mine: UNITY-20261212-001, -002, -003, -006, -007, -010, -011.
+
+**Still open, mine:**
+- **UNITY-20261017-003 part 2:** untouched; /srv/build/B-1017-003 kept for it.
+- **UNITY-20260929-012:** CLAIMED; /srv/build/B-0929-012 kept, and its branch must not be deleted.
+
+**State:**
+- target2: Clean-2, checked from inside on 2026-12-12 08:00Z, running and idle.
+- Nothing of mine runs; /srv/build/sbuild holds no directory of mine.
+- Removed: /srv/build/B-1201-007, B-1201-007-utest, B-1212-008 and B-1013-027 (UNITY-20261013-027, DONE).
+- Before B-1013-027 was removed, its mate-session-manager clone's local branches (advisory-fix-1, b1018-combined, pr340;
+  on no remote) were saved as ~/work/b/mate-session-manager-1013-027-local-branches.bundle (mode 600, not pushed). The
+  advisory fix's code is also in the local, unpushed branch b/UNITY-20261013-027
+  (docs/research/UNITY-20261013-027-mate-xsmp-live/gsm-xsmp-server-connection-lifetime.patch).
+- Worktrees kept: ~/work/b/unity-distro-1201-007 and ~/work/b/unity-distro-1212-008, with the published builds'
+  ignored debs.
+
 ## Handoff, 2026-09-29 ~01:20Z (session fa14e5f5 ends; May starts new sessions)
 
 Written so a new agent B can continue without the old chat. The live board

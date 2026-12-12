@@ -1,0 +1,146 @@
+Attached 15 probes
+tracing from 14:47:56
+14:47:59.976946 [light-locker 6177] XIGrabDevice -> 0
+14:47:59.977121 [light-locker 6177] XIGrabDevice -> 0
+14:47:59.981319 [light-locker 6177] XIUngrabDevice
+14:47:59.982845 [light-locker 6177] XIGrabDevice -> 0
+14:47:59.983104 [light-locker 6177] XIUngrabDevice
+14:47:59.983290 [light-locker 6177] XIGrabDevice -> 0
+14:48:35.839050 XSetInputFocus 0x3800008
+        XSetInputFocus+0
+        nux::BaseWindow::EnableInputWindow(bool, char const*, bool, bool)+48
+        unity::session::Controller::Show(unity::session::View::Mode, bool)+359
+        sigc::internal::signal_emit1<void, bool, sigc::nil>::emit(sigc::internal::signal_impl*, bool const&)+206
+        0x71cd492315dc
+
+14:48:35.851115 XGrabPointer -> 1
+        nux::GraphicsDisplay::GrabPointer(void (*)(bool, void*), void*, bool)+83
+        nux::WindowCompositor::GrabPointerAdd(nux::InputArea*)+111
+        unity::session::Controller::GrabInput(bool)+491
+        unity::session::Controller::Show(unity::session::View::Mode, bool)+401
+        sigc::internal::signal_emit1<void, bool, sigc::nil>::emit(sigc::internal::signal_impl*, bool const&)+206
+        0x71cd492315dc
+        0x71cd47e13568
+
+14:48:35.851130 nux GraphicsDisplay::GrabPointer -> 0
+14:48:35.852313 XGrabKeyboard -> 1
+        nux::GraphicsDisplay::GrabKeyboard(void (*)(bool, void*), void*, bool)+70
+        nux::WindowCompositor::GrabKeyboardAdd(nux::InputArea*)+119
+        unity::session::Controller::GrabInput(bool)+395
+        unity::session::Controller::Show(unity::session::View::Mode, bool)+401
+        sigc::internal::signal_emit1<void, bool, sigc::nil>::emit(sigc::internal::signal_impl*, bool const&)+206
+        0x71cd492315dc
+        0x71cd47e13568
+
+14:48:35.852327 nux GraphicsDisplay::GrabKeyboard -> 0
+14:48:35.852373 nux GrabPointerRemove
+14:48:35.852382 nux GrabKeyboardRemove
+14:48:35.852404 nux GrabPointerRemove
+14:48:35.852410 nux GrabKeyboardRemove
+14:48:35.853118 nux GrabPointerRemove
+14:48:35.853128 nux GrabKeyboardRemove
+14:48:35.853152 nux GrabPointerRemove
+14:48:35.853158 nux GrabKeyboardRemove
+14:48:35.853174 nux GrabPointerRemove
+14:48:35.853180 nux GrabKeyboardRemove
+14:48:35.853189 nux GrabPointerRemove
+14:48:35.853195 nux GrabKeyboardRemove
+14:48:35.853210 nux GrabPointerRemove
+14:48:35.853216 nux GrabKeyboardRemove
+14:48:35.853228 nux GrabPointerRemove
+14:48:35.853234 nux GrabKeyboardRemove
+14:48:35.853242 nux GrabPointerRemove
+14:48:35.853417 nux GrabKeyboardRemove
+14:48:35.853581 nux GrabPointerRemove
+14:48:35.853623 nux GrabKeyboardRemove
+14:48:35.853698 nux GrabPointerRemove
+14:48:35.853734 nux GrabKeyboardRemove
+14:48:35.853880 nux GrabPointerRemove
+14:48:35.853921 nux GrabKeyboardRemove
+14:48:35.897847 XSetInputFocus 0x3800008
+        XSetInputFocus+0
+        unity::session::Controller::Show(unity::session::View::Mode, bool)+628
+        sigc::internal::signal_emit1<void, bool, sigc::nil>::emit(sigc::internal::signal_impl*, bool const&)+206
+        0x71cd492315dc
+        0x71cd47e13568
+
+14:48:54.728843 [light-locker 6177] XIUngrabDevice
+14:48:54.728882 [light-locker 6177] XIUngrabDevice
+14:48:55.219779 XGrabPointer -> 0
+        nux::GraphicsDisplay::GrabPointer(void (*)(bool, void*), void*, bool)+83
+        nux::WindowCompositor::GrabPointerAdd(nux::InputArea*)+111
+        unity::session::Controller::GrabInput(bool)+491
+        sigc::internal::signal_emit1<void, bool const&, sigc::nil>::emit(sigc::internal::signal_impl*, bool const&)+206
+        0x71cd47e26bc7
+        unity::glib::DBusProxy::Impl::OnPropertyChanged(_GDBusProxy*, _GVariant*, char**)+2030
+        unity::glib::Signal<void, _GDBusProxy*, _GVariant*, char**>::Callback(_GDBusProxy*, _GVariant*, char**, unity::glib::Signal<void, _GDBusProxy*, _GVariant*, char**>*)+94
+
+14:48:55.219793 nux GraphicsDisplay::GrabPointer -> 1
+14:48:55.220210 XGrabKeyboard -> 0
+        nux::GraphicsDisplay::GrabKeyboard(void (*)(bool, void*), void*, bool)+70
+        nux::WindowCompositor::GrabKeyboardAdd(nux::InputArea*)+119
+        unity::session::Controller::GrabInput(bool)+395
+        sigc::internal::signal_emit1<void, bool const&, sigc::nil>::emit(sigc::internal::signal_impl*, bool const&)+206
+        0x71cd47e26bc7
+        unity::glib::DBusProxy::Impl::OnPropertyChanged(_GDBusProxy*, _GVariant*, char**)+2030
+        unity::glib::Signal<void, _GDBusProxy*, _GVariant*, char**>::Callback(_GDBusProxy*, _GVariant*, char**, unity::glib::Signal<void, _GDBusProxy*, _GVariant*, char**>*)+94
+
+14:48:55.220212 nux GraphicsDisplay::GrabKeyboard -> 1
+14:48:55.222592 XSetInputFocus 0x3800008
+        XSetInputFocus+0
+        unity::session::Controller::GrabInput(bool)+421
+        sigc::internal::signal_emit1<void, bool const&, sigc::nil>::emit(sigc::internal::signal_impl*, bool const&)+206
+        0x71cd47e26bc7
+        unity::glib::DBusProxy::Impl::OnPropertyChanged(_GDBusProxy*, _GVariant*, char**)+2030
+
+14:48:59.097974 nux GrabPointerRemove
+14:48:59.098150 XUngrabPointer
+        XUngrabPointer+0
+        nux::WindowCompositor::GrabPointerRemove(nux::InputArea*)+183
+        unity::session::Controller::Hide()+59
+        sigc::internal::signal_emit0<void, sigc::nil>::emit(sigc::internal::signal_impl*)+186
+        unity::ui::UnityWindowView::FindKeyFocusArea(unsigned int, unsigned long, unsigned long)+129
+        nux::WindowCompositor::FindKeyFocusAreaFrom(nux::EventType, unsigned int, unsigned int, nux::InputArea*, nux::ObjectWeakPtr<nux::InputArea>&, nux::ObjectWeakPtr<nux::BaseWindow>&)+142
+        nux::WindowCompositor::KeyboardEventCycle(nux::Event&)+169
+
+14:48:59.098165 nux GrabKeyboardRemove
+14:48:59.098172 XUngrabKeyboard
+        XUngrabKeyboard+0
+        nux::WindowCompositor::GrabKeyboardRemove(nux::InputArea*)+585
+        unity::session::Controller::Hide()+68
+        sigc::internal::signal_emit0<void, sigc::nil>::emit(sigc::internal::signal_impl*)+186
+        unity::ui::UnityWindowView::FindKeyFocusArea(unsigned int, unsigned long, unsigned long)+129
+        nux::WindowCompositor::FindKeyFocusAreaFrom(nux::EventType, unsigned int, unsigned int, nux::InputArea*, nux::ObjectWeakPtr<nux::InputArea>&, nux::ObjectWeakPtr<nux::BaseWindow>&)+142
+        nux::WindowCompositor::KeyboardEventCycle(nux::Event&)+169
+
+14:48:59.384334 nux GrabPointerRemove
+14:48:59.384355 nux GrabKeyboardRemove
+14:48:59.384370 nux GrabPointerRemove
+14:48:59.384376 nux GrabKeyboardRemove
+14:48:59.384454 nux GrabPointerRemove
+14:48:59.384468 nux GrabKeyboardRemove
+14:48:59.384491 nux GrabPointerRemove
+14:48:59.384497 nux GrabKeyboardRemove
+14:48:59.384519 nux GrabPointerRemove
+14:48:59.384526 nux GrabKeyboardRemove
+14:48:59.384543 nux GrabPointerRemove
+14:48:59.384555 nux GrabKeyboardRemove
+14:48:59.384565 nux GrabPointerRemove
+14:48:59.384571 nux GrabKeyboardRemove
+14:48:59.384593 nux GrabPointerRemove
+14:48:59.384608 nux GrabKeyboardRemove
+14:48:59.384625 nux GrabPointerRemove
+14:48:59.384671 nux GrabKeyboardRemove
+14:48:59.384682 nux GrabPointerRemove
+14:48:59.384688 nux GrabKeyboardRemove
+14:48:59.384711 nux GrabPointerRemove
+14:48:59.384717 nux GrabKeyboardRemove
+14:48:59.384732 nux GrabPointerRemove
+14:48:59.384738 nux GrabKeyboardRemove
+14:48:59.384755 XSetInputFocus 0x200004a
+        XSetInputFocus+0
+        unity::PluginAdapter::RestoreInputFocus()+36
+        sigc::internal::signal_emit0<void, sigc::nil>::emit(sigc::internal::signal_impl*)+186
+        nux::animation::Animation::Stop()+47
+        nux::animation::AnimationController::OnTick(long long)+213
+

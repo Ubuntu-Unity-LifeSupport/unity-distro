@@ -1,0 +1,24 @@
+  (session manager age 64 s)
+== p3 at 2026-12-12T03:29:28Z, boot 2026-12-12 05:27:19; 6.4.2-1+unity10; session manager 2210; session 4
+  [137.77 s] switched away; session active no
+  [137.78 s] Logout(1)
+  [179.99 s] returned (activate, unlock) 40 s after Logout(1)
+  [188.16 s] 8 s after the return: alive; name owner :1.33; IsSessionRunning (false,)
+  (a screenshot is taken from builder now; then confirm in Unity's dialog with the keyboard and run 'p1test.sh after')
+  after one Enter: session manager STILL ALIVE (58 s after the Enter was sent)
+[  255.712219] target2 systemd-logind[868]: Session 81 logged out. Waiting for processes to exit.
+[  255.713740] target2 systemd-logind[868]: Removed session 81.
+[  256.535113] target2 systemd-logind[868]: New session '82' of user 'mike' with class 'user' and type 'tty'.
+[  256.622763] target2 systemd-logind[868]: Session 82 logged out. Waiting for processes to exit.
+[  256.624157] target2 systemd-logind[868]: Removed session 82.
+[  256.791393] target2 systemd-logind[868]: New session '83' of user 'mike' with class 'user' and type 'tty'.
+clicked
+session manager STILL ALIVE after the click
+  diagnosis (2026-12-12 ~03:33-03:37Z):
+  - a second Enter, watched with dbus-monitor (EndSessionDialog, Unity.Session, SessionManager): nothing on the bus
+  - xinput test-xi2 --root on :0 during an Escape: RawKeyPress/KeyPress keycode 9 delivered; tty7 (the session) active
+  - xdotool: keyboard focus and _NET_ACTIVE_WINDOW = the desktop window ("Рабочий стол", 0x1800028); the window under
+    the pointer at the Log Out button is the same desktop window
+  - xdotool click on the Log Out button: no effect, nothing on the bus
+  - compiz (2792) alive, idle in poll; at-spi's "unresponsive" mark (169.99 s, while switched away) cleared at 190.04 s
+  The dialog is drawn but takes no input after the return; it was opened while the session's VT was inactive.

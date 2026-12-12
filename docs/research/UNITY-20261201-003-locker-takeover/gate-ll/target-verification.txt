@@ -1,0 +1,20 @@
+UNITY-20261201-003: target verification of the publication of light-locker 1.8.0-3ubuntu4+unity6
+
+Raw files: gate-ll/verification/ (times EET on the target, 2026-12-01).
+
+Published 2026-12-01 21:09:19Z as snapshot unity-resolute-20261201-003 (publish record
+~/coordinator/publish-records/UNITY-20261201-003.json: post-publish check PASS). On builder the served
+dists/resolute/InRelease has Date Tue, 01 Dec 2026 21:04:06 UTC, Valid-Until Fri, 04 Dec 2026 21:04:06 UTC;
+light-locker and light-locker-dbgsym 1.8.0-3ubuntu4+unity6 are in main/binary-amd64/Packages and in the pool with the
+gated sha256 (verification/served-check.txt).
+
+Target (verification/live-upgrade.txt): target-desktop with unity 7.7.1+26.04.20260306-0ubuntu3+unity15 (build-unity/,
+not yet published) and light-locker +unity6 from the gated test; light-locker set back to the published +unity5, the
+local apt cache emptied of light-locker, apt-get update (InRelease Date 21:04:06 UTC; candidate +unity6) and
+full-upgrade from the live repository: the downloaded light-locker deb has the gated sha256 (f274774e...); nothing
+left to upgrade. Cold boot at 23:12 (verification/live-boot-checks.txt): one light-locker started by cinnamon-session,
+no app-light-locker* unit; K1 (a light-locker started again takes the name back); lock through light-locker; kill -9
+while locked: Unity locks, LockedHint yes; light-locker takes the name while Unity's lock is up: Unity's lock and
+LockedHint stay; a second light-locker exits; light-locker runs the installed file; no crash file.
+
+Result: PASS.

@@ -1,0 +1,19 @@
+UNITY-20261212-004: cinnamon-session 6.4.2-1+unity11 on target-desktop, 2026-12-12 (records in ../target/, card section
+"cinnamon-session +unity11").
+
+Debs installed on target (copied from build-csm-004/, sha256 checked on target before apt install):
+90c4c6a79b0dd3ecb943392d8ed97d3c16116d2e301dbfaa99975eafee4901aa  cinnamon-session_6.4.2-1+unity11_amd64.deb
+702acecc2e11e247dd832f325388a38cefcaea208b3bf6be7ed9ee31d48e9cae  cinnamon-session-common_6.4.2-1+unity11_all.deb
+
+States, each after a cold cycle, captured 3 min after boot, no drop-in on unity-session.service, unity-session +unity2:
+- S0c   csm +unity10 (live), u-s-d +unity17 (served pool), unity +unity16      S0c-csm10-usd17.txt
+- S2    csm +unity11, u-s-d +unity17, unity +unity16 (two boots)               S2-csm11-usd17.txt, S2b-csm11-usd17.txt
+- S3    csm +unity11, u-s-d +unity18 (live), unity +unity16 (two boots)        S3-csm11-usd18.txt, S3b-csm11-usd18.txt
+- S1c   csm +unity10, u-s-d +unity18, unity +unity16                           S1c-csm10-usd18.txt
+- S3c   csm +unity11, u-s-d +unity18, unity +unity17 (live)                    S3c-csm11-usd18-unity17.txt
+- observation run, csm --debug (not pass/fail)                                 S3-observation-debug.txt
+
+Result: one unity-settings-daemon (main PID of its service, NRestarts=0) and no restarted app unit in every state; the
+same launcher for every entry as with +unity10; S2b equals S0c and S3b equals S1c line for line; the remaining
+differences between boots are described in the card. Observation run: the decision for all 47 entries equals the
+2026-12-02 csm --debug inventory.
