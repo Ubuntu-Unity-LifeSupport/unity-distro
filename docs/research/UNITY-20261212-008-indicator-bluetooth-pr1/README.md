@@ -10,7 +10,7 @@ title: indicator-bluetooth - review and publish external PR #1 (ignore BlueZ adv
   paired/trusted/connected devices)
 package: indicator-bluetooth 0.0.6+17.10.20170605-0ubuntu7+unity1 (live)
 target_series: resolute
-status: reproduced with a mock BlueZ (logs/02-04); existing fix NOT_FIXED (upstream-sweep.md); Design Challenger APPROVE (dc-round1.md); +unity2 built and tested (logs/05-09); Verifier pending
+status: reproduced with a mock BlueZ (logs/02-04); existing fix NOT_FIXED (upstream-sweep.md); Design Challenger APPROVE (dc-round1.md); +unity2 built and tested (logs/05-09); Verifier PASS (verifier.md)
 ```
 
 ## The pull request
@@ -61,8 +61,8 @@ The contributor's claims, not yet checked by us:
 ## Results (2026-12-12, target2)
 
 Setup (logs/01): Clean-2 plus the live archive (cinnamon-session +unity11, unity +unity17, the published
-indicator-bluetooth +unity1) and python3-dbusmock 0.38.1. Each version ran in its own cold boot, with the session
-manager 63-64 s old. A mock BlueZ (`bt.sh mock`) owned org.bluez with adapter hci0, 60 unpaired scan devices, and three
+indicator-bluetooth +unity1) and python3-dbusmock 0.38.1. Each version ran in its own cold boot after the session manager
+was at least 62 s old; the age is recorded only for +unity2 (64 s, logs/06). A mock BlueZ (`bt.sh mock`) owned org.bluez with adapter hci0, 60 unpaired scan devices, and three
 listed devices: paired, trusted-only and connected-only (`bt.sh devices 60`).
 
 **Reproduction on the published +unity1** (logs/02-04):
@@ -96,8 +96,8 @@ listed devices: paired, trusted-only and connected-only (`bt.sh devices 60`).
   The signal flood and the leaks do reproduce. Real BLE scans differ from the mock (dc-round1.md finding 11), and the
   panel's growth may need the menu to be open.
 
-**Listed devices on +unity2** (`bt.sh listed`, logs/09; the +unity1 baseline is logs/04, logs/08 the same run with a
-menu reader that missed submenus):
+**Listed devices on +unity2** (`bt.sh listed`, logs/09; the +unity1 baseline is logs/04; logs/08 is an earlier separate
+run on +unity2 whose menu reader missed submenus):
 
 | step | +unity2 |
 |---|---|
@@ -133,4 +133,10 @@ upload; only its .deb is in our pool.
 
 Residual items, on the board:
 - UNITY-20261212-010: per-device actions are never removed and ids are not reused (pair/unpair cycles, BlueZ restarts).
-- UNITY-20261212-011: the Connection switch stays on after a failed connect_(); connect_() is synchronous.
+- UNITY-20261212-011: the Connection switch stays on after a failed connect_(); connect_() is synchronous. +unity2
+  makes it more visible: on +unity1 the menu rebuilds during a scan reset a stuck switch by accident.
+
+Script revisions: logs/02 (its first counts block), logs/03 and logs/04 were made with bt.sh as committed in 32fb56d.
+That version picked the "32" of "uint32" as a process id, read match rules with a regex that never matched, and read
+menu groups 0-12 only. The fixed lines are visible in logs/02 (the second and third counts blocks). logs/05-09 use
+the committed bt.sh (6ee207d and later).
