@@ -14,7 +14,7 @@
 #11 pa_pdispatch_run () at /usr/lib/x86_64-linux-gnu/pulseaudio/libpulsecommon-17.0.so
 #12 ??? () at /usr/lib/x86_64-linux-gnu/libpulse.so.0
 #13 ??? () at /usr/lib/x86_64-linux-gnu/pulseaudio/libpulsecommon-17.0.so
-===== unity3-nofatal-profile-switch
+===== unity3-nofatal-profile-switch  (read while +unity2 was installed: libsound.so frames unresolved)
 #0  g_type_check_instance_is_fundamentally_a () from /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
 #0  g_type_check_instance_is_fundamentally_a () at /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
 #1  g_object_set_data () at /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
@@ -30,6 +30,7 @@
 #11 ??? ()
 #12 ??? ()
 #13 ??? ()
+===== unity3-nofatal-profile-switch, read again with unity-control-center +unity3 and its dbgsym installed (apt output first)
 Обрабатываются триггеры для man-db (2.13.1-1build1) …
 Настраивается пакет unity-control-center-dbgsym (15.04.0+23.04.20230220-0ubuntu13+unity3) …
 #0  0x000076a4bd53e301 in g_type_check_instance_is_fundamentally_a () from /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0

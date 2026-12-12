@@ -45,19 +45,21 @@ Round 1 (2026-12-12): REVISE.
   with the PR, `sync_devices()` clears it and returns (3984af0 without 10a3c0a): no device, no active output.
 - The emit guard of the PR is incomplete: `set_default_source`, both emits in `change_output` and
   `on_default_source_port_notify` can emit active-input/output-update with no device (CRITICALs, an id-0 emit).
-- Decision (May): take the author's commits unchanged and add one commit of ours with the X1 fix and the guards; a full
+- Decision: take the author's commits unchanged and add one commit of ours with the X1 fix and the guards; a full
   libgvc re-sync is a separate backlog item.
 
 Round 2 (2026-12-12): the first version of our X1 fix cleared the stream again on the next update of the same sink
 (case X1b); corrected to "clear only when the card is unknown or has ports". The guards approved as written. APPROVE
-once X1b passes on target, which it does (below).
+once X1b passes on target, which it does (below). The changelog trailer of the release is ours, in UTC, with the
+author credited under his name.
 
 ## Our commits (package branch `a/UNITY-20261212-009`)
 
 - 624fa5d, e6c0a5b: the author's, unchanged.
 - 06687df: `sync_devices()` clears a portless Bluetooth stream from the devices only when its card is unknown or has
   ports, so a portless Bluetooth sink on a portless card stays on the card's device; `set_default_source()`,
-  `change_output()` and `on_default_source_port_notify()` emit the active device only when there is one, and
+  `change_output()` and `on_default_source_port_notify()` emit the active device only when there is one (the debug
+  line of `on_default_source_port_notify()`, which read the description of a NULL device, is removed), and
   `change_output()` looks up the old default sink only when there is one.
 - 3d86c16: changelog, the author's entry kept under `[ Aleksandr Gusarov ]`, ours added under
   `[ Ubuntu Unity Life Support ]`.
@@ -69,7 +71,8 @@ The author's GTest harness (`panels/sound/test-port-switch/test-port-switch.c` o
 [`harness/dc-tests.c`](harness/dc-tests.c) is that file with the Design Challenger's cases added (X1, X1b, X2, X3, X3b,
 X4, X4b, X5, X6); [`harness/run.sh`](harness/run.sh) builds both against a source tree and runs them with fatal
 CRITICALs. Built on target-desktop (gcc 15.2, GLib 2.88, libpulse 17.0); libpulse-dev and pkg-config were installed for
-the runs and purged afterwards. Records: [`runs/`](runs/) (run 3 is the final one).
+the runs and purged afterwards. Records: [`runs/`](runs/) (run 3 is the final one; its tree "fu" is the PR tree with the follow-up hunks, byte-identical
+to 06687df, run before that commit was made).
 
 | Tree | Author's 7 cases | X1 | X1b | X2 | X3 | X3b | X4 | X4b | X5 | X6 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -85,10 +88,11 @@ sink, then an HDMI profile switch with a new sink index) pass on every tree.
 - X2: a Bluetooth card without ports whose sink gets ports later has no device ("Failed to match stream"); needs
   upstream 10a3c0a. No abort; on ef8324f the same sequence fails on a CRITICAL.
 - X4b: a Bluetooth sink with two ports where the active one is not the last: no active device is highlighted. Passes on
-  ef8324f, so a regression against our base from 8bf60ee/d2442f4 (upstream behaves the same). Bluetooth sinks of
+  ef8324f, so a regression against our base, only for two-port Bluetooth sinks, from 8bf60ee/d2442f4 (upstream behaves
+  the same). Bluetooth sinks of
   PulseAudio 17 and PipeWire have one port per direction (from their sources; not measured, no Bluetooth on target).
   No crash, no CRITICAL with 06687df.
-- The bundled libgvc is 13 years behind upstream; a full re-sync is a separate backlog item.
+- The bundled libgvc is 13 years behind upstream; a full re-sync is UNITY-20261212-013, which also covers X2 and X4b.
 
 ## Packaging
 
@@ -103,7 +107,9 @@ sink, then an HDMI profile switch with a new sink index) pass on every tree.
 package version may not have a revision". Lintian: one error, `malformed-debian-changelog-version ... (for native)`,
 and `odd-historical-debian-changelog-version` for +unity2; both come from a native source with a Debian revision, which
 is how Ubuntu ships this package. The other warnings (long file names, gnome-common, appdata location, soname) are not
-from this change.
+from this change. Ubuntu's own 0ubuntu13 source gives the same error and `odd-historical-debian-changelog-version`
+with the same lintian 2.129.0ubuntu2.1 (`build/lintian-ubuntu-0ubuntu13-source.txt`). dpkg-source also warns that there
+is no `XSBC-Original-Maintainer` field, as for Ubuntu's `.dsc`.
 
 ## Sound panel under PulseAudio (target-desktop, built debs)
 
@@ -115,16 +121,21 @@ back to 300 afterwards); the first attempt ran while the session had locked itse
 
 | Run | +unity2 (live) | +unity3 (this build) |
 |---|---|---|
-| all profiles, `G_DEBUG=fatal-criticals` | abort at the first card profile switch: CRITICAL `gvc_mixer_card_get_index: assertion 'GVC_IS_MIXER_CARD (card)'` | SIGSEGV when the profile drops the input (below) |
-| all profiles, no G_DEBUG | 6 of those CRITICALs, then SIGSEGV when the profile drops the input | SIGSEGV at the same step, no CRITICAL before it |
-| profiles that keep the input, then PulseAudio restart | survives; 16 of those CRITICALs, 1 `g_object_set_data` CRITICAL | survives; 1 `g_object_set_data` CRITICAL |
+| all profiles, `G_DEBUG=fatal-criticals` (`pa-panel-unity*-fatal.txt`) | abort (SIGABRT) at the third card profile switch (to `output:analog-stereo+input:analog-stereo`): CRITICAL `gvc_mixer_card_get_index: assertion 'GVC_IS_MIXER_CARD (card)'` | no CRITICAL; SIGSEGV at the fourth switch (to `output:analog-surround-21`), below |
+| all profiles, no G_DEBUG (`pa-panel-unity*-nofatal.txt`) | 6 of those CRITICALs, then SIGSEGV at the switch to `output:analog-surround-21` | SIGSEGV at the same step, no CRITICAL before it |
+| profiles that keep the input, then PulseAudio restart (`pa-panel-unity*-duplex.txt`) | survives; 16 of those CRITICALs, 1 `g_object_set_data` CRITICAL | survives; 1 `g_object_set_data` CRITICAL |
 
-Records: `pulseaudio/pa-panel-*.txt`. Ports, volume, null and remap sinks and the default-sink moves gave no message on
-either version.
+Records: `pulseaudio/pa-panel-*.txt`, each with its `G_DEBUG` line, all from the published script. The panel log of a run
+is summed over the whole run (`uniq -c`), so messages are not tied to steps; the three messages logged at the panel's
+start ("Unable to find stream for bar", "couldn't find a stream from the supposed active input/output") appear in every
+run on both versions. The panel survived the port, volume, null-sink, remap-sink and default-sink steps on both
+versions.
 
-The SIGSEGV is not from this change: +unity2 crashes at the same step. Stack (`pulseaudio/segv-stacks.txt`, symbols
-from this build's dbgsym): `stop_monitor_stream_for_source()` (`panels/sound/gvc-mixer-dialog.c:415`) from
+The SIGSEGV is not from this change: +unity2 crashes at the same step, the second switch to a profile without input (the
+first, to `output:analog-stereo`, did not crash), with the same `g_object_set_data` <- libsound <- signal frames
+(`pulseaudio/segv-stacks.txt`: blocks 1-2 are +unity2 and +unity3 without symbols; the last block is the +unity3 core
+with this build's dbgsym). Symbolized: `stop_monitor_stream_for_source()` (`panels/sound/gvc-mixer-dialog.c:415`) from
 `active_input_update()` (`:802`), reached from `update_server()` / `_set_default_source()`. The dialog keeps the input
 stream on the level bar with `g_object_set_data()` without a reference; when a profile without input removes the
-source, it later calls `g_object_set_data()` on the freed stream. Separate candidate (`gvc-mixer-dialog.c`, not touched
-by this task).
+source, it later calls `g_object_set_data()` on the freed stream. Separate task UNITY-20261212-014
+(`gvc-mixer-dialog.c`, not touched by this task).
