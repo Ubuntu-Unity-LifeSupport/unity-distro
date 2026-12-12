@@ -108,7 +108,7 @@ target2 was restored to Clean-2 afterwards and checked from inside (logs/18).
 
 Known gap for +unity10: **the Unity half**. UNITY-20261201-007 stays open until unity +unity17.
 
-## unity +unity17 (the Unity half; package branch b/UNITY-20261201-007, f4a51334)
+## unity +unity17 (the Unity half; package branch b/UNITY-20261201-007, e23e3905)
 
 On A's published +unity16 (62adc60a): the code 67800ecf, its tests 8395147b, the changelog 64b04a1d, and f4a51334, which
 changes one line of one test (see below). It implements the Unity points of DESIGN.md.
@@ -163,10 +163,10 @@ OWN_INHIBITED pending, and a stale OWN_INHIBITED dropped silently. It also found
 caller other than the session manager can replace an external request without the session manager being told Canceled.
 Both are being addressed; the package head will change.
 
-### Proposed change after the Verifier (not committed, the fix itself not yet run)
+### The change after the first Verifier (33b62677, e2ad25ef, e23e3905)
 
-Approved by the Design Challenger in its one-condition form (dc-round4.md); C agreed to the form below. It is a patch on
-f4a51334, not yet on the package branch.
+Approved by the Design Challenger in its one-condition form (dc-round4.md); C agreed to the form below. Committed on
+2026-12-12 after the test runs: 33b62677 (code), e2ad25ef (tests), e23e3905 (changelog).
 - **Code:** a pending external or inhibited request is dropped silently only if the session manager is the caller. For
   any other caller Unity sends Canceled, as +unity16 does.
 - **Tests, five:** CloseHidesOwnInhibitedDialog and StaleOwnInhibitedPendingIsDroppedSilently (round-3 condition 5),
@@ -190,14 +190,40 @@ InteractiveMode cases, 64 tests):
 | tree | result |
 |---|---|
 | f4a51334 + the five tests | 62 passed, 2 failed (unit-tests/f4a51334-newtests.txt) |
-| f4a51334 + the fix + the five tests | **not run**: stopped while compiling, pause |
-| 62adc60a + all new tests | **not run** |
+| e23e3905 (the fix + the five tests) | **64 passed** (unit-tests/final-e23e3905.txt) |
+| 62adc60a + all new tests | 56 passed, 8 failed (unit-tests/final-62adc60a.txt) |
+
+The last two runs used the pinned 20261210T000000Z snapshot instead of archive.ubuntu.com (`unit-tests/run-utest5.sh`):
+by the builder's clock at the time, the archive's InRelease was not valid yet (see "Builder clock" below).
+
+On 62adc60a, the five failures of the earlier run fail again, and three of the new tests fail because they test
+behaviour +unity16 does not have: CloseHidesOwnInhibitedDialog (Close keeps the pending request, and the next Open
+confirms it), StaleOwnInhibitedPendingIsDroppedSilently (Canceled is sent) and CloseWithNothingPendingRequestsNoCancel
+(every Close requests a cancel). The two replaced-by-another-caller tests pass there: +unity16 sends Canceled, which is
+exactly what f4a51334 had lost.
+
+**Verifier at e23e3905: PASS** (verifier-e23e3905.md).
 
 The two failures on f4a51334 are the expected ones: ExternalPendingReplacedByOtherCallerIsCanceled (no Canceled) and
 ExternalPendingReplacedByOtherCallerIsCanceledFirstWhenNotInteractive ("ConfirmedReboot Closed" instead of
 "Canceled ConfirmedReboot Closed").
 
-## State on 2026-12-10 (paused)
+## Builder clock (2026-12-12)
+
+The builder was resumed from a saved state and its clock stayed about 30.5 h behind; chrony rejected the new samples
+and never stepped. C restarted chrony, which stepped the clock at 2026-12-12 01:20:09Z by +109672 s (chrony-step.txt).
+- The cinnamon-session +unity10 build started before the step: its log shows "Build needed 30:33:59" and a start time of
+  2026-12-10 18:49Z, which was really about 2026-12-12 01:17Z.
+- Times written between the resume and the step that read 2026-12-10 18:4x-18:5x mean 2026-12-12 01:1x-01:20Z.
+- The chroot stamp 20261210T000000Z is real.
+
+## Release builds (chroot 20261210T000000Z)
+
+- cinnamon-session 6.4.2-1+unity10 from fad7453 (build-csm10/): successful, lintian pass. The two debs are byte-identical
+  to the 2026-12-02 build: cinnamon-session 9d6f8562…, cinnamon-session-common caada767….
+- unity +unity17 from e23e3905 (build-unity17/): running.
+
+## Earlier state, 2026-12-10 (paused; superseded)
 
 - Both packages must be rebuilt: the gate refuses builds older than 7 days. build-csm10/ and build-unity17/ are the
   superseded 2026-12-02 builds (chroot 20261129T135236Z; unity from 64b04a1d), not published.
