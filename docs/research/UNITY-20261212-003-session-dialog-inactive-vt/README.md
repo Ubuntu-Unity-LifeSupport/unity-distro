@@ -153,3 +153,6 @@ retry code itself is covered by the target runs, not by them.
 | version safety | gate/version-safety.json: SAFE |
 | peer notice | gate/peer-ack.txt: ACK |
 | known gaps | UNITY-20261212-006, -007 (not touched), the related UNITY-20261212-015 |
+| published | 2026-12-12T14:52:46Z by publish_aptly.py --gate; the signer stopped at the console and May approved proposal f3df8dd22570b5e1; publish record ~/coordinator/publish-records/UNITY-20261212-003.json (post-publish check PASS) |
+| live check | gate/target-verification.txt: target2 from Clean-2, full-upgrade from the live repository, installed = candidate, downloaded debs = the gated sha256, dpkg -V clean; away run on the live package (logs/21): regrab after the unlock, Escape closes the dialog |
+| unity/resolute | fast-forwarded e23e3905 -> cc3e71e9 (ls-remote 2026-12-12T15:19:49Z) |
