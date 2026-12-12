@@ -5,9 +5,8 @@ task: UNITY-20261017-007
 title: unity-gtk4-menu gives no stand-ins to actions of groups inserted with gtk_widget_insert_action_group
 package: unity-gtk4-menu (0.14 live; 0.15 at the gate under UNITY-20261017-009)
 target_series: resolute
-status: claimed by B; existing-component/existing-fix check 2026-12-12 (existing-component-2026-12-12.md): NOT_FIXED in
-  GTK up to 4.25.1; the measured code exists only in upstream GTK-NoCSD main (opt-in) and our nocsd-gaps split; next a
-  0.15 survey of the applications whose primary menus name inserted groups, then a design
+status: DEFERRED (C, 2026-12-12) on the survey below: 4 greyed-out items in 3 applications do not justify a third
+  interposed GTK symbol in every process
 ```
 
 ## Facts so far (agent B, 2026-10-17, from UNITY-20261013-028)
@@ -63,4 +62,17 @@ library stayed off. The names logged "has a prefix the global menu cannot reach"
 
 So 4 greyed-out items in 3 applications are what the change would fix today. The price is one more GTK symbol
 (`gtk_widget_insert_action_group`) interposed in every process and about 300 lines ported from `nocsd-gaps/split`.
-This goes to C as a scope decision before a design is written.
+This went to C as a scope decision before a design was written.
+
+## Decision: DEFERRED (C, 2026-12-12)
+
+- **The measurement:** 4 greyed-out items in 3 applications (gnome-sudoku, gnome-2048, deja-dup) on the live stack.
+- **The cost:** one more GTK symbol, `gtk_widget_insert_action_group`, interposed in every process, plus about 300
+  lines ported from `research/nocsd-gaps/split` (`insert-hook.c`, `groups.c`) and their tests.
+- **Reopen when:** a user reports such an item, or an application turns up whose main actions sit in an inserted
+  group.
+- **No DECISIONS record.** Nothing is built, so none is written now. The 2026-09-26 assumption (the code belongs in
+  gtk-nocsd) stays as it is until someone takes this up again; the facts against it are in
+  existing-component-2026-12-12.md.
+- **A separate question.** dconf-editor, seahorse and gnome-taquin exported no menu at all in 12 s. That goes to a
+  backlog task through C, not into this one.
