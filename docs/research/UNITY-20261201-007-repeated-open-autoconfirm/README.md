@@ -221,7 +221,63 @@ and never stepped. C restarted chrony, which stepped the clock at 2026-12-12 01:
 
 - cinnamon-session 6.4.2-1+unity10 from fad7453 (build-csm10/): successful, lintian pass. The two debs are byte-identical
   to the 2026-12-02 build: cinnamon-session 9d6f8562…, cinnamon-session-common caada767….
-- unity +unity17 from e23e3905 (build-unity17/): running.
+- unity 7.7.1+26.04.20260306-0ubuntu3+unity17 from e23e3905 (build-unity17/): successful. Lintian "fail" with the same
+  tags as the published +unity16 build (UNITY-20261129-003), apart from the version strings: the native version format,
+  xorg as a dependency, and the uwidgets extension module. None comes from this change. The manifest lists our published
+  libnux +unity3 as build dependencies.
+
+## Combined target2 run (2026-12-12, the rebuilt debs)
+
+Setup (logs/20-22):
+- Clean-2 plus the live archive at 2026-12-12 02:26Z, which included unity-settings-daemon +unity18 (published
+  01:50:31Z).
+- Then `dpkg -i` of the rebuilt cinnamon-session +unity10 and unity +unity17. Hashes match build-csm10/ and
+  build-unity17/; dpkg -V is clean; logout-prompt is true.
+- After a cold cycle, compiz and the session manager run the new files. compiz's "(deleted)" mappings are xshmfence
+  memfds, gvfs metadata and a SysV segment, not libraries.
+- Each test ran in its own cold boot, with the session manager at least 60 s old. Keys were sent with the vbox tool.
+  logs/38-39 are the T2 repeat and its control.
+
+| test | log | result |
+|---|---|---|
+| T1, the -007 foreground reproduction: Logout(1), app inhibitor, a client 5 s late, no key | 23 | **pass**: alive 30 s after the late answer, Unity's dialog waiting; one Enter logs out |
+| T2, switched away, Logout(1) with an app inhibitor, return after 40 s | 24, 38 | **first half pass**: the dialog is up on return and the session waits (+unity9/+unity15: logout with no click). **Second half fails**: the dialog takes no input after the return (below) |
+| T3, the indicator's Log Out with an app inhibitor | 29 | **pass**: the first Enter shows a second dialog that lists the inhibitor; the second Enter logs out |
+| T4 / -006 / (c): an own logout held by an XSMP client's interaction, then the client cancels | 25 | **pass**: dbus-monitor shows the session manager's Close and Unity's Closed; the dialog is hidden; IsSessionRunning true |
+| T4 / T6: then an external Logout(0), no inhibitor | 26 | **pass**: the dialog stays 15 s with no key (no auto-confirm of the forgotten request); one Enter logs out |
+| T7: foreground Logout(1) with an app inhibitor | 28 | **pass**: 20 s with no key; one Enter logs out, no loop |
+| T8: Unity.Session.Logout, app inhibitor, a client 5 s late, no key | 30 | **pass**: alive 30 s, the dialog lists the inhibitor; one Enter logs out |
+| T9: Logout(0) with only a client 20 s late | 31 | **pass**: the dialog keeps waiting after the answer; one Enter logs out |
+| T10: the indicator's power-off, a client 3 s late | 34 | **pass**: one Enter on Shut Down powers off in about 8 s, no second dialog. The first try used the wrong key (below) |
+| T11: RequestReboot, app inhibitor, a client 8 s late; Restart | 32 | **pass**: the dialog comes back with the inhibitor; the late answer only refreshes it, no reboot; Escape, the session runs again |
+| T12: external org.gnome.SessionManager.Shutdown, app inhibitor, a client 5 s late | 35 | **pass**: no poweroff in 30 s with no key; Shut Down + Enter powers off in about 8 s |
+| T5: foreground Logout(1), no inhibitor (a1) | 27 | **pass**: ends in 0.3 s |
+| T5: non-interactive mode | 33 | **pass**: an external Logout(0) without inhibitors ends in 0.3 s with no dialog. The indicator's own logout shows the dialog anyway, see below |
+| T5: UNITY-20261129-001 P1 and P7 | 36, 37 | **pass**: P1 ends in 31 s (+unity9 about 31 s); P7's latch holds through IgnoreInhibitors, Cancel and Restart |
+
+Corrections to the design's test steps, found on target:
+- **Keys in the dialogs.** SHUTDOWN mode (T10) opens with Shut Down focused, and Right wraps to Restart. In FULL mode
+  (T12) Right focuses Lock, the first button. DESIGN R3-1's "Right, Enter" is wrong in both modes.
+  - T10's first try sent Right, Enter: the guest restarted from inside, which our target rules forbid. The boot journal
+    shows reboot.target. The guest came back healthy, and T10 was repeated after a cold cycle with Enter only.
+  - T12 was checked by screenshot before Enter.
+- **The indicator in non-interactive mode** still calls com.canonical.Unity.Session.RequestLogout (indicator-session
+  `logout_now_unity`). Unity's RequestLogout always shows the dialog (SessionDBusManager.cpp:128-131); the setting is
+  only read in the Open handler. This is unchanged by this task, so t5n tested the wrong path. The non-interactive
+  property was tested with an external Logout(0) instead.
+
+**Pre-existing defect found (T2, second half).** When Unity's end-session dialog is opened while the session's VT is
+inactive, it takes no input after the return:
+- Keys reach the X server on the session's VT, but keyboard focus stays on the desktop window. A mouse click on
+  Log Out does nothing, and nothing goes out on the bus. compiz is alive (logs/38).
+- The same happens when the dialog is opened by Unity's own com.canonical.Unity.Session.RequestLogout while switched
+  away, without any session-manager request (logs/39). Neither path goes through the code this task changes.
+- A fresh request from the indicator does not bring the keyboard back.
+- Before this task the case was not reachable: the session logged out on return with no click, which is the -007
+  defect.
+- Not tested on +unity16 itself.
+
+target2 was off after the run and not yet restored.
 
 ## Earlier state, 2026-12-10 (paused; superseded)
 

@@ -1,0 +1,25 @@
+  (session manager age 64 s)
+== t8 at 2026-12-12T02:59:35Z, boot 2026-12-12 04:57:19; 6.4.2-1+unity10; session manager 2152; session 4
+  gdbus: ()
+  [138.51 s] Unity.Session.Logout
+  (no key; then 't8b')
+== t8b at 2026-12-12T02:59:38Z, boot 2026-12-12 04:57:19; 6.4.2-1+unity10; session manager 2152; session 4
+  [143.97 s] +5 s: alive
+  [149.00 s] +10 s: alive
+  [154.02 s] +15 s: alive
+  [159.20 s] +20 s: alive
+  [164.24 s] +25 s: alive
+  [169.26 s] +30 s: alive
+  [   70.088011] target2 systemd[1158]: Started unity-session.service - Unity Session Manager.
+  [   81.070114] target2 systemd[1158]: Reached target unity-session.target - User systemd services for the Unity graphical session.
+  (builder: screenshot; then Enter on Log Out: logs out)
+  slow:     0.00 s  connected, client id 10ce5f8c6f6da35eae179704437539454900000021520053
+  slow:     0.00 s  SaveYourself (save_type 1, shutdown 0, interact_style 0, fast 0)
+  slow:     0.00 s  SaveYourselfDone(True)
+  slow:     0.00 s  SaveComplete
+  slow:     2.99 s  SaveYourself (save_type 0, shutdown 1, interact_style 2, fast 0)
+  slow:     8.10 s  InteractRequest(SmDialogNormal)
+  slow:     8.10 s  Interact granted; InteractDone(cancel=False), SaveYourselfDone(True)
+  slow:     8.10 s  SaveComplete
+  slow:    10.27 s  SmcCloseConnection
+  after one Enter: session manager gone (polled 0 s)

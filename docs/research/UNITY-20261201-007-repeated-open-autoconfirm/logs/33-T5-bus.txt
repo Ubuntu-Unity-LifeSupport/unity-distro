@@ -1,0 +1,7 @@
+true
+()
+method call sender=:1.105 -> destination=com.canonical.indicator.session path=/com/canonical/indicator/session; interface=org.gtk.Actions; member=Activate
+method call sender=:1.19 -> destination=:1.79 path=/com/canonical/Unity/Session; interface=com.canonical.Unity.Session; member=RequestLogout
+method call sender=:1.79 -> destination=org.gnome.SessionManager path=/org/gnome/SessionManager; interface=org.gnome.SessionManager; member=IsInhibited
+signal sender=:1.79 -> destination=(null destination) path=/com/canonical/Unity/Session; interface=com.canonical.Unity.Session; member=LogoutRequested
+2190
