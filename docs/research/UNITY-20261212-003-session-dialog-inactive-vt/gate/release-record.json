@@ -1,0 +1,32 @@
+{
+ "task_id": "UNITY-20261212-003",
+ "package": "unity",
+ "target_series": "resolute",
+ "candidate_version": "7.7.1+26.04.20260306-0ubuntu3+unity18",
+ "source_commit": "cc3e71e9d02f8c104fc392ac5b75b53b1a0969b6",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/b/UNITY-20261212-003",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261212-003-session-dialog-inactive-vt/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "source, session unit tests (104 passed) and target2 runs of the gated build (verifier-cc3e71e9.md), REVIEWED; known gaps UNITY-20261212-006, -007 (GnomeSessionManager request handling, not touched) and the related UNITY-20261212-015",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261212-003-session-dialog-inactive-vt/gate/target-test.txt",
+  "debs": {
+   "unity_7.7.1+26.04.20260306-0ubuntu3+unity18_amd64.deb": "166ec5d0a58d19e8e2759786ec2235f4a0de7ff90f9865d6f969c3e5265a52b9",
+   "libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity18_amd64.deb": "eae5ffa31ac773ae78dd33b6766b42c6f93aee50fe79d4eba84750e6ebcbaedf",
+   "unity-services_7.7.1+26.04.20260306-0ubuntu3+unity18_amd64.deb": "5747f1aae99a559b136160ec086dbebd0e1515accc85f9ad0bd430ce30b1e125",
+   "unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity18_all.deb": "e793c32d00bd9e2da2bcb11b34c0a43104c40fb9adbc9ac1f1b3cb6d8111c136",
+   "unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity18_all.deb": "4e20f0301c8969261a4de4f6e2457b3c4464eff0a63e4afc185b4a3028fd370a"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261212-003-session-dialog-inactive-vt/README.md",
+  "verification_record": "docs/research/UNITY-20261212-003-session-dialog-inactive-vt/verifier-cc3e71e9.md"
+ }
+}

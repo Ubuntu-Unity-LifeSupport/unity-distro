@@ -121,13 +121,35 @@ EXIT=0.
 
 | Run | Log | Result |
 |-----|-----|--------|
-| away (activate, then unlock-session) | logs/10 | First try refused (1/1). 0 attempts while locked. Light-locker ungrabs at 12:34:56.2359Z; 7 ms later the LockedHint change kicks the retry (stack: DBusProxy OnPropertyChanged, then GrabInput) and both grabs succeed (0/0). X focus moves to the dialog. Escape closes it; grabtest 0/0 afterwards. |
-| hold (grabtest holds both grabs for 30 s, dialog in the foreground) | logs/11 | First try refused. The retries come at intervals of 0.33, 0.21, 0.41, 0.84 and 1.62 s, then every 2.0 s at the cap: 17 refused retries between 12:38:13.44Z and 12:38:40.76Z. The first 100 ms interval came late; why was not measured. After the release, compiz screen_ungrabbed (UnityScreen::handleEvent) kicks the regrab 0.2 s later. Escape closes the dialog. |
+| away (activate, then unlock-session) | logs/10 | First try refused (1/1). 0 attempts while locked. Light-locker ungrabs at 12:34:56.2359Z; 7 ms later a logind property change kicks the retry (stack: DBusProxy OnPropertyChanged, then GrabInput; by timing LockedHint, since Active became yes 1.5 s earlier) and both grabs succeed (0/0). X focus moves to the dialog. Escape closes it; grabtest 0/0 afterwards. |
+| hold (grabtest holds both grabs for 30 s, dialog in the foreground) | logs/11 | First try refused. The retries come at intervals of 0.33, 0.21, 0.41, 0.84 and 1.62 s, then every 2.0 s at the cap: 17 refused retries between 12:38:13.44Z and 12:38:40.76Z. The first 100 ms interval came late; why was not measured. After the release, compiz screen_ungrabbed (UnityScreen::handleEvent) kicks the regrab at 12:38:40.97Z; the release itself is not traced (python-xlib does not use libX11), so it lies between the refused tick at 40.76 and 40.97. Escape closes the dialog. |
 | fg | logs/12 | One XGrabPointer/XGrabKeyboard pair, 0/0, no retry: the same X calls as +unity17 (logs/03). Escape closes. The GrabPointerRemove/GrabKeyboardRemove pairs after Show also appear on +unity17 fg (logs/03). |
-| lockfg (dialog in the foreground, then lock-session and unlock-session) | logs/13 | Unity holds the grabs from the first try. light-locker's XIGrabDevice gets AlreadyGrabbed every second and the session does not lock (LockedHint stays no). Unity makes no further grab call. This is the existing behaviour of a dialog that holds the grab, as +unity17 holds the same grabs (logs/03); the patch adds nothing in this path. Escape still closes the dialog. |
+| lockfg (dialog in the foreground, then lock-session and unlock-session) | logs/13 | Unity holds the grabs from the first try and makes no further grab call while it holds them; the patch adds nothing in this path (+unity17 holds the same grabs, logs/03). Escape still closes the dialog. |
 | awayenter (away, then Enter) | logs/14 | After the regrab (12:43:38.18Z), Enter activates Log Out and the session ends (session 3 gone). |
 | awaygreeter (real greeter login) | logs/15 | light-locker ungrabs before Show; the first try succeeds. Escape closes the dialog. |
-| awaykeys (Ctrl+Alt+F8 at the greeter, then a greeter login) | logs/16 | First try refused while the locked VT is shown. 0 attempts while locked, back at the greeter. After the login, light-locker ungrabs at 12:48:54.7288Z and the retry gets 0/0 at 12:48:55.2198Z. The dialog has focus and Escape closes it. |
+| awaykeys (Ctrl+Alt+F8 at the greeter, then a greeter login) | logs/16 | First try refused while the locked VT is shown (screenshots and keystroke times: logs/16-side-observations.txt). 0 attempts while locked, back at the greeter. After the login, light-locker ungrabs at 12:48:54.7288Z and the retry gets 0/0 at 12:48:55.2198Z. The dialog has focus and Escape closes it. |
 
 The test password of target2 was set to a known value (`chpasswd`) for logs/15-16; target2 is restored to Clean-2
 afterwards.
+
+## Verification
+
+Verifier (independent subagent, REVIEWED, 2026-12-12): PASS (verifier-cc3e71e9.md).
+
+Session unit tests (unit-tests/u18.txt, test-only build of cc3e71e9): test-session-controller 20 passed, test-session-view
+20 passed, test-gnome-session-manager 64 passed; 0 failed, 0 skipped; every binary exit 0. They run non-embedded, so the
+retry code itself is covered by the target runs, not by them.
+
+## Publication (2026-12-12)
+
+| | unity 7.7.1+26.04.20260306-0ubuntu3+unity18 |
+|---|---|
+| task | UNITY-20261212-003 |
+| source | cc3e71e9 (b/UNITY-20261212-003) |
+| build | build-unity18/ (the tested build) |
+| db backup | ~/backups/UNITY-20261212-003-20261212T125525Z (list sha256 4c66d49cac85f07a1e8bc21d08b4711740e8e5feded7ceb1370dec1118c92e57) |
+| snapshot | unity-resolute-20261212-003 (diff against the live 20261212-014: the eleven +unity18 records, gate/snapshot-diff.txt) |
+| pool check | gate/pool-check.txt: PASS |
+| version safety | gate/version-safety.json: SAFE |
+| peer notice | gate/peer-ack.txt: ACK |
+| known gaps | UNITY-20261212-006, -007 (not touched), the related UNITY-20261212-015 |
