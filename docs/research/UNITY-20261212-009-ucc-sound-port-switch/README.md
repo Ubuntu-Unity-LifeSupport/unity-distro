@@ -156,3 +156,9 @@ redone with the published script and the card corrected, round 2 **PASS**, REVIE
   this build added (`snapshot-diff.txt`).
 - Version safety: SAFE (`version-safety.json`).
 - Peer notice: B's ACK (`peer-ack.txt`).
+
+## Published
+
+unity-control-center +unity3 published 2026-12-12 10:05:53Z (snapshot `unity-resolute-20261212-009`), after one stop at
+the signer console for the two new dbgsym package names. Served debs equal the build; upgrade from the live repository
+on target and the Sound panel run as before the publication (`gate/target-verification.txt`).
