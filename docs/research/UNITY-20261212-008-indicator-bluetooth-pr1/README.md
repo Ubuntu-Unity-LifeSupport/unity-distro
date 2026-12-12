@@ -10,7 +10,7 @@ title: indicator-bluetooth - review and publish external PR #1 (ignore BlueZ adv
   paired/trusted/connected devices)
 package: indicator-bluetooth 0.0.6+17.10.20170605-0ubuntu7+unity1 (live)
 target_series: resolute
-status: review started; reproduction, existing-fix check and Design Challenger pending
+status: reproduced with a mock BlueZ (logs/02-04); existing fix NOT_FIXED (upstream-sweep.md); Design Challenger APPROVE (dc-round1.md); +unity2 built and tested (logs/05-09); Verifier pending
 ```
 
 ## The pull request
@@ -59,3 +59,83 @@ The contributor's claims, not yet checked by us:
    update; Verifier; gate; publication.
 
 Replies to the contributor go through May; findings for him are collected under "Facts for the contributor".
+
+## Results (2026-12-12, target2)
+
+Setup (logs/01): Clean-2 plus the live archive (cinnamon-session +unity11, unity +unity17, the published
+indicator-bluetooth +unity1) and python3-dbusmock 0.38.1. Each version ran in its own cold boot, with the session
+manager 63-64 s old. A mock BlueZ (`bt.sh mock`) owned org.bluez with adapter hci0, 60 unpaired scan devices, and three
+listed devices: paired, trusted-only and connected-only (`bt.sh devices 60`).
+
+**Reproduction on the published +unity1** (logs/02-04):
+- The menu lists all 60 scan devices next to the three real ones (LP #1557331 reproduced). There are 72 exported
+  actions and 131 system-bus match rules.
+- `bt.sh churn` ran 120 s of scan churn (`churn.py`): RSSI alone, RSSI with ManufacturerData, Name and Alias set to
+  their current value, and invalidated-only RSSI. It made 3600 Device1 PropertiesChanged, as counted on the system bus,
+  and added and removed a device every 5 s.
+
+| | +unity1 (published) | +unity2 (this build) |
+|---|---|---|
+| PropertiesChanged sent by the mock | 3600 | 3450 |
+| InterfacesAdded / InterfacesRemoved | 23 / 22 | 21 / 20 |
+| org.gtk.Menus.Changed from the indicator | **63 466** | **0** |
+| org.gtk.Actions.Changed from the indicator | 23 | **0** |
+| exported actions, before → after | 72 → 95 | 12 → 12 |
+| system-bus match rules, before → after | 131 → 177 | 131 → 133 |
+| indicator-bluetooth-service RSS | 9 660 → 12 452 kB | 8 880 → 8 904 kB |
+| unity-panel-service RSS | 42 568 → 44 928 kB | 41 480 → 41 480 kB |
+
+- **On +unity1:**
+  - every PropertiesChanged rebuilt the menu: about 18 Menus.Changed per update, and 64-66 per single property change
+    in logs/04;
+  - every scan device that appeared left an exported action, and its proxy's two match rules stayed after it was
+    removed.
+- **On +unity2:**
+  - nothing reached the session bus;
+  - the actions stayed at 12;
+  - the match rules rose by 2, one device's worth (21 added, 20 removed).
+- **Not reproduced:** the contributor's gigabyte growth of unity-panel-service. Here it grew 2.4 MB in 120 s on +unity1.
+  The signal flood and the leaks do reproduce. Real BLE scans differ from the mock (dc-round1.md finding 11), and the
+  panel's growth may need the menu to be open.
+
+**Listed devices on +unity2** (`bt.sh listed`, logs/09; the +unity1 baseline is logs/04, logs/08 the same run with a
+menu reader that missed submenus):
+
+| step | +unity2 |
+|---|---|
+| 1 Alias rename of the paired device | the new label, 4 Changed |
+| 2 RSSI on the paired device | 0 Changed |
+| 3 Alias set to its current value | 0 Changed |
+| 4 PairDevice of a scan device | it appears, with "Send files..." (OPP) |
+| 5 UUIDs of the trusted speaker gain OPP | its "Send files..." appears |
+| 6a/6b the connected-only mouse disconnects / connects | it disappears / reappears; root icon bluetooth-paired → bluetooth-active → bluetooth-paired |
+| 7 RemoveDevice of the connected mouse | the root icon leaves bluetooth-paired (+unity1 stayed on bluetooth-paired: DC finding 6) |
+| 8a/8b mock stopped / restarted with 4 scan devices and the paired headset | the menu empties, then lists only the paired headset (+unity1 listed the scan devices again) |
+
+**User-visible changes** (accepted by C on 2026-12-12 with the Design Challenger's reasoning):
+- **Unpaired scan results are no longer listed.** Their Connection switch and "Send files..." are gone from the menu.
+  The indicator has no pairing agent, and GNOME and KDE behave the same way.
+- **Small regression:** a device that is connected but neither paired nor trusted (some BLE sensors, HID connected
+  without bonding) disappears from the menu when it disconnects, so it cannot be reconnected from the indicator. BlueZ
+  removes such temporary devices after 30 s anyway, and GNOME hides them entirely.
+
+**Build note.** Ubuntu's 0ubuntu7 is source format 1.0 non-native: orig.tar.gz plus diff.gz. Built from the git tree
+alone, the source came out native, and lintian flagged the version for a native package. The build used here has
+Ubuntu's orig tarball, verified against Ubuntu's .dsc sha256 (d67cf068...), placed beside the source tree. The first,
+native build was discarded and not tested.
+
+Residual items, on the board:
+- UNITY-20261212-010: per-device actions are never removed and ids are not reused (pair/unpair cycles, BlueZ restarts).
+- UNITY-20261212-011: the Connection switch stays on after a failed connect_(); connect_() is synchronous.
+
+## Facts for the contributor (for May; not posted)
+
+- The PR was taken as is: commits e36f07b and 89585ed, with his authorship. Our follow-up commit 0349094 changes only
+  debian/changelog: a "[ Aleksandr Gusarov ]" credit, the listing change as its own bullet with (LP: #1557331), and our
+  uploader trailer in UTC.
+- Our review found no defect in the code. Change 3 also stops an action leak: every scan device used to leave an
+  exported action.
+- With a mock BlueZ we measured 63 466 org.gtk.Menus.Changed from 3 600 PropertiesChanged in 120 s before the change,
+  and 0 after. We did not reproduce the gigabyte growth of unity-panel-service in our VM.
+- Two older issues found on the way are on our board: per-device actions never removed, and a stale Connection switch
+  after a failed connect.

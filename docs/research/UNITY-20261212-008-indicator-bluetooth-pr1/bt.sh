@@ -29,7 +29,7 @@ sysmock() { sudo gdbus call --system -d org.bluez -o "$1" -m "$2" "${@:3}"; }
 uname_for_pid() {   # $1 session|system, $2 pid: the unique bus name of that process
   local n
   for n in $(gdbus call --$1 -d org.freedesktop.DBus -o /org/freedesktop/DBus -m org.freedesktop.DBus.ListNames | grep -oE "':1\.[0-9]+'" | tr -d "'"); do
-    [ "$(gdbus call --$1 -d org.freedesktop.DBus -o /org/freedesktop/DBus -m org.freedesktop.DBus.GetConnectionUnixProcessID "$n" 2>/dev/null | grep -oE '[0-9]+' | head -1)" = "$2" ] && { echo "$n"; return; }
+    [ "$(gdbus call --$1 -d org.freedesktop.DBus -o /org/freedesktop/DBus -m org.freedesktop.DBus.GetConnectionUnixProcessID "$n" 2>/dev/null | grep -oE '[0-9]+' | tail -1)" = "$2" ] && { echo "$n"; return; }
   done
 }
 counts() {
@@ -37,12 +37,12 @@ counts() {
   ip=$(pid_of indicator-bluetooth-service); sn=$(uname_for_pid session "$ip"); yn=$(uname_for_pid system "$ip")
   echo "  -- counts $1 at $(date -u +%T)Z: indicator-bluetooth-service $ip, session $sn, system $yn"
   echo "  actions exported: $(gdbus call --session -d "$sn" -o $OBJ -m org.gtk.Actions.List 2>&1 | grep -oE "'[^']+'" | wc -l)"
-  echo "  system-bus match rules: $(sudo gdbus call --system -d org.freedesktop.DBus -o /org/freedesktop/DBus -m org.freedesktop.DBus.Debug.Stats.GetConnectionStats "$yn" 2>&1 | grep -oE "'MatchRules': <uint32 [0-9]+>" | grep -oE '[0-9]+$')"
+  echo "  system-bus match rules: $(sudo gdbus call --system -d org.freedesktop.DBus -o /org/freedesktop/DBus -m org.freedesktop.DBus.Debug.Stats.GetConnectionStats "$yn" 2>&1 | grep -oE "'MatchRules': <uint32 [0-9]+>" | grep -oE '[0-9]+>' | tr -d '>')"
   rss indicator-bluetooth-service; rss unity-panel-service; avail
 }
 labels() {
   env_session; local sn; sn=$(uname_for_pid session "$(pid_of indicator-bluetooth-service)")
-  echo "  labels: $(gdbus call --session -d "$sn" -o $OBJ/desktop -m org.gtk.Menus.Start "[0,1,2,3,4,5,6,7,8,9,10,11,12]" 2>&1 | grep -oE "'label': <'[^']*'>" | sed -E "s/'label': <'([^']*)'>/\1/" | tr '\n' '|')"
+  echo "  labels: $(gdbus call --session -d "$sn" -o $OBJ/desktop -m org.gtk.Menus.Start "[$(seq -s, 0 300)]" 2>&1 | grep -oE "'label': <'[^']*'>" | sed -E "s/'label': <'([^']*)'>/\1/" | tr '\n' '|')"
   echo "  root: $(gdbus call --session -d "$sn" -o $OBJ -m org.gtk.Actions.Describe root-desktop 2>&1 | grep -oE "'icon': <[^>]*>|'title': <'[^']*'>|'accessible-desc': <'[^']*'>" | tr '\n' ' ')"
 }
 case $1 in
