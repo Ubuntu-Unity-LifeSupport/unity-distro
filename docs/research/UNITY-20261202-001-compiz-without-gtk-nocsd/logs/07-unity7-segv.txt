@@ -1,0 +1,69 @@
+== GTK_CSD source: compiz environ has GTK_CSD: GTK_CSD=0; user manager: GTK_CSD=0
+== segv u7 2026-12-12T21:35:55Z
+  [241.98 s, 21:36:06Z] from the dash: gedit 7871
+    LD_PRELOAD=/usr/$LIB/libgtk-nocsd.so.0; GTK_CSD=0(set: 1)
+    cgroup 0::/user.slice/user-1000.slice/user@1000.service/session.slice/dbus.service; maps libgtk-nocsd: 5
+  [244.06 s, 21:36:08Z] before: compiz 6351 exe /usr/bin/compiz; cmdline /usr/bin/compiz 
+    SigCgt 0000000100014003; SIGSEGV caught: 0
+    LD_PRELOAD=/usr/$LIB/libgtk-nocsd.so.0; libgtk-nocsd0 4.8-1+unity7
+    watchers: 12
+    watcher:    2539    2227 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/a11y-profile-manager-indicator
+    watcher:    2542    1958 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/libexec/ibus-ui-gtk3
+    watcher:    2620    2253 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/python3 /usr/bin/unity-indicator-appearance
+    watcher:    2733    2255 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/update-notifier
+    watcher:    2886    1971 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/libexec/ibus-extension-gtk3
+    watcher:    2906    2820 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/lib/x86_64-linux-gnu/unity/unity-panel-service
+    watcher:    2909    2238 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/nemo-desktop
+    watcher:    2930    2180 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/libexec/evolution-data-server/evolution-alarm-notify
+    watcher:    2965    2243 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/nm-applet
+    watcher:    3323    2246 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/python3 /usr/bin/onboard --not-show-in=GNOME,GNOME-Classic:GNOME --startup-delay=3.0
+    watcher:    3911    2205 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/lib/x86_64-linux-gnu/bamf/bamfdaemon
+    watcher:    7369    7327 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/unity-control-center --overview
+    journal: 2 'inactive in compiz' lines in this boot
+  [244.15 s, 21:36:08Z] kill -SEGV 6351
+    t+10:    2539    2227     184 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/a11y-profile-manager-indicator
+    t+10:    2542    1958     184 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/libexec/ibus-ui-gtk3
+    t+10:    2620    2253     183 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/python3 /usr/bin/unity-indicator-appearance
+    t+10:    2733    2255     180 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/update-notifier
+    t+10:    2886    1971     179 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/libexec/ibus-extension-gtk3
+    t+10:    2906    2820     178 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/lib/x86_64-linux-gnu/unity/unity-panel-service
+    t+10:    2909    2238     178 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/nemo-desktop
+    t+10:    2930    2180     177 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/libexec/evolution-data-server/evolution-alarm-notify
+    t+10:    2965    2243     176 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/nm-applet
+    t+10:    3323    2246     172 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/python3 /usr/bin/onboard --not-show-in=GNOME,GNOME-Classic:GNOME --startup-delay=3.0
+    t+10:    3911    2205     167 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/lib/x86_64-linux-gnu/bamf/bamfdaemon
+    t+10:    8178    1211       4 /usr/bin/compiz
+    t+10:    8946    8135       2 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/python3 /usr/share/apport/apport-gtk
+    t+11:    2539    2227     185 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/a11y-profile-manager-indicator
+    t+11:    2542    1958     185 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/libexec/ibus-ui-gtk3
+    t+11:    2620    2253     184 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/python3 /usr/bin/unity-indicator-appearance
+    t+11:    2733    2255     181 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/update-notifier
+    t+11:    2886    1971     180 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/libexec/ibus-extension-gtk3
+    t+11:    2906    2820     179 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/lib/x86_64-linux-gnu/unity/unity-panel-service
+    t+11:    2909    2238     179 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/nemo-desktop
+  [275.17 s, 21:36:39Z] after the restart: compiz 8178 exe /usr/bin/compiz; cmdline /usr/bin/compiz 
+    SigCgt 0000000100014003; SIGSEGV caught: 0
+    LD_PRELOAD=/usr/$LIB/libgtk-nocsd.so.0; libgtk-nocsd0 4.8-1+unity7
+    watchers: 12
+    watcher:    2539    2227 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/a11y-profile-manager-indicator
+    watcher:    2542    1958 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/libexec/ibus-ui-gtk3
+    watcher:    2620    2253 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/python3 /usr/bin/unity-indicator-appearance
+    watcher:    2733    2255 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/update-notifier
+    watcher:    2886    1971 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/libexec/ibus-extension-gtk3
+    watcher:    2906    2820 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/lib/x86_64-linux-gnu/unity/unity-panel-service
+    watcher:    2909    2238 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/nemo-desktop
+    watcher:    2930    2180 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/libexec/evolution-data-server/evolution-alarm-notify
+    watcher:    2965    2243 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/nm-applet
+    watcher:    3323    2246 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/python3 /usr/bin/onboard --not-show-in=GNOME,GNOME-Classic:GNOME --startup-delay=3.0
+    watcher:    3911    2205 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/lib/x86_64-linux-gnu/bamf/bamfdaemon
+    watcher:    8946    8135 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/python3 /usr/share/apport/apport-gtk
+    journal: 3 'inactive in compiz' lines in this boot
+    unity7.service: ActiveState=active NRestarts=1
+    journal: гру 12 23:35:00 target2 systemd[1211]: Started unity7.service - Unity Shell v7.
+    journal: гру 12 23:36:14 target2 systemd[1211]: unity7.service: Main process exited, code=dumped, status=11/SEGV
+    journal: гру 12 23:36:14 target2 systemd[1211]: unity7.service: Failed with result 'core-dump'.
+    journal: гру 12 23:36:14 target2 systemd[1211]: unity7.service: Scheduled restart job, restart counter is at 1.
+    journal: гру 12 23:36:14 target2 systemd[1211]: Started unity7.service - Unity Shell v7.
+  [285.87 s, 21:36:50Z] from the dash: gedit 9325
+    LD_PRELOAD=/usr/$LIB/libgtk-nocsd.so.0; GTK_CSD=0(set: 1)
+    cgroup 0::/user.slice/user-1000.slice/user@1000.service/session.slice/dbus.service; maps libgtk-nocsd: 5

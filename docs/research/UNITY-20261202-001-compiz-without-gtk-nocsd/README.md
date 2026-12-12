@@ -4,7 +4,7 @@
 task: UNITY-20261202-001
 from: UNITY-20261129-003 (K2): GTK-NoCSD's crash handler re-executes a crashed compiz in parallel with unity7.service's Restart=on-failure
 decision: May, 2026-12-12 20:33Z: "Да, согласен, для compiz не подгружать" (option 1: drop libgtk-nocsd from compiz's preload, after a VM check); refines the preload decision (b') of 2026-10-12
-status: May chose option (d) at about 20:55Z (DECISIONS 2026-12-12, main f431ebf); design round 1 in DESIGN.md, to the Design Challenger
+status: May chose option (d) at about 20:55Z (DECISIONS 2026-12-12, main f431ebf); design APPROVE with conditions (dc-round2.md); gtk-nocsd 4.8-1+unity7 built and tested on target2; Verifier next
 ```
 
 ## Existing component (2026-12-12)
@@ -39,3 +39,49 @@ GTK-NoCSD 4.8 (`Source/GTK-NoCSD.c`, tag 4.8 = 0fcd023; read from the 4.8 orig t
   NoCSD. The library is still mapped into compiz.
 - **Option 1 literally: a unity7.service drop-in, or a wrapper that filters `LD_PRELOAD`.** compiz and every app
   launched from Unity run without NoCSD.
+
+## gtk-nocsd 4.8-1+unity7 (2026-12-12)
+
+**Source.** gtk-nocsd `b/UNITY-20261202-001` de51f57 (on the published +unity6 e42e03a):
+- 80e1b38: `d/p/0003-do-nothing-in-compiz.patch`, plus the build-time test (`debian/tests-src/test-inert-loader.c`,
+  `test-inert-plugin.c`, `run-inert.sh`, `debian/rules`);
+- de51f57: the changelog.
+
+**Code** (DESIGN.md round 2 and conditions C1-C6):
+- `GTKNoCSDIsInert()`: a cached tri-state with atomics, from the basename of `/proc/self/exe`.
+- `GTKNoCSDNext()`: `RTLD_NEXT` first, then the owner library through `dlopen(RTLD_NOLOAD)`. A missing definition is
+  reported once and never called.
+- Every exported function passes straight on when inert:
+  - 41 hooks use the `GTKNOCSD_PASS` macros;
+  - `dlsym`, `g_object_new` and `gtk_show_about_dialog` have their own paths.
+- The constructor returns after `GTKNoCSDInitDLSym(false)`, and `GTKNoCSDMagic` has a guard.
+- Everything new is `static`, so the symbols file is unchanged.
+
+**Build** (`build-unity7/`, `scripts/build_sbuild.py --task-id UNITY-20261202-001`): status successful, no compiler
+warnings.
+- Every build-time test passes: the dialog cases of 0001/0002, and the new inert case with its control (G5, C5).
+- G5 runs GTK 3 from a plugin loaded without `RTLD_GLOBAL`, as compiz loads it. In a process named compiz:
+  - no SIGSEGV handler;
+  - GTK_CSD and LD_PRELOAD unchanged;
+  - the titlebar left as set;
+  - `g_module_symbol` gives GTK's own `gtk_window_present`;
+  - "inactive in compiz" on stderr.
+- The control under another name is active (`GTK_CSD=0`, the library's `gtk_window_present`).
+
+**Target2** (logs/02-07; live archive: unity +unity18, compiz-core 1:0.9.14.2+25.10.20250930-0ubuntu3; gedit 48.1 is
+GTK 3, gnome-calculator 50.0 is GTK 4; cold cycle before each package):
+
+| check | +unity6 (control: logs/03, 04) | +unity7 (logs/05-07) |
+|---|---|---|
+| G1: compiz, the GTK-NoCSD watcher, SIGSEGV | a watcher `ld-linux … libgtk-nocsd.so.0 /usr/bin/compiz` (child of compiz); SIGSEGV caught | no watcher of compiz; SIGSEGV not caught; "GTK-NoCSD: inactive in compiz" in unity7's journal at each start |
+| G1b: uprobes `GTKNoCSDMagic`, `GTKNoCSDGetReferences` (full library path) across a restart of unity7 and use of the dash, launcher and a panel menu | Magic 2 hits and GetReferences 9747 hits in compiz | 0 hits in compiz; hits in other GTK processes (bamfdaemon, nemo-desktop, unity-panel-service) |
+| G2: applications started from Unity | LibreOffice (launcher) in unity7's cgroup with libgtk-nocsd | gnome-calculator (dash) and LibreOffice (launcher) in unity7's cgroup with libgtk-nocsd in LD_PRELOAD and mapped; the calculator has Unity's server-side title bar (logs/shots) |
+| G3: `kill -SEGV` to compiz | systemd restarts it (NRestarts 1); the new compiz gets a watcher again | only systemd restarts it (NRestarts 1); no watcher; the new compiz is inert again, its LD_PRELOAD still has libgtk-nocsd, and gedit started afterwards maps it |
+
+**Limitations:**
+- The `GTK_CSD` check of C6 cannot tell anything on this system. `GTK_CSD=0` is already in the user manager's
+  environment (`systemctl --user show-environment`), so compiz and every child have it whatever the library does
+  (logs/07). That the inert library does not touch the environment is shown by G5.
+- gedit is D-Bus activated (`session.slice/dbus.service`), so it is not a child of compiz. The GTK 3 child of compiz is
+  LibreOffice; the GTK 4 one is gnome-calculator.
+- The SEGV of compiz was sent with `kill`. A real crash inside compiz takes the same path.
