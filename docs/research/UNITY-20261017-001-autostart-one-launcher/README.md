@@ -154,3 +154,10 @@ Remarks:
   `unity-resolute-20261201-006`: only the four records of this build added (`snapshot-diff.txt`).
 - Version safety: SAFE (`version-safety.json`); every built binary is apt's candidate at its own version.
 - Peer notice: B's ACK (`peer-ack.txt`).
+
+### Published
+
+cinnamon-session +unity11 published 2026-12-12 05:39:01Z (snapshot `unity-resolute-20261212-004`). Served debs equal
+the build; downgrade to +unity10, upgrade from the live repository and a cold boot on target: one unity-settings-daemon,
+nothing failed or restarted, the same launchers as in S3c apart from the known boot-to-boot differences
+(`gate-csm-004/target-verification.txt`, `target/S3-live-csm11.txt`).
