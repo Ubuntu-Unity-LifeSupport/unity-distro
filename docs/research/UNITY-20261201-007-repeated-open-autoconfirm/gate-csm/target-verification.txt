@@ -1,0 +1,31 @@
+ls: cannot access '/home/mike/.dirty': No such file or directory
+ls: cannot access '/home/mike/p1': No such file or directory
+cinnamon-session	6.4.2-1
+== live check at 2026-12-12T04:46:04Z, boot 2026-12-12 06:35:57, target2 at Clean-2 (no ~/.dirty before this step)
+  update rc=0
+  Date: Sat, 12 Dec 2026 04:40:27 UTC
+  cinnamon-session:
+    Установлен: 6.4.2-1
+    Кандидат:   6.4.2-1+unity10
+    Таблица версий:
+  full-upgrade rc=0
+  cinnamon-session	6.4.2-1+unity10
+  cinnamon-session-common	6.4.2-1+unity10
+  compiz-core	1:0.9.14.2+25.10.20250930-0ubuntu3+unity3
+  unity	7.7.1+26.04.20260306-0ubuntu3+unity16
+  unity-settings-daemon	15.04.1+21.10.20220802-0ubuntu7+unity18
+  cinnamon-session:
+    Установлен: 6.4.2-1+unity10
+    Кандидат:   6.4.2-1+unity10
+  dpkg -V rc=0
+  9d6f8562229007efc5896c91440b77467642ad60c38a824c6d33bf4d85a0c925  cinnamon-session_6.4.2-1+unity10_amd64.deb
+  caada767c1509e14dbb5379640502c1a6c4fea9f08b7d435003da9c6df1bb52f  cinnamon-session-common_6.4.2-1+unity10_all.deb
+  (session manager age 64 s)
+== natural boot 2026-12-12 07:04:19, check at 2026-12-12T05:06:39Z: session manager 2140 /usr/lib/x86_64-linux-gnu/cinnamon-session/cinnamon-session-binary --session=unity , deleted mappings 0, package 6.4.2-1+unity10
+  IsSessionRunning (true,)
+  [05:06:39Z] the indicator Log Out (as a menu click does)
+  dialog shown (target-verification-logout-dialog.png); one Enter on Log Out: session manager gone (1 s after the Enter)
+[  151.289227] target2 systemd-logind[868]: Removed session 22.
+[  151.466878] target2 systemd-logind[868]: Session 23 logged out. Waiting for processes to exit.
+[  151.468262] target2 systemd-logind[868]: Removed session 23.
+Result: PASS. cinnamon-session 6.4.2-1+unity10 from the live repository (snapshot unity-resolute-20261201-007) through apt full-upgrade on Clean-2, installed = candidate, dpkg -V clean, the downloaded debs equal the gated sha256; a natural boot runs it (no deleted mappings); the menu's Log Out shows Unity's dialog and one Enter ends the session. No drop-in, override, test configuration or test helper of ours on the target. Limitation: unity is the live +unity16 here; the combined behaviour with +unity17 is in the gate's target test.
