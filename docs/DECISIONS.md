@@ -2446,3 +2446,32 @@ The status report of 2026-10-09 10:54Z described the approval mechanism; the
 point that C writes no closing text was not put to May separately. If May
 reads decision 2 differently, his word replaces this record. The rest of
 decision 2 is unchanged.
+
+
+## 2026-12-12 - UNITY-20261212-013: unity-control-center carries upstream libgnome-volume-control 0a4eda0 instead of backports (agent A)
+
+**Context.** The Sound panel of unity-control-center bundles libgvc (`panels/sound/gvc-*`), a 2012 copy of
+libgnome-volume-control. UNITY-20261212-009 backported eight upstream commits into it and still missed others, e.g.
+10a3c0a (UI devices for card ports that arrive in a later update; gap X2 of -009). Card:
+`research/UNITY-20261212-013-ucc-libgvc-resync/`.
+
+**Choice: carry the newer upstream library (CARRY_NEWER_RELEASE for the bundled copy), not more backports.**
+May's decision (via C, 2026-12-12): re-sync, pure, without a fix of ours for the portless Bluetooth case below.
+
+**Measurement.**
+- Revision: 0a4eda0 = d2442f4 (bundled by resolute's gnome-shell 50.1 and gnome-control-center 50.3) + "mixer-control:
+  Populate source state field".
+- 20 library files taken verbatim. Carried on top: two NULL guards before the active-device signals in
+  `gvc-mixer-control.c`, glib-mkenums rules in `panels/sound/Makefile.am`, and the slider maxima of our own
+  `gvc-channel-bar.c` as PulseAudio constants (upstream returns 0 for a NULL control).
+- Builds in the 20261210 resolute chroot with no new build dependency; compiler warnings in the library 10 -> 0.
+- All 63 library functions the panel calls exist upstream; no caller change needed. Every earlier Ubuntu/Unity
+  delta of the copy is upstream, except two icon names ("unity-sound-panel"), which now take upstream's values.
+
+**Accepted gaps.** A portless Bluetooth stream on a portless card gets no device row (synthetic cases X1, X1b, X2;
++unity4 showed it; no PulseAudio 17 or PipeWire trace of such a card exists). A Bluetooth sink with two ports and the
+second active gets no active row (also on +unity4). Upstream `change_output()`/`change_input()` dereference the active
+port without a check. PipeWire is not tested.
+
+**Reviews.** Design Challenger: round 1 REVISE (only on a fix for the portless case, then dropped), round 2 APPROVE on
+the pure re-sync.
