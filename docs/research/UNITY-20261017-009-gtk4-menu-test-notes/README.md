@@ -70,3 +70,6 @@ No blocking finding. Corrected in this card: the "no longer followed" count is c
 run of case 24 was not kept. Only case 36 was mutation-tested; for cases 24, 27(c) and 28's flag check the Verifier
 checked by reasoning that each fails without its behaviour. Log headers print the guest boot time in the guest's
 local time (EET) beside UTC times.
+
+Clock note: the "at …Z" headers and install times in logs/01-07 are target2's own clock in the boot after the 15:22Z
+Clean-2 restore, which ran about 3 minutes behind builder (seen at 16:34Z). No result depends on them.
