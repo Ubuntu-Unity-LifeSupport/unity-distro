@@ -1,0 +1,16 @@
+UNITY-20261212-005: unity-session 49.4+unity3 on target-desktop, 2026-12-12 (records in ../target/ and ../target/us3/,
+card section "unity-session +unity3").
+
+Deb installed on target (copied from build-us-005/, sha256 checked on target before installation):
+eaf186ba1380facbe3b578a5c1067cfa8ac23963ed4dae2a5039173de7ffc8e9  unity-session_49.4+unity3_all.deb
+
+Base: cinnamon-session +unity11, unity-settings-daemon +unity18, unity +unity17 (all live), light-locker +unity6.
+Runs: upgrade in a running session; S4 cold boots (S4, S4b, S4c, S4f, S4g); observation run with csm --debug; lock and
+unlock; restart drop-ins (SIGKILL, SIGTERM, crash loop); package relations (apt-get -s); light-locker absent; session
+end (logout, logout with an inhibitor, shutdown from the dialog; restart offered and cancelled); downgrade to +unity2;
+pulseaudio X11 modules on +unity2 and +unity3, including a new login without a reboot; forced S5 and S6 (information).
+
+Result: one launcher per autostart entry; cinnamon-session starts the five X-systemd-skip entries whose conditions
+hold; one unity-settings-daemon (NRestarts=0); one light-locker; no "required" or "failed to register" warning; the
+four units restart after a crash and stop at the start limit; apt refuses the mixed states; session end works. Details
+and the differences between boots are in the card.

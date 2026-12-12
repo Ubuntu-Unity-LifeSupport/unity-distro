@@ -192,8 +192,9 @@ Records in [`target/`](target/) (`S4*`, `S5*`, `S6*`, `S3d*`) and [`target/us3/`
   after the next boot): cinnamon-session starts exactly at-spi-dbus-bus, light-locker-unity, spice-vdagent,
   user-dirs-update-gtk and xdg-user-dirs (orca's condition is false); 38 distinct apps are logged "left to systemd"
   (the check comes before OnlyShowIn, so this includes entries that are not for Unity anyway, such as the
-  cinnamon-settings-daemon ones). The unit-level table puts 41 there; notify-osd is disabled earlier by
-  `X-GNOME-Autostart-enabled=false`, and two more do not reach the check in this boot (not identified in the log). The
+  cinnamon-settings-daemon ones). The unit-level table puts 41 there; in the log two apps are disabled earlier by
+  `X-GNOME-Autostart-enabled=false` (notify-osd has that key; the other is not named in the log) and one more does
+  not reach the check (not identified). The
   hidden required `unity-settings-daemon.desktop` is not started by cinnamon-session and the session is accepted. The
   warning section of this capture is truncated (`tail`), so the warning check rests on the non-debug captures above.
 - Session clients: the test plan expected the same client list as without the key; one client is gone: a client
@@ -211,9 +212,9 @@ Records in [`target/`](target/) (`S4*`, `S5*`, `S6*`, `S3d*`) and [`target/us3/`
 - Lock and unlock once with light-locker (`us3/lock-unlock-2.txt`): `loginctl lock-session` on the seat0 user session:
   light-locker's lock, `LockedHint=yes`, LightDM's greeter on VT 8; `loginctl unlock-session` of that session (rc 0):
   `LockedHint=no`; back on VT 7 (Ctrl+Alt+F7 from the host, as LightDM leaves its greeter on VT 8 after a logind
-  unlock) the session is active, the same light-locker process running. The first record, `us3/lock-unlock.txt`,
-  passed two seat0 sessions to loginctl (the user session and LightDM's greeter session `c1`); the "Access denied"
-  in it is for the greeter session.
+  unlock) the session is active, the same light-locker process running. Both records passed two seat0 sessions to
+  `loginctl` (the user session and LightDM's greeter session `c1`); the "Access denied" lines and `rc=1` in them are
+  for the greeter session; the user session locked and unlocked as stated.
 - Restart drop-ins (`us3/restart-test.txt`, `us3/crash-loop.txt`): `systemctl --user cat` shows
   `50-unity-restart.conf` for all four; SIGKILL to the main PID: new PID, `NRestarts=1` for each; SIGTERM, a clean
   signal for `Restart=on-failure`: not restarted, for each; crash loop on unity-indicator-appearance, SIGKILL to every
@@ -258,4 +259,20 @@ Records in [`target/`](target/) (`S4*`, `S5*`, `S6*`, `S3d*`) and [`target/us3/`
     entry has no `X-GNOME-HiddenUnderSystemd`, so cinnamon-session starts unity-settings-daemon itself; the service's
     copy starts too and exits ("Name taken or bus went away"), leaving the service inactive. This is what the
     versioned Depends prevents.
-- Afterwards the target was restored to S4 (`S4f-us3-restored.txt`).
+- Afterwards the target was restored to S4 (`S4f-us3-restored.txt`; after the pulseaudio measurements again,
+  `S4g-us3-final.txt`, captured about 1 min after boot). In `us3/pa.sh` the line "start-pulseaudio-x11 processes
+  started by cinnamon-session" counts journal lines that contain the name, not processes; the card does not use it.
+
+Verifier (2026-12-12): first round **FAIL** on the card (count of entries left to systemd, the pulseaudio mechanism, an
+unexplained failed unit after a new login, design item 5 not written down; the package itself checked out); after the
+corrections and the new measurements, second round **PASS**, REVIEWED.
+
+### Gate for unity-session +unity3 (`gate-us-005/`)
+
+- aptly db backup: `/home/claude/backups/UNITY-20261212-005-20261212T070709Z`, list sha256
+  `958d91f9b275466235bea9241550e6cab60e286024f9a45ce66078599e6fc476`.
+- Added to `unity-resolute`: the `.dsc` with its tarball and the deb; every pool file equals the manifest's sha256.
+- Snapshot `unity-resolute-20261212-005`; diff against the live `unity-resolute-20261212-004`: only the two records of
+  this build added (`snapshot-diff.txt`).
+- Version safety: SAFE (`version-safety.json`).
+- Peer notice: B's ACK (`peer-ack.txt`).
