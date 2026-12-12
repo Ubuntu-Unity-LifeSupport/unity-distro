@@ -1,0 +1,29 @@
+== compiz SIGSEGV in the 7287453 reinstall boot (boot 2026-12-13 00:13:28 guest time = 22:13:28Z), collected 2026-12-12T22:20:25Z
+-- kernel
+[   95.211212] compiz[2630]: segfault at 7cdd70003 ip 00007cdd9ed41aea sp 00007ffc0e65a100 error 4 in libgtk-3.so.0.2420.32[141aea,7cdd9ec8b000+3b4000] likely on CPU 1 (core 1, socket 0)
+-- unity7.service journal (lifecycle lines)
+[   73.709629] target2 systemd[1219]: Starting unity7.service - Unity Shell v7...
+[   81.635893] target2 systemd[1219]: Started unity7.service - Unity Shell v7.
+[   83.345498] target2 compiz[2630]: GTK-NoCSD: inactive in compiz
+[  108.580363] target2 systemd[1219]: unity7.service: Main process exited, code=dumped, status=11/SEGV
+[  108.580467] target2 systemd[1219]: unity7.service: Failed with result 'core-dump'.
+[  108.762175] target2 systemd[1219]: unity7.service: Scheduled restart job, restart counter is at 1.
+[  108.765632] target2 systemd[1219]: Starting unity7.service - Unity Shell v7...
+[  108.915345] target2 systemd[1219]: Started unity7.service - Unity Shell v7.
+[  108.930697] target2 compiz[3993]: GTK-NoCSD: inactive in compiz
+-- unity7.service
+ActiveState=active NRestarts=1
+-- processes
+   3993    1219     308 /usr/bin/compiz
+-- /var/crash
+-rw-r----- 1 mike whoopsie 7655386 Dec 13 00:15 /var/crash/_usr_bin_compiz.1000.crash
+-rw-r----- 1 mike whoopsie 1751065 Dec 13 00:06 /var/crash/_usr_bin_light-locker.1000.crash
+-- stack (frames 0-7, from the core with GTK's debug symbols; core and crash report kept privately)
+#0  gtk_css_node_real_update_style (libgtk-3.so.0+0x141aea)
+#1  gtk_css_node_ensure_style (libgtk-3.so.0+0x145732)
+#2  gtk_css_node_get_style (libgtk-3.so.0+0x145a5f)
+#3  gtk_style_context_save_named (libgtk-3.so.0+0x2cdb19)
+#4  0x00007cdd9f7fa9a8 in unity::PanelIndicatorEntryView::DrawEntryContent(_cairo*, unsigned int, unsigned int, unity::glib::Object<_GdkPixbuf> const&, bool, unity::glib::Object<_PangoLayout> const&) () at /usr/lib/x86_64-linux-gnu/compiz/libunityshell.so
+#5  0x00007cdd9f7fc520 in unity::PanelIndicatorEntryView::Refresh() () at /usr/lib/x86_64-linux-gnu/compiz/libunityshell.so
+#6  0x00007cdd9f7fd495 in unity::PanelIndicatorEntryView::PanelIndicatorEntryView(std::shared_ptr<unity::indicator::Entry> const&, int, unity::PanelIndicatorEntryView::IndicatorEntryType) () at /usr/lib/x86_64-linux-gnu/compiz/libunityshell.so
+#7  0x00007cdd9f7f1432 in unity::panel::PanelIndicatorsView::AddEntry(std::shared_ptr<unity::indicator::Entry> const&, int, unity::panel::PanelIndicatorsView::IndicatorEntryPosition, unity::PanelIndicatorEntryView::IndicatorEntryType) () at /usr/lib/x86_64-linux-gnu/compiz/libunityshell.so
