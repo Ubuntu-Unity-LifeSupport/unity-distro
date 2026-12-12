@@ -1,0 +1,24 @@
+  (session manager age 65 s)
+== away (second cold run, trace includes other X clients) at 2026-12-12T10:13:41Z, boot 2026-12-12 12:11:34, session manager age 66 s
+  bpftrace pid 4485: Attached 15 probes tracing from 12:13:51 
+  [10:13:53Z] unity 7.7.1+26.04.20260306-0ubuntu3+unity17; session manager 2297; Active yes; LockedHint no
+  focus: 37748776 Рабочий стол ; active:  0x2400028
+  SessionManager windows: none
+  grabtest: keyboard 0, pointer 0; X focus 0x2400028
+  switched away at 10:13:58Z; Active no; LockedHint yes
+  RequestLogout: Ошибка: Истекло время ожидания
+  -- activate at 10:14:33Z
+  -- unlock-session at 10:14:35Z
+  returned 40 s after the switch
+  [10:14:41Z] unity 7.7.1+26.04.20260306-0ubuntu3+unity17; session manager 2297; Active yes; LockedHint no
+  focus: 37748776 Рабочий стол ; active:  0x2400028
+  SessionManager windows: 58720263 
+     Absolute upper-left X: 100; Absolute upper-left Y: 100; Width: 320; Height: 200; Map State: IsViewable; Override Redirect State: no;
+  grabtest: keyboard 0, pointer 0; X focus 0x2400028
+  -- Escape at 10:14:41Z
+  [10:14:44Z] unity 7.7.1+26.04.20260306-0ubuntu3+unity17; session manager 2297; Active yes; LockedHint no
+  focus: 37748776 Рабочий стол ; active:  0x2400028
+  SessionManager windows: 58720263 
+     Absolute upper-left X: 100; Absolute upper-left Y: 100; Width: 320; Height: 200; Map State: IsViewable; Override Redirect State: no;
+  grabtest: keyboard 0, pointer 0; X focus 0x2400028
+  bt lines 70
