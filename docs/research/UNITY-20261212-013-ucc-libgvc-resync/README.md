@@ -157,3 +157,11 @@ carry the session line, the wording of DC condition 3 above) corrected afterward
   this build added (`snapshot-diff.txt`).
 - Version safety: SAFE (`version-safety.json`).
 - Peer notice: B's ACK (`peer-ack.txt`).
+
+## Published
+
+unity-control-center +unity5 published 2026-12-12 21:03:17Z (snapshot `unity-resolute-20261212-013`; signer proposal
+`34ff020ea02a0a63` approved by May after the daily limit of automatic approvals). Served debs equal the build; upgrade
+from the live repository on target and the UNITY-20261212-014 reproduction sequence: no crash
+(`gate/target-verification.txt`). A first `publish_aptly.py` run stopped before any change because the signer did not
+answer in time (the builder was under heavy disk load); the approval was not consumed.
