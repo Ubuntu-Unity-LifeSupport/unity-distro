@@ -202,7 +202,7 @@ the clock checked.
 | T3: an application's logout inhibitor, switched away, Logout(0) | 74 | cancelled after the grace; the warning names the inhibitor and compiz (not responding) |
 | T4: a refusing D-Bus client, switched away, Logout(1) | 75 | cancelled after the grace; the warning names the client |
 | Unity's lock: a request that needs a dialog is cancelled at once | 77 | cancelled right after the request; nothing over the lock screen |
-| T5: no Open while the session is not settled when Unity's lock follows an activation | 81 | the lock came before compiz's reply, so the grace was kept; the unlock inside the grace led to the dialog 3 s later. The window where compiz answers before the lock was seen only in dev log 44 (deferred, then cancelled as locked) |
+| T5: no Open while the session is not settled when Unity's lock follows an activation | 81 | no deferral line and no Open until the settle after the unlock inside the grace (the order of the lock and compiz's reply is not visible in this log: t12b.sh filters the reply lines); the dialog came 3 s after the unlock. The window where compiz answers before the lock was seen only in dev log 44 (deferred, then cancelled as locked) |
 | T6: back and unlocked during the grace, the dialog without waiting for the grace to end | 82 | the dialog opens when the session settles, 3 s after the unlock |
 | T7a: a dialog opened in front stays and decides nothing while away (light-locker) | 76 | still there 20 s after the inhibitor ended; 3 s after the return the request is decided again and the shell asked again |
 | T7b: a dialog opened in front, then Unity's lock | 83 | Unity cancels its dialog. The "shell cancelled" warning was not written: Unity's Canceled came before logind's LockedHint, so the user still counted as settled. Limitation; the warning was seen only in log 61 (first gated build, INVALID as T6, cancelling T5's leftover request) |
@@ -212,10 +212,16 @@ the clock checked.
 | T10: Unity's own Shutdown in front | dev 38 | Open, ConfirmedShutdown, then the guest powers off (not rerun on 4cf58c2: it is the unchanged settled path) |
 | T11: no SaveYourself ping-pong with compiz after cancels | 86 | at most 8 lines a minute across the boot's cancels |
 | T12: the power key | 87 (84 FAILED as a test: the session was still locked before the "unlocked" key); control on +unity11: 67 | unlocked: Open, then Unity's Canceled 1.7 ms later, the same as +unity11 (side finding). Under Unity's lock, +unity11 shows Unity's dialog over the lock screen; +unity12 cancels it ("the session is locked", requester unity-settings-daemon) |
-| T13: a request 1 s and 2.7 s after an unlock is deferred until settled, then the dialog | 78, 88 (79 does not test it: the guest stalled about 2 s and the request came after the settle) | "deferring …", then the dialog when csm's own settle timer fires 3.000 s after the presence change; no "Not responding" inhibitor |
+| T13: a request inside the settle window after an unlock is deferred until settled, then the dialog | 78, 88 (79 does not test it: the guest stalled about 2 s and the request came after the settle) | by csm's own clock the requests came 0.60 s and 2.40 s after the presence change (scripted 1 s and 2.7 s after the unlock command); "deferring …", then the dialog when the settle timer fires 3.000 s after the presence change; no "Not responding" inhibitor |
 | T15: `unity --replace` with the dialog open | 85 | the old compiz leaving re-ran the decision; the second Open got NoReply; the fresh read said present, so the Gtk fallback cancelled; the next request got Unity's dialog. The owner-change escape was not reached on this path |
 | T16: a cancel before the session settles does not lose the settle timer | 80 | an XSMP client's InteractDone(cancel) while not settled; the next request gets the dialog at once |
-| T9 (last-client exit), T14 (switch during Open) | — | not run; covered by review only, as the design allows |
+| T9 (last-client exit), T14 (switch during Open), and an unreadable presence re-read after a failed Open (4cf58c2) | — | not run; covered by review only, as the design allows (Verifier round 2) |
+
+Clock note: after the T8 reboot (logs/92) the guest booted about 6.4 minutes behind and was stepped by NTP: the
+journal's boot starts at 21:18:02 EET while `uptime -s` later says 21:24:31. No result depends on absolute guest times.
+
+**Verifier**: round 1 (at 20e74cc) FAIL on evidence, no code defect; finding 5 fixed in 4cf58c2 and the suite rerun.
+Round 2 (verifier-4cf58c2.md): **PASS, REVIEWED**; its non-blocking notes are applied in this table.
 
 **Behaviour change**, also in the changelog: with Unity's lock screen up, a request that needs a confirmation dialog is
 cancelled at once, with a journal warning, instead of opening the end-session dialog over the lock screen (T12
