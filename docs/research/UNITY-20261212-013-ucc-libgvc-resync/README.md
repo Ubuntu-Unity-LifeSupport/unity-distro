@@ -63,7 +63,8 @@ target-desktop, PulseAudio 17.0 (pipewire-pulse is not installed). The debs of t
 (`runs/install-unity5.txt`: sha256 of the files equal to the build, versions, `apt-get check` ok, `dpkg --audit` empty).
 The installed binaries are byte-identical to those of the first +unity5 build from 22754c6 (same sha256 of
 `/usr/bin/unity-control-center`, `libunity-control-center.so.1.0.0` and `libsound.so`; only the changelog differs).
-Every record starts with the seat0 session `Active=yes LockedHint=no`.
+Every run record that uses the session (repro, full sequences, UI) shows the seat0 session `Active=yes LockedHint=no`
+at its start.
 
 | Run | Result |
 |---|---|
@@ -126,7 +127,8 @@ and X8 of the design review tested a device created only by the dropped fix for 
 2026-12-12, round 1: REVISE, only on a fix of ours for the portless Bluetooth case (it left a device without card and
 stream that nothing removed); that fix is not part of this change. Round 2: APPROVE for the re-sync with the three
 deltas above, with the conditions: known gaps recorded as facts, the -009 sequence and the -014 reproduction rerun on
-the final build, a manual UI check by clicking, a clean sbuild without the generated files in the source package.
+the final build, a manual UI check by clicking, a clean sbuild (with the build directory apart from the source directory for the mkenums rules) without the
+generated files in the source package.
 
 ## Verifier
 
@@ -136,3 +138,6 @@ UI checks' journal filter could not match GLib's messages; the changelog called 
 uses; smaller wording points (file count, session lines in the UI records, an unprivileged `apt-get check` line in the
 install record, unlabelled cleanup values, no hash tying the harness tree to the tarball). Addressed: changelog
 `b0c2fea`, rebuilt; out-of-tree check added; all target runs repeated on the b0c2fea build with the corrected scripts.
+
+Round 2 (b0c2fea, card ae3d570): **PASS**, REVIEWED. All round-1 points resolved; two wording points (which records
+carry the session line, the wording of DC condition 3 above) corrected afterwards.
