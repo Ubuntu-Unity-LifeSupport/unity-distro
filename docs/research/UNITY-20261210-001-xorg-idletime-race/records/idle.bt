@@ -1,0 +1,15 @@
+// UNITY-20261210-001 (private): passive trace of the IDLETIME handlers of one Xorg (pid $1)
+// B = IdleTimeBlockHandler returned: t= ms since start, adj= last AdjustWaitForDelay inside it (-1 = none)
+// W = IdleTimeWakeupHandler entry; F = SyncAlarmTriggerFired; Q = ProcSyncQueryCounter
+BEGIN { @t0 = nsecs; printf("start\n"); }
+uprobe:/usr/lib/xorg/Xorg:0x104280 /pid == $1/ { @in[tid] = 1; @adj[tid] = -1; }
+uprobe:/usr/lib/xorg/Xorg:0x1ec230 /pid == $1 && @in[tid]/ { @adj[tid] = (int64)arg1; }
+uretprobe:/usr/lib/xorg/Xorg:0x104280 /pid == $1/ {
+  @in[tid] = 0;
+  if (@adj[tid] < 0) { @notimer++; printf("B %d adj=none\n", (nsecs - @t0) / 1000000); }
+  else { @timer++; if (@adj[tid] <= 1) { printf("B %d adj=%d\n", (nsecs - @t0) / 1000000, @adj[tid]); } else { @long++; } }
+}
+uprobe:/usr/lib/xorg/Xorg:0x105e30 /pid == $1/ { @wake++; @lastw = nsecs; }
+uprobe:/usr/lib/xorg/Xorg:0x104960 /pid == $1/ { printf("F %d\n", (nsecs - @t0) / 1000000); }
+uprobe:/usr/lib/xorg/Xorg:0x103460 /pid == $1/ { printf("Q %d\n", (nsecs - @t0) / 1000000); }
+END { printf("end t=%d notimer=%d timer=%d (of which >1ms %d) wakeups=%d\n", (nsecs - @t0)/1000000, @notimer, @timer, @long, @wake); clear(@t0); clear(@in); clear(@adj); clear(@lastw); clear(@notimer); clear(@timer); clear(@long); clear(@wake); }
