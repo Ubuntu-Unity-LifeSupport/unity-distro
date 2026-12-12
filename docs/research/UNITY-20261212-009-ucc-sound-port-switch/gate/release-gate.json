@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261212-009",
+  "package": "unity-control-center",
+  "target_series": "resolute",
+  "candidate_version": "15.04.0+23.04.20230220-0ubuntu13+unity3",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/a/unity-distro-1212-009/packages/unity-control-center",
+  "source_remote_ref": "origin/a/UNITY-20261212-009",
+  "source_commit": "3d86c16b42e9074416a3a270da43149e7410b530",
+  "source_tree_hash": "8fafb2d6b7acf04c85d187fcd18c42a3744e691b",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261212-009"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261212-009-ucc-sound-port-switch/build/UNITY-20261212-009-unity-control-center-build-manifest.json",
+    "sha256": "b7552b01984fadf922867499b2a0b7fa905884b4be3d4c171cd157ea5eec7402"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261212-009-ucc-sound-port-switch/gate/evidence-manifest.json",
+    "sha256": "25025cc8af92fff09ea41ea3d664f862abe1528af95349d7dddcc13891fda2cf"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261212-009-ucc-sound-port-switch/gate/target-test.txt",
+        "sha256": "c9d3c64912543247da8c557dc6aec4c74893c4f5dd6c1b2782feeafcaac6e37a"
+      },
+      "debs": {
+        "libunity-control-center1_15.04.0+23.04.20230220-0ubuntu13+unity3_amd64.deb": "166215d8d5299efb73dd857f1714093af20069578be8e0648346154e8ba6cc9f",
+        "unity-control-center_15.04.0+23.04.20230220-0ubuntu13+unity3_amd64.deb": "9e776e6f4438f6f407eaa06efea368f080401a9936608d825c30746e502a5ad0"
+      }
+    }
+  }
+}

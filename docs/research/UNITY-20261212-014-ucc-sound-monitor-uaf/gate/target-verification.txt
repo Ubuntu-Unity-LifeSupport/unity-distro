@@ -1,0 +1,11 @@
+UNITY-20261212-014: live check of unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity4 after publication
+(2026-12-12T12:12:27Z, snapshot unity-resolute-20261212-014, no stop at the signer console).
+
+Served debs (http://192.168.56.10:8080/pool/main/u/unity-control-center/) equal the gated build by sha256:
+unity-control-center 2a30233c..., libunity-control-center1 814ad21b... (binaries only are published).
+
+target-desktop: apt-get update; apt's candidate +unity4 over the installed live +unity3; upgrade from the live
+repository; the downloaded debs have the build's sha256; apt-get check and dpkg --audit clean.
+repro.sh, default sequence, session unlocked (target-verification-run.txt): no crash, panel running 20 s after the last
+step, one level-meter stream on each new input source. An earlier attempt (target-verification-run-locked.txt) ran while
+the session had locked itself (Active=no) and is not used. idle-delay back to 300 afterwards.

@@ -1,0 +1,53 @@
+Sat Dec 12 12:12:45 UTC 2026
+Reading package lists...
+  Installed: 15.04.0+23.04.20230220-0ubuntu13+unity3
+  Candidate: 15.04.0+23.04.20230220-0ubuntu13+unity4
+Processing triggers for man-db (2.13.1-1build1) ...
+libunity-control-center1 15.04.0+23.04.20230220-0ubuntu13+unity4
+unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity4
+814ad21b76fcebac42337e69e40ee7b9de6b224595f9c18d2cb5c416f709b04d  /var/cache/apt/archives/libunity-control-center1_15.04.0+23.04.20230220-0ubuntu13+unity4_amd64.deb
+2a30233ce2a46d7bf15eb67658089670c921e233552d1652519028a541c5a1f7  /var/cache/apt/archives/unity-control-center_15.04.0+23.04.20230220-0ubuntu13+unity4_amd64.deb
+Reading state information...
+Active=no LockedHint=yes 
+Sat Dec 12 12:13:03 UTC 2026
+libunity-control-center1 15.04.0+23.04.20230220-0ubuntu13+unity4
+pulseaudio 1:17.0+dfsg1-2ubuntu4
+unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity4
+seat0 session: Active=no LockedHint=yes  vt=tty8
+card alsa_card.pci-0000_00_05.0
+   profile output:analog-stereo+input:analog-stereo; default source alsa_input.pci-0000_00_05.0.analog-stereo
+   sources: 8:alsa_output.pci-0000_00_05.0.analog-stereo.monitor 9:alsa_input.pci-0000_00_05.0.analog-stereo 
+   level-meter streams: 
+MALLOC_PERTURB_=unset PANEL_WRAP=none
+Running as unit: ucc-014.service; invocation ID: 493627a13b48439e850986f9769ab0d1
+panel pid 6489
+   profile output:analog-stereo+input:analog-stereo; default source alsa_input.pci-0000_00_05.0.analog-stereo
+   sources: 8:alsa_output.pci-0000_00_05.0.analog-stereo.monitor 9:alsa_input.pci-0000_00_05.0.analog-stereo 
+   level-meter streams: #4@9 
+sequence: input:analog-stereo output:analog-stereo output:analog-stereo+input:analog-stereo output:analog-surround-21 output:analog-stereo+input:analog-stereo
+-- profile input:analog-stereo: panel ActiveState=active SubState=running MainPID=6489 crash-file=0
+   profile input:analog-stereo; default source alsa_input.pci-0000_00_05.0.analog-stereo
+   sources: 9:alsa_input.pci-0000_00_05.0.analog-stereo 10:auto_null.monitor 
+   level-meter streams: #4@9 
+-- profile output:analog-stereo: panel ActiveState=active SubState=running MainPID=6489 crash-file=0
+   profile output:analog-stereo; default source auto_null.monitor
+   sources: 10:auto_null.monitor 
+   level-meter streams: 
+-- profile output:analog-stereo+input:analog-stereo: panel ActiveState=active SubState=running MainPID=6489 crash-file=0
+   profile output:analog-stereo+input:analog-stereo; default source auto_null.monitor
+   sources: 10:auto_null.monitor 
+   level-meter streams: 
+-- profile output:analog-surround-21: panel ActiveState=active SubState=running MainPID=6489 crash-file=0
+   profile output:analog-surround-21; default source auto_null.monitor
+   sources: 10:auto_null.monitor 
+   level-meter streams: 
+-- profile output:analog-stereo+input:analog-stereo: panel ActiveState=active SubState=running MainPID=6489 crash-file=0
+   profile output:analog-stereo+input:analog-stereo; default source auto_null.monitor
+   sources: 10:auto_null.monitor 
+   level-meter streams: 
+== result (after 20 s): ActiveState=active Result=success ExecMainCode=0 ExecMainStatus=0 
+[ 1623.795054] mike-virtualbox unity-control-center[6489]: Unable to find stream for bar '(null)'
+[ 1623.962017] mike-virtualbox unity-control-center[6489]: active_output_update - couldn't find a stream from the supposed active output
+[ 1623.962170] mike-virtualbox unity-control-center[6489]: active_input_update - couldn't find a stream from the supposed active input
+crash files: 
+idle-delay uint32 300

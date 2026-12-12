@@ -1,0 +1,130 @@
+субота, 12 грудень UTC 2026 07:37:04 +0000
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+17.0
+2.88.0
+===== base / test-port-switch
+sound-cc-panel:ERROR:~/h009/base/panels/sound/gvc-mixer-stream.c:492:gvc_mixer_stream_get_port: code should not be reached
+# child process (/port-switch/bt/subprocess [4234]) stderr: "**\nsound-cc-panel:ERROR:~/h009/base/panels/sound/gvc-mixer-stream.c:492:gvc_mixer_stream_get_port: code should not be reached\n"
+sound-cc-panel:ERROR:~/h009/harness/panels/sound/test-port-switch/test-port-switch.c:416:run_in_subprocess: child process (/port-switch/bt/subprocess [4234]) failed unexpectedly
+# sound-cc-panel:ERROR:~/h009/harness/panels/sound/test-port-switch/test-port-switch.c:416:run_in_subprocess: child process (/port-switch/bt/subprocess [4234]) failed unexpectedly
+not ok 1 /port-switch/bt
+(~/h009/out-base-test-port-switch/t:4235): sound-cc-panel-CRITICAL **: 09:37:11.053: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+# child process (/port-switch/bt-late-ports/subprocess [4235]) stderr: "\n(~/h009/out-base-test-port-switch/t:4235): sound-cc-panel-CRITICAL **: 09:37:11.053: gvc_mixer_stream_get_port: asser
+sound-cc-panel:ERROR:~/h009/harness/panels/sound/test-port-switch/test-port-switch.c:416:run_in_subprocess: child process (/port-switch/bt-late-ports/subprocess [4235]) failed unexpectedly
+# sound-cc-panel:ERROR:~/h009/harness/panels/sound/test-port-switch/test-port-switch.c:416:run_in_subprocess: child process (/port-switch/bt-late-ports/subprocess [4235]) failed unexpectedly
+not ok 2 /port-switch/bt-late-ports
+ok 3 /port-switch/pci
+sound-cc-panel:ERROR:~/h009/harness/panels/sound/test-port-switch/test-port-switch.c:343:test_bt_ports_lost: assertion failed (gvc_mixer_ui_device_get_stream_id (headphones) == GVC_MIXER_UI_D
+sound-cc-panel:ERROR:~/h009/harness/panels/sound/test-port-switch/test-port-switch.c:345:test_bt_ports_lost: 'gvc_mixer_control_lookup_device_from_stream (control, sink)' should be NULL
+# child process (/port-switch/bt-ports-lost/subprocess [4237]) stderr: "**\nsound-cc-panel:ERROR:~/h009/harness/panels/sound/test-port-switch/test-port-switch.c:343:test_bt_ports_lost: assert
+sound-cc-panel:ERROR:~/h009/harness/panels/sound/test-port-switch/test-port-switch.c:416:run_in_subprocess: child process (/port-switch/bt-ports-lost/subprocess [4237]) failed unexpectedly
+# sound-cc-panel:ERROR:~/h009/harness/panels/sound/test-port-switch/test-port-switch.c:416:run_in_subprocess: child process (/port-switch/bt-ports-lost/subprocess [4237]) failed unexpectedly
+not ok 4 /port-switch/bt-ports-lost
+ok 5 /port-switch/network
+sound-cc-panel:ERROR:~/h009/base/panels/sound/gvc-mixer-stream.c:492:gvc_mixer_stream_get_port: code should not be reached
+# child process (/port-switch/network-and-bt/subprocess [4239]) stderr: "**\nsound-cc-panel:ERROR:~/h009/base/panels/sound/gvc-mixer-stream.c:492:gvc_mixer_stream_get_port: code should not be
+sound-cc-panel:ERROR:~/h009/harness/panels/sound/test-port-switch/test-port-switch.c:416:run_in_subprocess: child process (/port-switch/network-and-bt/subprocess [4239]) failed unexpectedly
+# sound-cc-panel:ERROR:~/h009/harness/panels/sound/test-port-switch/test-port-switch.c:416:run_in_subprocess: child process (/port-switch/network-and-bt/subprocess [4239]) failed unexpectedly
+not ok 6 /port-switch/network-and-bt
+(~/h009/out-base-test-port-switch/t:4240): sound-cc-panel-CRITICAL **: 09:37:11.075: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+# child process (/port-switch/bt-source/subprocess [4240]) stderr: "\n(~/h009/out-base-test-port-switch/t:4240): sound-cc-panel-CRITICAL **: 09:37:11.075: gvc_mixer_stream_get_port: assertion
+sound-cc-panel:ERROR:~/h009/harness/panels/sound/test-port-switch/test-port-switch.c:416:run_in_subprocess: child process (/port-switch/bt-source/subprocess [4240]) failed unexpectedly
+# sound-cc-panel:ERROR:~/h009/harness/panels/sound/test-port-switch/test-port-switch.c:416:run_in_subprocess: child process (/port-switch/bt-source/subprocess [4240]) failed unexpectedly
+not ok 7 /port-switch/bt-source
+exit 1
+===== base / dc-tests
+ok 1 /dc/x1-portless-card-portless-sink
+ok 2 /dc/x1b-portless-card-portless-sink-update
+(~/h009/out-base-dc-tests/t:4290): sound-cc-panel-CRITICAL **: 09:37:13.742: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+# child process (/dc/x2-portless-card-sink-gets-ports/subprocess [4290]) stderr: "\n(~/h009/out-base-dc-tests/t:4290): sound-cc-panel-CRITICAL **: 09:37:13.742: gvc_mixer_stream_get_port: ass
+sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:581:run_in_subprocess: child process (/dc/x2-portless-card-sink-gets-ports/subprocess [4290]) failed unexpectedly
+# sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:581:run_in_subprocess: child process (/dc/x2-portless-card-sink-gets-ports/subprocess [4290]) failed unexpectedly
+not ok 3 /dc/x2-portless-card-sink-gets-ports
+sound-cc-panel:ERROR:~/h009/base/panels/sound/gvc-mixer-stream.c:492:gvc_mixer_stream_get_port: code should not be reached
+# child process (/dc/x3-source-port-without-ui-device/subprocess [4291]) stderr: "**\nsound-cc-panel:ERROR:~/h009/base/panels/sound/gvc-mixer-stream.c:492:gvc_mixer_stream_get_port: code shou
+sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:581:run_in_subprocess: child process (/dc/x3-source-port-without-ui-device/subprocess [4291]) failed unexpectedly
+# sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:581:run_in_subprocess: child process (/dc/x3-source-port-without-ui-device/subprocess [4291]) failed unexpectedly
+not ok 4 /dc/x3-source-port-without-ui-device
+sound-cc-panel:ERROR:~/h009/base/panels/sound/gvc-mixer-stream.c:492:gvc_mixer_stream_get_port: code should not be reached
+# child process (/dc/x3b-sink-port-without-ui-device/subprocess [4292]) stderr: "**\nsound-cc-panel:ERROR:~/h009/base/panels/sound/gvc-mixer-stream.c:492:gvc_mixer_stream_get_port: code shoul
+sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:581:run_in_subprocess: child process (/dc/x3b-sink-port-without-ui-device/subprocess [4292]) failed unexpectedly
+# sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:581:run_in_subprocess: child process (/dc/x3b-sink-port-without-ui-device/subprocess [4292]) failed unexpectedly
+not ok 5 /dc/x3b-sink-port-without-ui-device
+ok 6 /dc/x4-bt-two-ports
+ok 7 /dc/x4b-bt-two-ports-second-active
+ok 8 /dc/x5-pa-bt-profile-switch
+ok 9 /dc/x6-pa-wired-and-hdmi
+exit 1
+===== pr1 / test-port-switch
+ok 1 /port-switch/bt
+ok 2 /port-switch/bt-late-ports
+ok 3 /port-switch/pci
+ok 4 /port-switch/bt-ports-lost
+ok 5 /port-switch/network
+ok 6 /port-switch/network-and-bt
+ok 7 /port-switch/bt-source
+exit 0
+===== pr1 / dc-tests
+sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:444:x1_portless_card_portless_sink: assertion failed (bound_outputs (control, gvc_mixer_stream_get_id (sink_for_index (control, BT_SINK))) == 1)
+sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:445:x1_portless_card_portless_sink: 'gvc_mixer_control_lookup_device_from_stream (control, sink_for_index (control, BT_SINK))' should not be NUL
+# child process (/dc/x1-portless-card-portless-sink/subprocess [4398]) stderr: "**\nsound-cc-panel:ERROR:~/h009/harness/dc-tests.c:444:x1_portless_card_portless_sink: assertion failed (bound_
+sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:581:run_in_subprocess: child process (/dc/x1-portless-card-portless-sink/subprocess [4398]) failed unexpectedly
+# sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:581:run_in_subprocess: child process (/dc/x1-portless-card-portless-sink/subprocess [4398]) failed unexpectedly
+not ok 1 /dc/x1-portless-card-portless-sink
+sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:572:x1b_portless_card_portless_sink_update: assertion failed (bound_outputs (control, gvc_mixer_stream_get_id (sink_for_index (control, BT_SINK)
+sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:573:x1b_portless_card_portless_sink_update: 'gvc_mixer_control_lookup_device_from_stream (control, sink_for_index (control, BT_SINK))' should no
+# child process (/dc/x1b-portless-card-portless-sink-update/subprocess [4399]) stderr: "**\nsound-cc-panel:ERROR:~/h009/harness/dc-tests.c:572:x1b_portless_card_portless_sink_update: assertio
+sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:581:run_in_subprocess: child process (/dc/x1b-portless-card-portless-sink-update/subprocess [4399]) failed unexpectedly
+# sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:581:run_in_subprocess: child process (/dc/x1b-portless-card-portless-sink-update/subprocess [4399]) failed unexpectedly
+not ok 2 /dc/x1b-portless-card-portless-sink-update
+sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:459:x2_portless_card_sink_gets_ports: assertion failed (bound_outputs (control, gvc_mixer_stream_get_id (sink_for_index (control, BT_SINK))) >= 
+# child process (/dc/x2-portless-card-sink-gets-ports/subprocess [4400]) stderr: "\n(~/h009/out-pr1-dc-tests/t:4400): sound-cc-panel-WARNING **: 09:37:19.311: Sync_devices: Failed to match st
+sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:581:run_in_subprocess: child process (/dc/x2-portless-card-sink-gets-ports/subprocess [4400]) failed unexpectedly
+# sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:581:run_in_subprocess: child process (/dc/x2-portless-card-sink-gets-ports/subprocess [4400]) failed unexpectedly
+not ok 3 /dc/x2-portless-card-sink-gets-ports
+(~/h009/out-pr1-dc-tests/t:4401): sound-cc-panel-CRITICAL **: 09:37:19.317: gvc_mixer_ui_device_get_description: assertion 'GVC_IS_MIXER_UI_DEVICE (device)' failed
+# child process (/dc/x3-source-port-without-ui-device/subprocess [4401]) stderr: "\n(~/h009/out-pr1-dc-tests/t:4401): sound-cc-panel-WARNING **: 09:37:19.316: Sync_devices: Failed to match st
+sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:581:run_in_subprocess: child process (/dc/x3-source-port-without-ui-device/subprocess [4401]) failed unexpectedly
+# sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:581:run_in_subprocess: child process (/dc/x3-source-port-without-ui-device/subprocess [4401]) failed unexpectedly
+not ok 4 /dc/x3-source-port-without-ui-device
+ok 5 /dc/x3b-sink-port-without-ui-device
+ok 6 /dc/x4-bt-two-ports
+sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:215:assert_active: 'found == expected' should be TRUE
+sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:216:assert_active: assertion failed (last_active_output == gvc_mixer_ui_device_get_id (expected)): (0 == 2)
+# child process (/dc/x4b-bt-two-ports-second-active/subprocess [4404]) stderr: "**\nsound-cc-panel:ERROR:~/h009/harness/dc-tests.c:215:assert_active: 'found == expected' should be TRUE\n**\ns
+sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:581:run_in_subprocess: child process (/dc/x4b-bt-two-ports-second-active/subprocess [4404]) failed unexpectedly
+# sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:581:run_in_subprocess: child process (/dc/x4b-bt-two-ports-second-active/subprocess [4404]) failed unexpectedly
+not ok 7 /dc/x4b-bt-two-ports-second-active
+ok 8 /dc/x5-pa-bt-profile-switch
+ok 9 /dc/x6-pa-wired-and-hdmi
+exit 1
+===== fu / test-port-switch
+ok 1 /port-switch/bt
+ok 2 /port-switch/bt-late-ports
+ok 3 /port-switch/pci
+ok 4 /port-switch/bt-ports-lost
+ok 5 /port-switch/network
+ok 6 /port-switch/network-and-bt
+ok 7 /port-switch/bt-source
+exit 0
+===== fu / dc-tests
+ok 1 /dc/x1-portless-card-portless-sink
+ok 2 /dc/x1b-portless-card-portless-sink-update
+sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:459:x2_portless_card_sink_gets_ports: assertion failed (bound_outputs (control, gvc_mixer_stream_get_id (sink_for_index (control, BT_SINK))) >= 
+# child process (/dc/x2-portless-card-sink-gets-ports/subprocess [4510]) stderr: "\n(~/h009/out-fu-dc-tests/t:4510): sound-cc-panel-WARNING **: 09:37:25.495: Sync_devices: Failed to match str
+sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:581:run_in_subprocess: child process (/dc/x2-portless-card-sink-gets-ports/subprocess [4510]) failed unexpectedly
+# sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:581:run_in_subprocess: child process (/dc/x2-portless-card-sink-gets-ports/subprocess [4510]) failed unexpectedly
+not ok 3 /dc/x2-portless-card-sink-gets-ports
+ok 4 /dc/x3-source-port-without-ui-device
+ok 5 /dc/x3b-sink-port-without-ui-device
+ok 6 /dc/x4-bt-two-ports
+sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:215:assert_active: 'found == expected' should be TRUE
+sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:216:assert_active: assertion failed (last_active_output == gvc_mixer_ui_device_get_id (expected)): (0 == 2)
+# child process (/dc/x4b-bt-two-ports-second-active/subprocess [4514]) stderr: "**\nsound-cc-panel:ERROR:~/h009/harness/dc-tests.c:215:assert_active: 'found == expected' should be TRUE\n**\ns
+sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:581:run_in_subprocess: child process (/dc/x4b-bt-two-ports-second-active/subprocess [4514]) failed unexpectedly
+# sound-cc-panel:ERROR:~/h009/harness/dc-tests.c:581:run_in_subprocess: child process (/dc/x4b-bt-two-ports-second-active/subprocess [4514]) failed unexpectedly
+not ok 7 /dc/x4b-bt-two-ports-second-active
+ok 8 /dc/x5-pa-bt-profile-switch
+ok 9 /dc/x6-pa-wired-and-hdmi
+exit 1
+target: pkg-config and libpulse-dev installed for run 3, then purged
