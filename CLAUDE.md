@@ -39,8 +39,8 @@ You do not remember previous sessions. This repository is your memory.
 
 If a session is interrupted, the private task board gives the current owner
 and state, and the task's evidence and card give the resume point. What a
-paused agent left on its machine is in its stop report, in the coordinator's
-log.
+paused agent left on its machine is in its stop report, which C records in
+`~/coordinator/PENDING-MAY.md`.
 
 ## Conventions
 
@@ -93,8 +93,10 @@ flight, and your work is committed (and pushed, unless it is rule S
 material). Start nothing new to reach a "better" point. When May says
 "now", stop now and record what is half-done. One exception: a
 `publish_aptly.py` run is not interrupted once it has consumed C's approval.
-The script writes its own `START` line to the activity log immediately
-before that; from that line on let it finish, which takes minutes. Stopping
+The script writes its own line to `~/AGENTS-LOG.md` immediately before
+that, `<time> START aptly publish <package> <version> (<task>)` (the
+owner's earlier manual `START` line is not it); from that line on let it
+finish, which takes minutes. Stopping
 it there leaves a used approval, a half-made switch or a live package with
 no publish record. Before that point it may be stopped. A run that has not
 been started is not started, and its approval is left to expire. The target
@@ -103,9 +105,9 @@ resume.
 
 **Before you stop**, record the resume point and send C the rest:
 
-- in the task evidence: `resume_state`, the state to resume from, and
-  beside it the next step;
-- in your stop report to C, who writes it into the coordinator's log: what
+- in the task's private evidence JSON (never a gated card): `resume_state`,
+  the state to resume from, and beside it the next step;
+- in your stop report to C, who records it in `~/coordinator/PENDING-MAY.md`: what
   is left on your target (temporary drop-ins, debug files, test helpers,
   kernel arguments), the snapshot it sits on, powered on or off; and the
   background work still running (tmux session, log path, PID and, for an
@@ -167,8 +169,8 @@ resume.
 Read `docs/CONTRIBUTING-UPSTREAM.md` before preparing a bug report, an SRU, a
 merge request or a reply to review. The three rules that matter most:
 
-- **Nothing leaves this machine without May reading it and agreeing.** Every
-  contribution goes out under his name. **The coordinator writes what goes out
+- **Nothing leaves this machine without May reading it and agreeing, and May
+  sends it himself.** Every contribution goes out under his name. **The coordinator writes what goes out
   and reads what comes back** (`docs/COORDINATOR.md`); you supply the technical
   facts and check the draft for them. The coordinator may pass reading and a
   first draft to the Upstream Liaison (`docs/LIAISON.md`), which gives you no

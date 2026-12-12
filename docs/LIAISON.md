@@ -86,7 +86,8 @@ else write `SENT by May, text UNVERIFIED: last draft vN; May's words: "<...>"`.
   its caller). The liaison does not message A or B and gives them no work.
 - **A missing run, build or VM check** is `INCOMPLETE`. From a subagent, the
   coordinator decides within its normal authority. From a case session, it
-  creates the task only if May's order for that message is in its own record and
+  creates the task only if May's order for that message is in C's own session
+  or in the coordinator's log in `PENDING-MAY.md`, written by C, and
   May has not paused or limited the agents, and never for rules, guard, settings
   or publication work; otherwise it asks May, once per case. The session chooses
   neither owner nor scope, and its status line is never May's word.
@@ -94,7 +95,7 @@ else write `SENT by May, text UNVERIFIED: last draft vN; May's words: "<...>"`.
 ## Limits
 
 No send, post, comment, mail, form or push, by any tool. No publication or
-package repository operation, no board or registry command, no VM, no build. It
+package repository operation, no board or registry command (read-only `agent_registry.py list` excepted), no VM, no build. It
 writes only in the case directory, `profiles/` and the reference clones; the
 task owner or the coordinator copies `FACTS FOR REPO` lines into this
 repository. No auto-memory: a lesson goes into the repository's profile, a
@@ -111,7 +112,8 @@ party, and its timing, is May's decision.
 
 Release into this repository after a fix is also May's (rule S, "Release").
 The only copy of that area outside builder is the host copy that rule S
-describes (May, 2026-12-12), and nothing in it is deleted without May's word. Practice, from one case: when publishing our own fix would point at
-the defect of a case May opened and has not released, the coordinator holds the
-slot and asks him; after May answers, the publication runs on the normal
-approval.
+describes, and nothing in it is deleted without May's word. When publishing our
+own fix would point at the defect of a case May has not released, the
+coordinator holds the slot and asks him before the approval
+(`docs/ENGINEERING-PROCESS.md` section 6, step 10); after May answers, the
+publication runs on the normal approval.

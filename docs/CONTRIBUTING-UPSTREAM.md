@@ -352,7 +352,9 @@ Run the whole list. Any "no" means it does not go out.
 [ ] Signed-off-by from May only; Assisted-by present, in the form for that
     repository
 [ ] Code for a foreign repository: conformance verdict (7a) is CONFORMS, or
-    REVISE with the missing sign-off as its only finding
+    REVISE with the missing sign-off as its only finding (texts prepared
+    before 2026-12-10 are checked against the repository's rules directly
+    until May opens a case for them)
 [ ] Prose free of machine register, emoji and self-praise
 [ ] For an SRU: all four sections, [Where problems could occur] is not "None"
 [ ] For a deferred draft: step 1 re-run today, not when the draft was written

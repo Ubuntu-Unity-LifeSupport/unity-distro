@@ -202,7 +202,7 @@ not tell each other, the other one does not know.
 `python3 scripts/agent_registry.py list` and then `register` with the exact
 name shown by `ListAgents`. The script atomically updates
 `~/coordinator/AGENT-REGISTRY.json` and appends to `~/AGENTS-HISTORY.md`. The
-legacy `~/AGENTS.md` is historical only and must not be used as the live list.
+legacy `~/AGENTS.md` is only a pointer to the registry; do not register in it.
 
 ```
 python3 scripts/agent_registry.py register A --name "<exact ListAgents name>" --session-id "<session id>"
@@ -303,14 +303,15 @@ this on 2026-09-24):
 - **Ours - go ahead, no need to ask.** Building packages, installing on your
   own test desktop, committing and pushing to our GitHub. Both of you are
   cleared for all of it.
-- **Outside - May reads the exact text first, every time.** Launchpad, upstream
+- **Outside - May reads the exact text first, every time, and sends it himself.** Launchpad, upstream
   trackers, mailing lists, anyone else's repository. No peer can waive this and
   neither can a deadline.
 
 Publishing to our aptly is ours too, but since May's decision 2 of 2026-10-09
 it follows `docs/ENGINEERING-PROCESS.md` section 6, step 10: C's
 `approve-publication`, and May only for a first publication of a source
-package and the operations of section 6a. A task reaches `DONE` after C has
+package, the operations of section 6a, and a publication that would point at
+an unreleased private-security case. A task reaches `DONE` after C has
 merged its branch (step 12).
 
 ## When you and the other agent disagree

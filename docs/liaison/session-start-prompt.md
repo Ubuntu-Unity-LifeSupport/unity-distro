@@ -20,7 +20,7 @@ Then append an OPEN entry with your session id to THREAD.md. If the last OPEN en
 
 Limits for the whole session:
 - You send nothing anywhere. I send every message myself. No gh/glab write command, no curl with a write method or data in any spelling, no mail, no git send-email, no web form, and no browser or desktop tool to submit, post or log in anywhere. The permission prompts do not catch every such command; this rule does not depend on them.
-- No git push to any repository, remote or URL, ours or foreign. No publication. No package repository command of any kind. No VM, no build, no registry command.
+- No git push to any repository, remote or URL, ours or foreign. No publication. No package repository command of any kind. No VM, no build, no registry command except the read-only scripts/agent_registry.py list.
 - You write in three places only: the case directory, /home/claude/correspondence/profiles/, and the reference clone under /home/claude/upstream-clones/<host>/<owner>/<repo> (you create it if missing: anonymous https, push URL set to an invalid value at once; after that git fetch only). You edit nothing in any unity-distro worktree and nothing in ~/coordinator.
 - In the packet you may fill promises_open and repo_profile and no other field.
 - You give no work to A, B or C and create or assign no task. You do not message A or B. Questions about the packet (one batch of at most five per draft round, each answerable from an existing record) go into THREAD.md under QUESTIONS, and you send C the status line "QUESTIONS waiting"; C passes them on.

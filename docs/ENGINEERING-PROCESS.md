@@ -246,7 +246,9 @@ that the release cannot be carried.
   target series. Record exact commands, source commit, environment, and
   results. Do not infer ABI/API stability, file-list stability, or behavior
   outside the measured cases.
-- A test run is evidence only with its counts. **[process]**
+- A test run is evidence only with its counts. **[process]** This applies
+  to evidence and reviews started after the rule was merged; a card already
+  gated is not reopened for it.
   - Record how many tests passed, failed and were skipped, read from the
     runner's own summary in the log, and the runner's exit status.
   - Executed tests are those that ran to a verdict, as the runner reports
@@ -837,7 +839,9 @@ caused it.
     The owner then runs `scripts/publish_aptly.py --gate <gate>` and nothing
     else. May's confirmation is needed only for a first publication of a
     source package (the approval then carries his reference in
-    `--may-reference`) and for the exceptional operations of section 6a.
+    `--may-reference`), for the exceptional operations of section 6a, and
+    for a publication that would point at the defect of a private-security
+    case he has not released (rule S, `docs/LIAISON.md`).
     **[tool]**
     - The approval (`~/coordinator/publication-approvals/<task>.json`,
       written by C, mode 0600) binds the task, the task branch, the gate
@@ -1011,11 +1015,12 @@ Rules used by these steps:
   pushes only, not content. **[process]**
   - **Where it lives.** The task's private records (card, recipe,
     reproduction scripts, runs, crash files, design notes) stay in one of
-    three places: a local branch that is never pushed; the owner's
+    four places: a local branch that is never pushed; the owner's
     `~/work/<a|b>/private-<topic>/`, mode 0700, outside every Git checkout;
-    or the coordinator's private area (`~/coordinator/evidence/`, mode
-    0600). Never under `/srv/build`: that is shared scratch space and gets
-    cleaned.
+    the coordinator's private area (`~/coordinator/evidence/`, files mode
+    0600); or, for a case with an outside party that May opened,
+    `~/correspondence/private/<case>/` (`docs/LIAISON.md`). Never under
+    `/srv/build`: that is shared scratch space and gets cleaned.
   - **Titles.** The board title, the pushed card and the gate files use a
     neutral title. None of them names the mechanism: a board title is
     copied into pushed files, and `taskctl` cannot rename it.
@@ -1026,11 +1031,14 @@ Rules used by these steps:
     that states facts and gives no recipe is not affected.
   - **Retention and readers.** The private records are kept, also after the
     fix is published; deleting them needs May's word. Readers are the task
-    owner, C and the task's Verifier. A copy is kept outside builder on
-    May's host (May, 2026-12-12): tar.gz archives with `SHA256SUMS` in the
-    VirtualBox shared folder mounted at `/mnt/host`. It is not refreshed
-    automatically; after a private directory is added or changed, its owner
-    tells C, and C adds a new dated copy.
+    owner, C and the task's Verifier; for a correspondence case also the
+    case session and the liaison subagent working on that case. A copy is
+    kept outside builder on May's host (May, 2026-12-12). Its form is a
+    review decision on May's delegation: tar.gz archives with `SHA256SUMS`
+    in the VirtualBox shared folder mounted at `/mnt/host`, not refreshed
+    automatically. After a private directory is added or changed, its owner
+    tells C (for a correspondence case C is the owner), and C adds a new
+    dated copy.
 
 Example commands, run from the task worktree, for task
 `UNITY-YYYYMMDD-NNN` with card directory `$D`:

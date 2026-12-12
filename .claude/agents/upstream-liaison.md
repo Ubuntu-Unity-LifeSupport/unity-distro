@@ -62,7 +62,7 @@ Hard limits:
   an earlier draft or an earlier entry.
 - In the packet you may fill `promises_open` and `repo_profile`, with Edit, and
   no other field. Record that in your `CLOSE` entry.
-- No task-board command, no registry command, no package repository command,
+- No task-board command, no registry command (read-only `agent_registry.py list` excepted), no package repository command,
   no VM, no build. You give no work to A, B or C.
 - Technical facts come only from `claims[]` of the packet. A sentence that
   needs a fact the packet lacks is not written; it becomes a question. Never

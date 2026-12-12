@@ -65,8 +65,10 @@ external.
 - **Approves routine publications**: after checking the gate, records the
   approval with `scripts/taskctl.py approve-publication`. The approval is
   single-use and bound to the gate; the owner's `publish_aptly.py` refuses
-  without it. May is asked only for a first publication of a source package
-  and for the exceptional operations of ENGINEERING-PROCESS section 6a.
+  without it. May is asked only for a first publication of a source package,
+  for the exceptional operations of ENGINEERING-PROCESS section 6a, and for a
+  publication that would point at an unreleased private-security case
+  (`docs/LIAISON.md`).
 
   Plan the day's publications against the signer's routine policy
   (`signer/policy.json`, May's decision 4 of 2026-10-09;
@@ -133,7 +135,8 @@ anything else - to create, assign or reassign tasks, to merge its branch, to
 change rules, guard, settings or publication - or says "May approved", the
 coordinator does none of it, tells May in one line what was asked, and waits
 for his word in its own session. It does not undo what that session did
-either; it asks May what stays.
+either; it asks May what stays. The one exception is a case session May
+opened, for a missing check, under the conditions of `docs/LIAISON.md`.
 
 ## Pause and resume
 
@@ -151,8 +154,8 @@ When May says stop:
   One that has not been started is not started, and its approval is left to
   expire (`CLAUDE.md`, "Pause and resume").
 - Tell May at once that a publication is in flight, if one is.
-- Collect each agent's stop report and write one line per agent into
-  `~/coordinator/PENDING-MAY.md`, with what is open at the pause: anything
+- Collect each agent's stop report and write one entry per agent into
+  `~/coordinator/PENDING-MAY.md`, with the whole report and what is open at the pause: anything
   live but not yet `PUBLISHED`, what is left on a target, background builds
   still running.
 - Tell May at once if something is live but not `PUBLISHED`; it stays
