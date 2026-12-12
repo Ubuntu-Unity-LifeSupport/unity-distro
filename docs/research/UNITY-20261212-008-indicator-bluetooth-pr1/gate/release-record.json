@@ -1,0 +1,29 @@
+{
+ "task_id": "UNITY-20261212-008",
+ "package": "indicator-bluetooth",
+ "target_series": "resolute",
+ "candidate_version": "0.0.6+17.10.20170605-0ubuntu7+unity2",
+ "source_commit": "0349094dc83d95b986b90de0611b9d2e7e67cbbd",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/b/UNITY-20261212-008",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261212-008-indicator-bluetooth-pr1/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "external PR #1 (Aleksandr Gusarov) as is plus our changelog commit; source, source package, build and target evidence with a mock BlueZ (verifier.md, REVIEWED); Design Challenger APPROVE (dc-round1.md); user-visible: unpaired scan results no longer listed, a connected but unpaired and untrusted device leaves the menu on disconnect; first source upload of indicator-bluetooth (1.0 non-native, Ubuntu's orig tarball); known gaps UNITY-20261212-010, -011",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261212-008-indicator-bluetooth-pr1/gate/target-test.txt",
+  "debs": {
+   "indicator-bluetooth_0.0.6+17.10.20170605-0ubuntu7+unity2_amd64.deb": "886a998ac5d93f584fc626d4849c717f36f3a6d78b3aa32defead48b211257a2"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261212-008-indicator-bluetooth-pr1/README.md",
+  "verification_record": "docs/research/UNITY-20261212-008-indicator-bluetooth-pr1/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}
