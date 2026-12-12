@@ -110,3 +110,9 @@ corrected; round 3 **PASS**, REVIEWED.
   this build added (`snapshot-diff.txt`).
 - Version safety: SAFE (`version-safety.json`).
 - Peer notice: B's ACK (`peer-ack.txt`).
+
+## Published
+
+unity-control-center +unity4 published 2026-12-12 12:12:27Z (snapshot `unity-resolute-20261212-014`). Served debs equal
+the build; upgrade from the live repository on target and the reproduction sequence: no crash
+(`gate/target-verification.txt`).
