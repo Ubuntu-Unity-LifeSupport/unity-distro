@@ -1,0 +1,2 @@
+# gap.sh PID SECONDS - gaps between wakeups (context switches in) of one process
+timeout -s INT $2 bpftrace -B line -e "tracepoint:sched:sched_switch /args->next_pid == $1/ { printf(\"%llu\\n\", nsecs/1000000); }" 2>/dev/null | awk -v p=$1 'BEGIN{"cut -d. -f1 /proc/uptime"|getline s} /^[0-9]+$/{if(prev!=""){g=$1-prev; n++; if(g>max)max=g; if(g>5000)b5++; if(g>10000)b10++; if(g>15000)b15++} else first=$1; prev=$1} END{printf "pid %s: %d wakes over %.0f s (first to last), longest gap %.1f s; gaps >5s %d, >10s %d, >15s %d\n",p,n+1,(prev-first)/1000,max/1000,b5,b10,b15}'

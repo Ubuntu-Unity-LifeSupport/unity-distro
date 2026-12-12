@@ -1,0 +1,14 @@
+UNITY-20261017-001, unity-settings-daemon 15.04.1+21.10.20220802-0ubuntu7+unity18, live check on target-desktop, 2026-12-12
+Published 2026-12-12T01:50:31Z, snapshot unity-resolute-20261017-001 (publish record UNITY-20261017-001.json).
+Served debs (apt-get download from http://192.168.56.10:8080 on target), sha256 equal to the build manifest:
+1deb9bb9cc9a6b5af9b6105634c028faa50bbffb8b1aefe380ddcc064fbde914  libunity-settings-daemon1_15.04.1+21.10.20220802-0ubuntu7+unity18_amd64.deb
+41545974311609a3f508ff8287b0d1adb17655048f21dda5c4aaf44b24f78844  libunity-settings-daemon-dev_15.04.1+21.10.20220802-0ubuntu7+unity18_amd64.deb
+f57be6bd55f5d7f4e737ca23632fc9487ebab2904c87346af39ebc402686fcee  unity-settings-daemon_15.04.1+21.10.20220802-0ubuntu7+unity18_amd64.deb
+2199720aad6d52fc01bde5a9f7386571a8390e61cc2c8e2e89fcf751d3f17e3e  unity-settings-daemon-dev_15.04.1+21.10.20220802-0ubuntu7+unity18_amd64.deb
+2015ffbfca3df399963268cef404f778cc065d1afd724d4539eb09efb45208b0  unity-settings-daemon-schemas_15.04.1+21.10.20220802-0ubuntu7+unity18_all.deb
+
+01:51Z apt-get install --only-upgrade from the live repository over +unity17 (apt candidate +unity18); poweroff, safe_to_snapshot=true, start;
+captured at uptime 3 min: target/S1-live-usd18.txt.
+Result: one unity-settings-daemon, MainPID of unity-settings-daemon.service, parent systemd, NRestarts=0; one light-locker, child of
+cinnamon-session; no app unit restarted; inventory as S1 except the AT-SPI bus, started by cinnamon-session in this boot (as in S0b
+with +unity17), which confirms that difference as boot-to-boot variation.

@@ -1,0 +1,12 @@
+UNITY-20261017-001, unity-settings-daemon 15.04.1+21.10.20220802-0ubuntu7+unity18 on target-desktop, 2026-12-12
+Debs installed (sha256, equal to build-usd/ manifest):
+f57be6bd55f5d7f4e737ca23632fc9487ebab2904c87346af39ebc402686fcee  unity-settings-daemon_15.04.1+21.10.20220802-0ubuntu7+unity18_amd64.deb
+1deb9bb9cc9a6b5af9b6105634c028faa50bbffb8b1aefe380ddcc064fbde914  libunity-settings-daemon1_15.04.1+21.10.20220802-0ubuntu7+unity18_amd64.deb
+2015ffbfca3df399963268cef404f778cc065d1afd724d4539eb09efb45208b0  unity-settings-daemon-schemas_15.04.1+21.10.20220802-0ubuntu7+unity18_all.deb
+
+01:31Z apt install of the three debs over 0ubuntu7+unity17; then poweroff, safe_to_snapshot=true, start; captured at uptime 3 min: S1-usd18.txt
+01:36Z apt downgrade to +unity17 from our repository; same cold cycle; captured: S0b-usd17.txt
+Result: one unity-settings-daemon, MainPID of unity-settings-daemon.service, NRestarts=0, parent systemd; one light-locker, child of cinnamon-session;
+no app unit restarted; no cinnamon-session warning other than 'logind session taken from User.Display' (both states).
+Differences S0b/S1 apart from versions and the new key: at-spi bus started by cinnamon-session (S0b) or at-spi-dbus-bus.service (S1),
+and which copy of zeitgeist-datahub wins. Both are races of the two launchers; S0 of 2026-12-10 (+unity17) matches S1 in both.

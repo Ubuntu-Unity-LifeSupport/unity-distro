@@ -3,26 +3,31 @@
 Test desktop: `target` (192.168.56.20, VM `target-desktop`, snapshot `Clean-updated-2026-09-23`)
 Build directory: `~/work/a`
 
-## Now (2026-10-12 14:25Z)
+## Now (2026-12-10, paused)
 
-New session of A (2026-10-12), after the permission-model freeze was lifted.
+Paused by May's order (through C); resume only when C writes.
 
-In progress:
-- **UNITY-20261009-001** (SECURITY, details private): unity-settings-daemon
-  `+unity14`, IMPLEMENTING. Local package and meta branches
-  `a/UNITY-20261009-001`, nothing pushed. Next: the gate build passes its
-  tests, then target, Verifier, publication slot.
+**UNITY-20261017-001** (one launcher for autostart entries), with UNITY-20261202-006 as far as its u-s-d gate needs it.
+Branch `a/UNITY-20261017-001`, worktree `~/work/a/unity-distro-1017-001`. Package commits are local, not pushed:
+unity-settings-daemon `32358e4` (+unity18), unity-session `d908ae1` (+unity3, built).
 
-Queued for A after it:
-- **UNITY-20261008-023** (INVESTIGATING): cinnamon-session presence idle in
-  the Unity session (org.cinnamon.Muffin.IdleMonitor in u-s-d); May chose
-  idle blank+lock with the delay from `org.gnome.desktop.session idle-delay`.
-- **UNITY-20260928-008** (BLOCKED, waits for May): research for his decision.
+Resume, in this order:
+1. After C's "cache ready": build unity-settings-daemon +unity18 (`/srv/build/A-1017-001/rebuild-usd.sh` in tmux, copy
+   in `~/work/a/drafts-1017-001/rebuild-20261210/`). Check that the chroot is not older than the gate's 7 days.
+2. State S1 of the test plan on target, card, PATCHES, Verifier, gate (known gap: UNITY-20261210-001), C's approval,
+   publication, live check.
+3. cinnamon-session +unity11, not started: after B's +unity10 is live.
+4. unity-session +unity3 last. Then pause again.
 
-Finished since the last update (DONE): UNITY-20261002-012, UNITY-20260927-053,
-UNITY-20261008-024; UNITY-20261002-013 closed as ALREADY_FIXED.
+Plan and draft card: `docs/research/UNITY-20261017-001-autostart-one-launcher/`.
 
 ## State of `target`
+
+2026-12-10: restored from `Published-stack-2026-10-08`, full-upgraded to the live versions, cold-cycled, then shut
+down for the pause. cinnamon-session +unity9, light-locker +unity6, unity +unity16, unity-session +unity2,
+unity-settings-daemon +unity17, compiz-core +unity3, lightdm +unity2, xserver-xorg-core +unity2, kernel 7.0.0-48.
+No test packages, no cinnamon-session debug drop-in. `~/.dirty` present (it is part of that snapshot).
+Earlier states below are history:
 
 2026-10-08 03:15Z: published stack from our repository, including u-s-d
 +unity11 (the three debs taken from the repository with apt-get download,
