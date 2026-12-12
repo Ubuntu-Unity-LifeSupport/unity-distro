@@ -1,0 +1,45 @@
+Sat Dec 12 10:11:58 UTC 2026
+libunity-control-center1 15.04.0+23.04.20230220-0ubuntu13+unity3
+pulseaudio 1:17.0+dfsg1-2ubuntu4
+unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity3
+seat0 session: Active=yes LockedHint=no  vt=tty7
+card alsa_card.pci-0000_00_05.0
+   profile output:analog-stereo+input:analog-stereo; default source alsa_input.pci-0000_00_05.0.analog-stereo
+   sources: 8:alsa_output.pci-0000_00_05.0.analog-stereo.monitor 9:alsa_input.pci-0000_00_05.0.analog-stereo 
+   level-meter streams: 
+MALLOC_PERTURB_=unset PANEL_WRAP=none
+Running as unit: ucc-014.service; invocation ID: 56ac87f5ef4845df87742cc3ca02fa2c
+panel pid 8320
+   profile output:analog-stereo+input:analog-stereo; default source alsa_input.pci-0000_00_05.0.analog-stereo
+   sources: 8:alsa_output.pci-0000_00_05.0.analog-stereo.monitor 9:alsa_input.pci-0000_00_05.0.analog-stereo 
+   level-meter streams: #2@9 
+sequence: input:analog-stereo output:analog-stereo output:analog-stereo+input:analog-stereo output:analog-surround-21 output:analog-stereo+input:analog-stereo
+-- profile input:analog-stereo: panel ActiveState=active SubState=running MainPID=8320 crash-file=0
+   profile input:analog-stereo; default source alsa_input.pci-0000_00_05.0.analog-stereo
+   sources: 9:alsa_input.pci-0000_00_05.0.analog-stereo 10:auto_null.monitor 
+   level-meter streams: #2@9 
+-- profile output:analog-stereo: panel ActiveState=active SubState=running MainPID=8320 crash-file=0
+   profile output:analog-stereo; default source alsa_output.pci-0000_00_05.0.analog-stereo.monitor
+   sources: 11:alsa_output.pci-0000_00_05.0.analog-stereo.monitor 
+   level-meter streams: 
+-- profile output:analog-stereo+input:analog-stereo: panel ActiveState=active SubState=running MainPID=8320 crash-file=1
+   profile output:analog-stereo+input:analog-stereo; default source alsa_input.pci-0000_00_05.0.analog-stereo
+   sources: 11:alsa_output.pci-0000_00_05.0.analog-stereo.monitor 12:alsa_input.pci-0000_00_05.0.analog-stereo 
+   level-meter streams: 
+-- profile output:analog-surround-21: panel ActiveState=inactive SubState=dead MainPID=0 crash-file=1
+   profile output:analog-surround-21; default source alsa_output.pci-0000_00_05.0.analog-surround-21.monitor
+   sources: 14:alsa_output.pci-0000_00_05.0.analog-surround-21.monitor 
+   level-meter streams: 
+-- profile output:analog-stereo+input:analog-stereo: panel ActiveState=inactive SubState=dead MainPID=0 crash-file=1
+   profile output:analog-stereo+input:analog-stereo; default source alsa_input.pci-0000_00_05.0.analog-stereo
+   sources: 16:alsa_output.pci-0000_00_05.0.analog-stereo.monitor 17:alsa_input.pci-0000_00_05.0.analog-stereo 
+   level-meter streams: 
+== result (after 20 s): ActiveState=inactive Result=success ExecMainCode=0 ExecMainStatus=0 
+[ 7244.922336] mike-virtualbox unity-control-center[8320]: Unable to find stream for bar '(null)'
+[ 7245.183194] mike-virtualbox unity-control-center[8320]: active_output_update - couldn't find a stream from the supposed active output
+[ 7245.183325] mike-virtualbox unity-control-center[8320]: active_input_update - couldn't find a stream from the supposed active input
+[ 7258.796398] mike-virtualbox unity-control-center[8320]: pa_stream_disconnect failed, res = -15
+[ 7266.076321] mike-virtualbox systemd[1213]: ucc-014.service: Main process exited, code=dumped, status=11/SEGV
+[ 7266.089297] mike-virtualbox systemd[1213]: ucc-014.service: Failed with result 'core-dump'.
+[ 7266.089521] mike-virtualbox systemd[1213]: ucc-014.service: Consumed 812ms CPU time over 21.449s wall clock time, 154.1M memory peak.
+crash files: _usr_bin_unity-control-center.1000.crash

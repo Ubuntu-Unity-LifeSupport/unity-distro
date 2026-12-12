@@ -1,0 +1,43 @@
+Sat Dec 12 10:16:29 UTC 2026
+libunity-control-center1 15.04.0+23.04.20230220-0ubuntu13+unity4
+pulseaudio 1:17.0+dfsg1-2ubuntu4
+unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity4
+seat0 session: Active=yes LockedHint=no  vt=tty7
+card alsa_card.pci-0000_00_05.0
+   profile output:analog-stereo+input:analog-stereo; default source alsa_input.pci-0000_00_05.0.analog-stereo
+   sources: 48:alsa_output.pci-0000_00_05.0.analog-stereo.monitor 49:alsa_input.pci-0000_00_05.0.analog-stereo 
+   level-meter streams: 
+MALLOC_PERTURB_=165 PANEL_WRAP=none
+Running as unit: ucc-014.service; invocation ID: 26ca29981ffb4811b76eb81736f00173
+panel pid 10521
+   profile output:analog-stereo+input:analog-stereo; default source alsa_input.pci-0000_00_05.0.analog-stereo
+   sources: 48:alsa_output.pci-0000_00_05.0.analog-stereo.monitor 49:alsa_input.pci-0000_00_05.0.analog-stereo 
+   level-meter streams: #15@49 
+sequence: input:analog-stereo output:analog-stereo output:analog-stereo+input:analog-stereo output:analog-surround-21 output:analog-stereo+input:analog-stereo
+-- profile input:analog-stereo: panel ActiveState=active SubState=running MainPID=10521 crash-file=0
+   profile input:analog-stereo; default source alsa_input.pci-0000_00_05.0.analog-stereo
+   sources: 49:alsa_input.pci-0000_00_05.0.analog-stereo 50:auto_null.monitor 
+   level-meter streams: #15@49 
+-- profile output:analog-stereo: panel ActiveState=active SubState=running MainPID=10521 crash-file=0
+   profile output:analog-stereo; default source alsa_output.pci-0000_00_05.0.analog-stereo.monitor
+   sources: 51:alsa_output.pci-0000_00_05.0.analog-stereo.monitor 
+   level-meter streams: 
+-- profile output:analog-stereo+input:analog-stereo: panel ActiveState=active SubState=running MainPID=10521 crash-file=0
+   profile output:analog-stereo+input:analog-stereo; default source alsa_input.pci-0000_00_05.0.analog-stereo
+   sources: 51:alsa_output.pci-0000_00_05.0.analog-stereo.monitor 52:alsa_input.pci-0000_00_05.0.analog-stereo 
+   level-meter streams: #16@52 
+-- profile output:analog-surround-21: panel ActiveState=active SubState=running MainPID=10521 crash-file=0
+   profile output:analog-surround-21; default source alsa_output.pci-0000_00_05.0.analog-surround-21.monitor
+   sources: 54:alsa_output.pci-0000_00_05.0.analog-surround-21.monitor 
+   level-meter streams: 
+-- profile output:analog-stereo+input:analog-stereo: panel ActiveState=active SubState=running MainPID=10521 crash-file=0
+   profile output:analog-stereo+input:analog-stereo; default source alsa_input.pci-0000_00_05.0.analog-stereo
+   sources: 56:alsa_output.pci-0000_00_05.0.analog-stereo.monitor 57:alsa_input.pci-0000_00_05.0.analog-stereo 
+   level-meter streams: #17@57 
+== result (after 20 s): ActiveState=active Result=success ExecMainCode=0 ExecMainStatus=0 
+[ 7515.428225] mike-virtualbox unity-control-center[10521]: Unable to find stream for bar '(null)'
+[ 7515.644092] mike-virtualbox unity-control-center[10521]: active_output_update - couldn't find a stream from the supposed active output
+[ 7515.644306] mike-virtualbox unity-control-center[10521]: active_input_update - couldn't find a stream from the supposed active input
+[ 7529.321415] mike-virtualbox unity-control-center[10521]: pa_stream_disconnect failed, res = -15
+[ 7537.441748] mike-virtualbox unity-control-center[10521]: pa_stream_disconnect failed, res = -15
+crash files: 
