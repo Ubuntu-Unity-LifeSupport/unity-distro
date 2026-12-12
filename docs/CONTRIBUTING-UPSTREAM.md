@@ -1,11 +1,15 @@
 # Sending work upstream
 
 Rules for anything that leaves this machine: Launchpad bugs, SRU uploads, merge
-requests to `gitlab.com/ubuntu-unity`, mailing list posts.
+requests to `gitlab.com/ubuntu-unity`, mailing list posts, and issues, pull
+requests, patches, comments and security reports to any other project's
+tracker, repository or contact address. A reply to an outside person in our
+own tracker is covered too.
 
-Nothing goes out without May reading the final text and agreeing. Not the agent
-on builder, not the session on the host. Every contribution carries his name and
-his signature.
+Nothing goes out without May reading the final text and agreeing, and May
+sends it himself. No agent session and no subagent sends anything. Every
+contribution carries his name and his signature. Who drafts, where threads and
+drafts are kept, and how a security report is kept private: `docs/LIAISON.md`.
 
 ## Why these rules exist
 
@@ -138,7 +142,9 @@ We saved a maintainer's time rather than spending it.
 ## 1a. Deferred submissions are re-verified, not just re-read
 
 Finished work waits in `docs/upstream/<package>-<topic>/` until May is ready to
-send it. The longer a draft sits, the likelier the ground has moved underneath
+send it. For a contribution started from 2026-12-10 on, the unsent text itself
+waits in the correspondence area (`docs/LIAISON.md`), not in this repository.
+The longer a draft sits, the likelier the ground has moved underneath
 it, so step 1 above is run again immediately before sending - not skimmed,
 executed:
 
@@ -219,9 +225,14 @@ A wrong sign-off is not a style slip. It is a false legal statement.
   Origin, a statement of the right to submit the code. An AI cannot make it and
   it must never be added on an AI's behalf. The Linux kernel states plainly that
   coding assistants must not add `Signed-off-by`.
+- An agent never adds it for May on its own initiative: he adds it himself or
+  directs it. If the target repository requires the line and it is missing, the
+  conformance check (section 7a) returns `REVISE`: May adds it, directs it, or
+  decides not to send.
 - AI involvement is marked with a separate trailer. The kernel uses
   `Assisted-by: LLM <model/tool>`, and that spelling is becoming the common
-  convention elsewhere.
+  convention elsewhere. It is our form too, unless May chose another form
+  for that repository (recorded in its profile, section 7a).
 - Ordinary tools - compiler, git, editor - are never named in trailers. Only AI
   and specialised analysers.
 - One honest sentence in the merge request or bug comment saying which part of
@@ -254,6 +265,10 @@ rejection or ping for attention. A rejection is accepted quietly, with thanks.
 
 ## 7. Commit format (Debian/Ubuntu)
 
+For any other project use the target repository's own form - subject, body,
+issue reference, trailers - as its contribution rules and recent commits show
+it. The form below applies to Debian and Ubuntu.
+
 - First line is the summary, under 79 columns, no trailing full stop.
 - A blank line after it is mandatory. Without it `git log --oneline`,
   `shortlog` and `rebase` all misbehave.
@@ -263,6 +278,26 @@ rejection or ping for attention. A rejection is accepted quietly, with thanks.
   `* d/p/patch-name.patch: what it does (LP: #NNN)`.
 - The patch is self-contained: the description alone should explain what and
   why, with no need to read the surrounding conversation.
+
+## 7a. Conformance with the target repository's rules
+
+Code sent to a foreign repository must look like that repository's code, not
+like ours. Two files carry the check; templates are in `docs/liaison/`:
+
+- a **profile** of the repository, written from its own files and re-read
+  when its base branch moves: contribution rules, how they take changes,
+  commit form, sign-off policy, AI policy and trailer, code style, the tests
+  and CI they expect, the security channel;
+- a **per-patch checklist** against that profile: applies and builds on their
+  current head, one problem per commit, style of the surrounding file, their
+  commit form, author and trailers, their tests.
+
+The verdict is `CONFORMS`, `REVISE` or `INCOMPLETE`, with findings; there is
+no verdict with notes. The temporary `upstream-liaison` subagent runs it
+(`docs/LIAISON.md`), only for a case May opened. A verdict is not permission
+to send.
+
+A security report follows the private handling in `docs/LIAISON.md`.
 
 ## 8. The Ubuntu SRU process
 
@@ -312,8 +347,12 @@ Run the whole list. Any "no" means it does not go out.
 [ ] No unrelated test changes; any focused test change is justified
 [ ] I can explain every line without AI assistance
 [ ] Effect on existing users and backward compatibility thought through
-[ ] Commit: under 79 columns, blank line, explains why, carries (LP: #NNN)
-[ ] Signed-off-by from May only; Assisted-by present
+[ ] Commit in the target repository's form; for Debian/Ubuntu: under 79
+    columns, blank line, explains why, carries (LP: #NNN)
+[ ] Signed-off-by from May only; Assisted-by present, in the form for that
+    repository
+[ ] Code for a foreign repository: conformance verdict (7a) is CONFORMS, or
+    REVISE with the missing sign-off as its only finding
 [ ] Prose free of machine register, emoji and self-praise
 [ ] For an SRU: all four sections, [Where problems could occur] is not "None"
 [ ] For a deferred draft: step 1 re-run today, not when the draft was written

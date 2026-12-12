@@ -20,6 +20,13 @@ from memory:
   evidence/      logs, command output, screenshots - proof of both bug and fix
 ```
 
+Directories created before 2026-12-10 keep their texts here: they are ordinary
+bug reports and already part of this repository's history. For a new
+contribution the unsent text - `bug-report.md`, `sru.md`, `merge-request.md` -
+is kept outside this repository until it is sent (`../LIAISON.md`); its
+directory here holds `README.md`, the patch and `evidence/`. (Review decision,
+2026-12-10, on May's delegation.)
+
 Status of each is tracked in `docs/PATCHES.md`:
 `draft` -> `ready` -> `sent` -> `merged` / `rejected`.
 

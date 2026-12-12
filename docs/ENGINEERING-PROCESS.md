@@ -341,7 +341,10 @@ permanent team role. Skills define repeatable procedures; they do not execute
 automatically or own tasks. Physical agents A and B retain their assigned
 VMs, coordinator C assigns and tracks tasks, and temporary Investigator and
 Verifier subagents do bounded research or read-only review without persistent
-task or VM ownership.
+task or VM ownership. The Upstream Liaison of `docs/LIAISON.md`, the
+specialised role May asked for (`docs/DECISIONS.md`, 2026-10-09, decision 7),
+is not a permanent team role in this sense: it is not registered and owns no
+task and no VM.
 
 ## 6. Version and publish gates
 
@@ -1118,6 +1121,10 @@ Keep private coordination notes, credentials, and correspondent drafts out of
 the public repository. If a credential was committed, removing it from the
 current file does not remove it from Git history; rotate it and follow the
 repository owner's history-removal process separately.
+
+Correspondence with outside parties - threads, drafts, hand-over packets and
+private security material - is kept in `~/correspondence/`, outside every git
+worktree and outside `/srv/build` (`docs/LIAISON.md`).
 
 ## 9. Shell command guard
 

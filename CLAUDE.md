@@ -8,7 +8,9 @@ You do not remember previous sessions. This repository is your memory.
    `docs/ENGINEERING-PROCESS.md`; use `scripts/taskctl.py` for task-board
    changes. Never edit task rows by hand. Confirm whether you are A, B, or C;
    never infer a role from a stale session name. If you are A or B, use only your
-   assigned desktop and build directory.
+   assigned desktop and build directory. A liaison case session that May
+   opened with `docs/liaison/session-start-prompt.md` takes no letter and
+   follows that prompt and `docs/LIAISON.md` instead of steps 1-3.
 1. Run `ListAgents` and `scripts/agent_registry.py list`; register your
    explicitly assigned role with `scripts/agent_registry.py register`, then
    read the private `~/coordinator/TASKS.md` board and the last 20 lines of
@@ -168,9 +170,13 @@ merge request or a reply to review. The three rules that matter most:
 - **Nothing leaves this machine without May reading it and agreeing.** Every
   contribution goes out under his name. **The coordinator writes what goes out
   and reads what comes back** (`docs/COORDINATOR.md`); you supply the technical
-  facts and check the draft for them.
+  facts and check the draft for them. The coordinator may pass reading and a
+  first draft to the Upstream Liaison (`docs/LIAISON.md`), which gives you no
+  work. When the coordinator asks, you fill the technical half of the
+  hand-over packet as part of a task it assigned.
 - **`Signed-off-by:` is his alone** - it signs the DCO, which is a legal
-  statement. Mark AI involvement with `Assisted-by: LLM <model>` instead.
+  statement. Mark AI involvement with `Assisted-by: LLM <model>` instead,
+  unless May chose another form for that repository.
 - **Prove the bug before writing code**: reproduce it in a clean environment,
   check it is not already fixed, check nobody filed it, and test the exact
   scenario from the description rather than one that resembles it.

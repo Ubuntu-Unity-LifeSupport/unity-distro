@@ -28,11 +28,16 @@ external.
 - **Writes what goes out**: drafts every reply, bug report, SRU text and
   merge-request description. Nothing leaves without May reading the exact text
   and agreeing - that rule does not move, and the coordinator is the one who
-  brings him the text to read.
+  brings him the text to read. For a case May has opened, the coordinator may
+  have a temporary `upstream-liaison` subagent read the thread, write the first
+  draft of a first message or run a conformance check, and creates the hand-over
+  packet. Which cases go to a case session instead, and when a status line may
+  become a task: `docs/LIAISON.md`.
 - **Keeps the record of every conversation**, in two places, and the split
   matters. Working notes - the full thread, what is still unsaid and being
   saved for a follow-up, what we are unsure about, how to phrase something -
-  live in `~/coordinator/`, outside git. The repository gets the factual log
+  live in `~/correspondence/` (`docs/LIAISON.md`; older cases in
+  `~/coordinator/`), outside git. The repository gets the factual log
   only: who, when, what was sent, what came back, what was decided.
 
   **This repository is public, and the people we write to read it.** The
@@ -44,7 +49,10 @@ external.
   person it is about.
 - **Carries questions to May and answers back.** He can and does talk to you
   directly, but the default path is through the coordinator - so that a
-  question does not interrupt him three times from three sessions.
+  question does not interrupt him three times from three sessions. A liaison
+  case session (`docs/LIAISON.md`) is the exception: May opens it himself for
+  one case and works on its texts there. It gives nobody work and sends the
+  coordinator one-line status facts. May may keep any case here instead.
 - **Coordinates between A and B**: who takes what, what is blocked, what one of
   you found that the other needs. Not a manager of the work, a switchboard for
   it.
@@ -82,7 +90,9 @@ external.
   task owner delegates broad discovery to an isolated Investigator subagent,
   validates the concise findings, and records the task-wide result. The
   coordinator handles outside correspondence and task routing, not package
-  investigation.
+  investigation. Reading a foreign thread, or a foreign repository's
+  contribution rules, for a text that goes out is correspondence; the
+  coordinator does it or has the liaison subagent do it.
 - **Does not write code, build packages or decide technical questions.** When
   it has an opinion on your work it says so as an opinion, with its reasoning,
   and you are free to measure and disagree. Several times it has been wrong and

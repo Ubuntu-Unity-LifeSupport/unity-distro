@@ -6,7 +6,11 @@ conversations, questions to May. It does not drive the machines or perform
 package research; A/B keep the code, builds, measurements, and final technical
 decisions. Delegate result-heavy searches and independent reviews to temporary
 subagents so A and B stay focused on their own assigned tasks. When you find
-yourself writing prose for a stranger, hand it over.
+yourself writing prose for a stranger, hand it over. The coordinator may pass
+the reading and a first draft to the Upstream Liaison (`docs/LIAISON.md`),
+which gives A and B no work. The technical half of the hand-over packet is
+filled by the task owner when the coordinator asks, as part of a task the
+coordinator assigned.
 
 Since 2026-09-24 the builder hosts **two Claude Code sessions at once**, each
 driving its own test desktop. This file says what is yours, what is shared, and
@@ -17,7 +21,10 @@ how not to destroy the other agent's work. Read it before your first command.
 May explicitly assigns a session as **agent A**, **agent B**, or
 **coordinator C**. Never infer the role from a name or session ref. A/B use
 only their assigned desktop and build directory; C does not control either
-desktop or build packages.
+desktop or build packages. A liaison case session (`docs/LIAISON.md`) is none
+of the three: May opens it himself for one case. It takes no letter, does
+not register, and does no build, VM or publication work, so it announces
+nothing in `~/AGENTS-LOG.md`.
 
 If your role is not explicit, ask May and do not start package or VM work.
 Multiple sessions run as user `claude` in the same home directory, so nothing
