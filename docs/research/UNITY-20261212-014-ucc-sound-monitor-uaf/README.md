@@ -83,7 +83,7 @@ live +unity3 (`runs/install-unity4.txt`, sha256 there).
 The level meter follows the input: after each return to duplex the panel has one record stream on the new source
 (`level-meter streams` lines), none left on removed sources. The runs made with the current `repro.sh` set
 `G_SLICE=always-malloc` for the panel; the two full-sequence runs used the -009 script, which does not. The session's
-idle lock was switched off for the runs (every record shows the session unlocked at its start). Afterwards valgrind and the test debs were removed, the live +unity3 reinstalled and
+session was unlocked at the start of every run record. Afterwards valgrind and the test debs were removed, the live +unity3 reinstalled and
 the idle lock set back to 300 s (`runs/target-after-cleanup.txt`). PipeWire: not tested (no PipeWire target).
 
 ## Known gaps
@@ -97,4 +97,5 @@ the idle lock set back to 300 s (`runs/target-after-cleanup.txt`). PipeWire: not
 
 2026-12-12: round 1 **FAIL** on the card (a sentence said every run used `G_SLICE=always-malloc`; the two full-sequence
 runs did not); diff, changelog, build and the red/green records checked out. Card corrected and the target state after
-cleanup recorded; round 2 FAIL on one remaining wording (stack offsets), corrected.
+cleanup recorded; round 2 FAIL on one remaining wording (stack offsets),
+corrected; round 3 **PASS**, REVIEWED.
