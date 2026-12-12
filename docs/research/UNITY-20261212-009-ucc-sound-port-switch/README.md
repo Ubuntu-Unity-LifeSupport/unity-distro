@@ -139,3 +139,9 @@ with this build's dbgsym). Symbolized: `stop_monitor_stream_for_source()` (`pane
 stream on the level bar with `g_object_set_data()` without a reference; when a profile without input removes the
 source, it later calls `g_object_set_data()` on the freed stream. Separate task UNITY-20261212-014
 (`gvc-mixer-dialog.c`, not touched by this task).
+
+## Verifier
+
+2026-12-12: round 1 **FAIL** on the card (a PulseAudio table cell not supported by its record; the fatal-criticals runs
+without a recorded G_DEBUG value); commits, follow-up, changelog, build and harness checked out. After the runs were
+redone with the published script and the card corrected, round 2 **PASS**, REVIEWED.
