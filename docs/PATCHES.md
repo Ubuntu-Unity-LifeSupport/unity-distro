@@ -539,3 +539,9 @@ unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity4 (UNITY-20261212-014
 | Package | Patch / change | What it does | Upstream | Where | Status |
 |---|---|---|---|---|---|
 | unity-control-center | `sound: hold a reference to the monitored input stream` (+unity4, `bb0c1a3`, UNITY-20261212-014) | The Sound dialog's level meter kept its input `GvcMixerStream` without a reference; after a card profile switch removed the input, `stop_monitor_stream_for_source()` wrote to the freed stream and the panel crashed (SIGSEGV). The level bar now holds a reference until the monitor stops. Design Challenger APPROVE. | none (GNOME removed this code in its 3.31.90 rewrite) | [`research/UNITY-20261212-014-ucc-sound-monitor-uaf/`](research/UNITY-20261212-014-ucc-sound-monitor-uaf/) | published |
+
+unity 7.7.1+26.04.20260306-0ubuntu3+unity18 (UNITY-20261212-003)
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| unity | `SessionController: retry the grabs the end-session dialog did not get` (+unity18, `3ee8acf7`, UNITY-20261212-003) | The end-session dialog asked for the pointer and keyboard grabs once and ignored a refusal. Requested while the session's VT was inactive (e.g. a user switched back with Ctrl+Alt+F<n> while light-locker still held its grabs), it stayed on screen with no input. The dialog now asks only for the grab it lacks: again on unlock (LockedHint false, Unity's own unlock), on the session becoming active, on a compiz ungrab and on a repeated request, and otherwise after a 100 ms to 2 s backoff, never while the session is locked or inactive. A keyboard grab obtained late moves the input focus to the dialog. The foreground path makes the same X calls as before. | none (ours); related open LP #1506095, #1369971 | [`research/UNITY-20261212-003-session-dialog-inactive-vt/`](research/UNITY-20261212-003-session-dialog-inactive-vt/) | published |

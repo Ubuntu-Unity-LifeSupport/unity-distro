@@ -1,0 +1,36 @@
+// grabs.bt - UNITY-20261212-003: X keyboard/pointer grabs and input focus as compiz (Unity, nux) asks for them.
+// Passive uprobes only. Run on target2 as root: bpftrace -B line grabs.bt > ~/p1/bt-TAG.txt
+// X grab status: 0 GrabSuccess, 1 AlreadyGrabbed, 2 GrabInvalidTime, 3 GrabNotViewable, 4 GrabFrozen.
+BEGIN { printf("tracing from %s\n", strftime("%H:%M:%S", nsecs)); }
+
+uretprobe:/usr/lib/x86_64-linux-gnu/libX11.so.6:XGrabKeyboard /comm == "compiz"/
+{ printf("%s XGrabKeyboard -> %d%s\n", strftime("%H:%M:%S.%f", nsecs), retval, ustack(7)); }
+uretprobe:/usr/lib/x86_64-linux-gnu/libX11.so.6:XGrabPointer /comm == "compiz"/
+{ printf("%s XGrabPointer -> %d%s\n", strftime("%H:%M:%S.%f", nsecs), retval, ustack(7)); }
+uprobe:/usr/lib/x86_64-linux-gnu/libX11.so.6:XUngrabKeyboard /comm == "compiz"/
+{ printf("%s XUngrabKeyboard%s\n", strftime("%H:%M:%S.%f", nsecs), ustack(7)); }
+uprobe:/usr/lib/x86_64-linux-gnu/libX11.so.6:XUngrabPointer /comm == "compiz"/
+{ printf("%s XUngrabPointer%s\n", strftime("%H:%M:%S.%f", nsecs), ustack(7)); }
+uprobe:/usr/lib/x86_64-linux-gnu/libX11.so.6:XSetInputFocus /comm == "compiz"/
+{ printf("%s XSetInputFocus 0x%x%s\n", strftime("%H:%M:%S.%f", nsecs), arg1, ustack(5)); }
+
+uretprobe:/usr/lib/x86_64-linux-gnu/libnux-graphics-4.0.so.0:_ZN3nux15GraphicsDisplay11GrabPointerEPFvbPvES1_b
+{ printf("%s nux GraphicsDisplay::GrabPointer -> %d\n", strftime("%H:%M:%S.%f", nsecs), retval & 0xff); }
+uretprobe:/usr/lib/x86_64-linux-gnu/libnux-graphics-4.0.so.0:_ZN3nux15GraphicsDisplay12GrabKeyboardEPFvbPvES1_b
+{ printf("%s nux GraphicsDisplay::GrabKeyboard -> %d\n", strftime("%H:%M:%S.%f", nsecs), retval & 0xff); }
+uprobe:/usr/lib/x86_64-linux-gnu/libnux-4.0.so.0:_ZN3nux16WindowCompositor17GrabPointerRemoveEPNS_9InputAreaE
+{ printf("%s nux GrabPointerRemove\n", strftime("%H:%M:%S.%f", nsecs)); }
+uprobe:/usr/lib/x86_64-linux-gnu/libnux-4.0.so.0:_ZN3nux16WindowCompositor18GrabKeyboardRemoveEPNS_9InputAreaE
+{ printf("%s nux GrabKeyboardRemove\n", strftime("%H:%M:%S.%f", nsecs)); }
+
+// Other clients of the session's X server (e.g. light-locker through GDK/XI2): who holds a grab when compiz asks.
+uretprobe:/usr/lib/x86_64-linux-gnu/libX11.so.6:XGrabKeyboard /comm != "compiz"/
+{ printf("%s [%s %d] XGrabKeyboard -> %d\n", strftime("%H:%M:%S.%f", nsecs), comm, pid, retval); }
+uretprobe:/usr/lib/x86_64-linux-gnu/libX11.so.6:XGrabPointer /comm != "compiz"/
+{ printf("%s [%s %d] XGrabPointer -> %d\n", strftime("%H:%M:%S.%f", nsecs), comm, pid, retval); }
+uretprobe:/usr/lib/x86_64-linux-gnu/libXi.so.6:XIGrabDevice
+{ printf("%s [%s %d] XIGrabDevice -> %d\n", strftime("%H:%M:%S.%f", nsecs), comm, pid, retval); }
+uprobe:/usr/lib/x86_64-linux-gnu/libXi.so.6:XIUngrabDevice
+{ printf("%s [%s %d] XIUngrabDevice\n", strftime("%H:%M:%S.%f", nsecs), comm, pid); }
+uprobe:/usr/lib/x86_64-linux-gnu/libX11.so.6:XUngrabKeyboard /comm != "compiz"/
+{ printf("%s [%s %d] XUngrabKeyboard\n", strftime("%H:%M:%S.%f", nsecs), comm, pid); }
