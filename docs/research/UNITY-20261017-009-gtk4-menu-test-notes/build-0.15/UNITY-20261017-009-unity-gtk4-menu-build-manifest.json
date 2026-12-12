@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261017-009",
+  "package": "unity-gtk4-menu",
+  "candidate_version": "0.15",
+  "target_series": "resolute",
+  "source_repo": "/home/claude/work/b/unity-distro-1017-009/packages/unity-gtk4-menu",
+  "source_commit": "bac27f64561bb5184053e668ad408dd8b0fc1630",
+  "source_tree_hash": "223d3cdc89c8b56d7fbb9d64cdef1445beadac84",
+  "build_command": [
+    "sbuild",
+    "-d",
+    "resolute",
+    "--no-clean-source",
+    "--verbose",
+    "--dpkg-source-opt=-i",
+    "--dpkg-source-opt=-I",
+    "--chroot-mode=unshare",
+    "--chroot=/home/claude/.cache/sbuild/chroots/resolute-amd64-20261210T000000Z.tar.zst"
+  ],
+  "build_started": "2026-12-12T15:42:51.213649+00:00",
+  "build_finished": "2026-12-12T15:49:25.911314+00:00",
+  "result": "PASS",
+  "log": {
+    "file": "UNITY-20261017-009-unity-gtk4-menu-0.15-sbuild.log",
+    "sha256": "c897d1dde56fa4f4cea483464c353da22b87de515a7e6cd0854e78c7273f829a"
+  },
+  "artifacts": [
+    {
+      "file": "unity-gtk4-menu_0.15.dsc",
+      "sha256": "caa5e7014d12fcb4ac81070e7b227b67fc056c99421902c33002876352c08bd4",
+      "size": 839,
+      "kind": "source",
+      "package": "unity-gtk4-menu",
+      "version": "0.15"
+    },
+    {
+      "file": "unity-gtk4-menu_0.15_amd64.changes",
+      "sha256": "fa7a2f8d301c7d3bf49b50872bc79a7b6ee30ee3ea6ed8576a26f4a0af1d55f9",
+      "size": 2010,
+      "kind": "changes"
+    },
+    {
+      "file": "unity-gtk4-menu_0.15.tar.xz",
+      "sha256": "f9b0263f978648776cfdc7310a88ef7c7cf17898cfea03d9316eeaa23c6a0028",
+      "size": 43656,
+      "kind": "source_file",
+      "package": "unity-gtk4-menu",
+      "version": "0.15"
+    },
+    {
+      "file": "libunity-gtk4-menu0-dbgsym_0.15_amd64.ddeb",
+      "sha256": "0d3d0dc94112b08d8447d7993e60ed03dcfd7d52df442ea2a9c5b6166d9da443",
+      "size": 49808,
+      "kind": "binary",
+      "package": "libunity-gtk4-menu0-dbgsym",
+      "version": "0.15",
+      "architecture": "amd64"
+    },
+    {
+      "file": "libunity-gtk4-menu0_0.15_amd64.deb",
+      "sha256": "65e12e94afa8580308ec5aa202c750511a1fa523f16940a4ec1177afadfd961d",
+      "size": 24918,
+      "kind": "binary",
+      "package": "libunity-gtk4-menu0",
+      "version": "0.15",
+      "architecture": "amd64"
+    },
+    {
+      "file": "unity-gtk4-menu_0.15_amd64.buildinfo",
+      "sha256": "c36038f037c3b23b8afd228697d1adfaa591831228ec88c94de920fd3e5534dd",
+      "size": 15556,
+      "kind": "buildinfo"
+    }
+  ],
+  "chroot": {
+    "tarball": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20261210T000000Z.tar.zst",
+    "sha256": "32e9939d42b8517f580c351c7ecaf08b6e7e0dbf1eb09b74a78ea695b11a9e33",
+    "size": 143373936,
+    "sidecar": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20261210T000000Z.json",
+    "sidecar_sha256": "f0b087d57757b8ab7e4eb7238e4348f30ead15f8c836587151a7c9602d724873",
+    "snapshot": "20261210T000000Z",
+    "sources": [
+      "deb https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute-updates main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute-security main universe restricted"
+    ],
+    "inrelease": {
+      "resolute": {
+        "date": "Thu, 23 Apr 2026 17:07:15 UTC",
+        "sha256": "45f95ce276cdba3e41870516a130e03c58b8b7a79e9546b0efe9e526d255740c"
+      },
+      "resolute-updates": {
+        "date": "Wed, 09 Dec 2026 20:48:59 UTC",
+        "sha256": "2c14f93cecd4b867ced5c09f599664db51ad6fc70d06697453e895d88a42862e"
+      },
+      "resolute-security": {
+        "date": "Wed, 09 Dec 2026 22:03:28 UTC",
+        "sha256": "afa677d186c141c12898057810799ddd6fbe6017227c4d30a656762affc92fd4"
+      }
+    },
+    "allow_old_chroot": false,
+    "older_than_max_age": false,
+    "log_inrelease": [
+      "Get:1 https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute InRelease [136 kB]",
+      "Get:2 https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute-updates InRelease [137 kB]",
+      "Get:3 https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute-security InRelease [137 kB]"
+    ],
+    "sbuild_config": {
+      "file": "/home/claude/work/b/unity-distro-1017-009/build/sbuild-config.pl",
+      "sha256": "9f65e2d27494d46cd3dc99a5eef7ded8d7efddcfd3af328718bb260b6befbe43"
+    }
+  }
+}

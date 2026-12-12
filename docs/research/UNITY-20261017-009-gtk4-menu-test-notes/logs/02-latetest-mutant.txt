@@ -1,0 +1,25 @@
+== mutant at 2026-12-12T15:39:40Z; library /home/mike/b9m/libunity-gtk4-menu.so.0 sha256 536eb599f310c7f6
+  24: PASS
+  27: PASS
+  28: PASS
+  36: FAIL rc=1 FAIL case 36
+      FAIL case 36: the old stand-in's end cut the new one off the holder
+      FAIL case 36
+      lib: GTK4 found at load
+      lib: hooked GtkWindow::realize
+      lib: hooked GtkApplicationWindow::realize
+      lib: empty menubar set
+      lib: candidate 1 at depth 7: shown=1 primary=1 app./win. items=1
+      lib: candidate 2 at depth 7: shown=0 primary=1 app./win. items=1
+      lib: chose candidate 1 of 2
+      lib: demo.act proxied as win.unity-gtk4-menu-demo-act
+      lib: hooked GtkMenuButton::map
+      lib: hooked GtkPopoverMenuBar::map
+      lib: menubar filled, labelled "latetest"
+      lib: relook
+      lib: candidate 1 at depth 7: shown=1 primary=1 app./win. items=1
+      lib: chose candidate 1 of 1
+      lib: demo.act: stand-in moved to the menu shown now
+      lib: demo.act proxied as win.unity-gtk4-menu-demo-act
+      lib: switched to the shown menu: 1 item(s) replaced
+== mutant: 3 passed, 1 failed
