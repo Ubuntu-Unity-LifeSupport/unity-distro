@@ -4,7 +4,7 @@
 task: UNITY-20261202-001
 from: UNITY-20261129-003 (K2): GTK-NoCSD's crash handler re-executes a crashed compiz in parallel with unity7.service's Restart=on-failure
 decision: May, 2026-12-12 20:33Z: "Да, согласен, для compiz не подгружать" (option 1: drop libgtk-nocsd from compiz's preload, after a VM check); refines the preload decision (b') of 2026-10-12
-status: VM check done (logs/01); the check changes what option 1 costs, so the choice goes back to May through C before a design
+status: May chose option (d) at about 20:55Z (DECISIONS 2026-12-12, main f431ebf); design round 1 in DESIGN.md, to the Design Challenger
 ```
 
 ## Existing component (2026-12-12)
