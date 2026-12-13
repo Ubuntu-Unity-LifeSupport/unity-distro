@@ -1,0 +1,24 @@
+== RequestReboot MODE=away INHIBIT=suspend REFUSE=none BLOCK=0 WAIT=60 BACK=none at 2026-12-12T19:17:27Z, boot 2026-12-12 20:56:01
+  cinnamon-session 6.4.2-1+unity12; pid 21425, age 64 s; binary sha256 7282d60d9b47c14a; Active yes LockedHint no
+  sessions: 139:mike:seat0 158:mike:- 2:mike:-
+  bpftrace: Attached 7 probes
+  inhibit-hold:     0.01 s  Inhibit(flags 4) cookie 222246060
+  logind locks of cinnamon-session: block-weak
+  [1294.86 s since boot, 19:17:36.33Z] switched to the greeter; Active no LockedHint yes
+  [1294.87 s since boot, 19:17:36.34Z] RequestReboot
+  request: ()
+Connection to 192.168.56.30 closed by remote host.
+== after the reboot: 2026-12-12T19:27:08Z, boot 2026-12-12 21:24:31; NTPSynchronized=yes
+ -1 824f09d576714a658bbf71de7ad9d015 Sat 2026-12-12 20:56:28 EET  Sat 2026-12-12 21:18:12 EET
+  0 368aafd68f0f4bc79c5c18aa60664e73 Sat 2026-12-12 21:18:02 EET  Sat 2026-12-12 21:27:09 EET
+[ 1294.885501] DEBUG(+): t+72.67235s: CsmManager: requested by RequestReboot from :1.527, pid 23966 (gdbus)
+[ 1295.944586] DEBUG(+): t+73.73228s: CsmManager: query end session timed out
+[ 1325.971104] DEBUG(+): t+103.75875s: CsmManager: query end session timed out
+[ 1325.971104] DEBUG(+): t+103.75883s: CsmManager: query end session complete
+[ 1325.981249] DEBUG(+): t+103.76895s: CsmManager: unattended reboot: yes
+[ 1325.981249] DEBUG(+): t+103.76898s: CsmManager: ending phase QUERY_END_SESSION
+[ 1325.985519] DEBUG(+): t+103.77265s: CsmManager: ending phase END_SESSION
+[ 1325.986942] DEBUG(+): t+103.77449s: CsmManager: ending phase EXIT
+[ 1325.986942] WARNING: t+103.77461s: Requesting system restart...
+[ 1326.018414] target2 systemd-logind[921]: The system will reboot now!
+[ 1326.075789] target2 systemd-logind[921]: System is rebooting.

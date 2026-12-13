@@ -1,0 +1,36 @@
+== t12b t15  at 2026-12-12T17:19:34Z, boot 2026-12-12 19:09:16; cinnamon-session 6.4.2-1+unity12; cs 2266 age 552 s; Active yes LockedHint no
+  [621.05 s, 17:19:37.90Z] inhibit-hold:     0.02 s  Inhibit(flags 1) cookie 809990019
+  [621.07 s, 17:19:37.92Z] Logout(0)
+    ()
+  [624.17 s, 17:19:41.18Z] in front: dialog windows: 58720288; running: (false,)
+  [624.18 s, 17:19:41.28Z] unity --replace
+  [649.26 s, 17:20:06.11Z] Active yes LockedHint no; dialog windows: ; running: (true,); compiz 9430
+  [654.28 s, 17:20:11.12Z] Logout(0)
+    ()
+  [658.36 s, 17:20:15.21Z] a new request: dialog windows: 58720263; running: (false,)
+  [658.37 s, 17:20:15.22Z] Escape
+  [660.46 s, 17:20:17.30Z] dialog windows: ; running: (true,)
+-- the shell's dialog and name on the session bus (time: dbus-monitor's epoch seconds)
+  1797095977.960113 member=Open
+  1797095981.304492 member=Open
+  1797095981.334216 member=Canceled
+  1797095981.335301 member=Closed
+  1797095981.419828 member=NameOwnerChanged
+  1797095981.713703 member=Close
+  1797095984.635326 member=NameOwnerChanged
+  1797096011.154245 member=Open
+  1797096015.232887 member=Canceled
+-- journal, cinnamon-session
+  [  621.096838] target2 cinnamon-session[2266]: DEBUG(+): t+552.59971s: CsmManager: requested by Logout(0) from :1.202
+  [  621.097636] target2 cinnamon-session[2266]: DEBUG(+): t+552.60042s: CsmManager: ending phase RUNNING
+  [  621.101620] target2 cinnamon-session[2266]: DEBUG(+): t+552.60323s: CsmManager: requested by Logout(0) from :1.202, pid 9303 (gdbus)
+  [  621.115252] target2 cinnamon-session[2266]: DEBUG(+): t+552.61664s: Requesting the shell's end-session dialog, type 0
+  [  624.460353] target2 cinnamon-session[2266]: DEBUG(+): t+555.96214s: Requesting the shell's end-session dialog, type 0
+  [  624.869133] target2 cinnamon-session[2266]: WARNING: t+556.37175s: Failed to open the shell's end-session dialog, falling back to Gtk end-session dialog: GDBus.Error:org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying
+  [  624.873785] target2 cinnamon-session[2266]: DEBUG(+): t+556.37503s: CsmManager: Cancelling the end of session
+  [  654.293914] target2 cinnamon-session[2266]: DEBUG(+): t+585.79679s: CsmManager: requested by Logout(0) from :1.215
+  [  654.297359] target2 cinnamon-session[2266]: DEBUG(+): t+585.80023s: CsmManager: ending phase RUNNING
+  [  654.297721] target2 cinnamon-session[2266]: DEBUG(+): t+585.80052s: CsmManager: requested by Logout(0) from :1.215, pid 10280 (gdbus)
+  [  654.313590] target2 cinnamon-session[2266]: DEBUG(+): t+585.81529s: Requesting the shell's end-session dialog, type 0
+  [  658.392654] target2 cinnamon-session[2266]: DEBUG(+): t+589.89551s: Shell end-session dialog: Canceled
+  [  658.396166] target2 cinnamon-session[2266]: DEBUG(+): t+589.89903s: CsmManager: Cancelling the end of session

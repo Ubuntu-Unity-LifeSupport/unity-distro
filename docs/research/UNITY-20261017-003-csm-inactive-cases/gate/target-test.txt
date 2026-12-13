@@ -1,0 +1,24 @@
+UNITY-20261017-003: target test of cinnamon-session 6.4.2-1+unity12 (source 4cf58c2), target2, 2026-12-12
+(README "Part 2", logs/70-93 in this card).
+
+Target: target-desktop-2 on the live stack (unity +unity18, light-locker +unity6, systemd 259.9-0ubuntu0.1, polkitd
+127-2ubuntu1.1). The gated build's debs were installed with `dpkg -i` (dpkg -V clean):
+  98f10f8ac605195cb4f0674f15ef2143732e00746be06bbad94b616915540476  cinnamon-session_6.4.2-1+unity12_amd64.deb
+  b0a1eae5967464a29c362af4f11cadc87e243b6b3e14c362bba203ae0f3a17a0  cinnamon-session-common_6.4.2-1+unity12_all.deb
+For the uprobes the installed binary was replaced by its unstripped copy (.text identical); cinnamon-session ran with
+--debug through a user drop-in. Before each batch: a cold cycle, the session manager older than 60 s, NTP synchronised.
+
+Results (README table "claim / record / result", r2 = the gated build 4cf58c2):
+- T1b, T1, T2 (M1), T8, T3, T4, Unity's lock (77), T5, T6, T7a, T10 (89-91), T11, T12 (87; control on +unity11: 67),
+  T13 (78, 88), T15, T16: as claimed.
+- T7b (83): Unity cancels its dialog, but the "shell cancelled" warning is not written in that order of events;
+  recorded as a limitation.
+- T10 "Unity's own Shutdown in front" was run on the development build only (dev 38): the unchanged settled path.
+- T9, T14 and an unreadable presence re-read after a failed Open: not run, covered by review (Verifier round 2).
+
+Limitations:
+- Runs 79 (guest stall) and 84 (session still locked) are labelled in the card and not used.
+- Earlier builds 20e74cc (logs/50-65) and 7a90c9f (logs/33-49) are superseded; they differ from 4cf58c2 only in the
+  warning level of one line and the Open-failure fallback.
+- After the T8 reboot (logs/92) the guest clock was stepped by NTP by about 6.4 minutes; no result depends on
+  absolute guest times.

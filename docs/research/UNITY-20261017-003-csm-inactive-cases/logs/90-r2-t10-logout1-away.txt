@@ -1,0 +1,51 @@
+== Logout1 MODE=away INHIBIT=none REFUSE=none BLOCK=0 WAIT=50 BACK=none at 2026-12-12T19:13:40Z, boot 2026-12-12 20:56:01
+  cinnamon-session 6.4.2-1+unity12; pid 14004, age 74 s; binary sha256 7282d60d9b47c14a; Active yes LockedHint no
+  sessions: 108:mike:- 2:mike:- 88:mike:seat0
+  bpftrace: Attached 7 probes
+  [1065.94 s since boot, 19:13:47.41Z] switched to the greeter; Active no LockedHint yes
+  [1065.95 s since boot, 19:13:47.41Z] Logout1
+  request: ()
+  [1106.00 s since boot, 19:14:27.47Z] cinnamon-session gone
+  [1106.02 s since boot, 19:14:27.49Z] after 50 s: Active no LockedHint yes; cinnamon-session 14004 gone
+  [1106.04 s since boot, 19:14:27.50Z] after the return: Active no LockedHint yes; cinnamon-session 14004 gone
+  [1111.07 s since boot, 19:14:32.54Z] 5 s later: Active no LockedHint yes; cinnamon-session 14004 gone
+-- trace (s since boot)
+  1061,00 presence notify
+  1061,71 presence notify
+  1066,94 query timeout
+  1096,96 query timeout
+  
+  
+-- the shell's dialog on the session bus
+-- logind calls on the system bus
+-- journal, cinnamon-session (warnings, messages and the end-session debug lines)
+  [ 1061.001747] target2 cinnamon-session[14004]: cinnamon-session-binary[14004]: DEBUG(+): t+74.62100s: CsmManager: the user is absent
+  [ 1065.962704] target2 cinnamon-session[14004]: cinnamon-session-binary[14004]: DEBUG(+): t+79.58220s: CsmManager: requested by Logout(1) from :1.358
+  [ 1065.962704] target2 cinnamon-session[14004]: cinnamon-session-binary[14004]: DEBUG(+): t+79.58225s: CsmManager: ending phase RUNNING
+  [ 1065.965518] target2 cinnamon-session[14004]: cinnamon-session-binary[14004]: DEBUG(+): t+79.58520s: CsmManager: requested by Logout(1) from :1.358, pid 16618 (gdbus)
+  [ 1065.966657] target2 cinnamon-session[14004]: cinnamon-session-binary[14004]: DEBUG(+): t+79.58630s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [ 1065.967352] target2 cinnamon-session[14004]: cinnamon-session-binary[14004]: DEBUG(+): t+79.58701s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [ 1065.967720] target2 cinnamon-session[14004]: cinnamon-session-binary[14004]: DEBUG(+): t+79.58726s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [ 1065.968215] target2 cinnamon-session[14004]: cinnamon-session-binary[14004]: DEBUG(+): t+79.58749s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [ 1066.943865] target2 cinnamon-session[14004]: cinnamon-session-binary[14004]: DEBUG(+): t+80.56352s: CsmManager: query end session timed out
+  [ 1096.957321] target2 cinnamon-session[14004]: cinnamon-session-binary[14004]: DEBUG(+): t+110.57689s: CsmManager: query end session timed out
+  [ 1096.957321] target2 cinnamon-session[14004]: cinnamon-session-binary[14004]: DEBUG(+): t+110.57698s: CsmManager: query end session complete
+  [ 1096.957321] target2 cinnamon-session[14004]: cinnamon-session-binary[14004]: DEBUG(+): t+110.57700s: CsmManager: ending phase QUERY_END_SESSION
+  [ 1096.962558] target2 cinnamon-session[14004]: cinnamon-session-binary[14004]: DEBUG(+): t+110.58202s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [ 1096.962558] target2 cinnamon-session[14004]: cinnamon-session-binary[14004]: DEBUG(+): t+110.58212s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [ 1096.964605] target2 cinnamon-session[14004]: cinnamon-session-binary[14004]: DEBUG(+): t+110.58425s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [ 1096.964605] target2 cinnamon-session[14004]: cinnamon-session-binary[14004]: DEBUG(+): t+110.58427s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [ 1096.964605] target2 cinnamon-session[14004]: cinnamon-session-binary[14004]: DEBUG(+): t+110.58428s: CsmManager: ending phase END_SESSION
+  [ 1096.965815] target2 cinnamon-session[14004]: cinnamon-session-binary[14004]: DEBUG(+): t+110.58555s: CsmManager: ending phase EXIT
+== after: 19:14:34; sessions: 109:lightdm:- 113:mike:- 2:mike:- 88:mike:seat0 c2:lightdm:seat0
+[ 1065.962704] DEBUG(+): t+79.58220s: CsmManager: requested by Logout(1) from :1.358
+[ 1065.962704] DEBUG(+): t+79.58225s: CsmManager: ending phase RUNNING
+[ 1065.965518] DEBUG(+): t+79.58520s: CsmManager: requested by Logout(1) from :1.358, pid 16618 (gdbus)
+[ 1066.943865] DEBUG(+): t+80.56352s: CsmManager: query end session timed out
+[ 1096.957321] DEBUG(+): t+110.57689s: CsmManager: query end session timed out
+[ 1096.957321] WARNING: t+110.57697s: Client '/org/gnome/SessionManager/Client5' failed to reply before timeout
+[ 1096.957321] DEBUG(+): t+110.57698s: CsmManager: query end session complete
+[ 1096.957321] DEBUG(+): t+110.57700s: CsmManager: ending phase QUERY_END_SESSION
+[ 1096.960496] DEBUG(+): t+110.57739s: CsmManager: not waiting for silent client: /org/gnome/SessionManager/Client5
+[ 1096.964605] DEBUG(+): t+110.58428s: CsmManager: ending phase END_SESSION
+[ 1096.965815] DEBUG(+): t+110.58555s: CsmManager: ending phase EXIT

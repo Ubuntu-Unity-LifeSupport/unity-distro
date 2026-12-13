@@ -1,0 +1,56 @@
+== RequestReboot MODE=away INHIBIT=none REFUSE=none BLOCK=1 WAIT=50 BACK=unlock at 2026-12-12T17:34:29Z, boot 2026-12-12 19:30:38
+  cinnamon-session 6.4.2-1+unity12; pid 2264, age 166 s; binary sha256 8ab5e3f8e93b7bae; Active yes LockedHint no
+  sessions: 2:mike:- 27:lightdm:- 32:mike:- 5:mike:seat0 c1:lightdm:seat0
+  bpftrace: Attached 7 probes
+  logind block inhibitors held by t12: 1
+  [238.90 s since boot, 17:34:37.31Z] switched to the greeter; Active no LockedHint yes
+  [238.91 s since boot, 17:34:37.32Z] RequestReboot
+  request: ()
+  [288.97 s since boot, 17:35:27.37Z] after 50 s: Active no LockedHint yes; cinnamon-session 2264 running
+    IsSessionRunning: (true,)
+    inhibitors:
+    dialog processes: 
+    shell dialog windows: 
+  [291.05 s since boot, 17:35:29.46Z] activated; Active yes LockedHint yes
+  [295.08 s since boot, 17:35:33.48Z] unlocked; Active yes LockedHint no
+  [295.09 s since boot, 17:35:33.50Z] after the return: Active yes LockedHint no; cinnamon-session 2264 running
+    IsSessionRunning: (true,)
+    inhibitors:
+    dialog processes: 
+    shell dialog windows: 
+  [300.16 s since boot, 17:35:38.57Z] 5 s later: Active yes LockedHint no; cinnamon-session 2264 running
+    IsSessionRunning: (true,)
+    inhibitors:
+    dialog processes: 
+    shell dialog windows: 
+-- trace (s since boot)
+  233,87 presence notify
+  233,89 presence notify
+  239,94 query timeout
+  269,96 query timeout
+  289,19 presence notify
+  291,08 presence notify
+  294,08 settled
+  
+  
+-- the shell's dialog on the session bus
+      1   member=Close
+      1   member=Closed
+-- logind calls on the system bus
+      1   member=CanReboot
+-- journal, cinnamon-session (warnings, messages and the end-session debug lines)
+  [  233.871493] target2 cinnamon-session[2264]: cinnamon-session-binary[2264]: DEBUG(+): t+166.81912s: CsmManager: the user is absent
+  [  238.928663] target2 cinnamon-session[2264]: cinnamon-session-binary[2264]: DEBUG(+): t+171.87695s: CsmManager: requested by RequestReboot from :1.105
+  [  238.928663] target2 cinnamon-session[2264]: cinnamon-session-binary[2264]: DEBUG(+): t+171.87703s: CsmManager: ending phase RUNNING
+  [  238.931490] target2 cinnamon-session[2264]: cinnamon-session-binary[2264]: DEBUG(+): t+171.87823s: CsmManager: requested by RequestReboot from :1.105, pid 5449 (gdbus)
+  [  238.931490] target2 cinnamon-session[2264]: cinnamon-session-binary[2264]: DEBUG(+): t+171.87898s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [  238.934160] target2 cinnamon-session[2264]: cinnamon-session-binary[2264]: DEBUG(+): t+171.88274s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [  238.935315] target2 cinnamon-session[2264]: cinnamon-session-binary[2264]: DEBUG(+): t+171.88403s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [  239.941889] target2 cinnamon-session[2264]: cinnamon-session-binary[2264]: DEBUG(+): t+172.89056s: CsmManager: query end session timed out
+  [  269.958314] target2 cinnamon-session[2264]: cinnamon-session-binary[2264]: DEBUG(+): t+202.90697s: CsmManager: query end session timed out
+  [  269.958314] target2 cinnamon-session[2264]: cinnamon-session-binary[2264]: DEBUG(+): t+202.90702s: CsmManager: query end session complete
+  [  270.041538] target2 cinnamon-session[2264]: cinnamon-session-binary[2264]: DEBUG(+): t+202.99022s: CsmManager: unattended reboot: challenge
+  [  270.041538] target2 cinnamon-session[2264]: cinnamon-session-binary[2264]: WARNING: t+202.99025s: Cancelling the reboot requested by RequestReboot from :1.105, pid 5449 (gdbus): the system would not reboot without asking (challenge). In its way: compiz (not responding)
+  [  270.041538] target2 cinnamon-session[2264]: cinnamon-session-binary[2264]: DEBUG(+): t+202.99026s: CsmManager: Cancelling the end of session
+  [  291.075159] target2 cinnamon-session[2264]: cinnamon-session-binary[2264]: DEBUG(+): t+224.02388s: CsmManager: the user is present, not settled
+  [  294.076375] target2 cinnamon-session[2264]: cinnamon-session-binary[2264]: DEBUG(+): t+227.02504s: CsmManager: the user is present
