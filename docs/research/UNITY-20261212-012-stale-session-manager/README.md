@@ -99,6 +99,14 @@ Afterwards the live +unity3 was reinstalled (sha256 eaf186ba..., equal to the po
   `systemctl --user stop graphical-session-pre.target` after the Logout (`u4-d3b-1`, `unity3-d3`); the cause was not
   traced.
 
+## Publication
+
+Published 2026-12-13T15:15:12Z, snapshot `unity-resolute-20261212-012` on the live `unity-resolute-20261017-003`
+(gate in [`gate/`](gate/)). Live check on target from the published stack, after a cold cycle: the served deb equals
+the gated build (381f2bcf...); Logout and a new login 3 s later: `SESSION_MANAGER` unset after the session, the new
+session has its own socket, `app-pulseaudio@autostart.service` ok (`runs/live-1.txt`, `runs/live-install.txt`,
+`gate/target-verification.txt`). PASS.
+
 ## Verifier
 
 2026-12-12: **PASS**, REVIEWED. Minor points corrected afterwards: the `SetEnvironment` line number, the old
