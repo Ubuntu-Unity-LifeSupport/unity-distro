@@ -62,3 +62,16 @@ inside GTK's call. One frame later is invisible to the user.
   - the font and theme reach the panel. A screenshot after login, and `gsettings set org.gnome.desktop.interface
     font-name` during a session (ordinary use), redraws the panel with the new font.
 - **Regression:** the UNITY-20261212-003 session tests (built in the same test-only build) still pass.
+
+## Round 1 conditions (dc-round1.md, APPROVE WITH CONDITIONS), taken as follows
+
+- **C1:** the idle callback resets `idle_` before emitting. The "pending" test is `!idle_`. A new test covers a change,
+  an iteration, a second change and an iteration, which must give two emissions.
+- **C2:** the idle runs at `glib::Source::Priority::DEFAULT`.
+- **C3:** `test_gtk_setting` goes into the X (Xvfb) test target and runs in the test-only build.
+- **C4:** the font check on the target is read in boots where the trigger fired (C5's exposure count > 0).
+- **C5:** the target trace counts exposure directly. That means the GtkSettings notify from `settings_update_font_name`
+  while `real_update_style` depth > 0 on the main thread, plus `panel::Style::RefreshContext` / `GetBackground` entered
+  with depth > 0, which must be 0, and `RefreshContext` seen later. Boots continue until at least 3 exposed boots.
+  The gsettings font change during a session stays as the end-to-end check.
+- The optional re-entry warning (note 9) is not added: the change stays minimal.
