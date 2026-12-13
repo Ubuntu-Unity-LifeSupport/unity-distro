@@ -1,0 +1,8 @@
+Sat Dec 12 18:48:31 UTC 2026
+NTPSynchronized=yes
+381f2bcf014641b062e743fc53e83710171cca945ad6cbfe9e7ea411ca840a86  /home/mike/p012/unity-session_49.4+unity4_all.deb
+dpkg -i rc=0
+unity-session	49.4+unity4
+42:systemctl --user unset-environment SESSION_MANAGER || true
+47:systemctl --user unset-environment SESSION_MANAGER || true
+apt-get check ok
