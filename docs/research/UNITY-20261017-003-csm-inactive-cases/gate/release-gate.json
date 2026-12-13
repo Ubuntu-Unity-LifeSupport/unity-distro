@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261017-003",
+  "package": "cinnamon-session",
+  "target_series": "resolute",
+  "candidate_version": "6.4.2-1+unity12",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/b/unity-distro-1017-003/packages/cinnamon-session",
+  "source_remote_ref": "origin/b/UNITY-20261017-003",
+  "source_commit": "4cf58c2e4510ed7f2a082d3edd46b2a0b7678cfe",
+  "source_tree_hash": "9a1211bcdfa93ec635f1bfd53ae6c314df0d12b5",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "source diff 56c1f79..4cf58c2, build provenance, target evidence (target2, logs/70-93) of cinnamon-session +unity12 (verifier-4cf58c2.md, round 2), REVIEWED",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261017-003"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261017-003-csm-inactive-cases/build-unity12/UNITY-20261017-003-cinnamon-session-build-manifest.json",
+    "sha256": "26a3a06c83aaf7442aa88fa30fdf76fffe8b2400fda3e9162a9c5fa910804d35"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261017-003-csm-inactive-cases/gate/evidence-manifest.json",
+    "sha256": "6247938421d25f0549622f7847b7442076ff7f0a1d0c0e920e5a5978eed5056a"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261017-003-csm-inactive-cases/gate/target-test.txt",
+        "sha256": "933ce18d7a8b25b4663fede92a768f3da2ace22e28d81a929ed01c9691d5791d"
+      },
+      "debs": {
+        "cinnamon-session-common_6.4.2-1+unity12_all.deb": "b0a1eae5967464a29c362af4f11cadc87e243b6b3e14c362bba203ae0f3a17a0",
+        "cinnamon-session_6.4.2-1+unity12_amd64.deb": "98f10f8ac605195cb4f0674f15ef2143732e00746be06bbad94b616915540476"
+      }
+    }
+  }
+}
