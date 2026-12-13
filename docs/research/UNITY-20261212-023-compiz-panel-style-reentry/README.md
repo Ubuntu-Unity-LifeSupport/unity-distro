@@ -5,7 +5,7 @@ task: UNITY-20261212-023
 from: UNITY-20261202-001 (seen while testing gtk-nocsd 4.8-1+unity7)
 package: unity 7.7.1+26.04.20260306-0ubuntu3+unity18 (live); fix planned as +unity19
 security: no (C, 2026-12-13): the trigger is the session's own XSETTINGS timing, no privilege boundary
-status: fixed in unity +unity19 (7731ca81), design APPROVE WITH CONDITIONS (dc-round1.md), unit tests and target trace pass; Verifier next
+status: fixed in unity +unity19 (7731ca81), design APPROVE WITH CONDITIONS (dc-round1.md), unit tests and target trace pass; Verifier PASS (verifier-7731ca81.md)
 ```
 
 ## The crash
@@ -100,8 +100,9 @@ Source: unity `b/UNITY-20261212-023`, on the published +unity18 cc3e71e9.
 dash, FontSettings) is covered (DESIGN.md, dc-round1.md note 6).
 
 **Build** (`build-unity19/`, `scripts/build_sbuild.py --task-id UNITY-20261212-023`, with the live nux +unity3 as
-build dependencies, the same as +unity18): status successful, 708 compiler warnings, exactly as in the +unity18 build,
-none of them in GtkUtils.h.
+build dependencies, the same as +unity18): status successful. The compiler warnings are the same as in the +unity18 build, whichever way they are counted (708
+warning lines in `.cpp`/`.h` files, 731 `file:line: warning:` lines, 705 `[-W…]` lines), and none is in GtkUtils.h,
+GLibSource or the new test.
 
 ## Verification
 
@@ -125,7 +126,7 @@ the live stack, 13 cold boots, the passive trace of the README extended as DC co
 - **C4 and end to end, in exposed boot 13:**
   - the panel was drawn normally (logs/shots/boot13-exposed.png);
   - `gsettings set org.gnome.desktop.interface font-name` from 11 to 16 and back resized the panel clock
-    (shots/font16.png);
+    (shots/font16.png against shots/font11-back.png, taken 4 s after setting it back);
   - two more `RefreshContext` calls followed from the idle, none inside a style update;
   - compiz kept running.
 - target2 was restored to Clean-2 afterwards (confirmed in the guest).

@@ -56,7 +56,8 @@ inside GTK's call. One frame later is invisible to the user.
   - two sets before the idle give one emission with the last value;
   - destroying the `Setting` with an idle pending emits nothing and does not crash.
   - Run in a test-only build, like UNITY-20261212-003's `unit-tests/`.
-- **Target, passive:** the same trace as in the README on +unity19 (+ gtk-nocsd +unity7), at least 15 cold boots. Expected:
+- **Target, passive:** the same trace as in the README on +unity19 (+ gtk-nocsd +unity7). Expected (the number of boots is set by C5 below:
+  until at least 3 boots where the trigger fired):
   - no nested `real_update_style` on the panel node;
   - no crash;
   - the font and theme reach the panel. A screenshot after login, and `gsettings set org.gnome.desktop.interface
