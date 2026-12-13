@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261017-009",
+  "package": "unity-gtk4-menu",
+  "target_series": "resolute",
+  "candidate_version": "0.15",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/b/unity-distro-1017-009/packages/unity-gtk4-menu",
+  "source_remote_ref": "origin/b/UNITY-20261017-009",
+  "source_commit": "bac27f64561bb5184053e668ad408dd8b0fc1630",
+  "source_tree_hash": "223d3cdc89c8b56d7fbb9d64cdef1445beadac84",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "source diff e308fc5..bac27f6, build provenance, gated-deb test logs (target2) of unity-gtk4-menu 0.15 (verifier-bac27f6.md), REVIEWED",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261017-009"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261017-009-gtk4-menu-test-notes/build-0.15/UNITY-20261017-009-unity-gtk4-menu-build-manifest.json",
+    "sha256": "5dd859a69cd33735efef47338668b2fb2b6c807ff616e185caabe512c54ad2f0"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261017-009-gtk4-menu-test-notes/gate/evidence-manifest.json",
+    "sha256": "ca1f826bd3108283eef978c8abcb6574eb9a3633cb7441c66bc52db95b3892b1"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261017-009-gtk4-menu-test-notes/gate/target-test.txt",
+        "sha256": "87a660ac306d4476f7c7da9d197beb54309ba8f79c193a311cbcc758ce720cff"
+      },
+      "debs": {
+        "libunity-gtk4-menu0_0.15_amd64.deb": "65e12e94afa8580308ec5aa202c750511a1fa523f16940a4ec1177afadfd961d"
+      }
+    }
+  }
+}
