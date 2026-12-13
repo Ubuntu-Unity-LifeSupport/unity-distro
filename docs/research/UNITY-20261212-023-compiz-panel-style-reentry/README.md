@@ -67,9 +67,25 @@ goes to GTK without May.
   - the other 12 boots: no nesting, no crash;
   - no static style was created or disposed off the main thread in any boot.
 
-## Existing fix
+## Existing fix (2026-12-13, delegated sweep, about 20 minutes): NOT_FIXED
 
-Pending: a delegated sweep of Launchpad, Ubuntu's unity changelog and GTK 3.24 after .52.
+- **Launchpad** (unity, compiz and gtk+3.0, all statuses; the GTK and Unity frame names above and `gtk-font-name`):
+  - no bug with this mechanism;
+  - LP #929967 (2012, unity 5.2): a NULL read in `panel::Style::GetStyleContext` from `PanelIndicatorEntryView::Refresh`,
+    Fix Released;
+  - LP #977736 (2012, unity 5.8): `PanelView::UpdateBackground` from `ForceUpdateBackground`, Expired;
+  - both are older and different.
+- **Possibly the same, unconfirmed:** gitlab.com/ubuntu-unity/issue-tracker#146, "Compiz crash on Ubuntu Unity 26.04
+  LiveISO startup" (2026-03-05). It is open, with no backtrace and no comments.
+- errors.ubuntu.com was not checked (UNKNOWN).
+- **Ubuntu unity:** 7.7.1+26.04.20260306-0ubuntu3 is the newest version in every series (resolute, stonking,
+  tenacious). Upstream gitlab.com/ubuntu-unity/unity/unity has no commit touching panel::Style, PanelView,
+  theme::Settings, decoration::Style or gtk::Setting since 2020 (last activity 2026-04-21).
+- **GTK 3.24:** there is no release after 3.24.52. The gtk-3-24 branch (head 11ba24a1, 2026-11-26) has no change since
+  2025 to gtksettings.c or to the CSS node, style and style-context files. The nearest issue is GNOME/gtk#5717 (macOS,
+  icon recolouring double free), which is a different mechanism.
+- **Other desktops** (MATE, Cinnamon, Budgie, xfce, gnome-flashback): no report or fix of this pattern found.
+- **Newer version to carry instead:** none exists.
 
 ## Fix (planned, C 2026-12-13: in Unity)
 
