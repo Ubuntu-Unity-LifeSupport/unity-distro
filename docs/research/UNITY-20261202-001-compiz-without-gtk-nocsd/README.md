@@ -105,6 +105,27 @@ GTK 3, gnome-calculator 50.0 is GTK 4; cold cycle before each package):
     library exports lies on that path. It is reported to C as a separate defect; the core and its analysis are kept
     outside this repository.
 
+**Cold-boot comparison for UNITY-20261212-023** (C's request before the gate; logs/16-19). target2 from Clean-2 on the
+live archive; each boot a cold cycle (guest poweroff over ssh, power-off state confirmed, headless start). After
+uptime 180 s and compiz at least 60 s old, `boot-check.sh` records compiz segfaults in the kernel log, unity7's
+restarts and exits, and any watcher of compiz. A crash counts when the kernel ip is libgtk-3+0x141aea.
+
+| version | boots counted | compiz crashes in that frame |
+|---|---|---|
+| +unity6 (live 4.8-1+unity6), logs/18 | 10 | 0 (a watcher of compiz every time) |
+| +unity7 (7287453 deb), logs/19 | 10 | 2 (boots 4 and 8; only systemd restarted compiz, no watcher) |
+| +unity7, all boots of this library incl. the reinstall checks | 12 | 3 |
+
+- Not counted: +unity6 boot 4, where unity7.service never started (its start step was killed with status 143,
+  then the restart limit), so compiz never ran (logs/18b). Also not counted: one boot by a guest reboot instead of a
+  cold cycle (logs/17), which is not allowed on these machines and was stopped. No crash in that boot.
+- Fisher's exact test: 0/10 against 2/10 gives p ≈ 0.47, and 0/10 against 3/12 gives p ≈ 0.22 (two-sided). The
+  difference is not significant, and the data can neither show that +unity7 makes the crash more likely nor that it
+  does not.
+- Untested hypothesis: on +unity6 the library is active in compiz and hooks GTK object creation and widget calls.
+  That changes timing and allocations, which may hide a use-after-free that exists in Unity in any case.
+- C's decision (2026-12-13): the cause of UNITY-20261212-023 is found first; no gate for this task until then.
+
 **Limitations:**
 - The `GTK_CSD` check of C6 cannot tell anything on this system. `GTK_CSD=0` is already in the user manager's
   environment (`systemctl --user show-environment`), so compiz and every child have it whatever the library does
