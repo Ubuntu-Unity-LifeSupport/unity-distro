@@ -5,7 +5,7 @@ task: UNITY-20261212-023
 from: UNITY-20261202-001 (seen while testing gtk-nocsd 4.8-1+unity7)
 package: unity 7.7.1+26.04.20260306-0ubuntu3+unity18 (live); fix planned as +unity19
 security: no (C, 2026-12-13): the trigger is the session's own XSETTINGS timing, no privilege boundary
-status: root cause found from three cores and a passive trace; Pre-Implementation Gate and design next
+status: fixed in unity +unity19 (7731ca81), design APPROVE WITH CONDITIONS (dc-round1.md), unit tests and target trace pass; Verifier next
 ```
 
 ## The crash
@@ -87,6 +87,48 @@ goes to GTK without May.
 - **Other desktops** (MATE, Cinnamon, Budgie, xfce, gnome-flashback): no report or fix of this pattern found.
 - **Newer version to carry instead:** none exists.
 
-## Fix (planned, C 2026-12-13: in Unity)
+## Fix: unity 7.7.1+26.04.20260306-0ubuntu3+unity19 (C 2026-12-13: in Unity)
 
-See DESIGN.md.
+Source: unity `b/UNITY-20261212-023`, on the published +unity18 cc3e71e9.
+- 7013e5f5: `unity-shared/GtkUtils.h`. `gtk::Setting` no longer emits `changed` inside GTK's `notify::` handler. It
+  starts one `glib::Idle` at `Priority::DEFAULT`. The idle resets itself, then emits `changed` with the value read at
+  that moment. Further notifies before it runs are coalesced, and destroying the `Setting` removes the pending idle.
+  The same commit adds `tests/test_gtk_setting.cpp` (X test target).
+- 7731ca81: the changelog.
+
+`gtk::Setting` is Unity's only listener to GtkSettings `notify::`, so every theme and font path (panel, decorations,
+dash, FontSettings) is covered (DESIGN.md, dc-round1.md note 6).
+
+**Build** (`build-unity19/`, `scripts/build_sbuild.py --task-id UNITY-20261212-023`, with the live nux +unity3 as
+build dependencies, the same as +unity18): status successful, 708 compiler warnings, exactly as in the +unity18 build,
+none of them in GtkUtils.h.
+
+## Verification
+
+**Unit tests** (`unit-tests/`: test-only sbuilds with unit tests enabled, never published):
+
+| build | test-gtk-setting | test-panel-style | test-session-controller | test-session-view |
+|---|---|---|---|---|
+| fix 7731ca81 (u19.txt) | 5/5 | 4/4 | 20/20 | 20/20 |
+| control cc3e71e9 + the new test (ctl.txt) | 2/5 | - | - | - |
+
+On the old code three cases fail: a change delivered inside the notification, two changes in one turn delivered
+twice, and a destroyed Setting still emitting. The other two cases also hold for synchronous delivery.
+
+**Target** (logs/01-verification-unity19.txt, target2, 2026-12-13 18:33-19:21Z): +unity19 with gtk-nocsd +unity7 on
+the live stack, 13 cold boots, the passive trace of the README extended as DC condition C5 asks.
+- **The trigger fired in 4 boots** (4, 7, 12, 13): the GtkSettings notify from `gtk_css_value_font_size_compute`
+  inside the panel's `real_update_style`, under `DrawEntryContent`, the same place as in the crash. In all 13 boots
+  there was no nested update, no Unity panel code inside a style update, no SIGSEGV, and compiz was never restarted.
+- **Every `panel::Style::RefreshContext`** ran later from `gtk::Setting`'s idle (`glib::Source::SourceCallback` →
+  `g_main_loop_run`). None ran from a signal emission.
+- **C4 and end to end, in exposed boot 13:**
+  - the panel was drawn normally (logs/shots/boot13-exposed.png);
+  - `gsettings set org.gnome.desktop.interface font-name` from 11 to 16 and back resized the panel clock
+    (shots/font16.png);
+  - two more `RefreshContext` calls followed from the idle, none inside a style update;
+  - compiz kept running.
+- target2 was restored to Clean-2 afterwards (confirmed in the guest).
+
+Not shown here: the crash rate itself. The trigger appeared in 4 of 13 boots, but before the fix 1 of 2 exposed
+traced boots crashed. The measure is the absence of re-entry, which the crash requires.
