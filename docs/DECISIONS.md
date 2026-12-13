@@ -2475,3 +2475,32 @@ port without a check. PipeWire is not tested.
 
 **Reviews.** Design Challenger: round 1 REVISE (only on a fix for the portless case, then dropped), round 2 APPROVE on
 the pure re-sync.
+
+
+## 2026-12-12 - UNITY-20261202-001: GTK-NoCSD stays preloaded but does nothing in compiz (May; refines (b') of 2026-10-12) (agent B)
+
+**Context.** compiz runs with libgtk-nocsd preloaded, through the environment.d preload of decision (b'). When compiz
+crashes, GTK-NoCSD's crash handler re-executes it in parallel with unity7.service's Restart=on-failure
+(UNITY-20261129-003). Card: `research/UNITY-20261202-001-compiz-without-gtk-nocsd/`.
+
+**May's word.**
+- 2026-12-12 20:33Z, decision page: "Да, согласен, для compiz не подгружать". This was option 1: drop libgtk-nocsd from
+  compiz's preload, after a VM check.
+- The VM check (the card's logs/01) found that applications started from Unity's launcher and dash inherit compiz's
+  environment, so option 1 would take NoCSD away from all of them.
+- Asked again through C, May answered at about 20:55Z: "Согласен про компиз - вариант d".
+
+**Decision.**
+- Our gtk-nocsd gets a patch: when the program is compiz, GTK-NoCSD's constructor skips its checks, and every hook
+  passes straight through. So no crash handler is installed, compiz's windows are not changed, and `LD_PRELOAD` is left
+  as it is. Applications started from Unity keep NoCSD.
+- **How it refines (b').** (b') itself is unchanged: preload by path, `0644 + /usr/$$LIB`, Depends untouched. The
+  library is still preloaded into every process of the session, compiz included. Only its behaviour inside compiz
+  changes.
+
+**Weighed against:**
+- a unity7.service drop-in or a wrapper that filters `LD_PRELOAD`: applications started from Unity would lose NoCSD;
+- `GTK_CSD=1` for unity7.service: the library would re-exec compiz with `LD_PRELOAD` blanked and pass the setting on,
+  with the same loss for the children.
+
+**Status.** The design goes to the Design Challenger before any code.

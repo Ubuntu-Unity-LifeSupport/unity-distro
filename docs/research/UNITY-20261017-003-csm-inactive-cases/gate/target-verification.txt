@@ -1,0 +1,5 @@
+UNITY-20261017-003 live check of the published cinnamon-session 6.4.2-1+unity12 (snapshot unity-resolute-20261017-003, published 2026-12-13T14:59:40Z), target2 from Clean-2, 2026-12-13 15:01-15:06Z:
+- live-01-install.txt: candidate +unity12 from the live archive; installed with -common and unity +unity18; dpkg -V clean; downloaded debs equal the gate (98f10f8a…, b0a1eae5…).
+- live-02-session.txt: after a cold start, the session manager is +unity12, 63 s old, NTP synchronised.
+- live-03-logout.txt: Logout(1) from the foreground session: the session manager ended after about 2 s and lightdm's greeter came up on seat0. The only journal line from the session manager is the session-takeover warning from session start.
+Result: PASS.

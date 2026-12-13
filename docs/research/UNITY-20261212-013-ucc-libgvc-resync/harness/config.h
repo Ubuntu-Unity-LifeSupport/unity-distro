@@ -1,0 +1,5 @@
+#define GETTEXT_PACKAGE "unity-control-center"
+#define LOCALE_DIR "/usr/share/locale"
+#define PACKAGE "unity-control-center"
+#define VERSION "test"
+#define PACKAGE_VERSION "test"

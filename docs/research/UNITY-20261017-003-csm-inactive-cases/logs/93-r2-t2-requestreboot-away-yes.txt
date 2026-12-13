@@ -1,0 +1,18 @@
+== RequestReboot MODE=away INHIBIT=none REFUSE=none BLOCK=0 WAIT=60 BACK=none at 2026-12-12T19:27:19Z, boot 2026-12-12 21:24:31
+  cinnamon-session 6.4.2-1+unity12; pid 2376, age 74 s; binary sha256 7282d60d9b47c14a; Active yes LockedHint no
+  sessions: 2:mike:- 30:mike:- 5:mike:seat0
+  bpftrace: Attached 7 probes
+  [189.76 s since boot, 19:27:41.29Z] switched to the greeter; Active no LockedHint yes
+  [189.77 s since boot, 19:27:41.29Z] RequestReboot
+  request: ()
+Connection to 192.168.56.30 closed by remote host.
+== after the reboot: 2026-12-12T19:31:13Z, boot 2026-12-12 21:28:46
+[  190.941518] DEBUG(+): t+93.19061s: CsmManager: query end session timed out
+[  220.943587] DEBUG(+): t+123.19264s: CsmManager: query end session timed out
+[  220.943587] DEBUG(+): t+123.19269s: CsmManager: query end session complete
+[  221.183964] DEBUG(+): t+123.43297s: CsmManager: unattended reboot: yes
+[  221.183964] DEBUG(+): t+123.43303s: CsmManager: ending phase QUERY_END_SESSION
+[  221.189668] DEBUG(+): t+123.43832s: CsmManager: ending phase END_SESSION
+[  221.195478] DEBUG(+): t+123.44438s: CsmManager: ending phase EXIT
+[  221.195478] WARNING: t+123.44440s: Requesting system restart...
+[  221.277154] target2 systemd-logind[876]: System is rebooting.

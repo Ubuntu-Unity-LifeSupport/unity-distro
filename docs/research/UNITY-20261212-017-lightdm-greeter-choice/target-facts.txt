@@ -1,0 +1,59 @@
+Sat Dec 12 18:42:08 UTC 2026
+lightdm	1.32.0-6ubuntu4+unity2
+lightdm-gtk-greeter	2.0.9-0ubuntu3.1
+ubuntu-unity-desktop	0.29+unity1
+unity	7.7.1+26.04.20260306-0ubuntu3+unity18
+unity-greeter	25.04.1-0ubuntu1+unity1
+Ubuntu-Unity 26.04 "Resolute Raccoon" - Release amd64 (20260423)
+== greeter-session lines
+/usr/share/lightdm/lightdm.conf.d/50-unity-greeter.conf:2:greeter-session=unity-greeter
+/usr/share/lightdm/lightdm.conf.d/60-lightdm-gtk-greeter.conf:2:greeter-session=lightdm-gtk-greeter
+/etc/lightdm/lightdm.conf:103:greeter-session=lightdm-greeter
+== alternative
+/usr/share/xgreeters/lightdm-gtk-greeter.desktop
+== apt-mark
+lightdm-gtk-greeter
+unity-greeter
+== who depends (no breaks/conflicts)
+  ubuntu-unity-desktop
+  unity
+ |lightdm
+Reverse Depends:
+lightdm-gtk-greeter
+unity-greeter
+== unity Depends
+48: unity-greeter
+== ubuntu-unity-desktop Depends
+34: lightdm-gtk-greeter
+== meta changelog
+ubuntu-unity-meta (0.19) oracular; urgency=medium
+
+  * Uploading on behalf of the flavour lead.
+    * Refreshed dependencies.
+    * Added lightdm-gtk-greeter to desktop.
+    * Removed unity-greeter from desktop.
+
+ -- Utkarsh Gupta <utkarsh@ubuntu.com>  Sun, 22 Sep 2024 19:18:40 +0530
+== running greeter
+lightdm-greeter
+G  greeter-session=lightdm-greeter
+--
+E  greeter-wrapper=/usr/lib/lightdm/lightdm-greeter-session
+--
+Sources:
+Sources:
+A  /usr/share/lightdm/lightdm.conf.d/50-unity-greeter.conf
+B  /usr/share/lightdm/lightdm.conf.d/50-unity.conf
+C  /usr/share/lightdm/lightdm.conf.d/60-lightdm-gtk-greeter.conf
+D  /etc/lightdm/lightdm.conf.d/01_debian.conf
+E  /etc/lightdm/lightdm.conf.d/02_ubuntu.conf
+F  /etc/lightdm/lightdm.conf.d/50-autologin.conf
+G  /etc/lightdm/lightdm.conf
+lightdm: /etc/lightdm/lightdm.conf
+lightdm-greeter - автоматический режим
+ лучшая версия ссылки — /usr/share/xgreeters/lightdm-gtk-greeter.desktop
+  ссылка сейчас указывает на /usr/share/xgreeters/lightdm-gtk-greeter.desktop
+  ссылка lightdm-greeter — /usr/share/xgreeters/lightdm-greeter.desktop
+/usr/share/xgreeters/lightdm-gtk-greeter.desktop — приоритет 60
+  67987 /bin/sh /usr/lib/lightdm/lightdm-greeter-session /usr/sbin/lightdm-gtk-g
+  67988 /usr/sbin/lightdm-gtk-greeter

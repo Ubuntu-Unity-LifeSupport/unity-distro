@@ -1,0 +1,24 @@
+== t12b t12  at 2026-12-12T19:08:27Z, boot 2026-12-12 20:56:01; cinnamon-session 6.4.2-1+unity12; cs 2282 age 619 s; Active yes LockedHint yes
+  [751.22 s, 19:08:32.68Z] before the key: Active yes LockedHint yes
+  [751.22 s, 19:08:32.69Z] XF86PowerOff, unlocked
+  [755.28 s, 19:08:36.75Z] Active yes LockedHint no; dialog windows: ; running: (true,)
+  [755.29 s, 19:08:36.76Z] Escape
+  [757.34 s, 19:08:38.81Z] dialog windows: ; running: (true,)
+  [763.40 s, 19:08:44.86Z] locked: Active yes LockedHint yes
+  [763.40 s, 19:08:44.87Z] XF86PowerOff, under Unity's lock
+  [767.46 s, 19:08:48.93Z] Active yes LockedHint yes; dialog windows: ; running: (true,)
+  [771.53 s, 19:08:53.36Z] unlocked: Active yes LockedHint no; dialog windows: ; running: (true,)
+-- the shell's dialog and name on the session bus (time: dbus-monitor's epoch seconds)
+  1797102524.952453 member=Close
+  1797102524.956583 member=Closed
+-- journal, cinnamon-session
+  [  751.776385] target2 cinnamon-session[2282]: DEBUG(+): t+622.09158s: CsmManager: the user is present, not settled
+  [  754.778707] target2 cinnamon-session[2282]: DEBUG(+): t+625.09392s: CsmManager: the user is present
+  [  757.483707] target2 cinnamon-session[2282]: DEBUG(+): t+627.79889s: CsmManager: the user is absent
+  [  763.418465] target2 cinnamon-session[2282]: DEBUG(+): t+633.73301s: CsmManager: requested by Shutdown from :1.37
+  [  763.485185] target2 cinnamon-session[2282]: DEBUG(+): t+633.73411s: CsmManager: ending phase RUNNING
+  [  763.485591] target2 cinnamon-session[2282]: DEBUG(+): t+633.73463s: CsmManager: requested by Shutdown from :1.37, pid 2283 (unity-settings-)
+  [  763.487792] target2 cinnamon-session[2282]: WARNING: t+633.80165s: Cancelling the shutdown requested by Shutdown from :1.37, pid 2283 (unity-settings-): the session is locked and the request needs confirmation. In its way: nothing
+  [  763.487792] target2 cinnamon-session[2282]: DEBUG(+): t+633.80165s: CsmManager: Cancelling the end of session
+  [  767.903073] target2 cinnamon-session[2282]: DEBUG(+): t+638.21649s: CsmManager: the user is present, not settled
+  [  770.903342] target2 cinnamon-session[2282]: DEBUG(+): t+641.21857s: CsmManager: the user is present

@@ -1,0 +1,11 @@
+UNITY-20261017-003: peer notice for cinnamon-session 6.4.2-1+unity12 (published alone)
+
+2026-12-13 ~14:54Z, B -> A (cross-session message): plan to publish cinnamon-session 6.4.2-1+unity12 (cinnamon-session,
+cinnamon-session-common; live +unity11) alone under UNITY-20261017-003, on C's GO. Source 4cf58c2 on
+b/UNITY-20261017-003. Same package names, no new Depends. Snapshot unity-resolute-20261017-003 created on the live
+unity-resolute-20261017-009; the diff is the 4 records of +unity12 (deb, common, dbgsym, source). A to create no
+snapshot until +unity12 is live.
+
+2026-12-13 ~14:57Z, A -> B: "ACK on UNITY-20261017-003 (cinnamon-session +unity12 on unity-resolute-20261017-009), no
+conflict. I have no snapshot or gate pending and no sbuild running; I'll create nothing until you say +unity12 is
+live."

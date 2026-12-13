@@ -1,0 +1,50 @@
+== Logout0 MODE=ulock INHIBIT=logout REFUSE=none BLOCK=0 WAIT=20 BACK=unlock at 2026-12-12T17:38:45Z, boot 2026-12-12 19:30:38
+  cinnamon-session 6.4.2-1+unity12; pid 2264, age 423 s; binary sha256 8ab5e3f8e93b7bae; Active yes LockedHint no
+  sessions: 2:mike:- 27:lightdm:- 49:mike:- 5:mike:seat0 c1:lightdm:seat0
+  bpftrace: Attached 7 probes
+  inhibit-hold:     0.01 s  Inhibit(flags 1) cookie 1648636471
+  light-locker running: 
+  [496.09 s since boot, 17:38:54.50Z] locked (Unity's lock); Active yes LockedHint yes
+  [496.10 s since boot, 17:38:54.51Z] Logout0
+  request: ()
+  [516.14 s since boot, 17:39:14.55Z] after 20 s: Active yes LockedHint yes; cinnamon-session 2264 running
+    IsSessionRunning: (true,)
+    inhibitors:
+    /org/gnome/SessionManager/Inhibitor4: ('b003-inhibit-hold',) ('UNITY-20261017-003 test',)
+    dialog processes: 
+    shell dialog windows: 
+  [520.24 s since boot, 17:39:18.65Z] unlocked; Active yes LockedHint yes
+  [520.26 s since boot, 17:39:18.66Z] after the return: Active yes LockedHint yes; cinnamon-session 2264 running
+    IsSessionRunning: (true,)
+    inhibitors:
+    /org/gnome/SessionManager/Inhibitor4: ('b003-inhibit-hold',) ('UNITY-20261017-003 test',)
+    dialog processes: 
+    shell dialog windows: 
+  [525.35 s since boot, 17:39:23.76Z] 5 s later: Active yes LockedHint yes; cinnamon-session 2264 running
+    IsSessionRunning: (true,)
+    inhibitors:
+    /org/gnome/SessionManager/Inhibitor4: ('b003-inhibit-hold',) ('UNITY-20261017-003 test',)
+    dialog processes: 
+    shell dialog windows: 
+-- trace (s since boot)
+  492,68 presence notify
+  
+  
+-- the shell's dialog on the session bus
+      1   member=Canceled
+      1   member=Close
+      1   member=Closed
+-- logind calls on the system bus
+-- journal, cinnamon-session (warnings, messages and the end-session debug lines)
+  [  492.081414] target2 cinnamon-session[2264]: cinnamon-session-binary[2264]: DEBUG(+): t+425.03012s: CsmManager: Cancelling the end of session
+  [  492.679689] target2 cinnamon-session[2264]: cinnamon-session-binary[2264]: DEBUG(+): t+425.62805s: CsmManager: the user is absent
+  [  496.114884] target2 cinnamon-session[2264]: cinnamon-session-binary[2264]: DEBUG(+): t+429.06360s: CsmManager: requested by Logout(0) from :1.154
+  [  496.116189] target2 cinnamon-session[2264]: cinnamon-session-binary[2264]: DEBUG(+): t+429.06493s: CsmManager: ending phase RUNNING
+  [  496.117320] target2 cinnamon-session[2264]: cinnamon-session-binary[2264]: DEBUG(+): t+429.06545s: CsmManager: requested by Logout(0) from :1.154, pid 7438 (gdbus)
+  [  496.117509] target2 cinnamon-session[2264]: cinnamon-session-binary[2264]: DEBUG(+): t+429.06621s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [  496.118720] target2 cinnamon-session[2264]: cinnamon-session-binary[2264]: DEBUG(+): t+429.06649s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [  496.118720] target2 cinnamon-session[2264]: cinnamon-session-binary[2264]: DEBUG(+): t+429.06720s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [  496.122542] target2 cinnamon-session[2264]: cinnamon-session-binary[2264]: DEBUG(+): t+429.07108s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [  496.122542] target2 cinnamon-session[2264]: cinnamon-session-binary[2264]: DEBUG(+): t+429.07109s: CsmManager: query end session complete
+  [  496.122542] target2 cinnamon-session[2264]: cinnamon-session-binary[2264]: WARNING: t+429.07110s: Cancelling the logout requested by Logout(0) from :1.154, pid 7438 (gdbus): the session is locked and the request needs confirmation. In its way: b003-inhibit-hold (UNITY-20261017-003 test)
+  [  496.122969] target2 cinnamon-session[2264]: cinnamon-session-binary[2264]: DEBUG(+): t+429.07110s: CsmManager: Cancelling the end of session
