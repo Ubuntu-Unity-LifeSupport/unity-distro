@@ -1,0 +1,4 @@
+UNITY-20261212-023 live check of the published unity 7.7.1+26.04.20260306-0ubuntu3+unity19 (snapshot unity-resolute-20261212-023, published 2026-12-13T19:30:45Z), target2 from Clean-2, 2026-12-13 19:31-19:35Z:
+- live-01-install.txt: candidate +unity19 from the live archive; unity, libunity-core-6.0-9, unity-services, unity-schemas and unity-uwidgets installed; dpkg -V clean; the five downloaded debs equal the gate's target_test hashes.
+- live-02-session.txt: after a cold start, compiz runs unity +unity19, 60 s old, unity7 NRestarts 0, no compiz segfault in the boot, NTP synchronised; live-session.png shows the panel, launcher and indicators drawn normally (the update-notifier window is Clean-2's pending updates).
+Result: PASS.

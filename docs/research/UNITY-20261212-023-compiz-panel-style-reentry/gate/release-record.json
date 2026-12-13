@@ -1,0 +1,33 @@
+{
+ "task_id": "UNITY-20261212-023",
+ "package": "unity",
+ "target_series": "resolute",
+ "candidate_version": "7.7.1+26.04.20260306-0ubuntu3+unity19",
+ "source_commit": "7731ca814d2f88751a9e86d432a42effc0cbb76e",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/b/UNITY-20261212-023",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261212-023-compiz-panel-style-reentry/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "source diff cc3e71e9..7731ca81 (GtkUtils.h, test), unit tests of the fix and of the control, build provenance of build-unity19, target summary log and screenshots (verifier-7731ca81.md), REVIEWED",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261212-023-compiz-panel-style-reentry/gate/target-test.txt",
+  "debs": {
+   "unity_7.7.1+26.04.20260306-0ubuntu3+unity19_amd64.deb": "8bc9566e4a7a92a4e7340638c2468c959d3f5420f497f86adf0ae769226ce883",
+   "libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity19_amd64.deb": "bf8cdba575cb23fd1fdb9283d91fc2ef8b74b0ff57b9d69f7df495b90a00754c",
+   "unity-services_7.7.1+26.04.20260306-0ubuntu3+unity19_amd64.deb": "af7756b948912de921dd90b77c42d76e15596ae4d8a7c1b9fb60a2a80d2c95d5",
+   "unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity19_all.deb": "b92ed9b2c94df2d7ed0fb54a199086c28561b287e5fbb7e7e68eb417fecffbf0",
+   "unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity19_all.deb": "8b1ac773b940aaf43ab3c28059632553580805ed944bc2c353cd934ecf759433"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261212-023-compiz-panel-style-reentry/README.md",
+  "verification_record": "docs/research/UNITY-20261212-023-compiz-panel-style-reentry/verifier-7731ca81.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}

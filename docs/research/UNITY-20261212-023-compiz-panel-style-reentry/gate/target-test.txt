@@ -1,0 +1,28 @@
+UNITY-20261212-023: target test of unity 7.7.1+26.04.20260306-0ubuntu3+unity19 (source 7731ca81), target2,
+2026-12-13 18:33-19:21Z (logs/01-verification-unity19.txt and logs/shots/ in this card).
+
+Target: target-desktop-2 from Clean-2 on the live archive (unity +unity18 stack), with gtk-nocsd 4.8-1+unity7 (the
+UNITY-20261202-001 build that exposed the crash). The gated build's debs were installed with dpkg -i (dpkg -V clean):
+  8bc9566e4a7a92a4e7340638c2468c959d3f5420f497f86adf0ae769226ce883  unity_7.7.1+26.04.20260306-0ubuntu3+unity19_amd64.deb
+  bf8cdba575cb23fd1fdb9283d91fc2ef8b74b0ff57b9d69f7df495b90a00754c  libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity19_amd64.deb
+  af7756b948912de921dd90b77c42d76e15596ae4d8a7c1b9fb60a2a80d2c95d5  unity-services_7.7.1+26.04.20260306-0ubuntu3+unity19_amd64.deb
+  b92ed9b2c94df2d7ed0fb54a199086c28561b287e5fbb7e7e68eb417fecffbf0  unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity19_all.deb
+  8b1ac773b940aaf43ab3c28059632553580805ed944bc2c353cd934ecf759433  unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity19_all.deb
+Instrumentation: a passive bpftrace from a system unit before the display manager. Its uprobes go on an unstripped copy
+of libgtk-3 (.text identical) and on libunityshell; the trace is private. Cold cycles only.
+
+Results (13 cold boots):
+- The trigger (the GtkSettings font notify inside the panel's style update, the place of the crash) fired in 4
+  boots: 4, 7, 12 and 13.
+- In all 13 boots there were 0 nested style updates, 0 panel::Style calls inside a style update, 0 SIGSEGV, and
+  unity7 NRestarts 0.
+- All 8 panel::Style::RefreshContext calls ran from gtk::Setting's idle.
+- Boot 13 (exposed): the panel was drawn normally. gsettings font-name 11 -> 16 -> 11 resized the panel clock, and
+  compiz kept running.
+- Unit tests of the same source (test-only build): test-gtk-setting 5/5, panel-style 4/4, session-controller 20/20,
+  session-view 20/20. The control on cc3e71e9 with the new test passes 2/5.
+
+Limitations:
+- The trace shows that the re-entry the crash needs is absent. It does not measure a crash rate.
+- Boot 12 was exposed, but no screenshot was taken there; C4 is shown in boot 13.
+- target2 was restored to Clean-2 afterwards (confirmed in the guest).
