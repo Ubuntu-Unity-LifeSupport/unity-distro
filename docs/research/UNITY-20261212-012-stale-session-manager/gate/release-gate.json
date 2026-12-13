@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261212-012",
+  "package": "unity-session",
+  "target_series": "resolute",
+  "candidate_version": "49.4+unity4",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/a/unity-distro-1212-012/packages/unity-session",
+  "source_remote_ref": "origin/a/UNITY-20261212-012",
+  "source_commit": "b7c1280ac8d07a268ac01ed701cb85456f587906",
+  "source_tree_hash": "69100300cc5f63dfc2aad020a7c8b00d886a52a9",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261212-012"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261212-012-stale-session-manager/build/UNITY-20261212-012-unity-session-build-manifest.json",
+    "sha256": "c31a48346abbccc32ec40c6d75931352d0122f730162c6d7612c8324833dd782"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261212-012-stale-session-manager/gate/evidence-manifest.json",
+    "sha256": "460399ae3db418406d6c917a0f686304f7e6a93d348c90697f599ce38d582ff1"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261212-012-stale-session-manager/gate/target-test.txt",
+        "sha256": "7df9749994de59c055e2c751277d4544b9ba29cf25fec41220a4646ebd4abd5d"
+      },
+      "debs": {
+        "unity-session_49.4+unity4_all.deb": "381f2bcf014641b062e743fc53e83710171cca945ad6cbfe9e7ea411ca840a86"
+      }
+    }
+  }
+}
