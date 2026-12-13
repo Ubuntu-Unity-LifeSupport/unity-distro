@@ -1,0 +1,9 @@
+signal time=1797099172.675548 sender=org.freedesktop.DBus -> destination=:1.3481 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+   string ":1.3481"
+signal time=1797099172.675580 sender=org.freedesktop.DBus -> destination=:1.3481 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+   string ":1.3481"
+method call time=1797099173.762785 sender=:1.3485 -> destination=org.freedesktop.login1 serial=2 path=/org/freedesktop/login1; interface=org.freedesktop.login1.Manager; member=LockSession
+   string "307"
+signal time=1797099173.763276 sender=:1.5 -> destination=(null destination) serial=10987 path=/org/freedesktop/login1/session/_3307; interface=org.freedesktop.login1.Session; member=Lock
+method call time=1797099173.933806 sender=:1.3441 -> destination=:1.5 serial=46 path=/org/freedesktop/login1/session/_3307; interface=org.freedesktop.login1.Session; member=SetLockedHint
+   boolean true

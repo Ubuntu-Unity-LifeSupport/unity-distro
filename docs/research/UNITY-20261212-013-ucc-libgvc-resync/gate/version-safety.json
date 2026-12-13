@@ -1,0 +1,70 @@
+{
+  "schema": 2,
+  "result": "SAFE",
+  "reasons": [
+    "candidate 15.04.0+23.04.20230220-0ubuntu13+unity5 is newer than resolute 15.04.0+23.04.20230220-0ubuntu13",
+    "every built binary is apt's candidate at its own version in the target view"
+  ],
+  "target_series": "resolute",
+  "source_package": "unity-control-center",
+  "source_commit": "b0c2feaeacae538bc2699f2a62e336204c25fc6f",
+  "candidate_source_version": "15.04.0+23.04.20230220-0ubuntu13+unity5",
+  "pockets": {
+    "resolute": "15.04.0+23.04.20230220-0ubuntu13"
+  },
+  "in_archive": true,
+  "checked_at": "2026-12-12T20:39:03Z",
+  "mode": "full",
+  "binaries": [
+    {
+      "package": "libunity-control-center-dev",
+      "version": "15.04.0+23.04.20230220-0ubuntu13+unity5",
+      "architecture": "amd64",
+      "apt_candidate": "15.04.0+23.04.20230220-0ubuntu13+unity5"
+    },
+    {
+      "package": "libunity-control-center1-dbgsym",
+      "version": "15.04.0+23.04.20230220-0ubuntu13+unity5",
+      "architecture": "amd64",
+      "apt_candidate": "15.04.0+23.04.20230220-0ubuntu13+unity5"
+    },
+    {
+      "package": "libunity-control-center1",
+      "version": "15.04.0+23.04.20230220-0ubuntu13+unity5",
+      "architecture": "amd64",
+      "apt_candidate": "15.04.0+23.04.20230220-0ubuntu13+unity5"
+    },
+    {
+      "package": "unity-control-center-dbgsym",
+      "version": "15.04.0+23.04.20230220-0ubuntu13+unity5",
+      "architecture": "amd64",
+      "apt_candidate": "15.04.0+23.04.20230220-0ubuntu13+unity5"
+    },
+    {
+      "package": "unity-control-center-dev",
+      "version": "15.04.0+23.04.20230220-0ubuntu13+unity5",
+      "architecture": "all",
+      "apt_candidate": "15.04.0+23.04.20230220-0ubuntu13+unity5"
+    },
+    {
+      "package": "unity-control-center",
+      "version": "15.04.0+23.04.20230220-0ubuntu13+unity5",
+      "architecture": "amd64",
+      "apt_candidate": "15.04.0+23.04.20230220-0ubuntu13+unity5"
+    }
+  ],
+  "snapshot": {
+    "name": "unity-resolute-20261212-013",
+    "packages": 759,
+    "list_sha256": "efeb000920cb973b6f9ab265e2da39f24656317f858178005ce636d95b635491",
+    "content_sha256": "978ea3e4f463ca1397286718f67ff136691d57d6d99040bd3d9dc770f6f67888",
+    "model_entries": 672,
+    "model_release": {
+      "Origin": ". resolute",
+      "Label": ". resolute",
+      "Suite": "resolute",
+      "Codename": "resolute"
+    }
+  },
+  "view_sha256": "12299552eb2d17eae4076512a5b9dd906f881e7b02c3f2bca288edd962a5355b"
+}

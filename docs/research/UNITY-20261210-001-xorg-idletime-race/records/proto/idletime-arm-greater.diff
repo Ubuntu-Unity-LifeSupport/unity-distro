@@ -1,0 +1,27 @@
+--- a/Xext/sync.c
++++ b/Xext/sync.c
+@@ -2722,6 +2722,8 @@
+          */
+         if (idle == *less)
+             AdjustWaitForDelay(wt, 1);
++        if (greater && idle < *greater)
++            AdjustWaitForDelay(wt, *greater - idle);
+     }
+     else if (greater) {
+         /*
+@@ -2735,14 +2737,7 @@
+             AdjustWaitForDelay(wt, *greater - idle);
+         }
+         else {
+-            for (list = counter->sync.pTriglist; list;
+-                 list = list->next) {
+-                trig = list->pTrigger;
+-                if (trig->CheckTrigger(trig, old_idle)) {
+-                    AdjustWaitForDelay(wt, 0);
+-                    break;
+-                }
+-            }
++            AdjustWaitForDelay(wt, 0);
+         }
+     }
+ 
