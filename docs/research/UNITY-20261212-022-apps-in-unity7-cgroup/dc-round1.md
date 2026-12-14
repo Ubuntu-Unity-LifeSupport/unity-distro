@@ -105,3 +105,33 @@ async call on an existing connection.
 measured move. Only short-lived helpers fall into the window, and they die by themselves.
 
 **Not measured.** Electron, Steam, and scripts that fork and exit at once: none is installed. They remain a stated limit.
+
+## DC note on deviations (2026-12-14)
+
+**Condition 4, packaging: CONFIRMED WITH NOTE.**
+- unity gets `Breaks: unity-session (<< 49.4+unity6)` and a versioned `Recommends: unity-session (>= 49.4+unity6)`
+  instead of a new hard Depends (016608fe; C's choice).
+- The Breaks does the work, enforced by apt and dpkg:
+  - a held old unity-session holds unity back;
+  - `dpkg -i` of unity alone fails;
+  - a later downgrade of unity-session is blocked.
+- The versioned Recommends is a hint only.
+- If unity-session is removed, there is no unity-session.target and so no Unity session for U1 to act in.
+- **Required:** -022's PATCHES entry says that the drop-in is guaranteed by the Breaks, not by a Depends.
+
+**Condition 4, "without daemon-reload": CONFIRMED WITH NOTE.**
+- No postinst reload of running user managers: it would reach into every logged-in session for nothing, because U1
+  runs from the next login and run-systemd-session line 39 reloads then (UNITY-20261214-008 logs/09).
+- The residual is accepted. If compiz crashes and restarts between the upgrade and the next login, apps launched in
+  that window get scopes without PartOf. They live until the user manager exits, or past logout with lingering on.
+- **Required:** one sentence in -022's PATCHES entry or card, not in the changelog (condition 5).
+
+**Condition 6, snap app: CONFIRMED WITH NOTE.**
+- -008's systemd-run snap test covers logout only, not placement. Under systemd-run the scope exists before `snap run`,
+  so snap's own move always lands last.
+- Under U1, StartTransientUnit is asynchronous. It could pull the main pid back into app-gnome after snap's move and
+  leave its children in snap.*.
+- **Required on the U1 build:** launch Firefox (snap) from the dash ×3 and record the cgroup of the main pid and two
+  children, plus `systemctl --user list-units 'app-gnome-*' 'snap.*'`.
+- If the main pid ever lands in app-gnome, either amend the condition-5 wording or have U1 skip pids already in a
+  snap.* scope.
