@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261202-001",
+  "package": "gtk-nocsd",
+  "target_series": "resolute",
+  "candidate_version": "4.8-1+unity7",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/b/unity-distro-1202-001/packages/gtk-nocsd",
+  "source_remote_ref": "origin/b/UNITY-20261202-001",
+  "source_commit": "728745344545f791ae7aee203b3a4cbe04dbce06",
+  "source_tree_hash": "0c909a84f26c6ada55fa20004c7041c77cc0e54e",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "source diff e42e03a..7287453 of gtk-nocsd (patch 0003 and build-time tests), build provenance of the 7287453 build, target evidence (target2, logs/02-22) of gtk-nocsd 4.8-1+unity7 (verifier-de51f57.md, verifier-7287453.md), REVIEWED",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261202-001"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261202-001-compiz-without-gtk-nocsd/build-unity7-7287453/UNITY-20261202-001-gtk-nocsd-build-manifest.json",
+    "sha256": "92ed3d79d800b28dfdc1e1a425704b7aed3e16b5b992ad0cbe178abff9cea2fd"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261202-001-compiz-without-gtk-nocsd/gate/evidence-manifest.json",
+    "sha256": "4aa8eb3c6dda97bf6296a3fcdf4f7e8aaaad473c72a29d1e5081eebf016d4704"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261202-001-compiz-without-gtk-nocsd/gate/target-test.txt",
+        "sha256": "c3d34d91d57a39000c93d8334a907c233a15ec719fb0a22aa5d9faa61fdb9838"
+      },
+      "debs": {
+        "libgtk-nocsd0_4.8-1+unity7_amd64.deb": "91a656ec7e58f25208347cf9c82bca50945338134a7c2ef746406001ae13e928"
+      }
+    }
+  }
+}
