@@ -1,0 +1,19 @@
+== capture A6 scope session-216.scope start 06:04:40.672Z uptime 675.93
+-- t=675.93 scope_procs=12
+-- t=676.56 scope_procs=12
+-- t=677.17 scope_procs=11
+   job: 4230 update-notifier-release.path               stop waiting
+   job: 4229 unity-panel-service.service                stop running
+   job: 4178 graphical-session-pre.target               stop waiting
+   job: 4181 graphical-session.target                   stop waiting
+   job: 4202 app-onboard\x2dautostart@autostart.service stop running
+   job: 4227 update-notifier-crash.path                 stop waiting
+   unit: ● app-onboard\x2dautostart@autostart.service loaded deactivating stop-sigterm stop Onboard
+   unit: ● unity-panel-service.service                loaded deactivating stop-sigterm stop Backing Service for the Unity Panel
+-- t=677.81 scope_procs=12
+   job: 4229 unity-panel-service.service  stop running
+   job: 4178 graphical-session-pre.target stop waiting
+   unit: ● unity-panel-service.service loaded deactivating stop-sigterm stop Backing Service for the Unity Panel
+-- t=678.45 scope_procs=gone
+== scope gone and no jobs at t=678.45
+== capture end 06:04:43Z

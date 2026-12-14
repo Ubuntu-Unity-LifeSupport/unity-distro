@@ -1,0 +1,35 @@
+#!/bin/bash
+# capture.sh TAG SCOPE - UNITY-20261212-020, runs as root in its own transient unit on target2 (not in mike's
+# session). Passive: every 0.5 s for 90 s, one list-jobs call and one list-units call against mike's user manager,
+# plus the session scope's process list read from cgroupfs. If the scope still exists after 30 s, it records once the
+# per-process facts (wchan, State, cgroup) and each running job's unit settings. No signals, no debugger.
+set -u
+TAG=$1; SCOPE=$2
+OUT=/var/log/t020/cap-$TAG.txt
+CG=/sys/fs/cgroup/user.slice/user-1000.slice/$SCOPE
+mkdir -p /var/log/t020
+exec > "$OUT" 2>&1
+echo "== capture $TAG scope $SCOPE start $(date -u +%T.%N | cut -c1-12)Z uptime $(cut -d' ' -f1 /proc/uptime)"
+facts_done=0
+for i in $(seq 180); do
+  t=$(cut -d' ' -f1 /proc/uptime)
+  if [ -d "$CG" ]; then n=$(wc -l < "$CG/cgroup.procs"); else n=gone; fi
+  echo "-- t=$t scope_procs=$n"
+  systemctl --user -M mike@ list-jobs --no-legend 2>/dev/null | sed 's/^/   job: /'
+  systemctl --user -M mike@ list-units --no-legend --state=deactivating,activating 2>/dev/null | sed 's/^/   unit: /'
+  if [ "$n" != gone ] && [ $i -ge 60 ] && [ $facts_done -eq 0 ]; then
+    facts_done=1
+    echo "== HUNG facts at t=$t"
+    for p in $(cat "$CG/cgroup.procs"); do
+      echo "   pid $p $(tr '\0' ' ' < /proc/$p/cmdline | cut -c1-100) | $(grep '^State' /proc/$p/status) | wchan $(cat /proc/$p/wchan) | $(cat /proc/$p/cgroup)"
+    done
+    for u in $(systemctl --user -M mike@ list-jobs --no-legend 2>/dev/null | awk '{print $2}'); do
+      echo "   job unit $u: $(systemctl --user -M mike@ show -p Job -p ActiveState -p SubState -p TimeoutStopUSec -p ExecStop -p MainPID "$u" | tr '\n' ' ' | cut -c1-400)"
+      m=$(systemctl --user -M mike@ show -p MainPID --value "$u")
+      [ -n "$m" ] && [ "$m" != 0 ] && echo "     main $m $(tr '\0' ' ' < /proc/$m/cmdline | cut -c1-100) | $(grep '^State' /proc/$m/status) | wchan $(cat /proc/$m/wchan)"
+    done
+  fi
+  [ "$n" = gone ] && [ -z "$(systemctl --user -M mike@ list-jobs --no-legend 2>/dev/null)" ] && { echo "== scope gone and no jobs at t=$t"; break; }
+  sleep 0.5
+done
+echo "== capture end $(date -u +%T)Z"

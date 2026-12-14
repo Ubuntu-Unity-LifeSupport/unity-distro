@@ -4,7 +4,7 @@
 task: UNITY-20261212-020
 from: UNITY-20261212-012 (A, target-desktop, 2026-12-12): 2 of 6 Logout(1) hung
 package: unity-session 49.4+unity4 (run-systemd-session); possibly any unit of the graphical session
-status: read-only investigation and reproduction plan (2026-12-14); no fix before C's word
+status: not reproduced on the current live stack: 0 hangs in 22 logouts across both arms (2026-12-14); C to decide next step
 ```
 
 ## What A saw (UNITY-20261212-012 card, runs unity3-d3 and u4-d3b-1)
@@ -65,3 +65,42 @@ ibus 1.5.34~rc2-1ubuntu0.1. Run in a fresh session after a cold start.
 5. **Classify each logout:** closed (scope gone < 5 s) or hung (scope present after 30 s). For a hang, record which job
    is running and which unit's process is still alive.
 6. **No fix, no drop-in and no timeout change** until the cause is shown and C has the plan and the result.
+
+## Reproduction run (2026-12-14 05:57-06:24Z, target2; plan approved by C with a control arm)
+
+**Stack:** the same as logs/01: unity +unity19, unity-session +unity4, cinnamon-session +unity12, lightdm +unity2,
+gtk-nocsd +unity7, ibus 1.5.34~rc2. target2 came from Clean-2 plus the live stack, with a cold start and NTP synced.
+
+**Method:**
+- Every Logout(1) was sent from a root `systemd-run` unit running `gdbus` as mike with the session's bus address
+  (logout.sh). No ssh login of mike was open during a logout.
+- `capture.sh` ran during each logout in its own root unit:
+  - every 0.5 s for up to 90 s: one `list-jobs` call, one `list-units --state=deactivating,activating` call, and the
+    scope's process count from cgroupfs;
+  - the per-process facts (wchan, State, cgroup, the stuck job's unit settings) would have been recorded once, had
+    the scope still existed after 30 s. It never did;
+  - the user journal was extracted afterwards (result.sh).
+- The capture was running throughout the test.
+- **Arm A** (A's pattern, cycle-a.sh): each session was at least 60 s old. Logout(1), then `systemctl restart
+  lightdm` as soon as the session left seat0 (autologin starts the next one).
+- **Arm B** (the user's path, logout-b.sh): Logout(1), the greeter appears, the password is typed through the VM
+  console (vbox type_text), and the session is at least 60 s old before the next logout.
+
+| arm | logouts | hung (scope > 30 s) | slow (5-30 s) | scope gone after Logout |
+|---|---|---|---|---|
+| A, sessions started by `systemctl restart lightdm` (A1-A10) | 10 | 0 | 0 | 0.9-4.8 s |
+| B, sessions started from the greeter (B1-B10) | 10 | 0 | 0 | 1.6-2.3 s |
+| warm-up: the boot session (A0) and the last autologin session (B0) | 2 | 0 | 0 | 2.3 s and 1.6 s |
+
+**Every logout followed the same job sequence:** `graphical-session-pre.target stop waiting` behind running stop jobs
+(e.g. `unity-panel-service.service`, the Evolution alarm notifier's autostart unit), and all jobs were gone within
+about 3 s. Captures, journals and the summary are in logs/captures/.
+
+**What differs from A's 2026-12-12 runs.** At that time:
+- the hanging sessions had been started by unity-session's **+unity3** script, whose stale-SESSION_MANAGER bug
+  UNITY-20261212-012 fixed in +unity4;
+- the stack also had cinnamon-session +unity11 (now +unity12), unity +unity18 (now +unity19) and gtk-nocsd +unity6
+  (now +unity7).
+
+Any of these could have removed the hang, and none was varied here. Not tested: the same patterns on the old
+versions. That would be a control showing which change, if any, removed it.

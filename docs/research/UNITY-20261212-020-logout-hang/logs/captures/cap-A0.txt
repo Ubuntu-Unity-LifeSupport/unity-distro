@@ -1,0 +1,22 @@
+== capture A0 scope session-3.scope start 05:57:24.780Z uptime 240.04
+-- t=240.08 scope_procs=12
+-- t=240.81 scope_procs=12
+-- t=241.42 scope_procs=12
+   job: 572 app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service stop running
+   job: 534 graphical-session.target                                     stop waiting
+   job: 529 graphical-session-pre.target                                 stop waiting
+   job: 590 update-notifier-crash.path                                   stop waiting
+   job: 552 update-notifier-release.path                                 stop waiting
+   job: 568 unity-panel-service.service                                  stop running
+   unit: ● unity-panel-service.service loaded deactivating stop-sigterm stop Backing Service for the Unity Panel
+-- t=242.06 scope_procs=12
+   job: 529 graphical-session-pre.target stop waiting
+   job: 568 unity-panel-service.service  stop running
+   unit: ● unity-panel-service.service loaded deactivating stop-sigterm stop Backing Service for the Unity Panel
+-- t=242.69 scope_procs=12
+   job: 529 graphical-session-pre.target stop waiting
+   job: 568 unity-panel-service.service  stop running
+   unit: ● unity-panel-service.service loaded deactivating stop-sigterm stop Backing Service for the Unity Panel
+-- t=243.33 scope_procs=gone
+== scope gone and no jobs at t=243.33
+== capture end 05:57:28Z
