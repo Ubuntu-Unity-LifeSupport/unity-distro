@@ -1,0 +1,45 @@
+[   79.592146] target2 systemd[1]: Started session-10.scope - Session 10 of User mike.
+[   79.708720] target2 systemd[1]: session-10.scope: Deactivated successfully.
+[   79.742639] target2 sudo[2880]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/systemctl restart lightdm
+[   79.748205] target2 systemd[1]: Stopping lightdm.service - Light Display Manager...
+[   79.754557] target2 systemd[1]: session-3.scope: Killing process 1314 (lightdm) with signal SIGTERM.
+[   79.799128] target2 lightdm[1314]: Failed to write utmpx: No such file or directory
+[   80.006681] target2 lightdm[1314]: pam_unix(lightdm-autologin:session): session closed for user mike
+[   80.021743] target2 systemd[1]: lightdm.service: Deactivated successfully.
+[   80.022139] target2 systemd[1]: Stopped lightdm.service - Light Display Manager.
+[   80.022283] target2 systemd[1]: lightdm.service: Consumed 1.018s CPU time over 42.430s wall clock time, 192.2M memory peak.
+[   80.026097] target2 systemd-logind[866]: Removed session 3.
+[   80.028654] target2 cinnamon-session[2148]: cinnamon-session-binary[2148]: WARNING: t+11.36440s: logind session 3 (/org/freedesktop/login1/session/_33) was removed
+[   80.028493] target2 cinnamon-session-binary[2148]: WARNING: t+11.36440s: logind session 3 (/org/freedesktop/login1/session/_33) was removed
+[   80.050263] target2 systemd[1]: Started session-11.scope - Session 11 of User mike.
+[   80.090707] target2 systemd[1]: session-11.scope: Deactivated successfully.
+[   80.294096] target2 systemd[1]: Starting lightdm.service - Light Display Manager...
+[   80.328976] target2 systemd[1]: Started lightdm.service - Light Display Manager.
+[   80.345005] target2 systemd-logind[866]: Session 9 logged out. Waiting for processes to exit.
+[   80.346243] target2 systemd-logind[866]: Removed session 9.
+[   80.484543] target2 systemd[1]: Started session-12.scope - Session 12 of User mike.
+[   80.529207] target2 systemd[1]: session-12.scope: Deactivated successfully.
+[   80.767484] target2 compiz[2696]: XIO:  fatal IO error 111 (В соединении отказано) on X server ":0"
+[   80.781746] target2 lightdm[3296]: pam_succeed_if(lightdm-autologin:auth): requirement "shell notin /sbin/nologin:/usr/sbin/nologin:/bin/false:/usr/bin/false" was met by user "mike"
+[   80.794935] target2 systemd[1203]: unity7.service: Main process exited, code=exited, status=1/FAILURE
+[   80.795075] target2 systemd[1203]: unity7.service: Failed with result 'exit-code'.
+[   80.824468] target2 lightdm[3296]: pam_unix(lightdm-autologin:session): session opened for user mike(uid=1000) by mike(uid=0)
+[   80.828183] target2 systemd[1]: Started session-13.scope - Session 13 of User mike.
+[   80.834771] target2 systemd[1]: Started session-14.scope - Session 14 of User mike.
+[   80.835174] target2 systemd-logind[866]: New session '14' of user 'mike' with class 'user' and type 'x11'.
+[   80.908682] target2 systemd[1203]: unity7.service: Scheduled restart job, restart counter is at 1.
+[   80.924405] target2 systemd[1]: session-13.scope: Deactivated successfully.
+[   80.928656] target2 systemd[1203]: Starting unity7.service - Unity Shell v7...
+[   80.985462] target2 lightdm[3296]: Failed to write utmpx: No such file or directory
+[   81.323255] target2 systemd[1]: Started session-15.scope - Session 15 of User mike.
+[   81.359400] target2 systemd[1]: session-15.scope: Deactivated successfully.
+[   81.662625] target2 systemd[1]: Started session-16.scope - Session 16 of User mike.
+[   81.714690] target2 systemd[1]: session-16.scope: Deactivated successfully.
+[   81.833168] target2 systemd[1203]: Started unity7.service - Unity Shell v7.
+[   82.038187] target2 systemd[1]: Started session-17.scope - Session 17 of User mike.
+[   82.085317] target2 systemd[1]: session-17.scope: Deactivated successfully.
+[   82.410687] target2 systemd[1]: Started session-18.scope - Session 18 of User mike.
+[   82.453792] target2 systemd[1]: session-18.scope: Deactivated successfully.
+[   82.794527] target2 systemd[1]: Started session-19.scope - Session 19 of User mike.
+[   82.863135] target2 systemd[1]: session-19.scope: Deactivated successfully.
+[   83.945767] target2 systemd[1203]: Stopping unity7.service - Unity Shell v7...

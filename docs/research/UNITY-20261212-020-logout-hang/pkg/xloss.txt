@@ -1,0 +1,35 @@
+== xloss2 1 10:04:20Z: old compiz 89900 age 62 s, restart lightdm at uptime 2357.85
+   [ 2358.013347] target2 systemd[72668]: unity7.service: Main process exited, code=exited, status=1/FAILURE
+   [ 2358.014246] target2 systemd[72668]: unity7.service: Failed with result 'exit-code'.
+   [ 2376.450070] target2 systemd[72668]: Started unity7.service - Unity Shell v7.
+   unity7 Scheduled restart: 0; dumped: 0; stop-sigterm timeouts: 0
+   now compiz 93518, unity7 ActiveState=active NRestarts=0
+== xloss2 2 10:05:42Z: old compiz 93518 age 63 s, restart lightdm at uptime 2440.35
+   [ 2440.505967] target2 systemd[72668]: unity7.service: Main process exited, code=exited, status=1/FAILURE
+   [ 2440.506085] target2 systemd[72668]: unity7.service: Failed with result 'exit-code'.
+   [ 2462.387206] target2 systemd[72668]: Started unity7.service - Unity Shell v7.
+   unity7 Scheduled restart: 0; dumped: 0; stop-sigterm timeouts: 0
+   now compiz 97079, unity7 ActiveState=active NRestarts=0
+== xloss2 3 10:07:06Z: old compiz 97079 age 61 s, restart lightdm at uptime 2524.31
+   [ 2524.486553] target2 systemd[72668]: unity7.service: Main process exited, code=exited, status=1/FAILURE
+   [ 2524.486649] target2 systemd[72668]: unity7.service: Failed with result 'exit-code'.
+   [ 2551.555102] target2 systemd[72668]: Started unity7.service - Unity Shell v7.
+   unity7 Scheduled restart: 0; dumped: 0; stop-sigterm timeouts: 1
+   now compiz 100845, unity7 ActiveState=active NRestarts=0
+== xloss2 4 10:08:36Z: old compiz 100845 age 62 s, restart lightdm at uptime 2614.27
+   [ 2614.432967] target2 systemd[72668]: unity7.service: Main process exited, code=exited, status=1/FAILURE
+   [ 2614.433100] target2 systemd[72668]: unity7.service: Failed with result 'exit-code'.
+   [ 2641.811479] target2 systemd[72668]: Started unity7.service - Unity Shell v7.
+   unity7 Scheduled restart: 0; dumped: 0; stop-sigterm timeouts: 0
+   now compiz 104518, unity7 ActiveState=active NRestarts=0
+== xloss2 5 10:10:08Z: old compiz 104518 age 64 s, restart lightdm at uptime 2706.34
+   [ 2706.488433] target2 systemd[72668]: unity7.service: Main process exited, code=exited, status=1/FAILURE
+   [ 2706.490989] target2 systemd[72668]: unity7.service: Failed with result 'exit-code'.
+   [ 2742.506592] target2 systemd[72668]: Started unity7.service - Unity Shell v7.
+   unity7 Scheduled restart: 0; dumped: 0; stop-sigterm timeouts: 0
+   now compiz 108357, unity7 ActiveState=active NRestarts=0
+run 1: unity7 exit 2358.013347; logind removed +.007953; old units stopping +.043047; new unity7 +18.436723; destructive-transaction lines 0; restarts (non-unity7) 1; stop-sigterm timeouts: 
+run 2: unity7 exit 2440.505967; logind removed +-.041574; old units stopping +3.530548; new unity7 +21.881239; destructive-transaction lines 0; restarts (non-unity7) 26; stop-sigterm timeouts: 
+run 3: unity7 exit 2524.486553; logind removed +.804749; old units stopping +13.126967; new unity7 +27.068549; destructive-transaction lines 2; restarts (non-unity7) 31; stop-sigterm timeouts: app-unity\x2dindicator\x2dappearance@autostart.service 
+run 4: unity7 exit 2614.432967; logind removed +.123648; old units stopping +12.155403; new unity7 +27.378512; destructive-transaction lines 2; restarts (non-unity7) 30; stop-sigterm timeouts: 
+run 5: unity7 exit 2706.488433; logind removed +5.805443; old units stopping +15.752203; new unity7 +36.018159; destructive-transaction lines 2; restarts (non-unity7) 31; stop-sigterm timeouts: 

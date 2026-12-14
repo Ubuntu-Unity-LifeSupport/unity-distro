@@ -1,0 +1,24 @@
+== capture SL2-4 scope session-1075.scope start 10:27:07.124Z uptime 3724.91
+-- t=3724.91 scope_procs=14
+-- t=3725.89 scope_procs=14
+-- t=3726.61 scope_procs=14
+   job: 11202 unity-panel-service.service                                  stop running
+   job: 11151 app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service stop running
+   job: 11133 graphical-session-pre.target                                 stop waiting
+   job: 11160 gvfs-daemon.service                                          stop running
+   job: 11154 update-notifier-release.path                                 stop waiting
+   job: 11136 graphical-session.target                                     stop waiting
+   job: 11145 zeitgeist.service                                            stop running
+   job: 11188 update-notifier-crash.path                                   stop waiting
+   unit: ● app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service loaded deactivating stop-sigterm  stop Events and Tasks Reminders
+   unit: ● gvfs-daemon.service                                          loaded deactivating final-sigterm stop Virtual filesystem service
+   unit: ● unity-panel-service.service                                  loaded deactivating stop-sigterm  stop Backing Service for the Unity Panel
+   unit: ● zeitgeist.service                                            loaded deactivating stop-sigterm  stop Zeitgeist activity log service
+-- t=3727.31 scope_procs=14
+   job: 11202 unity-panel-service.service  stop running
+   job: 11133 graphical-session-pre.target stop waiting
+   job: 11145 zeitgeist.service            stop running
+   unit: ● unity-panel-service.service loaded deactivating stop-sigterm stop Backing Service for the Unity Panel
+-- t=3728.06 scope_procs=gone
+== scope gone and no jobs at t=3728.06
+== capture end 10:27:10Z

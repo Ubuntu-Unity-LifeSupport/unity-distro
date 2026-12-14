@@ -1,0 +1,29 @@
+{
+ "task_id": "UNITY-20261212-020",
+ "package": "unity-session",
+ "target_series": "resolute",
+ "candidate_version": "49.4+unity5",
+ "source_commit": "b86d179c44e045641603f512a5638b09fba94268",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/b/UNITY-20261212-020",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261212-020-logout-hang/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "diff b7c1280..b86d179 (two drop-ins, debian/rules, changelog), builds and manifests, card logs and journals incl. the gated-build tests (verifier-b86d179.md), REVIEWED",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261212-020-logout-hang/gate/target-test.txt",
+  "debs": {
+   "unity-session_49.4+unity5_all.deb": "a757c4992b1300453780d0e76b9c03c2090768d84a3c0e1f218e300c043c23c8"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261212-020-logout-hang/README.md",
+  "verification_record": "docs/research/UNITY-20261212-020-logout-hang/verifier-b86d179.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}

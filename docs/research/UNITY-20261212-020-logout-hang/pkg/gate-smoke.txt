@@ -1,0 +1,22 @@
+  GCB1 boot 2026-12-14 12:34:53, NTPSynchronized=yes, restart lightdm at uptime 92.60, boot-session compiz age 2 s, unity7 ActiveState=active NRestarts=0
+== logout GCB1 2026-12-14T10:38:04Z session 11 (session-11.scope) uptime 191.04 session-age 64 s
+== result GCB1: scope gone 2.23 s, user jobs empty 2.23 s after Logout, hung-facts 0 -> closed
+  GCB1 journal: unity7 ends status=1/FAILURE; unity7 Scheduled restart 0; stop-sigterm timeouts 0
+== property 2026-12-14T10:40:16Z boot 2026-12-14 12:38:36 NTPSynchronized=yes
+DropInPaths=/usr/lib/systemd/user/unity7.service.d/50-unity-session-no-restart-on-x-loss.conf /run/user/1000/systemd/user/unity7.service.d/graphical-session-pre.conf
+Restart=on-failure
+TimeoutStopUSec=15s
+RestartPreventExitStatus=1
+== segv G1 10:41:13Z compiz 2942 (age 60 s), NRestarts before 0
+   after 2 s: compiz 4361 (age 8 s), unity7 ActiveState=active SubState=running NRestarts=1
+   journal: гру 14 12:41:14 target2 systemd[1182]: unity7.service: Main process exited, code=dumped, status=11/SEGV
+   journal: гру 14 12:41:14 target2 systemd[1182]: unity7.service: Failed with result 'core-dump'.
+   journal: гру 14 12:41:15 target2 systemd[1182]: unity7.service: Scheduled restart job, restart counter is at 1.
+   journal: гру 14 12:41:15 target2 compiz[4361]: /usr/bin/compiz (core) - Info: Loading plugin: composite
+   journal: гру 14 12:41:15 target2 compiz[4361]: /usr/bin/compiz (core) - Info: Starting plugin: composite
+== xloss2 G1 10:42:19Z: old compiz 4361 age 64 s, restart lightdm at uptime 222.58
+   [  222.697453] target2 systemd[1182]: unity7.service: Main process exited, code=exited, status=1/FAILURE
+   [  222.697575] target2 systemd[1182]: unity7.service: Failed with result 'exit-code'.
+   unity7 Scheduled restart: 0; dumped: 0; stop-sigterm timeouts: 0
+   now compiz , unity7 ActiveState=failed NRestarts=1
+   new session's unity7 started at 318.46 s, 95.9 s after the X loss at 222.58 s (panel timeline: pkg/gate-smoke-panel.txt)

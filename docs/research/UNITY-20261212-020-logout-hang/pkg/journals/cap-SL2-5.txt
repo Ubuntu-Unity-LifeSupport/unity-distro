@@ -1,0 +1,20 @@
+== capture SL2-5 scope session-1094.scope start 10:28:28.218Z uptime 3806.00
+-- t=3806.01 scope_procs=15
+-- t=3806.86 scope_procs=15
+-- t=3807.59 scope_procs=15
+   job: 11750 graphical-session.target                   stop waiting
+   job: 11805 app-onboard\x2dautostart@autostart.service stop running
+   job: 11790 update-notifier-crash.path                 stop waiting
+   job: 11823 graphical-session-pre.target               stop waiting
+   job: 11777 unity-panel-service.service                stop running
+   job: 11782 zeitgeist.service                          stop running
+   job: 11791 update-notifier-release.path               stop waiting
+   unit: ● unity-panel-service.service loaded deactivating stop-sigterm stop Backing Service for the Unity Panel
+-- t=3808.52 scope_procs=15
+   job: 11823 graphical-session-pre.target stop waiting
+   job: 11777 unity-panel-service.service  stop running
+   unit: ● unity-panel-service.service loaded deactivating stop-sigterm stop Backing Service for the Unity Panel
+-- t=3809.36 scope_procs=9
+-- t=3810.07 scope_procs=gone
+== scope gone and no jobs at t=3810.07
+== capture end 10:28:32Z

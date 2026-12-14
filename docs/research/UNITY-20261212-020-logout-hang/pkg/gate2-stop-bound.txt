@@ -1,0 +1,6 @@
+== stop-bound 11:23:24Z unity-panel-service 10636, TimeoutStopUSec=15s
+   systemctl stop returned after .028774137 s; state ActiveState=inactive Result=success
+   journal: [  594.715272] target2 systemd[1190]: Stopping unity-panel-service.service - Backing Service for the Unity Panel...
+   journal: [  594.729323] target2 systemd[1190]: Stopped unity-panel-service.service - Backing Service for the Unity Panel.
+   started again: ActiveState=active MainPID=10892
+   Not a demonstration of the bound: systemd sends SIGCONT after SIGTERM, so a SIGSTOPped panel receives SIGTERM and exits at once. The bound rests on TimeoutStopUSec=15s (gate2-property.txt) and on systemd's SIGKILL at the stop timeout seen for this unit in gate-smoke-panel.txt (Stopping 224.77 s -> 'stop-sigterm timed out' 314.92 s = 90.15 s with the old 90 s value).

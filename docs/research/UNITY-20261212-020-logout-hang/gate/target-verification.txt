@@ -1,0 +1,21 @@
+UNITY-20261212-020: live check of the published unity-session 49.4+unity5 (snapshot unity-resolute-20261212-020, published
+2026-12-14T12:47:12Z) on target2 from Clean-2, 2026-12-14 12:49-12:57Z.
+
+live-01-install.txt:
+- the Clean-2 restore was confirmed in the guest: no ~/.dirty;
+- the candidate from the live archive was 49.4+unity5, and unity-session and unity were installed from it;
+- dpkg -V unity-session was clean;
+- the downloaded deb equals the gate's target_test hash, a757c4992b13…;
+- both drop-ins are present with the reviewed content.
+
+live-02-session.txt, after a cold start with NTP synchronised and compiz 62 s old:
+- unity7 has RestartPreventExitStatus=1 and TimeoutStopUSec=15s;
+- unity-panel-service has TimeoutStopUSec=15s;
+- unity-panel-service-lockscreen is untouched, at 1min 30s;
+- one X loss (a lightdm restart):
+  - unity7 exited with status 1 and was not restarted;
+  - the panel was restarted 3 times and stopped in 0.06 s;
+  - no unit had a stop-sigterm timeout;
+  - the next session's unity7 started 5.3 s after the restart.
+
+Result: PASS.

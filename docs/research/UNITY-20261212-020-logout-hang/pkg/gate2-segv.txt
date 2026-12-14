@@ -1,0 +1,22 @@
+== segv G2-1 11:19:34Z compiz 5686 (age 176 s), NRestarts before 0
+   after 5 s: compiz 7184 (age 8 s), unity7 ActiveState=active SubState=running NRestarts=1
+   journal: гру 14 13:19:38 target2 systemd[1190]: unity7.service: Main process exited, code=dumped, status=11/SEGV
+   journal: гру 14 13:19:38 target2 systemd[1190]: unity7.service: Failed with result 'core-dump'.
+   journal: гру 14 13:19:39 target2 systemd[1190]: unity7.service: Scheduled restart job, restart counter is at 1.
+   journal: гру 14 13:19:39 target2 compiz[7184]: /usr/bin/compiz (core) - Info: Loading plugin: composite
+   journal: гру 14 13:19:39 target2 compiz[7184]: /usr/bin/compiz (core) - Info: Starting plugin: composite
+== segv G2-2 11:20:43Z compiz 7184 (age 64 s), NRestarts before 1
+   after 4 s: compiz 8264 (age 8 s), unity7 ActiveState=active SubState=running NRestarts=2
+   journal: гру 14 13:20:47 target2 systemd[1190]: unity7.service: Main process exited, code=dumped, status=11/SEGV
+   journal: гру 14 13:20:47 target2 systemd[1190]: unity7.service: Failed with result 'core-dump'.
+   journal: гру 14 13:20:47 target2 systemd[1190]: unity7.service: Scheduled restart job, restart counter is at 2.
+   journal: гру 14 13:20:47 target2 compiz[8264]: /usr/bin/compiz (core) - Info: Loading plugin: composite
+   journal: гру 14 13:20:47 target2 compiz[8264]: /usr/bin/compiz (core) - Info: Starting plugin: composite
+== segv G2-3 11:21:51Z compiz 8264 (age 63 s), NRestarts before 2
+   after 2 s: compiz 9282 (age 8 s), unity7 ActiveState=active SubState=running NRestarts=3
+   journal: гру 14 13:21:52 target2 systemd[1190]: unity7.service: Main process exited, code=dumped, status=11/SEGV
+   journal: гру 14 13:21:52 target2 systemd[1190]: unity7.service: Failed with result 'core-dump'.
+   journal: гру 14 13:21:52 target2 systemd[1190]: unity7.service: Scheduled restart job, restart counter is at 3.
+   journal: гру 14 13:21:52 target2 compiz[9282]: /usr/bin/compiz (core) - Info: Loading plugin: composite
+   journal: гру 14 13:21:52 target2 compiz[9282]: /usr/bin/compiz (core) - Info: Starting plugin: composite
+   boot totals: already-has-a-WM 0; unity7 code=exited status=1 1 (the X loss of run 5)

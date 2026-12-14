@@ -1,0 +1,211 @@
+== capture U5CB9 scope session-12.scope start 09:16:48.663Z uptime 154.26
+-- t=154.28 scope_procs=11
+-- t=155.06 scope_procs=11
+-- t=155.73 scope_procs=11
+   job: 1545 update-notifier-crash.path                                   stop waiting
+   job: 1542 app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service stop running
+   job: 1494 update-notifier-release.path                                 stop waiting
+   job: 1485 graphical-session-pre.target                                 stop waiting
+   job: 1490 graphical-session.target                                     stop waiting
+   job: 1507 unity-panel-service.service                                  stop running
+   unit: ● unity-panel-service.service loaded deactivating stop-sigterm stop Backing Service for the Unity Panel
+-- t=156.50 scope_procs=11
+   job: 1485 graphical-session-pre.target stop waiting
+   job: 1507 unity-panel-service.service  stop running
+   unit: ● unity-panel-service.service loaded deactivating stop-sigterm stop Backing Service for the Unity Panel
+-- t=157.24 scope_procs=1
+-- t=157.93 scope_procs=1
+-- t=158.68 scope_procs=1
+-- t=159.37 scope_procs=1
+-- t=160.04 scope_procs=1
+-- t=160.81 scope_procs=1
+-- t=161.54 scope_procs=1
+-- t=162.46 scope_procs=1
+-- t=163.18 scope_procs=1
+-- t=164.01 scope_procs=1
+   job: 1744 unity7.service               start running
+   job: 1671 unity-session.target         start waiting
+   job: 1746 bamfdaemon.service           start running
+   job: 1747 unity-panel-service.service  start waiting
+   job: 1704 xdg-desktop-autostart.target start waiting
+   unit: ● bamfdaemon.service loaded activating start     start BAMF Application Matcher Framework
+   unit: ● unity7.service     loaded activating start-pre start Unity Shell v7
+-- t=164.74 scope_procs=1
+   job: 1744 unity7.service                  start running
+   job: 1671 unity-session.target            start waiting
+   job: 1746 bamfdaemon.service              start running
+   job: 1747 unity-panel-service.service     start waiting
+   job: 1704 xdg-desktop-autostart.target    start waiting
+   job: 1859 gvfs-mtp-volume-monitor.service start running
+   unit: ● bamfdaemon.service loaded activating start     start BAMF Application Matcher Framework
+   unit: ● unity7.service     loaded activating start-pre start Unity Shell v7
+-- t=165.51 scope_procs=1
+-- t=166.46 scope_procs=1
+-- t=167.52 scope_procs=1
+-- t=168.35 scope_procs=1
+   job: 1959 hud.service start running
+   unit: ● hud.service loaded activating start start Unity HUD
+-- t=169.19 scope_procs=1
+-- t=169.91 scope_procs=1
+-- t=170.78 scope_procs=1
+-- t=171.47 scope_procs=1
+-- t=172.14 scope_procs=1
+-- t=172.82 scope_procs=1
+-- t=173.51 scope_procs=1
+-- t=174.19 scope_procs=1
+-- t=174.87 scope_procs=1
+-- t=175.56 scope_procs=1
+-- t=176.25 scope_procs=1
+-- t=176.92 scope_procs=1
+-- t=177.61 scope_procs=1
+-- t=178.29 scope_procs=1
+-- t=178.97 scope_procs=1
+-- t=179.64 scope_procs=1
+-- t=180.32 scope_procs=1
+-- t=181.00 scope_procs=1
+-- t=181.68 scope_procs=1
+-- t=182.36 scope_procs=1
+-- t=183.03 scope_procs=1
+-- t=183.71 scope_procs=1
+-- t=184.39 scope_procs=1
+-- t=185.07 scope_procs=1
+-- t=185.76 scope_procs=1
+-- t=186.45 scope_procs=1
+-- t=187.13 scope_procs=1
+-- t=187.84 scope_procs=1
+-- t=188.54 scope_procs=1
+-- t=189.25 scope_procs=1
+-- t=189.95 scope_procs=1
+-- t=190.65 scope_procs=1
+-- t=191.34 scope_procs=1
+-- t=192.03 scope_procs=1
+-- t=192.70 scope_procs=1
+-- t=193.38 scope_procs=1
+-- t=194.05 scope_procs=1
+-- t=194.74 scope_procs=1
+-- t=195.41 scope_procs=1
+-- t=196.10 scope_procs=1
+-- t=196.78 scope_procs=1
+== HUNG facts at t=196.78
+   pid 3688 /usr/bin/ibus-daemon --daemonize --xim  | State:	S (sleeping) | wchan poll_schedule_timeout.constprop.0 | 0::/user.slice/user-1000.slice/session-12.scope
+-- t=197.54 scope_procs=1
+-- t=198.22 scope_procs=1
+-- t=198.90 scope_procs=1
+-- t=199.58 scope_procs=1
+-- t=200.26 scope_procs=1
+-- t=200.93 scope_procs=1
+-- t=201.64 scope_procs=1
+-- t=202.31 scope_procs=1
+-- t=202.99 scope_procs=1
+-- t=203.67 scope_procs=1
+-- t=204.35 scope_procs=1
+-- t=205.02 scope_procs=1
+-- t=205.69 scope_procs=1
+-- t=206.38 scope_procs=1
+-- t=207.07 scope_procs=1
+-- t=207.77 scope_procs=1
+-- t=208.46 scope_procs=1
+-- t=209.14 scope_procs=1
+-- t=209.82 scope_procs=1
+-- t=210.50 scope_procs=1
+-- t=211.18 scope_procs=1
+-- t=211.86 scope_procs=1
+-- t=212.55 scope_procs=1
+-- t=213.22 scope_procs=1
+-- t=213.91 scope_procs=1
+-- t=214.61 scope_procs=1
+-- t=215.29 scope_procs=1
+-- t=215.99 scope_procs=1
+-- t=216.66 scope_procs=1
+-- t=217.36 scope_procs=1
+-- t=218.03 scope_procs=1
+-- t=218.71 scope_procs=1
+-- t=219.39 scope_procs=1
+-- t=220.07 scope_procs=1
+-- t=220.76 scope_procs=1
+-- t=221.44 scope_procs=1
+-- t=222.12 scope_procs=1
+-- t=222.83 scope_procs=1
+-- t=223.52 scope_procs=1
+-- t=224.20 scope_procs=1
+-- t=224.89 scope_procs=1
+-- t=225.56 scope_procs=1
+-- t=226.25 scope_procs=1
+-- t=226.94 scope_procs=1
+-- t=227.63 scope_procs=1
+-- t=228.32 scope_procs=1
+-- t=228.98 scope_procs=1
+-- t=229.68 scope_procs=1
+-- t=230.37 scope_procs=1
+-- t=231.05 scope_procs=1
+-- t=231.71 scope_procs=1
+-- t=232.39 scope_procs=1
+-- t=233.07 scope_procs=1
+-- t=233.75 scope_procs=1
+-- t=234.43 scope_procs=1
+-- t=235.10 scope_procs=1
+-- t=235.77 scope_procs=1
+-- t=236.46 scope_procs=1
+-- t=237.13 scope_procs=1
+-- t=237.80 scope_procs=1
+-- t=238.50 scope_procs=1
+-- t=239.19 scope_procs=1
+-- t=239.89 scope_procs=1
+-- t=240.55 scope_procs=1
+-- t=241.24 scope_procs=1
+-- t=241.92 scope_procs=1
+-- t=242.59 scope_procs=1
+-- t=243.27 scope_procs=1
+-- t=243.95 scope_procs=1
+-- t=244.63 scope_procs=1
+-- t=245.32 scope_procs=1
+-- t=245.99 scope_procs=1
+-- t=246.68 scope_procs=1
+-- t=247.35 scope_procs=1
+-- t=248.01 scope_procs=1
+-- t=248.68 scope_procs=1
+-- t=249.35 scope_procs=1
+-- t=250.03 scope_procs=1
+-- t=250.71 scope_procs=1
+-- t=251.38 scope_procs=1
+-- t=252.06 scope_procs=1
+-- t=252.76 scope_procs=1
+-- t=253.41 scope_procs=1
+-- t=254.09 scope_procs=1
+-- t=254.76 scope_procs=1
+-- t=255.44 scope_procs=1
+-- t=256.12 scope_procs=1
+-- t=256.81 scope_procs=1
+-- t=257.49 scope_procs=1
+-- t=258.16 scope_procs=1
+-- t=258.83 scope_procs=1
+-- t=259.51 scope_procs=1
+-- t=260.18 scope_procs=1
+-- t=260.87 scope_procs=1
+-- t=261.55 scope_procs=1
+-- t=262.23 scope_procs=1
+-- t=262.92 scope_procs=1
+-- t=263.63 scope_procs=1
+-- t=264.35 scope_procs=1
+-- t=265.04 scope_procs=1
+-- t=265.75 scope_procs=1
+-- t=266.52 scope_procs=1
+-- t=267.21 scope_procs=1
+-- t=267.95 scope_procs=1
+-- t=268.69 scope_procs=1
+-- t=269.39 scope_procs=1
+-- t=270.07 scope_procs=1
+-- t=270.75 scope_procs=1
+-- t=271.62 scope_procs=1
+-- t=272.44 scope_procs=1
+-- t=273.15 scope_procs=1
+-- t=273.83 scope_procs=1
+-- t=274.52 scope_procs=1
+-- t=275.20 scope_procs=1
+-- t=275.89 scope_procs=1
+-- t=276.60 scope_procs=1
+-- t=277.28 scope_procs=1
+-- t=277.97 scope_procs=1
+-- t=278.64 scope_procs=1
+-- t=279.33 scope_procs=1
+== capture end 09:18:54Z
