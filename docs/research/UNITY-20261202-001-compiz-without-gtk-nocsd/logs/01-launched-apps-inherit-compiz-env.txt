@@ -1,0 +1,10 @@
+== 2026-12-12T20:42:16Z target2 Clean-2 + xdotool; stack: compiz-core 1:0.9.14.2+25.10.20250930-0ubuntu3; libgtk-nocsd0 3+0~20260321+0b77e1b-1; unity 7.7.1+26.04.20260306-0ubuntu3; 
+-- temporary drop-in ~/.config/systemd/user/unity7.service.d/b1202-mark.conf:
+[Service]
+Environment=B1202MARK=compiz-env
+compiz 10910: LD_PRELOAD=libgtk-nocsd.so.0 B1202MARK=compiz-env; cgroup 0::/user.slice/user-1000.slice/user@1000.service/app.slice/unity7.service
+xterm 12169 (parent systemd): LD_PRELOAD=libgtk-nocsd.so.0 B1202MARK=compiz-env; cgroup 0::/user.slice/user-1000.slice/user@1000.service/app.slice/unity7.service
+ExecStart={ path=/usr/bin/compiz ; argv[]=/usr/bin/compiz ; ignore_errors=no ; start_time=[Sat 2026-12-12 22:41:12 EET] ; stop_time=[n/a] ; pid=10910 ; code=(null) ; status=0/0 }
+KillMode=control-group
+== 20:42:23 xterm 12169 (launched from the dash) alive: yes
+after systemctl --user restart unity7.service: xterm 12169 alive: no; compiz 12516

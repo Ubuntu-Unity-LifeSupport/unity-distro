@@ -1,0 +1,58 @@
+{
+  "schema": 2,
+  "result": "SAFE",
+  "reasons": [
+    "candidate 4.8-1+unity7 is newer than resolute 0~20260321+0b77e1b-1",
+    "every built binary is apt's candidate at its own version in the target view"
+  ],
+  "target_series": "resolute",
+  "source_package": "gtk-nocsd",
+  "source_commit": "728745344545f791ae7aee203b3a4cbe04dbce06",
+  "candidate_source_version": "4.8-1+unity7",
+  "pockets": {
+    "resolute": "0~20260321+0b77e1b-1"
+  },
+  "in_archive": true,
+  "checked_at": "2026-12-14T05:30:34Z",
+  "mode": "full",
+  "binaries": [
+    {
+      "package": "gtk3-nocsd",
+      "version": "4.8-1+unity7",
+      "architecture": "all",
+      "apt_candidate": "4.8-1+unity7"
+    },
+    {
+      "package": "libgtk-nocsd0-dbgsym",
+      "version": "4.8-1+unity7",
+      "architecture": "amd64",
+      "apt_candidate": "4.8-1+unity7"
+    },
+    {
+      "package": "libgtk-nocsd0",
+      "version": "4.8-1+unity7",
+      "architecture": "amd64",
+      "apt_candidate": "4.8-1+unity7"
+    },
+    {
+      "package": "libgtk3-nocsd0",
+      "version": "4.8-1+unity7",
+      "architecture": "all",
+      "apt_candidate": "4.8-1+unity7"
+    }
+  ],
+  "snapshot": {
+    "name": "unity-resolute-20261202-001",
+    "packages": 784,
+    "list_sha256": "e00a47928dbbb506975330de14526ca6d8e88b5aa21a3336fc55268ed3e7d67d",
+    "content_sha256": "850b75e8b478d074e80932b669bed026aacff01d8b9eda392f83cc8f8c6c2461",
+    "model_entries": 692,
+    "model_release": {
+      "Origin": ". resolute",
+      "Label": ". resolute",
+      "Suite": "resolute",
+      "Codename": "resolute"
+    }
+  },
+  "view_sha256": "c726deeddbe85fc6a086f5f3e0a2e3bfa98ffac89678a05827079b1ff68f4eb3"
+}
