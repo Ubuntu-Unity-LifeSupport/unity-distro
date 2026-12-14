@@ -1,0 +1,20 @@
+== capture OLD3 scope session-485.scope start 06:44:35.241Z uptime 407.35
+-- t=407.36 scope_procs=12
+-- t=407.97 scope_procs=12
+-- t=408.59 scope_procs=12
+   job: 2549 unity-settings-daemon.service              stop running
+   job: 2569 app-onboard\x2dautostart@autostart.service stop running
+   job: 2519 graphical-session.target                   stop waiting
+   job: 2565 unity-panel-service.service                stop running
+   job: 2520 update-notifier-crash.path                 stop waiting
+   job: 2592 graphical-session-pre.target               stop waiting
+   job: 2530 update-notifier-release.path               stop waiting
+   unit: ● unity-panel-service.service loaded deactivating stop-sigterm stop Backing Service for the Unity Panel
+-- t=409.28 scope_procs=12
+   job: 2565 unity-panel-service.service  stop running
+   job: 2592 graphical-session-pre.target stop waiting
+   unit: ● unity-panel-service.service loaded deactivating stop-sigterm stop Backing Service for the Unity Panel
+-- t=409.93 scope_procs=12
+-- t=410.61 scope_procs=gone
+== scope gone and no jobs at t=410.61
+== capture end 06:44:38Z

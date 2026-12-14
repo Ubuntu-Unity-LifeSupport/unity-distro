@@ -11,16 +11,20 @@ mkdir -p /var/log/t020
 exec > "$OUT" 2>&1
 echo "== capture $TAG scope $SCOPE start $(date -u +%T.%N | cut -c1-12)Z uptime $(cut -d' ' -f1 /proc/uptime)"
 facts_done=0
+declare -A run
 for i in $(seq 180); do
   t=$(cut -d' ' -f1 /proc/uptime)
   if [ -d "$CG" ]; then n=$(wc -l < "$CG/cgroup.procs"); else n=gone; fi
   echo "-- t=$t scope_procs=$n"
   systemctl --user -M mike@ list-jobs --no-legend 2>/dev/null | sed 's/^/   job: /'
   systemctl --user -M mike@ list-units --no-legend --state=deactivating,activating 2>/dev/null | sed 's/^/   unit: /'
-  if [ "$n" != gone ] && [ $i -ge 60 ] && [ $facts_done -eq 0 ]; then
+  stopping=$(systemctl --user -M mike@ list-jobs --no-legend 2>/dev/null | awk '$3=="stop" && $4=="running" {print $2}' | head -1)
+  if [ -n "$stopping" ]; then run[$stopping]=$(( ${run[$stopping]:-0} + 1 )); fi
+  if [ $facts_done -eq 0 ] && { { [ "$n" != gone ] && [ $i -ge 60 ]; } || { [ -n "$stopping" ] && [ ${run[$stopping]} -ge 40 ]; }; }; then
     facts_done=1
     echo "== HUNG facts at t=$t"
-    for p in $(cat "$CG/cgroup.procs"); do
+    [ -n "$stopping" ] && { UC=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/$stopping; [ -d "$UC" ] || UC=$(find /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service -maxdepth 3 -type d -name "$stopping" | head -1); echo "   stop running for ${run[$stopping]} ticks: $stopping, cgroup $UC"; for q in $(cat "$UC/cgroup.procs" 2>/dev/null); do echo "   unit pid $q $(tr '\0' ' ' < /proc/$q/cmdline | cut -c1-100) | $(grep '^State' /proc/$q/status) | wchan $(cat /proc/$q/wchan) | ppid $(awk '/^PPid/ {print $2}' /proc/$q/status)"; done; }
+    [ -d "$CG" ] && for p in $(cat "$CG/cgroup.procs"); do
       echo "   pid $p $(tr '\0' ' ' < /proc/$p/cmdline | cut -c1-100) | $(grep '^State' /proc/$p/status) | wchan $(cat /proc/$p/wchan) | $(cat /proc/$p/cgroup)"
     done
     for u in $(systemctl --user -M mike@ list-jobs --no-legend 2>/dev/null | awk '{print $2}'); do

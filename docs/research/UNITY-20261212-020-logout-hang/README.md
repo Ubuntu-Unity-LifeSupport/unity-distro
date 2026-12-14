@@ -4,7 +4,7 @@
 task: UNITY-20261212-020
 from: UNITY-20261212-012 (A, target-desktop, 2026-12-12): 2 of 6 Logout(1) hung
 package: unity-session 49.4+unity4 (run-systemd-session); possibly any unit of the graphical session
-status: not reproduced on the current live stack: 0 hangs in 22 logouts across both arms (2026-12-14); C to decide next step
+status: 0/22 on the live stack, 0/10 with only unity-session +unity3, 1/10 on the full 2026-12-12 set (mechanism found); C to decide next step
 ```
 
 ## What A saw (UNITY-20261212-012 card, runs unity3-d3 and u4-d3b-1)
@@ -104,3 +104,38 @@ about 3 s. Captures, journals and the summary are in logs/captures/.
 
 Any of these could have removed the hang, and none was varied here. Not tested: the same patterns on the old
 versions. That would be a control showing which change, if any, removed it.
+
+## Staged control (C, 2026-12-14): the old versions
+
+**Scoring corrected:** a logout counts as hung by how long mike's user manager still has jobs after the Logout, not
+by how long the session scope lives. Arm A restarts lightdm 3 s after the Logout, which ends a hanging scope while
+its user units are still stopping. All earlier runs re-scored this way are unchanged (user jobs empty in 0.9-4.8 s).
+capture.sh now also records the facts once a stop job has been running for 40 ticks (about 20 s), including the
+processes of that unit's cgroup.
+
+| stage | versions (everything else as live) | logouts | hung | user jobs empty after Logout |
+|---|---|---|---|---|
+| 1 | unity-session 49.4+unity3 only (apt downgrade, dpkg -V clean, package diff: only unity-session) | 10 | 0 | 1.5-2.2 s |
+| 2 | the 2026-12-12 set: unity-session +unity3, cinnamon-session +unity11, unity +unity18, gtk-nocsd +unity6 (cold start, then restart lightdm) | 10 | **1 (OLD1)** | OLD1 117 s; others 1.3-2.3 s |
+
+**OLD1**, the first logout after the cold start (logs/02, the user journal 140-275 s; captures cap-OLD1):
+- **t=150 s, Logout.** At 162.8 s, while the session was stopping, compiz (PID 3229, still running) asked D-Bus to
+  activate the gvfs volume monitors: StartServiceByName for org.gtk.vfs.UDisks2VolumeMonitor, then Afc, GPhoto2, Goa
+  and MTP, one after another.
+- **The activations could not start.** Those units are ordered after `graphical-session-pre.target`, whose stop was
+  waiting. Their start jobs queued behind the stop (the capture shows `gvfs-*-volume-monitor.service start waiting`
+  for the whole time), and each call ended only at its 25 s D-Bus timeout ("Error creating proxy …
+  StartServiceByName … timed out").
+- **175.8 s:** `unity-panel-service` had not exited on SIGTERM (its children were bwrap and glycin-svg) and was killed
+  with SIGKILL at its stop timeout. Then `unity7.service` began stopping.
+- **265.9 s:** compiz, still inside those blocking activations, was killed with SIGKILL at unity7's 90 s stop timeout.
+  Only then did `graphical-session-pre.target` stop, and the next session's queued jobs ran.
+- **The hang is a deadlock between D-Bus activation and systemd's stop ordering.** It lasts as long as the stop
+  timeouts of the units that hang in it. The run-systemd-session comment already describes the same class of
+  problem for the start path.
+
+**Not established:**
+- why compiz requests the volume monitors during the stop, and why only in OLD1;
+- which of the four version differences matters.
+
+The rate on the old set is 1 of 10 here. A saw 2 of 6.
