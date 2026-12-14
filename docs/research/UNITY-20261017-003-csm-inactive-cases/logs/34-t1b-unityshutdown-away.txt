@@ -1,0 +1,49 @@
+== UnityShutdown MODE=away INHIBIT=none REFUSE=none BLOCK=0 WAIT=50 BACK=unlock at 2026-12-12T17:02:45Z, boot 2026-12-12 19:00:24
+  cinnamon-session 6.4.2-1+unity12; pid 2335, age 67 s; binary sha256 990ba52b9b44f531; Active yes LockedHint no
+  sessions: 2:mike:- 26:mike:- 3:mike:seat0
+  bpftrace: Attached 7 probes
+  [155.53 s since boot, 17:03:00.33Z] switched to the greeter; Active no LockedHint yes
+  [155.54 s since boot, 17:03:00.34Z] UnityShutdown
+  request: Ошибка: Истекло время ожидания
+  [230.83 s since boot, 17:04:15.64Z] after 50 s: Active no LockedHint yes; cinnamon-session 2335 running
+    IsSessionRunning: (true,)
+    inhibitors:
+    dialog processes: 
+    shell dialog windows: 
+  [233.11 s since boot, 17:04:17.91Z] activated; Active yes LockedHint yes
+  [237.15 s since boot, 17:04:21.95Z] unlocked; Active yes LockedHint no
+  [237.17 s since boot, 17:04:21.97Z] after the return: Active yes LockedHint no; cinnamon-session 2335 running
+    IsSessionRunning: (true,)
+    inhibitors:
+    dialog processes: 
+    shell dialog windows: 
+  [242.27 s since boot, 17:04:27.69Z] 5 s later: Active yes LockedHint no; cinnamon-session 2335 running
+    IsSessionRunning: (true,)
+    inhibitors:
+    dialog processes: 
+    shell dialog windows: 
+-- trace (s since boot)
+  150,85 presence notify
+  152,23 presence notify
+  231,66 presence notify
+  233,15 presence notify
+  236,15 settled
+-- the shell's dialog on the session bus
+      1   member=Close
+      1   member=Closed
+-- logind calls on the system bus
+-- journal, cinnamon-session (warnings, messages and the end-session debug lines)
+  [  150.853757] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+75.46373s: CsmManager: the user is absent
+  [  231.850935] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+156.46210s: CsmManager: requested by Shutdown from :1.83
+  [  231.852313] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+156.46538s: CsmManager: ending phase RUNNING
+  [  231.855706] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+156.46633s: CsmManager: requested by Shutdown from :1.83, pid 2942 (compiz)
+  [  231.856552] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+156.46954s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [  231.859862] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+156.47146s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [  231.859862] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+156.47156s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [  231.907506] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+156.52035s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [  231.911075] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+156.52403s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [  231.911075] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+156.52404s: CsmManager: query end session complete
+  [  231.911075] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: WARNING: t+156.52405s: Cancelling the shutdown requested by Shutdown from :1.83, pid 2942 (compiz): the session is locked and the request needs confirmation. In its way: nothing
+  [  231.913803] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+156.52405s: CsmManager: Cancelling the end of session
+  [  233.148358] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+157.76065s: CsmManager: the user is present, not settled
+  [  236.151319] target2 cinnamon-session[2335]: cinnamon-session-binary[2335]: DEBUG(+): t+160.76438s: CsmManager: the user is present

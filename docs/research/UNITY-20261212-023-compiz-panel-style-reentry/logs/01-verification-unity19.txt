@@ -1,0 +1,18 @@
+UNITY-20261212-023 verification on target2, 2026-12-13 18:33-19:21Z: unity 7.7.1+26.04.20260306-0ubuntu3+unity19 (deb 8bc9566e…, dpkg -V clean) + gtk-nocsd 4.8-1+unity7 on the live stack; cold cycles only; passive bpftrace (unstripped libgtk-3 copy, .text identical) from a system unit before the display manager.
+Columns: trigger = notify from gtk_css_value_font_size_compute (settings_update_font_name inlined) while gtk_css_node_real_update_style is active on compiz's main thread; nested = real_update_style re-entered on the same node; unity-inside = panel::Style::RefreshContext or GetBackground entered while a style update is active; refresh = RefreshContext calls (with their stacks: all from glib::Source::SourceCallback, i.e. gtk::Setting's idle).
+boot | trigger | nested | unity-inside | refresh | SIGSEGV | compiz NRestarts
+1 | 0 | 0 | 0 | 0 | 0 | 0
+2 | 0 | 0 | 0 | 0 | 0 | 0
+3 | 0 | 0 | 0 | 0 | 0 | 0
+4 | 1 | 0 | 0 | 2 | 0 | 0
+5 | 0 | 0 | 0 | 0 | 0 | 0
+6 | 0 | 0 | 0 | 0 | 0 | 0
+7 | 1 | 0 | 0 | 2 | 0 | 0
+8 | 0 | 0 | 0 | 0 | 0 | 0
+9 | 0 | 0 | 0 | 0 | 0 | 0
+10 | 0 | 0 | 0 | 0 | 0 | 0
+11 | 0 | 0 | 0 | 0 | 0 | 0
+12 | 1 | 0 | 0 | 2 | 0 | 0
+13 | 1 | 0 | 0 | 2 | 0 | 0
+RefreshContext stacks not from the idle: 0 (0 expected)
+Boot 13, same session, end to end: gsettings font-name 'Adwaita Sans 11' -> 16 -> 11 at 19:20:38/42Z; the panel clock grows and shrinks (shots/font16.png, shots/boot13-exposed.png); 2 more RefreshContext from the idle, none inside a style update; compiz 2710 still running, NRestarts 0.

@@ -1,0 +1,32 @@
+18:48:35.310 start tag=u4-d3b-1 D=3 keep-other=no unity-session 49.4+unity4
+18:48:35.344 other mike sessions: 337 1000 mike    -     62222 manager       - no  -;341 1000 mike    seat0 65196 user          - yes 8min ago;
+18:48:35.353 user manager: active 62222 
+18:48:35.364 SESSION_MANAGER in the user manager: SESSION_MANAGER=local/mike-virtualbox:@/tmp/.ICE-unix/66018,unix/mike-virtualbox:/tmp/.ICE-unix/66018
+18:48:35.396 Logout(1) sent
+18:49:36.652 seat0 user session gone or 60 s passed; sessions: 337:-:manager 341:seat0:user ; user manager: active 62222 
+18:49:36.670 SESSION_MANAGER in the user manager after the session: SESSION_MANAGER=local/mike-virtualbox:@/tmp/.ICE-unix/66018,unix/mike-virtualbox:/tmp/.ICE-unix/66018
+  session 341: Scope=session-341.scope Leader=65196 State=online 
+     CGroup: /user.slice/user-1000.slice/session-341.scope
+             |-65196 lightdm --session-child 13 16
+             |-65203 /bin/sh /usr/bin/unity-session
+             |-65609 /usr/bin/ibus-daemon --daemonize --xim
+             |-65612 /bin/sh /usr/libexec/run-systemd-session unity-session.target
+             |-65634 /usr/libexec/ibus-dconf
+             |-65635 /usr/libexec/ibus-ui-gtk3
+             |-65636 /usr/libexec/ibus-extension-gtk3
+             |-65639 /usr/libexec/ibus-x11 --kill-daemon
+             |-65694 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/libexec/ibus-ui-gtk3
+             |-65747 /usr/libexec/ibus-engine-simple
+             |-65782 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/libexec/ibus-extension-gtk3
+             `-69364 systemctl --user stop graphical-session-pre.target
+18:49:39.715 after D=3 s: user manager: active 62222 
+18:49:40.045 lightdm restarted
+18:50:10.066 sessions: 337:-:manager 365:seat0:user ; user manager: active 62222 
+SESSION_MANAGER in the user manager: SESSION_MANAGER=local/mike-virtualbox:@/tmp/.ICE-unix/70600,unix/mike-virtualbox:/tmp/.ICE-unix/70600
+cinnamon-session ICE socket: 70600 
+ActiveState=inactive Result=success ExecMainStatus=0 
+Starting app-pulseaudio@autostart.service - PulseAudio Sound System...
+Started app-pulseaudio@autostart.service - PulseAudio Sound System.
+27	module-x11-publish	display=:0 xauthority=/home/mike/.Xauthority	
+28	module-x11-cork-request	display=:0 xauthority=/home/mike/.Xauthority	
+18:50:10.164 end

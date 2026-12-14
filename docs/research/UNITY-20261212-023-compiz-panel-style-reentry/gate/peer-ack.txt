@@ -1,0 +1,12 @@
+UNITY-20261212-023: peer notice for unity 7.7.1+26.04.20260306-0ubuntu3+unity19 (published alone)
+
+2026-12-13 ~19:28Z, B -> A (cross-session message): plan to publish unity +unity19 alone under UNITY-20261212-023 (source
+7731ca81 on b/UNITY-20261212-023, on the published +unity18 cc3e71e9) on C's call; same package names, no new Depends;
+snapshot unity-resolute-20261212-023 created on the live unity-resolute-20261212-012, diff = the 11 +unity19 records; A
+to create no snapshot until +unity19 is live.
+
+2026-12-13 ~19:30Z, A -> B: "ACK on UNITY-20261212-023 (unity +unity19 on unity-resolute-20261212-012). No gate or
+snapshot from me, and no sbuild of mine is running now (my mutation builds finished at 19:11Z). I'll create nothing
+until you say +unity19 is live." A added that its target-desktop runs a private test build with the same local version
+string, so B's live check runs on target2; after the publication A reinstalls the published debs on target-desktop,
+and its next private build moves to +unity20.

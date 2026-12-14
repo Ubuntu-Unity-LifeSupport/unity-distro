@@ -1,0 +1,13 @@
+UNITY-20261212-012: live check of unity-session 49.4+unity4 after publication (2026-12-13T15:15:12Z, snapshot
+unity-resolute-20261212-012, on the live unity-resolute-20261017-003 with cinnamon-session 6.4.2-1+unity12).
+
+Served deb equal to the gated build by sha256: unity-session_49.4+unity4_all.deb 381f2bcf... (runs/live-install.txt).
+
+target-desktop from the published stack (unity +unity18 from the repository, no private packages): apt-get update;
+apt's candidates unity-session +unity4 and cinnamon-session +unity12 over the installed +unity3 / +unity11; upgrade
+from the live repository; then a cold cycle (power off, start) so that the session runs the published code; NTP
+synchronised. Fresh session: SESSION_MANAGER = its own socket, 0 failed user units.
+Logout and a new login 3 s later (runs/live-1.txt, r012.sh as before): after the session SESSION_MANAGER is unset in
+the user manager; the new session in the same user manager has its own socket; app-pulseaudio@autostart.service
+started, Result=success, status 0; module-x11-publish and module-x11-cork-request loaded (as in the +unity4 runs).
+Result: PASS.

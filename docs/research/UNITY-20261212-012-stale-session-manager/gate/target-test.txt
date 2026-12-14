@@ -1,0 +1,9 @@
+UNITY-20261212-012: unity-session 49.4+unity4 on target-desktop, 2026-12-12 (card section "Tests on target with the
+built deb").
+
+Deb installed on target (copied from build/, sha256 printed on target before dpkg -i, runs/install-unity4.txt):
+381f2bcf014641b062e743fc53e83710171cca945ad6cbfe9e7ea411ca840a86  unity-session_49.4+unity4_all.deb
+
+Runs u4-d3b-1, u4-d3b-2, u4-other (Logout and a new login 3 s later in the same user manager; another session of the
+user kept open) and u4-coldboot (reboot): the new session's SESSION_MANAGER is its own socket, the app unit starts,
+0 failed user units. After the runs the target went back to the live +unity3 (runs/target-after-cleanup.txt).

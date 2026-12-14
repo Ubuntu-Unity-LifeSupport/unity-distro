@@ -1,0 +1,47 @@
+== Logout1 MODE=fg INHIBIT=none REFUSE=none BLOCK=0 WAIT=20 BACK=none at 2026-12-12T19:15:52Z, boot 2026-12-12 20:56:01
+  cinnamon-session 6.4.2-1+unity12; pid 17836, age 67 s; binary sha256 7282d60d9b47c14a; Active yes LockedHint no
+  sessions: 115:mike:seat0 133:mike:- 2:mike:-
+  bpftrace: Attached 7 probes
+  [1192.80 s since boot, 19:15:54.26Z] Logout1
+  request: ()
+  [1202.85 s since boot, 19:16:04.31Z] cinnamon-session gone
+Failed to get path for session '115': No session '115' known
+Failed to get path for session '115': No session '115' known
+  [1202.86 s since boot, 19:16:04.33Z] after 20 s: Active  LockedHint ; cinnamon-session 17836 gone
+Failed to get path for session '115': No session '115' known
+Failed to get path for session '115': No session '115' known
+  [1202.88 s since boot, 19:16:04.35Z] after the return: Active  LockedHint ; cinnamon-session 17836 gone
+Failed to get path for session '115': No session '115' known
+Failed to get path for session '115': No session '115' known
+  [1207.90 s since boot, 19:16:09.37Z] 5 s later: Active  LockedHint ; cinnamon-session 17836 gone
+-- trace (s since boot)
+  
+  
+-- the shell's dialog on the session bus
+-- logind calls on the system bus
+-- journal, cinnamon-session (warnings, messages and the end-session debug lines)
+  [ 1192.813427] target2 cinnamon-session[17836]: cinnamon-session-binary[17836]: DEBUG(+): t+68.00702s: CsmManager: requested by Logout(1) from :1.442
+  [ 1192.814022] target2 cinnamon-session[17836]: cinnamon-session-binary[17836]: DEBUG(+): t+68.00724s: CsmManager: ending phase RUNNING
+  [ 1192.815020] target2 cinnamon-session[17836]: cinnamon-session-binary[17836]: DEBUG(+): t+68.00843s: CsmManager: requested by Logout(1) from :1.442, pid 20105 (gdbus)
+  [ 1192.815020] target2 cinnamon-session[17836]: cinnamon-session-binary[17836]: DEBUG(+): t+68.00846s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [ 1192.816613] target2 cinnamon-session[17836]: cinnamon-session-binary[17836]: DEBUG(+): t+68.00906s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [ 1192.816613] target2 cinnamon-session[17836]: cinnamon-session-binary[17836]: DEBUG(+): t+68.00909s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [ 1192.816613] target2 cinnamon-session[17836]: cinnamon-session-binary[17836]: DEBUG(+): t+68.00958s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [ 1192.821759] target2 cinnamon-session[17836]: cinnamon-session-binary[17836]: DEBUG(+): t+68.01485s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [ 1192.821759] target2 cinnamon-session[17836]: cinnamon-session-binary[17836]: DEBUG(+): t+68.01486s: CsmManager: query end session complete
+  [ 1192.821759] target2 cinnamon-session[17836]: cinnamon-session-binary[17836]: DEBUG(+): t+68.01487s: CsmManager: ending phase QUERY_END_SESSION
+  [ 1192.823553] target2 cinnamon-session[17836]: cinnamon-session-binary[17836]: DEBUG(+): t+68.01702s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [ 1192.824433] target2 cinnamon-session[17836]: cinnamon-session-binary[17836]: DEBUG(+): t+68.01767s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [ 1192.824433] target2 cinnamon-session[17836]: cinnamon-session-binary[17836]: DEBUG(+): t+68.01804s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [ 1192.825405] target2 cinnamon-session[17836]: cinnamon-session-binary[17836]: DEBUG(+): t+68.01890s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [ 1192.826530] target2 cinnamon-session[17836]: cinnamon-session-binary[17836]: DEBUG(+): t+68.02006s: CsmManager: Response from end session request: is-ok=1 do-last=0 cancel=0 reason=
+  [ 1192.826530] target2 cinnamon-session[17836]: cinnamon-session-binary[17836]: DEBUG(+): t+68.02006s: CsmManager: ending phase END_SESSION
+  [ 1192.829245] target2 cinnamon-session[17836]: cinnamon-session-binary[17836]: DEBUG(+): t+68.02254s: CsmManager: ending phase EXIT
+[ 1126.335594] DEBUG(+): t+1.52653s: CsmManager: ending phase APPLICATION
+[ 1192.813427] DEBUG(+): t+68.00702s: CsmManager: requested by Logout(1) from :1.442
+[ 1192.814022] DEBUG(+): t+68.00724s: CsmManager: ending phase RUNNING
+[ 1192.815020] DEBUG(+): t+68.00843s: CsmManager: requested by Logout(1) from :1.442, pid 20105 (gdbus)
+[ 1192.821759] DEBUG(+): t+68.01486s: CsmManager: query end session complete
+[ 1192.821759] DEBUG(+): t+68.01487s: CsmManager: ending phase QUERY_END_SESSION
+[ 1192.826530] DEBUG(+): t+68.02006s: CsmManager: ending phase END_SESSION
+[ 1192.829245] DEBUG(+): t+68.02254s: CsmManager: ending phase EXIT

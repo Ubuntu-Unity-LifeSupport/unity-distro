@@ -1,0 +1,25 @@
+== RequestReboot MODE=away INHIBIT=none REFUSE=none BLOCK=0 WAIT=60 BACK=unlock at 2026-12-12T17:43:15Z, boot 2026-12-12 19:30:38
+  cinnamon-session 6.4.2-1+unity12; pid 2264, age 692 s; binary sha256 8ab5e3f8e93b7bae; Active yes LockedHint no
+  sessions: 2:mike:- 27:lightdm:- 5:mike:seat0 54:mike:- 71:mike:- c1:lightdm:seat0
+  bpftrace: Attached 7 probes
+  [763.40 s since boot, 17:43:21.81Z] switched to the greeter; Active no LockedHint no
+  [763.41 s since boot, 17:43:21.82Z] RequestReboot
+  request: ()
+Connection to 192.168.56.30 closed by remote host.
+== after the reboot: 2026-12-12T17:46:11Z, boot 2026-12-12 19:44:03
+ -1 92779a5ba533491a9c858727dcb52b88 Sat 2026-12-12 19:30:43 EET  Sat 2026-12-12 19:43:57 EET
+  0 a959d7b92f724328b078dc6bd8eea206 Sat 2026-12-12 19:44:13 EET  Sat 2026-12-12 19:46:11 EET
+[  748.050224] cinnamon-session-binary[2264]: DEBUG(+): t+680.99874s: CsmManager: Cancelling the end of session
+[  763.429012] cinnamon-session-binary[2264]: DEBUG(+): t+696.37727s: CsmManager: requested by RequestReboot from :1.246
+[  763.429012] cinnamon-session-binary[2264]: DEBUG(+): t+696.37734s: CsmManager: ending phase RUNNING
+[  763.430994] cinnamon-session-binary[2264]: DEBUG(+): t+696.37835s: CsmManager: requested by RequestReboot from :1.246, pid 10615 (gdbus)
+[  764.943712] cinnamon-session-binary[2264]: DEBUG(+): t+697.89241s: CsmManager: query end session timed out
+[  794.945281] cinnamon-session-binary[2264]: DEBUG(+): t+727.89391s: CsmManager: query end session timed out
+[  794.945281] cinnamon-session-binary[2264]: DEBUG(+): t+727.89396s: CsmManager: query end session complete
+[  794.955430] cinnamon-session-binary[2264]: DEBUG(+): t+727.90393s: CsmManager: unattended reboot: yes
+[  794.955430] cinnamon-session-binary[2264]: DEBUG(+): t+727.90395s: CsmManager: ending phase QUERY_END_SESSION
+[  794.957682] cinnamon-session-binary[2264]: DEBUG(+): t+727.90609s: CsmManager: ending phase END_SESSION
+[  794.960613] cinnamon-session-binary[2264]: DEBUG(+): t+727.90896s: CsmManager: ending phase EXIT
+[  794.960613] cinnamon-session-binary[2264]: WARNING: t+727.90897s: Requesting system restart...
+[  794.989270] target2 systemd-logind[881]: The system will reboot now!
+[  795.056261] target2 systemd-logind[881]: System is rebooting.
