@@ -1,0 +1,29 @@
+== apttest 2026-12-14T17:32:02Z boot 2026-12-14 19:26:36
+-- a) unity +unity19 and unity-session +unity5 installed, then apt install of the test unity
+   setup rc=0
+   now: unity 7.7.1+26.04.20260306-0ubuntu3+unity19 ii ;unity-session 49.4+unity5 ii ;
+   apt install rc=0
+   apt:   unity-session
+   apt: Следующие пакеты будут обновлены:
+   apt:   unity-session
+   apt: Подготовка к распаковке …/0-unity-session_49.4+unity6_all.deb …
+   now: unity 7.7.1+26.04.20260306-0ubuntu3+unity19~t022u2 ii ;unity-session 49.4+unity6 ii ;
+-- b) unity-session back to +unity5 (with unity +unity19), then dpkg -i of the test unity
+   setup rc=0
+   now: unity 7.7.1+26.04.20260306-0ubuntu3+unity19 ii ;unity-session 49.4+unity5 ii ;
+   dpkg -i rc=1
+   dpkg:  unity ломает unity-session (<< 49.4+unity6)
+   dpkg:   unity-session (версия 49.4+unity5) существует и установлен.
+   dpkg:  установка unity сломает unity-session, и
+   now: unity 7.7.1+26.04.20260306-0ubuntu3+unity19 ii ;unity-session 49.4+unity5 ii ;
+   restore unity +unity19 rc=0
+-- c) unity-session removed, then apt install of the test unity
+   remove unity-session rc=0
+   removed:   cinnamon-common cinnamon-settings-daemon gir1.2-cinnamondesktop-3.0
+   removed:   gir1.2-cvc-1.0 gir1.2-json-1.0 gir1.2-meta-muffin-0.0 libcvc0t64
+   removed:   libmuffin0t64 libunity-gtk4-menu0 muffin-common python3-xapp
+   now: unity 7.7.1+26.04.20260306-0ubuntu3+unity19 ii ;unity-session 49.4+unity5 rc ;
+   apt install (no recommends) rc=0
+   now: unity 7.7.1+26.04.20260306-0ubuntu3+unity19~t022u2 ii ;unity-session 49.4+unity5 rc ;
+   reinstall unity-session rc=0
+   now: unity 7.7.1+26.04.20260306-0ubuntu3+unity19~t022u2 ii ;unity-session 49.4+unity6 ii ;

@@ -75,3 +75,38 @@ Each fresh session has a new compiz, so at logout these apps are stopped with un
 ## 3. Design
 
 See DESIGN.md.
+
+## U1 implementation and tests (test-only build t022u2; 2026-12-14)
+
+**Code** (unity, branch `b/UNITY-20261212-022`, on the published +unity19 7731ca81):
+- **c86a1919:** `unity-shared/AppLaunchContext.{h,cpp}` adds `CreateAppLaunchContext(timestamp)`.
+  - It connects the context's `launched` signal to libgnome-desktop's `gnome_start_systemd_scope`, with `pid > 0`
+    only and the app id, falling back to the executable.
+  - The session bus is fetched once with async `g_bus_get`. Until it arrives, nullptr is passed and the library
+    fetches it asynchronously, so nothing synchronous runs on compiz's main loop.
+  - Every launch site uses it: dash application results, launcher icon, quicklist (libindicator), volume icon, both
+    file managers' URI opening, and DashView's fallback URI activation. The last one changes from
+    `gtk_show_uri_on_window` to `g_app_info_launch_default_for_uri` with our context.
+- **016608fe:** `Breaks: unity-session (<< 49.4+unity6)` and `Recommends: unity-session (>= 49.4+unity6)`. This is
+  C's decision instead of a new hard Depends, confirmed by the DC note.
+- **1ccfbda6:** `gnome-systemd.h` has no `extern "C"` guard, so it is included inside `extern "C" { }`. The first test
+  build (t022u1) failed to link without it.
+
+**Test build.** t022u2 is a local version `+unity19~t022u2` that sorts below the live package and is never published
+(u1/testbuild.sh). It was installed with dpkg on target2 over Clean-2 + the live stack + unity-session +unity6.
+
+| test | result | log |
+|---|---|---|
+| 10 cold boots × 7 apps from the dash (Writer, Firefox snap, xterm, mate-calc, nemo, rhythmbox, vlc), then an ordinary kill -SEGV of compiz | **70/70 applications survive** the restart of unity7.service (before U1: 15/15 processes killed). 0 application processes in unity7.service in all 10 runs. Every non-snap app runs in its own `app-gnome-<id>-<pid>.scope`. The only processes missing afterwards are 4-6 short-lived helpers per run, already gone before their unit could be read | logs/08-survive-S1..10, logs/09 |
+| Firefox (snap) placement, DC condition 6: 10 launches (3 required) | all 10 processes, main and children, stay in `snap.firefox.firefox-<uuid>.scope` every time; no app-gnome-firefox scope remains. Snap placement is unchanged | logs/09 |
+| DashView fallback (DashView.cpp:1301), against the live +unity19 | **text file result:** LibreOffice Writer opens, on U1 in `app-gnome-libreoffice-writer-*.scope` and on +unity19 in unity7.service. **Folder result:** nemo opens, likewise. **File with no handler** (unknown extension, binary content): nothing opens and the dash stays open on both; U1 logs `DashView.cpp:1308 Unable to open …: no registered application`, +unity19 logs nothing. The same user-visible behaviour, plus a warning. No https or mailto results exist on this stack (no web or mail scope) | logs/10, 10b, 11 |
+| launcher icon click (Writer) | `app-gnome-libreoffice-writer-<pid>.scope` | (inline, this run) |
+| quicklist action "Create document" | `app-gnome-libreoffice-<pid>.scope`, named after the executable since the action has no app id. The process handed over to the running LibreOffice and exited, and its scope was collected. The new window is matched to the Writer launcher icon, which shows as running | logs/12 setup |
+| logout with xterm, nemo, mate-calc and LibreOffice (unsaved text) in U1 scopes | every app-gnome scope has PartOf and 5 s from unity-session's drop-in. The end-session dialog appears, the user confirms, and the scopes of LibreOffice and mate-calc stop 0.21 s after "Stopping" (xterm and nemo exit by themselves as X goes). No app process left, 0 app-gnome units, no stop timeout | logs/12 |
+| apt and dpkg with the Breaks | **(a)** unity-session +unity5 installed: `apt install` of the U1 unity upgrades unity-session to +unity6. **(b)** `dpkg -i` with +unity5 installed is refused ("unity breaks unity-session (<< 49.4+unity6)"). **(c)** with unity-session removed, unity installs without it; reinstalling unity-session gives +unity6 | logs/13 |
+
+**Seen once and not compared with +unity19.** LibreOffice's own document-recovery dialog, after LibreOffice had been
+killed, showed as a separate "?" launcher icon. Normal Writer windows are matched to the Writer icon.
+
+**Next.** Rebase onto A's +unity20 once it is published, as +unity21. Then: peer notice to A with the debs' path and
+sha256, so A can run its lock-guard check on target-desktop; the gated build; the checks above on it; Verifier; gate.
