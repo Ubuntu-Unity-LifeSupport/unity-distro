@@ -1,0 +1,6 @@
+# UNITY-20261212-020 property check, target2 with the prototype /etc drop-in, session 191 (systemctl --user show unity7).
+== property check 2026-12-14T08:32:39Z
+DropInPaths=/etc/systemd/user/unity7.service.d/50-unity-session.conf /run/user/1000/systemd/user/unity7.service.d/graphical-session-pre.conf
+Restart=on-failure
+TimeoutStopUSec=15s
+RestartPreventExitStatus=1

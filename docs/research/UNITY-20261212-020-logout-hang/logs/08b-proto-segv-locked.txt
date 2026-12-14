@@ -1,0 +1,26 @@
+# UNITY-20261212-020 logs/08b: DC condition 9, locked part, rerun with the lock state recorded inside the script (proto/segv-locked.sh).
+# target2, prototype /etc drop-in, seat0 session 191; lock by light-locker-command -l; unlock typed at the VM console (password), then the state recorded.
+== segv-locked 1 08:29:32Z session 191 compiz 44470 (age 62 s), NRestarts before 0
+   before kill: LockedHint=yes VT=8
+   after 4 s: compiz 45975, unity7 ActiveState=active SubState=running NRestarts=1; LockedHint=yes VT=8
+   journal: гру 14 10:29:41 target2 systemd[42896]: unity7.service: Main process exited, code=dumped, status=11/SEGV
+   journal: гру 14 10:29:41 target2 systemd[42896]: unity7.service: Failed with result 'core-dump'.
+   journal: гру 14 10:29:41 target2 systemd[42896]: unity7.service: Scheduled restart job, restart counter is at 1.
+   'already has a window manager' lines: 0; unity7 status=1 lines: 0
+unlock 08:30:08Z: LockedHint=no VT=7 compiz 45975 unity7 active
+== segv-locked 2 08:30:50Z session 191 compiz 45975 (age 68 s), NRestarts before 1
+   before kill: LockedHint=yes VT=8
+   after 4 s: compiz 47272, unity7 ActiveState=active SubState=running NRestarts=2; LockedHint=yes VT=8
+   journal: гру 14 10:30:59 target2 systemd[42896]: unity7.service: Main process exited, code=dumped, status=11/SEGV
+   journal: гру 14 10:30:59 target2 systemd[42896]: unity7.service: Failed with result 'core-dump'.
+   journal: гру 14 10:30:59 target2 systemd[42896]: unity7.service: Scheduled restart job, restart counter is at 2.
+   'already has a window manager' lines: 0; unity7 status=1 lines: 0
+unlock 08:31:25Z: LockedHint=no VT=7 compiz 47272 unity7 active
+== segv-locked 3 08:32:04Z session 191 compiz 47272 (age 64 s), NRestarts before 2
+   before kill: LockedHint=yes VT=8
+   after 5 s: compiz 48800, unity7 ActiveState=active SubState=running NRestarts=3; LockedHint=yes VT=8
+   journal: гру 14 10:32:11 target2 systemd[42896]: unity7.service: Main process exited, code=dumped, status=11/SEGV
+   journal: гру 14 10:32:11 target2 systemd[42896]: unity7.service: Failed with result 'core-dump'.
+   journal: гру 14 10:32:12 target2 systemd[42896]: unity7.service: Scheduled restart job, restart counter is at 3.
+   'already has a window manager' lines: 0; unity7 status=1 lines: 0
+unlock 08:32:38Z: LockedHint=no VT=7 compiz 48800 unity7 active

@@ -43,7 +43,21 @@ VERDICT: APPROVE WITH CONDITIONS
 
 | condition | test | result |
 |---|---|---|
-| 1 (blocking) | `restart lightdm` under a compiz at least 60 s old, ×5 (logs/09, logs/proto/xloss-*) | **5/5 `code=exited, status=1/FAILURE`**, none dumped; no auto-restart; no unit at stop-sigterm; the new session's unity7 up 8-10 s after the restart |
-| 9 / C point 2 | kill -SEGV ×10, 3 of them with the session locked (logs/08) | **10/10 `code=dumped 11/SEGV`** and restarted (NRestarts 1→10), compiz running 2-5 s later; no "already has a window manager", no exit 1; after the locked crashes the unlock worked and the desktop was back |
-| 7 / C O2 | Logout at compiz age 10 s, ×5 (logs/10, 10b) | unity7 stopped 0.15-0.38 s after its target stopped (no "Stopping" line is logged; the interval runs from "Stopped target unity-session.target" to "Stopped unity7.service"); no stop-sigterm timeouts |
-| property check | `systemctl --user show unity7` | RestartPreventExitStatus=1, TimeoutStopUSec=15s, from the /etc drop-in |
+| 1 (blocking) | `restart lightdm` under a compiz at least 60 s old, ×5 (logs/09; the exit lines of all five runs in logs/09c, re-read from the full journal of that boot because logs/09's window missed them in runs 1, 2 and 5) | **5/5 `code=exited, status=1/FAILURE`**, none dumped; no auto-restart; no unit at stop-sigterm; the new session's unity7 up 7.6-10.2 s after the restart |
+| 9 / C point 2 | kill -SEGV ×10: 7 unlocked (logs/08 runs 1-7), 3 locked with the lock state recorded in the script (logs/08b, proto/segv-locked.sh) | **10/10 `code=dumped 11/SEGV`** and restarted, compiz running 2-5 s later; no "already has a window manager", no exit 1; locked runs: LockedHint=yes and VT 8 before and after the crash, after the console unlock LockedHint=no, VT 7, unity7 active |
+| 7 / C O2 | Logout at compiz age 10 s, ×5 (logs/10, re-read in logs/10c) | runs 1-4: unity7 stopped 0.146-0.380 s after its target stopped (no "Stopping" line is logged; the interval runs from "Stopped target unity-session.target" to "Stopped unity7.service"); run 5: how unity7 ended is not recorded (only its "Consumed" line, 0.03 s before the target stopped); no stop-sigterm timeouts |
+| property check | `systemctl --user show unity7` (logs/11) | RestartPreventExitStatus=1, TimeoutStopUSec=15s, from the /etc drop-in |
+
+## Confirmation note (2026-12-14)
+
+C asked the DC for a short confirmation instead of a full round 2. The first read of logs/08-10 returned CONDITIONS
+NOT MET: the logs showed 2 of the 5 X-loss exits, no property check, and no lock state tied to a run. The owner
+closed those gaps with logs/09c, 11 and 08b (3 new locked runs), and with logs/10c for the stop runs. The DC
+checked 09c and 10c against the full journal and returned:
+
+CONFIRMATION: CONDITIONS MET. Condition 1: 5/5 `code=exited, status=1`, no unity7 restart, no stop-sigterm in the
+boot. Condition 9: 7 unlocked and 3 locked runs dumped and restarted, no "already has a window manager", no exit 1,
+the unlock worked. Condition 7: 4 intervals of 0.146-0.380 s, no stop-sigterm. Property check: met. Not blocking:
+the end of stop run 5 is not recorded; the locked runs ran in a later user manager than logs/08.
+
+Design review result: APPROVE (conditions met).

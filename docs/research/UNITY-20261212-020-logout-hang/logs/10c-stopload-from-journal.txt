@@ -1,0 +1,22 @@
+# UNITY-20261212-020 logs/10c: the stop-under-load runs of logs/10 re-read from the full user journal of the same target2 boot.
+# The 933 s pair in logs/10b belongs to no numbered run (it precedes run 1) and is left out. Interval = 'Stopped target unity-session.target' -> unity7 end.
+== stopload 1
+[  963.986898] target2 systemd[1160]: Stopped target unity-session.target - User systemd services for the Unity graphical session.
+[  964.329338] target2 systemd[1160]: Stopped unity7.service - Unity Shell v7.
+[  964.329521] target2 systemd[1160]: unity7.service: Consumed 1.838s CPU time over 15.450s wall clock time, 44M memory peak.
+== stopload 2
+[ 1010.175407] target2 systemd[1160]: Stopped target unity-session.target - User systemd services for the Unity graphical session.
+[ 1010.383757] target2 systemd[1160]: Stopped unity7.service - Unity Shell v7.
+[ 1010.383923] target2 systemd[1160]: unity7.service: Consumed 1.807s CPU time over 14.547s wall clock time, 44M memory peak.
+== stopload 3
+[ 1056.016510] target2 systemd[1160]: Stopped target unity-session.target - User systemd services for the Unity graphical session.
+[ 1056.396622] target2 systemd[1160]: Stopped unity7.service - Unity Shell v7.
+[ 1056.396654] target2 systemd[1160]: unity7.service: Consumed 2.496s CPU time over 15.448s wall clock time, 44.5M memory peak.
+== stopload 4
+[ 1107.757628] target2 systemd[1160]: Stopped target unity-session.target - User systemd services for the Unity graphical session.
+[ 1107.903549] target2 systemd[1160]: Stopped unity7.service - Unity Shell v7.
+[ 1107.903567] target2 systemd[1160]: unity7.service: Consumed 2.233s CPU time over 19.634s wall clock time, 44.4M memory peak.
+== stopload 5
+[ 1157.858321] target2 systemd[1160]: unity7.service: Consumed 1.336s CPU time over 16.403s wall clock time, 43.8M memory peak.
+[ 1157.887917] target2 systemd[1160]: Stopped target unity-session.target - User systemd services for the Unity graphical session.
+# Run 5: only unity7's 'Consumed' line, 0.03 s before its target stopped; how it ended is not recorded (no exit, Deactivated or Stopped line), so there is no stop interval; no stop-sigterm in any run (grep over 930-1200 s: 0 lines).
