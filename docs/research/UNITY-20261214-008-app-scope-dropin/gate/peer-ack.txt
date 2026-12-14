@@ -1,0 +1,19 @@
+UNITY-20261214-008: peer notice for unity-session 49.4+unity6 (released alone)
+
+2026-12-14, about 15:39Z, B to A (cross-session message):
+- B asked whether A had a snapshot created or pending (C's ordering rule).
+- B announced the plan: unity-session 49.4+unity6 alone, on top of the live unity-resolute-20261212-020.
+- B gave the exact text of the one added file, /usr/lib/systemd/user/app-gnome-.scope.d/50-unity-session.conf:
+  `[Unit] PartOf=graphical-session.target, CollectMode=inactive-or-failed; [Scope] TimeoutStopSec=5s`.
+- Nothing on the stack creates app-gnome-* scopes today.
+- No unity7.service or unity package change. U1 in unity comes later as +unity21, on A's +unity20, with its own peer
+  notice.
+
+About 15:41Z, A to B:
+- A has no snapshot created or about to be created. A's +unity20 gate is not ready yet.
+- B should go ahead with UNITY-20261214-008 and tell A when it is live; A will build its snapshot on it.
+- "ACK on the content": one app-gnome-.scope drop-in, no unity7 or unity change.
+- It does not touch A's lock guard or the unity7 units.
+- No sbuild of A's is running.
+
+The snapshot unity-resolute-20261214-008 was then created on the live unity-resolute-20261212-020.
