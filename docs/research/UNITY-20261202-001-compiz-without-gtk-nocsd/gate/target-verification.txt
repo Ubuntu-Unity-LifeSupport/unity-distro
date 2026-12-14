@@ -1,0 +1,4 @@
+UNITY-20261202-001 live check of the published gtk-nocsd 4.8-1+unity7 (snapshot unity-resolute-20261202-001, published 2026-12-14T05:39:55Z), target2 from Clean-2, 2026-12-14 05:40-05:46Z:
+- live-01-install.txt: candidate +unity7 from the live archive, installed with unity +unity19; dpkg -V clean; the downloaded deb 91a656ec… equals the gate.
+- live-02-session.txt: after a cold start, compiz 61 s old, unity7 NRestarts 0; SIGSEGV not caught (SigCgt 0000000100014003), no watcher of compiz, one 'GTK-NoCSD: inactive in compiz' line; nemo-desktop maps libgtk-nocsd and has its watcher, so the library stays active outside compiz. NTP synchronised.
+Result: PASS.
