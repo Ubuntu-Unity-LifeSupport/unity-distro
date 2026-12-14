@@ -126,6 +126,21 @@ restarts and exits, and any watcher of compiz. A crash counts when the kernel ip
   That changes timing and allocations, which may hide a use-after-free that exists in Unity in any case.
 - C's decision (2026-12-13): the cause of UNITY-20261212-023 is found first; no gate for this task until then.
 
+**Comparison again on top of the -023 fix** (unity 7.7.1+26.04.20260306-0ubuntu3+unity19, published 2026-12-13
+19:30:45Z; logs/20-22). The method is the same as in logs/18-19: target2 from Clean-2 on the live stack, cold cycles
+only, and boot-check after uptime 180 s with compiz at least 60 s old. The series was paused on May's word after +unity7
+boot 1 (2026-12-13 ~20:20Z) and resumed 2026-12-14 04:42Z. After the resume, target2's NTP was confirmed synced before
+any boot was counted.
+
+| gtk-nocsd | cold boots | compiz crashes (any frame) | unity7 restarts | watcher of compiz |
+|---|---|---|---|---|
+| +unity6 (live), logs/20 | 10 | 0 | 0 | 10 of 10 |
+| +unity7 (7287453 deb), logs/21 | 10 | 0 | 0 | 0 of 10 |
+
+Before the fix, +unity7 crashed in the -023 frame in 2 of 10 cold boots (3 of 12 counting the single boots). On
++unity19 it crashed in none. The -023 fix removes the re-entry those crashes required (UNITY-20261212-023 card), so
+there is no longer a defect that +unity7 could make more likely.
+
 **Limitations:**
 - The `GTK_CSD` check of C6 cannot tell anything on this system. `GTK_CSD=0` is already in the user manager's
   environment (`systemctl --user show-environment`), so compiz and every child have it whatever the library does
