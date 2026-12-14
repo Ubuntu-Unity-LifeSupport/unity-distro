@@ -92,3 +92,29 @@ and ibus.
 **Worst case with (c).** A blocked panel is killed 15 s after its stop begins, instead of 90 s. The D-Bus call it
 waits on times out after 25 s, so the panel's share of the delay is at most about 15 s. Measured worst case on the
 gated build: the next desktop 8.4 s after the X loss.
+
+### CB pattern ×5 on the gated build (after the Verifier's first review)
+
+The Verifier noted two things:
+- On the 128675a build the restarted panel also stalled about 25 s right after the X loss in U5CB6 and U5CB7, with the
+  next desktop about 31 s after the X loss (cb-xloss-phase.txt). The earlier "at most about 11 s" was wrong and is
+  corrected in cb-summary.md.
+- The CB pattern is where the panel cap would fire, but it had not been run on b86d179.
+
+So the CB pattern was run ×5 on gate2 (gate2-cb.txt, gate2-cb-xloss-phase.txt, journals/journal-full-G2CB*).
+
+| boot | result.sh at the Logout | panel stop after the X loss | next unity7 after the X loss |
+|---|---|---|---|
+| G2CB1 | closed, 1.67 s | 0.1 s | +5.2 s |
+| G2CB2 | closed, 1.31 s | 2.1 s | +7.2 s |
+| G2CB3 | closed, 1.83 s | 15.2 s, SIGKILL at the 15 s stop timeout | +21.4 s |
+| G2CB4 | closed, 2.17 s | 15.2 s, SIGKILL at the 15 s stop timeout | +19.5 s |
+| G2CB5 | closed, 4.16 s | 15.0 s, SIGKILL at the 15 s stop timeout | +20.5 s |
+
+**Across the 5 boots:**
+- unity7 auto-restarts: 0;
+- stop-sigterm timeouts: only the panel's, 3 of them, by design of the cap. No other unit had one;
+- no Scheduled restart of the panel after a kill; the next session's panel started with its unity7.
+
+DC condition (ii) is met as observed: the cap fired and bounded the stall at 15 s. The next desktop came in 19.5-21.4 s,
+against about 31 s with a 25 s D-Bus stall and 96 s with the 90 s stop.

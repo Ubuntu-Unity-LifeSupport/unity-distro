@@ -54,8 +54,12 @@ recorded.
 
 The criterion: no unit reaches a stop-sigterm timeout, and unity7 is not auto-restarted. The stop-sigterm *state* on
 its own is not a criterion, because every unit stopped with SIGTERM passes through it. By this criterion CB is 10/10.
-Before the fix it was 9/10 hung, each with a 90 s SIGKILL. The new desktop now arrives in at most about 11 s, not about
-2 minutes.
+Before the fix it was 9/10 hung, each with a 90 s SIGKILL.
+
+The next desktop after the lightdm restart came in 5.8-8.8 s in 8 boots and about 31 s in 2 (cb-xloss-phase.txt).
+Before, it took about 2 minutes. In U5CB6 and U5CB7 the restarted unity-panel-service took 25.4 s and 25.6 s to stop
+after the X loss. That is the panel's synchronous D-Bus wait, which the earlier "at most about 11 s" missed; the
+Verifier found it. The gated build caps the panel's stop at 15 s (pkg/README.md, "Gated build").
 
 The three outliers are observed residuals, not passes:
 - **U5CB2, 10.2 s, and U5CB8, 29.1 s.** Other units are restarted after X loss and stall in synchronous D-Bus calls:
