@@ -105,8 +105,19 @@ See DESIGN.md.
 | logout with xterm, nemo, mate-calc and LibreOffice (unsaved text) in U1 scopes | every app-gnome scope has PartOf and 5 s from unity-session's drop-in. The end-session dialog appears, the user confirms, and the scopes of LibreOffice and mate-calc stop 0.21 s after "Stopping" (xterm and nemo exit by themselves as X goes). No app process left, 0 app-gnome units, no stop timeout | logs/12 |
 | apt and dpkg with the Breaks | **(a)** unity-session +unity5 installed: `apt install` of the U1 unity upgrades unity-session to +unity6. **(b)** `dpkg -i` with +unity5 installed is refused ("unity breaks unity-session (<< 49.4+unity6)"). **(c)** with unity-session removed, unity installs without it; reinstalling unity-session gives +unity6 | logs/13 |
 
-**Seen once and not compared with +unity19.** LibreOffice's own document-recovery dialog, after LibreOffice had been
-killed, showed as a separate "?" launcher icon. Normal Writer windows are matched to the Writer icon.
+**The "?" launcher icon of LibreOffice's recovery dialog also appears on +unity19, so it is not caused by U1**
+(C's check; u1/recovery.sh, logs/14-15, logs/shots).
+- **Setup.** Writer opened from the dash file result t022text.txt, then soffice.bin killed with SIGTERM, then Writer
+  launched again from the dash.
+- **Which kill.** C asked for SIGKILL. With SIGKILL (logs/14) LibreOffice writes no recovery data, so no dialog
+  appears, and with SIGTERM on an untitled document none appears either (logs/14b). SIGTERM with a file open
+  reproduces the dialog.
+- **Result.**
+  - The dialog's WM_CLASS is the generic `"soffice", "Soffice"`, not `libreoffice-writer`.
+  - bamf cannot map it to a desktop file, and the launcher shows it as a "?" icon.
+  - This happened 3/3 on U1, with the dialog in an app-gnome scope (logs/14c, shots 14c-*), and 3/3 on the live
+    +unity19, with the dialog in unity7.service (logs/15, shots 15-*).
+- **Follow-up.** Pre-existing; to be filed as a public backlog item through C.
 
 **Next.** Rebase onto A's +unity20 once it is published, as +unity21. Then: peer notice to A with the debs' path and
 sha256, so A can run its lock-guard check on target-desktop; the gated build; the checks above on it; Verifier; gate.
