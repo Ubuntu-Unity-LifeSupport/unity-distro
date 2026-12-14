@@ -1,0 +1,20 @@
+== lologout unity7 U2 2026-12-14T14:36:06Z session 37 uptime 670.75; drop-ins: 50-proto.conf PartOf=graphical-session.target TimeoutStopSec=5s CollectMode=inactive-or-failed 
+   soffice.bin 14412 cgroup app.slice/unity7.service; window 'Без имени 1 — LibreOffice Writer'
+   Logout(1) at uptime 691.82
+   end-session dialog shown (unsaved work); confirmed with Return at uptime 697.86
+   [  697.937228] target2 kernel: audit: type=1400 audit(1797258993.246:5352): apparmor="ALLOWED" operation="file_receive" class="net" profile="libreoffice-soffice" pid=14481 comm="zbus::Connectio" family="unix" sock_type="stream" protocol=0 requested="send receive" denied="send receive" addr=none peer_addr=none peer="libreoffice-soffice//null-/usr/libexec/glycin-loaders/2+/glycin-svg"
+   [  697.938304] target2 kernel: audit: type=1400 audit(1797258993.247:5353): apparmor="ALLOWED" operation="open" class="file" profile="libreoffice-soffice" name="/proc/14412/cgroup" pid=14412 comm="blocking-3" requested_mask="r" denied_mask="r" fsuid=1000 ouid=1000
+   [  697.938347] target2 kernel: audit: type=1400 audit(1797258993.247:5354): apparmor="ALLOWED" operation="file_perm" class="file" profile="libreoffice-soffice" name="/proc/14412/cgroup" pid=14412 comm="blocking-3" requested_mask="r" denied_mask="r" fsuid=1000 ouid=1000
+   [  697.938364] target2 kernel: audit: type=1400 audit(1797258993.247:5355): apparmor="ALLOWED" operation="file_perm" class="file" profile="libreoffice-soffice" name="/proc/14412/cgroup" pid=14412 comm="blocking-3" requested_mask="r" denied_mask="r" fsuid=1000 ouid=1000
+   [  697.938379] target2 kernel: audit: type=1400 audit(1797258993.247:5356): apparmor="ALLOWED" operation="open" class="file" profile="libreoffice-soffice" name="/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/cpu.max" pid=14412 comm="blocking-3" requested_mask="r" denied_mask="r" fsuid=1000 ouid=1000
+   [  697.938399] target2 kernel: audit: type=1400 audit(1797258993.247:5357): apparmor="ALLOWED" operation="file_perm" class="file" profile="libreoffice-soffice" name="/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/cpu.max" pid=14412 comm="blocking-3" requested_mask="r" denied_mask="r" fsuid=1000 ouid=1000
+   [  697.938418] target2 kernel: audit: type=1400 audit(1797258993.247:5358): apparmor="ALLOWED" operation="file_perm" class="file" profile="libreoffice-soffice" name="/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/cpu.max" pid=14412 comm="blocking-3" requested_mask="r" denied_mask="r" fsuid=1000 ouid=1000
+   [  697.938435] target2 kernel: audit: type=1400 audit(1797258993.247:5359): apparmor="ALLOWED" operation="open" class="file" profile="libreoffice-soffice" name="/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/cpu.max" pid=14412 comm="blocking-3" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+   [  697.938451] target2 kernel: audit: type=1400 audit(1797258993.247:5360): apparmor="ALLOWED" operation="file_perm" class="file" profile="libreoffice-soffice" name="/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/cpu.max" pid=14412 comm="blocking-3" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+   [  697.938468] target2 kernel: audit: type=1400 audit(1797258993.247:5361): apparmor="ALLOWED" operation="file_perm" class="file" profile="libreoffice-soffice" name="/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/cpu.max" pid=14412 comm="blocking-3" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+   [  698.448252] target2 systemd[11527]: Stopped unity7.service - Unity Shell v7.
+   [  698.448365] target2 systemd[11527]: unity7.service: Consumed 4.496s CPU time over 1min 34.954s wall clock time, 206M memory peak.
+   [  698.501619] target2 systemd[11527]: Stopped target graphical-session.target - Current graphical user session.
+   [  699.978311] target2 systemd-logind[873]: Removed session 37.
+   soffice.bin 14412 still alive: no; seat0 sessions now: lightdm 
+   recovery files changed: 0 ()
