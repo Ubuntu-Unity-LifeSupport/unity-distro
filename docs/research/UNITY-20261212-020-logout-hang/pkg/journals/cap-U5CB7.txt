@@ -1,0 +1,24 @@
+== capture U5CB7 scope session-11.scope start 09:09:59.018Z uptime 180.70
+-- t=180.71 scope_procs=12
+-- t=181.64 scope_procs=12
+-- t=182.51 scope_procs=12
+   job: 1312 unity-panel-service.service  stop  running
+   job: 1303 unity7.service               stop  waiting
+   job: 1364 bamfdaemon.service           start waiting
+   job: 1292 graphical-session-pre.target stop  waiting
+   unit: ● unity-panel-service.service loaded deactivating stop-sigterm stop Backing Service for the Unity Panel
+-- t=183.22 scope_procs=12
+   job: 1303 unity7.service               stop  running
+   job: 1364 bamfdaemon.service           start waiting
+   job: 1292 graphical-session-pre.target stop  waiting
+   unit: ● unity7.service loaded deactivating stop-sigterm stop Unity Shell v7
+-- t=183.90 scope_procs=12
+   job: 1303 unity7.service               stop  running
+   job: 1364 bamfdaemon.service           start waiting
+   job: 1292 graphical-session-pre.target stop  waiting
+   unit: ● unity7.service loaded deactivating stop-sigterm stop Unity Shell v7
+-- t=184.73 scope_procs=gone
+   job: 1402 bamfdaemon.service start running
+   unit: ● bamfdaemon.service loaded activating start start BAMF Application Matcher Framework
+== scope gone and no jobs at t=184.73
+== capture end 09:10:03Z
