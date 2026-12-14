@@ -4,7 +4,7 @@
 task: UNITY-20261212-020
 from: UNITY-20261212-012 (A, target-desktop, 2026-12-12): 2 of 6 Logout(1) hung
 package: unity-session 49.4+unity4 (run-systemd-session); possibly any unit of the graphical session
-status: 0/22 on the live stack, 0/10 with only unity-session +unity3, 1/10 on the full 2026-12-12 set (mechanism found); C to decide next step
+status: reproduced on the live stack, 9/10, when lightdm is restarted while the session is still starting; trigger and mechanism found; no fix yet (C)
 ```
 
 ## What A saw (UNITY-20261212-012 card, runs unity3-d3 and u4-d3b-1)
@@ -139,3 +139,65 @@ processes of that unit's cgroup.
 - which of the four version differences matters.
 
 The rate on the old set is 1 of 10 here. A saw 2 of 6.
+
+## (a) Cold boots on the live stack, OLD1 pattern (C, 2026-12-14; logs/05, captures cap-CB*, journal-boot-CB*)
+
+Each run is the same:
+1. Cold start. The boot session autologs in.
+2. `systemctl restart lightdm` as soon as the boot session's compiz exists.
+3. The measured Logout(1) of the session that this restart started, once it is 60 s old. Scoring is by user jobs.
+4. Poweroff.
+
+| boot | boot-session compiz age at the restart | user jobs empty after Logout | unity7 auto-restarted after the restart | unity7 stop-sigterm timeout |
+|---|---|---|---|---|
+| CB1 | (not recorded; restart at uptime 87.7 s) | 59.6 s, hung | yes | yes |
+| CB2 | (not recorded; restart at uptime 80.9 s) | 60.0 s, hung | yes | yes |
+| CB3 | (not recorded; restart at uptime 296 s, a slow boot) | 2.0 s, closed | **no** | no |
+| CB4-CB10 | 3-6 s | 37-61 s, all hung | yes | yes |
+
+**Result: 9 of 10 hung.** The one that closed (CB3) is the one where unity7 was not restarted.
+
+**Mechanism** (CB1 journal, logs/05; the same counts in every hung boot):
+1. `systemctl restart lightdm` kills the X server of the still-active session. That session's `unity7.service` exits
+   with status 1 (89.7 s).
+2. `Restart=on-failure` restarts it at once (90.05 s) in mike's user manager. Meanwhile the old session's units are
+   still stopping (`graphical-session-pre.target stop waiting`) and the new session is starting.
+3. The restarted compiz (PID 3721) blocks in synchronous D-Bus activations: gvfs-daemon at 91.2 s, bamf, at-spi, and
+   later the gvfs volume monitors. These units are ordered after `graphical-session-pre.target`, so their start jobs
+   queue behind that stop, and each call waits for its 25 s D-Bus timeout.
+4. At 117.4 s the new session's run-systemd-session stops the lingering graphical-session units, this compiz
+   included. Blocked in D-Bus (`poll_schedule_timeout`, the hung facts in cap-CB1), it does not act on SIGTERM and is
+   SIGKILLed at unity7's 90 s stop timeout (207.6 s).
+5. Only then do the pre target and the new session's own unity7 start (213.6 s). The measured Logout at 153 s fell
+   inside this jam. The new session's desktop therefore came up about 2 minutes after the login.
+
+**What this means for users:** the trigger is losing the X server while a session's units are still running and the
+next session starts at once. The tests here do that with `systemctl restart lightdm`. In daily use it would be a
+display-server crash or restart, or anything else that kills X under a live session. An ordinary logout through the
+greeter (arm B, 0/10) and a logout followed by a lightdm restart once the session has left (arm A, 0/10) did not
+trigger it. A's hangs on 2026-12-12 fit the same pattern: "started by `systemctl restart lightdm` right after
+another session ended". This also explains why the earlier version comparison looked version-dependent: OLD1 was
+the only run with a restart under a young live session.
+
+## (b) Who requests the activations (delegated read-only code review, 2026-12-14)
+
+- **Where compiz creates the volume monitor:** unity's only `g_volume_monitor_get` is in
+  `launcher/VolumeMonitorWrapper.cpp:27`. `DeviceLauncherSection` creates it from `launcher::Controller`'s
+  initializer list, during `UnityScreen` initialisation (unityshell.cpp:4015, :3523, :331). It happens at plugin
+  init, never on teardown.
+- **Why it blocks:** GIO creates the union monitor once per process (gunionvolumemonitor.c:441-484). gvfs's
+  `is_remote_monitor_supported` (gproxyvolumemonitor.c:1156) makes a synchronous proxy that auto-starts the service and
+  waits up to 25 s, printing "Error creating proxy" on failure (:1164). The UDisks2-then-others sequence is
+  therefore a compiz that is still starting up, not one shutting down.
+- **gtk-nocsd +unity6** pulls no GIO volume monitor or glycin into compiz (GTK-NoCSD.c:966ff only dlopens
+  libraries to look up symbols). The version comparison is explained by the trigger instead, see (a).
+- **glycin under unity-panel-service:** indicator icons loaded through the GTK icon theme (SVG via glycin). Nothing
+  specific to shutdown.
+
+## Design weakness (noted, no fix proposed yet)
+
+Independent of the trigger: while `graphical-session-pre.target` is stopping, any synchronous D-Bus activation of a
+unit ordered after it waits until the D-Bus or client timeout. That holds for all 24 session services through
+run-systemd-session's runtime drop-ins, plus gvfs and the others. Each of those waits can push a unit past its stop
+timeout. Any process that starts up during a session stop and makes such calls (here, a compiz restarted by
+`Restart=on-failure`) stalls the stop for up to its stop timeout.
