@@ -1,0 +1,20 @@
+== install 2026-12-14T12:49:50Z, boot 2026-12-14 14:48:54
+  ls: cannot access '/home/mike/.dirty': No such file or directory
+  update rc=0
+  unity-session:
+    Установлен: 49.4
+    Кандидат:   49.4+unity5
+  install rc=0
+  cinnamon-session	6.4.2-1+unity12
+  lightdm	1.32.0-6ubuntu4
+  unity	7.7.1+26.04.20260306-0ubuntu3+unity19
+  unity-session	49.4+unity5
+  dpkg -V unity-session rc=0
+  a757c4992b1300453780d0e76b9c03c2090768d84a3c0e1f218e300c043c23c8  /var/cache/apt/archives/unity-session_49.4+unity5_all.deb
+  /usr/lib/systemd/user/unity7.service.d/50-unity-session-no-restart-on-x-loss.conf:
+    [Service]
+    RestartPreventExitStatus=1
+    TimeoutStopSec=15s
+  /usr/lib/systemd/user/unity-panel-service.service.d/50-unity-session-stop-timeout.conf:
+    [Service]
+    TimeoutStopSec=15s

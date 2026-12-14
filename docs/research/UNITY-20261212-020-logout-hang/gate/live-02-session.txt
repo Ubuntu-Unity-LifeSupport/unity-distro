@@ -1,0 +1,26 @@
+== session 2026-12-14T12:54:41Z, boot 2026-12-14 14:52:20, NTPSynchronized=yes
+  unity-session 49.4+unity5; compiz 2688, age 62 s
+  unity7: ActiveState=active TimeoutStopUSec=15s RestartPreventExitStatus=1 NRestarts=0
+  unity-panel-service: ActiveState=active TimeoutStopUSec=15s RestartPreventExitStatus= NRestarts=0
+  unity-panel-service-lockscreen: ActiveState=inactive TimeoutStopUSec=1min 30s RestartPreventExitStatus= NRestarts=0
+  == xloss3 LIVE 12:54:41Z boot 2026-12-14 14:52:20: old compiz 2688 age 62 s, restart lightdm at uptime 140.35
+     [  140.411407] target2 systemd[1188]: unity-panel-service.service: Main process exited, code=exited, status=1/FAILURE
+     [  140.411969] target2 systemd[1188]: unity-panel-service.service: Failed with result 'exit-code'.
+     [  140.512550] target2 systemd[1188]: unity-panel-service.service: Scheduled restart job, restart counter is at 1.
+     [  140.572348] target2 systemd[1188]: unity7.service: Main process exited, code=exited, status=1/FAILURE
+     [  140.572447] target2 systemd[1188]: unity7.service: Failed with result 'exit-code'.
+     [  140.591332] target2 systemd[1188]: Started unity-panel-service.service - Backing Service for the Unity Panel.
+     [  140.629203] target2 systemd[1188]: unity-panel-service.service: Main process exited, code=exited, status=1/FAILURE
+     [  140.629297] target2 systemd[1188]: unity-panel-service.service: Failed with result 'exit-code'.
+     [  140.797208] target2 systemd[1188]: unity-panel-service.service: Scheduled restart job, restart counter is at 2.
+     [  140.841836] target2 systemd[1188]: Started unity-panel-service.service - Backing Service for the Unity Panel.
+     [  141.204057] target2 systemd[1188]: unity-panel-service.service: Main process exited, code=exited, status=1/FAILURE
+     [  141.204166] target2 systemd[1188]: unity-panel-service.service: Failed with result 'exit-code'.
+     [  141.369537] target2 systemd[1188]: unity-panel-service.service: Scheduled restart job, restart counter is at 3.
+     [  141.431252] target2 systemd[1188]: Started unity-panel-service.service - Backing Service for the Unity Panel.
+     [  142.358275] target2 systemd[1188]: Stopping unity-panel-service.service - Backing Service for the Unity Panel...
+     [  142.413759] target2 systemd[1188]: Stopped unity-panel-service.service - Backing Service for the Unity Panel.
+     [  145.699322] target2 systemd[1188]: Started unity7.service - Unity Shell v7.
+     [  145.819265] target2 systemd[1188]: Started unity-panel-service.service - Backing Service for the Unity Panel.
+     unity7 Scheduled restart: 0; panel restarts: 3; stop-sigterm timeouts: 
+     new unity7 started 5.349322 s after the restart; now compiz 5622, unity7 active
