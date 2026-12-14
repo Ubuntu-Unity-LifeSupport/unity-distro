@@ -1,0 +1,88 @@
+== 2026-12-14T05:55:40Z, boot 2026-12-14 07:53:24; unity-session 49.4+unity4, lightdm 1.32.0-6ubuntu4+unity2, ibus 1.5.34~rc2-1ubuntu0.1
+-- active session targets
+    graphical-session-pre.target loaded active active Session services which should run early before the graphical session is brought up
+    graphical-session.target     loaded active active Current graphical user session
+    unity-session.target         loaded active active User systemd services for the Unity graphical session
+-- units PartOf/BindsTo graphical-session.target, with stop settings
+  app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-cinnamon\x2dsettings\x2ddaemon\x2da11y\x2dsettings@autostart.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-cinnamon\x2dsettings\x2ddaemon\x2dautomount@autostart.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-cinnamon\x2dsettings\x2ddaemon\x2dbackground@autostart.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-cinnamon\x2dsettings\x2ddaemon\x2dclipboard@autostart.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-cinnamon\x2dsettings\x2ddaemon\x2dcolor@autostart.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-cinnamon\x2dsettings\x2ddaemon\x2dhousekeeping@autostart.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-cinnamon\x2dsettings\x2ddaemon\x2dkeyboard@autostart.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-cinnamon\x2dsettings\x2ddaemon\x2dmedia\x2dkeys@autostart.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-cinnamon\x2dsettings\x2ddaemon\x2dpower@autostart.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-cinnamon\x2dsettings\x2ddaemon\x2dprint\x2dnotifications@autostart.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-cinnamon\x2dsettings\x2ddaemon\x2dscreensaver\x2dproxy@autostart.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-cinnamon\x2dsettings\x2ddaemon\x2dsettings\x2dremap@autostart.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-cinnamon\x2dsettings\x2ddaemon\x2dsmartcard@autostart.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-cinnamon\x2dsettings\x2ddaemon\x2dwacom@autostart.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-cinnamon\x2dsettings\x2ddaemon\x2dxsettings@autostart.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-fcitx\x2dqimpanel\x2dautostart@autostart.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-gnome\x2dkeyring\x2dpkcs11@autostart.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-gnome\x2dkeyring\x2dsecrets@autostart.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-im\x2dlaunch@autostart.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-indicator\x2dapplication@autostart.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-light\x2dlocker@autostart.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-nemo\x2dunity\x2dautostart@autostart.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-nm\x2dapplet@autostart.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-notify\x2dosd@autostart.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-onboard\x2dautostart@autostart.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-org.gnome.SettingsDaemon.DiskUtilityNotify@autostart.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 1
+  app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-print\x2dapplet@autostart.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-pulseaudio@autostart.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 1
+  app-snap\x2duserd\x2dautostart@autostart.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-ubuntu\x2dadvantage\x2dnotification@autostart.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-unity\x2dindicator\x2dappearance@autostart.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-update\x2dnotifier@autostart.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-uwidgets\x2drunner@autostart.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  app-xapp\x2dsn\x2dwatcher@autostart.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=5s ExecStop= | After has pre: 0
+  bamfdaemon.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=1min 30s ExecStop= | After has pre: 1
+  gvfs-afc-volume-monitor.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=1min 30s ExecStop= | After has pre: 1
+  gvfs-daemon.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=1min 30s ExecStop= | After has pre: 1
+  gvfs-goa-volume-monitor.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=1min 30s ExecStop= | After has pre: 1
+  gvfs-gphoto2-volume-monitor.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=1min 30s ExecStop= | After has pre: 1
+  gvfs-metadata.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=1min 30s ExecStop= | After has pre: 1
+  gvfs-mtp-volume-monitor.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=1min 30s ExecStop= | After has pre: 1
+  gvfs-udisks2-volume-monitor.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=1min 30s ExecStop= | After has pre: 1
+  hud.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=1min 30s ExecStop= | After has pre: 1
+  indicator-datetime.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=1min 30s ExecStop= | After has pre: 1
+  indicator-keyboard.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=1min 30s ExecStop= | After has pre: 1
+  indicator-power.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=1min 30s ExecStop= | After has pre: 1
+  indicator-session.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=1min 30s ExecStop= | After has pre: 1
+  indicator-sound.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=1min 30s ExecStop= | After has pre: 1
+  spice-vdagent.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=1min 30s ExecStop= | After has pre: 1
+  unity-panel-service.service: active | PartOf=graphical-session.target BindsTo=indicators-pre.target | KillMode=control-group TimeoutStopUSec=1min 30s ExecStop= | After has pre: 1
+  unity-session.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=1min 30s ExecStop= | After has pre: 1
+  unity-settings-daemon.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=1min 30s ExecStop= | After has pre: 1
+  unity7.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=1min 30s ExecStop= | After has pre: 1
+  update-notifier-crash.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=process TimeoutStopUSec=1min 30s ExecStop= | After has pre: 1
+  update-notifier-release.service: inactive | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=1min 30s ExecStop= | After has pre: 1
+  window-stack-bridge.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=1min 30s ExecStop= | After has pre: 1
+  xdg-desktop-portal-rewrite-launchers.service: inactive | PartOf=graphical-session-pre.target BindsTo= | KillMode=control-group TimeoutStopUSec=1min 30s ExecStop= | After has pre: 0
+  zeitgeist-fts.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=1min 30s ExecStop= | After has pre: 1
+  zeitgeist.service: active | PartOf=graphical-session.target BindsTo= | KillMode=control-group TimeoutStopUSec=1min 30s ExecStop= | After has pre: 1
+-- graphical-session-pre.target: wanted/required by, and who is ordered after it
+  RequiredBy=unity-session.target
+  WantedBy=
+  BoundBy=
+  Before=indicator-datetime.service bamfdaemon.service gvfs-mtp-volume-monitor.service gvfs-daemon.service shutdown.target indicator-session.service unity-session.service window-stack-bridge.service gvfs-metadata.service update-notifier-release.service zeitgeist.service gvfs-goa-volume-monitor.service hud.service gvfs-udisks2-volume-monitor.service graphical-session.target app-org.gnome.SettingsDaemon.DiskUtilityNotify@autostart.service zeitgeist-fts.service unity-panel-service.service spice-vdagent.service unity-settings-daemon.service update-notifier-crash.service unity-session.target indicator-sound.service indicator-power.service gvfs-gphoto2-volume-monitor.service indicator-keyboard.service app-pulseaudio@autostart.service unity7.service gvfs-afc-volume-monitor.service
+-- ibus processes and their units
+  1792 (1) /usr/bin/ibus-daemon --daemonize --xim | /user.slice/user-1000.slice/session-3.scope
+  1936 (1792) /usr/libexec/ibus-dconf | /user.slice/user-1000.slice/session-3.scope
+  1943 (1792) /usr/libexec/ibus-ui-gtk3 | /user.slice/user-1000.slice/session-3.scope
+  1964 (1792) /usr/libexec/ibus-extension-gtk3 | /user.slice/user-1000.slice/session-3.scope
+  1973 (1) /usr/libexec/ibus-x11 --kill-daemon | /user.slice/user-1000.slice/session-3.scope
+  2016 (1226) /usr/libexec/ibus-portal | /user.slice/user-1000.slice/user@1000.service/session.slice/dbus.service
+  2487 (1943) /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/libexec/ibus- | /user.slice/user-1000.slice/session-3.scope
+  2501 (1964) /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/libexec/ibus- | /user.slice/user-1000.slice/session-3.scope
+  2752 (1792) /usr/libexec/ibus-engine-simple | /user.slice/user-1000.slice/session-3.scope
+-- the session scope
+   2 1000 mike -     1226 manager - no -
+  20 1000 mike -     4387 user    - no -
+   3 1000 mike seat0 1240 user    - no -
