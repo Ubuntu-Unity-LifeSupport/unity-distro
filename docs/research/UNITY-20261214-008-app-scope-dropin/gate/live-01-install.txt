@@ -1,0 +1,18 @@
+== install 2026-12-14T16:07:48Z, boot 2026-12-14 18:06:53
+   ls: cannot access '/home/mike/.dirty': No such file or directory
+   update rc=0
+   install rc=0
+   ibus upgrade rc=0
+  unity-session:
+    Установлен: 49.4+unity6
+    Кандидат:   49.4+unity6
+  unity	7.7.1+26.04.20260306-0ubuntu3+unity19
+  unity-session	49.4+unity6
+  dpkg -V unity-session rc=0
+  17c4902384c5bb9231121d852cd6b4010a04120e35987a87a1c9dac98efed024  /var/cache/apt/archives/unity-session_49.4+unity6_all.deb
+    [Unit]
+    PartOf=graphical-session.target
+    CollectMode=inactive-or-failed
+    
+    [Scope]
+    TimeoutStopSec=5s
