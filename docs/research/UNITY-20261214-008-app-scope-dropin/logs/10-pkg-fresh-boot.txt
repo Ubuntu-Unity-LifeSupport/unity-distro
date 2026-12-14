@@ -1,0 +1,12 @@
+== fresh boot 2026-12-14T15:15:02Z boot 2026-12-14 17:12:27 NTPSynchronized=yes; unity-session 49.4+unity6
+  existing app-gnome units: 0
+systemctl: invalid option -- '.'
+Hint: to specify units starting with a dash, use "--":
+      systemctl [OPTIONS...] COMMAND -- -.mount ...
+systemctl: invalid option -- '.'
+Hint: to specify units starting with a dash, use "--":
+      systemctl [OPTIONS...] COMMAND -- -.slice ...
+  units with a drop-in from unity-session 50-unity-session.conf other than app-gnome: 0
+== scopetest P3 2026-12-14T15:15:07Z boot 2026-12-14 17:12:27: app-gnome-t008test-P3.scope sleep 4555; PartOf=graphical-session.target ActiveState=active DropInPaths=/usr/lib/systemd/user/app-gnome-.scope.d/50-unity-session.conf TimeoutStopUSec=5s
+   after Logout(1) at uptime 160.72: seat0 sessions lightdm ; graphical-session.target inactive; app-gnome-t008test-P3.scope inactive; sleep 4555 alive: no
+   [  161.381573] target2 systemd[1154]: Stopped target graphical-session.target - Current graphical user session.

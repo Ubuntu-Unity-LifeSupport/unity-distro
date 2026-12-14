@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261214-008",
+  "package": "unity-session",
+  "candidate_version": "49.4+unity6",
+  "target_series": "resolute",
+  "source_repo": "/home/claude/work/b/unity-distro-1214-008/packages/unity-session",
+  "source_commit": "fab2363d5b526b74b06b018c8413d567b540d539",
+  "source_tree_hash": "09d5ebe1c4a8dcf6cd16ca719cfad1428bfaf3e6",
+  "build_command": [
+    "sbuild",
+    "-d",
+    "resolute",
+    "--no-clean-source",
+    "--verbose",
+    "--dpkg-source-opt=-i",
+    "--dpkg-source-opt=-I",
+    "--chroot-mode=unshare",
+    "--chroot=/home/claude/.cache/sbuild/chroots/resolute-amd64-20261210T000000Z.tar.zst"
+  ],
+  "build_started": "2026-12-14T15:22:48.257996+00:00",
+  "build_finished": "2026-12-14T15:27:14.095366+00:00",
+  "result": "PASS",
+  "log": {
+    "file": "UNITY-20261214-008-unity-session-49.4+unity6-sbuild.log",
+    "sha256": "01345c1850f7db3550f75a853aa7107d5cb1afc2f7b963ba385dc158fd012eb5"
+  },
+  "artifacts": [
+    {
+      "file": "unity-session_49.4+unity6.dsc",
+      "sha256": "df5ad7a3b4d84d64fd8771a44de695daab4b563a310cadb9a999e6899ca1f2fd",
+      "size": 595,
+      "kind": "source",
+      "package": "unity-session",
+      "version": "49.4+unity6"
+    },
+    {
+      "file": "unity-session_49.4+unity6_amd64.changes",
+      "sha256": "48f31b67400e91358df0c540e6b33f30dd1087ea80dbfddcf526b142d2977094",
+      "size": 1818,
+      "kind": "changes"
+    },
+    {
+      "file": "unity-session_49.4+unity6.tar.xz",
+      "sha256": "8f94a8c3bd1d8c9f4ca2daa89b8c8873b1131339aa811514b4944c05cc02a85f",
+      "size": 14568,
+      "kind": "source_file",
+      "package": "unity-session",
+      "version": "49.4+unity6"
+    },
+    {
+      "file": "unity-session_49.4+unity6_all.deb",
+      "sha256": "17c4902384c5bb9231121d852cd6b4010a04120e35987a87a1c9dac98efed024",
+      "size": 10948,
+      "kind": "binary",
+      "package": "unity-session",
+      "version": "49.4+unity6",
+      "architecture": "all"
+    },
+    {
+      "file": "unity-session_49.4+unity6_amd64.buildinfo",
+      "sha256": "62011f9244884e15299d5b92c6fd460554d9465ea73894b54a2e0fe5a4222cc1",
+      "size": 5651,
+      "kind": "buildinfo"
+    }
+  ],
+  "chroot": {
+    "tarball": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20261210T000000Z.tar.zst",
+    "sha256": "32e9939d42b8517f580c351c7ecaf08b6e7e0dbf1eb09b74a78ea695b11a9e33",
+    "size": 143373936,
+    "sidecar": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20261210T000000Z.json",
+    "sidecar_sha256": "f0b087d57757b8ab7e4eb7238e4348f30ead15f8c836587151a7c9602d724873",
+    "snapshot": "20261210T000000Z",
+    "sources": [
+      "deb https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute-updates main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute-security main universe restricted"
+    ],
+    "inrelease": {
+      "resolute": {
+        "date": "Thu, 23 Apr 2026 17:07:15 UTC",
+        "sha256": "45f95ce276cdba3e41870516a130e03c58b8b7a79e9546b0efe9e526d255740c"
+      },
+      "resolute-updates": {
+        "date": "Wed, 09 Dec 2026 20:48:59 UTC",
+        "sha256": "2c14f93cecd4b867ced5c09f599664db51ad6fc70d06697453e895d88a42862e"
+      },
+      "resolute-security": {
+        "date": "Wed, 09 Dec 2026 22:03:28 UTC",
+        "sha256": "afa677d186c141c12898057810799ddd6fbe6017227c4d30a656762affc92fd4"
+      }
+    },
+    "allow_old_chroot": false,
+    "older_than_max_age": false,
+    "log_inrelease": [
+      "Get:1 https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute InRelease [136 kB]",
+      "Get:2 https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute-updates InRelease [137 kB]",
+      "Get:3 https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute-security InRelease [137 kB]"
+    ],
+    "sbuild_config": {
+      "file": "/home/claude/work/b/unity-distro-1214-008/build/sbuild-config.pl",
+      "sha256": "9f65e2d27494d46cd3dc99a5eef7ded8d7efddcfd3af328718bb260b6befbe43"
+    }
+  }
+}
