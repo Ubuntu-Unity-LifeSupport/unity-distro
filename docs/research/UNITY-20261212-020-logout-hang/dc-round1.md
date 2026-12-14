@@ -61,3 +61,42 @@ the unlock worked. Condition 7: 4 intervals of 0.146-0.380 s, no stop-sigterm. P
 the end of stop run 5 is not recorded; the locked runs ran in a later user manager than logs/08.
 
 Design review result: APPROVE (conditions met).
+
+## DC note on option (c): a stop timeout for unity-panel-service (2026-12-14)
+
+**Why.** The smoke test of the gated build (pkg/gate-smoke.txt, pkg/gate-smoke-panel.txt) found the original mechanism
+in unity-panel-service. After an X loss, unity's `Restart=on-failure` restarted it 3 times. The third instance blocked
+in a synchronous gvfs-metadata activation, ignored SIGTERM, and was SIGKILLed at 90 s. The next desktop came 96 s
+after the X loss.
+
+**C's decision.** Option (c) now: a second drop-in from unity-session for `unity-panel-service.service`, with only
+`TimeoutStopSec=15s` and the restart behaviour unchanged. The exit-code change goes to UNITY-20261214-001.
+
+**A.** No conflict with A's work.
+
+**DC verdict: APPROVE WITH CONDITIONS.**
+
+1. **No normal stop needs more than 15 s.**
+   - On SIGTERM the panel only clears its indicators in memory and quits, and saves nothing (`services/panel-main.c`
+     434-441 and 503-512; `services/panel-service.c` 1155-1186 and 151-194).
+   - Its one synchronous D-Bus call, `emit_upstart_event`, returns at once under systemd.
+   - The SIGTERM handler runs in the GLib main loop. When that loop is stuck in a synchronous call, only SIGKILL ends
+     the process.
+   - Measured normal stops: 0.18-1.90 s over 20 logouts (arms A and B).
+2. **The drop-in covers only `unity-panel-service.service`.**
+   - `unity-panel-service-lockscreen.service` is a separate unit file (`services/CMakeLists.txt` 72 and 76), with no
+     alias and no template.
+   - `unity-panel-service.service.d/` applies only to its exact name. A prefix directory such as
+     `unity-panel-.service.d/` would catch both units and must not be used.
+   - The lockscreen panel can hang the same way only if X is lost while the screen is locked. That goes to
+     UNITY-20261214-001.
+3. **No interaction makes 15 s wrong.** Neither unit has ExecStop, and KillMode is control-group. The panel is
+   `After=unity7.service`, so the worst case for the two stops back to back is 15 + 15 s, against 90 s before. A stop
+   timeout does not trigger Restart=.
+
+**Conditions:**
+- (i) DropInPaths and TimeoutStopUSec=15s are shown for `unity-panel-service.service`, and the drop-in is absent from
+  `unity-panel-service-lockscreen.service`;
+- (ii) the X-loss smoke test is repeated: the panel is killed no later than about 15 s after its stop begins, the next
+  desktop comes well under 96 s, and there is no Scheduled restart after the kill;
+- (iii) the lockscreen panel's 90 s stop timeout is recorded in UNITY-20261214-001.
