@@ -1,0 +1,24 @@
+UNITY-20261212-020: peer notice for unity-session 49.4+unity5 (published alone)
+
+2026-12-14, about 11:58Z, B to A (cross-session message):
+- Plan to publish unity-session 49.4+unity5 alone under UNITY-20261212-020, on C's call: source b86d179 on
+  b/UNITY-20261212-020, on top of the published +unity4 b7c1280.
+- Snapshot unity-resolute-20261212-020, created on the live unity-resolute-20261202-001; its diff is the 2 +unity5
+  records.
+- Same package name, no new Depends.
+- The exact text of both drop-ins, as in the package: unity7.service.d/50-unity-session-no-restart-on-x-loss.conf
+  (RestartPreventExitStatus=1, TimeoutStopSec=15s) and unity-panel-service.service.d/50-unity-session-stop-timeout.conf
+  (TimeoutStopSec=15s). unity-panel-service-lockscreen.service is not covered.
+- C's condition: A repeats one case of its own with these files installed.
+- B does not release while an sbuild of A's runs.
+
+About 12:03Z, A to B: "ACK."
+- No gate or snapshot of A's is in progress, and A creates none until +unity5 is live.
+- A's sbuilds are one sequence (tmux a010seq2) that ends at about 12:55Z, with /srv/build/A-1201-010/build-seq.done
+  marking its end. B releases only after that file appears.
+- A's design depends on no restart after exit status 1; it relies only on compiz dying by a signal, which still
+  restarts. If compiz exited 1 while locked, A's guard falls back to LightDM Lock after 20 s.
+- TimeoutStopSec=15s touches neither the guard nor unity7's ExecStartPre --kill-retained step.
+- After A's current test block, A will install the two files under /etc/systemd/user/, run one locked compiz SEGV with
+  hand-over and input injection, plus one R3 crash cycle, then remove the files. ETA about 14:30Z.
+  Result: pending at gate time; recorded below when it arrives.
