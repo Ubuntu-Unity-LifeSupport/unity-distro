@@ -1,0 +1,27 @@
+UNITY-20261202-001: target test of gtk-nocsd 4.8-1+unity7 (source 7287453), target2, on two unity versions (logs/12-15
+and logs/20-22 in this card).
+
+The gated build's libgtk-nocsd0 deb was installed with dpkg -i (dpkg -V clean) on target2, from Clean-2 on the live
+stack:
+  91a656ec7e58f25208347cf9c82bca50945338134a7c2ef746406001ae13e928  libgtk-nocsd0_4.8-1+unity7_amd64.deb
+The installed library is 6cf84430…, the same file as in the de51f57 build tested in logs/02-07. gtk3-nocsd and
+libgtk3-nocsd0 are transitional packages and were not installed separately.
+
+1. On unity +unity18, 2026-12-12 (logs/12-15):
+   - cold start, compiz inert (SIGSEGV not caught, no watcher, one "inactive in compiz" line);
+   - in that boot compiz crashed in UNITY-20261212-023's frame, and only systemd restarted it.
+2. On unity +unity19 (the -023 fix), 2026-12-13/14 (logs/21, with the +unity6 control in logs/20; logs/21a is the
+   install):
+   - 10 cold boots: 0 compiz crashes in any frame, unity7 NRestarts 0, no watcher of compiz in 10 of 10;
+   - control +unity6: 0 of 10 crashes, a watcher in 10 of 10.
+3. Earlier runs of the same library (de51f57 build, logs/02-07):
+   - G1 (no watcher, SIGSEGV not caught, journal line);
+   - G1b (0 uprobe hits in compiz);
+   - G2 (applications from Unity keep NoCSD);
+   - G3 (kill -SEGV: only systemd restarts compiz).
+   The build-time test G5 in 7287453 compares the environment from outside the process.
+
+Limitations:
+- The trace ran in only one boot (logs/15); 0/10 on +unity19 is a crash count, not a trace.
+- The series on +unity19 was paused after boot 1 and resumed with target2's NTP confirmed before boot 2.
+- target2 was restored to Clean-2 afterwards (confirmed 2026-12-14 05:28Z).

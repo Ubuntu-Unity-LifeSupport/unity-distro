@@ -1,0 +1,29 @@
+{
+ "task_id": "UNITY-20261202-001",
+ "package": "gtk-nocsd",
+ "target_series": "resolute",
+ "candidate_version": "4.8-1+unity7",
+ "source_commit": "728745344545f791ae7aee203b3a4cbe04dbce06",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/b/UNITY-20261202-001",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261202-001-compiz-without-gtk-nocsd/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "source diff e42e03a..7287453 of gtk-nocsd (patch 0003 and build-time tests), build provenance of the 7287453 build, target evidence (target2, logs/02-22) of gtk-nocsd 4.8-1+unity7 (verifier-de51f57.md, verifier-7287453.md), REVIEWED",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261202-001-compiz-without-gtk-nocsd/gate/target-test.txt",
+  "debs": {
+   "libgtk-nocsd0_4.8-1+unity7_amd64.deb": "91a656ec7e58f25208347cf9c82bca50945338134a7c2ef746406001ae13e928"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261202-001-compiz-without-gtk-nocsd/README.md",
+  "verification_record": "docs/research/UNITY-20261202-001-compiz-without-gtk-nocsd/verifier-7287453.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}

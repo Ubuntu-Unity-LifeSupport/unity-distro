@@ -1,0 +1,11 @@
+UNITY-20261202-001: peer notice for gtk-nocsd 4.8-1+unity7 (published alone)
+
+2026-12-14 ~05:29Z, B -> A (cross-session message): plan to publish gtk-nocsd 4.8-1+unity7 (libgtk-nocsd0, gtk3-nocsd,
+libgtk3-nocsd0; live +unity6) alone under UNITY-20261202-001 on C's word (source 7287453 on b/UNITY-20261202-001,
+inert in compiz, May's option d); same package names, no new Depends; snapshot unity-resolute-20261202-001 on the live
+unity-resolute-20261212-023 (unity +unity19), diff = the +unity7 records; C's ordering: this snapshot first, before
+A's +unity20 gate; A to create no snapshot until +unity7 is live.
+
+2026-12-14 ~05:31Z, A -> B: "ACK on UNITY-20261202-001 (gtk-nocsd +unity7 on unity-resolute-20261212-023). No
+conflict: -010 assumes exactly that gtk-nocsd is inert in compiz. I have no snapshot or gate pending and will create
+none until you say +unity7 is live." A asked that publish_aptly start only after its running private sbuild ends.
