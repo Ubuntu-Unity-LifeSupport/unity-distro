@@ -48,7 +48,7 @@ blocked (CB2: restart counter 1, "Authorization required").
 
 ## Options
 
-**O1, chosen as the minimal fix.** A drop-in from unity-session, `/usr/lib/systemd/user/unity7.service.d/50-unity-session.conf`:
+**O1, chosen as the minimal fix.** A drop-in from unity-session, `/usr/lib/systemd/user/unity7.service.d/50-unity-session-no-restart-on-x-loss.conf` (the name follows DC point 8):
 
 ```
 [Service]
@@ -96,3 +96,30 @@ No change to the unity package.
    UNITY-20261202-001 G3). Expected `code=dumped`, NRestarts 1, and compiz running again.
 4. **The unit as systemd sees it:** `systemctl --user show unity7 -p RestartPreventExitStatus` (and
    `-p TimeoutStopUSec` if O2 is taken).
+
+## Round 1 result (dc-round1.md): APPROVE WITH CONDITIONS, with the conditions tested on a prototype
+
+- **C1, X loss under a fully started compiz:** 5/5 ended `code=exited, status=1` (logs/09). O1 covers the case
+  users hit. No compiz-side handler is needed.
+- **C2, the crash/selection race:** SEGV ×10, 3 of them locked. All 10 ended `dumped` and were restarted, with no
+  "already has a window manager" and no exit 1 (logs/08). The residual risk stays documented: a crash that loses the
+  selection race ends in exit 1 and is not restarted until the next login. It was not seen in 10 crashes, and the
+  gtk-nocsd parallel re-exec that caused the 18 losses in UNITY-20261129-003 is gone (inert in compiz since +unity7).
+- **O2 taken:** `TimeoutStopSec=15s`. A normal stop under load takes 0.15-0.38 s (logs/10b).
+- **Final drop-in:**
+
+```
+[Service]
+RestartPreventExitStatus=1
+TimeoutStopSec=15s
+```
+
+- **Package:** unity-session 49.4+unity5, installed from `debian/rules` to
+  `usr/lib/systemd/user/unity7.service.d/50-unity-session-no-restart-on-x-loss.conf`.
+- **Tests on the built package:**
+  - the CB pattern ×10, passing only if no unit reaches stop-sigterm (DC point 6);
+  - arm A and arm B ×10 each;
+  - SEGV ×10, 3 of them locked;
+  - X loss under a session at least 60 s old ×5;
+  - the property check.
+- **Peer notice:** the exact drop-in text goes to A with the gate's peer notice (C).
