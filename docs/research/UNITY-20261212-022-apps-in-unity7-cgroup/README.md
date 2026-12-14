@@ -117,7 +117,7 @@ See DESIGN.md.
   - bamf cannot map it to a desktop file, and the launcher shows it as a "?" icon.
   - This happened 3/3 on U1, with the dialog in an app-gnome scope (logs/14c, shots 14c-*), and 3/3 on the live
     +unity19, with the dialog in unity7.service (logs/15, shots 15-*).
-- **Follow-up.** Pre-existing; to be filed as a public backlog item through C.
+- **Follow-up.** Pre-existing; filed as UNITY-20261214-010.
 
 **Next.** Rebase onto A's +unity20 once it is published, as +unity21. Then: peer notice to A with the debs' path and
 sha256, so A can run its lock-guard check on target-desktop; the gated build; the checks above on it; Verifier; gate.
