@@ -50,6 +50,10 @@ compiz crash must still be restarted.
      to the new session, 6 s for the pre target, and 7 s in unity7's ExecStartPre (compiz-profile-selector). The VM
      was slower in this boot.
    - None of this changes the unity7 result: no restart, and no 90 s stop.
+   - **Scope of UNITY-20261214-001 (C, 2026-12-14).** The four autostart units that unity-session's
+     `50-unity-restart.conf` restarts on failure are also restarted on display loss. In X loss run 3 this gave the 5 s
+     stop timeout of indicator-appearance. Exit 1 is a much broader signal for these user-facing apps than for compiz,
+     so changing them needs its own enumeration and DC round. It is not part of +unity5.
 2. **A second ibus-daemon was left in a logged-out scope** (U5CB9). Follow-up UNITY-20261214-002.
 3. **A Logout(1) during session startup was refused** (stop run 2). cinnamon-session logged "Client ... failed to
    reply before timeout", then "Session not in running phase", and did not log out. The next run's lightdm restart
