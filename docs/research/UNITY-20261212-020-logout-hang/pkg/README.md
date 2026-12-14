@@ -63,3 +63,32 @@ compiz crash must still be restarted.
 
 - The known limit stays: a crash whose restart loses the race for the window manager selection exits 1 and is not
   restarted until the next login. It was not seen in 20 crashes: 10 on the prototype and 10 here.
+
+## Gated build (source b86d179: both drop-ins), target2, 2026-12-14
+
+**Why a second gated build.** The first gated build (source 1b99c99, build-unity5-gate) differed from the tested one
+only in changelog.gz (gate-build-compare.txt). Its smoke test (gate-smoke.txt, gate-smoke-panel.txt) found the
+original mechanism in unity-panel-service:
+- unity's own `Restart=on-failure` restarted the panel 3 times after X loss;
+- the third instance blocked in a synchronous gvfs-metadata activation, ignored SIGTERM, and was SIGKILLed at its 90 s
+  stop timeout;
+- the next desktop came 96 s after the X loss.
+
+C chose option (c): a second drop-in, `unity-panel-service.service.d/50-unity-session-stop-timeout.conf`, with
+`TimeoutStopSec=15s`. It is covered by the DC note in dc-round1.md, and A reported no conflict.
+
+**Setup.** build-unity5-gate2 (deb sha256 a757c499…) was installed on target2 from Clean-2 with the same live stack
+and ibus.
+
+| test | result | file |
+|---|---|---|
+| property check, all three units | unity7: RestartPreventExitStatus=1 and 15 s. unity-panel-service: 15 s, Restart unchanged. unity-panel-service-lockscreen: no drop-in, still 1min 30s. | gate2-property.txt |
+| X loss ×5, each on a fresh cold boot, compiz at least 60 s old | 5/5 unity7 exit 1 and not restarted. The next session's unity7 started 5.8-8.4 s after the restart. The panel was restarted 0-3 times and stopped in 0.04-1.76 s. 0 stop-sigterm timeouts. | gate2-xloss.txt, journals/xloss3-* |
+| kill -SEGV compiz ×3 | 3/3 dumped and restarted; 0 "already has a window manager" | gate2-segv.txt |
+| kill -SEGV unity-panel-service ×3 | 3/3 dumped and restarted (NRestarts 1→3) | gate2-segv-panel.txt |
+| normal logout ×5 (arm A) | 5 closed in 1.1-3.1 s. Panel stop 0.90-1.94 s, 0 stop-sigterm timeouts. In GA1 and GA2 the panel exited 1 and was restarted 4 times during the logout and lightdm restart, then stopped in 1.5-1.7 s. | gate2-logout.txt |
+| the 15 s bound itself | Not demonstrated. A SIGSTOPped panel is no stand-in, because systemd sends SIGCONT after SIGTERM, so it stopped in 0.03 s. The blocked case did not recur in 5 X losses, so the cap did not fire. The bound rests on TimeoutStopUSec=15s, and on systemd killing this unit exactly at its stop timeout in the first smoke test (90.15 s with the old 90 s). | gate2-stop-bound.txt |
+
+**Worst case with (c).** A blocked panel is killed 15 s after its stop begins, instead of 90 s. The D-Bus call it
+waits on times out after 25 s, so the panel's share of the delay is at most about 15 s. Measured worst case on the
+gated build: the next desktop 8.4 s after the X loss.

@@ -1,0 +1,44 @@
+== logout GA1 2026-12-14T11:23:38Z session 17 (session-17.scope) uptime 608.45 session-age 105 s
+== result GA1: scope gone .35 s, user jobs empty 3.02 s after Logout, hung-facts 0 -> closed
+== logout GA2 2026-12-14T11:24:51Z session 54 (session-54.scope) uptime 681.85 session-age 61 s
+== result GA2: scope gone .36 s, user jobs empty 3.07 s after Logout, hung-facts 0 -> closed
+== logout GA3 2026-12-14T11:26:06Z session 96 (session-96.scope) uptime 756.17 session-age 63 s
+== result GA3: scope gone 1.99 s, user jobs empty 1.99 s after Logout, hung-facts 0 -> closed
+== logout GA4 2026-12-14T11:27:18Z session 143 (session-143.scope) uptime 828.88 session-age 63 s
+== result GA4: scope gone 2.63 s, user jobs empty 2.63 s after Logout, hung-facts 0 -> closed
+== logout GA5 2026-12-14T11:28:31Z session 183 (session-183.scope) uptime 901.94 session-age 63 s
+== result GA5: scope gone 1.07 s, user jobs empty 1.07 s after Logout, hung-facts 0 -> closed
+   GA1: [  609.728638] target2 systemd[1190]: unity-panel-service.service: Main process exited, code=exited, status=1/FAILURE
+   GA1: [  609.860646] target2 systemd[1190]: unity-panel-service.service: Scheduled restart job, restart counter is at 1.
+   GA1: [  610.372167] target2 systemd[1190]: unity-panel-service.service: Main process exited, code=exited, status=1/FAILURE
+   GA1: [  610.492378] target2 systemd[1190]: unity-panel-service.service: Scheduled restart job, restart counter is at 2.
+   GA1: [  610.638217] target2 systemd[1190]: unity-panel-service.service: Main process exited, code=exited, status=1/FAILURE
+   GA1: [  610.770481] target2 systemd[1190]: unity-panel-service.service: Scheduled restart job, restart counter is at 3.
+   GA1: [  611.294723] target2 systemd[1190]: unity-panel-service.service: Main process exited, code=exited, status=1/FAILURE
+   GA1: [  611.396972] target2 systemd[1190]: unity-panel-service.service: Scheduled restart job, restart counter is at 4.
+   GA1: [  613.292843] target2 systemd[1190]: Stopping unity-panel-service.service - Backing Service for the Unity Panel...
+   GA1 stop-sigterm timeouts: 0
+   GA2: [  683.079018] target2 systemd[1190]: unity-panel-service.service: Main process exited, code=exited, status=1/FAILURE
+   GA2: [  683.184789] target2 systemd[1190]: unity-panel-service.service: Scheduled restart job, restart counter is at 1.
+   GA2: [  683.610174] target2 systemd[1190]: unity-panel-service.service: Main process exited, code=exited, status=1/FAILURE
+   GA2: [  683.860582] target2 systemd[1190]: unity-panel-service.service: Scheduled restart job, restart counter is at 2.
+   GA2: [  684.016251] target2 systemd[1190]: unity-panel-service.service: Main process exited, code=exited, status=1/FAILURE
+   GA2: [  684.169573] target2 systemd[1190]: unity-panel-service.service: Scheduled restart job, restart counter is at 3.
+   GA2: [  684.663543] target2 systemd[1190]: unity-panel-service.service: Main process exited, code=exited, status=1/FAILURE
+   GA2: [  684.799309] target2 systemd[1190]: unity-panel-service.service: Scheduled restart job, restart counter is at 4.
+   GA2: [  686.484413] target2 systemd[1190]: Stopping unity-panel-service.service - Backing Service for the Unity Panel...
+   GA2 stop-sigterm timeouts: 0
+   GA3: [  757.320478] target2 systemd[1190]: Stopping unity-panel-service.service - Backing Service for the Unity Panel...
+   GA3: [  758.948130] target2 systemd[1190]: Stopped unity-panel-service.service - Backing Service for the Unity Panel.
+   GA3 panel stop 1.628 s
+   GA3 stop-sigterm timeouts: 0
+   GA4: [  830.004717] target2 systemd[1190]: Stopping unity-panel-service.service - Backing Service for the Unity Panel...
+   GA4: [  831.946464] target2 systemd[1190]: Stopped unity-panel-service.service - Backing Service for the Unity Panel.
+   GA4 panel stop 1.942 s
+   GA4 stop-sigterm timeouts: 0
+   GA5: [  903.042402] target2 systemd[1190]: Stopping unity-panel-service.service - Backing Service for the Unity Panel...
+   GA5: [  903.946498] target2 systemd[1190]: Stopped unity-panel-service.service - Backing Service for the Unity Panel.
+   GA5 panel stop 0.904 s
+   GA5 stop-sigterm timeouts: 0
+   GA1 panel stop 1.656 s (from the full boot journal; the per-run journal saved by result.sh lacks the Stopped line)
+   GA2 panel stop 1.462 s (from the full boot journal; the per-run journal saved by result.sh lacks the Stopped line)

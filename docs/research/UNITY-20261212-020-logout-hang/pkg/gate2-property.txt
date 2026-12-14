@@ -1,0 +1,16 @@
+== property 2026-12-14T10:55:15Z boot 2026-12-14 12:54:00, unity-session 49.4+unity5, deb sha256 a757c4992b1300453780d0e76b9c03c2090768d84a3c0e1f218e300c043c23c8
+-- unity7
+DropInPaths=/usr/lib/systemd/user/unity7.service.d/50-unity-session-no-restart-on-x-loss.conf /run/user/1000/systemd/user/unity7.service.d/graphical-session-pre.conf
+Restart=on-failure
+TimeoutStopUSec=15s
+RestartPreventExitStatus=1
+-- unity-panel-service
+DropInPaths=/usr/lib/systemd/user/unity-panel-service.service.d/50-unity-session-stop-timeout.conf /run/user/1000/systemd/user/unity-panel-service.service.d/graphical-session-pre.conf
+Restart=on-failure
+TimeoutStopUSec=15s
+RestartPreventExitStatus=
+-- unity-panel-service-lockscreen
+DropInPaths=
+Restart=on-failure
+TimeoutStopUSec=1min 30s
+RestartPreventExitStatus=

@@ -1,0 +1,18 @@
+== segv-panel 1 11:22:21Z unity-panel-service 5707 (age 343 s), NRestarts before 0
+   after 7 s: ActiveState=active SubState=running MainPID=10128 NRestarts=1
+   journal: гру 14 13:22:27 target2 systemd[1190]: unity-panel-service.service: Main process exited, code=dumped, status=11/SEGV
+   journal: гру 14 13:22:27 target2 systemd[1190]: unity-panel-service.service: Failed with result 'core-dump'.
+   journal: гру 14 13:22:27 target2 systemd[1190]: unity-panel-service.service: Scheduled restart job, restart counter is at 1.
+   journal: гру 14 13:22:27 target2 systemd[1190]: Started unity-panel-service.service - Backing Service for the Unity Panel.
+== segv-panel 2 11:22:48Z unity-panel-service 10128 (age 21 s), NRestarts before 1
+   after 4 s: ActiveState=active SubState=running MainPID=10454 NRestarts=2
+   journal: гру 14 13:22:51 target2 systemd[1190]: unity-panel-service.service: Main process exited, code=dumped, status=11/SEGV
+   journal: гру 14 13:22:51 target2 systemd[1190]: unity-panel-service.service: Failed with result 'core-dump'.
+   journal: гру 14 13:22:52 target2 systemd[1190]: unity-panel-service.service: Scheduled restart job, restart counter is at 2.
+   journal: гру 14 13:22:52 target2 systemd[1190]: Started unity-panel-service.service - Backing Service for the Unity Panel.
+== segv-panel 3 11:23:13Z unity-panel-service 10454 (age 21 s), NRestarts before 2
+   after 2 s: ActiveState=active SubState=running MainPID=10636 NRestarts=3
+   journal: гру 14 13:23:14 target2 systemd[1190]: unity-panel-service.service: Main process exited, code=dumped, status=11/SEGV
+   journal: гру 14 13:23:14 target2 systemd[1190]: unity-panel-service.service: Failed with result 'core-dump'.
+   journal: гру 14 13:23:14 target2 systemd[1190]: unity-panel-service.service: Scheduled restart job, restart counter is at 3.
+   journal: гру 14 13:23:14 target2 systemd[1190]: Started unity-panel-service.service - Backing Service for the Unity Panel.
