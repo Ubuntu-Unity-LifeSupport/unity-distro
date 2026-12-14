@@ -1,0 +1,25 @@
+unlock 10:03:40Z: LockedHint=no VT=7 compiz 89900 unity7 active
+== segv-locked U5-8 10:00:36Z session 716 compiz 82416 (age 64 s), NRestarts before 7
+   before kill: LockedHint=yes VT=7
+   after 7 s: compiz 84421, unity7 ActiveState=active SubState=running NRestarts=8; LockedHint=yes VT=8
+   journal: гру 14 12:00:44 target2 systemd[72668]: unity7.service: Main process exited, code=dumped, status=11/SEGV
+   journal: гру 14 12:00:44 target2 systemd[72668]: unity7.service: Failed with result 'core-dump'.
+   journal: гру 14 12:00:45 target2 systemd[72668]: unity7.service: Scheduled restart job, restart counter is at 8.
+   'already has a window manager' lines: 0; unity7 status=1 lines: 0
+unlock 10:01:20Z: LockedHint=no VT=7 compiz 84421 unity7 active
+== segv-locked U5-9 10:01:55Z session 716 compiz 84421 (age 65 s), NRestarts before 8
+   before kill: LockedHint=yes VT=8
+   after 4 s: compiz 86686, unity7 ActiveState=active SubState=running NRestarts=9; LockedHint=yes VT=8
+   journal: гру 14 12:02:01 target2 systemd[72668]: unity7.service: Main process exited, code=dumped, status=11/SEGV
+   journal: гру 14 12:02:01 target2 systemd[72668]: unity7.service: Failed with result 'core-dump'.
+   journal: гру 14 12:02:01 target2 systemd[72668]: unity7.service: Scheduled restart job, restart counter is at 9.
+   'already has a window manager' lines: 0; unity7 status=1 lines: 0
+unlock 10:02:23Z: LockedHint=no VT=7 compiz 86686 unity7 active
+== segv-locked U5-10 10:03:07Z session 716 compiz 86686 (age 64 s), NRestarts before 9
+   before kill: LockedHint=yes VT=8
+   after 6 s: compiz 89900, unity7 ActiveState=active SubState=running NRestarts=10; LockedHint=yes VT=8
+   journal: гру 14 12:03:12 target2 systemd[72668]: unity7.service: Main process exited, code=dumped, status=11/SEGV
+   journal: гру 14 12:03:12 target2 systemd[72668]: unity7.service: Failed with result 'core-dump'.
+   journal: гру 14 12:03:13 target2 systemd[72668]: unity7.service: Scheduled restart job, restart counter is at 10.
+   'already has a window manager' lines: 0; unity7 status=1 lines: 0
+unlock 10:03:40Z: LockedHint=no VT=7 compiz 89900 unity7 active

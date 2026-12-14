@@ -11,7 +11,7 @@ cp=$(pgrep -u mike -x compiz | head -1)
 before=$($U show -p NRestarts --value unity7.service)
 echo "== segv-locked $1 $(date -u +%T)Z session $S compiz $cp (age $(ps -o etimes= -p "$cp" | tr -d ' ') s), NRestarts before $before"
 systemd-run -q -M mike@ --user light-locker-command -l
-sleep 6
+for w in $(seq 20); do sleep 1; [ "$(fgconsole)" = 8 ] && [ "$(loginctl show-session "$S" -p LockedHint --value)" = yes ] && break; done; sleep 2
 echo "   before kill: $(lockstate)"
 since=$(date +%s)
 kill -SEGV "$cp"

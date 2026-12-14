@@ -49,3 +49,16 @@ stop timeout.
 
 In the boots that closed, the guest was powered off right after scoring, so the next session's start time was not
 recorded.
+
+## Pass criterion and residuals (C, 2026-12-14)
+
+The criterion: no unit reaches a stop-sigterm timeout, and unity7 is not auto-restarted. The stop-sigterm *state* on
+its own is not a criterion, because every unit stopped with SIGTERM passes through it. By this criterion CB is 10/10.
+Before the fix it was 9/10 hung, each with a 90 s SIGKILL. The new desktop now arrives in at most about 11 s, not about
+2 minutes.
+
+The three outliers are observed residuals, not passes:
+- **U5CB2, 10.2 s, and U5CB8, 29.1 s.** Other units are restarted after X loss and stall in synchronous D-Bus calls:
+  window-stack-bridge, and unity-panel-service with its own `Restart=on-failure`. Follow-up UNITY-20261214-001 (unity
+  package).
+- **U5CB9.** A double ibus-daemon start left a daemon in the logged-out scope. Follow-up UNITY-20261214-002.
