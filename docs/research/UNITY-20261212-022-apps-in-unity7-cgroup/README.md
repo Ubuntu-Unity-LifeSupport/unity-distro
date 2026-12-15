@@ -1,6 +1,6 @@
 # UNITY-20261212-022: apps launched through Unity die with compiz
 
-status: facts and design options ready for the DC; no code (C, 2026-12-14)
+status: U1 implemented (unity +unity21, branch b/UNITY-20261212-022-u21), gate build checked on target2; Verifier re-run pending (B, 2026-12-15)
 
 **Report.** It comes from UNITY-20261202-001, on stock unity:
 - applications launched from the launcher or the dash run in the cgroup of `unity7.service`;
@@ -60,7 +60,7 @@ Each fresh session has a new compiz, so at logout these apps are stopped with un
   - it calls `StartTransientUnit` with `app-gnome-<id>-<pid>.scope`, `PIDs=[pid]`, `CollectMode=inactive-or-failed`
     and a 1 s timeout;
   - the move happens after the spawn, so a child that forks before it stays behind. GNOME accepts this race.
-- **Cinnamon** calls the same function from libcinnamon-desktop (cinnamon-global.c 1694).
+- **Cinnamon** does the same with its own copy of the function in libcinnamon-desktop (cinnamon-global.c 1694), which names the units `gnome-launched-*`.
 - **KDE** starts `app-<id>@<uuid>.service` units, or scopes on systemd older than 250.
 - **The helper is exported and already linked.** `gnome_start_systemd_scope` is exported by libgnome-desktop-3 44.5 in
   resolute (header `gnome-systemd.h`, behind `GNOME_DESKTOP_USE_UNSTABLE_API`). Unity already links gnome-desktop-3.0
@@ -142,9 +142,57 @@ the manifest).
 
 | check | result | log |
 |---|---|---|
-| cold boots × 7 apps from the dash, then kill -SEGV compiz | G1, G2, G4: **21/21 applications survive**, 0 application processes in unity7.service, Firefox in its snap scope. G3 is not counted: the dash launched nothing for the first two names (no process, no scope, no warning from Unity; the journal shows the Applications scope starting at that moment), and the five apps that did launch all survived | logs/17 |
+| cold boots × 7 apps from the dash, then kill -SEGV compiz | 4 boots; G1, G2, G4: **21/21 applications survive**, 0 application processes in unity7.service, Firefox in its snap scope. G3 is not counted: the dash launched nothing for the first two names (no process, no scope, no warning from Unity; the journal shows the Applications scope starting at that moment), and the five apps that did launch all survived | logs/17 |
 | logout with Writer (unsaved text), xterm, mate-calc and nemo in app-gnome scopes | every scope has PartOf and 5 s from unity-session +unity6; end-session dialog confirmed; the scopes stop 0.26 s after "Stopping"; nothing left, 0 app-gnome units | logs/18 |
 | apt and dpkg with the Breaks (from +unity20 / unity-session +unity5) | (a) apt upgrades unity-session to +unity6; (b) dpkg -i refused; (c) installs without unity-session, and reinstalling it gives +unity6 | logs/19 |
 | DashView fallback | text file → Writer, and folder → nemo, each in its own app-gnome scope. A file with no handler: nothing opens and the dash stays open; DashView.cpp:1308 warning | logs/20 |
 
-**Next.** Verifier, PATCHES row, gate.
+**The G3 launch failure is pre-existing (UNITY-20261215-004).**
+
+In G3 the dash launched nothing for the first two names. C held the gate until this was explained.
+
+**Method.** gate/launchtest.sh (logs/22) launches writer, firefox and xterm from the dash right after login, on cold boots. It records:
+- the unit of each new process;
+- screenshots before and after Return, kept in /var/tmp under neutral names;
+- the journal markers for Unity's start and the first dash search.
+
+Options:
+- `AGE`: the compiz age at which the launches start;
+- `QUICK`: Return 0.2 s after typing the first name;
+- `LOAD`: two busy loops.
+
+The same target2 (Clean-2 + live stack) was switched between +unity20 from the archive and the +unity21 gate debs.
+
+**Mechanism.** It lies in code U1 does not touch; the DashView diff is only the include and `DoFallbackActivation`.
+- **(a)** A Super pressed before Unity has finished starting is ignored, so the name is typed into the desktop.
+  - The marker for "finished starting" is compiz's `DBus name lost 'com.canonical.Unity'` line. It comes 12-25 s after unity7 starts, later on slow boots, on both versions.
+- **(b)** The dash opens, but the session's first search has not returned while the scope daemons are D-Bus-activated.
+  - `DashView::OnEntryActivated` waits at most `MAX_ENTRY_ACTIVATE_WAIT_TIMEOUT` (300 ms) and then runs `ActivateFirst()` on empty results, so the Return is lost.
+  - The result appears afterwards, and the dash stays open.
+
+**Results.**
+
+| run | version | timing | first launch |
+|---|---|---|---|
+| u20-1..4 | +unity20 | compiz 20 s | 4/4 launched |
+| u20E-1 | +unity20 | compiz 5 s | **lost (a)**: desktop active, no process; dash first opened 16 s later |
+| u20Q-1, u20Q-2 | +unity20 | Return 0.2 s after typing | launched; **lost (b)** in u20Q-2, dash open with the Writer result (shots/u20Q-2-1-post.png) |
+| u21-1, u21b-1..3, u21L-1 (load) | +unity21 | compiz 20 s | 5/5 launched |
+| u21-2, u21b-4 | +unity21 | compiz 20 s on slow boots (compiz at 112 s and 146 s) | **lost (b)**: dash open, spinner at Return (shots/u21b-4-1-pre.png) |
+| u21Q-1, u21Q-2 | +unity21 | Return 0.2 s after typing | **lost (a)** in u21Q-1 (first dash open 18 s later) and **(b)** in u21Q-2 |
+
+**Excluded and artefact runs.**
+- u21-3 is excluded: its "firefox" search found my own earlier screenshot file.
+- In every failing run the second name also fails. That is the harness:
+  - after a failure, the script sent one Escape, which only clears the dash search;
+  - its next Super then closed the dash, so the name went to the desktop;
+  - checked by hand with vbox send_keys.
+
+**Changelog corrected (340dcc8b).** The Verifier pointed out that the first changelog did not carry DC condition 5 and
+named Cinnamon wrongly. The entry now says:
+- applications launched once compiz runs this version (normally from the next login) survive;
+- applications already running, and children forked before the move, are still stopped;
+- snap and flatpak placement is unchanged.
+The gate was rebuilt (build-gate2).
+
+**Next.** Deb comparison build-gate → build-gate2, Verifier re-run, gate.

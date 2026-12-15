@@ -30,7 +30,7 @@ Every site creates its context with `gdk_display_get_app_launch_context`.
 **Changes.**
 - One small helper in Unity creates the `GAppLaunchContext` and connects its `launched` signal to
   `gnome_start_systemd_scope(app_id or executable, pid, …)` from libgnome-desktop-3. That library is already a
-  dependency, and the call is the one GNOME Shell and Cinnamon use.
+  dependency, and the call is the one GNOME Shell uses (Cinnamon has its own copy, naming units `gnome-launched-*`).
 - The result is `app-gnome-<id>-<pid>.scope` in `app.slice`. All five sites use the helper.
 - No change to `unity7.service`.
 

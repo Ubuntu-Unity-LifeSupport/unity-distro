@@ -1,0 +1,7 @@
+== launchtest u21Q-1 2026-12-15T16:48:05Z boot 2026-12-15 18:46:00: compiz 2873 age 20 s; unity 7.7.1+26.04.20260306-0ubuntu3+unity21; uptime 124.51
+   writer: Return at uptime 127.56; dash before Return open, after open; active 'Рабочий стол'; NO PROCESS
+   firefox: Return at uptime 148.91; dash before Return open, after open; active 'Рабочий стол'; launched firefox 5006 in snap.firefox.firefox-e99b189c-78b8-46d0-8485-da8a54effcd3.scope
+   xterm: Return at uptime 168.36; dash before Return open, after open; active 'mike@target2: ~'; launched xterm 5346 in app-gnome-debian\x2dxterm-5346.scope
+-- failures: 1
+   [  149.115676] target2 systemd[1155]: Started app-gnome-firefox_firefox-5006.scope - Application launched by compiz.
+   [  168.429251] target2 systemd[1155]: Started app-gnome-debian\x2dxterm-5346.scope - Application launched by compiz.
