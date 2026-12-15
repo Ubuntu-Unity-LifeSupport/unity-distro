@@ -105,6 +105,7 @@ DC finding 4 assumed it would not. I1 removes that.
   killed and `ibus-daemon -drx` was started from ssh.
 - **Repeats.** It did not recur: 0 in 4 later rounds on +unity19 (including that exact sequence, logs/21) and 0 in 4 on
   +unity18. It needs a panel-less `--replace` daemon, which I1 removes from normal sessions.
-- **Status.** Kept as an open residual (indicator-keyboard blocking on stop), not attributed to I1.
+- **Status.** Kept as an open residual (indicator-keyboard blocking on stop), not attributed to I1. Registered as
+  UNITY-20261215-006.
 
 **Not covered.** The Region panel of unity-control-center still auto-starts ibus when opened (UNITY-20261215-005).
