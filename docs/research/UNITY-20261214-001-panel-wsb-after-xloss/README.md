@@ -204,8 +204,10 @@ indicator-keyboard.
   drop-in plays no part in that.
 - With SEGV sent to every process of the unit (`systemctl --user kill -s SEGV --kill-whom=all`), systemd restarted
   both units (NRestarts 0 → 1).
-- **onboard and a11y-profile-manager-indicator** (Python): `kill-whom=all` SEGV led to a restart once the last process
-  had ended. Then SIGABRT to all processes gave code=dumped and a second restart for each (NRestarts 1 → 2; logs/11,
+- **onboard and a11y-profile-manager-indicator** (Python; fix/segv2.sh): `kill-whom=all` SEGV led to a restart once the
+  last process had ended. The raw journal is logs/11b-autostart-crash-journal.txt:
+  - onboard: SEGV exit at 299.78 s, failed at 318.73 s, "restart counter is at 1" at 319.86 s;
+  - a11y: SEGV exit at 321.35 s, restart at 337.61 s. Then SIGABRT to all processes gave code=dumped and a second restart for each (NRestarts 1 → 2; logs/11,
   second part). So all four autostart units restart after a crash signal.
 - bamfdaemon's restart was "immediately on client request": a D-Bus activation cut short its 1 s RestartSec. It is
   still a restart under its Restart= setting.
@@ -218,7 +220,7 @@ within 3 s.
 
 **Test 5, X loss under a session at least 60 s old ×5 (logs/13).**
 - 0 auto-restarts, 0 start-limit-hit, 0 stop timeouts. The longest unit stop was 1.70 s (unity-panel-service), and
-  bamf came up 1.7-2.6 s after each next session target.
+  bamf came up 1.7-2.2 s after each of the 5 X losses (1.7-2.6 s over all 12 sessions in the window).
 - The first summary block in that log is invalid: in the guest's ru locale awk read the times as integers. The
   numbers above are the recomputation with `LC_ALL=C`. The raw user journal of that window is logs/13-fix-xloss-journal.txt: 0
   "Scheduled restart", 0 start-limit-hit, 0 stop timeouts, 12 graphical-session.target starts.

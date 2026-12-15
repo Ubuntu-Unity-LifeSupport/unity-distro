@@ -29,3 +29,4 @@ unity-session	49.4+unity7
    337.6 s, after this script's 8 s check, which therefore still printed 0). SIGABRT to all processes then gave
    code=dumped, status=6/ABRT and a second restart for both (NRestarts 1 -> 2). So all four autostart units restart after
    a crash signal.
+   [note, Verifier round 2] onboard's SEGV restart is in the raw journal, logs/11b-autostart-crash-journal.txt: SEGV exit 299.78 s, failed 318.73 s (its last process ended), restart counter 1 at 319.86 s. This script's 8 s checks came before that. Script: fix/segv2.sh.

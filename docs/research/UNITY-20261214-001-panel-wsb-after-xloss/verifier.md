@@ -35,3 +35,21 @@ had no VM access.
    - the journal of the test-5 window is saved (logs/13-fix-xloss-journal.txt);
    - the NoReply wording now includes cinnamon-session;
    - bamf's "immediately on client request" is noted in README.
+
+## Round 2: INCOMPLETE (REVIEWED)
+
+**Confirmed:**
+- the 9/10 correction;
+- the test-7 wording;
+- the test-5 journal, which matches every number;
+- a11y's SEGV and ABRT restarts.
+
+**Open:**
+- onboard's SEGV restart was not backed by the excerpt;
+- the script for the second part was not committed.
+
+**Owner's actions:**
+- **onboard.** The raw journal is in logs/11b-autostart-crash-journal.txt: SEGV exit at 299.78 s, failed at 318.73 s,
+  restart counter 1 at 319.86 s.
+- **Script** fix/segv2.sh committed.
+- **README** gives the 5 X-loss bamf range as 1.7-2.2 s.
