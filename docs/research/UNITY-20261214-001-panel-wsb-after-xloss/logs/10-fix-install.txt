@@ -1,0 +1,19 @@
+  update rc=0
+  install rc=0
+  ibus upgrade rc=0
+d35704e76acc21e8d0a2d5116f41c837667523486e35e7f515c51746e236d719  ./unity-session_49.4+unity7_all.deb
+dpkg rc=0
+bamfdaemon	0.5.6+22.04.20220217-0ubuntu6
+indicator-keyboard	0.0.0+19.10.20240924-0ubuntu1
+unity	7.7.1+26.04.20260306-0ubuntu3+unity21
+unity-session	49.4+unity7
+unity-settings-daemon	15.04.1+21.10.20220802-0ubuntu7+unity19
+   bamfdaemon: Restart=on-failure TimeoutStopUSec=1min 30s RestartPreventExitStatus=1 
+   unity-panel-service: Restart=on-failure TimeoutStopUSec=15s RestartPreventExitStatus=1 
+   unity-settings-daemon: Restart=on-failure TimeoutStopUSec=1min 30s RestartPreventExitStatus=1 
+   indicator-keyboard: Restart=on-failure TimeoutStopUSec=1min 30s RestartPreventExitStatus=1 
+   unity7: Restart=on-failure TimeoutStopUSec=15s RestartPreventExitStatus=1 
+   app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart: Restart=on-failure TimeoutStopUSec=5s RestartPreventExitStatus=1 
+   app-nemo\x2dunity\x2dautostart@autostart: Restart=on-failure TimeoutStopUSec=5s RestartPreventExitStatus=1 
+   app-onboard\x2dautostart@autostart: Restart=on-failure TimeoutStopUSec=5s RestartPreventExitStatus=1 
+   app-unity\x2dindicator\x2dappearance@autostart: Restart=on-failure TimeoutStopUSec=5s RestartPreventExitStatus=1 

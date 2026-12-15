@@ -1,0 +1,21 @@
+== capture F7CB1 scope session-11.scope start 22:03:47.801Z uptime 175.34
+-- t=175.37 scope_procs=12
+-- t=176.17 scope_procs=12
+-- t=176.87 scope_procs=12
+   job: 1118 graphical-session.target                                     stop waiting
+   job: 1121 app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service stop running
+   job: 1133 update-notifier-crash.path                                   stop waiting
+   job: 1122 unity-panel-service.service                                  stop running
+   job: 1175 update-notifier-release.path                                 stop waiting
+   job: 1115 graphical-session-pre.target                                 stop waiting
+   job: 1157 zeitgeist.service                                            stop running
+   unit: ● app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service loaded deactivating stop-sigterm stop Events and Tasks Reminders
+   unit: ● unity-panel-service.service                                  loaded deactivating stop-sigterm stop Backing Service for the Unity Panel
+   unit: ● zeitgeist.service                                            loaded deactivating stop-sigterm stop Zeitgeist activity log service
+-- t=177.58 scope_procs=12
+   job: 1122 unity-panel-service.service  stop running
+   job: 1115 graphical-session-pre.target stop waiting
+   unit: ● unity-panel-service.service loaded deactivating stop-sigterm stop Backing Service for the Unity Panel
+-- t=178.32 scope_procs=gone
+== scope gone and no jobs at t=178.32
+== capture end 22:03:51Z

@@ -133,3 +133,41 @@ the same `:0` within about a second.
   - `systemctl --user --no-legend --state=failed list-units` prints a `●` column in front of each failed unit.
   - So the loop's `cut -f1 -d' '` yields `●`, the `show -p PartOf` call on it fails, and the unit is skipped.
   - No failed graphical-session unit has ever been reset at session start.
+
+## 3. Fix: unity-session 49.4+unity7 (branch b/UNITY-20261214-001, 73f158e; build-unity7)
+
+**Code** (DC rounds 1-3 APPROVE):
+- **a4d19bc** adds `session-no-restart-on-x-loss.conf` (`RestartPreventExitStatus=1`), installed as
+  `50-unity-session-no-restart-on-x-loss.conf` for bamfdaemon, unity-panel-service, unity-settings-daemon and
+  indicator-keyboard. It also adds `RestartPreventExitStatus=1` to the autostart drop-in 50-unity-restart.conf.
+- **0d4b462:** run-systemd-session resets every inactive or failed `PartOf=graphical-session.target` unit, using
+  `--plain`, awk on the first column, quoted names and `|| true`.
+- **73f158e:** changelog +unity7.
+
+**Machine.** target2 from Clean-2 (restore confirmed in the guest), with the live stack from setup.sh and then the built
+deb (d35704e7…) through dpkg -i (logs/10).
+
+**Test 6, property check (logs/10).** The 4 covered units, unity7 and the 4 autostart units, all loaded from the user
+manager, show `RestartPreventExitStatus=1`. Restart is still on-failure. The stop timeouts are unchanged.
+
+**Test 1, CB pattern ×10 (logs/fixcb, logs/fixcb-analysis.txt).**
+
+| | before (L6CB, logs/cb) | with the fix (F7CB) |
+|---|---|---|
+| result.sh | 9 closed, 1 slow (10.5 s) | **10 closed**, 1.59-3.32 s |
+| auto-restarts of any unit after an exit | in 8 of 10 boots (bamf up to 7, panel up to 7, autostart units) | **0 in all 10** |
+| start-limit-hit | bamf in L6CB5 | **0** |
+| bamf in the next session | absent for the whole session in L6CB5 | **started 1.4-5.0 s after the next graphical-session.target in all 10** |
+| "Unable to get org.ayatana.bamf matcher" / window-stack-bridge NoReply | L6CB5 | **0**. The remaining NoReply lines are pulseaudio's bluez query and one compiz active-window query. |
+| longest unit stop at the measured logout | window-stack-bridge 10.21 s (L6CB5) | **1.73 s** (unity-panel-service) |
+| stop-sigterm timeouts | panel SIGKILLed at 15 s at the X loss in 2 boots | 2, in units the fix does not cover; see below |
+
+**Two stop timeouts with the fix, at the X loss, in units the fix does not cover:**
+- **F7CB1:** unity7. The lightdm restart (89.25 s) came while the boot session's compiz was still loading its plugins
+  (unityshell at 89.24 s). compiz did not end on SIGTERM and was killed at unity7's 15 s cap from UNITY-20261212-020.
+  This is the CB pattern's edge: X loss 6 s into compiz's start.
+- **F7CB7:** zeitgeist.service (zeitgeist-daemon, `Type=dbus`, not an X client).
+  - The old session's stop began on time at the X loss (81.3 s). zeitgeist-daemon did not react to SIGTERM and was
+    SIGKILLed at its default 90 s (171.5 s), so the next desktop came about 117 s after the X loss.
+  - Not seen in the 10 boots before the fix, nor in UNITY-20261212-020's or -002's journals.
+  - Frequency and cause are open: more CB boots follow before this is attributed.
