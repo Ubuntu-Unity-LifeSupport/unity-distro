@@ -175,6 +175,22 @@ manager, show `RestartPreventExitStatus=1`. Restart is still on-failure. The sto
   - zeitgeist is not covered by the fix, and its stop begins at the same moment of the X loss as before. So this is
     recorded as an unattributed residual: zeitgeist-daemon can ignore SIGTERM at an X loss. It is proposed to C as a
     backlog item (a stop cap for zeitgeist.service).
+  - **Can the change reach it? (C's check; logs/16-zeitgeist-at-xloss.txt, all 30 CB journals.)**
+    - **Is it touched?** zeitgeist.service is `PartOf=graphical-session.target`, so the new reset loop (0d4b462) does
+      call `reset-failed` on it if it is inactive at session start. None of the new drop-ins covers it.
+    - **When the reset runs.** It runs in run-systemd-session *before* graphical-session.target is reached:
+      - F7CB7: the target was reached at 66.66 s; zeitgeist was first D-Bus-activated at 68.67 s, by
+        zeitgeist-datahub, and started at 71.30 s.
+      - At the reset the unit had never been started in that user manager (a fresh boot), with zero restart and
+        start-limit counters. `reset-failed` on it changes nothing, and it does not touch processes.
+    - **Its state before the X loss** is the same in all 30 boots, with and without the fix:
+      - freshly activated in the boot session, never restarted;
+      - 5.4-26.3 s old at the X loss (F7CB7: 10.0 s);
+      - its stop otherwise takes 0.01-0.87 s.
+    - **Where it was stuck.** Not visible. zeitgeist-daemon logged nothing between its start and the SIGKILL, and a
+      SIGKILL leaves no core.
+    - **Conclusion.** The change cannot plausibly reach this hang: the only touch is a no-op reset of a unit that had
+      not started yet. So 1 in 20 against 0 in 10 is treated as chance. Registered by C as UNITY-20261215-011.
 
 **Test 1, second series F7CB11-20 (logs/fixcb).** 10 of 10 closed (1.70-3.42 s), with 0 restarts, 0 start-limit-hit and
 0 stop-sigterm timeouts. bamf started 1.2-2.5 s after the next graphical-session.target. In total, 20 of 20 boots
