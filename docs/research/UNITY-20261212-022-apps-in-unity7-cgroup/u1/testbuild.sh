@@ -1,6 +1,6 @@
 #!/bin/bash
 # testbuild.sh TAG COMMIT - UNITY-20261212-022: a test-only sbuild of unity COMMIT under a local version
-# 7.7.1+26.04.20260306-0ubuntu3+unity19~TAG, which sorts below the published +unity19 and is never published. Built in
+# <version of COMMIT>~TAG (from +unity19~t022u2, +unity21~t022u3), which sorts below that version and is never published. Built in
 # /srv/build/B-1212-022/TAG with the live nux +unity3 build deps (as for UNITY-20261212-023); the debs are copied to
 # the card's u1/TAG/ for installation on target2 with dpkg -i.
 set -u
