@@ -23,6 +23,25 @@ The units and where they come from:
 | hud.service | hud (no) | none (Type=dbus) | default |
 | 4 xdg-autostart units | drop-in 50-unity-restart.conf from unity-session (ours) | on-failure, 1 s | default |
 
+## Existing fixes and precedents (subagent search 2026-12-15)
+
+- **No fix upstream.** bamf's unit is unchanged since 2016 (`PartOf=graphical-session.target`, `Type=dbus`,
+  `Restart=on-failure`). Open, unfixed reports:
+  - LP #2022158: bamf "Service fails after a logoff and a log-back-in";
+  - LP #1749224: Plank on Cinnamon, "bamfdaemon.service: Start request repeated too quickly" after a quick re-login.
+  - Nothing was found for unity, hud or indicator-keyboard.
+- **Why the next session waits 25 s instead of failing.** systemd reports a failed D-Bus activation only when queuing
+  the job fails, not when the job hits the start limit. dbus-daemon does not watch the job result, so callers wait
+  for their own method timeout. Open bugs: dbus#458 and systemd#28877. dbus-broker reports the failure at once.
+- **GNOME** does not restart the tree at session end.
+  - gnome-session-monitor starts `gnome-session-shutdown.target` irreversibly when the session leader goes away.
+  - That target `Conflicts=graphical-session.target`, which cancels pending restarts.
+  - Its service units also carry `CollectMode=inactive-or-failed`, so a failed unit is unloaded and its start-limit
+    counter does not carry into the next session.
+  - gnome-shell's X11 unit uses `SuccessExitStatus=1` with a start limit.
+- **KDE** only tightens the start limit for plasmashell.
+- **`RestartPreventExitStatus=`** appears in none of these. It is our own unity7 choice from UNITY-20261212-020.
+
 ## Options
 
 **R1: `RestartPreventExitStatus=1` for the session's X clients, in drop-ins shipped by unity-session (recommended).**
@@ -52,6 +71,19 @@ activation timeout.**
 
 **R4: Reset the start limit (`StartLimitIntervalSec=0`) for bamfdaemon.**
 - It hides one symptom. The storm still attaches restarts to the next X server.
+
+**R5: `CollectMode=inactive-or-failed` on bamfdaemon and the other session units (GNOME's pattern).**
+- A unit that failed in the old session is unloaded, so its start-limit counter does not block the next session's
+  activation.
+- It does not stop the storm. Restarts can still attach to the next X server (the L6CB4 panel case).
+- It fits with R1 as a second line of defence for bamf.
+
+**R6: End the old session's units at once when the session leader goes, as gnome-session-monitor does.**
+- unity-session (run-systemd-session) would stop graphical-session.target, or start a conflicting shutdown target,
+  as soon as X or the session manager is lost. Pending restarts are then cancelled.
+- This is the structural fix and covers units we cannot list in advance.
+- It changes session-end handling in our own package, and it has to win the race against `RestartSec`, which is only
+  0.1-1 s. Larger than R1. To be weighed by the DC.
 
 ## Lockscreen panel
 
