@@ -61,3 +61,32 @@ had no VM access.
 - **PATCHES rows, card header, DESIGN line 33 and evidence** corrected.
 - **Nits left as they are.** The redefine and the dangling-else are warnings only, and any code change would void the
   measured build. The other nits are stated as limits.
+
+## Round 2: PASS (REVIEWED), source 340dcc8b, gate build build-gate2
+
+**Confirmed:**
+- **build-gate2.** All artifact hashes match the manifest, and the tree hash of 340dcc8b is 08d885aa. Lintian shows the
+  same set as build-gate.
+- **The deb comparison.** The Verifier unpacked all 10 debs/ddebs of both builds itself:
+  - control fields, file types, modes and symlinks are identical;
+  - libunity-core-6.0-9 differs only in changelog.Debian.gz and 28 PNGs, and the PNGs only in tIME/tEXt chunks, so
+    logs/16-20 carry over;
+  - every other package differs only in changelog.Debian.gz.
+- **e4cdfc1b..340dcc8b** changes only debian/changelog. The text meets DC condition 5, and the trailer date is UTC.
+- **G3 is pre-existing.**
+  - Mechanism (b) holds in DashView.cpp and ScopeView.cpp: `ActivateFirst()` on empty results after the 300 ms
+    `activate_delay_` does nothing.
+  - U1 touches only the launch path after activation.
+  - The +unity20 and +unity21 shots match, and a failed U1 launch would have hidden the dash.
+  - Mechanism (a) matches the journals of u21Q-1 and u20E-1.
+
+**Record fixes asked for, and made:**
+- **Evidence `launch_failure_investigation`.** "0 failures in 8 normal-timing boots" was wrong. It now says "+unity21
+  at normal timing: 2 failures in 7 boots, both slow boots".
+- **Other stale evidence fields** were updated: code_commits, resume_state, the Cinnamon wording, and regression_test,
+  which now notes the build difference.
+- **README.** It now states that +unity20 was reproduced only with forced timing, and that the dash-state column of
+  launchtest.sh is unreliable.
+
+**Carried as stated limits:** no unit tests (an existing setting); DESIGN tests 3 and 5 not recorded;
+Electron/Steam/flatpak not measured; A's lock-guard check not verified by the Verifier.

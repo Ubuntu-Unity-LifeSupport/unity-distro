@@ -1,6 +1,6 @@
 # UNITY-20261212-022: apps launched through Unity die with compiz
 
-status: U1 implemented (unity +unity21, branch b/UNITY-20261212-022-u21), gate build checked on target2; Verifier re-run pending (B, 2026-12-15)
+status: U1 implemented (unity +unity21, source 340dcc8b on b/UNITY-20261212-022-u21), gate build checked on target2, Verifier PASS (B, 2026-12-15)
 
 **Report.** It comes from UNITY-20261202-001, on stock unity:
 - applications launched from the launcher or the dash run in the cgroup of `unity7.service`;
@@ -181,6 +181,13 @@ The same target2 (Clean-2 + live stack) was switched between +unity20 from the a
 | u21-2, u21b-4 | +unity21 | compiz 20 s on slow boots (compiz at 112 s and 146 s) | **lost (b)**: dash open, spinner at Return (shots/u21b-4-1-pre.png) |
 | u21Q-1, u21Q-2 | +unity21 | Return 0.2 s after typing | **lost (a)** in u21Q-1 (first dash open 18 s later) and **(b)** in u21Q-2 |
 
+**Limits.**
+- At normal timing +unity20 failed 0 of 4. No slow boot happened in that series, so it was reproduced only with forced
+  timing.
+- That it is the same failure rests on the shared code path, which U1 does not change, and on identical screenshots.
+- The script's "dash before/after Return" column reads "open" in every run. That detection does not work, so it is
+  not used.
+
 **Excluded and artefact runs.**
 - u21-3 is excluded: its "firefox" search found my own earlier screenshot file.
 - In every failing run the second name also fails. That is the harness:
@@ -194,5 +201,10 @@ named Cinnamon wrongly. The entry now says:
 - applications already running, and children forked before the move, are still stopped;
 - snap and flatpak placement is unchanged.
 The gate was rebuilt (build-gate2).
+- Its debs differ from build-gate's only in changelog.Debian.gz and in the tIME/tEXt chunks of 28 PNGs
+  (gate/debdiff.sh, logs/23), so the checks above carry over.
+- Smoke test on the build-gate2 debs (logs/24, logs/17-gate-survive-G5): 7/7 applications survive a compiz SEGV, and 0
+  stay in unity7.service.
+- Verifier round 2: PASS (verifier.md).
 
-**Next.** Deb comparison build-gate → build-gate2, Verifier re-run, gate.
+**Next.** Gate for 340dcc8b.
