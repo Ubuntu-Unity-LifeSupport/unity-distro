@@ -65,3 +65,12 @@ had no VM access.
 - The exact commands as run are saved in fix/segv2-as-run.txt, and segv2.sh is labelled a reconstruction.
 - README now says the onboard exit came from step 1, followed by the cgroup ending and the restart.
 - The a11y and ABRT bullets are separated.
+
+## Round 4: PASS (REVIEWED)
+
+- **segv2-as-run.txt** produces the exact line format of logs/11 part 2 and its journal excerpt. segv2.sh is labelled a
+  reconstruction.
+- **README test 4** matches logs/11 and 11b, with the onboard exit attributed to step 1.
+- **Nothing from rounds 1-3 is open.**
+- **Non-blocking:** the first [note] inside logs/11 credits both restarts to step 2; the round-2 note right after it
+  corrects onboard.
