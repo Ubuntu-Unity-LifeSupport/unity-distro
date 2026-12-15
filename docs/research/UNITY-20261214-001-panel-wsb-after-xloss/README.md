@@ -220,7 +220,8 @@ within 3 s.
 - 0 auto-restarts, 0 start-limit-hit, 0 stop timeouts. The longest unit stop was 1.70 s (unity-panel-service), and
   bamf came up 1.7-2.6 s after each next session target.
 - The first summary block in that log is invalid: in the guest's ru locale awk read the times as integers. The
-  numbers above are the recomputation with `LC_ALL=C`.
+  numbers above are the recomputation with `LC_ALL=C`. The raw user journal of that window is logs/13-fix-xloss-journal.txt: 0
+  "Scheduled restart", 0 start-limit-hit, 0 stop timeouts, 12 graphical-session.target starts.
 
 **Tests 7 and 8, the reset at session start (logs/14).**
 - **A failed dummy is reset.** The dummy `PartOf=graphical-session.target` unit t001-failed was failed (exit-code,

@@ -1,0 +1,37 @@
+# Verifier, UNITY-20261214-001, unity-session 49.4+unity7
+
+**Who.** An ephemeral general-purpose subagent following `.claude/agents/adversarial-verifier.md`. It was read-only and
+had no VM access.
+
+## Round 1: INCOMPLETE (REVIEWED), source 73f158e, build build-unity7
+
+**Confirmed:**
+- **Diff against the DC round 3 conditions:** quoting, placement after the stop, the `[ ]` PartOf test, the comments.
+  `sh -n` passes.
+- **Boundary:** no unity lockscreen, lock-guard or unity7.service.in paths are touched.
+- **Build:** all hashes match, the tree hash equals 73f158e, and the deb's files are byte-identical to the commit.
+- **After the fix:** 20/20 closed; 0 restarts, 0 start-limit-hit, 0 bamf timeouts. The Verifier recomputed the bamf
+  timing itself: 1.19-4.97 s.
+- **The two stop timeouts** are as described.
+- **The zeitgeist "can the change reach it" claim:** confirmed against all 30 journals and the script order.
+- **Tests 2/3, 4 (the 4 daemons) and 8:** as stated.
+
+**Gaps:**
+1. **Missing SEGV tests.** onboard and a11y-profile-manager-indicator had none (C's requirement).
+2. **"restart storms in 8/10"** should be 9/10: L6CB7 has an indicator-keyboard restart.
+3. **Test-7 wording.** Only t001-failed was failed. t001-inactive was already inactive with NRestarts 0.
+4. **Optional:**
+   - the raw journal for test 5;
+   - mention cinnamon-session's idle-monitor NoReply lines;
+   - bamf's SEGV restart was "immediately on client request".
+
+**Owner's actions:**
+1. **SEGV/ABRT for onboard and a11y** (logs/11, second part). They are Python programs and survive a main-PID SEGV or
+   keep children. With `kill-whom=all` SEGV both restarted once their last process ended. SIGABRT to all then gave
+   code=dumped and a second restart (NRestarts 1 → 2).
+2. **9/10** in README and PATCHES.
+3. **Test-7 wording** corrected.
+4. **Optional items:**
+   - the journal of the test-5 window is saved (logs/13-fix-xloss-journal.txt);
+   - the NoReply wording now includes cinnamon-session;
+   - bamf's "immediately on client request" is noted in README.
