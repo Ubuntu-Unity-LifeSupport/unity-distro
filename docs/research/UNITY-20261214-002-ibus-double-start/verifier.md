@@ -40,3 +40,21 @@ had no VM access.
 4. **lightdm warning.** It was investigated: no system reload and no package change in the window. The cause was not
    found, and it is recorded as harmless.
 5. **PATCHES row** updated: fcitx5, the fetch count, UNITY-20261215-006.
+
+## Round 2: PASS (REVIEWED), source c01df29
+
+**Confirmed:** all round-1 items are closed; all 7 DC conditions are met by the logs:
+- **fcitx5 runs:** logs/22 and 23.
+- **Fetch count:** logs/26 shows 1/1/1 per round, with no growth.
+- **Corrected README rows:** U5CB9 3/2, B1/B2, and the build's 7 suites.
+- **PATCHES:** it now names UNITY-20261215-005 and -006, fcitx5, and the fetch count.
+
+**Text fixes asked for, and made:**
+- **U5CB9 row.** "Still closing" became "still `state=active`", with the source of each 100 s result.
+- **Evidence.** `sbuild_runs` now says 7 suites, and `regression_test` uses the same wording.
+- **lightdm-warning checks** are logged in logs/27.
+
+**For C or the DC:** DC condition 5 said "modes none and fcitx5 behave the same as before". They do not:
+- +unity18 activated a panel-less ibus in both modes, because the user manager keeps `GTK_IM_MODULE=ibus`;
+- +unity19 does not.
+The change is disclosed in README and PATCHES, and it needs explicit acceptance.

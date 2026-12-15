@@ -91,7 +91,7 @@ first, idle-monitor, has 2 tests), and `check-local` ran test-keyboard-ibus-util
 | ibus-daemon killed, then `ibus-daemon -drx` (4) | nothing restarts it by itself. The new daemon is picked up through IBusBus "connected": u-s-d switches its engine both ways, typing works, and the journal shows 0 CRITICAL lines from u-s-d | (+unity18 would have re-activated a panel-less daemon) | logs/15 |
 | im-config modes none and fcitx5 (5); fcitx5 5.1.19 installed from the archive for this, since im-config 0.62 has no mode for fcitx 4 | **0 ibus-daemon starts** in either mode; in fcitx5 mode im-launch starts `fcitx5 -d` | **a panel-less `--replace` daemon activated by dbus-daemon in each mode** (fcitx5 also started) | logs/22, 23 (22-…/23-…-fcitx-not-run are the first runs, in which `im-config -n fcitx` was refused and mode none ran twice) |
 | logout, Logout(1) then lightdm (6) | 3/3: the old session is gone after 21 s, its scope is empty, and one daemon is in the next session | 0/5 lingering earlier (logs/04) | logs/24 |
-| U5CB9 directly: `ibus-daemon --replace --panel disable --xim` against the session's `--daemonize` daemon, then logout (7) | 5 rounds: the `--daemonize` daemon is ended by `--replace` and never lingers. The started `--replace` daemon runs in the ssh session's scope (it is the test's own process) and is not part of the logged-out session. In 3 rounds the old session was gone 26 s after the logout; in 2 it was still closing then (logs/16: indicator-keyboard stop timeout, below; logs/20 round 1: lightdm, unity-session and run-systemd-session still in the scope) and was gone at the 100 s check (logs/20) | 4 rounds: the same, old session gone each time | logs/16, 20, 21; 18, 19 |
+| U5CB9 directly: `ibus-daemon --replace --panel disable --xim` against the session's `--daemonize` daemon, then logout (7) | 5 rounds: the `--daemonize` daemon is ended by `--replace` and never lingers. The started `--replace` daemon runs in the ssh session's scope (it is the test's own process) and is not part of the logged-out session. In 3 rounds the old session was gone 26 s after the logout; in 2 it was still `state=active` then (logs/16: indicator-keyboard stop timeout, below, session gone by the later check in logs/16; logs/20 round 1: lightdm, unity-session and run-systemd-session still in the scope, gone at the 100 s check in logs/20) | 4 rounds: the same, old session gone each time | logs/16, 20, 21; 18, 19 |
 
 **Mode-none finding.** The user manager keeps `GTK_IM_MODULE=ibus` from earlier sessions (it is in the session
 environment in modes none and fcitx5). So u-s-d's `is_ibus_active` is true there, and +unity18 activates ibus anyway.
@@ -120,6 +120,6 @@ on disk". The cause was not found:
 - no system daemon-reload and no package change happened in the cycle window (dpkg.log);
 - lightdm.service is from 2026-09-29 and display-manager.service from setup, both before the boot;
 - after a reboot `NeedDaemonReload=no`.
-It did not affect the cycles: each one got a fresh session, checked by its own results.
+It did not affect the cycles: each one got a fresh session, checked by its own results. The checks are in logs/27.
 
 **Not covered.** The Region panel of unity-control-center still auto-starts ibus when opened (UNITY-20261215-005).

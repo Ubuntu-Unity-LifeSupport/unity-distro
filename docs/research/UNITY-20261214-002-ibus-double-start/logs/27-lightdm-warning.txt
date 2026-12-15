@@ -1,0 +1,26 @@
+UNITY-20261214-002: the "lightdm.service changed on disk" warning in logs/12 (L4-L12), investigated on target2
+2026-12-15 about 19:30Z, after the cycles (commands over ssh; outputs as returned).
+
+1. Package changes (grep "2026-12-15 2[01]:" /var/log/dpkg.log, install/upgrade lines; local time EET). The first
+   entries of the evening are at 20:31, which is after the cycles (logs/12 ran about 20:08-20:24 local):
+   2026-12-15 20:31:04 upgrade libunity-settings-daemon1:amd64 ...+unity19 ...+unity18   (the baseline downgrade, mine)
+   2026-12-15 20:31:05 upgrade unity-settings-daemon:amd64 ...
+   2026-12-15 20:31:07 upgrade unity-settings-daemon-schemas:all ...
+   2026-12-15 20:39:05 upgrade libva2:amd64 2.23.0-1ubuntu1 2.23.0-1ubuntu1.1          (unattended-upgrade)
+   ... (libva, util-linux updates at 20:39, unattended-upgrade runs at 20:44)
+   -> no package change in the cycle window.
+
+2. System manager reloads in that boot (b211da74..., 20:05:22-20:31:24 local), journal of PID 1 and related lines:
+   20:05:27 apparmor.systemd: Reloading AppArmor profiles
+   20:05:40 Started apt-daily.timer / apt-daily-upgrade.timer / dpkg-db-backup.timer
+   20:05:49 snapd: reloading profiles for snap-confine
+   20:06:27 systemd[1203]: Reloading... / Reloading finished in 96 ms.   (the user manager, at login)
+   -> no system daemon-reload during the cycles.
+
+3. The unit files:
+   /usr/lib/systemd/system/lightdm.service            2026-09-29 12:07:01 (package file)
+   /etc/systemd/system/display-manager.service -> /lib/systemd/system/lightdm.service   2026-12-15 20:03:47 (setup, before the boot at 20:05)
+   no drop-ins; after a later reboot: NeedDaemonReload=no, DropInPaths=, SourcePath=
+
+Result: the cause of the warning was not found. Nothing that the cycles depend on changed. Each cycle's own check shows
+a fresh session (new session id, a new --daemonize daemon in it).
