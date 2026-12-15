@@ -10,3 +10,22 @@ unity-session	49.4+unity7
    app-unity\x2dindicator\x2dappearance@autostart.service: SEGV to all processes -> NRestarts 0 -> 1, active, processes now 4697 4704 
    app-nemo\x2dunity\x2dautostart@autostart.service: ExitType=cgroup, processes before: 0/2550 
    app-nemo\x2dunity\x2dautostart@autostart.service: SEGV to all processes -> NRestarts 0 -> 1, active, processes now 4751 4769 4770 4771 4775 
+== segv autostart 2 2026-12-15T23:51:22Z boot 2026-12-16 01:46:26; unity-session 49.4+unity7
+   app-onboard\x2dautostart@autostart.service: main pid 2212 SEGV -> NRestarts 0 -> 0, active, processes before: 2212 2983  now: 2983 4125 4126 4127 4136 4137 4138 
+   app-onboard\x2dautostart@autostart.service: SEGV to all processes -> NRestarts 0 -> 0, active, processes now 2983 4125 4126 4127 4136 4137 4138 
+   app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service: main pid 2197 SEGV -> NRestarts 0 -> 0, active, processes before: 2197 2467  now: 2197 2467 
+   app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service: SEGV to all processes -> NRestarts 0 -> 0, active, processes now 2467 
+   app-onboard\x2dautostart@autostart.service: SIGABRT to all processes -> NRestarts 1 -> 2, active, Result success, processes now 4724 4732 4745 4746 4747 4756 4757 4758 
+   app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service: SIGABRT to all processes -> NRestarts 1 -> 2, active, Result success, processes now 4907 4914 
+[  321.353881] target2 systemd[1194]: app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service: Main process exited, code=dumped, status=11/SEGV
+[  337.607638] target2 systemd[1194]: app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service: Scheduled restart job, restart counter is at 1.
+[  340.796339] target2 systemd[1194]: app-onboard\x2dautostart@autostart.service: Main process exited, code=dumped, status=6/ABRT
+[  342.858566] target2 systemd[1194]: app-onboard\x2dautostart@autostart.service: Scheduled restart job, restart counter is at 2.
+[  348.644357] target2 systemd[1194]: app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service: Main process exited, code=dumped, status=6/ABRT
+[  349.857147] target2 systemd[1194]: app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service: Scheduled restart job, restart counter is at 2.
+   [note] onboard and a11y-profile-manager-indicator are Python programs: a SEGV of the main process alone was survived or
+   left children in the cgroup (ExitType=cgroup), so the unit stayed active. After `kill --kill-whom=all -s SEGV` the
+   journal shows the restart once the last process had ended (a11y: "Scheduled restart job, restart counter is at 1" at
+   337.6 s, after this script's 8 s check, which therefore still printed 0). SIGABRT to all processes then gave
+   code=dumped, status=6/ABRT and a second restart for both (NRestarts 1 -> 2). So all four autostart units restart after
+   a crash signal.

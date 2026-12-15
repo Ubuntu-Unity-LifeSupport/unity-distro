@@ -155,10 +155,10 @@ manager, show `RestartPreventExitStatus=1`. Restart is still on-failure. The sto
 | | before (L6CB, logs/cb) | with the fix (F7CB) |
 |---|---|---|
 | result.sh | 9 closed, 1 slow (10.5 s) | **10 closed**, 1.59-3.32 s |
-| auto-restarts of any unit after an exit | in 8 of 10 boots (bamf up to 7, panel up to 7, autostart units) | **0 in all 10** |
+| auto-restarts of any unit after an exit | in 9 of 10 boots (bamf up to 7, panel up to 7, indicator-keyboard, autostart units) | **0 in all 10** |
 | start-limit-hit | bamf in L6CB5 | **0** |
 | bamf in the next session | absent for the whole session in L6CB5 | **started 1.4-5.0 s after the next graphical-session.target in all 10** |
-| "Unable to get org.ayatana.bamf matcher" / window-stack-bridge NoReply | L6CB5 | **0**. The remaining NoReply lines are pulseaudio's bluez query and one compiz active-window query. |
+| "Unable to get org.ayatana.bamf matcher" / window-stack-bridge NoReply | L6CB5 | **0**. The remaining NoReply lines are pulseaudio's bluez query, cinnamon-session's idle-monitor calls (present before as well) and one compiz active-window query. |
 | longest unit stop at the measured logout | window-stack-bridge 10.21 s (L6CB5) | **1.73 s** (unity-panel-service) |
 | stop-sigterm timeouts | panel SIGKILLed at 15 s at the X loss in 2 boots | 2, in units the fix does not cover; see below |
 
@@ -204,6 +204,11 @@ indicator-keyboard.
   drop-in plays no part in that.
 - With SEGV sent to every process of the unit (`systemctl --user kill -s SEGV --kill-whom=all`), systemd restarted
   both units (NRestarts 0 → 1).
+- **onboard and a11y-profile-manager-indicator** (Python): `kill-whom=all` SEGV led to a restart once the last process
+  had ended. Then SIGABRT to all processes gave code=dumped and a second restart for each (NRestarts 1 → 2; logs/11,
+  second part). So all four autostart units restart after a crash signal.
+- bamfdaemon's restart was "immediately on client request": a D-Bus activation cut short its 1 s RestartSec. It is
+  still a restart under its Restart= setting.
 
 **Tests 2 and 3, normal logout and quick re-login ×10 (logs/12).** cycle-a.sh: Logout(1), then the next session
 within 3 s.
@@ -218,9 +223,12 @@ within 3 s.
   numbers above are the recomputation with `LC_ALL=C`.
 
 **Tests 7 and 8, the reset at session start (logs/14).**
-- **Failed dummies are reset.** Two dummy `PartOf=graphical-session.target` units were failed (exit-code, NRestarts=4)
-  before the next session. After it started they were inactive with NRestarts 0, and they started; the old loop never
-  reset a unit.
+- **A failed dummy is reset.** The dummy `PartOf=graphical-session.target` unit t001-failed was failed (exit-code,
+  NRestarts=4) before the next session. After it started it was inactive with NRestarts 0, and it started; the old loop
+  never reset a unit.
+  - t001-inactive was already inactive with NRestarts 0 before the session, so it shows nothing.
+  - In the earlier invalid run (logs/14-…-invalid-setup), two failed dummies (core-dump, NRestarts 1 and 3) were reset
+    the same way.
 - **The start-limit counter itself:** a start-limit refusal could not be built by hand on systemd 259. Manual starts
   after a crash storm still ran (control units, logs/14 and the two `-invalid-` logs). The counter reset rests on
   systemctl(1): reset-failed "also resets … the start rate limit counter".
