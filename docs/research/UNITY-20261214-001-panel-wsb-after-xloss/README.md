@@ -170,4 +170,49 @@ manager, show `RestartPreventExitStatus=1`. Restart is still on-failure. The sto
   - The old session's stop began on time at the X loss (81.3 s). zeitgeist-daemon did not react to SIGTERM and was
     SIGKILLed at its default 90 s (171.5 s), so the next desktop came about 117 s after the X loss.
   - Not seen in the 10 boots before the fix, nor in UNITY-20261212-020's or -002's journals.
-  - Frequency and cause are open: more CB boots follow before this is attributed.
+  - **Frequency: 1 in 20 boots with the fix, 0 in 10 without.** F7CB11-20 below: 0 restarts, 0 start-limit-hit, 0
+    stop timeouts, and bamf 1.2-2.5 s after the next graphical-session.target.
+  - zeitgeist is not covered by the fix, and its stop begins at the same moment of the X loss as before. So this is
+    recorded as an unattributed residual: zeitgeist-daemon can ignore SIGTERM at an X loss. It is proposed to C as a
+    backlog item (a stop cap for zeitgeist.service).
+
+**Test 1, second series F7CB11-20 (logs/fixcb).** 10 of 10 closed (1.70-3.42 s), with 0 restarts, 0 start-limit-hit and
+0 stop-sigterm timeouts. bamf started 1.2-2.5 s after the next graphical-session.target. In total, 20 of 20 boots
+closed.
+
+**Test 4, a crash still restarts (logs/11).** In a normal session, an ordinary `kill -SEGV` of the main process
+restarted each daemon (NRestarts 0 → 1, new MainPID): bamfdaemon, unity-panel-service, unity-settings-daemon and
+indicator-keyboard.
+- The xdg-autostart units are generated with `ExitType=cgroup`. A SEGV of the main process alone was survived by a copy
+  the program started itself (unity-indicator-appearance, nemo-desktop), so systemd had nothing to restart; our
+  drop-in plays no part in that.
+- With SEGV sent to every process of the unit (`systemctl --user kill -s SEGV --kill-whom=all`), systemd restarted
+  both units (NRestarts 0 → 1).
+
+**Tests 2 and 3, normal logout and quick re-login ×10 (logs/12).** cycle-a.sh: Logout(1), then the next session
+within 3 s.
+- result.sh: 10 of 10 closed, 0.35-2.44 s.
+- 0 auto-restarts during the cycles. The 6 restarts in that boot's journal are the 6 SEGV restarts of test 4.
+- 0 start-limit-hit and 0 stop timeouts. bamf started 1.7-6.6 s after each new graphical-session.target.
+
+**Test 5, X loss under a session at least 60 s old ×5 (logs/13).**
+- 0 auto-restarts, 0 start-limit-hit, 0 stop timeouts. The longest unit stop was 1.70 s (unity-panel-service), and
+  bamf came up 1.7-2.6 s after each next session target.
+- The first summary block in that log is invalid: in the guest's ru locale awk read the times as integers. The
+  numbers above are the recomputation with `LC_ALL=C`.
+
+**Tests 7 and 8, the reset at session start (logs/14).**
+- **Failed dummies are reset.** Two dummy `PartOf=graphical-session.target` units were failed (exit-code, NRestarts=4)
+  before the next session. After it started they were inactive with NRestarts 0, and they started; the old loop never
+  reset a unit.
+- **The start-limit counter itself:** a start-limit refusal could not be built by hand on systemd 259. Manual starts
+  after a crash storm still ran (control units, logs/14 and the two `-invalid-` logs). The counter reset rests on
+  systemctl(1): reset-failed "also resets … the start rate limit counter".
+- **Test 8:** a not-found unit was kept in memory (t001-missing), and the session started normally.
+
+**Outside a Unity session (C's question; logs/15).** Clean-2 has `/usr/share/xsessions/cinnamon.desktop` but not
+cinnamon-session-cinnamon, and lightdm fell back to the default session. No other session type can be installed
+without adding packages, so this is reasoning only:
+- the drop-ins act only on an exit with status 1;
+- for these four programs and the autostart units, status 1 means a failed display or `gtk_init` (DC round 1 audit);
+- in any session they are no longer restarted against a display that is gone, and are still restarted after a crash.

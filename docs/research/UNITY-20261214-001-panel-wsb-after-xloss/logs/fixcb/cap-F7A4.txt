@@ -1,0 +1,19 @@
+== capture F7A4 scope session-87.scope start 22:43:18.848Z uptime 478.56
+-- t=478.57 scope_procs=12
+-- t=479.25 scope_procs=12
+-- t=479.95 scope_procs=12
+   job: 2764 app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service stop running
+   job: 2768 update-notifier-crash.path                                   stop waiting
+   job: 2823 update-notifier-release.path                                 stop waiting
+   job: 2762 graphical-session.target                                     stop waiting
+   job: 2815 unity-panel-service.service                                  stop running
+   job: 2835 graphical-session-pre.target                                 stop waiting
+   unit: ● app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service loaded deactivating stop-sigterm stop Events and Tasks Reminders
+   unit: ● unity-panel-service.service                                  loaded deactivating stop-sigterm stop Backing Service for the Unity Panel
+-- t=480.74 scope_procs=12
+   job: 2815 unity-panel-service.service  stop running
+   job: 2835 graphical-session-pre.target stop waiting
+   unit: ● unity-panel-service.service loaded deactivating stop-sigterm stop Backing Service for the Unity Panel
+-- t=481.51 scope_procs=gone
+== scope gone and no jobs at t=481.51
+== capture end 22:43:22Z

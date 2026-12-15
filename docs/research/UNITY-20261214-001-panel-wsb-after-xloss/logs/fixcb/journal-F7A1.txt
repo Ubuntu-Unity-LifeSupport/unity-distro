@@ -1,0 +1,73 @@
+[  257.817158] target2 hud-service[3528]: void DBusMenuImporter::slotGetLayoutFinished(QDBusPendingCallWatcher*): "Не существует интерфейса “com.canonical.dbusmenu” на объекте по пути /org/ayatana/bamf/window/58720259"
+[  258.242471] target2 sshd-session[4634]: Received disconnect from 192.168.56.10 port 59610:11: disconnected by user
+[  258.242586] target2 sshd-session[4634]: Disconnected from user mike 192.168.56.10 port 59610
+[  264.184289] target2 sshd-session[4861]: Received disconnect from 192.168.56.10 port 43868:11: disconnected by user
+[  264.184433] target2 sshd-session[4861]: Disconnected from user mike 192.168.56.10 port 43868
+[  264.353820] target2 sudo[4904]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+[  264.354254] target2 sudo[4904]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/bash /home/mike/p1/logout.sh F7A1
+[  264.871476] target2 (sd-pam)[4959]: pam_unix(login:session): session closed for user mike
+[  264.920332] target2 (sd-pam)[4969]: pam_unix(login:session): session closed for user mike
+[  264.977154] target2 (sd-pam)[4981]: pam_unix(login:session): session closed for user mike
+[  265.540459] target2 (sd-pam)[4995]: pam_unix(login:session): session closed for user mike
+[  265.574806] target2 sudo[4904]: pam_unix(sudo:session): session closed for user root
+[  265.575568] target2 sshd-session[4903]: Received disconnect from 192.168.56.10 port 43872:11: disconnected by user
+[  265.575710] target2 sshd-session[4903]: Disconnected from user mike 192.168.56.10 port 43872
+[  265.589965] target2 gdbus[5005]: ()
+[  265.605234] target2 (sd-pam)[5015]: pam_unix(login:session): session closed for user mike
+[  265.666324] target2 (sd-pam)[5027]: pam_unix(login:session): session closed for user mike
+[  265.687833] target2 systemd[1229]: Stopped target unity-session.target - User systemd services for the Unity graphical session.
+[  265.690719] target2 systemd[1229]: Requested transaction contradicts existing jobs: Transaction for graphical-session.target/stop is destructive (update-notifier-crash.service has 'start' job queued, but 'stop' is included in transaction).
+[  265.691317] target2 systemd[1229]: graphical-session.target: Failed to enqueue stop job, ignoring: Transaction for graphical-session.target/stop is destructive (update-notifier-crash.service has 'start' job queued, but 'stop' is included in transaction).
+[  265.691513] target2 systemd[1229]: Stopped target graphical-session-pre.target - Session services which should run early before the graphical session is brought up.
+[  265.691665] target2 systemd[1229]: Stopped target xdg-desktop-autostart.target - Startup of XDG autostart applications.
+[  265.743152] target2 systemd[1229]: unity7.service: Consumed 2.024s CPU time over 3min 16.326s wall clock time, 74.5M memory peak.
+[  265.770599] target2 pulseaudio[1256]: X11 I/O error handler called
+[  265.770611] target2 pulseaudio[1256]: X11 I/O error exit handler called, preparing to tear down X11 modules
+[  265.809897] target2 systemd[1229]: unity-settings-daemon.service: Main process exited, code=exited, status=1/FAILURE
+[  265.810243] target2 systemd[1229]: unity-settings-daemon.service: Failed with result 'exit-code'.
+[  265.813114] target2 systemd[1229]: indicator-keyboard.service: Main process exited, code=exited, status=1/FAILURE
+[  265.813402] target2 systemd[1229]: indicator-keyboard.service: Failed with result 'exit-code'.
+[  265.813976] target2 systemd[1229]: app-onboard\x2dautostart@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  265.814457] target2 systemd[1229]: app-onboard\x2dautostart@autostart.service: Failed with result 'exit-code'.
+[  265.819688] target2 systemd[1229]: unity-panel-service.service: Main process exited, code=exited, status=1/FAILURE
+[  265.824189] target2 systemd[1229]: app-notify\x2dosd@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  265.824458] target2 systemd[1229]: app-notify\x2dosd@autostart.service: Failed with result 'exit-code'.
+[  265.824849] target2 systemd[1229]: app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  265.825096] target2 systemd[1229]: app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service: Failed with result 'exit-code'.
+[  265.825671] target2 systemd[1229]: app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  265.825864] target2 systemd[1229]: app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service: Failed with result 'exit-code'.
+[  265.826710] target2 systemd[1229]: unity-panel-service.service: Failed with result 'exit-code'.
+[  265.830728] target2 systemd[1229]: app-nm\x2dapplet@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  265.839825] target2 systemd[1229]: app-nm\x2dapplet@autostart.service: Failed with result 'exit-code'.
+[  265.840263] target2 systemd[1229]: app-update\x2dnotifier@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  265.840373] target2 systemd[1229]: app-update\x2dnotifier@autostart.service: Failed with result 'exit-code'.
+[  265.840527] target2 systemd[1229]: app-update\x2dnotifier@autostart.service: Consumed 4.099s CPU time over 3min 16.485s wall clock time, 493.3M memory peak.
+[  265.840643] target2 systemd[1229]: bamfdaemon.service: Main process exited, code=exited, status=1/FAILURE
+[  265.840723] target2 systemd[1229]: bamfdaemon.service: Failed with result 'exit-code'.
+[  265.840958] target2 systemd[1229]: app-unity\x2dindicator\x2dappearance@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  265.841167] target2 systemd[1229]: app-unity\x2dindicator\x2dappearance@autostart.service: Failed with result 'exit-code'.
+[  265.843094] target2 systemd[1229]: app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  265.843210] target2 systemd[1229]: app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service: Failed with result 'exit-code'.
+[  265.845959] target2 systemd[1229]: app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  265.846188] target2 systemd[1229]: app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service: Failed with result 'exit-code'.
+[  265.846450] target2 systemd[1229]: app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service: Consumed 268ms CPU time over 3min 16.535s wall clock time, 88.6M memory peak.
+[  265.846816] target2 systemd[1229]: update-notifier-crash.service: Main process exited, code=exited, status=1/FAILURE
+[  265.846821] target2 systemd[1229]: update-notifier-crash.service: Failed with result 'exit-code'.
+[  265.846983] target2 systemd[1229]: Failed to start update-notifier-crash.service - Notification regarding a crash report.
+[  265.870469] target2 systemd[1229]: Reached target sound.target - Sound Card.
+[  266.255971] target2 (sd-pam)[5120]: pam_unix(login:session): session closed for user mike
+[  266.336156] target2 (sd-pam)[5142]: pam_unix(login:session): session closed for user mike
+[  266.374195] target2 sshd-session[5141]: Received disconnect from 192.168.56.10 port 43874:11: disconnected by user
+[  266.374304] target2 sshd-session[5141]: Disconnected from user mike 192.168.56.10 port 43874
+[  266.421499] target2 (sd-pam)[5163]: pam_unix(login:session): session closed for user mike
+[  266.482015] target2 (sd-pam)[5173]: pam_unix(login:session): session closed for user mike
+[  266.589948] target2 sudo[5212]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+[  266.590433] target2 sudo[5212]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/systemctl restart lightdm
+[  266.962257] target2 sudo[5212]: pam_unix(sudo:session): session closed for user root
+[  266.963227] target2 sshd-session[5211]: Received disconnect from 192.168.56.10 port 43888:11: disconnected by user
+[  266.963377] target2 sshd-session[5211]: Disconnected from user mike 192.168.56.10 port 43888
+[  267.142378] target2 sudo[5284]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+[  267.142460] target2 sudo[5284]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/bash /home/mike/p1/result.sh F7A1
+[  267.484136] target2 im-config[5389]: @ IM_CONFIG_ENTRY='profile' XDG_SESSION_TYPE ='x11' UID=1000 PID=5310 PPID=5303
+[  267.489226] target2 im-config[5391]:   GTK_IM_MODULE='' QT_IM_MODULE='' CLUTTER_IM_MODULE='' SDL_IM_MODULE='' XMODIFIERS=''
+[  267.494417] target2 im-config[5393]:   Set IM_CONFIG_CURRENT_DESKTOP <- XDG_CURRENT_DESKTOP='Unity:Unity7:ubuntu'
