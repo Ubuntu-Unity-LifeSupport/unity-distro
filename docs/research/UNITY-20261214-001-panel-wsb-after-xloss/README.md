@@ -71,3 +71,49 @@ slow. Two things are unchanged:
 - Then options for the DC: `RestartPreventExitStatus=1` for the session's X clients, as unity7 has; a display check
   before restart; or graphical-session lifecycle changes. The units come from several packages: ours (unity-session,
   unity), and bamf, hud and indicator-keyboard.
+
+## 2. Root cause (logs/cb, journals of L6CB4 and L6CB5)
+
+**The restarts reach the next X server under the old session.** At the X loss, lightdm starts the next X server on
+the same `:0` within about a second.
+- The first restarts fail ("cannot open display", "Authorization required").
+- A later restart can succeed against the *new* X server, still as a unit of the old, ending session.
+- Example, L6CB4: unity-panel-service exited 1 at 79.9 s, was restarted twice, and the instance started at 80.7 s
+  connected.
+  - At 82.1 s the old session's graphical-session.target was stopped.
+  - That instance was busy in D-Bus calls against the old session's names: "The name :1.81 was not provided",
+    "Could not activate service 'indicator-keyboard'".
+  - It ignored SIGTERM and was SIGKILLed at 97.3 s, the 15 s cap.
+  - L6CB8 is the same.
+
+**bamfdaemon's restart storm uses up its start limit, and the next session starts without BAMF.** L6CB5:
+- bamfdaemon exited 1 at 81.65 s and was restarted 5 times in about 1 s, the last one at 82.74 s.
+- The session's stop stopped it at 84.0 s.
+- When the next session's graphical-session.target came up (86.63 s), systemd refused the start:
+  `bamfdaemon.service: Start request repeated too quickly … start-limit-hit` (86.77 s, and again at 86.93 s for
+  window-stack-bridge's D-Bus activation request).
+- From then on, every D-Bus activation of `org.ayatana.bamf` in that session timed out after 25 s instead of failing:
+  - unity-panel-service: "Unable to get org.ayatana.bamf matcher … timeout" at 115.4 s;
+  - compiz/Unity: the same at 119.1 s;
+  - window-stack-bridge: NoReply at 137.0 s and 162.0 s.
+- bamfdaemon was not started again in that session. The whole measured session (78-151 s) ran **without BAMF**, so
+  Unity had no window-to-application matching.
+- At its logout window-stack-bridge's stop waited 10.2 s, for the second NoReply.
+- In the other 9 boots bamf started again in the next session (logs/cb-analysis.txt, journals).
+
+**The lockscreen panel's 90 s stop** has not been observed.
+- unity-panel-service-lockscreen.service has `Restart=on-failure` and no stop-timeout drop-in, so it keeps the default
+  90 s.
+- It runs only while Unity's own lockscreen is up (unity-screen-locked.target). On this stack, locking goes through
+  light-locker (UNITY-20261214-002 logs/14), and the unit appears in none of the 10 CB journals.
+- So this part is a property of the unit, not a measured stall. The unit is next to A's lockscreen work, so any change
+  to it goes through C first.
+
+**Root cause.**
+- Units whose program exits 1 because its X display is gone are treated by `Restart=on-failure` like a crashed
+  service.
+- systemd restarts them within the dying session. The restarts either fail into a start limit (bamfdaemon, which then
+  blocks D-Bus activation in the next session) or attach to the next X server as members of the old session, and then
+  stall in its stop (unity-panel-service).
+- UNITY-20261212-020 fixed exactly this for unity7 with `RestartPreventExitStatus=1`. The other session units still
+  have it.
