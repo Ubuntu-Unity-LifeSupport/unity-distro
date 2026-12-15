@@ -119,5 +119,32 @@ See DESIGN.md.
     +unity19, with the dialog in unity7.service (logs/15, shots 15-*).
 - **Follow-up.** Pre-existing; filed as UNITY-20261214-010.
 
-**Next.** Rebase onto A's +unity20 once it is published, as +unity21. Then: peer notice to A with the debs' path and
-sha256, so A can run its lock-guard check on target-desktop; the gated build; the checks above on it; Verifier; gate.
+## Rebase and gated build +unity21 (2026-12-15)
+
+**Rebase.**
+- UNITY-20261201-010's unity +unity20 (aad74fdf) went live at 12:33:39Z, and U1 was rebased onto it without conflicts.
+- A non-forced push could not replace the old branch, so the rebased branch is `b/UNITY-20261212-022-u21`:
+  7e9619e7, b94ca1fd and 833c1139 (the three U1 commits), then e4cdfc1b (changelog +unity21).
+- `b/UNITY-20261212-022` keeps the +unity19 history.
+
+**A's lock-guard check.** The test-only build t022u3 (`+unity21~t022u3`, u1/testbuild.sh) went to A, with its sha256 in
+the peer notice. A ran its lock-guard check on target-desktop: PASS, no regression against +unity20. The details are
+in A's own records.
+
+**Gate build.**
+- build_sbuild.py with nux +unity3 from the live pool as build dependencies (build-deps/; the same sha256 as
+  UNITY-20261201-010's gate) and chroot resolute-amd64-20261210T000000Z. Result PASS (build-gate/).
+- unity deb sha256 `eb6ce7ee85096967…`.
+
+**Checks on the gate build.** target2 from Clean-2 (restore confirmed in the guest), NTP synchronised, the live stack
+(unity +unity20, unity-session +unity6) and then the gate debs with dpkg -i (gate/install.sh, logs/16; the hashes match
+the manifest).
+
+| check | result | log |
+|---|---|---|
+| cold boots × 7 apps from the dash, then kill -SEGV compiz | G1, G2, G4: **21/21 applications survive**, 0 application processes in unity7.service, Firefox in its snap scope. G3 is not counted: the dash launched nothing for the first two names (no process, no scope, no warning from Unity; the journal shows the Applications scope starting at that moment), and the five apps that did launch all survived | logs/17 |
+| logout with Writer (unsaved text), xterm, mate-calc and nemo in app-gnome scopes | every scope has PartOf and 5 s from unity-session +unity6; end-session dialog confirmed; the scopes stop 0.26 s after "Stopping"; nothing left, 0 app-gnome units | logs/18 |
+| apt and dpkg with the Breaks (from +unity20 / unity-session +unity5) | (a) apt upgrades unity-session to +unity6; (b) dpkg -i refused; (c) installs without unity-session, and reinstalling it gives +unity6 | logs/19 |
+| DashView fallback | text file → Writer, and folder → nemo, each in its own app-gnome scope. A file with no handler: nothing opens and the dash stays open; DashView.cpp:1308 warning | logs/20 |
+
+**Next.** Verifier, PATCHES row, gate.

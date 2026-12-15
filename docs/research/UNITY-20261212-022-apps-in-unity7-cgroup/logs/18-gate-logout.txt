@@ -1,0 +1,22 @@
+soffice.bin: 5127
+xterm: 5392
+mate-calc: 5566
+nemo: 5663
+app-gnome-debian\x2dxterm-5392.scope
+app-gnome-libreoffice\x2dwriter-5085.scope
+app-gnome-mate\x2dcalc-5566.scope
+app-gnome-nemo-5663.scope
+== logout-u1 G 2026-12-15T15:26:23Z boot 2026-12-15 17:22:54; unity 7.7.1+26.04.20260306-0ubuntu3+unity21
+   app-gnome-debian\x2dxterm-5392.scope: PartOf=graphical-session.target DropInPaths=/usr/lib/systemd/user/app-gnome-.scope.d/50-unity-session.conf TimeoutStopUSec=5s
+   app-gnome-libreoffice\x2dwriter-5085.scope: PartOf=graphical-session.target DropInPaths=/usr/lib/systemd/user/app-gnome-.scope.d/50-unity-session.conf TimeoutStopUSec=5s
+   app-gnome-mate\x2dcalc-5566.scope: PartOf=graphical-session.target DropInPaths=/usr/lib/systemd/user/app-gnome-.scope.d/50-unity-session.conf TimeoutStopUSec=5s
+   app-gnome-nemo-5663.scope: PartOf=graphical-session.target DropInPaths=/usr/lib/systemd/user/app-gnome-.scope.d/50-unity-session.conf TimeoutStopUSec=5s
+   Logout(1) at uptime 209.25
+   end-session dialog confirmed with Return
+   [  215.599883] target2 systemd[1163]: Stopping app-gnome-libreoffice\x2dwriter-5085.scope - Application launched by compiz...
+   [  215.600013] target2 systemd[1163]: Stopping app-gnome-mate\x2dcalc-5566.scope - Application launched by compiz...
+   [  215.854200] target2 systemd[1163]: Stopped unity7.service - Unity Shell v7.
+   [  215.861094] target2 systemd[1163]: Stopped app-gnome-libreoffice\x2dwriter-5085.scope - Application launched by compiz.
+   [  215.864875] target2 systemd[1163]: Stopped app-gnome-mate\x2dcalc-5566.scope - Application launched by compiz.
+   [  216.169889] target2 systemd[1163]: Stopped target graphical-session.target - Current graphical user session.
+   left: ; app-gnome units: 0; seat0: lightdm 
