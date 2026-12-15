@@ -71,8 +71,8 @@ failed* unit that is `PartOf=graphical-session.target`.**
 - **Why the old loop does nothing.** It covers only `--state=failed`, and as written it resets nothing at all (README
   section 2: the `●` column). bamf was *inactive* after its stop in L6CB5, so its counter carried into the next session.
 - **New loop.**
-  - The names come from `systemctl --user list-units --all --plain --no-legend --state=inactive,failed`. That lists
-    loaded units only; a unit that is not loaded has no counter left.
+  - The names come from `systemctl --user list-units --all --plain --no-legend --state=inactive,failed`. That lists the
+    units in memory, including not-found and masked ones (DC 3). The safety comes from `|| true`.
   - The unit is the first column (awk).
   - The reset call carries `|| true`, so that under `set -e` one odd unit cannot abort the session start.
 - **Active units are left alone**, so their NRestarts and restart back-off stay intact.
