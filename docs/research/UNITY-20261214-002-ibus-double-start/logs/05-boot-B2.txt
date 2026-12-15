@@ -1,0 +1,19 @@
+== boot B2 2026-12-15T13:31:17Z boot 2026-12-15 15:28:56 NTPSynchronized=yes trace execs-20261215T132906Z.txt
+   63206 exec pid=1787 ppid=1254 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   64167 exit pid=1787 tid=1787 comm=ibus-daemon
+   70668 exit pid=2181 tid=2181 comm=ibus-daemon
+   running 1831 in /user.slice/user-1000.slice/session-3.scope: /usr/bin/ibus-daemon --daemonize --xim 
+   session 11 Seat= Class=user State=active 
+   session 2 Seat= Class=manager State=active 
+   session 3 Seat=seat0 Class=user State=active 
+== logoutcycle CB2 2026-12-15T13:31:17Z boot 2026-12-15 15:28:56; old session 3
+   before: 1831[session-3.scope] 
+   old session 3 after 21 s: state=gone; left in its scope: 
+   164528 exec pid=4813 ppid=4408 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   142971 exit pid=1831 tid=1831 comm=ibus-daemon
+   164531 exit pid=4813 tid=4813 comm=ibus-daemon
+   164601 exit pid=4847 tid=4847 comm=ibus-daemon
+   running 4815 since Tue Dec 15 15:31:40 2026 in /user.slice/user-1000.slice/session-13.scope: /usr/bin/ibus-daemon --daemonize --xim 
+   session 11 Seat= Class=user State=active 
+   session 13 Seat=seat0 Class=user State=active 
+   session 2 Seat= Class=manager State=active 
