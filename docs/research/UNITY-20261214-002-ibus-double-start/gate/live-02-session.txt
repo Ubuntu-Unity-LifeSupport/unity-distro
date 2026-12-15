@@ -1,0 +1,37 @@
+== session 2026-12-15T20:47:14Z, boot 2026-12-15 22:46:15, NTPSynchronized=yes
+  == check LIVE-boot 2026-12-15T20:48:35Z boot 2026-12-15 22:46:15 trace execs-20261215T204624Z.txt from line 0; u-s-d 15.04.1+21.10.20220802-0ubuntu7+unity19
+     62404 exec pid=1772 ppid=1280 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+     running 1773 in /user.slice/user-1000.slice/session-3.scope: /usr/bin/ibus-daemon --daemonize --xim 
+     ibus-ui-gtk3 1911 in /user.slice/user-1000.slice/session-3.scope
+     ibus-x11 1942 in /user.slice/user-1000.slice/session-3.scope
+     session 2 Seat= Class=manager State=active 
+     session 3 Seat=seat0 Class=user State=active 
+     session 5 Seat= Class=user State=active 
+  RESULT LIVE-boot: dbus-activated=0 daemons=1 daemonize-in-scope=yes panel=yes x11=yes
+  == check L1 2026-12-15T20:49:46Z boot 2026-12-15 22:46:15 trace execs-20261215T204624Z.txt from line 1234; u-s-d 15.04.1+21.10.20220802-0ubuntu7+unity19
+     142862 exec pid=4558 ppid=3983 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+     running 4559 in /user.slice/user-1000.slice/session-6.scope: /usr/bin/ibus-daemon --daemonize --xim 
+     ibus-ui-gtk3 4573 in /user.slice/user-1000.slice/session-6.scope
+     ibus-x11 4576 in /user.slice/user-1000.slice/session-6.scope
+     session 2 Seat= Class=manager State=active 
+     session 5 Seat= Class=user State=active 
+     session 6 Seat=seat0 Class=user State=active 
+  RESULT L1: dbus-activated=0 daemons=1 daemonize-in-scope=yes panel=yes x11=yes
+  == check L2 2026-12-15T20:50:57Z boot 2026-12-15 22:46:15 trace execs-20261215T204624Z.txt from line 2503; u-s-d 15.04.1+21.10.20220802-0ubuntu7+unity19
+     213693 exec pid=7300 ppid=6753 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+     running 7301 in /user.slice/user-1000.slice/session-7.scope: /usr/bin/ibus-daemon --daemonize --xim 
+     ibus-ui-gtk3 7325 in /user.slice/user-1000.slice/session-7.scope
+     ibus-x11 7338 in /user.slice/user-1000.slice/session-7.scope
+     session 2 Seat= Class=manager State=active 
+     session 5 Seat= Class=user State=active 
+     session 7 Seat=seat0 Class=user State=active 
+  RESULT L2: dbus-activated=0 daemons=1 daemonize-in-scope=yes panel=yes x11=yes
+  == check L3 2026-12-15T20:52:08Z boot 2026-12-15 22:46:15 trace execs-20261215T204624Z.txt from line 3759; u-s-d 15.04.1+21.10.20220802-0ubuntu7+unity19
+     283784 exec pid=9847 ppid=9441 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+     running 9848 in /user.slice/user-1000.slice/session-8.scope: /usr/bin/ibus-daemon --daemonize --xim 
+     ibus-ui-gtk3 9878 in /user.slice/user-1000.slice/session-8.scope
+     ibus-x11 9881 in /user.slice/user-1000.slice/session-8.scope
+     session 2 Seat= Class=manager State=active 
+     session 5 Seat= Class=user State=active 
+     session 8 Seat=seat0 Class=user State=active 
+  RESULT L3: dbus-activated=0 daemons=1 daemonize-in-scope=yes panel=yes x11=yes

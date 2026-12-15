@@ -1,0 +1,25 @@
+UNITY-20261214-002: live check of the published unity-settings-daemon 15.04.1+21.10.20220802-0ubuntu7+unity19, target2,
+2026-12-15 20:43-20:52Z (gate/live-check.sh, live-01-install.txt, live-02-session.txt).
+
+**Publication:**
+- published 2026-12-15T20:41:35Z, snapshot unity-resolute-20261214-002, made on unity-resolute-20261212-022;
+- record /home/claude/coordinator/publish-records/UNITY-20261214-002.json;
+- the live Packages entry for unity-settings-daemon +unity19 has SHA256
+  7e8e362ddd5702ec38a8a87f30e2497df367c671d6cc028cbce69e56552bb493, which is the gate deb.
+
+**Install (live-01).**
+- **Target.** target-desktop-2 from Clean-2. The restore was confirmed in the guest (no ~/.dirty), and NTP was
+  synchronized.
+- **Installed from the live archive** (setup.sh):
+  - unity-settings-daemon, libunity-settings-daemon1 and unity-settings-daemon-schemas at the candidate +unity19, with
+    unity +unity21 and unity-session +unity6;
+  - dpkg -V is clean (rc 0) for all three;
+  - the cached unity-settings-daemon deb has sha256 7e8e362d…, the gate deb.
+- **Exec trace** installed (trace/install.sh), and im-config left in its default mode.
+
+**Session (live-02).** After a cold start, the boot's trace and 3 lightdm restarts each show:
+- 0 ibus-daemon starts by dbus-daemon;
+- exactly one `ibus-daemon --daemonize --xim`, started by im-launch, in the session scope;
+- ibus-ui-gtk3 (the panel) and ibus-x11 running.
+
+Result: PASS.
