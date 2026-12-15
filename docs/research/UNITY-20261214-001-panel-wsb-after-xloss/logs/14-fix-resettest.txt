@@ -1,0 +1,15 @@
+   after the flag: t001-inactive LoadState=loaded ActiveState=active Result=success NRestarts=3 
+   after the flag: t001-ctrl1 LoadState=loaded ActiveState=active Result=success NRestarts=3 
+   control t001-ctrl1: start rc=0 -> LoadState=loaded ActiveState=active Result=success NRestarts=0  
+   control t001-ctrl2: start rc=1 -> LoadState=loaded ActiveState=failed Result=exit-code NRestarts=4  Job for t001-ctrl2.service failed because the control process exited with error code.
+See "systemctl --user status t001-ctrl2.service" and "journalctl --user -xeu t001-ctrl2.service" for details.
+   before the next session: t001-inactive LoadState=loaded ActiveState=inactive Result=success NRestarts=0 
+   before the next session: t001-failed LoadState=loaded ActiveState=failed Result=exit-code NRestarts=4 
+   before the next session: t001-missing LoadState=not-found ActiveState=inactive Result=success NRestarts=0 
+   restart lightdm at uptime 1521.94
+   next session up: compiz 61736 age 33 s, unity7 active
+   after session start: t001-inactive LoadState=loaded ActiveState=inactive Result=success NRestarts=0 
+   after session start: t001-failed LoadState=loaded ActiveState=inactive Result=success NRestarts=0 
+   after session start: t001-missing LoadState=not-found ActiveState=inactive Result=success NRestarts=0 
+   start t001-inactive: rc=0 -> LoadState=loaded ActiveState=active Result=success NRestarts=0  
+   start t001-failed: rc=0 -> LoadState=loaded ActiveState=active Result=success NRestarts=0  

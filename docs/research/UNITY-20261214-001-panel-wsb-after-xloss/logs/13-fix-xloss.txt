@@ -1,0 +1,15 @@
+   round 1: X loss (restart lightdm) at uptime 988.13, session compiz age 62 s
+   round 2: X loss (restart lightdm) at uptime 1058.89, session compiz age 64 s
+   round 3: X loss (restart lightdm) at uptime 1129.53, session compiz age 64 s
+   round 4: X loss (restart lightdm) at uptime 1200.24, session compiz age 64 s
+   round 5: X loss (restart lightdm) at uptime 1270.96, session compiz age 64 s
+== xloss 2026-12-15T22:57:11Z: unity-session 49.4+unity7
+   scheduled restarts: 
+   start-limit-hit: 0; stop-sigterm timeouts: 0 
+   bamf after each graphical-session.target: +2,0 s +2,0 s +2,0 s +2,0 s +2,0 s 
+   longest stops: 0,00 zeitgeist.service;0,00 zeitgeist-fts.service;0,00 xdg-permission-store.service;
+== recomputed with LC_ALL=C over the same window (journal 00:43:00-00:57:30 EET)
+   scheduled restarts: 0; start-limit-hit: 0; stop-sigterm timeouts: 0
+   bamf after each graphical-session.target: +2.6 s +1.7 s +2.3 s +2.0 s +2.0 s +1.9 s +1.9 s +2.0 s +1.7 s +2.2 s +1.9 s +1.8 s 
+   longest stops: 1.70 unity-panel-service.service;0.47 app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service;0.38 app-onboard\x2dautostart@autostart.service;0.20 indicator-keyboard.service;
+   [note] the '== xloss' block above is invalid: the guest's ru locale made awk read the journal times as integers (0,00 and identical +2,0 values). The block below recomputes the same window with LC_ALL=C (xloss.sh now sets it); its window 00:43:00-00:57:30 EET also covers the last logout cycles of logs/12, hence 12 bamf values.
