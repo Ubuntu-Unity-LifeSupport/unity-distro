@@ -65,12 +65,20 @@ The units and where they come from:
   the same: no restarts against a dead display. The changelog will say so.
 - **Layer.** unity-session: one package, one publication, as with the unity7 and panel drop-ins it already ships.
 
-**R1b, the second line (DC 1, in place of R5): run-systemd-session resets every `PartOf=graphical-session.target`
-unit at session start, whatever its state.**
-- `systemctl --user reset-failed` also resets a unit's start-limit counter.
-- Today the loop covers only units in state `failed`. bamf was *inactive* after its stop in L6CB5, so its counter
-  carried into the next session.
-- This is our own script, and it also covers units we cannot list.
+**R1b, the second line (DC 1, revised after DC 2): at session start run-systemd-session resets every *inactive or
+failed* unit that is `PartOf=graphical-session.target`.**
+- `systemctl --user reset-failed` also resets a unit's start-limit counter, whatever the unit's state.
+- **Why the old loop does nothing.** It covers only `--state=failed`, and as written it resets nothing at all (README
+  section 2: the `●` column). bamf was *inactive* after its stop in L6CB5, so its counter carried into the next session.
+- **New loop.**
+  - The names come from `systemctl --user list-units --all --plain --no-legend --state=inactive,failed`. That lists
+    loaded units only; a unit that is not loaded has no counter left.
+  - The unit is the first column (awk).
+  - The reset call carries `|| true`, so that under `set -e` one odd unit cannot abort the session start.
+- **Active units are left alone**, so their NRestarts and restart back-off stay intact.
+- **Remaining race.** A D-Bus activation that arrives before the reset can still hit the start limit and leave a
+  120 s pending activation. Examples are one from the old session's end, or one from an early client such as ibus.
+  R1b does not fix this. R1 removes the storm that causes it.
 **R2: A display check before each restart (`ExecCondition=` running an X probe).**
 - Rejected. The new X server on the same `:0` is up within about 1 s, and a probe would succeed against it. That is
   exactly the L6CB4 case.
@@ -116,5 +124,9 @@ Left out of this change (DC 1).
    restarts (NRestarts +1).
 5. **X loss** under a session at least 60 s old, ×5.
 6. **Property check:** `show -p RestartPreventExitStatus` on every covered unit, including the escaped autostart names.
-7. **reset-failed:** a burst of 6 starts of a dummy `PartOf=graphical-session.target` unit, then a session start; the
-   unit starts.
+7. **reset-failed:**
+   - a dummy `PartOf=graphical-session.target` unit pushed over its start limit and left *inactive*, and another one
+     *failed*;
+   - after a session start, both start (DC 2).
+8. **Parsing:** with a failed and an unloaded `PartOf=graphical-session.target` unit present, the session still starts
+   (DC 2).

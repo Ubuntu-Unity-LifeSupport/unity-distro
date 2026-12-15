@@ -129,3 +129,7 @@ the same `:0` within about a second.
   have it.
 - **The second line.** At session start, run-systemd-session resets only units in state `failed`. bamf was
   *inactive* after its stop in L6CB5, so its start-limit counter carried into the next session.
+- **The existing reset loop in fact resets nothing** (DC round 2, checked on builder, systemd 259).
+  - `systemctl --user --no-legend --state=failed list-units` prints a `●` column in front of each failed unit.
+  - So the loop's `cut -f1 -d' '` yields `●`, the `show -p PartOf` call on it fails, and the unit is skipped.
+  - No failed graphical-session unit has ever been reset at session start.
