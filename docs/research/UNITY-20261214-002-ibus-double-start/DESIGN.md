@@ -45,7 +45,7 @@ One of the two exits, and which one survives depends on timing. If the activated
     (DC finding 3).
 - **Not the only launcher after I1.** unity-control-center's Region panel has its own `maybe_start_ibus()` with
   `AUTO_START` (panels/region/gnome-region-panel-input.c:554-567), which runs when the panel is opened. It does not
-  run at login. Decision: a follow-up task, not part of this change.
+  run at login. Decision: a follow-up task, not part of this change (UNITY-20261215-005).
 
 **I2: im-config skips Unity (`DESKTOP_SETUP_IBUS="GNOME:Unity"`).**
 - Rejected. The activated `--panel disable` daemon would become the only one, so Unity would have no candidate
