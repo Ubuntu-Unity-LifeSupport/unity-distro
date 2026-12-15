@@ -135,6 +135,16 @@ DC finding 4 assumed it would not. I1 removes that.
     is involved, and +unity18 with the same stale value was not measured.
 - **Regression?** None found. The ibus source in a non-ibus mode is broken on both versions; that is
   UNITY-20261215-007's territory.
+- **Not a matched pair.** The two stale rows above are not a matched pair: +unity19 was not run with a stale
+  `GTK_IM_MODULE=ibus`. The code covers it:
+  - `maybe_start_ibus()` is called only when `is_ibus_active` (gsd-keyboard-manager.c:1333);
+  - `is_ibus_active` is true only for `GTK_IM_MODULE=ibus` (line 2423);
+  - so with a stale `ibus` value, +unity19 reaches `maybe_start_ibus()`, but starts nothing, since the watch is gone.
+- **Residual (DC round 2).** On +unity18 with a stale `ibus` value, an activated panel-less daemon that happened to
+  survive (as once in dbus.service in the restart cycles) could make a kept ibus source type, without a candidate
+  window. +unity19 deliberately does not: in im-config mode none or fcitx5 nothing starts ibus. A user who wants ibus
+  sets im-config mode ibus.
+- **The missing indicator** under a stale `fcitx` value is evidence for UNITY-20261215-007, not for this change.
 
 **Engine fetches on reconnect (DC condition 4).**
 - Method: i1/fetch.bt and i1/fetchcount.sh, with the build's dbgsym installed, put uprobes on the plugin's static
