@@ -50,7 +50,7 @@ One of the two exits, and which one survives depends on timing. If the activated
 **I2: im-config skips Unity (`DESKTOP_SETUP_IBUS="GNOME:Unity"`).**
 - Rejected. The activated `--panel disable` daemon would become the only one, so Unity would have no candidate
   window.
-- It is also a conffile in a package that is not ours, and im-config 1.x drops that variable.
+- It is also a conffile in a package that is not ours.
 
 **I3: a user unit for ibus tied to graphical-session.target, with both launchers turned off.**
 - This is the direction ibus main takes (5e82535b09b3).
