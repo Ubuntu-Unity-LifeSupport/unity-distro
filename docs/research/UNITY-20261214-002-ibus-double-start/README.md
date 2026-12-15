@@ -108,6 +108,34 @@ DC finding 4 assumed it would not. I1 removes that.
 - **Status.** Kept as an open residual (indicator-keyboard blocking on stop), not attributed to I1. Registered as
   UNITY-20261215-006.
 
+**Kept ibus source in modes none and fcitx5 (C's check for DC condition 5; i1/srcmode.sh; logs/28-31, shots/srcmode-*).**
+- **Scenario.** A user switched im-config away from ibus but kept `m17n:ru:translit` next to xkb us in the Unity input
+  sources.
+- **Method.** Each run starts a fresh session. It then:
+  - selects the ibus source as the indicator does;
+  - presses Super+Space twice;
+  - types "privet" into a GTK entry (zenity) and into an xterm;
+  - takes a screenshot of the panel.
+
+| run | u-s-d | session env | ibus started | ibus engine | typed (GTK / xterm) | indicator | Super+Space |
+|---|---|---|---|---|---|---|---|
+| u18cb-none, after a cold boot in mode none (logs/30) | +unity18 | none | no | none | privet / privet | "M1" | stays on xkb |
+| u19cb-none, the same procedure (logs/31) | +unity19 | none | no | none | privet / privet | "M1" | stays on xkb |
+| u18cb-fcitx5 (logs/30) | +unity18 | fcitx | fcitx5 only | none | privet / privet | fcitx keyboard icon | stays on xkb |
+| u19cb-fcitx5 (logs/31) | +unity19 | fcitx | fcitx5 only | none | privet / privet | fcitx keyboard icon | stays on xkb |
+| u18-none/-fcitx5, stale `GTK_IM_MODULE=ibus` from earlier ibus sessions (logs/28) | +unity18 | ibus (stale) | dbus-daemon activates `--replace --panel disable` twice, and both exit ("Unable to connect to ibus") | none | privet / privet | "M1" | toggles 0/1, without effect |
+| u19-none/-fcitx5, stale `GTK_IM_MODULE=fcitx` after a boot in mode fcitx5 (logs/29) | +unity19 | fcitx (stale) | no | none | privet / privet | absent in none (indicator-keyboard looks for fcitx), fcitx icon in fcitx5 | stays on xkb |
+
+**Result.**
+- **Same starting state.** The two versions behave the same: the ibus source does not work and never did in these
+  modes, and the user sees the same indicator.
+- **Stale environment.** Differences arise only from the user manager's stale environment (UNITY-20261215-007).
+  - With stale `ibus`, +unity18's activated panel-less daemons exit again without making the source work.
+  - With stale `fcitx`, the indicator is absent in mode none on +unity19. The cause is the environment, not I1: no ibus
+    is involved, and +unity18 with the same stale value was not measured.
+- **Regression?** None found. The ibus source in a non-ibus mode is broken on both versions; that is
+  UNITY-20261215-007's territory.
+
 **Engine fetches on reconnect (DC condition 4).**
 - Method: i1/fetch.bt and i1/fetchcount.sh, with the build's dbgsym installed, put uprobes on the plugin's static
   `clear_ibus`, `fetch_ibus_engines` and `fetch_ibus_engines_result`. Two rounds of the restart test ran under it.

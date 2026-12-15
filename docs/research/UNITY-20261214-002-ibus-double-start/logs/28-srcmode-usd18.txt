@@ -1,0 +1,42 @@
+== srcmode u18-none 2026-12-15T19:51:24Z: mode none (~/.xinputrc: run_im none ); u-s-d 15.04.1+21.10.20220802-0ubuntu7+unity18
+   session env: GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus
+   exec: 559391 exec pid=13465 ppid=13464 pcomm=dbus-daemon uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --replace --panel disable --xim
+   exec: 559614 exec pid=13514 ppid=13513 pcomm=dbus-daemon uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --replace --panel disable --xim
+   ibus source selected (gsettings current=1, as the indicator does): ibus engine: 
+   typed in GTK entry: 'privet'; in xterm: 'privet'
+   Super+Space: current=uint32 0, ibus engine: 
+   Super+Space again: current=uint32 1, ibus engine: 
+   typed in GTK entry: 'privet'; in xterm: 'privet'
+   journal: гру 15 21:49:38 target2 indicator-keyboard-service[12014]: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+   journal: гру 15 21:49:38 target2 indicator-keyboard-service[12014]: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+   journal: гру 15 21:49:38 target2 indicator-keyboard-service[12014]: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+   journal: гру 15 21:49:40 target2 unity-settings-daemon[12157]: Unable to register client: GDBus.Error:org.gnome.SessionManager.NotInRunning: Unable to register client
+   journal: гру 15 21:50:23 target2 indicator-keyboard-service[12918]: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+   journal: гру 15 21:50:23 target2 indicator-keyboard-service[12918]: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+   journal: гру 15 21:50:23 target2 indicator-keyboard-service[12918]: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+   journal: гру 15 21:50:24 target2 indicator-keyboard-service[12918]: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+   journal: гру 15 21:50:24 target2 dbus-daemon[1306]: [session uid=1000 pid=1306 pidfd=5] Activating service name='org.freedesktop.IBus' requested by ':1.388' (uid=1000 pid=12930 comm="/usr/lib/unity-settings-daemon/unity-settings-daem" label="unconfined")
+   journal: гру 15 21:50:24 target2 indicator-keyboard-service[12918]: Unable to connect to ibus: Подключение прервано
+   journal: гру 15 21:50:24 target2 dbus-daemon[1306]: [session uid=1000 pid=1306 pidfd=5] Activating service name='org.freedesktop.IBus' requested by ':1.388' (uid=1000 pid=12930 comm="/usr/lib/unity-settings-daemon/unity-settings-daem" label="unconfined")
+   journal: гру 15 21:50:24 target2 indicator-keyboard-service[12918]: main.vala:252: error: Ошибка вызова StartServiceByName для org.freedesktop.IBus.Panel: Подключение прервано
+== srcmode u18-fcitx5 2026-12-15T19:53:50Z: mode fcitx5 (~/.xinputrc: run_im fcitx5 ); u-s-d 15.04.1+21.10.20220802-0ubuntu7+unity18
+   session env: GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus
+   exec: 671732 exec pid=15721 ppid=15289 pcomm=im-launch uid=1000 /usr/bin/fcitx5 argv: /usr/bin/fcitx5 -d
+   running 15723 in /user.slice/user-1000.slice/session-12.scope: /usr/bin/fcitx5 -d 
+   ibus source selected (gsettings current=1, as the indicator does): ibus engine: 
+   typed in GTK entry: 'privet'; in xterm: 'privet'
+   Super+Space: current=uint32 0, ibus engine: 
+   Super+Space again: current=uint32 1, ibus engine: 
+   typed in GTK entry: 'privet'; in xterm: 'privet'
+   journal: гру 15 21:52:14 target2 dbus-daemon[1306]: [session uid=1000 pid=1306 pidfd=5] Activating service name='org.freedesktop.IBus' requested by ':1.388' (uid=1000 pid=12930 comm="/usr/lib/unity-settings-daemon/unity-settings-daem" label="unconfined")
+   journal: гру 15 21:52:14 target2 unity-settings-daemon[12930]: Unable to connect to ibus: Ошибка при получении данных: Соединение разорвано другой стороной
+   journal: гру 15 21:52:14 target2 indicator-keyboard-service[12918]: Unable to connect to ibus: Подключение прервано
+   journal: гру 15 21:52:15 target2 indicator-keyboard-service[15217]: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+   journal: гру 15 21:52:15 target2 indicator-keyboard-service[15217]: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+   journal: гру 15 21:52:15 target2 indicator-keyboard-service[15217]: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+   journal: гру 15 21:52:16 target2 unity-settings-daemon[15371]: Unable to register client: GDBus.Error:org.gnome.SessionManager.NotInRunning: Unable to register client
+   journal: гру 15 21:52:16 target2 unity-panel-service[15380]: Could not activate service 'indicator-keyboard': GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.indicator.keyboard was not provided by any .service files
+   journal: гру 15 21:52:45 target2 indicator-keyboard-service[16105]: ibus_bus_call_sync: org.freedesktop.IBus.GetEnginesByNames: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Unknown method GetEnginesByNames or interface org.freedesktop.IBus.
+   journal: гру 15 21:52:45 target2 indicator-keyboard-service[16105]: ibus_bus_call_sync: org.freedesktop.IBus.GetEnginesByNames: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Unknown method GetEnginesByNames or interface org.freedesktop.IBus.
+   journal: гру 15 21:52:45 target2 indicator-keyboard-service[16105]: ibus_bus_call_sync: org.freedesktop.IBus.GetEnginesByNames: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Unknown method GetEnginesByNames or interface org.freedesktop.IBus.
+   journal: гру 15 21:52:46 target2 indicator-keyboard-service[16105]: ibus_bus_call_sync: org.freedesktop.IBus.GetEnginesByNames: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Unknown method GetEnginesByNames or interface org.freedesktop.IBus.
