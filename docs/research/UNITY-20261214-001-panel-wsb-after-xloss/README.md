@@ -26,7 +26,7 @@ cb-analyse.sh. Each run:
 - runs `systemctl restart lightdm` as soon as the boot session's compiz exists (X loss under a fresh session);
 - sends a measured Logout(1) of the next session once that session is 60 s old.
 
-| boot | result.sh | user jobs empty after Logout | unit restarts after the X loss (bamfdaemon / unity-panel-service) | stop-sigterm timeouts |
+| boot | result.sh | user jobs empty after Logout | auto-restarts in the boot, X loss and logout together (bamfdaemon / unity-panel-service); see the note below the table | stop-sigterm timeouts |
 |---|---|---|---|---|
 | L6CB1 | closed | 2.31 s | 4 / 2 | 0 |
 | L6CB2 | closed | 4.55 s | 4 / 0 | 0 |
@@ -38,6 +38,11 @@ cb-analyse.sh. Each run:
 | L6CB8 | closed | 1.64 s | 2 / 2 | **1: unity-panel-service, SIGKILL at its 15 s cap at the X loss** |
 | L6CB9 | closed | 2.47 s | 3 / 2 | 0 |
 | L6CB10 | closed | 1.90 s | 3 / 2 | 0 |
+
+**Note on the restart column (DC round 1).** The counts cover the whole boot. In L6CB2 all 4 bamf restarts came
+*after* the measured Logout. In L6CB4, 5 of the 7 panel restarts did: at 165.94 s the stop of graphical-session.target
+was refused as "destructive" (xdg-desktop-portal had a start job queued), and the units then died from X loss and were
+restarted. So the restart loops also happen at a normal logout, not only at the CB pattern's X loss.
 
 On +unity5 this was 7 closed, 2 slow (10.2 s and 29.1 s) and 1 held by the ibus leftover. Now it is 9 closed and 1
 slow. Two things are unchanged:
@@ -57,7 +62,8 @@ slow. Two things are unchanged:
   - unity-settings-daemon;
   - indicator-keyboard;
   - the 4 autostart units that carry unity-session's 50-unity-restart.conf (`Restart=on-failure`, `RestartSec=1s`).
-- **window-stack-bridge** (hud package) and the panel make synchronous D-Bus calls to `org.ayatana.bamf` while bamf is
+- **window-stack-bridge** (hud package) never exits with status 1 in these journals; it is a victim, not part of the
+  loop. It and the panel make synchronous D-Bus calls to `org.ayatana.bamf` while bamf is
   being restarted or activated. They get "NoReply" after 25 s.
   - In L6CB5 the next session's window-stack-bridge, started 86.8 s after boot, was still waiting for bamf at 137 s and
     at 162 s.
@@ -87,12 +93,16 @@ the same `:0` within about a second.
   - L6CB8 is the same.
 
 **bamfdaemon's restart storm uses up its start limit, and the next session starts without BAMF.** L6CB5:
-- bamfdaemon exited 1 at 81.65 s and was restarted 5 times in about 1 s, the last one at 82.74 s.
+- bamfdaemon exited 1 at 81.65 s and was restarted 5 times in about 1 s, the last one at 82.74 s. That last restart
+  *succeeded* ("Started" at 83.15 s) against the next X server, the same attach as the panel's.
 - The session's stop stopped it at 84.0 s.
 - When the next session's graphical-session.target came up (86.63 s), systemd refused the start:
   `bamfdaemon.service: Start request repeated too quickly … start-limit-hit` (86.77 s, and again at 86.93 s for
   window-stack-bridge's D-Bus activation request).
-- From then on, every D-Bus activation of `org.ayatana.bamf` in that session timed out after 25 s instead of failing:
+- The start limit itself clears at about 91.8 s. But window-stack-bridge's activation request from 86.93 s is left
+  pending in dbus-daemon: systemd does not report a job that failed on the start limit (dbus#458, systemd#28877), and
+  the session bus `service_start_timeout` is 120 s. So every later D-Bus activation of `org.ayatana.bamf` in that
+  session timed out at the callers' 25 s instead of failing:
   - unity-panel-service: "Unable to get org.ayatana.bamf matcher … timeout" at 115.4 s;
   - compiz/Unity: the same at 119.1 s;
   - window-stack-bridge: NoReply at 137.0 s and 162.0 s.
@@ -117,3 +127,5 @@ the same `:0` within about a second.
   stall in its stop (unity-panel-service).
 - UNITY-20261212-020 fixed exactly this for unity7 with `RestartPreventExitStatus=1`. The other session units still
   have it.
+- **The second line.** At session start, run-systemd-session resets only units in state `failed`. bamf was
+  *inactive* after its stop in L6CB5, so its start-limit counter carried into the next session.

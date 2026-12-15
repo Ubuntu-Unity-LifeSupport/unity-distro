@@ -1,4 +1,6 @@
-# UNITY-20261214-001: design options (draft for the DC)
+# UNITY-20261214-001: design options
+
+Revised after DC round 1 (dc-round1.md: REVISE). The changes are marked "(DC 1)".
 
 ## The problem
 
@@ -18,8 +20,8 @@ The units and where they come from:
 | unity-panel-service.service | unity-services (ours, unity); drop-in from unity-session (ours) | on-failure | 15 s (drop-in) |
 | unity-panel-service-lockscreen.service | unity-services (ours) | on-failure | default 90 s |
 | unity-settings-daemon.service | unity-settings-daemon (ours) | on-failure | default |
-| indicator-keyboard.service | indicator-keyboard (no) | on-failure | default |
-| window-stack-bridge.service | hud (no) | on-failure | default |
+| indicator-keyboard.service | indicator-keyboard (ours, packages/indicator-keyboard +unity3) (DC 1) | on-failure | default |
+| window-stack-bridge.service | hud (no); never exits 1 in the journals, only waits for bamf (DC 1) | on-failure | default |
 | hud.service | hud (no) | none (Type=dbus) | default |
 | 4 xdg-autostart units | drop-in 50-unity-restart.conf from unity-session (ours) | on-failure, 1 s | default |
 
@@ -44,22 +46,31 @@ The units and where they come from:
 
 ## Options
 
-**R1: `RestartPreventExitStatus=1` for the session's X clients, in drop-ins shipped by unity-session (recommended).**
-- This is what UNITY-20261212-020 did for unity7: status 1, which is how GDK/Qt end when the display goes, no longer
-  restarts. A crash by signal (SEGV, ABRT) still restarts.
-- The drop-ins go next to the existing unity-session ones (unity-panel-service.service.d, 50-unity-restart.conf) for
-  bamfdaemon, unity-panel-service, unity-settings-daemon, indicator-keyboard and window-stack-bridge, plus a
-  `RestartPreventExitStatus=1` line in 50-unity-restart.conf. They change other packages' units only inside a Unity
-  session, since they ship with unity-session.
-- Expected effect:
-  - no restart storm, so no start limit for bamf;
-  - the next session's graphical-session.target starts the units fresh;
-  - D-Bus activation of bamf works.
-- **Risk to measure:** a unit that exits 1 for some other, transient reason inside a live session is no longer
-  restarted. That needs a per-unit audit: what does status 1 mean for each program?
-- **Is our package the right layer?** The units belong to other packages and are session-agnostic. The behaviour is
-  specific to how the Unity session ends, and unity-session already carries the unity7 and panel drop-ins.
+**R1: `RestartPreventExitStatus=1` for the session's X clients, in drop-ins shipped by unity-session (chosen).**
+- This is what UNITY-20261212-020 did for unity7. Status 1, which is how these programs end when their display goes,
+  no longer restarts. A crash by signal (SEGV, ABRT) still restarts.
+- **Covered units** (DC 1; window-stack-bridge dropped, because it does not exit 1 and could not be audited):
+  - bamfdaemon, unity-panel-service, unity-settings-daemon, indicator-keyboard: new files
+    `50-unity-session-restart.conf` in their `.service.d` directories;
+  - the autostart units: one more line in the existing 50-unity-restart.conf.
+- **Per-unit status-1 audit** (DC 1, sources):
+  - bamfdaemon, unity-panel-service, unity-settings-daemon and indicator-keyboard exit 1 only on an X or `gtk_init`
+    failure, or on an option error. Losing the bus name exits 0 or SIGTERM.
+  - The panel's `ExecStartPre` check exits 1, but that is not the main process status.
+  - **Accepted risk:** an autostart program that exits 1 for another reason, such as a Python traceback in onboard, is
+    no longer restarted.
+- **Scope (DC 1, corrected).** Drop-ins in `/usr/lib/systemd/user/<unit>.d/` apply to every session the user manager
+  runs, not only Unity sessions. With unity-session installed, a crash-free exit 1 of these programs is not restarted in
+  any session. Since these programs exit 1 only when their display or initialisation fails, the effect outside Unity is
+  the same: no restarts against a dead display. The changelog will say so.
+- **Layer.** unity-session: one package, one publication, as with the unity7 and panel drop-ins it already ships.
 
+**R1b, the second line (DC 1, in place of R5): run-systemd-session resets every `PartOf=graphical-session.target`
+unit at session start, whatever its state.**
+- `systemctl --user reset-failed` also resets a unit's start-limit counter.
+- Today the loop covers only units in state `failed`. bamf was *inactive* after its stop in L6CB5, so its counter
+  carried into the next session.
+- This is our own script, and it also covers units we cannot list.
 **R2: A display check before each restart (`ExecCondition=` running an X probe).**
 - Rejected. The new X server on the same `:0` is up within about 1 s, and a probe would succeed against it. That is
   exactly the L6CB4 case.
@@ -72,7 +83,7 @@ activation timeout.**
 **R4: Reset the start limit (`StartLimitIntervalSec=0`) for bamfdaemon.**
 - It hides one symptom. The storm still attaches restarts to the next X server.
 
-**R5: `CollectMode=inactive-or-failed` on bamfdaemon and the other session units (GNOME's pattern).**
+**R5: `CollectMode=inactive-or-failed` on bamfdaemon and the other session units (GNOME's pattern).** Replaced by R1b (DC 1).
 - A unit that failed in the old session is unloaded, so its start-limit counter does not block the next session's
   activation.
 - It does not stop the storm. Restarts can still attach to the next X server (the L6CB4 panel case).
@@ -83,18 +94,27 @@ activation timeout.**
   as soon as X or the session manager is lost. Pending restarts are then cancelled.
 - This is the structural fix and covers units we cannot list in advance.
 - It changes session-end handling in our own package, and it has to win the race against `RestartSec`, which is only
-  0.1-1 s. Larger than R1. To be weighed by the DC.
+  0.1-1 s. Larger than R1. **Deferred to a separate task (DC 1)**, together with the refused stop of
+  graphical-session.target at logout seen in L6CB4.
 
 ## Lockscreen panel
 
-The unit has no stop cap, and the same `Restart=on-failure`. Not observed on this stack, where locking goes through
-light-locker. Proposal: the same two drop-in lines (`TimeoutStopSec=15s`, `RestartPreventExitStatus=1`). It sits next to
-A's lockscreen work, so C decides before anything is changed there.
+Left out of this change (DC 1).
+- The unit is `PartOf=unity-screen-locked.target`, was not observed on this stack, and lies inside C's boundary.
+- A written proposal went to C: `TimeoutStopSec=15s` and `RestartPreventExitStatus=1` as a drop-in.
 
-## Tests a fix must pass
+## Tests a fix must pass (DC 1)
 
-1. CB pattern, 10 cold boots, against today's L6CB (logs/cb): 0 restarts after the X loss for the covered units, 0
-   start-limit hits, bamf up in every next session, and no stop above 5 s at logout.
-2. A SEGV of each covered daemon in a live session still restarts it.
-3. Normal logouts stay clean, and so does an X loss from a session that has been running for a while.
-4. Per-unit status-1 audit, with sources.
+1. **CB pattern ×10**, with restarts counted separately for the X-loss window and the logout window:
+   - 0 auto-restarts of the covered units;
+   - 0 start-limit-hit;
+   - `org.ayatana.bamf` owned (NameHasOwner) within 10 s of the next session's graphical-session.target;
+   - no stop-sigterm timeout, and no unit stop above 5 s.
+2. **Normal logout ×10:** 0 auto-restarts during the logout (the L6CB4 case).
+3. **Quick re-login ×5** (LP #1749224): bamf up every time.
+4. **SEGV** of bamfdaemon, unity-panel-service, unity-settings-daemon, indicator-keyboard and one autostart unit: each
+   restarts (NRestarts +1).
+5. **X loss** under a session at least 60 s old, ×5.
+6. **Property check:** `show -p RestartPreventExitStatus` on every covered unit, including the escaped autostart names.
+7. **reset-failed:** a burst of 6 starts of a dummy `PartOf=graphical-session.target` unit, then a session start; the
+   unit starts.
