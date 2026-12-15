@@ -1,0 +1,32 @@
+UNITY-20261212-022: live check of the published unity 7.7.1+26.04.20260306-0ubuntu3+unity21, target2, 2026-12-15
+17:40-17:47Z (gate/live-check.sh, live-01-install.txt, live-02-session.txt).
+
+**Publication:**
+- published 2026-12-15T17:38:38Z, snapshot unity-resolute-20261212-022, made on unity-resolute-20261201-010;
+- record /home/claude/coordinator/publish-records/UNITY-20261212-022.json;
+- the live Packages entry for unity +unity21 has SHA256 1716b5c5925b752eb7e9e8aad523764b361ebd7d1127f9e5cf315991e60233e8,
+  which is the gate deb.
+
+**Install (live-01).**
+- **Target.** target-desktop-2 from Clean-2. The restore was confirmed in the guest: no ~/.dirty, and NTP was
+  synchronized.
+- **Installed from the live archive.** The archive was added, then the Unity stack was installed from it (setup.sh).
+  - apt installed unity at the candidate +unity21.
+  - libunity-core-6.0-9, unity-services, unity-schemas and unity-uwidgets are at +unity21, and unity-session at
+    49.4+unity6.
+  - dpkg -V is clean (rc 0) for all five.
+- **Downloaded deb.** The unity deb in apt's cache has sha256 1716b5c5…, the same as the gate deb.
+
+**Session (live-02).** After a cold start, with compiz 60 s old:
+- seven applications were launched from the dash, as a user does;
+- an ordinary kill -SEGV of compiz followed.
+
+Results:
+- unity7 restarted once.
+- All 7 applications are still running (Writer, Firefox, xterm, mate-calc, nemo, Rhythmbox, VLC).
+- 0 application processes were in unity7.service.
+- Every non-snap application ran in its own app-gnome scope, and Firefox in its snap scope.
+- The only processes missing afterwards are 5 short-lived helpers, which were gone before their unit could be read, as
+  in every earlier run.
+
+Result: PASS.

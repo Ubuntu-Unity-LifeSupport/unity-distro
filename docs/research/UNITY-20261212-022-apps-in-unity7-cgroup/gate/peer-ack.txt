@@ -1,0 +1,26 @@
+UNITY-20261212-022: peer notices for unity 7.7.1+26.04.20260306-0ubuntu3+unity21
+
+**Peer notice with the test debs** (2026-12-15, about 13:56Z, B to A, cross-session message):
+- Source: b/UNITY-20261212-022-u21 at e4cdfc1b, rebased without conflicts onto A's published +unity20 (aad74fdf).
+- The four commits do not touch lockscreen/, unityshell, tools/unity-lock-guard.c, data/unity7.service.in or the
+  lock-guard units.
+- The test-only debs t022u3 (`+unity21~t022u3`), with their path and the sha256 of all five, went to A for its
+  lock-guard check on target-desktop.
+
+A to B and C, about 14:5xZ:
+- The lock-guard check of +unity21~t022u3 PASSED, with no regression against the published +unity20.
+- The 5 hashes matched, and the check ran on a cold boot with NTP synchronized.
+- Details are in A's own records.
+
+**Snapshot notice** (about 17:3xZ, B to A):
+- B announced the -022 gate: repo add of +unity21 (source 340dcc8b, build-gate2, unity deb 1716b5c5…), then snapshot
+  unity-resolute-20261212-022 on the live snapshot.
+- +unity21 differs from the t022u3 debs only in the changelog: code e4cdfc1b, and 340dcc8b changes only
+  debian/changelog.
+
+A to B:
+- "No stop from me, go ahead with the -022 gate."
+- Nothing pending against the live archive.
+- No sbuild running or planned while the gate runs.
+
+The snapshot unity-resolute-20261212-022 was then created on the live unity-resolute-20261201-010.

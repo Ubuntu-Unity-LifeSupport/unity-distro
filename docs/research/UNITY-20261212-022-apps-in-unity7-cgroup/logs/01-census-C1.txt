@@ -1,0 +1,53 @@
+NTPSynchronized=yes
+== census C1 2026-12-14T13:08:37Z boot 2026-12-14 15:05:34: compiz 2776 age 64 s, unity7 Restart=on-failure NRestarts=0 KillMode=control-group
+-- launches (path pid comm cgroup)
+launcher 4222 oosplash user@1000.service/app.slice/unity7.service
+launcher 4241 bwrap user@1000.service/app.slice/bamfdaemon.service
+launcher 4242 bwrap user@1000.service/app.slice/bamfdaemon.service
+launcher 4244 glycin-image-rs user@1000.service/app.slice/bamfdaemon.service
+launcher 4264 glycin-image-rs user@1000.service/app.slice/unity7.service
+launcher 4286 soffice.bin user@1000.service/app.slice/unity7.service
+launcher 4296 ld-linux-x86-64 user@1000.service/app.slice/unity7.service
+launcher 4304 glycin-image-rs user@1000.service/app.slice/unity7.service
+launcher 4319 bwrap user@1000.service/app.slice/bamfdaemon.service
+launcher 4321 bwrap user@1000.service/app.slice/bamfdaemon.service
+launcher 4322 glycin-image-rs user@1000.service/app.slice/bamfdaemon.service
+launcher 4333 glycin-svg user@1000.service/app.slice/unity7.service
+dash 4616 unity-scope-hom user@1000.service/session.slice/dbus.service
+dash 4662 unity-scope-loa user@1000.service/session.slice/dbus.service
+dash 4665 unity-files-dae user@1000.service/session.slice/dbus.service
+dash 4767 xterm user@1000.service/app.slice/unity7.service
+altf2 4978 xterm user@1000.service/session.slice/dbus.service
+ctrl-alt-t 5071 gnome-terminal- user@1000.service/app.slice/app-org.gnome.Terminal.slice/gnome-terminal-server.service
+ctrl-alt-t 5081 ld-linux-x86-64 user@1000.service/app.slice/app-org.gnome.Terminal.slice/gnome-terminal-server.service
+ctrl-alt-t 5090 bwrap user@1000.service/app.slice/app-org.gnome.Terminal.slice/gnome-terminal-server.service
+ctrl-alt-t 5091 bwrap user@1000.service/app.slice/app-org.gnome.Terminal.slice/gnome-terminal-server.service
+ctrl-alt-t 5092 glycin-image-rs user@1000.service/app.slice/app-org.gnome.Terminal.slice/gnome-terminal-server.service
+-- per cgroup:       5 user@1000.service/app.slice/app-org.gnome.Terminal.slice/gnome-terminal-server.service;      6 user@1000.service/app.slice/bamfdaemon.service;      7 user@1000.service/app.slice/unity7.service;      4 user@1000.service/session.slice/dbus.service;
+-- kill -SEGV compiz 2776 at 13:09:33Z
+   unity7 ActiveState=active NRestarts=1; compiz now 5274
+   launcher 4222 oosplash user@1000.service/app.slice/unity7.service: gone
+   launcher 4241 bwrap user@1000.service/app.slice/bamfdaemon.service: gone
+   launcher 4242 bwrap user@1000.service/app.slice/bamfdaemon.service: gone
+   launcher 4244 glycin-image-rs user@1000.service/app.slice/bamfdaemon.service: gone
+   launcher 4264 glycin-image-rs user@1000.service/app.slice/unity7.service: gone
+   launcher 4286 soffice.bin user@1000.service/app.slice/unity7.service: gone
+   launcher 4296 ld-linux-x86-64 user@1000.service/app.slice/unity7.service: gone
+   launcher 4304 glycin-image-rs user@1000.service/app.slice/unity7.service: gone
+   launcher 4319 bwrap user@1000.service/app.slice/bamfdaemon.service: alive
+   launcher 4321 bwrap user@1000.service/app.slice/bamfdaemon.service: alive
+   launcher 4322 glycin-image-rs user@1000.service/app.slice/bamfdaemon.service: alive
+   launcher 4333 glycin-svg user@1000.service/app.slice/unity7.service: gone
+   dash 4616 unity-scope-hom user@1000.service/session.slice/dbus.service: alive
+   dash 4662 unity-scope-loa user@1000.service/session.slice/dbus.service: alive
+   dash 4665 unity-files-dae user@1000.service/session.slice/dbus.service: alive
+   dash 4767 xterm user@1000.service/app.slice/unity7.service: gone
+   altf2 4978 xterm user@1000.service/session.slice/dbus.service: alive
+   ctrl-alt-t 5071 gnome-terminal- user@1000.service/app.slice/app-org.gnome.Terminal.slice/gnome-terminal-server.service: alive
+   ctrl-alt-t 5081 ld-linux-x86-64 user@1000.service/app.slice/app-org.gnome.Terminal.slice/gnome-terminal-server.service: alive
+   ctrl-alt-t 5090 bwrap user@1000.service/app.slice/app-org.gnome.Terminal.slice/gnome-terminal-server.service: gone
+   ctrl-alt-t 5091 bwrap user@1000.service/app.slice/app-org.gnome.Terminal.slice/gnome-terminal-server.service: gone
+   ctrl-alt-t 5092 glycin-image-rs user@1000.service/app.slice/app-org.gnome.Terminal.slice/gnome-terminal-server.service: gone
+-- survivors by path:       1 altf2;      2 ctrl-alt-t;      3 dash;      3 launcher; of 22 processes
+   journal: гру 14 15:09:38 target2 systemd[1194]: unity7.service: Main process exited, code=dumped, status=11/SEGV
+   journal: гру 14 15:09:38 target2 systemd[1194]: unity7.service: Scheduled restart job, restart counter is at 1.

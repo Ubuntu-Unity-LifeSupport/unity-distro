@@ -1,0 +1,45 @@
+UNITY-20261212-022: target test of unity 7.7.1+26.04.20260306-0ubuntu3+unity21 (source 340dcc8b), target2,
+2026-12-15. Details: README.md, sections "Rebase and gated build +unity21" and "The G3 launch failure is
+pre-existing", and logs/16-24 of this card.
+
+**Target.** target-desktop-2 from Clean-2. Each restore was confirmed in the guest: no ~/.dirty, NTP synchronized.
+Installed on it:
+- the live stack: unity +unity20, unity-session +unity6, cinnamon-session +unity12, lightdm +unity2, libgtk-nocsd0
+  +unity7;
+- ibus 1.5.34~rc2-1ubuntu0.1;
+- then the gate debs with dpkg -i.
+Cold boots between the runs.
+
+**Gate build build-gate (e4cdfc1b).** Its debs differ from build-gate2's only in changelog.Debian.gz and in PNG
+tIME/tEXt chunks (logs/23, confirmed by the Verifier).
+- **Survival** (logs/17, G1, G2, G4): 21/21 applications survive an ordinary kill -SEGV of compiz. 0 application
+  processes are in unity7.service, and Firefox stays in its snap scope.
+  - G3 is not counted: the dash launched nothing for the first two names, as in the pre-existing UNITY-20261215-004,
+    reproduced on +unity20.
+- **Logout** with four app-gnome scopes: PartOf and 5 s from unity-session +unity6. The scopes stop 0.26 s after
+  "Stopping", and nothing is left (logs/18).
+- **apt/dpkg with the Breaks:**
+  - (a) apt upgrades unity-session to +unity6;
+  - (b) dpkg -i is refused with +unity5;
+  - (c) unity installs without unity-session (logs/19).
+- **DashView fallback:** a text file opens in Writer and a folder in nemo, each in an app-gnome scope. A file with no
+  handler opens nothing, with a warning (logs/20).
+- **Launch timing** (logs/22): first launches right after login fail the same way on +unity20 and +unity21. That is
+  UNITY-20261215-004, not U1.
+
+**Gate build build-gate2 (340dcc8b), the debs gated here,** installed with dpkg -i (logs/24):
+  1716b5c5925b752eb7e9e8aad523764b361ebd7d1127f9e5cf315991e60233e8  unity_7.7.1+26.04.20260306-0ubuntu3+unity21_amd64.deb
+  77da653aef245a20ce8fc32e0f24b6e85b382b24eba7bab102ef657d4714304b  libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity21_amd64.deb
+  d2f0f0790f52d0bb44291b16e2878739f597a69db3dcf3500731d40535ffabb3  unity-services_7.7.1+26.04.20260306-0ubuntu3+unity21_amd64.deb
+  be848bdae5a8a9a04867d075bb0e4696e7b406e6ef5052d71c5333ec14786af1  unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity21_all.deb
+  e0723426cd8d8c41e8c0fe00e45209db605c7619858916081a728cdeb28325cc  unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity21_all.deb
+- **Survival G5** (logs/17-gate-survive-G5): 7/7 applications survive the compiz SEGV, and 0 are in unity7.service.
+
+**Earlier evidence:**
+- **Test builds:**
+  - t022u2 (+unity19 base): 70/70 over 10 cold boots, and snap placement held in 10 of 10 launches (logs/08-09);
+  - t022u3: A's lock-guard check PASS.
+- **Before the fix**, on the live stack: every application process launched through Unity was killed by a compiz SEGV,
+  15 of 15 (logs/01-02).
+
+Result: PASS.

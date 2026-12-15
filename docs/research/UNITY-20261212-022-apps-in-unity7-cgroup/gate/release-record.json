@@ -1,0 +1,33 @@
+{
+ "task_id": "UNITY-20261212-022",
+ "package": "unity",
+ "target_series": "resolute",
+ "candidate_version": "7.7.1+26.04.20260306-0ubuntu3+unity21",
+ "source_commit": "340dcc8bd21f0251495e3a646ba548a4e0969503",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/b/UNITY-20261212-022-u21",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261212-022-apps-in-unity7-cgroup/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "diff aad74fdf..340dcc8b (AppLaunchContext and launch sites, d/control Breaks/Recommends, changelog), build-gate and build-gate2 with manifests and a file-level deb comparison, card logs 01-24 including the launch-failure investigation (UNITY-20261215-004), DC records, evidence JSON (verifier.md rounds 1-2), REVIEWED",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261212-022-apps-in-unity7-cgroup/gate/target-test.txt",
+  "debs": {
+   "unity_7.7.1+26.04.20260306-0ubuntu3+unity21_amd64.deb": "1716b5c5925b752eb7e9e8aad523764b361ebd7d1127f9e5cf315991e60233e8",
+   "libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity21_amd64.deb": "77da653aef245a20ce8fc32e0f24b6e85b382b24eba7bab102ef657d4714304b",
+   "unity-services_7.7.1+26.04.20260306-0ubuntu3+unity21_amd64.deb": "d2f0f0790f52d0bb44291b16e2878739f597a69db3dcf3500731d40535ffabb3",
+   "unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity21_all.deb": "be848bdae5a8a9a04867d075bb0e4696e7b406e6ef5052d71c5333ec14786af1",
+   "unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity21_all.deb": "e0723426cd8d8c41e8c0fe00e45209db605c7619858916081a728cdeb28325cc"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261212-022-apps-in-unity7-cgroup/README.md",
+  "verification_record": "docs/research/UNITY-20261212-022-apps-in-unity7-cgroup/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}

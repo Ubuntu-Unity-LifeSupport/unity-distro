@@ -1,0 +1,38 @@
+== census2 C3 2026-12-14T13:15:01Z boot 2026-12-14 15:12:43: compiz 2724 age 63 s, unity7 NRestarts=0
+dash-calc 4189 unity-scope-hom user@1000.service/session.slice/dbus.service
+dash-calc 4201 unity-files-dae user@1000.service/session.slice/dbus.service
+dash-calc 4203 unity-scope-loa user@1000.service/session.slice/dbus.service
+dash-calc 4319 mate-calc user@1000.service/app.slice/unity7.service
+dash-calc 4353 ld-linux-x86-64 user@1000.service/app.slice/unity7.service
+   dash-calc: active window 58720259 'Калькулятор' pid 4319 mate-calc user@1000.service/app.slice/unity7.service
+dash-xterm 4488 xterm user@1000.service/app.slice/unity7.service
+   dash-xterm: active window 60817440 'mike@target2: ~' pid 4488 xterm user@1000.service/app.slice/unity7.service
+gio-open-from-xterm 4584 oosplash user@1000.service/app.slice/unity7.service
+gio-open-from-xterm 4599 soffice.bin user@1000.service/app.slice/unity7.service
+gio-open-from-xterm 4616 ld-linux-x86-64 user@1000.service/app.slice/unity7.service
+gio-open-from-xterm 4636 xdg-desktop-por user@1000.service/session.slice/xdg-desktop-portal.service
+gio-open-from-xterm 4641 xdg-permission- user@1000.service/session.slice/xdg-permission-store.service
+gio-open-from-xterm 4646 xdg-document-po user@1000.service/session.slice/xdg-document-portal.service
+gio-open-from-xterm 4657 xdg-desktop-por user@1000.service/app.slice/xdg-desktop-portal-gtk.service
+   gio-open-from-xterm: active window 65011749 'Восстановление документа LibreOffice 26.2' pid 4599 soffice.bin user@1000.service/app.slice/unity7.service
+dash-files 4859 nemo user@1000.service/app.slice/unity7.service
+dash-files 4907 ld-linux-x86-64 user@1000.service/app.slice/unity7.service
+   dash-files: active window 69206056 'Домашняя папка' pid 4859 nemo user@1000.service/app.slice/unity7.service
+-- per cgroup:       8 user@1000.service/app.slice/unity7.service;      1 user@1000.service/app.slice/xdg-desktop-portal-gtk.service;      3 user@1000.service/session.slice/dbus.service;      1 user@1000.service/session.slice/xdg-desktop-portal.service;      1 user@1000.service/session.slice/xdg-document-portal.service;      1 user@1000.service/session.slice/xdg-permission-store.service;
+-- kill -SEGV compiz 2724 at 13:16:06Z
+   unity7 ActiveState=active NRestarts=1; compiz now 5293
+   dash-calc 4189 unity-scope-hom user@1000.service/session.slice/dbus.service: alive
+   dash-calc 4201 unity-files-dae user@1000.service/session.slice/dbus.service: alive
+   dash-calc 4203 unity-scope-loa user@1000.service/session.slice/dbus.service: alive
+   dash-calc 4319 mate-calc user@1000.service/app.slice/unity7.service: gone
+   dash-calc 4353 ld-linux-x86-64 user@1000.service/app.slice/unity7.service: gone
+   dash-xterm 4488 xterm user@1000.service/app.slice/unity7.service: gone
+   gio-open-from-xterm 4584 oosplash user@1000.service/app.slice/unity7.service: gone
+   gio-open-from-xterm 4599 soffice.bin user@1000.service/app.slice/unity7.service: gone
+   gio-open-from-xterm 4616 ld-linux-x86-64 user@1000.service/app.slice/unity7.service: gone
+   gio-open-from-xterm 4636 xdg-desktop-por user@1000.service/session.slice/xdg-desktop-portal.service: alive
+   gio-open-from-xterm 4641 xdg-permission- user@1000.service/session.slice/xdg-permission-store.service: alive
+   gio-open-from-xterm 4646 xdg-document-po user@1000.service/session.slice/xdg-document-portal.service: alive
+   gio-open-from-xterm 4657 xdg-desktop-por user@1000.service/app.slice/xdg-desktop-portal-gtk.service: alive
+   dash-files 4859 nemo user@1000.service/app.slice/unity7.service: gone
+   dash-files 4907 ld-linux-x86-64 user@1000.service/app.slice/unity7.service: gone
