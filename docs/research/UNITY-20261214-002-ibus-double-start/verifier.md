@@ -58,3 +58,14 @@ had no VM access.
 - +unity18 activated a panel-less ibus in both modes, because the user manager keeps `GTK_IM_MODULE=ibus`;
 - +unity19 does not.
 The change is disclosed in README and PATCHES, and it needs explicit acceptance.
+
+## Round 3: PASS (REVIEWED), source 09b428f, build build-usd2
+
+The changelog sentence (DC round 2 item 2) and the rebuild were checked.
+- **Changelog.** c01df29..09b428f changes only debian/changelog, and the trailer is UTC.
+- **build-usd2.** Its manifest matches the artifacts and the tree of 09b428f.
+- **Debs.** The Verifier unpacked both builds itself. They differ only in changelog.Debian.gz (with md5sums) and in the
+  tIME chunk of 7 PNGs.
+- **README code argument** (lines 1333 and 2423 at 09b428f): correct. Small note: the call also needs at least one input
+  source configured, which changes nothing.
+- **PATCHES and evidence** point to 09b428f and build-usd2.
