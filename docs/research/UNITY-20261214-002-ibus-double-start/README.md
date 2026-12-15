@@ -74,8 +74,8 @@ restarts. It is kept and marked invalid.
   is all (DC condition 2). IBusBus and its connected/disconnected handlers stay.
 - **c01df29:** changelog +unity19.
 
-**Build** (build-usd, chroot 20261210, no extra packages): PASS. `make check` passed 2/2, and `check-local` ran
-test-keyboard-ibus-utils, which passed (DC condition 3a).
+**Build** (build-usd, chroot 20261210, no extra packages): PASS. `make check` ran 7 test suites, all with 0 failures (the
+first, idle-monitor, has 2 tests), and `check-local` ran test-keyboard-ibus-utils, which passed (DC condition 3a).
 
 **Machine.** target2 from Clean-2, with the restore confirmed in the guest.
 - The live stack: unity +unity21, unity-session +unity6, ibus 1.5.34~rc2-1ubuntu0.1, im-config 0.62.
@@ -84,17 +84,17 @@ test-keyboard-ibus-utils, which passed (DC condition 3a).
 
 | check (DC condition) | +unity19 (I1) | +unity18 (published) | log |
 |---|---|---|---|
-| ibus-daemon starts, cold boots (3) | B1, B2: 1 start each, by im-launch; **0 D-Bus activations**. `--daemonize` in the session scope, with ibus-ui-gtk3 and ibus-x11 | before: 0/3 double on cold boots here, 6/9 in UNITY-20261212-020 | logs/11, 25 |
+| ibus-daemon starts, cold boots (3) | B1: 1 start, by im-launch. B2 (logs/25 reads the whole boot, including the 3 logout cycles of logs/24): 4 starts, all by im-launch, one per session. **0 D-Bus activations** in both; `--daemonize` in the session scope, with ibus-ui-gtk3 and ibus-x11. Cold boots alone do not separate the versions: before, 0/3 double here, 6/9 in UNITY-20261212-020 | before: 0/3 double on cold boots here | logs/11, 25 |
 | lightdm restart under a running session (3) | **12/12 cycles: 0 D-Bus activations, exactly one daemon**, `--daemonize` in the session scope, panel and ibus-x11 running | 6 double starts in 12 cycles; once the panel-less activated daemon survived in dbus.service | logs/12; before: logs/01-02, 07 |
 | source switching, xkb us and ibus m17n:ru:translit (4) | gsettings `current` (as the indicator sets it) and Super+Space switch the engine both ways. "privet" typed into an XIM xterm arrives as «привет» with the ibus source and as "privet" with xkb | - | logs/13 (13-…-noXIM is invalid: the xterm lacked XMODIFIERS) |
 | lock with the ibus source active (4) | the lock (loginctl lock-session, Super+L) is light-locker's lightdm greeter on VT8, where u-s-d's keyboard plugin is off. The password typed with real keys unlocks, and the session's engine is unchanged afterwards | - | logs/14 |
 | ibus-daemon killed, then `ibus-daemon -drx` (4) | nothing restarts it by itself. The new daemon is picked up through IBusBus "connected": u-s-d switches its engine both ways, typing works, and the journal shows 0 CRITICAL lines from u-s-d | (+unity18 would have re-activated a panel-less daemon) | logs/15 |
-| im-config modes none and fcitx (5) | **0 ibus-daemon starts** in either mode | **a panel-less `--replace` daemon activated by dbus-daemon in each mode** | logs/22, 23 |
+| im-config modes none and fcitx5 (5); fcitx5 5.1.19 installed from the archive for this, since im-config 0.62 has no mode for fcitx 4 | **0 ibus-daemon starts** in either mode; in fcitx5 mode im-launch starts `fcitx5 -d` | **a panel-less `--replace` daemon activated by dbus-daemon in each mode** (fcitx5 also started) | logs/22, 23 (22-…/23-…-fcitx-not-run are the first runs, in which `im-config -n fcitx` was refused and mode none ran twice) |
 | logout, Logout(1) then lightdm (6) | 3/3: the old session is gone after 21 s, its scope is empty, and one daemon is in the next session | 0/5 lingering earlier (logs/04) | logs/24 |
-| U5CB9 directly: `ibus-daemon --replace --panel disable --xim` against the session's `--daemonize` daemon, then logout (7) | 5 rounds: the `--daemonize` daemon is ended by `--replace` and does not linger. The old session is gone, and no ibus-daemon is left | 4 rounds: the same | logs/16, 20, 21; 18, 19 |
+| U5CB9 directly: `ibus-daemon --replace --panel disable --xim` against the session's `--daemonize` daemon, then logout (7) | 5 rounds: the `--daemonize` daemon is ended by `--replace` and never lingers. The started `--replace` daemon runs in the ssh session's scope (it is the test's own process) and is not part of the logged-out session. In 3 rounds the old session was gone 26 s after the logout; in 2 it was still closing then (logs/16: indicator-keyboard stop timeout, below; logs/20 round 1: lightdm, unity-session and run-systemd-session still in the scope) and was gone at the 100 s check (logs/20) | 4 rounds: the same, old session gone each time | logs/16, 20, 21; 18, 19 |
 
 **Mode-none finding.** The user manager keeps `GTK_IM_MODULE=ibus` from earlier sessions (it is in the session
-environment in modes none and fcitx). So u-s-d's `is_ibus_active` is true there, and +unity18 activates ibus anyway.
+environment in modes none and fcitx5). So u-s-d's `is_ibus_active` is true there, and +unity18 activates ibus anyway.
 DC finding 4 assumed it would not. I1 removes that.
 
 **One unexplained stop timeout.**
@@ -107,5 +107,19 @@ DC finding 4 assumed it would not. I1 removes that.
   +unity18. It needs a panel-less `--replace` daemon, which I1 removes from normal sessions.
 - **Status.** Kept as an open residual (indicator-keyboard blocking on stop), not attributed to I1. Registered as
   UNITY-20261215-006.
+
+**Engine fetches on reconnect (DC condition 4).**
+- Method: i1/fetch.bt and i1/fetchcount.sh, with the build's dbgsym installed, put uprobes on the plugin's static
+  `clear_ibus`, `fetch_ibus_engines` and `fetch_ibus_engines_result`. Two rounds of the restart test ran under it.
+- Result (logs/26): each round shows exactly 1 `clear_ibus`, 1 `fetch_ibus_engines` and 1 result.
+- So the handlers are not doubled across reconnects. logs/26-…-invalid-address is a first attempt in which bpftrace could
+  not resolve raw offsets.
+
+**lightdm warning.** From L4 of logs/12 on, `systemctl restart lightdm` printed "The unit file … of lightdm.service changed
+on disk". The cause was not found:
+- no system daemon-reload and no package change happened in the cycle window (dpkg.log);
+- lightdm.service is from 2026-09-29 and display-manager.service from setup, both before the boot;
+- after a reboot `NeedDaemonReload=no`.
+It did not affect the cycles: each one got a fresh session, checked by its own results.
 
 **Not covered.** The Region panel of unity-control-center still auto-starts ibus when opened (UNITY-20261215-005).
