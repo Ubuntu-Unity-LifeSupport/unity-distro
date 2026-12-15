@@ -1,0 +1,33 @@
+{
+ "task_id": "UNITY-20261201-010",
+ "package": "unity",
+ "target_series": "resolute",
+ "candidate_version": "7.7.1+26.04.20260306-0ubuntu3+unity20",
+ "source_commit": "aad74fdfee805fc3a486b0076c09df2ec16ea811",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/a/UNITY-20261201-010-u20",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261201-010-lockscreen/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "source diff 7731ca81..aad74fdf, binding of the tests and of the publication build to the tested build, crash and lock test matrix on target, everyday regression suite against +unity19, packaging, public wording (verifier.md), REVIEWED",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261201-010-lockscreen/gate/target-test.txt",
+  "debs": {
+   "unity_7.7.1+26.04.20260306-0ubuntu3+unity20_amd64.deb": "b78e0fe248c8d2b24a923abad1ec52f8e5b9834527e4c9d83a5bba6cf8f62177",
+   "libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity20_amd64.deb": "dbb5b7e81726085de5bbce7d9774a11fb040ce24db8b2eacd2f4bab2a3ffa2dd",
+   "unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity20_all.deb": "5387fc02f309420610f921387be4ccde48e25e139bf3e20a38dddd80715dec94",
+   "unity-services_7.7.1+26.04.20260306-0ubuntu3+unity20_amd64.deb": "1455966842c4d7ae8b524e6656c8ed110ad113e70b18f3dfc6da9c278f950c42",
+   "unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity20_all.deb": "d2f7341b8acfb3b3458db24d378c62333a9b39c58b11a3ec8b689b8f54013d2d"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261201-010-lockscreen/README.md",
+  "verification_record": "docs/research/UNITY-20261201-010-lockscreen/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}
