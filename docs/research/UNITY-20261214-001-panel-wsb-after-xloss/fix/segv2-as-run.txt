@@ -1,0 +1,15 @@
+UNITY-20261214-001: the exact commands behind logs/11-fix-segv.txt part 2, as they were run from builder. They were
+inline ssh commands, not a script file. fix/segv2.sh is a cleaned-up reconstruction of the same steps, without the
+state and Result columns these commands printed.
+
+Run 1 (2026-12-15 23:51:22Z), after waiting for a session at least 60 s old. Inner command (in mike's shell on target2):
+
+export XDG_RUNTIME_DIR=/run/user/1000; echo "== segv autostart 2 $(date -u +%FT%TZ) boot $(uptime -s); unity-session $(dpkg-query -W -f="\${Version}" unity-session)"; for s in "app-onboard\x2dautostart@autostart.service" "app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service"; do n0=$(systemctl --user show -p NRestarts --value "$s"); m0=$(systemctl --user show -p MainPID --value "$s"); procs=$(cat "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/$s/cgroup.procs" 2>/dev/null | tr "\n" " "); if [ "$m0" != 0 ]; then kill -SEGV "$m0"; sleep 8; echo "   $s: main pid $m0 SEGV -> NRestarts $n0 -> $(systemctl --user show -p NRestarts --value "$s"), $(systemctl --user show -p ActiveState --value "$s"), processes before: $procs now: $(cat "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/$s/cgroup.procs" 2>/dev/null | tr "\n" " ")"; else echo "   $s: MainPID 0 (processes: $procs)"; fi; n1=$(systemctl --user show -p NRestarts --value "$s"); systemctl --user kill -s SEGV --kill-whom=all "$s"; sleep 8; echo "   $s: SEGV to all processes -> NRestarts $n1 -> $(systemctl --user show -p NRestarts --value "$s"), $(systemctl --user show -p ActiveState --value "$s"), processes now $(cat "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/$s/cgroup.procs" 2>/dev/null | tr "\n" " ")"; done
+
+Run 2 (right after run 1). Inner command:
+
+export XDG_RUNTIME_DIR=/run/user/1000; P=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice; for s in "app-onboard\x2dautostart@autostart.service" "app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service"; do for sig in ABRT KILL; do n0=$(systemctl --user show -p NRestarts --value "$s"); systemctl --user kill -s $sig --kill-whom=all "$s"; sleep 8; echo "   $s: SIG$sig to all processes -> NRestarts $n0 -> $(systemctl --user show -p NRestarts --value "$s"), $(systemctl --user show -p ActiveState --value "$s"), Result $(systemctl --user show -p Result --value "$s"), processes now $(cat "$P/$s/cgroup.procs" 2>/dev/null | tr "\n" " ")"; [ "$(systemctl --user show -p NRestarts --value "$s")" != "$n0" ] && break; done; done; journalctl --user -b --no-pager -o short-monotonic | grep -E "(onboard|a11y).*(Main process exited|Scheduled restart|Started)" | tail -6 | cut -c1-170
+
+The journal excerpt logs/11b-autostart-crash-journal.txt was taken afterwards with:
+
+journalctl --user -b --no-pager -o short-monotonic | grep -E "app-onboard.*(Main process exited|Scheduled restart|Starting|Started|Failed)|app-a11y.*(Main process exited|Scheduled restart|Starting|Started|Failed)"

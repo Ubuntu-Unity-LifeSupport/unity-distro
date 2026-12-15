@@ -1,5 +1,6 @@
 #!/bin/bash
-# segv2.sh - UNITY-20261214-001, second part of DC test 4 / C's check, on target2 (as mike over ssh) in a normal session
+# segv2.sh - RECONSTRUCTION (the commands actually run are in fix/segv2-as-run.txt; they also printed ActiveState and
+# Result, which this version leaves out). UNITY-20261214-001, second part of DC test 4 / C's check, on target2 (as mike over ssh) in a normal session
 # at least 60 s old: the Python autostart units onboard and a11y-profile-manager-indicator. As run for logs/11 (second
 # part), in three steps:
 #   1. kill -SEGV of the main process, then 8 s later NRestarts, state and the unit's processes;

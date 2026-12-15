@@ -53,3 +53,15 @@ had no VM access.
   restart counter 1 at 319.86 s.
 - **Script** fix/segv2.sh committed.
 - **README** gives the 5 X-loss bamf range as 1.7-2.2 s.
+
+## Round 3: INCOMPLETE (REVIEWED)
+
+**Open items:**
+- README credited onboard's SEGV exit to the kill-whom=all step. It came from the main-PID SEGV (step 1).
+- A formatting glitch.
+- fix/segv2.sh is not what ran: the logged lines carry the state and Result columns.
+
+**Owner's actions:**
+- The exact commands as run are saved in fix/segv2-as-run.txt, and segv2.sh is labelled a reconstruction.
+- README now says the onboard exit came from step 1, followed by the cgroup ending and the restart.
+- The a11y and ABRT bullets are separated.

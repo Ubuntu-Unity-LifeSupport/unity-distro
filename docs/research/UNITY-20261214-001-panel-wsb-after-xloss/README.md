@@ -204,11 +204,15 @@ indicator-keyboard.
   drop-in plays no part in that.
 - With SEGV sent to every process of the unit (`systemctl --user kill -s SEGV --kill-whom=all`), systemd restarted
   both units (NRestarts 0 → 1).
-- **onboard and a11y-profile-manager-indicator** (Python; fix/segv2.sh): `kill-whom=all` SEGV led to a restart once the
-  last process had ended. The raw journal is logs/11b-autostart-crash-journal.txt:
-  - onboard: SEGV exit at 299.78 s, failed at 318.73 s, "restart counter is at 1" at 319.86 s;
-  - a11y: SEGV exit at 321.35 s, restart at 337.61 s. Then SIGABRT to all processes gave code=dumped and a second restart for each (NRestarts 1 → 2; logs/11,
-  second part). So all four autostart units restart after a crash signal.
+- **onboard and a11y-profile-manager-indicator** (Python): the commands as run are in fix/segv2-as-run.txt, and
+  fix/segv2.sh is a cleaned-up reconstruction. The raw journal is logs/11b-autostart-crash-journal.txt.
+  - **onboard.** The main-PID SEGV (step 1, about 296 s) killed the main process: "Main process exited, status=11/SEGV"
+    at 299.78 s. The unit stayed active until its other processes ended (ExitType=cgroup), then failed at 318.73 s
+    and was restarted at 319.86 s ("restart counter is at 1"). Both 8 s checks in the log came before that.
+  - **a11y.** The SEGV to all processes (step 2) gave "status=11/SEGV" at 321.35 s and a restart at 337.61 s.
+  - **Then SIGABRT to all processes:** code=dumped and a second restart for each (onboard 342.86 s, a11y 349.86 s;
+    NRestarts 1 → 2).
+  - So all four autostart units restart after a crash signal.
 - bamfdaemon's restart was "immediately on client request": a D-Bus activation cut short its 1 s RestartSec. It is
   still a restart under its Restart= setting.
 
