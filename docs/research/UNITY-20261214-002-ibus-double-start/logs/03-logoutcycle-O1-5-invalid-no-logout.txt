@@ -1,0 +1,74 @@
+== logoutcycle O1 2026-12-15T13:08:44Z boot 2026-12-15 14:49:02; old session 45
+   before: 35377[session-45.scope] 
+Failed to start transient service unit: Access denied as the requested operation requires interactive authentication. However, interactive authentication has not been enabled by the calling program.
+   end-session dialog confirmed
+   old session 45 after 21 s: state=active; left in its scope: 34744:lightdm 34758:unity-session 35377:ibus-daemon 35380:run-systemd-ses 35408:ibus-dconf 35410:ibus-ui-gtk3 35412:ibus-extension- 35414:ibus-x11 35501:ld-linux-x86-64 35541:ibus-engine-sim 35594:ld-linux-x86-64 35740:systemctl 
+   1206473 exec pid=38193 ppid=38192 pcomm=dbus-daemon uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --replace --panel disable --xim
+   1206812 exec pid=38308 ppid=37692 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   1203952 exit pid=35377 tid=35377 comm=ibus-daemon
+   1206518 exit pid=38207 tid=38207 comm=ibus-daemon
+   1206540 exit pid=38193 tid=38193 comm=ibus-daemon
+   1206816 exit pid=38308 tid=38308 comm=ibus-daemon
+   1206874 exit pid=38322 tid=38322 comm=ibus-daemon
+   running 38310 since Tue Dec 15 15:09:07 2026 in /user.slice/user-1000.slice/session-48.scope: /usr/bin/ibus-daemon --daemonize --xim 
+   session 2 Seat= Class=manager State=active 
+   session 47 Seat= Class=user State=active 
+   session 48 Seat=seat0 Class=user State=active 
+== logoutcycle O2 2026-12-15T13:10:17Z boot 2026-12-15 14:49:01; old session 48
+   before: 38310[session-48.scope] 
+Failed to start transient service unit: Access denied as the requested operation requires interactive authentication. However, interactive authentication has not been enabled by the calling program.
+   end-session dialog confirmed
+   old session 48 after 21 s: state=active; left in its scope: 37682:lightdm 37692:unity-session 38310:ibus-daemon 38317:ibus-dconf 38318:run-systemd-ses 38319:ibus-ui-gtk3 38321:ibus-extension- 38323:ibus-x11 38425:ld-linux-x86-64 38477:ibus-engine-sim 38521:ld-linux-x86-64 38671:systemctl 
+   1298839 exec pid=40976 ppid=40570 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   1296710 exit pid=38310 tid=38310 comm=ibus-daemon
+   1298843 exit pid=40976 tid=40976 comm=ibus-daemon
+   1298939 exit pid=41005 tid=41005 comm=ibus-daemon
+   running 40977 since Tue Dec 15 15:10:39 2026 in /user.slice/user-1000.slice/session-49.scope: /usr/bin/ibus-daemon --daemonize --xim 
+   session 2 Seat= Class=manager State=active 
+   session 47 Seat= Class=user State=active 
+   session 49 Seat=seat0 Class=user State=active 
+== logoutcycle O3 2026-12-15T13:11:50Z boot 2026-12-15 14:49:01; old session 49
+   before: 40977[session-49.scope] 
+Failed to start transient service unit: Access denied as the requested operation requires interactive authentication. However, interactive authentication has not been enabled by the calling program.
+   end-session dialog confirmed
+   old session 49 after 21 s: state=active; left in its scope: 40564:lightdm 40570:unity-session 40977:ibus-daemon 40980:run-systemd-ses 41001:ibus-dconf 41003:ibus-ui-gtk3 41004:ibus-extension- 41006:ibus-x11 41061:ld-linux-x86-64 41130:ibus-engine-sim 41153:ld-linux-x86-64 41293:systemctl 
+   1392067 exec pid=43723 ppid=43722 pcomm=dbus-daemon uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --replace --panel disable --xim
+   1392358 exec pid=43846 ppid=43263 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   1389471 exit pid=40977 tid=40977 comm=ibus-daemon
+   1392158 exit pid=43764 tid=43764 comm=ibus-daemon
+   1392183 exit pid=43723 tid=43723 comm=ibus-daemon
+   1392361 exit pid=43846 tid=43846 comm=ibus-daemon
+   1392418 exit pid=43875 tid=43875 comm=ibus-daemon
+   running 43847 since Tue Dec 15 15:12:13 2026 in /user.slice/user-1000.slice/session-50.scope: /usr/bin/ibus-daemon --daemonize --xim 
+   session 2 Seat= Class=manager State=active 
+   session 47 Seat= Class=user State=active 
+   session 50 Seat=seat0 Class=user State=active 
+== logoutcycle O4 2026-12-15T13:13:22Z boot 2026-12-15 14:49:02; old session 50
+   before: 43847[session-50.scope] 
+Failed to start transient service unit: Access denied as the requested operation requires interactive authentication. However, interactive authentication has not been enabled by the calling program.
+   end-session dialog confirmed
+   old session 50 after 21 s: state=active; left in its scope: 43234:lightdm 43263:unity-session 43847:ibus-daemon 43857:run-systemd-ses 43870:ibus-dconf 43872:ibus-ui-gtk3 43873:ibus-extension- 43876:ibus-x11 43979:ld-linux-x86-64 44010:ibus-engine-sim 44209:systemctl 45725:ld-linux-x86-64 
+   1485161 exec pid=46657 ppid=46655 pcomm=dbus-daemon uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --replace --panel disable --xim
+   1485266 exec pid=46696 ppid=46115 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   1482224 exit pid=43847 tid=43847 comm=ibus-daemon
+   1485210 exit pid=46674 tid=46674 comm=ibus-daemon
+   1485250 exit pid=46657 tid=46657 comm=ibus-daemon
+   1485269 exit pid=46696 tid=46696 comm=ibus-daemon
+   1485328 exit pid=46718 tid=46718 comm=ibus-daemon
+   running 46698 since Tue Dec 15 15:13:46 2026 in /user.slice/user-1000.slice/session-51.scope: /usr/bin/ibus-daemon --daemonize --xim 
+   session 2 Seat= Class=manager State=active 
+   session 47 Seat= Class=user State=active 
+   session 51 Seat=seat0 Class=user State=active 
+== logoutcycle O5 2026-12-15T13:14:55Z boot 2026-12-15 14:49:01; old session 51
+   before: 46698[session-51.scope] 
+Failed to start transient service unit: Access denied as the requested operation requires interactive authentication. However, interactive authentication has not been enabled by the calling program.
+   end-session dialog confirmed
+   old session 51 after 21 s: state=active; left in its scope: 46094:lightdm 46115:unity-session 46698:ibus-daemon 46701:run-systemd-ses 46709:ibus-dconf 46715:ibus-ui-gtk3 46717:ibus-extension- 46720:ibus-x11 46816:ld-linux-x86-64 46845:ibus-engine-sim 47025:systemctl 48534:ld-linux-x86-64 
+   1577125 exec pid=49279 ppid=48877 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   1574874 exit pid=46698 tid=46698 comm=ibus-daemon
+   1577128 exit pid=49279 tid=49279 comm=ibus-daemon
+   1577211 exit pid=49315 tid=49315 comm=ibus-daemon
+   running 49281 since Tue Dec 15 15:15:18 2026 in /user.slice/user-1000.slice/session-52.scope: /usr/bin/ibus-daemon --daemonize --xim 
+   session 2 Seat= Class=manager State=active 
+   session 47 Seat= Class=user State=active 
+   session 52 Seat=seat0 Class=user State=active 
