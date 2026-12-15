@@ -1,0 +1,28 @@
+== install 2026-12-15T12:41:10Z, boot 186da00a-fdd6-4a29-a610-f71f075fe2ed, NTPSynchronized=yes
+  unity:
+    Установлен: 7.7.1+26.04.20260306-0ubuntu3+unity20
+    Кандидат:   7.7.1+26.04.20260306-0ubuntu3+unity20
+    Таблица версий:
+   *** 7.7.1+26.04.20260306-0ubuntu3+unity20 500
+          500 http://192.168.56.10:8080 resolute/main amd64 Packages
+          100 /var/lib/dpkg/status
+       7.7.1+26.04.20260306-0ubuntu3+unity19 500
+  apt-get install --reinstall rc=0
+  libunity-core-6.0-9:amd64	7.7.1+26.04.20260306-0ubuntu3+unity20
+  unity	7.7.1+26.04.20260306-0ubuntu3+unity20
+  unity-schemas	7.7.1+26.04.20260306-0ubuntu3+unity20
+  unity-services	7.7.1+26.04.20260306-0ubuntu3+unity20
+  unity-uwidgets	7.7.1+26.04.20260306-0ubuntu3+unity20
+  dpkg -V unity rc=0
+  dpkg -V libunity-core-6.0-9 rc=0
+  dpkg -V unity-schemas rc=0
+  dpkg -V unity-services rc=0
+  dpkg -V unity-uwidgets rc=0
+  dbb5b7e81726085de5bbce7d9774a11fb040ce24db8b2eacd2f4bab2a3ffa2dd  libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity20_amd64.deb
+  b78e0fe248c8d2b24a923abad1ec52f8e5b9834527e4c9d83a5bba6cf8f62177  unity_7.7.1+26.04.20260306-0ubuntu3+unity20_amd64.deb
+  5387fc02f309420610f921387be4ccde48e25e139bf3e20a38dddd80715dec94  unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity20_all.deb
+  1455966842c4d7ae8b524e6656c8ed110ad113e70b18f3dfc6da9c278f950c42  unity-services_7.7.1+26.04.20260306-0ubuntu3+unity20_amd64.deb
+  d2f7341b8acfb3b3458db24d378c62333a9b39c58b11a3ec8b689b8f54013d2d  unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity20_all.deb
+  -rw-r--r-- /usr/lib/systemd/user/unity-lock-guard-fallback@.service
+  -rw-r--r-- /usr/lib/systemd/user/unity-lock-guard@.service
+  -rwxr-xr-x /usr/lib/x86_64-linux-gnu/unity/unity-lock-guard

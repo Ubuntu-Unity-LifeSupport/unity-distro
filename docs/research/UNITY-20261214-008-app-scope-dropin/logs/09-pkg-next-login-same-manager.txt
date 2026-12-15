@@ -1,0 +1,6 @@
+Warning: The unit file, source configuration file or drop-ins of app-gnome-t008test-P1.scope changed on disk. Run 'systemctl --user daemon-reload' to reload units.
+user manager 1213 (same as before if 1213)
+== scopetest P2 2026-12-14T15:10:55Z boot 2026-12-14 17:05:48: app-gnome-t008test-P2.scope sleep 7186; PartOf=graphical-session.target ActiveState=active DropInPaths=/usr/lib/systemd/user/app-gnome-.scope.d/50-unity-session.conf TimeoutStopUSec=5s
+   after Logout(1) at uptime 306.89: seat0 sessions lightdm ; graphical-session.target inactive; app-gnome-t008test-P2.scope inactive; sleep 7186 alive: no
+   [  307.131701] target2 systemd[1213]: Stopped app-gnome-t008test-P2.scope - [systemd-run] /usr/bin/sleep 600.
+   [  307.188549] target2 systemd[1213]: Stopped target graphical-session.target - Current graphical user session.

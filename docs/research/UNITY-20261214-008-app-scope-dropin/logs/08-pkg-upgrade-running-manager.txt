@@ -1,0 +1,10 @@
+== upgrade test 2026-12-14T15:08:41Z boot 2026-12-14 17:05:48; user manager 1213 started пн гру 14 17:06:58 2026; /etc drop-in dir: ls: cannot access '/etc/systemd/user/app-gnome-.scope.d': No such file or directory
+  before unity7.service: DropInPaths=/usr/lib/systemd/user/unity7.service.d/50-unity-session-no-restart-on-x-loss.conf /run/user/1000/systemd/user/unity7.service.d/graphical-session-pre.conf
+  before unity-panel-service.service: DropInPaths=/usr/lib/systemd/user/unity-panel-service.service.d/50-unity-session-stop-timeout.conf /run/user/1000/systemd/user/unity-panel-service.service.d/graphical-session-pre.conf
+  apt install rc=0: 49.4+unity6; sha256 2db982b6b7d9873d
+  user manager reloads since install: 0
+  after unity7.service: DropInPaths=/usr/lib/systemd/user/unity7.service.d/50-unity-session-no-restart-on-x-loss.conf /run/user/1000/systemd/user/unity7.service.d/graphical-session-pre.conf
+  after unity-panel-service.service: DropInPaths=/usr/lib/systemd/user/unity-panel-service.service.d/50-unity-session-stop-timeout.conf /run/user/1000/systemd/user/unity-panel-service.service.d/graphical-session-pre.conf
+== scopetest P1 2026-12-14T15:09:06Z boot 2026-12-14 17:05:49: app-gnome-t008test-P1.scope sleep 4271; PartOf= ActiveState=active DropInPaths= TimeoutStopUSec=1min 30s
+   after Logout(1) at uptime 197.90: seat0 sessions lightdm ; graphical-session.target inactive; app-gnome-t008test-P1.scope active; sleep 4271 alive: yes
+   [  198.500174] target2 systemd[1213]: Stopped target graphical-session.target - Current graphical user session.

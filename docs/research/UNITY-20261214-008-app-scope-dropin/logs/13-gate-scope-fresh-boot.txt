@@ -1,0 +1,6 @@
+boot 2026-12-14 17:30:54 NTPSynchronized=yes unity-session 49.4+unity6 app-gnome units 0
+== scopetest G1 2026-12-14T15:33:38Z boot 2026-12-14 17:30:54: app-gnome-t008test-G1.scope sleep 4211; PartOf=graphical-session.target ActiveState=active DropInPaths=/usr/lib/systemd/user/app-gnome-.scope.d/50-unity-session.conf TimeoutStopUSec=5s
+   after Logout(1) at uptime 164.90: seat0 sessions lightdm ; graphical-session.target inactive; app-gnome-t008test-G1.scope inactive; sleep 4211 alive: no
+   [  165.071754] target2 systemd[1188]: Stopping app-gnome-t008test-G1.scope - [systemd-run] /usr/bin/sleep 600...
+   [  165.161917] target2 systemd[1188]: Stopped app-gnome-t008test-G1.scope - [systemd-run] /usr/bin/sleep 600.
+   [  166.550491] target2 systemd[1188]: Stopped target graphical-session.target - Current graphical user session.

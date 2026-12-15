@@ -1,0 +1,16 @@
+UNITY-20261201-010: live check of the published unity 7.7.1+26.04.20260306-0ubuntu3+unity20 (snapshot
+unity-resolute-20261201-010, published 2026-12-15T12:33:39Z) on target-desktop, 2026-12-15 12:37-12:49Z, NTP synchronised.
+
+live-01-install.txt:
+- the candidate from the live archive was +unity20;
+- unity, libunity-core-6.0-9, unity-schemas, unity-services and unity-uwidgets were reinstalled from it (the cached debs
+  removed first), dpkg -V clean for each;
+- every downloaded deb equals the gate's target_test hash (unity b78e0fe248c8…);
+- the lock guard helper and its two user units are installed.
+
+live-02-session.txt, after a cold start:
+- the installed libunityshell.so matches the package's md5sums;
+- an ordinary lock and unlock: while locked, LockedHint yes, Unity IsLocked true and the guard unit active; after the
+  unlock, LockedHint no, Unity IsLocked false, the guard unit inactive (it exited on logind's Unlock).
+
+Result: PASS.

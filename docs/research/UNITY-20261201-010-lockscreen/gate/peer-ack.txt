@@ -1,0 +1,8 @@
+UNITY-20261201-010 / UNITY-20261202-003 peer notice and ACK (2026-12-14T16:41:08Z)
+A -> B: unity 7.7.1+26.04.20260306-0ubuntu3+unity20 on the published +unity19 (7731ca81), snapshot unity-resolute-20261201-010
+on the live unity-resolute-20261214-008 (diff: 11 additions, unity +unity20 only); new unity-lock-guard and user units,
+unity7.service ExecStartPre --kill-retained, new Depends libx11-xcb1 libxcb1 libxres1, new Build-Depends libx11-xcb-dev
+libxres-dev; source branch pushed only right before publication.
+B -> A: ACK, no conflict with UNITY-20261212-022 (b/UNITY-20261212-022: new unity-shared/AppLaunchContext, dash and launcher
+launch paths, file managers; debian/control Breaks/Recommends on unity-session); overlap only textual in debian/control at
+B's rebase onto +unity20; no sbuild of B running; B's target2 runs test-only debs that sort below the live versions.

@@ -1,0 +1,14 @@
+# UNITY-20261214-008 prototype (target2 only, removed by the Clean-2 restore)
+[Unit]
+PartOf=graphical-session.target
+[Scope]
+TimeoutStopSec=5s
+CollectMode=inactive-or-failed
+== lologout scope S5a 2026-12-14T14:33:00Z session 30 uptime 485.10; drop-ins: 50-proto.conf PartOf=graphical-session.target TimeoutStopSec=5s CollectMode=inactive-or-failed 
+   soffice.bin 10788 cgroup app.slice/app-gnome-libreoffice\x2dwriter-S5a.scope; window 'Без имени 1 — LibreOffice Writer'
+   Logout(1) at uptime 498.10
+   [  516.991206] target2 kernel: audit: type=1400 audit(1797258812.300:3645): apparmor="ALLOWED" operation="signal" class="signal" profile="libreoffice-soffice" pid=10788 comm="gly-global-exec" requested_mask="send" denied_mask="send" signal=kill peer="libreoffice-soffice//null-/usr/libexec/glycin-loaders/2+/glycin-image-rs"
+   [  524.513172] target2 kernel: audit: type=1400 audit(1797258819.822:3646): apparmor="ALLOWED" operation="signal" class="signal" profile="libreoffice-soffice" pid=10788 comm="gly-global-exec" requested_mask="send" denied_mask="send" signal=kill peer="libreoffice-soffice//null-/usr/libexec/glycin-loaders/2+/glycin-svg"
+   soffice.bin 10788 still alive: yes; seat0 sessions now: mike 
+   recovery files changed: 0 ()
+   then (owner, by hand): the end-session dialog was on screen ('you have open files that can be saved'); Return pressed at the VM console about 16:34 local; the session ended; app-gnome-libreoffice-writer-S5a.scope Stopping 554.393 -> Stopped 554.495 (0.10 s), unity7 stopped 554.562, graphical-session.target 554.672; soffice.bin gone, no recovery files

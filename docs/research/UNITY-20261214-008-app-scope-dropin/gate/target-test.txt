@@ -1,0 +1,33 @@
+UNITY-20261214-008: target test of unity-session 49.4+unity6 (source fab2363), target2, 2026-12-14 15:30-15:39Z.
+Details: README.md, section "Gated build", and logs/12-15 of this card.
+
+**Target.** target-desktop-2 from Clean-2. The restore was confirmed in the guest: no ~/.dirty, and the same pristine
+boot was used for the libxres1 check. Installed on it:
+- the live stack: unity +unity19, unity-session +unity5, cinnamon-session +unity12, lightdm +unity2, libgtk-nocsd0
+  +unity7;
+- ibus 1.5.34~rc2-1ubuntu0.1;
+- the gated build's deb, through apt from a local file:
+  17c4902384c5bb9231121d852cd6b4010a04120e35987a87a1c9dac98efed024  unity-session_49.4+unity6_all.deb
+
+A cold boot followed.
+
+**Results:**
+- **Fresh boot:** no app-gnome units exist. A test scope (`systemd-run --user --scope`, as U1 will create them) has
+  DropInPaths=/usr/lib/systemd/user/app-gnome-.scope.d/50-unity-session.conf, PartOf=graphical-session.target and
+  TimeoutStopUSec=5s. At Logout(1) it stopped 0.09 s after "Stopping", before graphical-session.target (logs/13).
+- **LibreOffice Writer with unsaved text in an app-gnome scope:** the end-session dialog appeared. After it was
+  confirmed, the scope stopped 0.25 s after "Stopping". No stop timeout; no recovery files (logs/14).
+- **Snap Firefox started in an app-gnome scope:** snap run moved all 10 processes into its own snap.firefox.*.scope.
+  At logout 0 of 10 were left (logs/15).
+
+**Before the fix**, on +unity5 (logs/01): a test scope had no PartOf, and it survived the logout with its process.
+
+**On the first build** (b738be9, same files except changelog.gz; logs/08-11):
+- an upgrade under a running user manager took effect at the next login in the same manager, through
+  run-systemd-session's daemon-reload;
+- a fresh boot was good;
+- LibreOffice stopped in 1.0 s.
+
+**Prototype runs** (logs/03-06): LibreOffice behaved the same at 5 s as at 15 s.
+
+Result: PASS.

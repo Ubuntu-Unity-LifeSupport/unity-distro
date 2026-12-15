@@ -1,0 +1,17 @@
+UNITY-20261214-008: live check of the published unity-session 49.4+unity6 (snapshot unity-resolute-20261214-008, published
+2026-12-14T16:06:05Z) on target2 from Clean-2, 2026-12-14 16:07-16:14Z.
+
+live-01-install.txt:
+- the Clean-2 restore was confirmed in the guest: no ~/.dirty;
+- the candidate from the live archive was 49.4+unity6, installed with the Unity stack;
+- dpkg -V unity-session was clean;
+- the downloaded deb equals the gate's target_test hash, 17c4902384c5…;
+- the drop-in has the reviewed content.
+
+live-02-session.txt, after a cold start with NTP synchronised:
+- no app-gnome units exist;
+- a test scope has DropInPaths=/usr/lib/systemd/user/app-gnome-.scope.d/50-unity-session.conf,
+  PartOf=graphical-session.target and TimeoutStopUSec=5s;
+- after Logout(1) the scope is inactive and its process gone.
+
+Result: PASS.
