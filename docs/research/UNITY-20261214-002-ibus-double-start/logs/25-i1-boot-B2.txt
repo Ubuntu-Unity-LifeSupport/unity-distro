@@ -1,0 +1,12 @@
+== check B2-wholeboot 2026-12-15T19:28:15Z boot 2026-12-15 21:21:05 trace execs-20261215T192116Z.txt from line 0; u-s-d 15.04.1+21.10.20220802-0ubuntu7+unity19
+   67862 exec pid=1753 ppid=1312 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   169398 exec pid=4517 ppid=4187 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   261212 exec pid=7253 ppid=6925 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   352974 exec pid=9970 ppid=9640 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   running 9972 in /user.slice/user-1000.slice/session-11.scope: /usr/bin/ibus-daemon --daemonize --xim 
+   ibus-ui-gtk3 10001 in /user.slice/user-1000.slice/session-11.scope
+   ibus-x11 10009 in /user.slice/user-1000.slice/session-11.scope
+   session 11 Seat=seat0 Class=user State=active 
+   session 12 Seat= Class=user State=active 
+   session 2 Seat= Class=manager State=active 
+RESULT B2-wholeboot: dbus-activated=0 daemons=1 daemonize-in-scope=yes panel=yes x11=yes
