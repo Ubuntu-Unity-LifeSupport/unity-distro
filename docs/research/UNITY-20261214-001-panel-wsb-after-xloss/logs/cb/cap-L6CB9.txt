@@ -1,0 +1,19 @@
+== capture L6CB9 scope session-12.scope start 21:31:38.308Z uptime 152.14
+-- t=152.16 scope_procs=12
+-- t=153.21 scope_procs=12
+   unit: ● app-onboard\x2dautostart@autostart.service                   loaded deactivating stop-sigterm stop Onboard
+   unit: ● app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service loaded deactivating stop-sigterm stop Events and Tasks Reminders
+   unit: ● indicator-sound.service                                      loaded deactivating stop-sigterm stop Indicator Sound Service
+   unit: ● unity-panel-service.service                                  loaded deactivating stop-sigterm stop Backing Service for the Unity Panel
+   unit: ● unity-settings-daemon.service                                loaded deactivating stop-sigterm stop Unity Settings Daemon
+   unit: ● zeitgeist.service                                            loaded deactivating stop-sigterm stop Zeitgeist activity log service
+-- t=154.15 scope_procs=12
+   job: 1452 unity-panel-service.service  stop running
+   job: 1460 graphical-session-pre.target stop waiting
+   unit: ● unity-panel-service.service loaded deactivating stop-sigterm stop Backing Service for the Unity Panel
+-- t=154.86 scope_procs=12
+   job: 1452 unity-panel-service.service  stop running
+   job: 1460 graphical-session-pre.target stop waiting
+-- t=155.61 scope_procs=gone
+== scope gone and no jobs at t=155.61
+== capture end 21:31:42Z

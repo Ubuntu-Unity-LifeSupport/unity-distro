@@ -1,0 +1,1156 @@
+[   46.042246] target2 systemd-xdg-autostart-generator[1197]: Configuration file /etc/xdg/autostart/uwidgets-runner.desktop is marked executable. Please remove executable permission bits. Proceeding anyway.
+[   52.150538] target2 systemd[1188]: /usr/lib/systemd/user/spice-vdagent.service:23: Unknown key 'StandardError' in section [Install], ignoring.
+[   53.152245] target2 systemd[1188]: Queued start job for default target default.target.
+[   53.159137] target2 systemd[1188]: Created slice app.slice - User Application Slice.
+[   53.159627] target2 systemd[1188]: Created slice session.slice - User Core Session Slice.
+[   53.159783] target2 systemd[1188]: Started launchpadlib-cache-clean.timer - Clean up old files in the Launchpadlib cache.
+[   53.159834] target2 systemd[1188]: Reached target paths.target - Paths.
+[   53.159944] target2 systemd[1188]: Reached target timers.target - Timers.
+[   53.161228] target2 systemd[1188]: Starting dbus.socket - D-Bus User Message Bus Socket...
+[   53.161307] target2 systemd[1188]: Listening on dirmngr.socket - GnuPG network certificate management daemon.
+[   53.161375] target2 systemd[1188]: Listening on gnome-keyring-daemon.socket - GNOME Keyring daemon.
+[   53.161427] target2 systemd[1188]: Listening on gpg-agent-browser.socket - GnuPG cryptographic agent and passphrase cache (access for web browsers).
+[   53.161475] target2 systemd[1188]: Listening on gpg-agent-extra.socket - GnuPG cryptographic agent and passphrase cache (restricted).
+[   53.162688] target2 systemd[1188]: Starting gpg-agent.socket - GnuPG cryptographic agent and passphrase cache...
+[   53.162855] target2 systemd[1188]: Listening on keyboxd.socket - GnuPG public key management service.
+[   53.163054] target2 systemd[1188]: Listening on pk-debconf-helper.socket - debconf communication socket.
+[   53.163230] target2 systemd[1188]: Listening on pulseaudio.socket - Sound System.
+[   53.163382] target2 systemd[1188]: Listening on snapd.session-agent.socket - REST API socket for snapd user session agent.
+[   53.164221] target2 systemd[1188]: Listening on speech-dispatcher.socket - Speech Dispatcher Socket.
+[   53.166288] target2 systemd[1188]: Starting ssh-agent.socket - OpenSSH Agent socket...
+[   53.173606] target2 systemd[1188]: Listening on systemd-ask-password.socket - Query the User Interactively for a Password.
+[   53.180808] target2 systemd[1188]: Listening on dbus.socket - D-Bus User Message Bus Socket.
+[   53.181555] target2 systemd[1188]: Listening on gpg-agent.socket - GnuPG cryptographic agent and passphrase cache.
+[   53.183385] target2 systemd[1188]: Listening on ssh-agent.socket - OpenSSH Agent socket.
+[   53.184423] target2 systemd[1188]: Starting gcr-ssh-agent.socket - GCR ssh-agent wrapper...
+[   53.195520] target2 systemd[1188]: Listening on gcr-ssh-agent.socket - GCR ssh-agent wrapper.
+[   53.196396] target2 systemd[1188]: Starting gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation)...
+[   53.624466] target2 systemd[1188]: Listening on gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation).
+[   53.624569] target2 systemd[1188]: Reached target sockets.target - Sockets.
+[   53.624681] target2 systemd[1188]: Reached target basic.target - Basic System.
+[   53.625753] target2 systemd[1188]: Started mpris-proxy.service - Bluetooth mpris proxy.
+[   53.627352] target2 systemd[1188]: Starting pulseaudio.service - Sound Service...
+[   53.776119] target2 systemd[1188]: Starting dbus.service - D-Bus User Message Bus...
+[   54.991071] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] AppArmor D-Bus mediation is enabled
+[   54.991801] target2 systemd[1188]: Started dbus.service - D-Bus User Message Bus.
+[   55.366261] target2 sshd-session[1296]: Received disconnect from 192.168.56.10 port 55778:11: disconnected by user
+[   55.367049] target2 sshd-session[1296]: Disconnected from user mike 192.168.56.10 port 55778
+[   55.604175] target2 systemd[1188]: Reached target sound.target - Sound Card.
+[   56.672561] target2 im-config[1383]: @ IM_CONFIG_ENTRY='profile' XDG_SESSION_TYPE ='x11' UID=1000 PID=1325 PPID=1300
+[   56.677495] target2 im-config[1385]:   GTK_IM_MODULE='' QT_IM_MODULE='' CLUTTER_IM_MODULE='' SDL_IM_MODULE='' XMODIFIERS=''
+[   56.682122] target2 im-config[1386]:   Set IM_CONFIG_CURRENT_DESKTOP <- XDG_CURRENT_DESKTOP='Unity:Unity7:ubuntu'
+[   57.928648] target2 sshd-session[1431]: Received disconnect from 192.168.56.10 port 36664:11: disconnected by user
+[   57.928755] target2 sshd-session[1431]: Disconnected from user mike 192.168.56.10 port 36664
+[   60.078844] target2 im-config[1466]: Parse /etc/default/im-config
+[   60.092184] target2 im-config[1474]: Set
+[   60.106659] target2 im-config[1482]: Set
+[   60.119216] target2 im-config[1490]: Set
+[   60.131617] target2 im-config[1498]: Set
+[   60.144587] target2 im-config[1506]: Set
+[   60.157633] target2 im-config[1514]: Set
+[   60.169855] target2 im-config[1522]: Set
+[   60.177954] target2 im-config[1525]: @ IM_CONFIG_ENTRY='xsession' XDG_SESSION_TYPE ='x11' UID=1000 PID=1325 PPID=1300
+[   60.183826] target2 im-config[1527]:   GTK_IM_MODULE='' QT_IM_MODULE='' CLUTTER_IM_MODULE='' SDL_IM_MODULE='' XMODIFIERS=''
+[   60.189259] target2 im-config[1529]:   Set IM_CONFIG_CURRENT_DESKTOP <- XDG_CURRENT_DESKTOP='Unity:Unity7:ubuntu'
+[   60.194695] target2 im-config[1531]:   Set environment variables from /etc/X11/Xsession.d/70im-config_launch (all empty strings)
+[   60.296734] target2 im-config[1535]:   @ IM_CONFIG_PHASE='1'
+[   60.301634] target2 im-config[1536]:     Source IM_CONFIG_XINPUTRC_SYS='/etc/X11/xinit/xinputrc' (system)
+[   60.571766] target2 im-config[1539]:     run_im: source 'default.rc'.
+[   60.604174] target2 im-config[1541]:     run_im: source 'auto.rc'.
+[   60.728138] target2 im-config[1550]:     is_package_installed(''): No (1), as expected for ''
+[   60.733262] target2 im-config[1552]:     echo_auto_selected_im: im=$(echo_highest_priority_installed_im) for not_GNOME and not_CJKV
+[   61.065706] target2 im-config[1560]:     is_package_installed(ibus): Yes (0), by executing function 'package_auto' in 'ibus.conf'.
+[   61.070963] target2 im-config[1562]:     echo_highest_priority_installed_im 'ibus'
+[   61.076608] target2 im-config[1564]:     run_im: source 'ibus.rc'.
+[   61.083777] target2 im-config[1566]:   >>> GTK_IM_MODULE='ibus' QT_IM_MODULE='ibus' CLUTTER_IM_MODULE='ibus' SDL_IM_MODULE='' XMODIFIERS='@im=ibus'
+[   61.090124] target2 im-config[1568]:   EXIT @xsession IM_CONFIG_ENTRY='xsession' (/etc/X11/Xsession.d/70im-config_launch)
+[   62.138777] target2 systemd[1188]: Started pulseaudio.service - Sound Service.
+[   62.138840] target2 systemd[1188]: Reached target default.target - Main User Target.
+[   62.138878] target2 systemd[1188]: Startup finished in 16.770s.
+[   62.662246] target2 im-config[1638]: @ IM_CONFIG_ENTRY='xsession-im-launch' XDG_SESSION_TYPE ='x11' UID=1000 PID=1325 PPID=1300
+[   62.667237] target2 im-config[1640]:   GTK_IM_MODULE='ibus' QT_IM_MODULE='ibus' CLUTTER_IM_MODULE='ibus' SDL_IM_MODULE='' XMODIFIERS='@im=ibus'
+[   62.672251] target2 im-config[1642]:   Set IM_CONFIG_CURRENT_DESKTOP <- XDG_CURRENT_DESKTOP='Unity:Unity7:ubuntu'
+[   62.676939] target2 im-config[1644]:   BEGIN for xsession-im-launch * x11 (/etc/X11/Xsession.d/99x11-common_start)
+[   62.722359] target2 im-config[1690]: @ IM_CONFIG_ENTRY='subshell' XDG_SESSION_TYPE ='x11' UID=1000 PID=1645 PPID=1325
+[   62.726236] target2 im-config[1691]:   GTK_IM_MODULE='' QT_IM_MODULE='' CLUTTER_IM_MODULE='' SDL_IM_MODULE='' XMODIFIERS=''
+[   62.730286] target2 im-config[1693]:   Set IM_CONFIG_CURRENT_DESKTOP <- XDG_CURRENT_DESKTOP='Unity:Unity7:ubuntu'
+[   62.734828] target2 im-config[1698]:   @ IM_CONFIG_PHASE='1'
+[   62.738839] target2 im-config[1699]:     Source IM_CONFIG_XINPUTRC_SYS='/etc/X11/xinit/xinputrc' (system)
+[   62.742623] target2 im-config[1701]:     run_im: source 'default.rc'.
+[   62.746816] target2 im-config[1703]:     run_im: source 'auto.rc'.
+[   62.753712] target2 im-config[1713]:     is_package_installed(''): No (1), as expected for ''
+[   62.757542] target2 im-config[1714]:     echo_auto_selected_im: im=$(echo_highest_priority_installed_im) for not_GNOME and not_CJKV
+[   62.784489] target2 im-config[1723]:     is_package_installed(ibus): Yes (0), by executing function 'package_auto' in 'ibus.conf'.
+[   62.789735] target2 im-config[1725]:     echo_highest_priority_installed_im 'ibus'
+[   62.793900] target2 im-config[1727]:     run_im: source 'ibus.rc'.
+[   62.797954] target2 im-config[1728]:   >>> GTK_IM_MODULE='ibus' QT_IM_MODULE='ibus' CLUTTER_IM_MODULE='ibus' SDL_IM_MODULE='' XMODIFIERS='@im=ibus'
+[   62.803424] target2 im-config[1731]:   Start daemon from /etc/X11/Xsession.d/99x11-common_start (variables untouched from /etc/X11/Xsession.d/70im-config_launch)
+[   62.809104] target2 im-config[1735]:   @ IM_CONFIG_PHASE='2'
+[   62.813775] target2 im-config[1737]:     Source IM_CONFIG_XINPUTRC_SYS='/etc/X11/xinit/xinputrc' (system)
+[   62.818705] target2 im-config[1738]:     run_im: source 'default.rc'.
+[   62.823782] target2 im-config[1741]:     run_im: source 'auto.rc'.
+[   62.832697] target2 im-config[1750]:     is_package_installed(''): No (1), as expected for ''
+[   62.837852] target2 im-config[1752]:     echo_auto_selected_im: im=$(echo_highest_priority_installed_im) for not_GNOME and not_CJKV
+[   62.865521] target2 im-config[1760]:     is_package_installed(ibus): Yes (0), by executing function 'package_auto' in 'ibus.conf'.
+[   62.870063] target2 im-config[1761]:     echo_highest_priority_installed_im 'ibus'
+[   62.874782] target2 im-config[1764]:     run_im: source 'ibus.rc'.
+[   62.998955] target2 im-config[1770]:   EXIT  for xsession-im-launch-success * x11 (/etc/X11/Xsession.d/99x11-common_start)
+[   63.129720] target2 sshd-session[1807]: Received disconnect from 192.168.56.10 port 46272:11: disconnected by user
+[   63.129837] target2 sshd-session[1807]: Disconnected from user mike 192.168.56.10 port 46272
+[   63.428591] target2 pulseaudio[1224]: The decibel volume range for element 'Center' (-4650 dB - -2400 dB) has negative maximum. Disabling the decibel range.
+[   63.428609] target2 pulseaudio[1224]: The decibel volume range for element 'LFE' (-4650 dB - -2400 dB) has negative maximum. Disabling the decibel range.
+[   63.428637] target2 pulseaudio[1224]: The decibel volume range for element 'Center' (-4650 dB - -2400 dB) has negative maximum. Disabling the decibel range.
+[   63.428642] target2 pulseaudio[1224]: The decibel volume range for element 'LFE' (-4650 dB - -2400 dB) has negative maximum. Disabling the decibel range.
+[   63.428665] target2 pulseaudio[1224]: The decibel volume range for element 'Center' (-4650 dB - -2400 dB) has negative maximum. Disabling the decibel range.
+[   63.428670] target2 pulseaudio[1224]: The decibel volume range for element 'LFE' (-4650 dB - -2400 dB) has negative maximum. Disabling the decibel range.
+[   63.428685] target2 pulseaudio[1224]: The decibel volume range for element 'Center' (-4650 dB - -2400 dB) has negative maximum. Disabling the decibel range.
+[   63.428691] target2 pulseaudio[1224]: The decibel volume range for element 'LFE' (-4650 dB - -2400 dB) has negative maximum. Disabling the decibel range.
+[   63.428704] target2 pulseaudio[1224]: The decibel volume range for element 'Center' (-4650 dB - -2400 dB) has negative maximum. Disabling the decibel range.
+[   63.428709] target2 pulseaudio[1224]: The decibel volume range for element 'LFE' (-4650 dB - -2400 dB) has negative maximum. Disabling the decibel range.
+[   63.775754] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='org.gtk.vfs.Daemon' unit='gvfs-daemon.service' requested by ':1.8' (uid=1000 pid=1769 comm="/usr/bin/ibus-daemon --daemonize --xim" label="unconfined")
+[   65.880304] target2 systemd[1188]: /usr/lib/systemd/user/spice-vdagent.service:23: Unknown key 'StandardError' in section [Install], ignoring.
+[   68.314368] target2 sshd-session[1853]: Received disconnect from 192.168.56.10 port 46274:11: disconnected by user
+[   68.314471] target2 sshd-session[1853]: Disconnected from user mike 192.168.56.10 port 46274
+[   68.529179] target2 pulseaudio[1224]: Disabling timer-based scheduling because running inside a VM.
+[   68.535078] target2 pulseaudio[1224]: Disabling timer-based scheduling because running inside a VM.
+[   68.761283] target2 systemd[1188]: Starting gvfs-daemon.service - Virtual filesystem service...
+[   69.195517] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+[   69.199358] target2 systemd[1188]: Started gvfs-daemon.service - Virtual filesystem service.
+[   69.427089] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating service name='org.freedesktop.portal.IBus' requested by ':1.8' (uid=1000 pid=1769 comm="/usr/bin/ibus-daemon --daemonize --xim" label="unconfined")
+[   69.505462] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'org.freedesktop.portal.IBus'
+[   69.701922] target2 systemd[1188]: /usr/lib/systemd/user/spice-vdagent.service:23: Unknown key 'StandardError' in section [Install], ignoring.
+[   70.030660] target2 systemd[1188]: Reload requested from client PID 2065 ('systemctl')...
+[   70.030702] target2 systemd[1188]: Reloading...
+[   70.046293] target2 systemd-xdg-autostart-generator[2069]: Configuration file /etc/xdg/autostart/uwidgets-runner.desktop is marked executable. Please remove executable permission bits. Proceeding anyway.
+[   70.123894] target2 systemd[1188]: /usr/lib/systemd/user/spice-vdagent.service:23: Unknown key 'StandardError' in section [Install], ignoring.
+[   70.133101] target2 systemd[1188]: Reloading finished in 102 ms.
+[   70.181831] target2 systemd[1188]: Started update-notifier-crash.path - Path trigger for Apport crash notifications.
+[   70.181924] target2 systemd[1188]: Started update-notifier-release.path - Path trigger for new release of Ubuntu notifications.
+[   70.181968] target2 systemd[1188]: Reached target indicators-pre.target - Target representing the lifecycle of the indicators. Each indicator should be bound to it in its individual service file..
+[   70.182959] target2 systemd[1188]: Started gcr-ssh-agent.service - GCR ssh-agent wrapper.
+[   70.183761] target2 systemd[1188]: Started gnome-keyring-daemon.service - GNOME Keyring daemon.
+[   70.186302] target2 systemd[1188]: Starting session-migration.service - Session Migration...
+[   70.188314] target2 systemd[1188]: Started ssh-agent.service - OpenSSH Agent.
+[   70.192447] target2 systemd[1188]: Starting user-session-migration.service - User Session Migration...
+[   70.195131] target2 systemd[1188]: Starting xdg-desktop-portal-rewrite-launchers.service - Rewrite dynamic launcher portal entries...
+[   70.197238] target2 systemd[1188]: Starting xdg-user-dirs.service - User folders update...
+[   70.343521] target2 systemd[1188]: Finished xdg-desktop-portal-rewrite-launchers.service - Rewrite dynamic launcher portal entries.
+[   70.374830] target2 systemd[1188]: Finished session-migration.service - Session Migration.
+[   70.412584] target2 systemd[1188]: Finished user-session-migration.service - User Session Migration.
+[   70.587701] target2 systemd[1188]: Finished xdg-user-dirs.service - User folders update.
+[   70.587981] target2 systemd[1188]: Reached target graphical-session-pre.target - Session services which should run early before the graphical session is brought up.
+[   70.588260] target2 systemd[1188]: Reached target graphical-session.target - Current graphical user session.
+[   70.589463] target2 systemd[1188]: Starting app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service - Accessibility Profile Manager Indicator...
+[   70.590383] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2da11y\x2dsettings@autostart.service - Cinnamon Settings Daemon - a11y-settings...
+[   70.591293] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dautomount@autostart.service - Cinnamon Settings Daemon - automount...
+[   70.594133] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dbackground@autostart.service - Cinnamon Settings Daemon - background...
+[   70.597734] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dclipboard@autostart.service - Cinnamon Settings Daemon - clipboard...
+[   70.600306] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dcolor@autostart.service - Cinnamon Settings Daemon - color...
+[   70.602331] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dhousekeeping@autostart.service - Cinnamon Settings Daemon - housekeeping...
+[   70.604301] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dkeyboard@autostart.service - Cinnamon Settings Daemon - keyboard...
+[   70.606359] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dmedia\x2dkeys@autostart.service - Cinnamon Settings Daemon - media-keys...
+[   70.608420] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dpower@autostart.service - Cinnamon Settings Daemon - power...
+[   70.611181] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dprint\x2dnotifications@autostart.service - Cinnamon Settings Daemon - print-notifications...
+[   70.619385] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dscreensaver\x2dproxy@autostart.service - Cinnamon Settings Daemon - screensaver-proxy...
+[   70.621835] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dsettings\x2dremap@autostart.service - Cinnamon Settings Daemon - settings-remap...
+[   70.623261] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dsmartcard@autostart.service - Cinnamon Settings Daemon - smartcard...
+[   70.624378] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dwacom@autostart.service - Cinnamon Settings Daemon - wacom...
+[   70.626676] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dxsettings@autostart.service - Cinnamon Settings Daemon - xsettings...
+[   70.631288] target2 systemd[1188]: Starting app-fcitx\x2dqimpanel\x2dautostart@autostart.service - Fcitx Qt IMPanel...
+[   70.632544] target2 systemd[1188]: Starting app-gnome\x2dkeyring\x2dpkcs11@autostart.service - Certificate and Key Storage...
+[   70.633958] target2 systemd[1188]: Starting app-gnome\x2dkeyring\x2dsecrets@autostart.service - Secret Storage Service...
+[   70.636169] target2 systemd[1188]: Starting app-im\x2dlaunch@autostart.service - im-launch...
+[   70.637552] target2 systemd[1188]: Starting app-indicator\x2dapplication@autostart.service - Indicator Application...
+[   70.644089] target2 systemd[1188]: Starting app-light\x2dlocker@autostart.service - Screen Locker...
+[   70.645528] target2 systemd[1188]: Starting app-nemo\x2dunity\x2dautostart@autostart.service - Nemo...
+[   70.654851] target2 systemd[1188]: Starting app-nm\x2dapplet@autostart.service - NetworkManager Applet...
+[   70.656134] target2 systemd[1188]: Starting app-notify\x2dosd@autostart.service - Notify OSD...
+[   70.660293] target2 systemd[1188]: Starting app-onboard\x2dautostart@autostart.service - Onboard...
+[   70.663005] target2 systemd[1188]: Starting app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service - Events and Tasks Reminders...
+[   70.667300] target2 systemd[1188]: Starting app-org.gnome.SettingsDaemon.DiskUtilityNotify@autostart.service - gnome-disk-utility notification plugin for GNOME Settings Daemon...
+[   70.672998] target2 systemd[1188]: Starting app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service - PolicyKit Authentication Agent...
+[   70.686793] target2 systemd[1188]: Starting app-print\x2dapplet@autostart.service - Print Queue Applet...
+[   70.691486] target2 systemd[1188]: Starting app-pulseaudio@autostart.service - PulseAudio Sound System...
+[   70.693546] target2 systemd[1188]: Starting app-snap\x2duserd\x2dautostart@autostart.service - Snap user application autostart helper...
+[   70.694603] target2 gnome-keyring-daemon[2073]: GNOME_KEYRING_CONTROL=/run/user/1000/keyring
+[   70.697623] target2 systemd[1188]: Starting app-ubuntu\x2dadvantage\x2dnotification@autostart.service - Ubuntu Advantage Notification...
+[   70.699956] target2 systemd[1188]: Starting app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service - Mount Helper...
+[   70.706964] target2 systemd[1188]: Starting app-unity\x2dindicator\x2dappearance@autostart.service - Unity Indicator Appearance...
+[   70.711265] target2 systemd[1188]: Starting app-update\x2dnotifier@autostart.service - Update Notifier...
+[   70.715621] target2 systemd[1188]: Starting app-uwidgets\x2drunner@autostart.service - UWidgets Runner...
+[   70.722311] target2 systemd[1188]: Starting app-xapp\x2dsn\x2dwatcher@autostart.service - xapp-sn-watcher...
+[   70.728844] target2 systemd[1188]: Starting app-zeitgeist\x2ddatahub@autostart.service - Zeitgeist Datahub...
+[   70.733140] target2 systemd[1188]: Starting bamfdaemon.service - BAMF Application Matcher Framework...
+[   70.736235] target2 systemd[1188]: Started indicator-datetime.service - Indicator Date & Time Backend.
+[   70.743186] target2 systemd[1188]: Started indicator-keyboard.service - Indicator Keyboard Backend.
+[   70.746291] target2 systemd[1188]: Started indicator-power.service - Indicator Power.
+[   70.751568] target2 systemd[1188]: Started indicator-session.service - Indicator Session Service.
+[   70.757150] target2 systemd[1188]: Started indicator-sound.service - Indicator Sound Service.
+[   70.757338] target2 systemd[1188]: spice-vdagent.service - Spice guest session agent skipped, unmet condition check ConditionPathExists=/run/spice-vdagentd/spice-vdagent-sock
+[   70.761144] target2 systemd[1188]: Started unity-session.service - Unity Session Manager.
+[   70.762931] target2 systemd[1188]: Started unity-settings-daemon.service - Unity Settings Daemon.
+[   70.765276] target2 systemd[1188]: Starting unity7.service - Unity Shell v7...
+[   70.770310] target2 systemd[1188]: Started window-stack-bridge.service - Window Stack Bridge.
+[   70.772213] target2 systemd[1188]: Started app-im\x2dlaunch@autostart.service - im-launch.
+[   70.772399] target2 systemd[1188]: Started app-snap\x2duserd\x2dautostart@autostart.service - Snap user application autostart helper.
+[   70.774879] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2da11y\x2dsettings@autostart.service: Skipped due to 'exec-condition'.
+[   70.779997] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2da11y\x2dsettings@autostart.service - Cinnamon Settings Daemon - a11y-settings being skipped.
+[   70.780443] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dautomount@autostart.service: Skipped due to 'exec-condition'.
+[   70.780791] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dautomount@autostart.service - Cinnamon Settings Daemon - automount being skipped.
+[   70.781283] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dbackground@autostart.service: Skipped due to 'exec-condition'.
+[   70.781724] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dbackground@autostart.service - Cinnamon Settings Daemon - background being skipped.
+[   70.782037] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dclipboard@autostart.service: Skipped due to 'exec-condition'.
+[   70.782371] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dclipboard@autostart.service - Cinnamon Settings Daemon - clipboard being skipped.
+[   70.782714] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dcolor@autostart.service: Skipped due to 'exec-condition'.
+[   70.783083] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dcolor@autostart.service - Cinnamon Settings Daemon - color being skipped.
+[   70.783379] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dhousekeeping@autostart.service: Skipped due to 'exec-condition'.
+[   70.783650] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dhousekeeping@autostart.service - Cinnamon Settings Daemon - housekeeping being skipped.
+[   70.783913] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dkeyboard@autostart.service: Skipped due to 'exec-condition'.
+[   70.784456] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dkeyboard@autostart.service - Cinnamon Settings Daemon - keyboard being skipped.
+[   70.784781] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dmedia\x2dkeys@autostart.service: Skipped due to 'exec-condition'.
+[   70.785113] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dmedia\x2dkeys@autostart.service - Cinnamon Settings Daemon - media-keys being skipped.
+[   70.785298] target2 systemd[1188]: Started app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service - Events and Tasks Reminders.
+[   70.785549] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dpower@autostart.service: Skipped due to 'exec-condition'.
+[   70.785798] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dpower@autostart.service - Cinnamon Settings Daemon - power being skipped.
+[   70.786266] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dprint\x2dnotifications@autostart.service: Skipped due to 'exec-condition'.
+[   70.786536] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dprint\x2dnotifications@autostart.service - Cinnamon Settings Daemon - print-notifications being skipped.
+[   70.786844] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dscreensaver\x2dproxy@autostart.service: Skipped due to 'exec-condition'.
+[   70.788287] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dscreensaver\x2dproxy@autostart.service - Cinnamon Settings Daemon - screensaver-proxy being skipped.
+[   70.788813] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dsettings\x2dremap@autostart.service: Skipped due to 'exec-condition'.
+[   70.789179] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dsettings\x2dremap@autostart.service - Cinnamon Settings Daemon - settings-remap being skipped.
+[   70.789476] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dsmartcard@autostart.service: Skipped due to 'exec-condition'.
+[   70.789763] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dsmartcard@autostart.service - Cinnamon Settings Daemon - smartcard being skipped.
+[   70.790406] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dwacom@autostart.service: Skipped due to 'exec-condition'.
+[   70.790737] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dwacom@autostart.service - Cinnamon Settings Daemon - wacom being skipped.
+[   70.790999] target2 systemd[1188]: Started app-ubuntu\x2dadvantage\x2dnotification@autostart.service - Ubuntu Advantage Notification.
+[   70.791334] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dxsettings@autostart.service: Skipped due to 'exec-condition'.
+[   70.791654] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dxsettings@autostart.service - Cinnamon Settings Daemon - xsettings being skipped.
+[   70.809847] target2 systemd[1188]: app-light\x2dlocker@autostart.service: Skipped due to 'exec-condition'.
+[   70.810220] target2 systemd[1188]: Condition check resulted in app-light\x2dlocker@autostart.service - Screen Locker being skipped.
+[   70.822512] target2 systemd[1188]: app-org.gnome.SettingsDaemon.DiskUtilityNotify@autostart.service: Skipped due to 'exec-condition'.
+[   70.822923] target2 systemd[1188]: Condition check resulted in app-org.gnome.SettingsDaemon.DiskUtilityNotify@autostart.service - gnome-disk-utility notification plugin for GNOME Settings Daemon being skipped.
+[   70.824536] target2 systemd[1188]: app-print\x2dapplet@autostart.service: Skipped due to 'exec-condition'.
+[   70.825183] target2 systemd[1188]: Condition check resulted in app-print\x2dapplet@autostart.service - Print Queue Applet being skipped.
+[   70.840542] target2 systemd[1188]: Started app-gnome\x2dkeyring\x2dpkcs11@autostart.service - Certificate and Key Storage.
+[   70.854956] target2 systemd[1188]: Started app-zeitgeist\x2ddatahub@autostart.service - Zeitgeist Datahub.
+[   70.874970] target2 systemd[1188]: Started app-gnome\x2dkeyring\x2dsecrets@autostart.service - Secret Storage Service.
+[   70.888857] target2 systemd[1188]: Started app-nm\x2dapplet@autostart.service - NetworkManager Applet.
+[   70.900434] target2 systemd[1188]: Started app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service - Accessibility Profile Manager Indicator.
+[   70.907237] target2 systemd[1188]: Started app-fcitx\x2dqimpanel\x2dautostart@autostart.service - Fcitx Qt IMPanel.
+[   70.944992] target2 systemd[1188]: Started app-onboard\x2dautostart@autostart.service - Onboard.
+[   71.001911] target2 systemd[1188]: Started app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service - PolicyKit Authentication Agent.
+[   71.001993] target2 systemd[1188]: Started app-indicator\x2dapplication@autostart.service - Indicator Application.
+[   71.009457] target2 systemd[1188]: Started app-nemo\x2dunity\x2dautostart@autostart.service - Nemo.
+[   71.019253] target2 systemd[1188]: Started app-uwidgets\x2drunner@autostart.service - UWidgets Runner.
+[   71.042398] target2 uwidgets-runner[2198]: No widgets found.
+[   71.081053] target2 systemd[1188]: Started app-unity\x2dindicator\x2dappearance@autostart.service - Unity Indicator Appearance.
+[   71.093841] target2 systemd[1188]: Started app-notify\x2dosd@autostart.service - Notify OSD.
+[   71.165629] target2 systemd[1188]: Started app-pulseaudio@autostart.service - PulseAudio Sound System.
+[   71.202679] target2 gnome-keyring-daemon[2073]: The PKCS#11 component was already initialized
+[   71.202693] target2 gnome-keyring-daemon[2073]: The PKCS#11 component was already initialized
+[   71.203440] target2 gnome-keyring-daemon[2202]: discover_other_daemon: 1GNOME_KEYRING_CONTROL=/run/user/1000/keyring
+[   71.202720] target2 gnome-keyring-daemon[2073]: The Secret Service was already initialized
+[   71.203824] target2 gnome-keyring-daemon[2203]: discover_other_daemon: 1GNOME_KEYRING_CONTROL=/run/user/1000/keyring
+[   71.202724] target2 gnome-keyring-daemon[2073]: The Secret Service was already initialized
+[   71.202843] target2 gnome-keyring-daemon[2202]: discover_other_daemon: 1
+[   71.203317] target2 gnome-keyring-daemon[2203]: discover_other_daemon: 1
+[   71.255176] target2 systemd[1188]: Started app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service - Mount Helper.
+[   71.264121] target2 systemd[1188]: Started app-xapp\x2dsn\x2dwatcher@autostart.service - xapp-sn-watcher.
+[   71.387829] target2 systemd[1188]: Started app-update\x2dnotifier@autostart.service - Update Notifier.
+[   71.402419] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='org.gnome.zeitgeist.Engine' unit='zeitgeist.service' requested by ':1.22' (uid=1000 pid=2151 comm="/usr/bin/zeitgeist-datahub" label="unconfined")
+[   71.403886] target2 systemd[1188]: Starting zeitgeist.service - Zeitgeist activity log service...
+[   71.515474] target2 systemd-prestart-check[2238]: grep: /usr/share/gnome-session/sessions/ubuntu.session: Нет такого файла или каталога
+[   73.067179] target2 indicator-sound[2167]: volume-control-pulse.vala:750: Unable to connect to dbus server at 'unix:path=/run/user/1000/pulse/dbus-socket': Не удалось подключиться: Нет такого файла или каталога
+[   73.390877] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='org.ayatana.bamf' unit='bamfdaemon.service' requested by ':1.39' (uid=1000 pid=2172 comm="/usr/lib/x86_64-linux-gnu/hud/window-stack-bridge" label="unconfined")
+[   73.663538] target2 cinnamon-session[2168]: cinnamon-session-binary[2168]: WARNING: t+0.39129s: logind session 3 taken from User.Display
+[   73.663764] target2 cinnamon-session-binary[2168]: WARNING: t+0.39129s: logind session 3 taken from User.Display
+[   73.748637] target2 sshd-session[2384]: Received disconnect from 192.168.56.10 port 59852:11: disconnected by user
+[   73.748775] target2 sshd-session[2384]: Disconnected from user mike 192.168.56.10 port 59852
+[   73.763972] target2 compiz-profile-selector[2275]: OpenGL vendor string:   VMware, Inc.
+[   73.763972] target2 compiz-profile-selector[2275]: OpenGL renderer string: SVGA3D; build: RELEASE;  LLVM;
+[   73.763972] target2 compiz-profile-selector[2275]: OpenGL version string:  4.1 (Compatibility Profile) Mesa 26.0.8-1ubuntu0.3
+[   73.763972] target2 compiz-profile-selector[2275]: Not software rendered:    yes
+[   73.763972] target2 compiz-profile-selector[2275]: Not blacklisted:          yes
+[   73.763972] target2 compiz-profile-selector[2275]: GLX fbconfig:             yes
+[   73.763972] target2 compiz-profile-selector[2275]: GLX texture from pixmap:  yes
+[   73.763972] target2 compiz-profile-selector[2275]: GL npot or rect textures: yes
+[   73.763972] target2 compiz-profile-selector[2275]: GL vertex program:        yes
+[   73.763972] target2 compiz-profile-selector[2275]: GL fragment program:      yes
+[   73.763972] target2 compiz-profile-selector[2275]: GL vertex buffer object:  yes
+[   73.763972] target2 compiz-profile-selector[2275]: GL framebuffer object:    yes
+[   73.763972] target2 compiz-profile-selector[2275]: GL version is 1.4+:       yes
+[   73.763972] target2 compiz-profile-selector[2275]: Unity 3D supported:       yes
+[   73.869510] target2 compiz-profile-selector[2252]: Using compiz profile 'ubuntu:unity'
+[   73.871445] target2 compiz-profile-selector[2394]: dbus-update-activation-environment: setting COMPIZ_CONFIG_PROFILE=ubuntu
+[   73.874471] target2 compiz-profile-selector[2395]: dbus-update-activation-environment: setting UNITY_HAS_3D_SUPPORT=true
+[   73.877621] target2 compiz-profile-selector[2396]: dbus-update-activation-environment: setting UNITY_DEFAULT_PROFILE=unity
+[   74.571405] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='org.a11y.Bus' unit='at-spi-dbus-bus.service' requested by ':1.44' (uid=1000 pid=2173 comm="/usr/bin/a11y-profile-manager-indicator" label="unconfined")
+[   74.575500] target2 systemd[1188]: Starting at-spi-dbus-bus.service - Accessibility services bus...
+[   74.644155] target2 fcitx-qimpanel-autostart[2178]: Fcitx seems is not running
+[   74.714177] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'org.a11y.Bus'
+[   74.714328] target2 systemd[1188]: Started at-spi-dbus-bus.service - Accessibility services bus.
+[   74.796512] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='org.gnome.zeitgeist.SimpleIndexer' unit='zeitgeist-fts.service' requested by ':1.38' (uid=1000 pid=2321 comm="/usr/bin/zeitgeist-daemon" label="unconfined")
+[   74.796569] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'org.gnome.zeitgeist.Engine'
+[   74.798131] target2 systemd[1188]: Started zeitgeist.service - Zeitgeist activity log service.
+[   74.799498] target2 systemd[1188]: Starting zeitgeist-fts.service - Zeitgeist full-text search indexer...
+[   74.868634] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='org.gnome.evolution.dataserver.Sources5' unit='evolution-source-registry.service' requested by ':1.60' (uid=1000 pid=2158 comm="/usr/lib/x86_64-linux-gnu/indicator-datetime/indic" label="unconfined")
+[   74.875182] target2 systemd[1188]: Starting evolution-source-registry.service - Evolution source registry...
+[   74.975163] target2 zeitgeist-datahub[2458]: zeitgeist-datahub.vala:227: Unable to get name "org.gnome.zeitgeist.datahub" on the bus!
+[   75.023767] target2 indicator-datet[2158]: could not find the desktop file for 'org.gnome.Calendar.desktop'
+[   75.056393] target2 at-spi-bus-launcher[2453]: dbus-daemon[2453]: Activating service name='org.a11y.atspi.Registry' requested by ':1.1' (uid=1000 pid=2159 comm="/usr/libexec/indicator-keyboard/indicator-keyboard" label="unconfined")
+[   75.175424] target2 nemo-desktop[2187]: Current gtk theme is not known to have nemo support (Yaru) - checking...
+[   75.195371] target2 at-spi-bus-launcher[2453]: dbus-daemon[2453]: Successfully activated service 'org.a11y.atspi.Registry'
+[   75.195527] target2 at-spi-bus-launcher[2494]: SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+[   75.366158] target2 nm-applet[2188]: libayatana-appindicator is deprecated. Please use libayatana-appindicator-glib in newly written code.
+[   75.601960] target2 unity-indicator-appearance[2200]: libayatana-appindicator is deprecated. Please use libayatana-appindicator-glib in newly written code.
+[   76.108642] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'org.ayatana.bamf'
+[   76.110262] target2 systemd[1188]: Started bamfdaemon.service - BAMF Application Matcher Framework.
+[   76.147872] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='org.gtk.vfs.UDisks2VolumeMonitor' unit='gvfs-udisks2-volume-monitor.service' requested by ':1.29' (uid=1000 pid=2195 comm="/usr/lib/unity-settings-daemon/unity-fallback-moun" label="unconfined")
+[   76.151163] target2 systemd[1188]: Starting gvfs-udisks2-volume-monitor.service - Virtual filesystem service - disk device monitor...
+[   76.163571] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='ca.desrt.dconf' unit='dconf.service' requested by ':1.72' (uid=1000 pid=2397 comm="/usr/lib/x86_64-linux-gnu/unity/compiz-config-prof" label="unconfined")
+[   76.165435] target2 systemd[1188]: Starting dconf.service - User preferences database...
+[   76.208235] target2 window-stack-bridge[2172]: QDBusConnection: name 'org.ayatana.bamf' had owner '' but we thought it was ':1.35'
+[   76.267043] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'org.gnome.zeitgeist.SimpleIndexer'
+[   76.267540] target2 systemd[1188]: Started zeitgeist-fts.service - Zeitgeist full-text search indexer.
+[   76.312866] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'ca.desrt.dconf'
+[   76.313436] target2 systemd[1188]: Started dconf.service - User preferences database.
+[   76.324967] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'org.gtk.vfs.UDisks2VolumeMonitor'
+[   76.325271] target2 systemd[1188]: Started gvfs-udisks2-volume-monitor.service - Virtual filesystem service - disk device monitor.
+[   76.333021] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='org.gtk.vfs.MTPVolumeMonitor' unit='gvfs-mtp-volume-monitor.service' requested by ':1.29' (uid=1000 pid=2195 comm="/usr/lib/unity-settings-daemon/unity-fallback-moun" label="unconfined")
+[   76.335334] target2 systemd[1188]: Starting gvfs-mtp-volume-monitor.service - Virtual filesystem service - Media Transfer Protocol monitor...
+[   76.643445] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'org.gtk.vfs.MTPVolumeMonitor'
+[   76.643806] target2 systemd[1188]: Started gvfs-mtp-volume-monitor.service - Virtual filesystem service - Media Transfer Protocol monitor.
+[   76.647610] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='org.gtk.vfs.GoaVolumeMonitor' unit='gvfs-goa-volume-monitor.service' requested by ':1.29' (uid=1000 pid=2195 comm="/usr/lib/unity-settings-daemon/unity-fallback-moun" label="unconfined")
+[   76.649527] target2 systemd[1188]: Starting gvfs-goa-volume-monitor.service - Virtual filesystem service - GNOME Online Accounts monitor...
+[   77.450201] target2 update-notifier[2197]: libayatana-appindicator is deprecated. Please use libayatana-appindicator-glib in newly written code.
+[   77.454959] target2 a11y-profile-manager-indicator[2173]: libayatana-appindicator is deprecated. Please use libayatana-appindicator-glib in newly written code.
+[   77.470097] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'org.gtk.vfs.GoaVolumeMonitor'
+[   77.470704] target2 systemd[1188]: Started gvfs-goa-volume-monitor.service - Virtual filesystem service - GNOME Online Accounts monitor.
+[   77.474513] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='org.gtk.vfs.GPhoto2VolumeMonitor' unit='gvfs-gphoto2-volume-monitor.service' requested by ':1.29' (uid=1000 pid=2195 comm="/usr/lib/unity-settings-daemon/unity-fallback-moun" label="unconfined")
+[   77.477189] target2 systemd[1188]: Starting gvfs-gphoto2-volume-monitor.service - Virtual filesystem service - digital camera monitor...
+[   77.825849] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='org.gtk.vfs.Metadata' unit='gvfs-metadata.service' requested by ':1.27' (uid=1000 pid=2188 comm="/usr/bin/nm-applet" label="unconfined")
+[   77.832572] target2 systemd[1188]: Starting gvfs-metadata.service - Virtual filesystem metadata service...
+[   78.283080] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'org.gtk.vfs.GPhoto2VolumeMonitor'
+[   78.283787] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'org.gtk.vfs.Metadata'
+[   78.284571] target2 systemd[1188]: Started gvfs-gphoto2-volume-monitor.service - Virtual filesystem service - digital camera monitor.
+[   78.284741] target2 systemd[1188]: Started gvfs-metadata.service - Virtual filesystem metadata service.
+[   78.291987] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='org.gtk.vfs.AfcVolumeMonitor' unit='gvfs-afc-volume-monitor.service' requested by ':1.29' (uid=1000 pid=2195 comm="/usr/lib/unity-settings-daemon/unity-fallback-moun" label="unconfined")
+[   78.296153] target2 systemd[1188]: Starting gvfs-afc-volume-monitor.service - Virtual filesystem service - Apple File Conduit monitor...
+[   78.954671] target2 sshd-session[2674]: Received disconnect from 192.168.56.10 port 55824:11: disconnected by user
+[   78.954782] target2 sshd-session[2674]: Disconnected from user mike 192.168.56.10 port 55824
+[   79.098459] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'org.gtk.vfs.AfcVolumeMonitor'
+[   79.098967] target2 systemd[1188]: Started gvfs-afc-volume-monitor.service - Virtual filesystem service - Apple File Conduit monitor.
+[   79.159517] target2 nemo-desktop[2187]: nemo-desktop: session is not cinnamon (checked XDG_SESSION_DESKTOP,DESKTOP_SESSION environment variables.) Applying default behavior
+[   79.238889] target2 spice-vdagent[2507]: vdagent virtio channel /dev/virtio-ports/com.redhat.spice.0 does not exist, exiting
+[   79.328381] target2 compiz-profile-selector[2397]: compizconfig - Info: Backend     : gsettings
+[   79.328381] target2 compiz-profile-selector[2397]: compizconfig - Info: Integration : true
+[   79.328381] target2 compiz-profile-selector[2397]: compizconfig - Info: Profile     : unity
+[   79.328381] target2 compiz-profile-selector[2397]: We're already using profile 'unity', no need to switch
+[   79.692273] target2 compiz-profile-selector[2692]: compizconfig - Info: Backend     : gsettings
+[   79.692273] target2 compiz-profile-selector[2692]: compizconfig - Info: Integration : true
+[   79.692273] target2 compiz-profile-selector[2692]: compizconfig - Info: Profile     : unity
+[   79.695069] target2 systemd[1188]: Started unity7.service - Unity Shell v7.
+[   79.695410] target2 systemd[1188]: Reached target unity-session.target - User systemd services for the Unity graphical session.
+[   79.695655] target2 systemd[1188]: Reached target xdg-desktop-autostart.target - Startup of XDG autostart applications.
+[   79.696939] target2 systemd[1188]: Starting unity-panel-service.service - Backing Service for the Unity Panel...
+[   79.713692] target2 systemd-prestart-check[2707]: grep: /usr/share/gnome-session/sessions/ubuntu.session: Нет такого файла или каталога
+[   79.716561] target2 systemd[1188]: Started unity-panel-service.service - Backing Service for the Unity Panel.
+[   80.116300] target2 compiz[2704]: GTK-NoCSD: inactive in compiz
+[   80.118202] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Loading plugin: core
+[   80.175253] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Starting plugin: core
+[   80.447553] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Loading plugin: ccp
+[   80.546440] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Starting plugin: ccp
+[   80.557477] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Loading plugin: composite
+[   80.672771] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Starting plugin: composite
+[   80.692630] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Loading plugin: opengl
+[   80.886338] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Starting plugin: opengl
+[   80.930920] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'org.gnome.evolution.dataserver.Sources5'
+[   80.931942] target2 systemd[1188]: Started evolution-source-registry.service - Evolution source registry.
+[   80.947373] target2 compiz[2704]: /usr/bin/Compiz (opengl) - Info: GLX_EXT_buffer_age is supported
+[   80.962390] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='org.gnome.evolution.dataserver.Calendar8' unit='evolution-calendar-factory.service' requested by ':1.60' (uid=1000 pid=2158 comm="/usr/lib/x86_64-linux-gnu/indicator-datetime/indic" label="unconfined")
+[   80.964428] target2 systemd[1188]: Starting evolution-calendar-factory.service - Evolution calendar service...
+[   80.992392] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Loading plugin: place
+[   81.146205] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Starting plugin: place
+[   81.147072] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Loading plugin: regex
+[   81.358578] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Starting plugin: regex
+[   81.379836] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Loading plugin: resize
+[   81.754839] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Starting plugin: resize
+[   81.757717] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Loading plugin: session
+[   81.776806] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Starting plugin: session
+[   81.777958] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Loading plugin: snap
+[   81.818732] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Starting plugin: snap
+[   81.819687] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Loading plugin: vpswitch
+[   81.879777] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Starting plugin: vpswitch
+[   81.880833] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Loading plugin: wall
+[   81.936770] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Starting plugin: wall
+[   81.964254] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Loading plugin: animation
+[   82.063179] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Starting plugin: animation
+[   82.068907] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Loading plugin: compiztoolbox
+[   82.214408] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Starting plugin: compiztoolbox
+[   82.214408] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Loading plugin: fade
+[   82.333752] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Starting plugin: fade
+[   82.334211] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Loading plugin: grid
+[   82.362445] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Starting plugin: grid
+[   82.366383] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Loading plugin: imgpng
+[   82.389292] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Starting plugin: imgpng
+[   82.389380] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Loading plugin: mousepoll
+[   82.447600] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Starting plugin: mousepoll
+[   82.447755] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Loading plugin: move
+[   82.475908] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Starting plugin: move
+[   82.476462] target2 nemo-desktop[2187]: Action '90_new-launcher.nemo_action' is missing dependency: cinnamon-desktop-editor
+[   82.480809] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Loading plugin: scale
+[   82.500870] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Starting plugin: scale
+[   82.760099] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Loading plugin: workarounds
+[   82.822896] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Starting plugin: workarounds
+[   82.823499] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Loading plugin: expo
+[   82.858555] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Starting plugin: expo
+[   82.860559] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Loading plugin: ezoom
+[   82.872831] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Starting plugin: ezoom
+[   82.873761] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Loading plugin: switcher
+[   82.948641] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Starting plugin: switcher
+[   82.950730] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Loading plugin: unityshell
+[   83.477959] target2 onboard[2190]: 23:11:24.410 WARNING Config: mousetweaks GSettings schema not found, mousetweaks integration disabled.
+[   84.167306] target2 sshd-session[2887]: Received disconnect from 192.168.56.10 port 55826:11: disconnected by user
+[   84.167433] target2 sshd-session[2887]: Disconnected from user mike 192.168.56.10 port 55826
+[   84.338988] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'org.gnome.evolution.dataserver.Calendar8'
+[   84.339585] target2 systemd[1188]: Started evolution-calendar-factory.service - Evolution calendar service.
+[   84.347600] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='org.gnome.evolution.dataserver.AddressBook10' unit='evolution-addressbook-factory.service' requested by ':1.89' (uid=1000 pid=2790 comm="/usr/libexec/evolution-calendar-factory" label="unconfined")
+[   84.349940] target2 systemd[1188]: Starting evolution-addressbook-factory.service - Evolution address book service...
+[   84.903366] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'org.gnome.evolution.dataserver.AddressBook10'
+[   84.903746] target2 systemd[1188]: Started evolution-addressbook-factory.service - Evolution address book service.
+[   85.024752] target2 nemo-desktop[2187]: Current gtk theme is not known to have nemo support (Yaru-dark) - checking...
+[   85.273207] target2 compiz[2704]: /usr/bin/compiz (core) - Info: Starting plugin: unityshell
+[   85.627769] target2 sudo[2969]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+[   85.627857] target2 sudo[2969]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/systemctl restart lightdm
+[   85.637281] target2 at-spi-bus-launcher[2494]: X connection to :0 broken (explicit kill or server shutdown).
+[   85.645843] target2 pulseaudio[1224]: X11 I/O error handler called
+[   85.648359] target2 pulseaudio[1224]: X11 I/O error exit handler called, preparing to tear down X11 modules
+[   85.661559] target2 systemd[1188]: app-notify\x2dosd@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[   85.662101] target2 systemd[1188]: app-notify\x2dosd@autostart.service: Failed with result 'exit-code'.
+[   85.665894] target2 systemd[1188]: app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[   85.666224] target2 systemd[1188]: app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service: Failed with result 'exit-code'.
+[   85.673661] target2 systemd[1188]: app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[   85.675994] target2 systemd[1188]: bamfdaemon.service: Main process exited, code=exited, status=1/FAILURE
+[   85.676479] target2 systemd[1188]: bamfdaemon.service: Failed with result 'exit-code'.
+[   85.680217] target2 systemd[1188]: app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[   85.680467] target2 systemd[1188]: app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service: Failed with result 'exit-code'.
+[   85.683266] target2 systemd[1188]: app-onboard\x2dautostart@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[   85.683663] target2 systemd[1188]: app-onboard\x2dautostart@autostart.service: Failed with result 'exit-code'.
+[   85.684422] target2 systemd[1188]: app-unity\x2dindicator\x2dappearance@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[   85.684765] target2 systemd[1188]: app-unity\x2dindicator\x2dappearance@autostart.service: Failed with result 'exit-code'.
+[   85.685756] target2 systemd[1188]: app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[   85.686063] target2 systemd[1188]: app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service: Failed with result 'exit-code'.
+[   85.692582] target2 systemd[1188]: app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service: Failed with result 'exit-code'.
+[   85.692987] target2 systemd[1188]: app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service: Consumed 233ms CPU time over 15.029s wall clock time, 89.7M memory peak.
+[   85.697241] target2 systemd[1188]: unity-settings-daemon.service: Main process exited, code=exited, status=1/FAILURE
+[   85.697337] target2 systemd[1188]: unity-settings-daemon.service: Failed with result 'exit-code'.
+[   85.795993] target2 cinnamon-session[2168]: cinnamon-session-binary[2168]: WARNING: t+12.52190s: logind session 3 (/org/freedesktop/login1/session/_33) was removed
+[   85.795993] target2 cinnamon-session[2168]: cinnamon-session-binary[2168]: WARNING: t+12.52198s: The session is being ended from outside; ending it as a logout
+[   85.794131] target2 cinnamon-session-binary[2168]: WARNING: t+12.52190s: logind session 3 (/org/freedesktop/login1/session/_33) was removed
+[   85.794199] target2 cinnamon-session-binary[2168]: WARNING: t+12.52198s: The session is being ended from outside; ending it as a logout
+[   85.824463] target2 systemd[1188]: unity-settings-daemon.service: Scheduled restart job, restart counter is at 1.
+[   85.824553] target2 systemd[1188]: bamfdaemon.service: Scheduled restart job, restart counter is at 1.
+[   85.862214] target2 systemd[1188]: Starting bamfdaemon.service - BAMF Application Matcher Framework...
+[   85.867079] target2 systemd[1188]: Started unity-settings-daemon.service - Unity Settings Daemon.
+[   85.901593] target2 bamfdaemon[3068]: cannot open display: :0
+[   85.914560] target2 systemd[1188]: indicator-keyboard.service: Main process exited, code=exited, status=1/FAILURE
+[   85.914650] target2 systemd[1188]: indicator-keyboard.service: Failed with result 'exit-code'.
+[   85.915341] target2 systemd[1188]: bamfdaemon.service: Main process exited, code=exited, status=1/FAILURE
+[   85.915584] target2 systemd[1188]: bamfdaemon.service: Failed with result 'exit-code'.
+[   85.915796] target2 systemd[1188]: Failed to start bamfdaemon.service - BAMF Application Matcher Framework.
+[   85.933194] target2 systemd[1188]: unity7.service: Main process exited, code=exited, status=1/FAILURE
+[   85.933292] target2 systemd[1188]: unity7.service: Failed with result 'exit-code'.
+[   85.962579] target2 unity-settings-daemon[3074]: Unable to initialize GTK+
+[   85.972816] target2 systemd[1188]: unity-settings-daemon.service: Main process exited, code=exited, status=1/FAILURE
+[   85.972907] target2 systemd[1188]: unity-settings-daemon.service: Failed with result 'exit-code'.
+[   85.973873] target2 systemd[1188]: app-nemo\x2dunity\x2dautostart@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[   85.973975] target2 systemd[1188]: app-nemo\x2dunity\x2dautostart@autostart.service: Failed with result 'exit-code'.
+[   85.986528] target2 systemd[1188]: app-nm\x2dapplet@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[   85.990274] target2 systemd[1188]: app-nm\x2dapplet@autostart.service: Failed with result 'exit-code'.
+[   86.016593] target2 systemd[1188]: indicator-keyboard.service: Scheduled restart job, restart counter is at 1.
+[   86.016694] target2 systemd[1188]: bamfdaemon.service: Scheduled restart job, restart counter is at 2.
+[   86.017653] target2 systemd[1188]: Starting bamfdaemon.service - BAMF Application Matcher Framework...
+[   86.025163] target2 systemd[1188]: Started indicator-keyboard.service - Indicator Keyboard Backend.
+[   86.063398] target2 sudo[2969]: pam_unix(sudo:session): session closed for user root
+[   86.067488] target2 sshd-session[2968]: Received disconnect from 192.168.56.10 port 55840:11: disconnected by user
+[   86.067589] target2 sshd-session[2968]: Disconnected from user mike 192.168.56.10 port 55840
+[   86.077309] target2 bamfdaemon[3116]: cannot open display: :0
+[   86.080236] target2 systemd[1188]: bamfdaemon.service: Main process exited, code=exited, status=1/FAILURE
+[   86.080324] target2 systemd[1188]: bamfdaemon.service: Failed with result 'exit-code'.
+[   86.081105] target2 systemd[1188]: Failed to start bamfdaemon.service - BAMF Application Matcher Framework.
+[   86.081295] target2 systemd[1188]: unity-settings-daemon.service: Scheduled restart job, restart counter is at 2.
+[   86.082278] target2 systemd[1188]: Started unity-settings-daemon.service - Unity Settings Daemon.
+[   86.119712] target2 systemd[1188]: unity-panel-service.service: Main process exited, code=exited, status=1/FAILURE
+[   86.126503] target2 systemd[1188]: unity-panel-service.service: Failed with result 'exit-code'.
+[   86.236656] target2 pulseaudio[1224]: GetManagedObjects() failed: org.freedesktop.DBus.Error.NoReply: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.
+[   86.266651] target2 systemd[1188]: bamfdaemon.service: Scheduled restart job, restart counter is at 3.
+[   86.266839] target2 systemd[1188]: unity-panel-service.service: Scheduled restart job, restart counter is at 1.
+[   86.267696] target2 systemd[1188]: Starting bamfdaemon.service - BAMF Application Matcher Framework...
+[   86.271316] target2 systemd[1188]: Starting unity-panel-service.service - Backing Service for the Unity Panel...
+[   86.314372] target2 systemd-prestart-check[3191]: grep: /usr/share/gnome-session/sessions/ubuntu.session: Нет такого файла или каталога
+[   86.316333] target2 systemd[1188]: Started unity-panel-service.service - Backing Service for the Unity Panel.
+[   86.361205] target2 sshd-session[3194]: Received disconnect from 192.168.56.10 port 55842:11: disconnected by user
+[   86.361668] target2 sshd-session[3194]: Disconnected from user mike 192.168.56.10 port 55842
+[   86.570706] target2 indicator-keyboard-service[3117]: Authorization required, but no authorization protocol specified
+[   86.571054] target2 bamfdaemon[3174]: Authorization required, but no authorization protocol specified
+[   86.571279] target2 unity-panel-service[3193]: Authorization required, but no authorization protocol specified
+[   86.569768] target2 indicator-keyboard-service[3117]: gtk_icon_theme_get_for_screen: assertion 'GDK_IS_SCREEN (screen)' failed
+[   86.571545] target2 bamfdaemon[3174]: cannot open display: :0
+[   86.571689] target2 unity-settings-daemon-localeexec[3130]: Authorization required, but no authorization protocol specified
+[   86.572928] target2 unity-settings-daemon[3130]: Unable to initialize GTK+
+[   86.575001] target2 unity-panel-service[3193]: cannot open display: :0
+[   86.575324] target2 systemd[1188]: unity-settings-daemon.service: Main process exited, code=exited, status=1/FAILURE
+[   86.575458] target2 systemd[1188]: unity-settings-daemon.service: Failed with result 'exit-code'.
+[   86.578252] target2 systemd[1188]: bamfdaemon.service: Main process exited, code=exited, status=1/FAILURE
+[   86.578341] target2 systemd[1188]: bamfdaemon.service: Failed with result 'exit-code'.
+[   86.578555] target2 systemd[1188]: Failed to start bamfdaemon.service - BAMF Application Matcher Framework.
+[   86.579685] target2 systemd[1188]: unity-panel-service.service: Main process exited, code=exited, status=1/FAILURE
+[   86.579768] target2 systemd[1188]: unity-panel-service.service: Failed with result 'exit-code'.
+[   86.766774] target2 systemd[1188]: unity-settings-daemon.service: Scheduled restart job, restart counter is at 3.
+[   86.767299] target2 systemd[1188]: app-onboard\x2dautostart@autostart.service: Scheduled restart job, restart counter is at 1.
+[   86.767497] target2 systemd[1188]: app-unity\x2dindicator\x2dappearance@autostart.service: Scheduled restart job, restart counter is at 1.
+[   86.767647] target2 systemd[1188]: app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service: Scheduled restart job, restart counter is at 1.
+[   86.767870] target2 systemd[1188]: unity-panel-service.service: Scheduled restart job, restart counter is at 2.
+[   86.767953] target2 systemd[1188]: bamfdaemon.service: Scheduled restart job, restart counter is at 4.
+[   86.770371] target2 systemd[1188]: Starting app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service - Accessibility Profile Manager Indicator...
+[   86.773460] target2 systemd[1188]: Starting app-onboard\x2dautostart@autostart.service - Onboard...
+[   86.778622] target2 systemd[1188]: Starting app-unity\x2dindicator\x2dappearance@autostart.service - Unity Indicator Appearance...
+[   86.779860] target2 systemd[1188]: Starting bamfdaemon.service - BAMF Application Matcher Framework...
+[   86.782387] target2 systemd[1188]: Starting unity-panel-service.service - Backing Service for the Unity Panel...
+[   86.786462] target2 systemd[1188]: Started unity-settings-daemon.service - Unity Settings Daemon.
+[   86.809204] target2 systemd[1188]: Started app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service - Accessibility Profile Manager Indicator.
+[   86.824252] target2 systemd[1188]: Started app-unity\x2dindicator\x2dappearance@autostart.service - Unity Indicator Appearance.
+[   86.858020] target2 im-config[3309]: @ IM_CONFIG_ENTRY='profile' XDG_SESSION_TYPE ='x11' UID=1000 PID=3235 PPID=3215
+[   86.864065] target2 im-config[3311]:   GTK_IM_MODULE='' QT_IM_MODULE='' CLUTTER_IM_MODULE='' SDL_IM_MODULE='' XMODIFIERS=''
+[   86.869923] target2 im-config[3313]:   Set IM_CONFIG_CURRENT_DESKTOP <- XDG_CURRENT_DESKTOP='Unity:Unity7:ubuntu'
+[   86.921336] target2 systemd-prestart-check[3294]: grep: /usr/share/gnome-session/sessions/ubuntu.session: Нет такого файла или каталога
+[   86.923588] target2 systemd[1188]: Started unity-panel-service.service - Backing Service for the Unity Panel.
+[   86.966653] target2 im-config[3361]: Parse /etc/default/im-config
+[   86.983114] target2 im-config[3369]: Set
+[   87.000669] target2 im-config[3377]: Set
+[   87.017719] target2 im-config[3385]: Set
+[   87.031352] target2 systemd[1188]: Started app-onboard\x2dautostart@autostart.service - Onboard.
+[   87.031611] target2 systemd[1188]: app-nemo\x2dunity\x2dautostart@autostart.service: Scheduled restart job, restart counter is at 1.
+[   87.033354] target2 im-config[3393]: Set
+[   87.050501] target2 systemd[1188]: Starting app-nemo\x2dunity\x2dautostart@autostart.service - Nemo...
+[   87.051977] target2 im-config[3402]: Set
+[   87.078101] target2 im-config[3411]: Set
+[   87.106711] target2 im-config[3426]: Set
+[   87.126465] target2 im-config[3434]: @ IM_CONFIG_ENTRY='xsession' XDG_SESSION_TYPE ='x11' UID=1000 PID=3235 PPID=3215
+[   87.133560] target2 im-config[3439]:   GTK_IM_MODULE='' QT_IM_MODULE='' CLUTTER_IM_MODULE='' SDL_IM_MODULE='' XMODIFIERS=''
+[   87.141580] target2 im-config[3441]:   Set IM_CONFIG_CURRENT_DESKTOP <- XDG_CURRENT_DESKTOP='Unity:Unity7:ubuntu'
+[   87.150688] target2 im-config[3443]:   Set environment variables from /etc/X11/Xsession.d/70im-config_launch (all empty strings)
+[   87.161255] target2 im-config[3449]:   @ IM_CONFIG_PHASE='1'
+[   87.169988] target2 im-config[3453]:     Source IM_CONFIG_XINPUTRC_SYS='/etc/X11/xinit/xinputrc' (system)
+[   87.177590] target2 systemd[1188]: Started app-nemo\x2dunity\x2dautostart@autostart.service - Nemo.
+[   87.177729] target2 im-config[3455]:     run_im: source 'default.rc'.
+[   87.187609] target2 im-config[3457]:     run_im: source 'auto.rc'.
+[   87.200832] target2 im-config[3466]:     is_package_installed(''): No (1), as expected for ''
+[   87.208297] target2 im-config[3468]:     echo_auto_selected_im: im=$(echo_highest_priority_installed_im) for not_GNOME and not_CJKV
+[   87.264110] target2 im-config[3477]:     is_package_installed(ibus): Yes (0), by executing function 'package_auto' in 'ibus.conf'.
+[   87.273987] target2 im-config[3479]:     echo_highest_priority_installed_im 'ibus'
+[   87.315574] target2 im-config[3484]:     run_im: source 'ibus.rc'.
+[   87.323484] target2 im-config[3489]:   >>> GTK_IM_MODULE='ibus' QT_IM_MODULE='ibus' CLUTTER_IM_MODULE='ibus' SDL_IM_MODULE='' XMODIFIERS='@im=ibus'
+[   87.326990] target2 a11y-profile-manager-indicator[3269]: libayatana-appindicator is deprecated. Please use libayatana-appindicator-glib in newly written code.
+[   87.332370] target2 im-config[3491]:   EXIT @xsession IM_CONFIG_ENTRY='xsession' (/etc/X11/Xsession.d/70im-config_launch)
+[   87.333653] target2 at-spi-bus-launcher[2453]: dbus-daemon[2453]: Activating service name='org.a11y.atspi.Registry' requested by ':1.20' (uid=1000 pid=3269 comm="/usr/bin/a11y-profile-manager-indicator" label="unconfined")
+[   87.349433] target2 at-spi-bus-launcher[2453]: dbus-daemon[2453]: Successfully activated service 'org.a11y.atspi.Registry'
+[   87.349647] target2 at-spi-bus-launcher[3495]: SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+[   87.376941] target2 systemd[1188]: Started bamfdaemon.service - BAMF Application Matcher Framework.
+[   87.518935] target2 nemo-desktop[3451]: Failed to register client: GDBus.Error:org.gnome.SessionManager.NotInRunning: Unable to register client
+[   87.523092] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='org.freedesktop.portal.Desktop' unit='xdg-desktop-portal.service' requested by ':1.99' (uid=1000 pid=3451 comm="/usr/bin/nemo-desktop" label="unconfined")
+[   87.525319] target2 systemd[1188]: Starting xdg-desktop-portal.service - Portal service...
+[   87.544620] target2 unity-settings-daemon[3262]: Unable to register client: GDBus.Error:org.gnome.SessionManager.NotInRunning: Unable to register client
+[   87.621960] target2 unity-settings-daemon[3262]: failed to get edid: unable to get EDID for output
+[   87.781255] target2 unity-indicator-appearance[3278]: libayatana-appindicator is deprecated. Please use libayatana-appindicator-glib in newly written code.
+[   87.830790] target2 unity-settings-daemon[3262]: unable to get EDID for xrandr-Virtual-1: unable to get EDID for output
+[   87.998530] target2 onboard[3292]: 23:11:28.931 WARNING Config: mousetweaks GSettings schema not found, mousetweaks integration disabled.
+[   88.029813] target2 im-config[3677]: @ IM_CONFIG_ENTRY='xsession-im-launch' XDG_SESSION_TYPE ='x11' UID=1000 PID=3235 PPID=3215
+[   88.035396] target2 im-config[3679]:   GTK_IM_MODULE='ibus' QT_IM_MODULE='ibus' CLUTTER_IM_MODULE='ibus' SDL_IM_MODULE='' XMODIFIERS='@im=ibus'
+[   88.039996] target2 im-config[3681]:   Set IM_CONFIG_CURRENT_DESKTOP <- XDG_CURRENT_DESKTOP='Unity:Unity7:ubuntu'
+[   88.044399] target2 im-config[3683]:   BEGIN for xsession-im-launch * x11 (/etc/X11/Xsession.d/99x11-common_start)
+[   88.095319] target2 im-config[3730]: @ IM_CONFIG_ENTRY='subshell' XDG_SESSION_TYPE ='x11' UID=1000 PID=3685 PPID=3235
+[   88.101764] target2 im-config[3731]:   GTK_IM_MODULE='' QT_IM_MODULE='' CLUTTER_IM_MODULE='' SDL_IM_MODULE='' XMODIFIERS=''
+[   88.106153] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='org.freedesktop.impl.portal.PermissionStore' unit='xdg-permission-store.service' requested by ':1.115' (uid=1000 pid=3531 comm="/usr/libexec/xdg-desktop-portal" label="unconfined")
+[   88.108116] target2 systemd[1188]: Starting xdg-permission-store.service - sandboxed app permission store...
+[   88.109910] target2 im-config[3733]:   Set IM_CONFIG_CURRENT_DESKTOP <- XDG_CURRENT_DESKTOP='Unity:Unity7:ubuntu'
+[   88.116194] target2 im-config[3742]:   @ IM_CONFIG_PHASE='1'
+[   88.121378] target2 im-config[3744]:     Source IM_CONFIG_XINPUTRC_SYS='/etc/X11/xinit/xinputrc' (system)
+[   88.126630] target2 im-config[3746]:     run_im: source 'default.rc'.
+[   88.132367] target2 im-config[3748]:     run_im: source 'auto.rc'.
+[   88.140209] target2 im-config[3757]:     is_package_installed(''): No (1), as expected for ''
+[   88.144691] target2 im-config[3758]:     echo_auto_selected_im: im=$(echo_highest_priority_installed_im) for not_GNOME and not_CJKV
+[   88.171644] target2 im-config[3767]:     is_package_installed(ibus): Yes (0), by executing function 'package_auto' in 'ibus.conf'.
+[   88.176489] target2 im-config[3769]:     echo_highest_priority_installed_im 'ibus'
+[   88.181524] target2 im-config[3771]:     run_im: source 'ibus.rc'.
+[   88.186263] target2 im-config[3773]:   >>> GTK_IM_MODULE='ibus' QT_IM_MODULE='ibus' CLUTTER_IM_MODULE='ibus' SDL_IM_MODULE='' XMODIFIERS='@im=ibus'
+[   88.191682] target2 im-config[3775]:   Start daemon from /etc/X11/Xsession.d/99x11-common_start (variables untouched from /etc/X11/Xsession.d/70im-config_launch)
+[   88.197787] target2 im-config[3779]:   @ IM_CONFIG_PHASE='2'
+[   88.203103] target2 im-config[3781]:     Source IM_CONFIG_XINPUTRC_SYS='/etc/X11/xinit/xinputrc' (system)
+[   88.208525] target2 im-config[3783]:     run_im: source 'default.rc'.
+[   88.213802] target2 im-config[3785]:     run_im: source 'auto.rc'.
+[   88.223253] target2 im-config[3794]:     is_package_installed(''): No (1), as expected for ''
+[   88.229320] target2 im-config[3796]:     echo_auto_selected_im: im=$(echo_highest_priority_installed_im) for not_GNOME and not_CJKV
+[   88.256871] target2 im-config[3804]:     is_package_installed(ibus): Yes (0), by executing function 'package_auto' in 'ibus.conf'.
+[   88.261937] target2 im-config[3806]:     echo_highest_priority_installed_im 'ibus'
+[   88.267236] target2 im-config[3808]:     run_im: source 'ibus.rc'.
+[   88.276097] target2 im-config[3812]:   EXIT  for xsession-im-launch-success * x11 (/etc/X11/Xsession.d/99x11-common_start)
+[   88.297715] target2 systemd[1188]: Stopped target unity-session.target - User systemd services for the Unity graphical session.
+[   88.298628] target2 systemd[1188]: Stopping app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service - Accessibility Profile Manager Indicator...
+[   88.300905] target2 systemd[1188]: Stopping app-indicator\x2dapplication@autostart.service - Indicator Application...
+[   88.301380] target2 systemd[1188]: Stopping app-nemo\x2dunity\x2dautostart@autostart.service - Nemo...
+[   88.301606] target2 systemd[1188]: Stopping app-onboard\x2dautostart@autostart.service - Onboard...
+[   88.301877] target2 systemd[1188]: Stopping app-unity\x2dindicator\x2dappearance@autostart.service - Unity Indicator Appearance...
+[   88.303619] target2 systemd[1188]: Stopping app-update\x2dnotifier@autostart.service - Update Notifier...
+[   88.303911] target2 systemd[1188]: Stopping app-zeitgeist\x2ddatahub@autostart.service - Zeitgeist Datahub...
+[   88.304607] target2 systemd[1188]: Stopping at-spi-dbus-bus.service - Accessibility services bus...
+[   88.305075] target2 systemd[1188]: Stopping bamfdaemon.service - BAMF Application Matcher Framework...
+[   88.306672] target2 systemd[1188]: Stopping gvfs-afc-volume-monitor.service - Virtual filesystem service - Apple File Conduit monitor...
+[   88.307321] target2 systemd[1188]: Stopping gvfs-daemon.service - Virtual filesystem service...
+[   88.307618] target2 systemd[1188]: Stopping gvfs-goa-volume-monitor.service - Virtual filesystem service - GNOME Online Accounts monitor...
+[   88.307842] target2 systemd[1188]: Stopping gvfs-gphoto2-volume-monitor.service - Virtual filesystem service - digital camera monitor...
+[   88.308144] target2 systemd[1188]: Stopping gvfs-metadata.service - Virtual filesystem metadata service...
+[   88.308471] target2 systemd[1188]: Stopping gvfs-mtp-volume-monitor.service - Virtual filesystem service - Media Transfer Protocol monitor...
+[   88.308729] target2 systemd[1188]: Stopping gvfs-udisks2-volume-monitor.service - Virtual filesystem service - disk device monitor...
+[   88.309159] target2 systemd[1188]: Stopping indicator-datetime.service - Indicator Date & Time Backend...
+[   88.309486] target2 systemd[1188]: Stopping indicator-keyboard.service - Indicator Keyboard Backend...
+[   88.311316] target2 systemd[1188]: Stopping indicator-power.service - Indicator Power...
+[   88.311661] target2 systemd[1188]: Stopping indicator-session.service - Indicator Session Service...
+[   88.311913] target2 systemd[1188]: Stopping indicator-sound.service - Indicator Sound Service...
+[   88.327562] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='org.gtk.vfs.Daemon' unit='gvfs-daemon.service' requested by ':1.117' (uid=1000 pid=3811 comm="/usr/bin/ibus-daemon --daemonize --xim" label="unconfined")
+[   88.331452] target2 cinnamon-session[2168]: cinnamon-session-binary[2168]: WARNING: t+15.05923s: could not get session class: No such device or address
+[   88.331800] target2 cinnamon-session-binary[2168]: WARNING: t+15.05923s: could not get session class: No such device or address
+[   88.334212] target2 unity-panel-service[3337]: Could not activate service 'indicator-keyboard': GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.indicator.keyboard was not provided by any .service files
+[   88.334723] target2 unity-panel-service[3337]: Could not activate service 'indicator-session': GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.indicator.session was not provided by any .service files
+[   88.344974] target2 systemd[1188]: Stopping unity-panel-service.service - Backing Service for the Unity Panel...
+[   88.345311] target2 systemd[1188]: Stopping unity-session.service - Unity Session Manager...
+[   88.345675] target2 systemd[1188]: Stopping unity-settings-daemon.service - Unity Settings Daemon...
+[   88.347132] target2 systemd[1188]: Stopping window-stack-bridge.service - Window Stack Bridge...
+[   88.347748] target2 systemd[1188]: Stopping zeitgeist-fts.service - Zeitgeist full-text search indexer...
+[   88.348199] target2 systemd[1188]: Stopping zeitgeist.service - Zeitgeist activity log service...
+[   88.354208] target2 systemd[1188]: Stopped app-zeitgeist\x2ddatahub@autostart.service - Zeitgeist Datahub.
+[   88.356128] target2 systemd[1188]: Stopped indicator-datetime.service - Indicator Date & Time Backend.
+[   88.357701] target2 systemd[1188]: Stopped indicator-power.service - Indicator Power.
+[   88.358612] target2 systemd[1188]: Stopped indicator-session.service - Indicator Session Service.
+[   88.359752] target2 unity-panel-service[3337]: Could not activate service 'indicator-datetime': GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.indicator.datetime was not provided by any .service files
+[   88.361100] target2 systemd[1188]: Stopped unity-session.service - Unity Session Manager.
+[   88.361643] target2 systemd[1188]: Stopped window-stack-bridge.service - Window Stack Bridge.
+[   88.362495] target2 systemd[1188]: Stopped app-indicator\x2dapplication@autostart.service - Indicator Application.
+[   88.379704] target2 unity-panel-service[3337]: Could not activate service 'indicator-sound': GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.indicator.sound was not provided by any .service files
+[   88.388815] target2 systemd[1188]: Stopped indicator-sound.service - Indicator Sound Service.
+[   88.389620] target2 systemd[1188]: Stopped app-update\x2dnotifier@autostart.service - Update Notifier.
+[   88.389866] target2 systemd[1188]: app-update\x2dnotifier@autostart.service: Consumed 319ms CPU time over 17.678s wall clock time, 79.2M memory peak.
+[   88.390663] target2 systemd[1188]: Stopped at-spi-dbus-bus.service - Accessibility services bus.
+[   88.391581] target2 systemd[1188]: Stopped zeitgeist-fts.service - Zeitgeist full-text search indexer.
+[   88.393469] target2 systemd[1188]: Stopped gvfs-udisks2-volume-monitor.service - Virtual filesystem service - disk device monitor.
+[   88.396466] target2 systemd[1188]: Stopped gvfs-mtp-volume-monitor.service - Virtual filesystem service - Media Transfer Protocol monitor.
+[   88.397251] target2 systemd[1188]: Stopped gvfs-goa-volume-monitor.service - Virtual filesystem service - GNOME Online Accounts monitor.
+[   88.397990] target2 systemd[1188]: Stopped gvfs-gphoto2-volume-monitor.service - Virtual filesystem service - digital camera monitor.
+[   88.398716] target2 systemd[1188]: Stopped gvfs-metadata.service - Virtual filesystem metadata service.
+[   88.399335] target2 systemd[1188]: Stopped gvfs-afc-volume-monitor.service - Virtual filesystem service - Apple File Conduit monitor.
+[   88.399833] target2 systemd[1188]: Stopped indicator-keyboard.service - Indicator Keyboard Backend.
+[   88.400738] target2 systemd[1188]: Stopped bamfdaemon.service - BAMF Application Matcher Framework.
+[   88.402764] target2 systemd[1188]: Stopped app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service - Accessibility Profile Manager Indicator.
+[   88.403477] target2 systemd[1188]: Stopped app-unity\x2dindicator\x2dappearance@autostart.service - Unity Indicator Appearance.
+[   88.404334] target2 systemd[1188]: Stopped app-onboard\x2dautostart@autostart.service - Onboard.
+[   88.404929] target2 systemd[1188]: Stopped app-nemo\x2dunity\x2dautostart@autostart.service - Nemo.
+[   88.405722] target2 systemd[1188]: Stopped xdg-desktop-portal.service - Portal service.
+[   88.406549] target2 systemd[1188]: Stopped xdg-permission-store.service - sandboxed app permission store.
+[   88.407968] target2 systemd[1188]: Stopped gvfs-daemon.service - Virtual filesystem service.
+[   88.411840] target2 systemd[1188]: Stopped unity-settings-daemon.service - Unity Settings Daemon.
+[   88.412673] target2 systemd[1188]: Stopped target graphical-session.target - Current graphical user session.
+[   88.413266] target2 systemd[1188]: Stopped update-notifier-crash.path - Path trigger for Apport crash notifications.
+[   88.413683] target2 systemd[1188]: Stopped update-notifier-release.path - Path trigger for new release of Ubuntu notifications.
+[   88.414145] target2 systemd[1188]: Stopped target xdg-desktop-autostart.target - Startup of XDG autostart applications.
+[   88.713123] target2 systemd[1188]: Stopped zeitgeist.service - Zeitgeist activity log service.
+[   89.940546] target2 unity-panel-service[3337]: Source ID 4294967295 was not found when attempting to remove it
+[   89.940564] target2 unity-panel-service[3337]: Source ID 4294967295 was not found when attempting to remove it
+[   89.940570] target2 unity-panel-service[3337]: Source ID 4294967295 was not found when attempting to remove it
+[   89.940577] target2 unity-panel-service[3337]: Source ID 4294967295 was not found when attempting to remove it
+[   89.940585] target2 unity-panel-service[3337]: Source ID 4294967295 was not found when attempting to remove it
+[   89.944654] target2 systemd[1188]: Stopped unity-panel-service.service - Backing Service for the Unity Panel.
+[   89.945205] target2 systemd[1188]: unity-panel-service.service: Consumed 1.817s CPU time over 3.364s wall clock time, 14.4M memory peak.
+[   89.945589] target2 systemd[1188]: Stopped target graphical-session-pre.target - Session services which should run early before the graphical session is brought up.
+[   89.946927] target2 systemd[1188]: Starting gvfs-daemon.service - Virtual filesystem service...
+[   89.966184] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+[   89.968921] target2 systemd[1188]: Started gvfs-daemon.service - Virtual filesystem service.
+[   89.992183] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating service name='org.freedesktop.portal.IBus' requested by ':1.117' (uid=1000 pid=3811 comm="/usr/bin/ibus-daemon --daemonize --xim" label="unconfined")
+[   90.013759] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'org.freedesktop.portal.IBus'
+[   90.093145] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='org.a11y.Bus' unit='at-spi-dbus-bus.service' requested by ':1.124' (uid=1000 pid=3877 comm="/usr/libexec/ibus-extension-gtk3" label="unconfined")
+[   90.141238] target2 systemd[1188]: /usr/lib/systemd/user/spice-vdagent.service:23: Unknown key 'StandardError' in section [Install], ignoring.
+[   90.256538] target2 systemd[1188]: Starting at-spi-dbus-bus.service - Accessibility services bus...
+[   90.268679] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'org.a11y.Bus'
+[   90.268964] target2 systemd[1188]: Started at-spi-dbus-bus.service - Accessibility services bus.
+[   90.279058] target2 at-spi-bus-launcher[3922]: dbus-daemon[3922]: Activating service name='org.a11y.atspi.Registry' requested by ':1.1' (uid=1000 pid=3876 comm="/usr/libexec/ibus-ui-gtk3" label="unconfined")
+[   90.298503] target2 at-spi-bus-launcher[3922]: dbus-daemon[3922]: Successfully activated service 'org.a11y.atspi.Registry'
+[   90.298651] target2 at-spi-bus-launcher[3925]: SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+[   90.348510] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='org.gtk.vfs.Metadata' unit='gvfs-metadata.service' requested by ':1.125' (uid=1000 pid=3876 comm="/usr/libexec/ibus-ui-gtk3" label="unconfined")
+[   90.352297] target2 systemd[1188]: Starting gvfs-metadata.service - Virtual filesystem metadata service...
+[   90.363815] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'org.gtk.vfs.Metadata'
+[   90.365368] target2 systemd[1188]: Started gvfs-metadata.service - Virtual filesystem metadata service.
+[   91.246650] target2 systemd[1188]: /usr/lib/systemd/user/spice-vdagent.service:23: Unknown key 'StandardError' in section [Install], ignoring.
+[   91.548087] target2 systemd[1188]: Reload requested from client PID 4146 ('systemctl')...
+[   91.548141] target2 systemd[1188]: Reloading...
+[   91.565381] target2 systemd-xdg-autostart-generator[4156]: Configuration file /etc/xdg/autostart/uwidgets-runner.desktop is marked executable. Please remove executable permission bits. Proceeding anyway.
+[   91.606277] target2 sshd-session[4164]: Received disconnect from 192.168.56.10 port 45366:11: disconnected by user
+[   91.606749] target2 sshd-session[4164]: Disconnected from user mike 192.168.56.10 port 45366
+[   91.653043] target2 systemd[1188]: /usr/lib/systemd/user/spice-vdagent.service:23: Unknown key 'StandardError' in section [Install], ignoring.
+[   91.670909] target2 systemd[1188]: Reloading finished in 122 ms.
+[   91.716437] target2 systemd[1188]: Started update-notifier-crash.path - Path trigger for Apport crash notifications.
+[   91.716511] target2 systemd[1188]: Started update-notifier-release.path - Path trigger for new release of Ubuntu notifications.
+[   91.717691] target2 systemd[1188]: Starting session-migration.service - Session Migration...
+[   91.719318] target2 systemd[1188]: Starting user-session-migration.service - User Session Migration...
+[   91.721225] target2 systemd[1188]: Starting xdg-desktop-portal-rewrite-launchers.service - Rewrite dynamic launcher portal entries...
+[   91.724293] target2 systemd[1188]: Starting xdg-user-dirs.service - User folders update...
+[   91.737485] target2 systemd[1188]: Finished xdg-user-dirs.service - User folders update.
+[   91.738397] target2 systemd[1188]: Finished user-session-migration.service - User Session Migration.
+[   91.739712] target2 systemd[1188]: Finished session-migration.service - Session Migration.
+[   91.742732] target2 systemd[1188]: Finished xdg-desktop-portal-rewrite-launchers.service - Rewrite dynamic launcher portal entries.
+[   91.742966] target2 systemd[1188]: Reached target graphical-session-pre.target - Session services which should run early before the graphical session is brought up.
+[   91.743142] target2 systemd[1188]: Reached target graphical-session.target - Current graphical user session.
+[   91.744496] target2 systemd[1188]: Starting app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service - Accessibility Profile Manager Indicator...
+[   91.747176] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2da11y\x2dsettings@autostart.service - Cinnamon Settings Daemon - a11y-settings...
+[   91.752445] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dautomount@autostart.service - Cinnamon Settings Daemon - automount...
+[   91.754549] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dbackground@autostart.service - Cinnamon Settings Daemon - background...
+[   91.757362] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dclipboard@autostart.service - Cinnamon Settings Daemon - clipboard...
+[   91.760851] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dcolor@autostart.service - Cinnamon Settings Daemon - color...
+[   91.762083] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dhousekeeping@autostart.service - Cinnamon Settings Daemon - housekeeping...
+[   91.763063] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dkeyboard@autostart.service - Cinnamon Settings Daemon - keyboard...
+[   91.763927] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dmedia\x2dkeys@autostart.service - Cinnamon Settings Daemon - media-keys...
+[   91.766227] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dpower@autostart.service - Cinnamon Settings Daemon - power...
+[   91.772699] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dprint\x2dnotifications@autostart.service - Cinnamon Settings Daemon - print-notifications...
+[   91.774409] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dscreensaver\x2dproxy@autostart.service - Cinnamon Settings Daemon - screensaver-proxy...
+[   91.775378] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dsettings\x2dremap@autostart.service - Cinnamon Settings Daemon - settings-remap...
+[   91.779349] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dsmartcard@autostart.service - Cinnamon Settings Daemon - smartcard...
+[   91.781394] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dwacom@autostart.service - Cinnamon Settings Daemon - wacom...
+[   91.785512] target2 systemd[1188]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dxsettings@autostart.service - Cinnamon Settings Daemon - xsettings...
+[   91.793402] target2 systemd[1188]: Starting app-fcitx\x2dqimpanel\x2dautostart@autostart.service - Fcitx Qt IMPanel...
+[   91.798267] target2 systemd[1188]: Starting app-gnome\x2dkeyring\x2dpkcs11@autostart.service - Certificate and Key Storage...
+[   91.800373] target2 systemd[1188]: Starting app-gnome\x2dkeyring\x2dsecrets@autostart.service - Secret Storage Service...
+[   91.803393] target2 systemd[1188]: Starting app-im\x2dlaunch@autostart.service - im-launch...
+[   91.808330] target2 systemd[1188]: Starting app-indicator\x2dapplication@autostart.service - Indicator Application...
+[   91.810730] target2 systemd[1188]: Starting app-light\x2dlocker@autostart.service - Screen Locker...
+[   91.814360] target2 systemd[1188]: Starting app-nemo\x2dunity\x2dautostart@autostart.service - Nemo...
+[   91.827523] target2 systemd[1188]: Starting app-nm\x2dapplet@autostart.service - NetworkManager Applet...
+[   91.830391] target2 systemd[1188]: Starting app-notify\x2dosd@autostart.service - Notify OSD...
+[   91.834058] target2 systemd[1188]: Starting app-onboard\x2dautostart@autostart.service - Onboard...
+[   91.835317] target2 systemd[1188]: Starting app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service - Events and Tasks Reminders...
+[   91.838442] target2 systemd[1188]: Starting app-org.gnome.SettingsDaemon.DiskUtilityNotify@autostart.service - gnome-disk-utility notification plugin for GNOME Settings Daemon...
+[   91.860327] target2 systemd[1188]: Starting app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service - PolicyKit Authentication Agent...
+[   91.863353] target2 systemd[1188]: Starting app-print\x2dapplet@autostart.service - Print Queue Applet...
+[   91.864857] target2 systemd[1188]: Starting app-pulseaudio@autostart.service - PulseAudio Sound System...
+[   91.868143] target2 systemd[1188]: Starting app-snap\x2duserd\x2dautostart@autostart.service - Snap user application autostart helper...
+[   91.869227] target2 systemd[1188]: Starting app-ubuntu\x2dadvantage\x2dnotification@autostart.service - Ubuntu Advantage Notification...
+[   91.876330] target2 systemd[1188]: Starting app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service - Mount Helper...
+[   91.879335] target2 systemd[1188]: Starting app-unity\x2dindicator\x2dappearance@autostart.service - Unity Indicator Appearance...
+[   91.884265] target2 systemd[1188]: Starting app-update\x2dnotifier@autostart.service - Update Notifier...
+[   91.897706] target2 systemd[1188]: Starting app-uwidgets\x2drunner@autostart.service - UWidgets Runner...
+[   91.900012] target2 systemd[1188]: Starting app-xapp\x2dsn\x2dwatcher@autostart.service - xapp-sn-watcher...
+[   91.901291] target2 systemd[1188]: Starting app-zeitgeist\x2ddatahub@autostart.service - Zeitgeist Datahub...
+[   91.903314] target2 systemd[1188]: Starting bamfdaemon.service - BAMF Application Matcher Framework...
+[   91.907619] target2 systemd[1188]: Started indicator-datetime.service - Indicator Date & Time Backend.
+[   91.909175] target2 systemd[1188]: Started indicator-keyboard.service - Indicator Keyboard Backend.
+[   91.912121] target2 systemd[1188]: Started indicator-power.service - Indicator Power.
+[   91.915777] target2 systemd[1188]: Started indicator-session.service - Indicator Session Service.
+[   91.917050] target2 systemd[1188]: Started indicator-sound.service - Indicator Sound Service.
+[   91.917254] target2 systemd[1188]: spice-vdagent.service - Spice guest session agent skipped, unmet condition check ConditionPathExists=/run/spice-vdagentd/spice-vdagent-sock
+[   91.919901] target2 systemd[1188]: Started unity-session.service - Unity Session Manager.
+[   91.923762] target2 systemd[1188]: Started unity-settings-daemon.service - Unity Settings Daemon.
+[   91.928354] target2 systemd[1188]: Starting unity7.service - Unity Shell v7...
+[   91.931723] target2 systemd[1188]: Started window-stack-bridge.service - Window Stack Bridge.
+[   91.934352] target2 systemd[1188]: Started app-im\x2dlaunch@autostart.service - im-launch.
+[   91.934520] target2 systemd[1188]: Started app-snap\x2duserd\x2dautostart@autostart.service - Snap user application autostart helper.
+[   91.934638] target2 systemd[1188]: Started app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service - Events and Tasks Reminders.
+[   91.934754] target2 systemd[1188]: Started app-ubuntu\x2dadvantage\x2dnotification@autostart.service - Ubuntu Advantage Notification.
+[   91.935882] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2da11y\x2dsettings@autostart.service: Skipped due to 'exec-condition'.
+[   91.936274] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2da11y\x2dsettings@autostart.service - Cinnamon Settings Daemon - a11y-settings being skipped.
+[   91.937487] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dautomount@autostart.service: Skipped due to 'exec-condition'.
+[   91.937804] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dautomount@autostart.service - Cinnamon Settings Daemon - automount being skipped.
+[   91.938231] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dbackground@autostart.service: Skipped due to 'exec-condition'.
+[   91.938497] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dbackground@autostart.service - Cinnamon Settings Daemon - background being skipped.
+[   91.938811] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dclipboard@autostart.service: Skipped due to 'exec-condition'.
+[   91.939074] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dclipboard@autostart.service - Cinnamon Settings Daemon - clipboard being skipped.
+[   91.939449] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dcolor@autostart.service: Skipped due to 'exec-condition'.
+[   91.939742] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dcolor@autostart.service - Cinnamon Settings Daemon - color being skipped.
+[   91.940043] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dhousekeeping@autostart.service: Skipped due to 'exec-condition'.
+[   91.940341] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dhousekeeping@autostart.service - Cinnamon Settings Daemon - housekeeping being skipped.
+[   91.941452] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dkeyboard@autostart.service: Skipped due to 'exec-condition'.
+[   91.941737] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dkeyboard@autostart.service - Cinnamon Settings Daemon - keyboard being skipped.
+[   91.942006] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dmedia\x2dkeys@autostart.service: Skipped due to 'exec-condition'.
+[   91.942297] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dmedia\x2dkeys@autostart.service - Cinnamon Settings Daemon - media-keys being skipped.
+[   91.942554] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dpower@autostart.service: Skipped due to 'exec-condition'.
+[   91.942966] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dpower@autostart.service - Cinnamon Settings Daemon - power being skipped.
+[   91.943454] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dprint\x2dnotifications@autostart.service: Skipped due to 'exec-condition'.
+[   91.943717] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dprint\x2dnotifications@autostart.service - Cinnamon Settings Daemon - print-notifications being skipped.
+[   91.944027] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dscreensaver\x2dproxy@autostart.service: Skipped due to 'exec-condition'.
+[   91.944533] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dscreensaver\x2dproxy@autostart.service - Cinnamon Settings Daemon - screensaver-proxy being skipped.
+[   91.944837] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dsettings\x2dremap@autostart.service: Skipped due to 'exec-condition'.
+[   91.946445] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dsettings\x2dremap@autostart.service - Cinnamon Settings Daemon - settings-remap being skipped.
+[   91.946825] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dsmartcard@autostart.service: Skipped due to 'exec-condition'.
+[   91.947096] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dsmartcard@autostart.service - Cinnamon Settings Daemon - smartcard being skipped.
+[   91.947526] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dwacom@autostart.service: Skipped due to 'exec-condition'.
+[   91.958693] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dwacom@autostart.service - Cinnamon Settings Daemon - wacom being skipped.
+[   91.959158] target2 systemd[1188]: app-cinnamon\x2dsettings\x2ddaemon\x2dxsettings@autostart.service: Skipped due to 'exec-condition'.
+[   91.959433] target2 systemd[1188]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dxsettings@autostart.service - Cinnamon Settings Daemon - xsettings being skipped.
+[   91.977219] target2 systemd[1188]: app-light\x2dlocker@autostart.service: Skipped due to 'exec-condition'.
+[   92.041706] target2 systemd-prestart-check[4288]: grep: /usr/share/gnome-session/sessions/ubuntu.session: Нет такого файла или каталога
+[   92.050382] target2 systemd[1188]: Condition check resulted in app-light\x2dlocker@autostart.service - Screen Locker being skipped.
+[   92.050863] target2 systemd[1188]: Started app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service - Accessibility Profile Manager Indicator.
+[   92.050985] target2 systemd[1188]: Started app-fcitx\x2dqimpanel\x2dautostart@autostart.service - Fcitx Qt IMPanel.
+[   92.051151] target2 systemd[1188]: Started app-gnome\x2dkeyring\x2dpkcs11@autostart.service - Certificate and Key Storage.
+[   92.051259] target2 systemd[1188]: Started app-zeitgeist\x2ddatahub@autostart.service - Zeitgeist Datahub.
+[   92.051380] target2 systemd[1188]: Started app-indicator\x2dapplication@autostart.service - Indicator Application.
+[   92.058406] target2 systemd[1188]: app-org.gnome.SettingsDaemon.DiskUtilityNotify@autostart.service: Skipped due to 'exec-condition'.
+[   92.058783] target2 systemd[1188]: Condition check resulted in app-org.gnome.SettingsDaemon.DiskUtilityNotify@autostart.service - gnome-disk-utility notification plugin for GNOME Settings Daemon being skipped.
+[   92.063522] target2 systemd[1188]: Started app-gnome\x2dkeyring\x2dsecrets@autostart.service - Secret Storage Service.
+[   92.063823] target2 systemd[1188]: app-print\x2dapplet@autostart.service: Skipped due to 'exec-condition'.
+[   92.064212] target2 systemd[1188]: Condition check resulted in app-print\x2dapplet@autostart.service - Print Queue Applet being skipped.
+[   92.097750] target2 gnome-keyring-daemon[2073]: The PKCS#11 component was already initialized
+[   92.098117] target2 gnome-keyring-daemon[2073]: The PKCS#11 component was already initialized
+[   92.100617] target2 gnome-keyring-daemon[4316]: discover_other_daemon: 1
+[   92.100992] target2 gnome-keyring-daemon[4316]: discover_other_daemon: 1GNOME_KEYRING_CONTROL=/run/user/1000/keyring
+[   92.131067] target2 gnome-keyring-daemon[2073]: The Secret Service was already initialized
+[   92.131076] target2 gnome-keyring-daemon[2073]: The Secret Service was already initialized
+[   92.140371] target2 gnome-keyring-daemon[4325]: discover_other_daemon: 1
+[   92.140816] target2 gnome-keyring-daemon[4325]: discover_other_daemon: 1GNOME_KEYRING_CONTROL=/run/user/1000/keyring
+[   92.161183] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='org.ayatana.bamf' unit='bamfdaemon.service' requested by ':1.138' (uid=1000 pid=4267 comm="/usr/lib/x86_64-linux-gnu/hud/window-stack-bridge" label="unconfined")
+[   92.161876] target2 systemd[1188]: Started app-nemo\x2dunity\x2dautostart@autostart.service - Nemo.
+[   92.162082] target2 systemd[1188]: Started app-onboard\x2dautostart@autostart.service - Onboard.
+[   92.162204] target2 systemd[1188]: Started app-notify\x2dosd@autostart.service - Notify OSD.
+[   92.180644] target2 systemd[1188]: Started app-nm\x2dapplet@autostart.service - NetworkManager Applet.
+[   92.181191] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='org.gnome.zeitgeist.Engine' unit='zeitgeist.service' requested by ':1.140' (uid=1000 pid=4250 comm="/usr/bin/zeitgeist-datahub" label="unconfined")
+[   92.184495] target2 systemd[1188]: Starting zeitgeist.service - Zeitgeist activity log service...
+[   92.189313] target2 indicator-sound[4259]: volume-control-pulse.vala:750: Unable to connect to dbus server at 'unix:path=/run/user/1000/pulse/dbus-socket': Не удалось подключиться: Нет такого файла или каталога
+[   92.190602] target2 systemd[1188]: Started app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service - PolicyKit Authentication Agent.
+[   92.199101] target2 systemd[1188]: Started app-unity\x2dindicator\x2dappearance@autostart.service - Unity Indicator Appearance.
+[   92.205419] target2 systemd[1188]: Started app-xapp\x2dsn\x2dwatcher@autostart.service - xapp-sn-watcher.
+[   92.230301] target2 systemd[1188]: Started app-update\x2dnotifier@autostart.service - Update Notifier.
+[   92.230463] target2 systemd[1188]: Started app-pulseaudio@autostart.service - PulseAudio Sound System.
+[   92.230586] target2 systemd[1188]: Started app-uwidgets\x2drunner@autostart.service - UWidgets Runner.
+[   92.248485] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='org.gnome.zeitgeist.SimpleIndexer' unit='zeitgeist-fts.service' requested by ':1.142' (uid=1000 pid=4358 comm="/usr/bin/zeitgeist-daemon" label="unconfined")
+[   92.248678] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'org.gnome.zeitgeist.Engine'
+[   92.249887] target2 systemd[1188]: Started zeitgeist.service - Zeitgeist activity log service.
+[   92.251729] target2 systemd[1188]: Starting zeitgeist-fts.service - Zeitgeist full-text search indexer...
+[   92.269965] target2 systemd[1188]: Started app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service - Mount Helper.
+[   92.285795] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'org.gnome.zeitgeist.SimpleIndexer'
+[   92.286833] target2 systemd[1188]: Started zeitgeist-fts.service - Zeitgeist full-text search indexer.
+[   92.335417] target2 zeitgeist-datahub[4250]: zeitgeist-datahub.vala:227: Unable to get name "org.gnome.zeitgeist.datahub" on the bus!
+[   92.353177] target2 systemd[1188]: app-zeitgeist\x2ddatahub@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[   92.353413] target2 systemd[1188]: app-zeitgeist\x2ddatahub@autostart.service: Failed with result 'exit-code'.
+[   92.369206] target2 cinnamon-session[4261]: cinnamon-session-binary[4261]: WARNING: t+0.05547s: logind session 12 taken from User.Display
+[   92.369804] target2 cinnamon-session-binary[4261]: WARNING: t+0.05547s: logind session 12 taken from User.Display
+[   92.371855] target2 indicator-datet[4252]: could not find the desktop file for 'org.gnome.Calendar.desktop'
+[   92.597615] target2 uwidgets-runner[4308]: No widgets found.
+[   92.826883] target2 a11y-profile-manager-indicator[4268]: libayatana-appindicator is deprecated. Please use libayatana-appindicator-glib in newly written code.
+[   92.958481] target2 nemo-desktop[4293]: Current gtk theme is not known to have nemo support (Yaru) - checking...
+[   92.974521] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'org.ayatana.bamf'
+[   92.974775] target2 systemd[1188]: Started bamfdaemon.service - BAMF Application Matcher Framework.
+[   92.978959] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='org.gtk.vfs.UDisks2VolumeMonitor' unit='gvfs-udisks2-volume-monitor.service' requested by ':1.158' (uid=1000 pid=4303 comm="/usr/lib/unity-settings-daemon/unity-fallback-moun" label="unconfined")
+[   92.982161] target2 systemd[1188]: Starting gvfs-udisks2-volume-monitor.service - Virtual filesystem service - disk device monitor...
+[   92.988582] target2 window-stack-bridge[4267]: QDBusConnection: name 'org.ayatana.bamf' had owner '' but we thought it was ':1.151'
+[   93.018836] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'org.gtk.vfs.UDisks2VolumeMonitor'
+[   93.019151] target2 systemd[1188]: Started gvfs-udisks2-volume-monitor.service - Virtual filesystem service - disk device monitor.
+[   93.023908] target2 spice-vdagent[4501]: vdagent virtio channel /dev/virtio-ports/com.redhat.spice.0 does not exist, exiting
+[   93.058825] target2 compiz-profile-selector[4504]: OpenGL vendor string:   VMware, Inc.
+[   93.058825] target2 compiz-profile-selector[4504]: OpenGL renderer string: SVGA3D; build: RELEASE;  LLVM;
+[   93.058825] target2 compiz-profile-selector[4504]: OpenGL version string:  4.1 (Compatibility Profile) Mesa 26.0.8-1ubuntu0.3
+[   93.058825] target2 compiz-profile-selector[4504]: Not software rendered:    yes
+[   93.058825] target2 compiz-profile-selector[4504]: Not blacklisted:          yes
+[   93.058825] target2 compiz-profile-selector[4504]: GLX fbconfig:             yes
+[   93.058825] target2 compiz-profile-selector[4504]: GLX texture from pixmap:  yes
+[   93.058825] target2 compiz-profile-selector[4504]: GL npot or rect textures: yes
+[   93.058825] target2 compiz-profile-selector[4504]: GL vertex program:        yes
+[   93.058825] target2 compiz-profile-selector[4504]: GL fragment program:      yes
+[   93.058825] target2 compiz-profile-selector[4504]: GL vertex buffer object:  yes
+[   93.058825] target2 compiz-profile-selector[4504]: GL framebuffer object:    yes
+[   93.058825] target2 compiz-profile-selector[4504]: GL version is 1.4+:       yes
+[   93.058825] target2 compiz-profile-selector[4504]: Unity 3D supported:       yes
+[   93.069012] target2 nm-applet[4294]: libayatana-appindicator is deprecated. Please use libayatana-appindicator-glib in newly written code.
+[   93.072218] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='org.gtk.vfs.MTPVolumeMonitor' unit='gvfs-mtp-volume-monitor.service' requested by ':1.158' (uid=1000 pid=4303 comm="/usr/lib/unity-settings-daemon/unity-fallback-moun" label="unconfined")
+[   93.074308] target2 systemd[1188]: Starting gvfs-mtp-volume-monitor.service - Virtual filesystem service - Media Transfer Protocol monitor...
+[   93.098307] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'org.gtk.vfs.MTPVolumeMonitor'
+[   93.098735] target2 systemd[1188]: Started gvfs-mtp-volume-monitor.service - Virtual filesystem service - Media Transfer Protocol monitor.
+[   93.121129] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='org.gtk.vfs.GoaVolumeMonitor' unit='gvfs-goa-volume-monitor.service' requested by ':1.158' (uid=1000 pid=4303 comm="/usr/lib/unity-settings-daemon/unity-fallback-moun" label="unconfined")
+[   93.123131] target2 systemd[1188]: Starting gvfs-goa-volume-monitor.service - Virtual filesystem service - GNOME Online Accounts monitor...
+[   93.150180] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'org.gtk.vfs.GoaVolumeMonitor'
+[   93.150513] target2 systemd[1188]: Started gvfs-goa-volume-monitor.service - Virtual filesystem service - GNOME Online Accounts monitor.
+[   93.171079] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='org.gtk.vfs.GPhoto2VolumeMonitor' unit='gvfs-gphoto2-volume-monitor.service' requested by ':1.158' (uid=1000 pid=4303 comm="/usr/lib/unity-settings-daemon/unity-fallback-moun" label="unconfined")
+[   93.173808] target2 systemd[1188]: Starting gvfs-gphoto2-volume-monitor.service - Virtual filesystem service - digital camera monitor...
+[   93.195472] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'org.gtk.vfs.GPhoto2VolumeMonitor'
+[   93.195879] target2 systemd[1188]: Started gvfs-gphoto2-volume-monitor.service - Virtual filesystem service - digital camera monitor.
+[   93.197374] target2 compiz-profile-selector[4396]: Using compiz profile 'ubuntu:unity'
+[   93.210376] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='org.gtk.vfs.AfcVolumeMonitor' unit='gvfs-afc-volume-monitor.service' requested by ':1.158' (uid=1000 pid=4303 comm="/usr/lib/unity-settings-daemon/unity-fallback-moun" label="unconfined")
+[   93.212828] target2 compiz-profile-selector[4608]: dbus-update-activation-environment: setting COMPIZ_CONFIG_PROFILE=ubuntu
+[   93.214449] target2 systemd[1188]: Starting gvfs-afc-volume-monitor.service - Virtual filesystem service - Apple File Conduit monitor...
+[   93.234706] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'org.gtk.vfs.AfcVolumeMonitor'
+[   93.235121] target2 systemd[1188]: Started gvfs-afc-volume-monitor.service - Virtual filesystem service - Apple File Conduit monitor.
+[   93.236128] target2 compiz-profile-selector[4612]: dbus-update-activation-environment: setting UNITY_HAS_3D_SUPPORT=true
+[   93.253583] target2 compiz-profile-selector[4619]: dbus-update-activation-environment: setting UNITY_DEFAULT_PROFILE=unity
+[   93.328894] target2 compiz-profile-selector[4622]: compizconfig - Info: Backend     : gsettings
+[   93.328894] target2 compiz-profile-selector[4622]: compizconfig - Info: Integration : true
+[   93.328894] target2 compiz-profile-selector[4622]: compizconfig - Info: Profile     : unity
+[   93.328894] target2 compiz-profile-selector[4622]: We're already using profile 'unity', no need to switch
+[   93.405933] target2 compiz-profile-selector[4649]: compizconfig - Info: Backend     : gsettings
+[   93.405933] target2 compiz-profile-selector[4649]: compizconfig - Info: Integration : true
+[   93.405933] target2 compiz-profile-selector[4649]: compizconfig - Info: Profile     : unity
+[   93.417748] target2 systemd[1188]: Started unity7.service - Unity Shell v7.
+[   93.418236] target2 systemd[1188]: Reached target unity-session.target - User systemd services for the Unity graphical session.
+[   93.418506] target2 systemd[1188]: Reached target xdg-desktop-autostart.target - Startup of XDG autostart applications.
+[   93.421137] target2 systemd[1188]: Starting unity-panel-service.service - Backing Service for the Unity Panel...
+[   93.508669] target2 compiz[4681]: GTK-NoCSD: inactive in compiz
+[   93.508961] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Loading plugin: core
+[   93.508961] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Starting plugin: core
+[   93.567297] target2 systemd-prestart-check[4692]: grep: /usr/share/gnome-session/sessions/ubuntu.session: Нет такого файла или каталога
+[   93.571391] target2 systemd[1188]: Started unity-panel-service.service - Backing Service for the Unity Panel.
+[   93.743387] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Loading plugin: ccp
+[   93.756402] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Starting plugin: ccp
+[   93.801583] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Loading plugin: composite
+[   93.804347] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Starting plugin: composite
+[   93.822234] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Loading plugin: opengl
+[   93.823481] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Starting plugin: opengl
+[   93.887154] target2 unity-settings-daemon[4264]: failed to get edid: unable to get EDID for output
+[   93.948157] target2 update-notifier[4306]: libayatana-appindicator is deprecated. Please use libayatana-appindicator-glib in newly written code.
+[   94.016665] target2 compiz[4681]: /usr/bin/Compiz (opengl) - Info: GLX_EXT_buffer_age is supported
+[   94.132219] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Loading plugin: place
+[   94.134715] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Starting plugin: place
+[   94.137044] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Loading plugin: regex
+[   94.138690] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Starting plugin: regex
+[   94.153958] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Loading plugin: resize
+[   94.154500] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Starting plugin: resize
+[   94.158547] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Loading plugin: session
+[   94.159661] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Starting plugin: session
+[   94.163579] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Loading plugin: snap
+[   94.165845] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Starting plugin: snap
+[   94.180251] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Loading plugin: vpswitch
+[   94.180733] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Starting plugin: vpswitch
+[   94.187377] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Loading plugin: wall
+[   94.204535] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Starting plugin: wall
+[   94.266902] target2 onboard[4298]: 23:11:35.188 WARNING Config: mousetweaks GSettings schema not found, mousetweaks integration disabled.
+[   94.351397] target2 unity-indicator-appearance[4305]: libayatana-appindicator is deprecated. Please use libayatana-appindicator-glib in newly written code.
+[   94.368604] target2 unity-settings-daemon[4264]: unable to get EDID for xrandr-Virtual-1: unable to get EDID for output
+[   94.382590] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Loading plugin: animation
+[   94.384578] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Starting plugin: animation
+[   94.388751] target2 nemo-desktop[4293]: nemo-desktop: session is not cinnamon (checked XDG_SESSION_DESKTOP,DESKTOP_SESSION environment variables.) Applying default behavior
+[   94.400300] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Loading plugin: compiztoolbox
+[   94.400578] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Starting plugin: compiztoolbox
+[   94.400578] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Loading plugin: fade
+[   94.400828] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Starting plugin: fade
+[   94.403294] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Loading plugin: grid
+[   94.403660] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Starting plugin: grid
+[   94.411625] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Loading plugin: imgpng
+[   94.411863] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Starting plugin: imgpng
+[   94.411929] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Loading plugin: mousepoll
+[   94.413509] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Starting plugin: mousepoll
+[   94.415267] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Loading plugin: move
+[   94.415673] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Starting plugin: move
+[   94.417968] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Loading plugin: scale
+[   94.419336] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Starting plugin: scale
+[   94.427491] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Loading plugin: workarounds
+[   94.427836] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Starting plugin: workarounds
+[   94.429617] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Loading plugin: expo
+[   94.429970] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Starting plugin: expo
+[   94.432924] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Loading plugin: ezoom
+[   94.434402] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Starting plugin: ezoom
+[   94.436900] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Loading plugin: switcher
+[   94.440374] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Starting plugin: switcher
+[   94.442886] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Loading plugin: unityshell
+[   94.496094] target2 nemo-desktop[4293]: Current gtk theme is not known to have nemo support (Yaru-dark) - checking...
+[   94.523042] target2 compiz[4681]: /usr/bin/compiz (core) - Info: Starting plugin: unityshell
+[   94.696116] target2 compiz[4681]: compizconfig - Info: Backend     : gsettings
+[   94.696116] target2 compiz[4681]: compizconfig - Info: Integration : true
+[   94.696116] target2 compiz[4681]: compizconfig - Info: Profile     : unity
+[   94.696116] target2 compiz[4681]: WARN  2026-12-15 23:11:35 unity.glib.dbus.server GLibDBusServer.cpp:605 Can't register object 'org.gnome.Shell' yet as we don't have a connection, waiting for it...
+[   94.989979] target2 nemo-desktop[4293]: Action '90_new-launcher.nemo_action' is missing dependency: cinnamon-desktop-editor
+[   95.054601] target2 fcitx-qimpanel-autostart[4271]: Fcitx seems is not running
+[   96.015351] target2 compiz[4681]: WARN  2026-12-15 23:11:36 unity.debug.interface DebugDBusInterface.cpp:217 Unable to load entry point in libxpathselect: libxpathselect.so.1.4: невозможно открыть разделяемый объектный файл: Нет такого файла или каталога -- full D-Bus introspection will not be available
+[   96.016019] target2 compiz[4681]: WARN  2026-12-15 23:11:36 unity.glib.dbus.server GLibDBusServer.cpp:605 Can't register object 'org.gnome.SessionManager.EndSessionDialog' yet as we don't have a connection, waiting for it...
+[   96.038752] target2 compiz[4681]: WARN  2026-12-15 23:11:36 xim.controller XIMController.cpp:103 IBus natively supported.
+[   96.329130] target2 compiz[4681]: WARN  2026-12-15 23:11:37 unity.dash.gsettingsscopereader GSettingsScopes.cpp:108 Error fetching protocol metadata for scope: social.scope : В каталогах поиска не удалось найти действительный файл ключей
+[   96.800204] target2 sshd-session[5063]: Received disconnect from 192.168.56.10 port 45378:11: disconnected by user
+[   96.800340] target2 sshd-session[5063]: Disconnected from user mike 192.168.56.10 port 45378
+[   98.610195] target2 compiz[4681]: WARN  2026-12-15 23:11:39 unity.glib.dbus.server GLibDBusServer.cpp:605 Can't register object 'com.canonical.Unity.Launcher' yet as we don't have a connection, waiting for it...
+[  100.019634] target2 compiz[4681]: WARN  2026-12-15 23:11:40 unity.glib.dbus.server GLibDBusServer.cpp:605 Can't register object 'com.canonical.Unity.Dash' yet as we don't have a connection, waiting for it...
+[  101.207496] target2 onboard[4298]: libayatana-appindicator is deprecated. Please use libayatana-appindicator-glib in newly written code.
+[  101.409736] target2 compiz[4681]: WARN  2026-12-15 23:11:42 unity.glib.dbus.server GLibDBusServer.cpp:605 Can't register object 'com.canonical.Unity.Session' yet as we don't have a connection, waiting for it...
+[  101.410455] target2 compiz[4681]: WARN  2026-12-15 23:11:42 unity.glib.dbus.server GLibDBusServer.cpp:605 Can't register object 'org.gnome.ScreenSaver' yet as we don't have a connection, waiting for it...
+[  101.699196] target2 compiz[4681]: compizconfig - Error: Expected string value
+[  101.700122] target2 compiz[4681]: ERROR 2026-12-15 23:11:42 unity= 0 <unknown>:0 g_variant_get_type: assertion 'value != NULL' failed
+[  101.700122] target2 compiz[4681]: compizconfig - Error: NULL encountered while reading GSettings value
+[  101.701357] target2 compiz[4681]: ERROR 2026-12-15 23:11:42 unity= 0 <unknown>:0 g_variant_get_type: assertion 'value != NULL' failed
+[  101.701357] target2 compiz[4681]: compizconfig - Error: NULL encountered while reading GSettings value
+[  101.702153] target2 compiz[4681]: ERROR 2026-12-15 23:11:42 unity= 0 <unknown>:0 g_variant_get_type: assertion 'value != NULL' failed
+[  101.702220] target2 compiz[4681]: compizconfig - Error: NULL encountered while reading GSettings value
+[  101.705729] target2 compiz[4681]: compizconfig - Error: Expected string value
+[  101.706152] target2 compiz[4681]: ERROR 2026-12-15 23:11:42 unity= 0 <unknown>:0 g_variant_get_type: assertion 'value != NULL' failed
+[  101.706152] target2 compiz[4681]: compizconfig - Error: NULL encountered while reading GSettings value
+[  101.713992] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Activating via systemd: service name='com.canonical.hud' unit='hud.service' requested by ':1.178' (uid=1000 pid=4681 comm="/usr/bin/Compiz" label="unconfined")
+[  101.722955] target2 systemd[1188]: Starting hud.service - Unity HUD...
+[  101.777174] target2 compiz[4681]: ERROR 2026-12-15 23:11:42 unity.glib.dbus.server GLibDBusServer.cpp:550 DBus name lost 'org.gnome.Shell'
+[  101.777174] target2 compiz[4681]: ERROR 2026-12-15 23:11:42 unity.glib.dbus.server GLibDBusServer.cpp:550 DBus name lost 'com.canonical.Unity'
+[  101.787722] target2 compiz[4681]: WARN  2026-12-15 23:11:42 unity.key.gnome.grabber GnomeKeyGrabber.cpp:108 Trying to grab a disabled action, we skip it
+[  101.793622] target2 compiz[4681]: WARN  2026-12-15 23:11:42 unity.key.gnome.grabber GnomeKeyGrabber.cpp:108 Trying to grab a disabled action, we skip it
+[  101.793897] target2 compiz[4681]: WARN  2026-12-15 23:11:42 unity.key.gnome.grabber GnomeKeyGrabber.cpp:108 Trying to grab a disabled action, we skip it
+[  101.796637] target2 compiz[4681]: WARN  2026-12-15 23:11:42 unity.key.gnome.grabber GnomeKeyGrabber.cpp:108 Trying to grab a disabled action, we skip it
+[  101.796875] target2 compiz[4681]: WARN  2026-12-15 23:11:42 unity.key.gnome.grabber GnomeKeyGrabber.cpp:108 Trying to grab a disabled action, we skip it
+[  101.805832] target2 compiz[4681]: WARN  2026-12-15 23:11:42 unity.key.gnome.grabber GnomeKeyGrabber.cpp:108 Trying to grab a disabled action, we skip it
+[  101.813570] target2 compiz[4681]: WARN  2026-12-15 23:11:42 unity.key.gnome.grabber GnomeKeyGrabber.cpp:108 Trying to grab a disabled action, we skip it
+[  101.813570] target2 compiz[4681]: WARN  2026-12-15 23:11:42 unity.key.gnome.grabber GnomeKeyGrabber.cpp:108 Trying to grab a disabled action, we skip it
+[  101.813570] target2 compiz[4681]: WARN  2026-12-15 23:11:42 unity.key.gnome.grabber GnomeKeyGrabber.cpp:108 Trying to grab a disabled action, we skip it
+[  101.813570] target2 compiz[4681]: WARN  2026-12-15 23:11:42 unity.key.gnome.grabber GnomeKeyGrabber.cpp:108 Trying to grab a disabled action, we skip it
+[  102.569991] target2 sshd-session[5696]: Received disconnect from 192.168.56.10 port 44422:11: disconnected by user
+[  102.570138] target2 sshd-session[5696]: Disconnected from user mike 192.168.56.10 port 44422
+[  103.486724] target2 dbus-daemon[1228]: [session uid=1000 pid=1228 pidfd=5] Successfully activated service 'com.canonical.hud'
+[  103.487319] target2 systemd[1188]: Started hud.service - Unity HUD.
+[  107.663643] target2 pkexec[5711]: pam_unix(polkit-1:session): session opened for user root(uid=0) by mike(uid=1000)
+[  107.886812] target2 sshd-session[5751]: Received disconnect from 192.168.56.10 port 44426:11: disconnected by user
+[  107.886981] target2 sshd-session[5751]: Disconnected from user mike 192.168.56.10 port 44426
+[  108.162048] target2 update-notifier[4306]: libayatana-appindicator is deprecated. Please use libayatana-appindicator-glib in newly written code.
+[  108.166064] target2 update-notifier[4306]: libayatana-appindicator is deprecated. Please use libayatana-appindicator-glib in newly written code.
+[  113.094457] target2 sshd-session[5799]: Received disconnect from 192.168.56.10 port 44906:11: disconnected by user
+[  113.094575] target2 sshd-session[5799]: Disconnected from user mike 192.168.56.10 port 44906
+[  118.337209] target2 sshd-session[5842]: Received disconnect from 192.168.56.10 port 44920:11: disconnected by user
+[  118.337746] target2 sshd-session[5842]: Disconnected from user mike 192.168.56.10 port 44920
+[  123.739037] target2 sshd-session[5890]: Received disconnect from 192.168.56.10 port 60698:11: disconnected by user
+[  123.739216] target2 sshd-session[5890]: Disconnected from user mike 192.168.56.10 port 60698
+[  128.934517] target2 sshd-session[5935]: Received disconnect from 192.168.56.10 port 46000:11: disconnected by user
+[  128.934632] target2 sshd-session[5935]: Disconnected from user mike 192.168.56.10 port 46000
+[  134.168049] target2 sshd-session[5977]: Received disconnect from 192.168.56.10 port 46002:11: disconnected by user
+[  134.168216] target2 sshd-session[5977]: Disconnected from user mike 192.168.56.10 port 46002
+[  139.426397] target2 sshd-session[6019]: Received disconnect from 192.168.56.10 port 53434:11: disconnected by user
+[  139.426526] target2 sshd-session[6019]: Disconnected from user mike 192.168.56.10 port 53434
+[  144.613172] target2 sshd-session[6146]: Received disconnect from 192.168.56.10 port 53436:11: disconnected by user
+[  144.613308] target2 sshd-session[6146]: Disconnected from user mike 192.168.56.10 port 53436
+[  149.841042] target2 sshd-session[6188]: Received disconnect from 192.168.56.10 port 56958:11: disconnected by user
+[  149.841156] target2 sshd-session[6188]: Disconnected from user mike 192.168.56.10 port 56958
+[  155.034714] target2 sshd-session[6230]: Received disconnect from 192.168.56.10 port 56968:11: disconnected by user
+[  155.034837] target2 sshd-session[6230]: Disconnected from user mike 192.168.56.10 port 56968
+[  155.207914] target2 sudo[6273]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+[  155.208323] target2 sudo[6273]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/bash /home/mike/p1/logout.sh L6CB3
+[  155.576566] target2 (sd-pam)[6328]: pam_unix(login:session): session closed for user mike
+[  155.628410] target2 (sd-pam)[6338]: pam_unix(login:session): session closed for user mike
+[  155.688289] target2 (sd-pam)[6350]: pam_unix(login:session): session closed for user mike
+[  156.251329] target2 (sd-pam)[6364]: pam_unix(login:session): session closed for user mike
+[  156.309617] target2 (sd-pam)[6374]: pam_unix(login:session): session closed for user mike
+[  156.361983] target2 sudo[6273]: pam_unix(sudo:session): session closed for user root
+[  156.363576] target2 sshd-session[6272]: Received disconnect from 192.168.56.10 port 56972:11: disconnected by user
+[  156.363684] target2 sshd-session[6272]: Disconnected from user mike 192.168.56.10 port 56972
+[  156.381566] target2 (sd-pam)[6391]: pam_unix(login:session): session closed for user mike
+[  156.399106] target2 gdbus[6387]: ()
+[  156.440413] target2 systemd[1188]: Stopped target unity-session.target - User systemd services for the Unity graphical session.
+[  156.442524] target2 systemd[1188]: Stopped target xdg-desktop-autostart.target - Startup of XDG autostart applications.
+[  156.442733] target2 systemd[1188]: Stopping app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service - Accessibility Profile Manager Indicator...
+[  156.445783] target2 systemd[1188]: Stopping app-indicator\x2dapplication@autostart.service - Indicator Application...
+[  156.446194] target2 systemd[1188]: Stopping app-nm\x2dapplet@autostart.service - NetworkManager Applet...
+[  156.446320] target2 systemd[1188]: Stopping app-notify\x2dosd@autostart.service - Notify OSD...
+[  156.446520] target2 systemd[1188]: Stopping app-onboard\x2dautostart@autostart.service - Onboard...
+[  156.446731] target2 systemd[1188]: Stopping app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service - Events and Tasks Reminders...
+[  156.446874] target2 systemd[1188]: Stopping app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service - PolicyKit Authentication Agent...
+[  156.446974] target2 systemd[1188]: Stopping app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service - Mount Helper...
+[  156.447213] target2 systemd[1188]: Stopping app-unity\x2dindicator\x2dappearance@autostart.service - Unity Indicator Appearance...
+[  156.447353] target2 systemd[1188]: Stopping app-update\x2dnotifier@autostart.service - Update Notifier...
+[  156.447793] target2 systemd[1188]: Stopping at-spi-dbus-bus.service - Accessibility services bus...
+[  156.447974] target2 systemd[1188]: Stopping bamfdaemon.service - BAMF Application Matcher Framework...
+[  156.448125] target2 systemd[1188]: Stopping gvfs-afc-volume-monitor.service - Virtual filesystem service - Apple File Conduit monitor...
+[  156.448468] target2 systemd[1188]: Stopping gvfs-daemon.service - Virtual filesystem service...
+[  156.448591] target2 systemd[1188]: Stopping gvfs-goa-volume-monitor.service - Virtual filesystem service - GNOME Online Accounts monitor...
+[  156.448681] target2 systemd[1188]: Stopping gvfs-gphoto2-volume-monitor.service - Virtual filesystem service - digital camera monitor...
+[  156.448784] target2 systemd[1188]: Stopping gvfs-metadata.service - Virtual filesystem metadata service...
+[  156.448869] target2 systemd[1188]: Stopping gvfs-mtp-volume-monitor.service - Virtual filesystem service - Media Transfer Protocol monitor...
+[  156.448955] target2 systemd[1188]: Stopping gvfs-udisks2-volume-monitor.service - Virtual filesystem service - disk device monitor...
+[  156.449167] target2 systemd[1188]: Stopping hud.service - Unity HUD...
+[  156.450850] target2 systemd[1188]: Stopping indicator-datetime.service - Indicator Date & Time Backend...
+[  156.450915] target2 systemd[1188]: Stopping indicator-keyboard.service - Indicator Keyboard Backend...
+[  156.451007] target2 systemd[1188]: Stopping indicator-power.service - Indicator Power...
+[  156.451148] target2 systemd[1188]: Stopping indicator-session.service - Indicator Session Service...
+[  156.451463] target2 systemd[1188]: Stopping indicator-sound.service - Indicator Sound Service...
+[  156.502166] target2 systemd[1188]: Stopping unity-panel-service.service - Backing Service for the Unity Panel...
+[  156.502745] target2 systemd[1188]: Stopping window-stack-bridge.service - Window Stack Bridge...
+[  156.502948] target2 systemd[1188]: Stopping zeitgeist-fts.service - Zeitgeist full-text search indexer...
+[  156.503201] target2 systemd[1188]: Stopping zeitgeist.service - Zeitgeist activity log service...
+[  156.538189] target2 systemd[1188]: gvfs-daemon.service: Failed to kill control group /user.slice/user-1000.slice/user@1000.service/session.slice/gvfs-daemon.service, ignoring: Operation not permitted
+[  156.538257] target2 systemd[1188]: gvfs-daemon.service: Killing process 3866 (gvfsd-fuse) with signal SIGKILL.
+[  156.541533] target2 systemd[1188]: gvfs-daemon.service: Killing process 6428 (fusermount3) with signal SIGKILL.
+[  156.541589] target2 systemd[1188]: gvfs-daemon.service: Failed to kill control group /user.slice/user-1000.slice/user@1000.service/session.slice/gvfs-daemon.service, ignoring: Operation not permitted
+[  156.542207] target2 systemd[1188]: Stopped gvfs-daemon.service - Virtual filesystem service.
+[  156.558835] target2 unity-panel-service[4694]: Could not activate service 'indicator-session': GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.indicator.session was not provided by any .service files
+[  156.559350] target2 unity-panel-service[4694]: Could not activate service 'indicator-keyboard': GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.indicator.keyboard was not provided by any .service files
+[  156.559458] target2 unity-panel-service[4694]: Could not activate service 'indicator-datetime': GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.indicator.datetime was not provided by any .service files
+[  156.569098] target2 unity-panel-service[4694]: Could not activate service 'indicator-sound': GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.indicator.sound was not provided by any .service files
+[  156.574439] target2 systemd[1188]: Stopped at-spi-dbus-bus.service - Accessibility services bus.
+[  156.576233] target2 systemd[1188]: Stopped gvfs-metadata.service - Virtual filesystem metadata service.
+[  156.577010] target2 systemd[1188]: Stopped bamfdaemon.service - BAMF Application Matcher Framework.
+[  156.578446] target2 systemd[1188]: Stopped indicator-datetime.service - Indicator Date & Time Backend.
+[  156.580138] target2 systemd[1188]: Stopped indicator-keyboard.service - Indicator Keyboard Backend.
+[  156.580595] target2 systemd[1188]: Stopped indicator-power.service - Indicator Power.
+[  156.581064] target2 systemd[1188]: Stopped indicator-session.service - Indicator Session Service.
+[  156.581475] target2 systemd[1188]: Stopped indicator-sound.service - Indicator Sound Service.
+[  156.581882] target2 systemd[1188]: Stopped window-stack-bridge.service - Window Stack Bridge.
+[  156.583791] target2 systemd[1188]: Stopped app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service - Accessibility Profile Manager Indicator.
+[  156.584614] target2 systemd[1188]: Stopped app-indicator\x2dapplication@autostart.service - Indicator Application.
+[  156.586252] target2 systemd[1188]: Stopped app-nm\x2dapplet@autostart.service - NetworkManager Applet.
+[  156.586833] target2 systemd[1188]: Stopped app-notify\x2dosd@autostart.service - Notify OSD.
+[  156.587385] target2 systemd[1188]: Stopped app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service - PolicyKit Authentication Agent.
+[  156.588422] target2 systemd[1188]: Stopped app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service - Mount Helper.
+[  156.590387] target2 systemd[1188]: Stopped app-unity\x2dindicator\x2dappearance@autostart.service - Unity Indicator Appearance.
+[  156.590987] target2 systemd[1188]: Stopped app-update\x2dnotifier@autostart.service - Update Notifier.
+[  156.591164] target2 systemd[1188]: app-update\x2dnotifier@autostart.service: Consumed 3.415s CPU time over 1min 4.706s wall clock time, 382.4M memory peak.
+[  156.591653] target2 systemd[1188]: Stopped zeitgeist-fts.service - Zeitgeist full-text search indexer.
+[  156.592219] target2 systemd[1188]: Stopped gvfs-udisks2-volume-monitor.service - Virtual filesystem service - disk device monitor.
+[  156.593185] target2 systemd[1188]: Stopped gvfs-mtp-volume-monitor.service - Virtual filesystem service - Media Transfer Protocol monitor.
+[  156.594660] target2 systemd[1188]: Stopped gvfs-goa-volume-monitor.service - Virtual filesystem service - GNOME Online Accounts monitor.
+[  156.596310] target2 systemd[1188]: Stopped gvfs-gphoto2-volume-monitor.service - Virtual filesystem service - digital camera monitor.
+[  156.597124] target2 systemd[1188]: Stopped gvfs-afc-volume-monitor.service - Virtual filesystem service - Apple File Conduit monitor.
+[  156.598815] target2 systemd[1188]: Stopped unity7.service - Unity Shell v7.
+[  156.599067] target2 systemd[1188]: unity7.service: Consumed 1.448s CPU time over 1min 4.670s wall clock time, 49.2M memory peak.
+[  156.599586] target2 systemd[1188]: Stopped hud.service - Unity HUD.
+[  156.605509] target2 systemd[1188]: Stopped unity-session.service - Unity Session Manager.
+[  156.608407] target2 systemd[1188]: Stopping unity-settings-daemon.service - Unity Settings Daemon...
+[  156.644343] target2 systemd[1188]: Stopped unity-settings-daemon.service - Unity Settings Daemon.
+[  156.667006] target2 systemd[1188]: Stopped app-onboard\x2dautostart@autostart.service - Onboard.
+[  156.758322] target2 systemd[1188]: Stopped app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service - Events and Tasks Reminders.
+[  156.759190] target2 systemd[1188]: Stopped target graphical-session.target - Current graphical user session.
+[  156.759787] target2 systemd[1188]: Stopped update-notifier-crash.path - Path trigger for Apport crash notifications.
+[  156.760571] target2 systemd[1188]: Stopped update-notifier-release.path - Path trigger for new release of Ubuntu notifications.
+[  156.763999] target2 systemd[1188]: Stopped zeitgeist.service - Zeitgeist activity log service.
+[  157.004450] target2 (sd-pam)[6469]: pam_unix(login:session): session closed for user mike
+[  157.051373] target2 (sd-pam)[6486]: pam_unix(login:session): session closed for user mike
+[  157.117158] target2 (sd-pam)[6513]: pam_unix(login:session): session closed for user mike
+[  157.156701] target2 sshd-session[6529]: Received disconnect from 192.168.56.10 port 56976:11: disconnected by user
+[  157.157266] target2 sshd-session[6529]: Disconnected from user mike 192.168.56.10 port 56976
+[  157.681698] target2 (sd-pam)[6543]: pam_unix(login:session): session closed for user mike
+[  157.766268] target2 (sd-pam)[6555]: pam_unix(login:session): session closed for user mike
+[  157.847706] target2 (sd-pam)[6570]: pam_unix(login:session): session closed for user mike
+[  157.915786] target2 sshd-session[6606]: Received disconnect from 192.168.56.10 port 56984:11: disconnected by user
+[  157.915898] target2 sshd-session[6606]: Disconnected from user mike 192.168.56.10 port 56984
+[  157.940545] target2 unity-panel-service[4694]: Source ID 4294967295 was not found when attempting to remove it
+[  157.940562] target2 unity-panel-service[4694]: Source ID 4294967295 was not found when attempting to remove it
+[  157.940567] target2 unity-panel-service[4694]: Source ID 4294967295 was not found when attempting to remove it
+[  157.940577] target2 unity-panel-service[4694]: Source ID 4294967295 was not found when attempting to remove it
+[  157.940582] target2 unity-panel-service[4694]: Source ID 4294967295 was not found when attempting to remove it
+[  157.945898] target2 systemd[1188]: Stopped unity-panel-service.service - Backing Service for the Unity Panel.
+[  157.946530] target2 systemd[1188]: unity-panel-service.service: Consumed 1.406s CPU time over 1min 4.524s wall clock time, 13M memory peak.
+[  157.948131] target2 systemd[1188]: Stopped target graphical-session-pre.target - Session services which should run early before the graphical session is brought up.
+[  158.013164] target2 pulseaudio[1224]: X11 I/O error handler called
+[  158.013483] target2 pulseaudio[1224]: X11 I/O error exit handler called, preparing to tear down X11 modules
+[  158.405447] target2 (sd-pam)[6644]: pam_unix(login:session): session closed for user mike
+[  158.467725] target2 (sd-pam)[6656]: pam_unix(login:session): session closed for user mike
+[  158.536231] target2 (sd-pam)[6670]: pam_unix(login:session): session closed for user mike
+[  158.609825] target2 (sd-pam)[6698]: pam_unix(login:session): session closed for user mike
+[  158.713321] target2 sshd-session[6735]: Received disconnect from 192.168.56.10 port 46004:11: disconnected by user
+[  158.713429] target2 sshd-session[6735]: Disconnected from user mike 192.168.56.10 port 46004
+[  158.922131] target2 sudo[6797]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+[  158.922227] target2 sudo[6797]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/systemctl restart lightdm
+[  159.166423] target2 sudo[6797]: pam_unix(sudo:session): session closed for user root
+[  159.168859] target2 sshd-session[6796]: Received disconnect from 192.168.56.10 port 46006:11: disconnected by user
+[  159.168989] target2 sshd-session[6796]: Disconnected from user mike 192.168.56.10 port 46006
+[  159.381571] target2 sudo[6877]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+[  159.381657] target2 sudo[6877]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/bash /home/mike/p1/result.sh L6CB3
+[  159.626018] target2 sudo[6877]: pam_unix(sudo:session): session closed for user root
+[  159.626955] target2 sshd-session[6876]: Received disconnect from 192.168.56.10 port 46016:11: disconnected by user
+[  159.627069] target2 sshd-session[6876]: Disconnected from user mike 192.168.56.10 port 46016
+[  159.733001] target2 im-config[6993]: @ IM_CONFIG_ENTRY='profile' XDG_SESSION_TYPE ='x11' UID=1000 PID=6927 PPID=6912
+[  159.739296] target2 im-config[6995]:   GTK_IM_MODULE='' QT_IM_MODULE='' CLUTTER_IM_MODULE='' SDL_IM_MODULE='' XMODIFIERS=''
+[  159.746194] target2 im-config[6996]:   Set IM_CONFIG_CURRENT_DESKTOP <- XDG_CURRENT_DESKTOP='Unity:Unity7:ubuntu'
+[  159.835087] target2 sudo[7065]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+[  159.835183] target2 sudo[7065]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/sh -c journalctl -b --no-pager -o short-monotonic _UID=1000 > /var/log/t001/journal-boot-L6CB3.txt
+[  159.851575] target2 im-config[7075]: Parse /etc/default/im-config

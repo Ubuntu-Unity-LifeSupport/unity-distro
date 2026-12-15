@@ -1,0 +1,118 @@
+[  164.085800] target2 sshd-session[6207]: Received disconnect from 192.168.56.10 port 44604:11: disconnected by user
+[  164.085908] target2 sshd-session[6207]: Disconnected from user mike 192.168.56.10 port 44604
+[  169.517764] target2 sshd-session[6250]: Received disconnect from 192.168.56.10 port 44612:11: disconnected by user
+[  169.517879] target2 sshd-session[6250]: Disconnected from user mike 192.168.56.10 port 44612
+[  169.885614] target2 sudo[6294]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+[  169.885743] target2 sudo[6294]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/bash /home/mike/p1/logout.sh L6CB8
+[  170.206157] target2 (sd-pam)[6349]: pam_unix(login:session): session closed for user mike
+[  170.260677] target2 (sd-pam)[6359]: pam_unix(login:session): session closed for user mike
+[  170.310608] target2 (sd-pam)[6371]: pam_unix(login:session): session closed for user mike
+[  171.028160] target2 (sd-pam)[6386]: pam_unix(login:session): session closed for user mike
+[  171.041306] target2 sudo[6294]: pam_unix(sudo:session): session closed for user root
+[  171.043687] target2 sshd-session[6293]: Received disconnect from 192.168.56.10 port 44628:11: disconnected by user
+[  171.044067] target2 sshd-session[6293]: Disconnected from user mike 192.168.56.10 port 44628
+[  171.074530] target2 gdbus[6387]: ()
+[  171.120462] target2 systemd[1148]: Stopped target unity-session.target - User systemd services for the Unity graphical session.
+[  171.122878] target2 systemd[1148]: Stopped target xdg-desktop-autostart.target - Startup of XDG autostart applications.
+[  171.123558] target2 systemd[1148]: Stopping app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service - Accessibility Profile Manager Indicator...
+[  171.123938] target2 systemd[1148]: Stopping app-indicator\x2dapplication@autostart.service - Indicator Application...
+[  171.127443] target2 systemd[1148]: Stopping app-nm\x2dapplet@autostart.service - NetworkManager Applet...
+[  171.127681] target2 systemd[1148]: Stopping app-notify\x2dosd@autostart.service - Notify OSD...
+[  171.127886] target2 systemd[1148]: Stopping app-onboard\x2dautostart@autostart.service - Onboard...
+[  171.128264] target2 systemd[1148]: Stopping app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service - Events and Tasks Reminders...
+[  171.129474] target2 systemd[1148]: Stopping app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service - PolicyKit Authentication Agent...
+[  171.129742] target2 systemd[1148]: Stopping app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service - Mount Helper...
+[  171.133925] target2 systemd[1148]: Stopping app-unity\x2dindicator\x2dappearance@autostart.service - Unity Indicator Appearance...
+[  171.134523] target2 systemd[1148]: Stopping app-update\x2dnotifier@autostart.service - Update Notifier...
+[  171.134727] target2 systemd[1148]: Stopping app-zeitgeist\x2ddatahub@autostart.service - Zeitgeist Datahub...
+[  171.134883] target2 systemd[1148]: Stopping at-spi-dbus-bus.service - Accessibility services bus...
+[  171.135168] target2 systemd[1148]: Stopping bamfdaemon.service - BAMF Application Matcher Framework...
+[  171.136136] target2 systemd[1148]: Stopping gvfs-afc-volume-monitor.service - Virtual filesystem service - Apple File Conduit monitor...
+[  171.136399] target2 systemd[1148]: Stopping gvfs-daemon.service - Virtual filesystem service...
+[  171.136562] target2 systemd[1148]: Stopping gvfs-goa-volume-monitor.service - Virtual filesystem service - GNOME Online Accounts monitor...
+[  171.136710] target2 systemd[1148]: Stopping gvfs-gphoto2-volume-monitor.service - Virtual filesystem service - digital camera monitor...
+[  171.142585] target2 systemd[1148]: Stopping gvfs-metadata.service - Virtual filesystem metadata service...
+[  171.143643] target2 systemd[1148]: Stopping gvfs-mtp-volume-monitor.service - Virtual filesystem service - Media Transfer Protocol monitor...
+[  171.143983] target2 systemd[1148]: Stopping gvfs-udisks2-volume-monitor.service - Virtual filesystem service - disk device monitor...
+[  171.144252] target2 systemd[1148]: Stopping hud.service - Unity HUD...
+[  171.144522] target2 systemd[1148]: Stopping indicator-datetime.service - Indicator Date & Time Backend...
+[  171.144679] target2 systemd[1148]: Stopping indicator-keyboard.service - Indicator Keyboard Backend...
+[  171.144906] target2 systemd[1148]: Stopping indicator-power.service - Indicator Power...
+[  171.145156] target2 systemd[1148]: Stopping indicator-session.service - Indicator Session Service...
+[  171.182097] target2 systemd[1148]: Stopping indicator-sound.service - Indicator Sound Service...
+[  171.182715] target2 systemd[1148]: Stopping unity-panel-service.service - Backing Service for the Unity Panel...
+[  171.183978] target2 systemd[1148]: Stopping window-stack-bridge.service - Window Stack Bridge...
+[  171.184107] target2 systemd[1148]: Stopping zeitgeist-fts.service - Zeitgeist full-text search indexer...
+[  171.184732] target2 systemd[1148]: Stopping zeitgeist.service - Zeitgeist activity log service...
+[  171.186871] target2 unity-panel-service[4688]: Could not activate service 'indicator-session': GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.indicator.session was not provided by any .service files
+[  171.190809] target2 systemd[1148]: Stopped gvfs-daemon.service - Virtual filesystem service.
+[  171.198548] target2 unity-panel-service[4688]: Could not activate service 'indicator-keyboard': GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.indicator.keyboard was not provided by any .service files
+[  171.225370] target2 unity-panel-service[4688]: Could not activate service 'indicator-datetime': GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.indicator.datetime was not provided by any .service files
+[  171.228779] target2 unity-panel-service[4688]: Could not activate service 'indicator-sound': GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.indicator.sound was not provided by any .service files
+[  171.230262] target2 systemd[1148]: Stopped at-spi-dbus-bus.service - Accessibility services bus.
+[  171.231672] target2 systemd[1148]: Stopped bamfdaemon.service - BAMF Application Matcher Framework.
+[  171.232491] target2 systemd[1148]: Stopped gvfs-metadata.service - Virtual filesystem metadata service.
+[  171.232939] target2 systemd[1148]: Stopped app-zeitgeist\x2ddatahub@autostart.service - Zeitgeist Datahub.
+[  171.233425] target2 systemd[1148]: Stopped indicator-datetime.service - Indicator Date & Time Backend.
+[  171.233817] target2 systemd[1148]: Stopped indicator-keyboard.service - Indicator Keyboard Backend.
+[  171.234213] target2 systemd[1148]: Stopped indicator-power.service - Indicator Power.
+[  171.234872] target2 systemd[1148]: Stopped indicator-session.service - Indicator Session Service.
+[  171.235321] target2 systemd[1148]: Stopped indicator-sound.service - Indicator Sound Service.
+[  171.235738] target2 systemd[1148]: Stopped window-stack-bridge.service - Window Stack Bridge.
+[  171.236160] target2 systemd[1148]: Stopped app-indicator\x2dapplication@autostart.service - Indicator Application.
+[  171.236592] target2 systemd[1148]: Stopped app-nm\x2dapplet@autostart.service - NetworkManager Applet.
+[  171.237165] target2 systemd[1148]: Stopped app-notify\x2dosd@autostart.service - Notify OSD.
+[  171.237559] target2 systemd[1148]: Stopped app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service - PolicyKit Authentication Agent.
+[  171.237949] target2 systemd[1148]: Stopped app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service - Mount Helper.
+[  171.238336] target2 systemd[1148]: Stopped app-unity\x2dindicator\x2dappearance@autostart.service - Unity Indicator Appearance.
+[  171.238877] target2 systemd[1148]: Stopped app-update\x2dnotifier@autostart.service - Update Notifier.
+[  171.239010] target2 systemd[1148]: app-update\x2dnotifier@autostart.service: Consumed 3.131s CPU time over 1min 7.648s wall clock time, 437.2M memory peak.
+[  171.239395] target2 systemd[1148]: Stopped zeitgeist-fts.service - Zeitgeist full-text search indexer.
+[  171.239771] target2 systemd[1148]: Stopped gvfs-udisks2-volume-monitor.service - Virtual filesystem service - disk device monitor.
+[  171.240146] target2 systemd[1148]: Stopped gvfs-mtp-volume-monitor.service - Virtual filesystem service - Media Transfer Protocol monitor.
+[  171.240513] target2 systemd[1148]: Stopped gvfs-goa-volume-monitor.service - Virtual filesystem service - GNOME Online Accounts monitor.
+[  171.241057] target2 systemd[1148]: Stopped gvfs-gphoto2-volume-monitor.service - Virtual filesystem service - digital camera monitor.
+[  171.242880] target2 systemd[1148]: Stopped gvfs-afc-volume-monitor.service - Virtual filesystem service - Apple File Conduit monitor.
+[  171.243425] target2 systemd[1148]: Stopped unity7.service - Unity Shell v7.
+[  171.243544] target2 systemd[1148]: unity7.service: Consumed 1.324s CPU time over 1min 7.576s wall clock time, 64.6M memory peak.
+[  171.243947] target2 systemd[1148]: Stopped hud.service - Unity HUD.
+[  171.246292] target2 systemd[1148]: Stopped unity-session.service - Unity Session Manager.
+[  171.251261] target2 systemd[1148]: Stopping unity-settings-daemon.service - Unity Settings Daemon...
+[  171.266653] target2 (sd-pam)[6406]: pam_unix(login:session): session closed for user mike
+[  171.349480] target2 systemd[1148]: Stopped app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service - Accessibility Profile Manager Indicator.
+[  171.356211] target2 systemd[1148]: Stopped unity-settings-daemon.service - Unity Settings Daemon.
+[  171.410232] target2 (sd-pam)[6455]: pam_unix(login:session): session closed for user mike
+[  171.418026] target2 systemd[1148]: Stopped app-onboard\x2dautostart@autostart.service - Onboard.
+[  171.505659] target2 systemd[1148]: Stopped zeitgeist.service - Zeitgeist activity log service.
+[  171.537271] target2 systemd[1148]: Stopped app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service - Events and Tasks Reminders.
+[  171.538541] target2 systemd[1148]: Stopped target graphical-session.target - Current graphical user session.
+[  171.539202] target2 systemd[1148]: Stopped update-notifier-crash.path - Path trigger for Apport crash notifications.
+[  171.541341] target2 systemd[1148]: Stopped update-notifier-release.path - Path trigger for new release of Ubuntu notifications.
+[  171.743919] target2 sshd-session[6506]: Received disconnect from 192.168.56.10 port 44644:11: disconnected by user
+[  171.744466] target2 sshd-session[6506]: Disconnected from user mike 192.168.56.10 port 44644
+[  171.940534] target2 unity-panel-service[4688]: Source ID 4294967295 was not found when attempting to remove it
+[  171.940542] target2 unity-panel-service[4688]: Source ID 4294967295 was not found when attempting to remove it
+[  171.940549] target2 unity-panel-service[4688]: Source ID 4294967295 was not found when attempting to remove it
+[  171.940559] target2 unity-panel-service[4688]: Source ID 4294967295 was not found when attempting to remove it
+[  171.940564] target2 unity-panel-service[4688]: Source ID 4294967295 was not found when attempting to remove it
+[  171.949267] target2 systemd[1148]: Stopped unity-panel-service.service - Backing Service for the Unity Panel.
+[  171.951292] target2 systemd[1148]: Stopped target graphical-session-pre.target - Session services which should run early before the graphical session is brought up.
+[  171.952461] target2 lightdm[3038]: Failed to write utmpx: No such file or directory
+[  171.958333] target2 pulseaudio[1195]: X11 I/O error handler called
+[  171.958344] target2 pulseaudio[1195]: X11 I/O error exit handler called, preparing to tear down X11 modules
+[  172.029159] target2 (sd-pam)[6538]: pam_unix(login:session): session closed for user mike
+[  172.090428] target2 (sd-pam)[6560]: pam_unix(login:session): session closed for user mike
+[  172.170260] target2 (sd-pam)[6573]: pam_unix(login:session): session closed for user mike
+[  172.474024] target2 sshd-session[6618]: Received disconnect from 192.168.56.10 port 42920:11: disconnected by user
+[  172.474157] target2 sshd-session[6618]: Disconnected from user mike 192.168.56.10 port 42920
+[  172.708764] target2 sudo[6684]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+[  172.708908] target2 sudo[6684]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/systemctl restart lightdm
+[  172.799290] target2 (sd-pam)[6695]: pam_unix(login:session): session closed for user mike
+[  172.891502] target2 (sd-pam)[6730]: pam_unix(login:session): session closed for user mike
+[  172.960937] target2 (sd-pam)[6749]: pam_unix(login:session): session closed for user mike
+[  173.038878] target2 (sd-pam)[6770]: pam_unix(login:session): session closed for user mike
+[  173.066798] target2 sudo[6684]: pam_unix(sudo:session): session closed for user root
+[  173.068675] target2 sshd-session[6681]: Received disconnect from 192.168.56.10 port 42924:11: disconnected by user
+[  173.068784] target2 sshd-session[6681]: Disconnected from user mike 192.168.56.10 port 42924
+[  173.291625] target2 sudo[6830]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+[  173.291712] target2 sudo[6830]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/bash /home/mike/p1/result.sh L6CB8
