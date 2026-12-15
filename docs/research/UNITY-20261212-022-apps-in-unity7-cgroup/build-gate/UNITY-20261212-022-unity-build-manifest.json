@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261212-022",
+  "package": "unity",
+  "candidate_version": "7.7.1+26.04.20260306-0ubuntu3+unity21",
+  "target_series": "resolute",
+  "source_repo": "/home/claude/work/b/unity-distro-1212-022/packages/unity",
+  "source_commit": "e4cdfc1be494e968ca8959e9bd818cc43d4d9855",
+  "source_tree_hash": "13d4d7bc221f88e7e7ee6b4e9e0130628288a213",
+  "build_command": [
+    "sbuild",
+    "-d",
+    "resolute",
+    "--no-clean-source",
+    "--verbose",
+    "--dpkg-source-opt=-i",
+    "--dpkg-source-opt=-I",
+    "--chroot-mode=unshare",
+    "--chroot=/home/claude/.cache/sbuild/chroots/resolute-amd64-20261210T000000Z.tar.zst",
+    "--extra-package=/home/claude/work/b/unity-distro-1212-022/docs/research/UNITY-20261212-022-apps-in-unity7-cgroup/build-gate/build-dependencies/libnux-4.0-0_4.0.8+18.10.20180623-0ubuntu15+unity3_amd64.deb",
+    "--extra-package=/home/claude/work/b/unity-distro-1212-022/docs/research/UNITY-20261212-022-apps-in-unity7-cgroup/build-gate/build-dependencies/libnux-4.0-common_4.0.8+18.10.20180623-0ubuntu15+unity3_all.deb",
+    "--extra-package=/home/claude/work/b/unity-distro-1212-022/docs/research/UNITY-20261212-022-apps-in-unity7-cgroup/build-gate/build-dependencies/libnux-4.0-dev_4.0.8+18.10.20180623-0ubuntu15+unity3_amd64.deb"
+  ],
+  "build_started": "2026-12-15T13:55:58.386932+00:00",
+  "build_finished": "2026-12-15T14:50:41.507936+00:00",
+  "result": "PASS",
+  "log": {
+    "file": "UNITY-20261212-022-unity-7.7.1+26.04.20260306-0ubuntu3+unity21-sbuild.log",
+    "sha256": "26ff863f1aae3d645dd1a43724ae40b554ce95080d2e56be50b5e723257a99da"
+  },
+  "artifacts": [
+    {
+      "file": "unity_7.7.1+26.04.20260306-0ubuntu3+unity21.dsc",
+      "sha256": "0172d7e2c642806fb50cda4140ce6998a92211a6d19257a6d53fa1f8c4f92621",
+      "size": 2548,
+      "kind": "source",
+      "package": "unity",
+      "version": "7.7.1+26.04.20260306-0ubuntu3+unity21"
+    },
+    {
+      "file": "unity_7.7.1+26.04.20260306-0ubuntu3+unity21_amd64.changes",
+      "sha256": "f8fc2116ffb19906cee269b020b9118be6b12e72b698c421bc0f156c06e1ec88",
+      "size": 5676,
+      "kind": "changes"
+    },
+    {
+      "file": "unity_7.7.1+26.04.20260306-0ubuntu3+unity21.tar.xz",
+      "sha256": "15fc7e2d2c6bc915ed49b9e4047e21a8e2472948f281d6c010175560ea60e3d8",
+      "size": 2128496,
+      "kind": "source_file",
+      "package": "unity",
+      "version": "7.7.1+26.04.20260306-0ubuntu3+unity21"
+    },
+    {
+      "file": "libunity-core-6.0-9-dbgsym_7.7.1+26.04.20260306-0ubuntu3+unity21_amd64.ddeb",
+      "sha256": "e98d0b1cb45f586a9e0d8ebaa49ba68c7244a57d79da79a3868609236681af04",
+      "size": 5923014,
+      "kind": "binary",
+      "package": "libunity-core-6.0-9-dbgsym",
+      "version": "7.7.1+26.04.20260306-0ubuntu3+unity21",
+      "architecture": "amd64"
+    },
+    {
+      "file": "libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity21_amd64.deb",
+      "sha256": "cedfb57b5bd819f1cb2933e73eee185c1ecf370ae2de2e33b09a55b0fd61fc69",
+      "size": 465514,
+      "kind": "binary",
+      "package": "libunity-core-6.0-9",
+      "version": "7.7.1+26.04.20260306-0ubuntu3+unity21",
+      "architecture": "amd64"
+    },
+    {
+      "file": "libunity-core-6.0-dev_7.7.1+26.04.20260306-0ubuntu3+unity21_amd64.deb",
+      "sha256": "d283ecf6d7c54bdd2f3ffa5becab828cb25c8bce3c80637d77d91160df25ae07",
+      "size": 28660,
+      "kind": "binary",
+      "package": "libunity-core-6.0-dev",
+      "version": "7.7.1+26.04.20260306-0ubuntu3+unity21",
+      "architecture": "amd64"
+    },
+    {
+      "file": "unity-autopilot_7.7.1+26.04.20260306-0ubuntu3+unity21_all.deb",
+      "sha256": "d366a9a722f8da6e6de850feb25db5fcb9e5f6e3608b97ad198a0c0a094efb81",
+      "size": 71592,
+      "kind": "binary",
+      "package": "unity-autopilot",
+      "version": "7.7.1+26.04.20260306-0ubuntu3+unity21",
+      "architecture": "all"
+    },
+    {
+      "file": "unity-dbgsym_7.7.1+26.04.20260306-0ubuntu3+unity21_amd64.ddeb",
+      "sha256": "41898d0b6190ac3334ee037e5f20b438935605e0681e3085218af2fd091716ad",
+      "size": 35715984,
+      "kind": "binary",
+      "package": "unity-dbgsym",
+      "version": "7.7.1+26.04.20260306-0ubuntu3+unity21",
+      "architecture": "amd64"
+    },
+    {
+      "file": "unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity21_all.deb",
+      "sha256": "2fc23f221c277e42fdc8b090490397dfee3cece21a4b2c1c99d75cc101228477",
+      "size": 13424,
+      "kind": "binary",
+      "package": "unity-schemas",
+      "version": "7.7.1+26.04.20260306-0ubuntu3+unity21",
+      "architecture": "all"
+    },
+    {
+      "file": "unity-services-dbgsym_7.7.1+26.04.20260306-0ubuntu3+unity21_amd64.ddeb",
+      "sha256": "dba573b797689970a365e305a31c578162d4d2a5800ad4763af87534119d9a58",
+      "size": 101148,
+      "kind": "binary",
+      "package": "unity-services-dbgsym",
+      "version": "7.7.1+26.04.20260306-0ubuntu3+unity21",
+      "architecture": "amd64"
+    },
+    {
+      "file": "unity-services_7.7.1+26.04.20260306-0ubuntu3+unity21_amd64.deb",
+      "sha256": "9b9da57670778e7fde6376fc7dfe328217b843958897b0be379f55b428555a90",
+      "size": 35702,
+      "kind": "binary",
+      "package": "unity-services",
+      "version": "7.7.1+26.04.20260306-0ubuntu3+unity21",
+      "architecture": "amd64"
+    },
+    {
+      "file": "unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity21_all.deb",
+      "sha256": "ef2df53b8d7d7e332c9e4bd04d68d58f109f94992c6cf533bcfb3b89b3a76d46",
+      "size": 54750,
+      "kind": "binary",
+      "package": "unity-uwidgets",
+      "version": "7.7.1+26.04.20260306-0ubuntu3+unity21",
+      "architecture": "all"
+    },
+    {
+      "file": "unity_7.7.1+26.04.20260306-0ubuntu3+unity21_amd64.buildinfo",
+      "sha256": "f342e2a4286ffe6079f16ce20f51a12a49396697bb36d42013df87b687de5f52",
+      "size": 28777,
+      "kind": "buildinfo"
+    },
+    {
+      "file": "unity_7.7.1+26.04.20260306-0ubuntu3+unity21_amd64.deb",
+      "sha256": "eb6ce7ee85096967a8f3179fe84e02fb3c715dc9d4e8eabf45fac10a169437db",
+      "size": 1892268,
+      "kind": "binary",
+      "package": "unity",
+      "version": "7.7.1+26.04.20260306-0ubuntu3+unity21",
+      "architecture": "amd64"
+    }
+  ],
+  "build_dependencies": [
+    {
+      "file": "build-dependencies/libnux-4.0-0_4.0.8+18.10.20180623-0ubuntu15+unity3_amd64.deb",
+      "sha256": "ce0dba348a8b6b8f525a4cae6bd66899f9a1cdf324a950247f29cfda532a0028",
+      "size": 785308,
+      "package": "libnux-4.0-0",
+      "version": "4.0.8+18.10.20180623-0ubuntu15+unity3",
+      "architecture": "amd64",
+      "source": "nux",
+      "given_path": "/home/claude/work/b/unity-distro-1212-022/docs/research/UNITY-20261212-022-apps-in-unity7-cgroup/build-deps/libnux-4.0-0_4.0.8+18.10.20180623-0ubuntu15+unity3_amd64.deb",
+      "resolved_path": "/home/claude/work/b/unity-distro-1212-022/docs/research/UNITY-20261212-022-apps-in-unity7-cgroup/build-deps/libnux-4.0-0_4.0.8+18.10.20180623-0ubuntu15+unity3_amd64.deb",
+      "in_our_repository_pool": true,
+      "pool_path": "/srv/aptly/public/pool/main/n/nux/libnux-4.0-0_4.0.8+18.10.20180623-0ubuntu15+unity3_amd64.deb"
+    },
+    {
+      "file": "build-dependencies/libnux-4.0-common_4.0.8+18.10.20180623-0ubuntu15+unity3_all.deb",
+      "sha256": "1cc0617d98c5b56b3b769bf02b07169515c389183d7072d80e7223dfde22a479",
+      "size": 53424,
+      "package": "libnux-4.0-common",
+      "version": "4.0.8+18.10.20180623-0ubuntu15+unity3",
+      "architecture": "all",
+      "source": "nux",
+      "given_path": "/home/claude/work/b/unity-distro-1212-022/docs/research/UNITY-20261212-022-apps-in-unity7-cgroup/build-deps/libnux-4.0-common_4.0.8+18.10.20180623-0ubuntu15+unity3_all.deb",
+      "resolved_path": "/home/claude/work/b/unity-distro-1212-022/docs/research/UNITY-20261212-022-apps-in-unity7-cgroup/build-deps/libnux-4.0-common_4.0.8+18.10.20180623-0ubuntu15+unity3_all.deb",
+      "in_our_repository_pool": true,
+      "pool_path": "/srv/aptly/public/pool/main/n/nux/libnux-4.0-common_4.0.8+18.10.20180623-0ubuntu15+unity3_all.deb"
+    },
+    {
+      "file": "build-dependencies/libnux-4.0-dev_4.0.8+18.10.20180623-0ubuntu15+unity3_amd64.deb",
+      "sha256": "7b1ddd64f358e6d87c9a3b034075b51ec33e82ea10878b51192301e87c15e209",
+      "size": 229272,
+      "package": "libnux-4.0-dev",
+      "version": "4.0.8+18.10.20180623-0ubuntu15+unity3",
+      "architecture": "amd64",
+      "source": "nux",
+      "given_path": "/home/claude/work/b/unity-distro-1212-022/docs/research/UNITY-20261212-022-apps-in-unity7-cgroup/build-deps/libnux-4.0-dev_4.0.8+18.10.20180623-0ubuntu15+unity3_amd64.deb",
+      "resolved_path": "/home/claude/work/b/unity-distro-1212-022/docs/research/UNITY-20261212-022-apps-in-unity7-cgroup/build-deps/libnux-4.0-dev_4.0.8+18.10.20180623-0ubuntu15+unity3_amd64.deb",
+      "in_our_repository_pool": true,
+      "pool_path": "/srv/aptly/public/pool/main/n/nux/libnux-4.0-dev_4.0.8+18.10.20180623-0ubuntu15+unity3_amd64.deb"
+    }
+  ],
+  "chroot": {
+    "tarball": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20261210T000000Z.tar.zst",
+    "sha256": "32e9939d42b8517f580c351c7ecaf08b6e7e0dbf1eb09b74a78ea695b11a9e33",
+    "size": 143373936,
+    "sidecar": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20261210T000000Z.json",
+    "sidecar_sha256": "f0b087d57757b8ab7e4eb7238e4348f30ead15f8c836587151a7c9602d724873",
+    "snapshot": "20261210T000000Z",
+    "sources": [
+      "deb https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute-updates main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute-security main universe restricted"
+    ],
+    "inrelease": {
+      "resolute": {
+        "date": "Thu, 23 Apr 2026 17:07:15 UTC",
+        "sha256": "45f95ce276cdba3e41870516a130e03c58b8b7a79e9546b0efe9e526d255740c"
+      },
+      "resolute-updates": {
+        "date": "Wed, 09 Dec 2026 20:48:59 UTC",
+        "sha256": "2c14f93cecd4b867ced5c09f599664db51ad6fc70d06697453e895d88a42862e"
+      },
+      "resolute-security": {
+        "date": "Wed, 09 Dec 2026 22:03:28 UTC",
+        "sha256": "afa677d186c141c12898057810799ddd6fbe6017227c4d30a656762affc92fd4"
+      }
+    },
+    "allow_old_chroot": false,
+    "older_than_max_age": false,
+    "log_inrelease": [
+      "Get:5 https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute InRelease [136 kB]",
+      "Get:6 https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute-updates InRelease [137 kB]",
+      "Get:7 https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute-security InRelease [137 kB]"
+    ],
+    "sbuild_config": {
+      "file": "/home/claude/work/b/unity-distro-1212-022/build/sbuild-config.pl",
+      "sha256": "9f65e2d27494d46cd3dc99a5eef7ded8d7efddcfd3af328718bb260b6befbe43"
+    }
+  }
+}

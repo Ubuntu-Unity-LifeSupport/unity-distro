@@ -1,0 +1,36 @@
+[  123.374707] target2 compiz[2873]: WARN  2026-12-15 18:48:04 unity.glib.dbus.server GLibDBusServer.cpp:605 Can't register object 'com.canonical.Unity.Session' yet as we don't have a connection, waiting for it...
+[  123.374707] target2 compiz[2873]: WARN  2026-12-15 18:48:04 unity.glib.dbus.server GLibDBusServer.cpp:605 Can't register object 'org.gnome.ScreenSaver' yet as we don't have a connection, waiting for it...
+[  125.597330] target2 dbus-daemon[1212]: [session uid=1000 pid=1212 pidfd=5] Activating via systemd: service name='com.canonical.hud' unit='hud.service' requested by ':1.87' (uid=1000 pid=2873 comm="/usr/bin/compiz" label="unconf
+[  125.655498] target2 compiz[2873]: ERROR 2026-12-15 18:48:06 unity.glib.dbus.server GLibDBusServer.cpp:550 DBus name lost 'org.gnome.Shell'
+[  125.655498] target2 compiz[2873]: ERROR 2026-12-15 18:48:06 unity.glib.dbus.server GLibDBusServer.cpp:550 DBus name lost 'com.canonical.Unity'
+[  125.669954] target2 compiz[2873]: WARN  2026-12-15 18:48:06 unity.key.gnome.grabber GnomeKeyGrabber.cpp:108 Trying to grab a disabled action, we skip it
+[  125.676640] target2 compiz[2873]: WARN  2026-12-15 18:48:06 unity.key.gnome.grabber GnomeKeyGrabber.cpp:108 Trying to grab a disabled action, we skip it
+[  125.676640] target2 compiz[2873]: WARN  2026-12-15 18:48:06 unity.key.gnome.grabber GnomeKeyGrabber.cpp:108 Trying to grab a disabled action, we skip it
+[  125.681877] target2 compiz[2873]: WARN  2026-12-15 18:48:06 unity.key.gnome.grabber GnomeKeyGrabber.cpp:108 Trying to grab a disabled action, we skip it
+[  125.681877] target2 compiz[2873]: WARN  2026-12-15 18:48:06 unity.key.gnome.grabber GnomeKeyGrabber.cpp:108 Trying to grab a disabled action, we skip it
+[  125.697344] target2 compiz[2873]: WARN  2026-12-15 18:48:06 unity.key.gnome.grabber GnomeKeyGrabber.cpp:108 Trying to grab a disabled action, we skip it
+[  125.707879] target2 compiz[2873]: WARN  2026-12-15 18:48:06 unity.key.gnome.grabber GnomeKeyGrabber.cpp:108 Trying to grab a disabled action, we skip it
+[  125.707879] target2 compiz[2873]: WARN  2026-12-15 18:48:06 unity.key.gnome.grabber GnomeKeyGrabber.cpp:108 Trying to grab a disabled action, we skip it
+[  125.707879] target2 compiz[2873]: WARN  2026-12-15 18:48:06 unity.key.gnome.grabber GnomeKeyGrabber.cpp:108 Trying to grab a disabled action, we skip it
+[  125.707879] target2 compiz[2873]: WARN  2026-12-15 18:48:06 unity.key.gnome.grabber GnomeKeyGrabber.cpp:108 Trying to grab a disabled action, we skip it
+[  140.051939] target2 hud-service[4169]: void DBusMenuImporter::slotGetLayoutFinished(QDBusPendingCallWatcher*): "Не существует интерфейса “com.canonical.dbusmenu” на объекте по пути /org/
+[  140.141867] target2 unity-panel-service[2878]: menus_destroyed: assertion 'IS_WINDOW_MENU(wm)' failed
+[  143.367741] target2 dbus-daemon[1212]: [session uid=1000 pid=1212 pidfd=5] Activating service name='com.canonical.Unity.Scope.Home' requested by ':1.87' (uid=1000 pid=2873 comm="/usr/bin/compiz" label="unconfined")
+[  143.597805] target2 dbus-daemon[1212]: [session uid=1000 pid=1212 pidfd=5] Successfully activated service 'com.canonical.Unity.Scope.Home'
+[  143.695550] target2 dbus-daemon[1212]: [session uid=1000 pid=1212 pidfd=5] Activating service name='com.canonical.Unity.Scope.LocalFiles' requested by ':1.98' (uid=1000 pid=4691 comm="/usr/lib/x86_64-linux-gnu/unity-scope-home/
+[  143.696969] target2 dbus-daemon[1212]: [session uid=1000 pid=1212 pidfd=5] Activating service name='com.canonical.Unity.Scope.Applications' requested by ':1.98' (uid=1000 pid=4691 comm="/usr/lib/x86_64-linux-gnu/unity-scope-hom
+[  143.847521] target2 dbus-daemon[1212]: [session uid=1000 pid=1212 pidfd=5] Successfully activated service 'com.canonical.Unity.Scope.LocalFiles'
+[  144.086085] target2 com.canonical.Unity.Scope.Applications[4709]: Error loading package indexes: Couldn't stat '/var/cache/software-center/xapian'
+[  144.085603] target2 unity-scope-loader[4709]: daemon.vala:144: Failed to load Software Center index. 'Apps Available for Download' will not be listed
+[  145.825668] target2 systemd[1]: Started snap.mesa-2404.hook.post-refresh-eb2bf59f-e942-48e1-a96b-a4e64c2a26ea.scope.
+[  145.999773] target2 unity-files-daemon[4707]: daemon.vala:491: Error performing global search 'firefox': Не удалось выполнить дочерний процесс "locate" (Нет такого файла или к�
+[  148.377577] target2 dbus-daemon[1212]: [session uid=1000 pid=1212 pidfd=5] Successfully activated service 'com.canonical.Unity.Scope.Applications'
+[  148.690192] target2 systemd[1]: snap.mesa-2404.hook.post-refresh-eb2bf59f-e942-48e1-a96b-a4e64c2a26ea.scope: Deactivated successfully.
+[  148.849839] target2 hud-service[4169]: void DBusMenuImporter::slotGetLayoutFinished(QDBusPendingCallWatcher*): "Не существует интерфейса “com.canonical.dbusmenu” на объекте по пути /org/
+[  149.005656] target2 unity-panel-service[2878]: menus_destroyed: assertion 'IS_WINDOW_MENU(wm)' failed
+[  149.115676] target2 systemd[1155]: Started app-gnome-firefox_firefox-5006.scope - Application launched by compiz.
+[  149.116465] target2 systemd[1155]: Started snap.firefox.firefox-e99b189c-78b8-46d0-8485-da8a54effcd3.scope.
+[  164.580652] target2 hud-service[4169]: void DBusMenuImporter::slotGetLayoutFinished(QDBusPendingCallWatcher*): "Не существует интерфейса “com.canonical.dbusmenu” на объекте по пути /org/
+[  168.281137] target2 hud-service[4169]: void DBusMenuImporter::slotGetLayoutFinished(QDBusPendingCallWatcher*): "Не существует интерфейса “com.canonical.dbusmenu” на объекте по пути /org/
+[  168.354829] target2 unity-panel-service[2878]: menus_destroyed: assertion 'IS_WINDOW_MENU(wm)' failed
+[  168.429251] target2 systemd[1155]: Started app-gnome-debian\x2dxterm-5346.scope - Application launched by compiz.

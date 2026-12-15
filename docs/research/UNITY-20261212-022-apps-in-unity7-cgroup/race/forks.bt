@@ -1,0 +1,26 @@
+// forks.bt - UNITY-20261212-022, passive: every new process (not thread) and every exec, with a monotonic timestamp,
+// so that the launch trees under compiz can be rebuilt afterwards. Run from a system unit, without -p, with -B line.
+kprobe:kernel_clone
+{
+  @flags[tid] = ((struct kernel_clone_args *)arg0)->flags;
+}
+kretprobe:kernel_clone
+{
+  if (!(@flags[tid] & 0x10000) && (int64)retval > 0) {
+    printf("F %llu %d %d %s\n", nsecs, pid, retval, comm);
+  }
+  delete(@flags[tid]);
+}
+tracepoint:sched:sched_process_exec
+{
+  printf("E %llu %d %s\n", nsecs, pid, str(args.filename));
+}
+tracepoint:sched:sched_process_exit
+/pid == tid/
+{
+  printf("X %llu %d %s\n", nsecs, pid, comm);
+}
+END
+{
+  clear(@flags);
+}

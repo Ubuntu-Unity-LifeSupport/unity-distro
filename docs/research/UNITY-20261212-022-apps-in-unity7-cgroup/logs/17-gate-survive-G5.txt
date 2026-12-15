@@ -1,0 +1,22 @@
+boot 2026-12-15 19:28:40 NTPSynchronized=yes
+== survive G5 2026-12-15T17:31:06Z boot 2026-12-15 19:28:40: compiz 2660 age 64 s; unity 7.7.1+26.04.20260306-0ubuntu3+unity21; unity-session 49.4+unity6
+-- application processes by unit kind:       5 ;     11 app-gnome;      9 other;      3 snap;
+-- app-gnome scopes: app-gnome-debian\x2dxterm-4847.scope app-gnome-libreoffice\x2dwriter-4210.scope app-gnome-mate\x2dcalc-5073.scope app-gnome-nemo-5179.scope app-gnome-org.gnome.Rhythmbox3-5785.scope app-gnome-vlc-6756.scope 
+-- processes in unity7.service (should be compiz only): 
+-- firefox placement:
+         3 snap.firefox.firefox-3e14ad16-2966-4f2f-899a-3cd16aabab5f.scope
+-- kill -SEGV compiz 2660 at 17:33:16Z
+   unity7 ActiveState=active NRestarts=1; compiz now 7404
+   gone: 7064 other 
+   gone: 7067 other 
+   gone: 7068 other 
+   gone: 7069 other 
+   gone: 7070 other 
+-- survivors:      11 app-gnome;      9 other;      3 snap; of 28 processes
+   soffice.bin: running
+   firefox: running
+   xterm: running
+   mate-calc: running
+   nemo: running
+   rhythmbox: running
+   vlc: running

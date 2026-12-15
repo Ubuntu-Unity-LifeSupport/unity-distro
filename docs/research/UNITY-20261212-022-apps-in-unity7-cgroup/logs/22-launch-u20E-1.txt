@@ -1,0 +1,8 @@
+== launchtest u20E-1 2026-12-15T17:03:21Z boot 2026-12-15 19:01:48: compiz 2677 age 6 s; unity 7.7.1+26.04.20260306-0ubuntu3+unity20; uptime 92.62
+   writer: Return at uptime 101.59; dash before Return open, after open; active 'Рабочий стол'; NO PROCESS
+   firefox: Return at uptime 120.85; dash before Return open, after open; active 'Рабочий стол'; launched firefox 4210 in snap.firefox.firefox-2bf380cc-656c-4afc-ba90-e338cb435538.scope
+   xterm: Return at uptime 139.90; dash before Return open, after open; active 'mike@target2: ~'; launched xterm 4556 in unity7.service
+-- failures: 1
+   [   99.186760] target2 compiz[2677]: ERROR 2026-12-15 19:03:28 unity.glib.dbus.server GLibDBusServer.cpp:550 DBus name lost 'com.canonical.Unity'
+   [  115.316927] target2 dbus-daemon[1251]: [session uid=1000 pid=1251 pidfd=5] Activating service name='com.canonical.Unity.Scope.Home' requested by ':1.91' (uid=1000 pid=2677 comm="/usr/bin/compiz" label="unconfined")
+   [  115.527548] target2 dbus-daemon[1251]: [session uid=1000 pid=1251 pidfd=5] Successfully activated service 'com.canonical.Unity.Scope.Home'

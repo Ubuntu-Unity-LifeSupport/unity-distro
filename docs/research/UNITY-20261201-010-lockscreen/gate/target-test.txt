@@ -1,0 +1,13 @@
+UNITY-20261201-010 unity 7.7.1+26.04.20260306-0ubuntu3+unity20: target test of the tested build
+Target: target-desktop (agent A), each test series on a cold boot with these debs installed before the boot (dpkg -i),
+NTP synchronised, the installed libunityshell.so checked against the package's md5sums.
+Debs tested (sha256), byte-identical to the publication build in build-gate/ (sha256 compared file by file):
+  unity_7.7.1+26.04.20260306-0ubuntu3+unity20_amd64.deb b78e0fe248c8d2b24a923abad1ec52f8e5b9834527e4c9d83a5bba6cf8f62177
+  libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity20_amd64.deb dbb5b7e81726085de5bbce7d9774a11fb040ce24db8b2eacd2f4bab2a3ffa2dd
+  unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity20_all.deb 5387fc02f309420610f921387be4ccde48e25e139bf3e20a38dddd80715dec94
+  unity-services_7.7.1+26.04.20260306-0ubuntu3+unity20_amd64.deb 1455966842c4d7ae8b524e6656c8ed110ad113e70b18f3dfc6da9c278f950c42
+  unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity20_all.deb d2f7341b8acfb3b3458db24d378c62333a9b39c58b11a3ec8b689b8f54013d2d
+Cold boots with this build on 2026-12-14: 4a2d3bda, 5daf1029, 1cf037a0, 35bc6657.
+Result: PASS - the crash and lock scenario matrix and the everyday regression suite (see ../README.md), compared with the
+published +unity19 on cold boots of its own; the unity-session +unity5 drop-ins were installed for one of the series.
+Detailed records are held privately by the coordinator.
