@@ -1,0 +1,69 @@
+== cycle L7 2026-12-15T14:00:58Z boot 2026-12-15 15:57:34
+   before: 1746[session-3.scope] 
+   205567 exec pid=4671 ppid=4265 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   204013 exit pid=1746 tid=1746 comm=ibus-daemon
+   205570 exit pid=4671 tid=4671 comm=ibus-daemon
+   205629 exit pid=4698 tid=4698 comm=ibus-daemon
+   running 4672 since вт гру 15 16:00:59 2026 in /user.slice/user-1000.slice/session-15.scope: /usr/bin/ibus-daemon --daemonize --xim 
+   session 14 seat=- class=user state=active
+   session 15 seat=seat0 class=user state=active
+   session 2 seat=- class=manager state=active
+== cycle L8 2026-12-15T14:02:09Z boot 2026-12-15 15:57:34
+   before: 4672[session-15.scope] 
+   276543 exec pid=7222 ppid=6819 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   274944 exit pid=4672 tid=4672 comm=ibus-daemon
+   276546 exit pid=7222 tid=7222 comm=ibus-daemon
+   276626 exit pid=7260 tid=7260 comm=ibus-daemon
+   running 7224 since вт гру 15 16:02:10 2026 in /user.slice/user-1000.slice/session-16.scope: /usr/bin/ibus-daemon --daemonize --xim 
+   session 14 seat=- class=user state=active
+   session 16 seat=seat0 class=user state=active
+   session 2 seat=- class=manager state=active
+== cycle L9 2026-12-15T14:03:20Z boot 2026-12-15 15:57:34
+   before: 7224[session-16.scope] 
+   348381 exec pid=9905 ppid=9904 pcomm=dbus-daemon uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --replace --panel disable --xim
+   348801 exec pid=10010 ppid=9380 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   345911 exit pid=7224 tid=7224 comm=ibus-daemon
+   348473 exit pid=9942 tid=9942 comm=ibus-daemon
+   348640 exit pid=9905 tid=9905 comm=ibus-daemon
+   348804 exit pid=10010 tid=10010 comm=ibus-daemon
+   348872 exit pid=10028 tid=10028 comm=ibus-daemon
+   running 10011 since вт гру 15 16:03:22 2026 in /user.slice/user-1000.slice/session-17.scope: /usr/bin/ibus-daemon --daemonize --xim 
+   session 14 seat=- class=user state=active
+   session 17 seat=seat0 class=user state=active
+   session 2 seat=- class=manager state=active
+== cycle L10 2026-12-15T14:04:31Z boot 2026-12-15 15:57:34
+   before: 10011[session-17.scope] 
+   418811 exec pid=12616 ppid=12210 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   416949 exit pid=10011 tid=10011 comm=ibus-daemon
+   418814 exit pid=12616 tid=12616 comm=ibus-daemon
+   418884 exit pid=12648 tid=12648 comm=ibus-daemon
+   running 12617 since вт гру 15 16:04:32 2026 in /user.slice/user-1000.slice/session-18.scope: /usr/bin/ibus-daemon --daemonize --xim 
+   session 14 seat=- class=user state=active
+   session 18 seat=seat0 class=user state=active
+   session 2 seat=- class=manager state=active
+== cycle L11 2026-12-15T14:05:42Z boot 2026-12-15 15:57:34
+   before: 12617[session-18.scope] 
+   489456 exec pid=15160 ppid=14755 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   487999 exit pid=12617 tid=12617 comm=ibus-daemon
+   489458 exit pid=15160 tid=15160 comm=ibus-daemon
+   489529 exit pid=15193 tid=15193 comm=ibus-daemon
+   running 15162 since вт гру 15 16:05:43 2026 in /user.slice/user-1000.slice/session-19.scope: /usr/bin/ibus-daemon --daemonize --xim 
+   session 14 seat=- class=user state=active
+   session 19 seat=seat0 class=user state=active
+   session 2 seat=- class=manager state=active
+== cycle L12 2026-12-15T14:06:53Z boot 2026-12-15 15:57:34
+   before: 15162[session-19.scope] 
+   561370 exec pid=17847 ppid=17846 pcomm=dbus-daemon uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --replace --panel disable --xim
+   561608 exec pid=17923 ppid=17922 pcomm=dbus-daemon uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --replace --panel disable --xim
+   561765 exec pid=17970 ppid=17342 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   558902 exit pid=15162 tid=15162 comm=ibus-daemon
+   561443 exit pid=17882 tid=17882 comm=ibus-daemon
+   561509 exit pid=17847 tid=17847 comm=ibus-daemon
+   561734 exit pid=17958 tid=17958 comm=ibus-daemon
+   561770 exit pid=17970 tid=17970 comm=ibus-daemon
+   561779 exit pid=17923 tid=17923 comm=ibus-daemon
+   561866 exit pid=17993 tid=17993 comm=ibus-daemon
+   running 17971 since вт гру 15 16:06:55 2026 in /user.slice/user-1000.slice/session-20.scope: /usr/bin/ibus-daemon --daemonize --xim 
+   session 14 seat=- class=user state=active
+   session 2 seat=- class=manager state=active
+   session 20 seat=seat0 class=user state=active

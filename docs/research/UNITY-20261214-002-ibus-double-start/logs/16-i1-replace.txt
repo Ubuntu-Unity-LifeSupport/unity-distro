@@ -1,0 +1,17 @@
+== func replace 2026-12-15T18:28:52Z boot 2026-12-15 20:05:15; u-s-d 15.04.1+21.10.20220802-0ubuntu7+unity19; ibus-daemon 39738 
+   running 41846 in /user.slice/user-1000.slice/session-36.scope: ibus-daemon --replace --panel disable --xim 
+   end-session dialog confirmed
+   old session 35 after logout: state=active; left in its scope: 39154:lightdm 39165:unity-session 39741:run-systemd-ses 41991:systemctl 
+   ibus-daemon now: 41846 ibus-daemon --replace --panel disable --xim 
+[ 1423.028503] target2 systemd[1203]: Stopping indicator-keyboard.service - Indicator Keyboard Backend...
+[ 1460.859099] target2 sudo[42116]: mike :  PWD=/home/mike ; USER=mike ; COMMAND=/usr/bin/systemctl --user show indicator-keyboard.service -p TimeoutStopUSec -p ActiveState -p SubState -p MainPID
+[ 1513.061207] target2 systemd[1203]: indicator-keyboard.service: State 'stop-sigterm' timed out. Killing.
+[ 1513.061275] target2 systemd[1203]: indicator-keyboard.service: Killing process 40226 (indicator-keybo) with signal SIGKILL.
+[ 1513.064489] target2 systemd[1203]: indicator-keyboard.service: Main process exited, code=killed, status=9/KILL
+[ 1513.064548] target2 systemd[1203]: indicator-keyboard.service: Failed with result 'timeout'.
+[ 1513.064747] target2 systemd[1203]: Stopped indicator-keyboard.service - Indicator Keyboard Backend.
+[ 1513.065066] target2 systemd[1203]: Stopped target graphical-session-pre.target - Session services which should run early before the graphical session is brought up.
+ 2 1000 mike    -     1203  manager       - no -
+40 1000 mike    -     42192 user          - no -
+42  109 lightdm -     42282 manager-early - no -
+c3  109 lightdm seat0 42271 greeter       - no -

@@ -1,0 +1,15 @@
+unity-settings-daemon	15.04.1+21.10.20220802-0ubuntu7+unity19
+== mode none 2026-12-15T19:37:40Z; u-s-d 15.04.1+21.10.20220802-0ubuntu7+unity19; ~/.xinputrc: run_im none 
+   session env: GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus 
+   running: ibus-daemon  fcitx5 
+RESULT mode=none: ibus-daemon execs 0, by dbus-daemon 0, running ibus-daemon 0
+== mode fcitx5 2026-12-15T19:39:16Z; u-s-d 15.04.1+21.10.20220802-0ubuntu7+unity19; ~/.xinputrc: run_im fcitx5 
+   session env: GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus 
+   997060 exec pid=17906 ppid=17449 pcomm=im-launch uid=1000 /usr/bin/fcitx5 argv: /usr/bin/fcitx5 -d
+   running: ibus-daemon  fcitx5 17918 
+RESULT mode=fcitx5: ibus-daemon execs 0, by dbus-daemon 0, running ibus-daemon 0
+== mode ibus 2026-12-15T19:40:22Z; u-s-d 15.04.1+21.10.20220802-0ubuntu7+unity19; ~/.xinputrc: run_im ibus 
+   session env: GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus 
+   1092531 exec pid=20517 ppid=20188 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   running: ibus-daemon 20519  fcitx5 
+RESULT mode=ibus: ibus-daemon execs 1, by dbus-daemon 0, running ibus-daemon 1

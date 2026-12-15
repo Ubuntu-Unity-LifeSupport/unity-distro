@@ -1,0 +1,35 @@
+unity-settings-daemon	15.04.1+21.10.20220802-0ubuntu7+unity18
+== srcmode u18cb-none 2026-12-15T20:07:46Z: mode none (~/.xinputrc: run_im none ); u-s-d 15.04.1+21.10.20220802-0ubuntu7+unity18
+   session env: GTK_IM_MODULE= XMODIFIERS=
+   ibus source selected (gsettings current=1, as the indicator does): ibus engine: 
+   typed in GTK entry: 'privet'; in xterm: 'privet'
+   Super+Space: current=uint32 0, ibus engine: 
+   Super+Space again: current=uint32 0, ibus engine: 
+   typed in GTK entry: 'privet'; in xterm: 'privet'
+   journal: гру 15 22:06:00 target2 indicator-keyboard-service[3814]: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+   journal: гру 15 22:06:01 target2 unity-settings-daemon[3923]: Unable to register client: GDBus.Error:org.gnome.SessionManager.NotInRunning: Unable to register client
+   journal: гру 15 22:06:02 target2 unity-panel-service[3940]: Could not activate service 'indicator-keyboard': GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.indicator.keyboard was not provided by any .service files
+   journal: гру 15 22:06:44 target2 indicator-keyboard-service[4711]: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+   journal: гру 15 22:07:46 target2 indicator-keyboard-service[4711]: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+   journal: гру 15 22:07:46 target2 unity-settings-daemon[4737]: IBus input source type specified but IBus is not active
+   journal: гру 15 22:07:46 target2 indicator-keyboard-service[4711]: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+== srcmode u18cb-fcitx5 2026-12-15T20:09:42Z: mode fcitx5 (~/.xinputrc: run_im fcitx5 ); u-s-d 15.04.1+21.10.20220802-0ubuntu7+unity18
+   session env: GTK_IM_MODULE=fcitx XMODIFIERS=@im=fcitx
+   exec: 299185 exec pid=7212 ppid=6881 pcomm=im-launch uid=1000 /usr/bin/fcitx5 argv: /usr/bin/fcitx5 -d
+   running 7214 in /user.slice/user-1000.slice/session-7.scope: /usr/bin/fcitx5 -d 
+   ibus source selected (gsettings current=1, as the indicator does): ibus engine: 
+   typed in GTK entry: 'privet'; in xterm: 'privet'
+   Super+Space: current=uint32 0, ibus engine: 
+   Super+Space again: current=uint32 0, ibus engine: 
+   typed in GTK entry: 'privet'; in xterm: 'privet'
+   journal: гру 15 22:08:41 target2 indicator-keyboard-service[7543]: ibus_bus_call_sync: org.freedesktop.IBus.GetEnginesByNames: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Unknown method GetEnginesByNames or interface org.freedesktop.IBus.
+   journal: гру 15 22:08:41 target2 indicator-keyboard-service[7543]: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Unknown method GetCurrentIM or interface org.fcitx.Fcitx.InputMethod.
+   journal: гру 15 22:08:41 target2 unity-settings-daemon[7550]: GDBus.Error:org.freedesktop.DBus.Error.UnknownProperty: Unknown interface org.fcitx.Fcitx.InputMethod or property IMList.
+   journal: гру 15 22:08:42 target2 unity-settings-daemon[7550]: GDBus.Error:org.freedesktop.DBus.Error.UnknownProperty: Unknown interface org.fcitx.Fcitx.InputMethod or property IMList.
+   journal: гру 15 22:09:42 target2 indicator-keyboard-service[7543]: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Unknown method GetCurrentIM or interface org.fcitx.Fcitx.InputMethod.
+   journal: гру 15 22:09:42 target2 unity-settings-daemon[7550]: IBus input source type specified but IBus is not active
+   journal: гру 15 22:09:42 target2 indicator-keyboard-service[7543]: ibus_bus_call_sync: org.freedesktop.IBus.GetEnginesByNames: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Unknown method GetEnginesByNames or interface org.freedesktop.IBus.
+   journal: гру 15 22:09:42 target2 indicator-keyboard-service[7543]: ibus_bus_call_sync: org.freedesktop.IBus.GetEnginesByNames: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Unknown method GetEnginesByNames or interface org.freedesktop.IBus.
+   journal: гру 15 22:09:59 target2 unity-settings-daemon[7550]: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Unknown method GetCurrentIM or interface org.fcitx.Fcitx.InputMethod.
+   journal: гру 15 22:09:59 target2 indicator-keyboard-service[7543]: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Unknown method GetCurrentIM or interface org.fcitx.Fcitx.InputMethod.
+   journal: гру 15 22:10:01 target2 unity-settings-daemon[7550]: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Unknown method GetCurrentIM or interface org.fcitx.Fcitx.InputMethod.

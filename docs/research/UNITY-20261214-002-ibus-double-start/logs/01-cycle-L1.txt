@@ -1,0 +1,9 @@
+== cycle L1 2026-12-15T13:00:41Z boot 2026-12-15 14:49:01
+   before: 18282[session-25.scope] 
+   702184 exec pid=21395 ppid=21394 pcomm=dbus-daemon uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --replace --panel disable --xim
+   702662 exec pid=21540 ppid=20937 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+awk: line 1: syntax error at or near ,
+   running 21541 since вт гру 15 15:00:43 2026 in /user.slice/user-1000.slice/session-38.scope: /usr/bin/ibus-daemon --daemonize --xim 
+   session 2 seat=- class=manager state=active
+   session 37 seat=- class=user state=active
+   session 38 seat=seat0 class=user state=active

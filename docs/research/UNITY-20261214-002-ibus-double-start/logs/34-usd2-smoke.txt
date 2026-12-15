@@ -1,0 +1,44 @@
+== check S1 2026-12-15T20:35:09Z boot 2026-12-15 22:32:41 trace execs-20261215T203252Z.txt from line 0; u-s-d 15.04.1+21.10.20220802-0ubuntu7+unity19
+   66496 exec pid=1707 ppid=1282 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   running 1709 in /user.slice/user-1000.slice/session-3.scope: /usr/bin/ibus-daemon --daemonize --xim 
+   ibus-ui-gtk3 1749 in /user.slice/user-1000.slice/session-3.scope
+   ibus-x11 1756 in /user.slice/user-1000.slice/session-3.scope
+   session 2 Seat= Class=manager State=active 
+   session 3 Seat=seat0 Class=user State=active 
+   session 4 Seat= Class=user State=active 
+RESULT S1: dbus-activated=0 daemons=1 daemonize-in-scope=yes panel=yes x11=yes
+== check L1 2026-12-15T20:36:31Z boot 2026-12-15 22:32:41 trace execs-20261215T203252Z.txt from line 1097; u-s-d 15.04.1+21.10.20220802-0ubuntu7+unity19
+   150568 exec pid=4428 ppid=3978 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   running 4429 in /user.slice/user-1000.slice/session-5.scope: /usr/bin/ibus-daemon --daemonize --xim 
+   ibus-ui-gtk3 4442 in /user.slice/user-1000.slice/session-5.scope
+   ibus-x11 4453 in /user.slice/user-1000.slice/session-5.scope
+   session 2 Seat= Class=manager State=active 
+   session 4 Seat= Class=user State=active 
+   session 5 Seat=seat0 Class=user State=active 
+RESULT L1: dbus-activated=0 daemons=1 daemonize-in-scope=yes panel=yes x11=yes
+== check L2 2026-12-15T20:37:41Z boot 2026-12-15 22:32:41 trace execs-20261215T203252Z.txt from line 2210; u-s-d 15.04.1+21.10.20220802-0ubuntu7+unity19
+   231319 exec pid=7081 ppid=6650 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   running 7082 in /user.slice/user-1000.slice/session-6.scope: /usr/bin/ibus-daemon --daemonize --xim 
+   ibus-ui-gtk3 7156 in /user.slice/user-1000.slice/session-6.scope
+   ibus-x11 7161 in /user.slice/user-1000.slice/session-6.scope
+   session 2 Seat= Class=manager State=active 
+   session 4 Seat= Class=user State=active 
+   session 6 Seat=seat0 Class=user State=active 
+RESULT L2: dbus-activated=0 daemons=1 daemonize-in-scope=yes panel=yes x11=yes
+== check L3 2026-12-15T20:38:52Z boot 2026-12-15 22:32:41 trace execs-20261215T203252Z.txt from line 3313; u-s-d 15.04.1+21.10.20220802-0ubuntu7+unity19
+   301660 exec pid=9559 ppid=9229 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   running 9561 in /user.slice/user-1000.slice/session-7.scope: /usr/bin/ibus-daemon --daemonize --xim 
+   ibus-ui-gtk3 9587 in /user.slice/user-1000.slice/session-7.scope
+   ibus-x11 9599 in /user.slice/user-1000.slice/session-7.scope
+   session 2 Seat= Class=manager State=active 
+   session 4 Seat= Class=user State=active 
+   session 7 Seat=seat0 Class=user State=active 
+RESULT L3: dbus-activated=0 daemons=1 daemonize-in-scope=yes panel=yes x11=yes
+== func sources 2026-12-15T20:38:52Z boot 2026-12-15 22:32:41; u-s-d 15.04.1+21.10.20220802-0ubuntu7+unity19; ibus-daemon 9561 
+   gsettings current=1: engine m17n:ru:translit
+   typed with ibus source (gsettings): 'привет'
+   gsettings current=0: engine xkb:us::eng
+   typed with xkb us (gsettings): 'privet'
+   Super+Space: current=uint32 1, engine m17n:ru:translit
+   typed with after Super+Space: 'привет'
+   Super+Space again: current=uint32 0, engine xkb:us::eng

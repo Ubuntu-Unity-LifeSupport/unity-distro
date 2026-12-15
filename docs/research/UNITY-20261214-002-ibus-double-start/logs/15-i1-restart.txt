@@ -1,0 +1,12 @@
+== func restart 2026-12-15T18:26:48Z boot 2026-12-15 20:05:15; u-s-d 15.04.1+21.10.20220802-0ubuntu7+unity19; ibus-daemon 35075 
+   after kill: ibus-daemon none
+   started ibus-daemon -drx: 38739 ibus-daemon -drx 
+   gsettings current=1: engine m17n:ru:translit
+   gsettings current=0: engine xkb:us::eng
+   typed with after restart, xkb us: 'privet'
+   typed with after restart, ibus source: 'привет'
+   journal CRITICAL lines from u-s-d since kill: 0
+ibus-daemon execs this boot: 14; by dbus-daemon: 0
+913705 exec pid=32289 ppid=31692 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+984933 exec pid=35073 ppid=34492 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+1297134 exec pid=38738 ppid=38692 pcomm=bash uid=1000 /usr/bin/ibus-daemon argv: ibus-daemon -drx

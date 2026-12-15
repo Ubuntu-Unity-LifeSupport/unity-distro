@@ -1,0 +1,7 @@
+// fetch.bt - UNITY-20261214-002, DC condition 4: count the keyboard plugin's ibus callbacks in unity-settings-daemon
+// +unity19 during an ibus-daemon restart. The functions are static; the offsets come from the build's dbgsym
+// (libkeyboard.so build-id fe9bc880..., .text address = file offset): clear_ibus 0x8fa0, fetch_ibus_engines 0x9010,
+// fetch_ibus_engines_result 0xe130. Probed by name with the build's dbgsym installed (unity-settings-daemon-dbgsym +unity19).
+uprobe:/usr/lib/x86_64-linux-gnu/unity-settings-daemon-1.0/libkeyboard.so:clear_ibus { printf("%llu clear_ibus pid=%d\n", nsecs / 1000000, pid); }
+uprobe:/usr/lib/x86_64-linux-gnu/unity-settings-daemon-1.0/libkeyboard.so:fetch_ibus_engines { printf("%llu fetch_ibus_engines pid=%d\n", nsecs / 1000000, pid); }
+uprobe:/usr/lib/x86_64-linux-gnu/unity-settings-daemon-1.0/libkeyboard.so:fetch_ibus_engines_result { printf("%llu fetch_ibus_engines_result pid=%d\n", nsecs / 1000000, pid); }

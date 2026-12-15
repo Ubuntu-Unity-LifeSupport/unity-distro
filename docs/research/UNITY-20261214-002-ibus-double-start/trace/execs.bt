@@ -1,0 +1,14 @@
+// execs.bt - UNITY-20261214-002: every exec of uid 1000 (and of any ibus program) from boot, with pid, parent pid and
+// parent comm, so each ibus-daemon instance can be followed back to the session component that started it.
+tracepoint:syscalls:sys_enter_execve
+/uid == 1000 || strcontains(str(args.filename), "ibus")/
+{
+  printf("%llu exec pid=%d ppid=%d pcomm=%s uid=%d %s argv: ", nsecs / 1000000, pid, curtask->real_parent->tgid,
+         curtask->real_parent->comm, uid, str(args.filename));
+  join(args.argv, " ");
+}
+tracepoint:sched:sched_process_exit
+/strcontains(comm, "ibus")/
+{
+  printf("%llu exit pid=%d tid=%d comm=%s\n", nsecs / 1000000, pid, tid, comm);
+}

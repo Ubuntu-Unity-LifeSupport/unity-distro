@@ -1,0 +1,59 @@
+== cycle L2 2026-12-15T13:02:02Z boot 2026-12-15 14:49:01
+   before: 21541[session-38.scope] 
+   783734 exec pid=24425 ppid=23829 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   783770 exec pid=24435 ppid=24434 pcomm=dbus-daemon uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --replace --panel disable --xim
+   780413 exit pid=21541 tid=21541 comm=ibus-daemon
+   783738 exit pid=24425 tid=24425 comm=ibus-daemon
+   783820 exit pid=24445 tid=24445 comm=ibus-daemon
+   783843 exit pid=24435 tid=24435 comm=ibus-daemon
+   785003 exit pid=24531 tid=24531 comm=ibus-daemon
+   running 24428 since вт гру 15 15:02:04 2026 in /user.slice/user-1000.slice/session-41.scope: /usr/bin/ibus-daemon --daemonize --xim 
+   session 2 seat=- class=manager state=active
+   session 40 seat=- class=user state=active
+   session 41 seat=seat0 class=user state=active
+== cycle L3 2026-12-15T13:03:14Z boot 2026-12-15 14:49:01
+   before: 24428[session-41.scope] 
+   855274 exec pid=27178 ppid=26642 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   852170 exit pid=24428 tid=24428 comm=ibus-daemon
+   855278 exit pid=27178 tid=27178 comm=ibus-daemon
+   855642 exit pid=27216 tid=27216 comm=ibus-daemon
+   running 27179 since вт гру 15 15:03:16 2026 in /user.slice/user-1000.slice/session-42.scope: /usr/bin/ibus-daemon --daemonize --xim 
+   session 2 seat=- class=manager state=active
+   session 40 seat=- class=user state=active
+   session 42 seat=seat0 class=user state=active
+== cycle L4 2026-12-15T13:04:40Z boot 2026-12-15 14:49:01
+   before: 27179[session-42.scope] 
+   941189 exec pid=30024 ppid=29454 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   941314 exec pid=30061 ppid=30060 pcomm=dbus-daemon uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --replace --panel disable --xim
+   938695 exit pid=27179 tid=27179 comm=ibus-daemon
+   941192 exit pid=30024 tid=30024 comm=ibus-daemon
+   941262 exit pid=30040 tid=30040 comm=ibus-daemon
+   943034 exit pid=30026 tid=30026 comm=ibus-daemon
+   943070 exit pid=30148 tid=30148 comm=ibus-daemon
+   running 30061 since вт гру 15 15:04:42 2026 in /user.slice/user-1000.slice/user@1000.service/session.slice/dbus.service: /usr/bin/ibus-daemon --replace --panel disable --xim 
+   session 2 seat=- class=manager state=active
+   session 40 seat=- class=user state=active
+   session 43 seat=seat0 class=user state=active
+== cycle L5 2026-12-15T13:05:52Z boot 2026-12-15 14:49:01
+   before: 30061[dbus.service] 
+   1013130 exec pid=32576 ppid=32176 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   1010223 exit pid=30061 tid=30061 comm=ibus-daemon
+   1013133 exit pid=32576 tid=32576 comm=ibus-daemon
+   1013211 exit pid=32606 tid=32606 comm=ibus-daemon
+   running 32578 since вт гру 15 15:05:54 2026 in /user.slice/user-1000.slice/session-44.scope: /usr/bin/ibus-daemon --daemonize --xim 
+   session 2 seat=- class=manager state=active
+   session 40 seat=- class=user state=active
+   session 44 seat=seat0 class=user state=active
+== cycle L6 2026-12-15T13:07:03Z boot 2026-12-15 14:49:01
+   before: 32578[session-44.scope] 
+   1084870 exec pid=35180 ppid=35179 pcomm=dbus-daemon uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --replace --panel disable --xim
+   1085496 exec pid=35375 ppid=34758 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   1081723 exit pid=32578 tid=32578 comm=ibus-daemon
+   1084922 exit pid=35194 tid=35194 comm=ibus-daemon
+   1084940 exit pid=35180 tid=35180 comm=ibus-daemon
+   1085499 exit pid=35375 tid=35375 comm=ibus-daemon
+   1085675 exit pid=35413 tid=35413 comm=ibus-daemon
+   running 35377 since вт гру 15 15:07:06 2026 in /user.slice/user-1000.slice/session-45.scope: /usr/bin/ibus-daemon --daemonize --xim 
+   session 2 seat=- class=manager state=active
+   session 40 seat=- class=user state=active
+   session 45 seat=seat0 class=user state=active

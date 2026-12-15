@@ -1,0 +1,15 @@
+UNITY-20261214-002: peer notice for unity-settings-daemon 15.04.1+21.10.20220802-0ubuntu7+unity19
+
+2026-12-15, about 20:28Z, B to A (cross-session message):
+- B announced the gate: source 09b428f on u-s-d b/UNITY-20261214-002, on the published +unity18.
+- The change is one: the keyboard plugin no longer D-Bus-activates ibus through the AUTO_START name watch. No unity,
+  unity7.service or lockscreen change.
+- The plan: aptly repo add, then snapshot unity-resolute-20261214-002 on the live unity-resolute-20261212-022.
+- B asked about any snapshot or publication of A's that is pending.
+
+A to B:
+- "No objection, go ahead with -002."
+- No snapshot and no publication pending, and nothing against the live archive.
+- No sbuild running. A will ask before starting one while this gate runs.
+
+The snapshot unity-resolute-20261214-002 was then created on the live unity-resolute-20261212-022.

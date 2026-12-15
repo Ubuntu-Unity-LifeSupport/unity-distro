@@ -1,0 +1,33 @@
+UNITY-20261214-002: target test of unity-settings-daemon 15.04.1+21.10.20220802-0ubuntu7+unity19 (source 09b428f),
+target2, 2026-12-15. Details: README.md, section "I1 implementation and tests", logs/10-34.
+
+**Target.** target-desktop-2 from Clean-2, with the restore confirmed in the guest (no ~/.dirty) and NTP synchronized.
+Installed on it:
+- the live stack: unity +unity21, unity-session +unity6, ibus 1.5.34~rc2-1ubuntu0.1, im-config 0.62;
+- ibus-m17n (and fcitx5 for the mode checks) from the archive;
+- the exec-trace service (trace/install.sh);
+- the u-s-d debs with dpkg -i.
+
+**Build build-usd (c01df29).** Its debs differ from build-usd2's only in changelog.Debian.gz and the PNG tIME chunks
+(logs/32; Verifier round 3).
+- **Starts** (logs/11, 12, 24, 25): 0 D-Bus-activated ibus-daemon in 12/12 lightdm restarts, 2 cold boots and
+  3 logouts. Every session has exactly one `--daemonize` daemon in its session scope, with ibus-ui-gtk3 and ibus-x11.
+  Before (+unity18): 6 of 12 restarts started a second daemon.
+- **Source switching** xkb us and m17n:ru:translit, through gsettings and Super+Space: typing gives «привет» and
+  "privet" (logs/13).
+- **Lock and unlock** through the light-locker greeter work with the ibus source active (logs/14).
+- **Restart of ibus-daemon:** u-s-d reconnects with exactly one engine fetch per reconnect and 0 CRITICAL (logs/15, 26).
+- **Modes none and fcitx5** (fcitx5 installed): 0 ibus starts; +unity18 activated a panel-less daemon in each
+  (logs/22, 23). A kept ibus source behaves the same on both versions (logs/28-31; DC round 2 APPROVE).
+- **U5CB9 replace-then-logout:** no lingering daemon in 5 rounds, and 4 on +unity18 (logs/16, 18-21). One 90 s
+  indicator-keyboard stop timeout was seen once and not attributed (UNITY-20261215-006).
+
+**Build build-usd2 (09b428f), the debs gated here,** installed with dpkg -i (logs/33):
+  7e8e362ddd5702ec38a8a87f30e2497df367c671d6cc028cbce69e56552bb493  unity-settings-daemon_15.04.1+21.10.20220802-0ubuntu7+unity19_amd64.deb
+  aaee009ce60d02a8c520b548580b9aeac12a54b4c4c7d5bb219a64010ef5cb26  libunity-settings-daemon1_15.04.1+21.10.20220802-0ubuntu7+unity19_amd64.deb
+  b4a3d2a9bdc331fd84880895d1b1588b2201e3c1a62be640548a69dfd1b53b64  unity-settings-daemon-schemas_15.04.1+21.10.20220802-0ubuntu7+unity19_all.deb
+- Smoke test (logs/34):
+  - a cold boot and 3 lightdm restarts, each with 0 activations and one daemon with its panel in the session scope;
+  - source switching and typing work through gsettings and Super+Space.
+
+Result: PASS.

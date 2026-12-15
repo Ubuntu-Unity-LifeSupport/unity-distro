@@ -1,0 +1,34 @@
+unity-settings-daemon	15.04.1+21.10.20220802-0ubuntu7+unity19
+== logoutcycle Q1 2026-12-15T19:23:32Z boot 2026-12-15 21:21:05; old session 3
+   before: 1759[session-3.scope] 
+   old session 3 after 21 s: state=gone; left in its scope: 
+   169398 exec pid=4517 ppid=4187 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   148966 exit pid=1759 tid=1759 comm=ibus-daemon
+   169400 exit pid=4517 tid=4517 comm=ibus-daemon
+   169470 exit pid=4549 tid=4549 comm=ibus-daemon
+   running 4518 since Tue Dec 15 21:23:54 2026 in /user.slice/user-1000.slice/session-7.scope: /usr/bin/ibus-daemon --daemonize --xim 
+   session 2 Seat= Class=manager State=active 
+   session 5 Seat= Class=user State=active 
+   session 7 Seat=seat0 Class=user State=active 
+== logoutcycle Q2 2026-12-15T19:25:04Z boot 2026-12-15 21:21:05; old session 7
+   before: 4518[session-7.scope] 
+   old session 7 after 21 s: state=gone; left in its scope: 
+   261212 exec pid=7253 ppid=6925 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   239968 exit pid=4518 tid=4518 comm=ibus-daemon
+   261214 exit pid=7253 tid=7253 comm=ibus-daemon
+   261281 exit pid=7289 tid=7289 comm=ibus-daemon
+   running 7255 since Tue Dec 15 21:25:26 2026 in /user.slice/user-1000.slice/session-9.scope: /usr/bin/ibus-daemon --daemonize --xim 
+   session 2 Seat= Class=manager State=active 
+   session 5 Seat= Class=user State=active 
+   session 9 Seat=seat0 Class=user State=active 
+== logoutcycle Q3 2026-12-15T19:26:36Z boot 2026-12-15 21:21:05; old session 9
+   before: 7255[session-9.scope] 
+   old session 9 after 21 s: state=gone; left in its scope: 
+   352974 exec pid=9970 ppid=9640 pcomm=im-launch uid=1000 /usr/bin/ibus-daemon argv: /usr/bin/ibus-daemon --daemonize --xim
+   331970 exit pid=7255 tid=7255 comm=ibus-daemon
+   352977 exit pid=9970 tid=9970 comm=ibus-daemon
+   353233 exit pid=10008 tid=10008 comm=ibus-daemon
+   running 9972 since Tue Dec 15 21:26:57 2026 in /user.slice/user-1000.slice/session-11.scope: /usr/bin/ibus-daemon --daemonize --xim 
+   session 11 Seat=seat0 Class=user State=active 
+   session 2 Seat= Class=manager State=active 
+   session 5 Seat= Class=user State=active 
