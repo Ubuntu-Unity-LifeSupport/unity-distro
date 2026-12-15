@@ -42,8 +42,9 @@ So the double start is a race between two independent launchers: whichever reach
 
 | run | how the session started | ibus-daemon starts | which one runs afterwards | old session closed | log |
 |---|---|---|---|---|---|
-| cold boot | autologin | 1: im-launch | `--daemonize`, session scope | - | (inline) |
+| cold boots B1-B3, each followed by a logout (CB2, CB3) | autologin | 1: im-launch, in every boot and every next session | `--daemonize`, session scope | 2/2 | logs/05 |
 | L1-L6 | `systemctl restart lightdm` with the session still running | **4 of 6 double** (L1, L2, L4, L6): dbus-daemon `--replace` and im-launch `--daemonize`, in either order | `--daemonize` in the session scope 5 times; once (L4) the activated `--replace` in dbus.service | 6/6 | logs/01, logs/02 |
+| L7-L12 (later boot) | the same | **2 of 6** (L9; L12 with **two** D-Bus activations and im-launch, three starts) | `--daemonize` in the session scope 6/6, with ibus-ui-gtk3, ibus-extension-gtk3 and ibus-x11 | 6/6 | logs/07 |
 | P1-P5 | user logout (`SessionManager.Logout(1)`, as in UNITY-20261212-020), then `restart lightdm` | 1 each: im-launch | `--daemonize`, session scope | 5/5, scope empty 21 s after the logout | logs/04 |
 
 logs/03 is an invalid run: the Logout call was refused (no sudo for systemd-run), so those cycles were plain lightdm
