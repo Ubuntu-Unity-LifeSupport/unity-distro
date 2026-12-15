@@ -1,4 +1,6 @@
-# UNITY-20261214-002: design options (draft for the DC)
+# UNITY-20261214-002: design options
+
+DC round 1 (dc-round1.md): APPROVE of I1 with conditions; this file carries the corrections of condition 1.
 
 ## The problem in one paragraph
 
@@ -35,10 +37,15 @@ One of the two exits, and which one survives depends on timing. If the activated
 - The plugin connects when ibus appears, through IBusBus's own "connected" signal.
 - Layer: our own package, which carries GNOME-3.8-era behaviour that upstream removed.
 - Risks to measure:
-  - (a) a user whose im-config mode is not ibus (none or fcitx5) but who has ibus input sources configured. Today the
-    activation starts ibus anyway; after I1 it does not. This is arguably correct, since the user chose another IM.
+  - (a) users whose im-config mode is not ibus see no change: u-s-d only starts ibus when its own `GTK_IM_MODULE` is
+    `ibus`, which only im-config's ibus mode sets (DC finding 4). The one case I1 touches is `GTK_IM_MODULE=ibus` set
+    by hand with mode none.
   - (b) ibus-daemon dying mid-session. Today a later `maybe_start_ibus()` re-activates it, without a panel. After I1,
-    `ibus restart` or a new login is needed.
+    nothing restarts it: `ibus restart` or a new login is needed. Reconnect through IBusBus "connected" must be tested
+    (DC finding 3).
+- **Not the only launcher after I1.** unity-control-center's Region panel has its own `maybe_start_ibus()` with
+  `AUTO_START` (panels/region/gnome-region-panel-input.c:554-567), which runs when the panel is opened. It does not
+  run at login. Decision: a follow-up task, not part of this change.
 
 **I2: im-config skips Unity (`DESKTOP_SETUP_IBUS="GNOME:Unity"`).**
 - Rejected. The activated `--panel disable` daemon would become the only one, so Unity would have no candidate
@@ -53,8 +60,9 @@ One of the two exits, and which one survives depends on timing. If the activated
 
 ## Not covered yet
 
-- **The leftover daemon in a closing session** (UNITY-20261212-020 U5CB9) is not reproduced: 0 in 14 cycles. I1
-  removes one of the two daemons, so a "second" daemon that loses the race and lingers cannot exist afterwards. That
-  is an inference until measured.
+- **The leftover daemon in a closing session** (UNITY-20261212-020 U5CB9) is not reproduced: 0 in 14 cycles. The
+  daemon left in U5CB9 was im-config's `--daemonize --xim` one, which I1 keeps, so I1 does not explain it away. It is
+  to be tested directly (a `--replace` daemon started against a running `--daemonize` one, then logout) or kept as
+  an open residual (DC condition 7).
 - **Whether the L4 outcome leaves the session without the ibus panel.** It is still to check with ibus-ui-gtk3's
   presence in such a session.
