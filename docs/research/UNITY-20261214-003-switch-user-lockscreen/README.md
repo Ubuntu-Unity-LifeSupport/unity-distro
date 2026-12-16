@@ -210,3 +210,7 @@ Two things on the way, neither in this change:
 - One Test Two run went to the greeter left over from test 1. LightDM did get "Switching to user t003u2", but it
   reused that existing greeter session, which still had Mike selected. The leftover was there because the test had
   returned from the greeter with `loginctl unlock-session` and `chvt 7`.
+
+The package repository's default branch `unity/resolute` (github.com/Ubuntu-Unity-LifeSupport/indicator-session)
+was fast-forwarded from `47aac89` to the published `b445fca` after `PUBLISHED`; `git ls-remote` shows
+`b445fca2e6bb028ed6ec01941c2085886532aecc refs/heads/unity/resolute`.
