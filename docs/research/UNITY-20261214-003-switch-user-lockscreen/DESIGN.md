@@ -133,8 +133,7 @@ appears, and the tests record that.
 - Neither is right for both sessions. LightDM does not start two sessions of one user on one seat.
 
 - **Pros.** It fixes the component that makes the wrong assumption, for every desktop that runs it under systemd --user.
-  It keeps dbus's per-session rule and follows gnome-shell's lookup. It is a candidate answer to LP #2076128 (only
-  with May's decision).
+  It keeps dbus's per-session rule and follows gnome-shell's lookup. LP #2076128 reports the same assertion.
 - **Cons.** A C patch in a package we already carry (+unity1). Two more async lookups at start-up.
 
 ### B. unity-session gives indicator-session.service the session's variables
