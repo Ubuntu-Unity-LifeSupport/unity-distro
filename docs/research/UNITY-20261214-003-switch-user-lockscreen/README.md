@@ -182,3 +182,8 @@ journal), on the same gated deb 9271f537…:
       03:12:14. The lock screen panel started only at 03:12:20.8, and the click was at about 03:12:25. The ssh and
       lightdm-manager sessions created and removed in between have no seat and change nothing.
   - Recorded as an observation on the lock screen panel, not attributed to this change. Backlog: UNITY-20261216-001.
+  - A's experience: about 120 lock-panel menu openings without this symptom. A's best guess for it is a failed XI2
+    grab at popup time: GTK then leaves the item highlighted and shows no popup. Another client could still hold a
+    grab right after a greeter trip, the VT switch back and Unity's shield regrab, with a 5 s-old panel service.
+    A has a passive bpftrace script for XIGrabDevice in unity-panel-service and XGrabPointer/XGrabKeyboard in compiz,
+    for UNITY-20261216-001. Verifier round 2 also lists ways to separate a menu-rebuild race from a panel race.
