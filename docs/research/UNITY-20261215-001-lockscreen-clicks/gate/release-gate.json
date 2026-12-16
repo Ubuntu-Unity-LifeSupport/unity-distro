@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261215-001",
+  "package": "unity",
+  "target_series": "resolute",
+  "candidate_version": "7.7.1+26.04.20260306-0ubuntu3+unity22",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/a/unity-distro-1215-001/packages/unity",
+  "source_remote_ref": "origin/a/UNITY-20261215-001-u22",
+  "source_commit": "aca5c04d178af38b2fc0c02b98a2f22603f3664b",
+  "source_tree_hash": "4323a9f80f19d08a23a353963371642d5d9fd426",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "diff 340dcc8b..aca5c04d (lock guard, lockscreen grab handling, packaging), binding of every test to the tested build and of the publication build to it, crash and lock scenarios and the everyday regression suite against the published +unity21, public wording (verifier.md)",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261215-001"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261215-001-lockscreen-clicks/build-gate/UNITY-20261215-001-unity-build-manifest.json",
+    "sha256": "f43ebf1c778f67dda3bc8174cd2ec3039feca147e8a97f0747e2423006bb1284"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261215-001-lockscreen-clicks/gate/evidence-manifest.json",
+    "sha256": "a8c431fdb93c7ce0c870383961d754560414ac44bcc7e8d22b4ddb4e6cde8911"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261215-001-lockscreen-clicks/gate/target-test.txt",
+        "sha256": "96afbb3fb45e34b99bf693a608f6e8420d27e53e358e740d5049d4628898f6e2"
+      },
+      "debs": {
+        "libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity22_amd64.deb": "99bad4e3e8e5ec0615e05c0277d0f7caed7f2a9e3b46cfa7cc931a00ff087f07",
+        "unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity22_all.deb": "d33bb6daa9d2b13539a50b93428d0406137ada23cbfb915886f0232f07a450a8",
+        "unity-services_7.7.1+26.04.20260306-0ubuntu3+unity22_amd64.deb": "caeaa59a0f2ac0bee27ef18dae090c69d47608f4df8a16f0dd6edb25efbca057",
+        "unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity22_all.deb": "2f3dcd5ff3ab4d5f662b76662492c95ccf595f78eb5e0954ab7696a09f979f0e",
+        "unity_7.7.1+26.04.20260306-0ubuntu3+unity22_amd64.deb": "330ffd447a52f84dc8badc03712fab6df08b4070afe53c278a582e251ff78e79"
+      }
+    }
+  }
+}
