@@ -1,0 +1,21 @@
+UNITY-20261215-001: live check of the published unity 7.7.1+26.04.20260306-0ubuntu3+unity22, target, 2026-12-16
+05:25-05:31Z.
+
+Publication:
+- published 2026-12-16T05:23:45Z, snapshot unity-resolute-20261215-001, made on unity-resolute-20261214-003;
+- record /home/claude/coordinator/publish-records/UNITY-20261215-001.json.
+
+Install:
+- target-desktop with the published stack (unity-session 49.4+unity7, indicator-session +unity2,
+  unity-settings-daemon +unity19), NTP synchronized;
+- apt's candidate for unity is +unity22 from the live archive; unity, libunity-core-6.0-9, unity-services,
+  unity-schemas and unity-uwidgets were reinstalled from it, and the downloaded debs have the sha256 of the gate debs
+  (gate/target-test.txt); dpkg -V is clean for all five.
+
+Session, after a cold boot:
+- the installed libunityshell.so and unity-lock-guard have the md5 sums recorded in the package;
+- while locked, the lock guard holds its grab of the pointer buttons; after unlock it holds none;
+- on the locked screen, the session menu of the lockscreen panel opens on a click, and Switch Account opens the
+  greeter; unlocking from the greeter returns to the session.
+
+Result: PASS.
