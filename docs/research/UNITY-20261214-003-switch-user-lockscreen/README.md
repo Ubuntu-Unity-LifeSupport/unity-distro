@@ -86,3 +86,49 @@ value in it would be wrong for the others. The information is available without 
   `Seat=seat0`.
 - LightDM: `/org/freedesktop/DisplayManager` lists Sessions; Session0 has `UserName='mike'` and
   `Seat='/org/freedesktop/DisplayManager/Seat0'`.
+
+## 3. Fix and target test
+
+**The change** (indicator-session branch b/UNITY-20261214-003, option A of DESIGN.md, DC round 2 APPROVE):
+- 902fa20: `src/backend-dbus/utils.c`, `utils.h`, `users.c`, `guest.c`. When neither XDG_SEAT nor XDG_SESSION_ID is set,
+  the service reads logind's `session/auto`.
+  - It takes the session's id and seat only if the session is of class `user` and belongs to its own uid.
+  - With a seat, and with XDG_SEAT_PATH unset, it then takes the LightDM seat of its own user name's LightDM sessions,
+    if they are all on one seat.
+  - users.c and guest.c use the result through two helpers.
+  - Everything else stays NULL, as before; set variables are used as before.
+- b445fca: the LightDM lookup runs only for a session with a seat (an ssh session has none).
+- 21334a9: changelog, 17.3.20+21.10.20210613.1-0ubuntu5+unity2.
+
+**Build** (build-unity2/, b445fca):
+- sbuild in resolute: Status successful; no compiler warning in the four files.
+- The package's unit tests are not built: upstream's CMakeLists.txt has `enable_testing ()` and
+  `add_subdirectory (tests)` commented out.
+- indicator-session_17.3.20+21.10.20210613.1-0ubuntu5+unity2_amd64.deb sha256
+  9271f537ae52fcabc57c3e277fd966d5900374c48d8aca7378603642e10d4321.
+- A first build of 21334a9 (deb 395eb24f…) was tested in logs/20-26 before b445fca. Those logs show the same results
+  and are kept. The results below are for b445fca.
+
+**Target:** target2 with the live stack of setup.sh, plus the deb installed with dpkg -i (logs/30: dpkg -V rc 0).
+Second user t003u2 "Test Two" (test-only). Greeter: lightdm-gtk-greeter as configured, and unity-greeter for test 7.
+
+| DESIGN test | result | evidence |
+|---|---|---|
+| 1. Unity lock screen, Switch Account, 5 runs | greeter on a new VT in 0.12-0.14 s every run; unlock fine; 0 indicator-session warnings | logs/38, shots/h4 |
+| 2. Lock screen, Test Two | greeter with Test Two selected, 0.14 s; 0 warnings | logs/39, shots/h5 |
+| 3. Normal panel, Test Two | the session locks and the greeter shows Test Two; logging in as Test Two worked | logs/36, shots/h2 |
+| 4. Normal panel, Lock/Switch | unchanged: light-locker locks, greeter on VT 8 | logs/35, shots/h1 |
+| 5. User list | `active-user 'mike'`, `logged-in-users ['mike']`, with Test Two logged in `['t003u2','mike']` in both users' instances; ticks on both users in the menus; Mike → Test Two → Mike switches | logs/31, 37, shots/f1, h3 |
+| 6. Seat proxies | the service subscribes to `/org/freedesktop/login1/seat/seat0` and `/org/freedesktop/DisplayManager/Seat0` (system bus match rules) with no XDG_SEAT* in its environment | logs/31 |
+| 7. Greeter instance (unity-greeter) | as before the change (logs/16b): 0 of 29 variables XDG_SEAT*, `active-user ''`, `logged-in-users []`; no seat match rules; 0 warnings | logs/40, shots/h6 |
+| 8. Guest | `HasGuestAccount false`; no guest item in any menu | logs/13, shots/f1, h3 |
+| 9. Variables set | with the three variables from the session process in a drop-in, the service uses them (3 present), same state and rules; drop-in removed afterwards | logs/33 |
+| 10. Seatless | run by hand from an ssh shell (session 99, no seat) on a private session bus: no seat match rules, 0 warnings | logs/32 |
+| 11. Crash and re-login | SIGSEGV: restarted (NRestarts 1), same state and seat rules; after `systemctl restart lightdm` the new service bound to the new session (61, 97, 126) every time | logs/34, 31 |
+
+**Incident (invalid run, kept):** logs/26 has a run where the lock screen menu's third item was clicked. That item is
+"Ждущий режим" (suspend), because the lock screen menu lists no current user. The guest slept for about 2 min and was
+woken with a key, under the 5 min watchdog limit. The run was repeated with the right item.
+
+**Test-state cleanup:** target2 is restored to Clean-2 at the end of the task. That removes the deb, t003u2, the
+lightdm.conf greeter edit and every helper in ~/p1.

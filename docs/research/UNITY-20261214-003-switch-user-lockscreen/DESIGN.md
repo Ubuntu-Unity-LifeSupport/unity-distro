@@ -93,7 +93,8 @@ Sufficiency (logs/08): the three variables given to the unit by a temporary runt
    - the session id becomes the helper's current session id;
    - a non-empty seat id becomes the helper's current seat id and starts the login1 seat proxy (DC 1.5).
    An empty seat id, a failed call, or a rejected result leaves both NULL, as today, with a `g_debug`.
-3. **LightDM, only if XDG_SEAT_PATH is unset and step 2 accepted a session** (class `user`, own uid; DC 2 C1). If the
+3. **LightDM, only if XDG_SEAT_PATH is unset and step 2 accepted a session with a seat** (class `user`, own uid,
+   non-empty seat; DC 2 C1, and a seatless session such as ssh has no display manager seat, implementation commit b445fca). If the
    pair came from the environment, or logind failed or was rejected, dm_seat stays NULL as today. So the greeter
    instance (class `greeter`) never asks LightDM. Get `Sessions` from `/org/freedesktop/DisplayManager`, then
    `UserName` and `Seat` of each.

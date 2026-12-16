@@ -1,0 +1,22 @@
+  unlocked: VT tty7 LockedHint no
+== lockswitch 6 testtwo 2026-12-16T00:47:38Z; session 61; light-locker none; org.gnome.ScreenSaver owner pid 15840
+  locked: yes, VT tty7
+  INVALID RUN (owner's note): the lock screen menu lists no current user (service.c skips it in the lockscreen profile),
+  so the third item at y=99 was "Ждущий режим", not Test Two. The click suspended the guest; the ssh command timed out
+  at 2 min. Woken with a key at 02:49:36 EET (about 2 min asleep, under the 5 min watchdog limit). The menu itself
+  (shots/g2-lockscreen-menu-test-two-marked.png) shows "Смена пользователя...", "Test Two" with the logged-in tick, and
+  "Ждущий режим". lockswitch.sh now clicks y=73 for testtwo. Rerun below.
+== lockswitch 6b testtwo 2026-12-16T00:49:55Z; session 61; light-locker none; org.gnome.ScreenSaver owner pid 15840
+  locked: yes, VT tty7
+  click at 2026-12-16T00:50:02Z; VT tty9 after .188 s
+    2 1000 mike    -     1202  manager       - no -
+   61 1000 mike    seat0 14538 user          - no -
+   67 1001 t003u2  seat0 17605 user          - no -
+   68 1001 t003u2  -     17713 manager       - no -
+   90 1000 mike    -     24026 user          - no -
+   91  109 lightdm -     24164 manager-early - no -
+  c16  109 lightdm seat0 24153 greeter       - no -
+  indicator-session warnings since the click: 0
+VT tty8 t003u2 67 Active yes
+VT tty9
+VT tty7 mike LockedHint no; timedatectl show -p NTPSynchronized

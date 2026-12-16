@@ -1,0 +1,14 @@
+== segv 2026-12-16T00:56:27Z: pid 28382, NRestarts 0
+  NRestarts 1, pid 28673, active
+  'switch-to-user': (true, 's', [<{'active-user': <'mike'>, 'logged-in-users': <['mike']>}>])
+  service pid 28673, started Wed Dec 16 02:56:30 2026, binary: /usr/lib/x86_64-linux-gnu/indicator-session/indicator-session-service  
+  XDG_SEAT* in its environment: 0
+  'switch-to-greeter': (true, signature '', @av [])
+  'switch-to-guest': (true, '', [<{'is-active': <false>, 'is-logged-in': <false>}>])
+  'switch-to-user': (true, 's', [<{'active-user': <'mike'>, 'logged-in-users': <['mike']>}>])
+  system bus connection :1.818 of pid 28673, match rules on seats and sessions:
+    type='signal',interface='org.freedesktop.DisplayManager.Seat',path='/org/freedesktop/DisplayManager/Seat0',sender='org.freedesktop.DisplayManager'
+    type='signal',interface='org.freedesktop.login1.Seat',path='/org/freedesktop/login1/seat/seat0',sender='org.freedesktop.login1'
+    type='signal',interface='org.freedesktop.DBus',member='NameOwnerChanged',path='/org/freedesktop/DBus',sender='org.freedesktop.DBus',arg0='org.freedesktop.DisplayManager'
+    type='signal',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',path='/org/freedesktop/login1/seat/seat0',sender='org.freedesktop.login1',arg0='org.freedesktop.login1.Seat'
+    type='signal',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',path='/org/freedesktop/DisplayManager/Seat0',sender='org.freedesktop.DisplayManager',arg0='org.freedesktop.DisplayManager.Seat'
