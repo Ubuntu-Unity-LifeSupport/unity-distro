@@ -1,0 +1,54 @@
+== C check (2): session changes around the failed open (lock 03:12:20, indicator click about 03:12:25, item click 03:12:27)
+гру 16 03:12:03.953357 target2 lightdm[10962]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=109) by (uid=0)
+гру 16 03:12:03.965258 target2 systemd-logind[884]: New session 'c8' of user 'lightdm' with class 'greeter' and type 'x11'.
+гру 16 03:12:04.056436 target2 systemd-logind[884]: New session '28' of user 'lightdm' with class 'manager-early' and type 'unspecified'.
+гру 16 03:12:04.263542 target2 systemd[1]: Started session-c8.scope - Session c8 of User lightdm.
+гру 16 03:12:04.269425 target2 lightdm[10962]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=109) by (uid=0)
+гру 16 03:12:06.653476 target2 systemd[1]: session-27.scope: Deactivated successfully.
+гру 16 03:12:06.656955 target2 systemd-logind[884]: Session 27 logged out. Waiting for processes to exit.
+гру 16 03:12:06.658371 target2 systemd-logind[884]: Removed session 27.
+гру 16 03:12:08.930236 target2 lightdm[11104]: gkr-pam: unable to locate daemon control file
+гру 16 03:12:08.930245 target2 lightdm[11104]: gkr-pam: stashed password to try later in open session
+гру 16 03:12:09.021657 target2 systemd[1]: session-c8.scope: Killing process 10962 (lightdm) with signal SIGTERM.
+гру 16 03:12:09.026436 target2 lightdm[10962]: pam_unix(lightdm-greeter:session): session closed for user lightdm
+гру 16 03:12:09.022544 target2 systemd[1]: session-c8.scope: Killing process 10998 (lightdm-gtk-gre) with signal SIGTERM.
+гру 16 03:12:09.027016 target2 lightdm[10962]: pam_unix(lightdm-greeter:session): session closed for user lightdm
+гру 16 03:12:09.022618 target2 systemd[1]: session-c8.scope: Killing process 11055 (bwrap) with signal SIGTERM.
+гру 16 03:12:09.022670 target2 systemd[1]: session-c8.scope: Killing process 11056 (bwrap) with signal SIGTERM.
+гру 16 03:12:09.022712 target2 systemd[1]: session-c8.scope: Killing process 11057 (glycin-image-rs) with signal SIGTERM.
+гру 16 03:12:09.023016 target2 systemd[1]: session-c8.scope: Killing process 11062 (bwrap) with signal SIGTERM.
+гру 16 03:12:09.023065 target2 systemd[1]: session-c8.scope: Killing process 11063 (bwrap) with signal SIGTERM.
+гру 16 03:12:09.023105 target2 systemd[1]: session-c8.scope: Killing process 11064 (glycin-svg) with signal SIGTERM.
+гру 16 03:12:09.025515 target2 systemd[1]: Stopping session-c8.scope - Session c8 of User lightdm...
+гру 16 03:12:09.050505 target2 systemd[1]: session-c8.scope: Deactivated successfully.
+гру 16 03:12:09.050728 target2 systemd[1]: Stopped session-c8.scope - Session c8 of User lightdm.
+гру 16 03:12:09.055008 target2 systemd-logind[884]: Removed session c8.
+гру 16 03:12:17.207057 target2 systemd-logind[884]: New session '29' of user 'mike' with class 'user' and type 'tty'.
+гру 16 03:12:17.208519 target2 systemd[1]: Started session-29.scope - Session 29 of User mike.
+гру 16 03:12:19.300237 target2 systemd-logind[884]: Removed session 28.
+-- input devices added by Xorg :0 in that window:
+[  1291.435] (II) config/udev: Adding input device AT Translated Set 2 keyboard (/dev/input/event2)
+[  1291.444] (II) config/udev: Adding input device ImExPS/2 Generic Explorer Mouse (/dev/input/event4)
+[  1291.453] (II) config/udev: Adding input device ImExPS/2 Generic Explorer Mouse (/dev/input/mouse0)
+-- earlier lockscreen panel start times (user journal)
+гру 16 03:12:09.801109 target2 systemd[1198]: Stopping unity-panel-service-lockscreen.service - Backing Service for the Unity Panel in Lockscreen mode...
+гру 16 03:12:11.294518 target2 systemd[1198]: Stopped unity-panel-service-lockscreen.service - Backing Service for the Unity Panel in Lockscreen mode.
+гру 16 03:12:11.294558 target2 systemd[1198]: unity-panel-service-lockscreen.service: Consumed 1.666s CPU time over 14.580s wall clock time, 14.2M memory peak.
+гру 16 03:12:20.807715 target2 systemd[1198]: Starting unity-panel-service-lockscreen.service - Backing Service for the Unity Panel in Lockscreen mode...
+гру 16 03:12:20.816798 target2 systemd[1198]: Started unity-lock-guard@4.service - Unity lock guard for session 4.
+гру 16 03:12:20.840570 target2 systemd[1198]: Started unity-panel-service-lockscreen.service - Backing Service for the Unity Panel in Lockscreen mode.
+-- owner's reading (C's checks 1 and 2):
+(1) Harness: the clicks were made with xdotool through XTEST on the existing core pointer, not with a fresh uinput
+    device; no input device was added by Xorg in this window (last "Adding input device" lines are from boot). Also the
+    menu stayed unopenable on later clicks 20 s and more after the first. The uinput hotplug race A found does not apply.
+(2) Code path: indicator-session's users.c re-lists sessions on SessionNew, and on SessionRemoved both at once and 5 s
+    later (users.c:440-453). It fires "user changed" only when the set of uids with a session on its seat (seat0)
+    changes (set_logins, users.c:159-180). Session changes before the failed open:
+    - c8 (lightdm greeter, seat0): new at 03:12:03.97, removed at 03:12:09.06. These are the only seat0 changes, so the
+      last possible re-list with a change is at 03:12:14 (removal + 5 s).
+    - 29 (mike's ssh, no seat) new at 03:12:17.21, and 28 (lightdm manager-early, no seat) removed at 03:12:19.30.
+      Both are filtered out by the seat, so the set of seat0 logins cannot change and no "user changed" fires.
+    - The lock screen panel started at 03:12:20.84, after the last possible rebuild, and the indicator was clicked at
+      about 03:12:25 (lockswitch.sh: lock, 5 s, click).
+    So the panel never saw the user section change during its life: the new code path was idle at the failed open and
+    cannot explain it.
