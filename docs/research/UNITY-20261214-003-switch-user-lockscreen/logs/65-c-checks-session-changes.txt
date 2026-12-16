@@ -52,3 +52,8 @@
       about 03:12:25 (lockswitch.sh: lock, 5 s, click).
     So the panel never saw the user section change during its life: the new code path was idle at the failed open and
     cannot explain it.
+-- correction after Verifier round 2: "re-lists 5 s after a removal, last possible rebuild 03:12:14" is wrong in detail.
+   update_session_list_twice arms the 5 s timer only if none is pending (users.c:440-453). Re-lists ran at 03:12:09.06,
+   about 03:12:11.7-12.7, 03:12:17.2, 03:12:19.3 and about 03:12:24.3-25.3. Only the 03:12:09.06 one changed the seat0
+   set (uid 109 gone), so the last possible rebuild was at about 03:12:09.6 (500 ms rebuild delay, service.c:1174-1190),
+   before the panel started at 03:12:20.84. The conclusion stands.

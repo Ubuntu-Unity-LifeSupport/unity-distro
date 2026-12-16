@@ -177,10 +177,13 @@ journal), on the same gated deb 9271f537…:
   - Also ruled out, on C's two checks (logs/65):
     - **Harness.** The clicks were XTEST through xdotool on the existing pointer, not a fresh uinput device. The menu
       also stayed unopenable 20 s and more later.
-    - **The new code path was idle.** The only seat0 session change before the failure was the greeter session c8,
-      removed at 03:12:09. users.c re-lists 5 s after a removal, so the last possible user-section rebuild was at
-      03:12:14. The lock screen panel started only at 03:12:20.8, and the click was at about 03:12:25. The ssh and
-      lightdm-manager sessions created and removed in between have no seat and change nothing.
+    - **The new code path was idle** (wording corrected after Verifier round 2).
+      - users.c kept re-listing sessions up to about the click: at 03:12:17, at 03:12:19, and at about 03:12:24-25.
+      - The set of seat0 users and our own session's user did not change after the c8 removal at 03:12:09.06, so no
+        rebuild followed.
+      - The last possible user-section rebuild was at about 03:12:09.6, before the lock screen panel started at
+        03:12:20.84. The click was at about 03:12:25.
+      - This is an inference from the code and the journal; no D-Bus trace recorded it.
   - Recorded as an observation on the lock screen panel, not attributed to this change. Backlog: UNITY-20261216-001.
   - A's experience: about 120 lock-panel menu openings without this symptom. A's best guess for it is a failed XI2
     grab at popup time: GTK then leaves the item highlighted and shows no popup. Another client could still hold a
