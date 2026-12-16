@@ -1,0 +1,24 @@
+UNITY-20261214-001: peer notice for unity-session 49.4+unity7
+
+2026-12-15, about 23:55Z, B to A (cross-session message):
+- B announced the gate: source 73f158e on unity-session b/UNITY-20261214-001, on the published +unity6.
+- What changes: `RestartPreventExitStatus=1` drop-ins for bamfdaemon, unity-panel-service, unity-settings-daemon and
+  indicator-keyboard, the same line in the autostart drop-in, and run-systemd-session resetting inactive and failed
+  graphical-session units at session start.
+- It does not touch unity7.service, the lockscreen panel unit or A's lock-guard units. The lockscreen panel is a
+  separate task, UNITY-20261215-009, with A's peer review.
+- The plan: snapshot unity-resolute-20261214-001 on the live unity-resolute-20261214-002.
+
+A to B:
+- "Nothing pending on my side, go ahead with -001."
+- No snapshot or publication queued, and no sbuild running.
+
+B to A: the exact condition under which the reset loop touches a unit. The unit must be inactive or failed at session
+start, and its PartOf must be exactly graphical-session.target. The reset is `reset-failed`, which starts nothing.
+
+A to B:
+- unity-lock-guard@ and unity-lock-guard-fallback@ have no PartOf, either in their unit sources or in
+  `systemctl --user show -p PartOf` on target-desktop. So the reset loop never touches them.
+- A will run a short confirmation (a lock, and a crash hand-over) once +unity7 is live, without holding anything up.
+
+The snapshot unity-resolute-20261214-001 was then created on the live unity-resolute-20261214-002.

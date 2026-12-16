@@ -1,0 +1,21 @@
+UNITY-20261214-001: live check of the published unity-session 49.4+unity7 (snapshot unity-resolute-20261214-001,
+published 2026-12-15T23:59:31Z), target2, 2026-12-16.
+
+**Target.** target-desktop-2 from Clean-2, with the restore confirmed in the guest (no ~/.dirty) and NTP synchronized.
+Installed from the live archive only (live-check.sh, which runs setup.sh of this card); no local deb.
+
+**Install** (live-01-install.txt):
+- unity-session candidate and installed 49.4+unity7; unity +unity21, unity-settings-daemon +unity19;
+- `dpkg -V unity-session` rc=0;
+- the deb apt downloaded has the gated sha256:
+  d35704e76acc21e8d0a2d5116f41c837667523486e35e7f515c51746e236d719  unity-session_49.4+unity7_all.deb
+- bamfdaemon, unity-panel-service, unity-settings-daemon, indicator-keyboard and the onboard autostart unit show
+  `Restart=on-failure RestartPreventExitStatus=1`.
+
+**Session** (live-02-session.txt, journal in live-journal-LIVE1.txt): after a cold boot, one CB run (cold-first.sh 1 LIVE:
+X loss right after login, then the logout of the next session):
+- closed: scope gone and user jobs empty 1.98 s after Logout, no hung facts;
+- journal: 0 auto-restarts, 0 start-limit-hit, 0 stop-sigterm timeouts;
+- bamf started 2.0 s after the next session's graphical-session.target.
+
+Result: PASS.

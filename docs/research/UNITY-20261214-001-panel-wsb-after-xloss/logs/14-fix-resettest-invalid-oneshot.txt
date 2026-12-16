@@ -1,0 +1,11 @@
+   before: t001-inactive LoadState=loaded ActiveState=inactive Result=success 
+   before: t001-failed LoadState=loaded ActiveState=inactive Result=success 
+   before: t001-missing LoadState=not-found ActiveState=inactive Result=success 
+   restart lightdm at uptime 1332.09
+   next session up: compiz 55761 age 34 s, unity7 active
+   after session start: t001-inactive LoadState=loaded ActiveState=inactive Result=success 
+   after session start: t001-failed LoadState=loaded ActiveState=inactive Result=success 
+   after session start: t001-missing LoadState=not-found ActiveState=inactive Result=success 
+   start t001-inactive: rc=0 -> ActiveState=inactive Result=success 
+   start t001-failed: rc=0 -> ActiveState=inactive Result=success 
+   [note] invalid: a oneshot that succeeds never filled its start-limit counter on manual starts (probe: 5 starts with burst 3 all succeeded), so nothing was tested. Redone in logs/14-fix-resettest.txt.

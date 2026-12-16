@@ -1,0 +1,34 @@
+== capture F7CB6 scope session-11.scope start 22:20:32.788Z uptime 154.27
+-- t=154.30 scope_procs=12
+-- t=155.25 scope_procs=12
+   unit: ● app-onboard\x2dautostart@autostart.service                   loaded deactivating stop-sigterm  stop Onboard
+   unit: ● app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service loaded deactivating stop-sigterm  stop Events and Tasks Reminders
+   unit: ● gvfs-daemon.service                                          loaded deactivating final-sigterm stop Virtual filesystem service
+   unit: ● gvfs-mtp-volume-monitor.service                              loaded deactivating stop-sigterm  stop Virtual filesystem service - Media Transfer Protocol monitor
+   unit: ● gvfs-udisks2-volume-monitor.service                          loaded deactivating stop-sigterm  stop Virtual filesystem service - disk device monitor
+   unit: ● unity-panel-service.service                                  loaded deactivating stop-sigterm  stop Backing Service for the Unity Panel
+   unit: ● xdg-desktop-portal.service                                   loaded deactivating stop-sigterm  stop Portal service
+   unit: ● xdg-document-portal.service                                  loaded deactivating stop-sigterm  stop flatpak document portal service
+   unit: ● xdg-permission-store.service                                 loaded deactivating stop-sigterm  stop sandboxed app permission store
+   unit: ● zeitgeist-fts.service                                        loaded deactivating stop-sigterm  stop Zeitgeist full-text search indexer
+   unit: ● zeitgeist.service                                            loaded deactivating stop-sigterm  stop Zeitgeist activity log service
+-- t=156.12 scope_procs=12
+   job: 1168 bamfdaemon.service           start waiting
+   job: 1115 unity7.service               stop  waiting
+   job: 1139 unity-panel-service.service  stop  running
+   job: 1165 graphical-session-pre.target stop  waiting
+   unit: ● unity-panel-service.service loaded deactivating stop-sigterm stop Backing Service for the Unity Panel
+-- t=156.83 scope_procs=12
+   job: 1168 bamfdaemon.service           start waiting
+   job: 1115 unity7.service               stop  waiting
+   job: 1139 unity-panel-service.service  stop  running
+   job: 1165 graphical-session-pre.target stop  waiting
+   unit: ● unity7.service loaded deactivating stop-sigterm stop Unity Shell v7
+-- t=157.58 scope_procs=12
+   job: 1168 bamfdaemon.service           start waiting
+   job: 1115 unity7.service               stop  running
+   job: 1165 graphical-session-pre.target stop  waiting
+   unit: ● unity7.service loaded deactivating stop-sigterm stop Unity Shell v7
+-- t=158.30 scope_procs=gone
+== scope gone and no jobs at t=158.30
+== capture end 22:20:37Z

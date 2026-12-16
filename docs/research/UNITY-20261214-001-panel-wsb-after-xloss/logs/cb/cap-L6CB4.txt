@@ -1,0 +1,43 @@
+== capture L6CB4 scope session-11.scope start 21:15:53.695Z uptime 164.87
+-- t=164.89 scope_procs=12
+   job: 1108 xdg-desktop-portal.service start running
+   unit: ● xdg-desktop-portal.service loaded activating start start Portal service
+-- t=165.68 scope_procs=12
+   job: 1108 xdg-desktop-portal.service start running
+   unit: ● xdg-desktop-portal.service loaded activating start start Portal service
+-- t=166.35 scope_procs=gone
+   job: 1613 bamfdaemon.service         start running
+   job: 1108 xdg-desktop-portal.service start running
+   unit: ● app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service loaded activating auto-restart       Accessibility Profile Manager Indicator
+   unit: ● app-onboard\x2dautostart@autostart.service                                 loaded activating auto-restart       Onboard
+   unit: ● app-unity\x2dindicator\x2dappearance@autostart.service                     loaded activating auto-restart       Unity Indicator Appearance
+   unit: ● bamfdaemon.service                                                         loaded activating start        start BAMF Application Matcher Framework
+   unit: ● xdg-desktop-portal.service                                                 loaded activating start        start Portal service
+-- t=167.19 scope_procs=gone
+   job: 1871 bamfdaemon.service         start running
+   job: 1108 xdg-desktop-portal.service start running
+   unit: ● bamfdaemon.service          loaded activating start        start BAMF Application Matcher Framework
+   unit: ● unity-panel-service.service loaded activating auto-restart       Backing Service for the Unity Panel
+   unit: ● xdg-desktop-portal.service  loaded activating start        start Portal service
+-- t=168.21 scope_procs=gone
+   job: 1967 bamfdaemon.service         start running
+   job: 1108 xdg-desktop-portal.service start running
+   unit: ● app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service loaded activating auto-restart       Accessibility Profile Manager Indicator
+   unit: ● bamfdaemon.service                                                         loaded activating start        start BAMF Application Matcher Framework
+   unit: ● xdg-desktop-portal.service                                                 loaded activating start        start Portal service
+-- t=169.05 scope_procs=gone
+   job: 1108 xdg-desktop-portal.service start running
+   unit: ● xdg-desktop-portal.service loaded activating start start Portal service
+-- t=169.95 scope_procs=gone
+   job: 2073 unity-panel-service.service  stop  running
+   job: 2082 graphical-session-pre.target stop  waiting
+   job: 2084 gvfs-daemon.service          start waiting
+   unit: ● unity-panel-service.service loaded deactivating stop-sigterm stop Backing Service for the Unity Panel
+-- t=170.72 scope_procs=gone
+   job: 2073 unity-panel-service.service  stop  running
+   job: 2082 graphical-session-pre.target stop  waiting
+   job: 2084 gvfs-daemon.service          start waiting
+   unit: ● unity-panel-service.service loaded deactivating stop-sigterm stop Backing Service for the Unity Panel
+-- t=171.49 scope_procs=gone
+== scope gone and no jobs at t=171.49
+== capture end 21:16:00Z

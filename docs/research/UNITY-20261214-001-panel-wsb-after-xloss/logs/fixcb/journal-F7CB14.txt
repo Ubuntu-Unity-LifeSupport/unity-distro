@@ -1,0 +1,188 @@
+[  154.887746] target2 sshd-session[6156]: Received disconnect from 192.168.56.10 port 48752:11: disconnected by user
+[  154.888307] target2 sshd-session[6156]: Disconnected from user mike 192.168.56.10 port 48752
+[  160.104707] target2 sshd-session[6198]: Received disconnect from 192.168.56.10 port 34826:11: disconnected by user
+[  160.104819] target2 sshd-session[6198]: Disconnected from user mike 192.168.56.10 port 34826
+[  160.294196] target2 sudo[6241]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+[  160.294317] target2 sudo[6241]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/bash /home/mike/p1/logout.sh F7CB14
+[  160.665432] target2 (sd-pam)[6296]: pam_unix(login:session): session closed for user mike
+[  160.723177] target2 (sd-pam)[6307]: pam_unix(login:session): session closed for user mike
+[  160.776759] target2 (sd-pam)[6319]: pam_unix(login:session): session closed for user mike
+[  161.362203] target2 (sd-pam)[6333]: pam_unix(login:session): session closed for user mike
+[  161.414234] target2 (sd-pam)[6343]: pam_unix(login:session): session closed for user mike
+[  161.467162] target2 sudo[6241]: pam_unix(sudo:session): session closed for user root
+[  161.468154] target2 sshd-session[6240]: Received disconnect from 192.168.56.10 port 34836:11: disconnected by user
+[  161.468252] target2 sshd-session[6240]: Disconnected from user mike 192.168.56.10 port 34836
+[  161.494190] target2 (sd-pam)[6361]: pam_unix(login:session): session closed for user mike
+[  161.503231] target2 gdbus[6356]: ()
+[  161.551448] target2 systemd[1215]: Stopped target unity-session.target - User systemd services for the Unity graphical session.
+[  161.551723] target2 systemd[1215]: Requested transaction contradicts existing jobs: Transaction for graphical-session.target/stop is destructive (xdg-desktop-portal.service has 'start' job queued, but 'stop' is included in transaction).
+[  161.551737] target2 systemd[1215]: graphical-session.target: Failed to enqueue stop job, ignoring: Transaction for graphical-session.target/stop is destructive (xdg-desktop-portal.service has 'start' job queued, but 'stop' is included in transaction).
+[  161.551808] target2 systemd[1215]: Stopped target graphical-session-pre.target - Session services which should run early before the graphical session is brought up.
+[  161.552105] target2 systemd[1215]: Stopped target xdg-desktop-autostart.target - Startup of XDG autostart applications.
+[  161.593680] target2 systemd[1215]: unity7.service: Consumed 1.618s CPU time over 1min 6.694s wall clock time, 48.3M memory peak.
+[  161.640299] target2 systemd[1215]: app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  161.644934] target2 pulseaudio[1251]: X11 I/O error handler called
+[  161.646867] target2 systemd[1215]: app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service: Failed with result 'exit-code'.
+[  161.651108] target2 pulseaudio[1251]: X11 I/O error exit handler called, preparing to tear down X11 modules
+[  161.661472] target2 systemd[1215]: app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  161.661751] target2 systemd[1215]: app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service: Failed with result 'exit-code'.
+[  161.662048] target2 systemd[1215]: app-notify\x2dosd@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  161.662266] target2 systemd[1215]: app-notify\x2dosd@autostart.service: Failed with result 'exit-code'.
+[  161.662656] target2 systemd[1215]: app-unity\x2dindicator\x2dappearance@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  161.669615] target2 systemd[1215]: app-update\x2dnotifier@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  161.669713] target2 systemd[1215]: app-update\x2dnotifier@autostart.service: Failed with result 'exit-code'.
+[  161.670010] target2 systemd[1215]: app-update\x2dnotifier@autostart.service: Consumed 3.672s CPU time over 1min 6.822s wall clock time, 492.3M memory peak.
+[  161.672328] target2 systemd[1215]: app-unity\x2dindicator\x2dappearance@autostart.service: Failed with result 'exit-code'.
+[  161.675190] target2 systemd[1215]: app-nm\x2dapplet@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  161.675289] target2 systemd[1215]: app-nm\x2dapplet@autostart.service: Failed with result 'exit-code'.
+[  161.675796] target2 systemd[1215]: unity-panel-service.service: Main process exited, code=exited, status=1/FAILURE
+[  161.676409] target2 systemd[1215]: unity-panel-service.service: Failed with result 'exit-code'.
+[  161.678928] target2 systemd[1215]: app-onboard\x2dautostart@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  161.679932] target2 systemd[1215]: app-onboard\x2dautostart@autostart.service: Failed with result 'exit-code'.
+[  161.691693] target2 systemd[1215]: indicator-keyboard.service: Main process exited, code=exited, status=1/FAILURE
+[  161.691935] target2 systemd[1215]: indicator-keyboard.service: Failed with result 'exit-code'.
+[  161.692279] target2 systemd[1215]: app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  161.692369] target2 systemd[1215]: app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service: Failed with result 'exit-code'.
+[  161.694453] target2 systemd[1215]: app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  161.694555] target2 systemd[1215]: app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service: Failed with result 'exit-code'.
+[  161.701467] target2 systemd[1215]: bamfdaemon.service: Main process exited, code=exited, status=1/FAILURE
+[  161.701611] target2 systemd[1215]: bamfdaemon.service: Failed with result 'exit-code'.
+[  162.099600] target2 (sd-pam)[6445]: pam_unix(login:session): session closed for user mike
+[  162.161228] target2 (sd-pam)[6461]: pam_unix(login:session): session closed for user mike
+[  162.249231] target2 (sd-pam)[6495]: pam_unix(login:session): session closed for user mike
+[  162.301411] target2 sshd-session[6513]: Received disconnect from 192.168.56.10 port 34840:11: disconnected by user
+[  162.301516] target2 sshd-session[6513]: Disconnected from user mike 192.168.56.10 port 34840
+[  162.330045] target2 (sd-pam)[6522]: pam_unix(login:session): session closed for user mike
+[  162.515980] target2 sudo[6579]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+[  162.516160] target2 sudo[6579]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/systemctl restart lightdm
+[  162.759419] target2 sudo[6579]: pam_unix(sudo:session): session closed for user root
+[  162.760946] target2 sshd-session[6578]: Received disconnect from 192.168.56.10 port 34856:11: disconnected by user
+[  162.761097] target2 sshd-session[6578]: Disconnected from user mike 192.168.56.10 port 34856
+[  162.949756] target2 (sd-pam)[6670]: pam_unix(login:session): session closed for user mike
+[  163.043444] target2 (sd-pam)[6706]: pam_unix(login:session): session closed for user mike
+[  163.061086] target2 sudo[6718]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+[  163.061510] target2 sudo[6718]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/bash /home/mike/p1/result.sh F7CB14
+[  163.112788] target2 (sd-pam)[6727]: pam_unix(login:session): session closed for user mike
+[  163.183417] target2 (sd-pam)[6739]: pam_unix(login:session): session closed for user mike
+[  163.377957] target2 im-config[6816]: @ IM_CONFIG_ENTRY='profile' XDG_SESSION_TYPE ='x11' UID=1000 PID=6758 PPID=6747
+[  163.384329] target2 im-config[6818]:   GTK_IM_MODULE='' QT_IM_MODULE='' CLUTTER_IM_MODULE='' SDL_IM_MODULE='' XMODIFIERS=''
+[  163.390244] target2 im-config[6820]:   Set IM_CONFIG_CURRENT_DESKTOP <- XDG_CURRENT_DESKTOP='Unity:Unity7:ubuntu'
+[  163.479252] target2 im-config[6862]: Parse /etc/default/im-config
+[  163.491672] target2 im-config[6870]: Set
+[  163.504431] target2 im-config[6878]: Set
+[  163.516590] target2 im-config[6886]: Set
+[  163.528347] target2 im-config[6894]: Set
+[  163.540389] target2 im-config[6902]: Set
+[  163.552643] target2 im-config[6910]: Set
+[  163.564772] target2 im-config[6918]: Set
+[  163.573011] target2 im-config[6921]: @ IM_CONFIG_ENTRY='xsession' XDG_SESSION_TYPE ='x11' UID=1000 PID=6758 PPID=6747
+[  163.578317] target2 im-config[6923]:   GTK_IM_MODULE='' QT_IM_MODULE='' CLUTTER_IM_MODULE='' SDL_IM_MODULE='' XMODIFIERS=''
+[  163.583773] target2 im-config[6925]:   Set IM_CONFIG_CURRENT_DESKTOP <- XDG_CURRENT_DESKTOP='Unity:Unity7:ubuntu'
+[  163.588638] target2 im-config[6926]:   Set environment variables from /etc/X11/Xsession.d/70im-config_launch (all empty strings)
+[  163.594992] target2 im-config[6931]:   @ IM_CONFIG_PHASE='1'
+[  163.599917] target2 im-config[6932]:     Source IM_CONFIG_XINPUTRC_SYS='/etc/X11/xinit/xinputrc' (system)
+[  163.604679] target2 im-config[6935]:     run_im: source 'default.rc'.
+[  163.609402] target2 im-config[6937]:     run_im: source 'auto.rc'.
+[  163.620156] target2 im-config[6946]:     is_package_installed(''): No (1), as expected for ''
+[  163.625572] target2 im-config[6948]:     echo_auto_selected_im: im=$(echo_highest_priority_installed_im) for not_GNOME and not_CJKV
+[  163.657493] target2 im-config[6956]:     is_package_installed(ibus): Yes (0), by executing function 'package_auto' in 'ibus.conf'.
+[  163.662981] target2 im-config[6958]:     echo_highest_priority_installed_im 'ibus'
+[  163.668527] target2 im-config[6960]:     run_im: source 'ibus.rc'.
+[  163.673747] target2 im-config[6962]:   >>> GTK_IM_MODULE='ibus' QT_IM_MODULE='ibus' CLUTTER_IM_MODULE='ibus' SDL_IM_MODULE='' XMODIFIERS='@im=ibus'
+[  163.679184] target2 im-config[6963]:   EXIT @xsession IM_CONFIG_ENTRY='xsession' (/etc/X11/Xsession.d/70im-config_launch)
+[  163.766163] target2 (sd-pam)[6993]: pam_unix(login:session): session closed for user mike
+[  163.839727] target2 (sd-pam)[7028]: pam_unix(login:session): session closed for user mike
+[  163.885158] target2 im-config[7059]: @ IM_CONFIG_ENTRY='xsession-im-launch' XDG_SESSION_TYPE ='x11' UID=1000 PID=6758 PPID=6747
+[  163.890621] target2 im-config[7060]:   GTK_IM_MODULE='ibus' QT_IM_MODULE='ibus' CLUTTER_IM_MODULE='ibus' SDL_IM_MODULE='' XMODIFIERS='@im=ibus'
+[  163.899107] target2 im-config[7062]:   Set IM_CONFIG_CURRENT_DESKTOP <- XDG_CURRENT_DESKTOP='Unity:Unity7:ubuntu'
+[  163.907971] target2 im-config[7066]:   BEGIN for xsession-im-launch * x11 (/etc/X11/Xsession.d/99x11-common_start)
+[  163.908960] target2 (sd-pam)[7064]: pam_unix(login:session): session closed for user mike
+[  163.976013] target2 (sd-pam)[7105]: pam_unix(login:session): session closed for user mike
+[  164.009268] target2 im-config[7127]: @ IM_CONFIG_ENTRY='subshell' XDG_SESSION_TYPE ='x11' UID=1000 PID=7067 PPID=6758
+[  164.013931] target2 im-config[7129]:   GTK_IM_MODULE='' QT_IM_MODULE='' CLUTTER_IM_MODULE='' SDL_IM_MODULE='' XMODIFIERS=''
+[  164.018670] target2 im-config[7130]:   Set IM_CONFIG_CURRENT_DESKTOP <- XDG_CURRENT_DESKTOP='Unity:Unity7:ubuntu'
+[  164.024059] target2 im-config[7135]:   @ IM_CONFIG_PHASE='1'
+[  164.028673] target2 im-config[7137]:     Source IM_CONFIG_XINPUTRC_SYS='/etc/X11/xinit/xinputrc' (system)
+[  164.033356] target2 im-config[7138]:     run_im: source 'default.rc'.
+[  164.038116] target2 im-config[7140]:     run_im: source 'auto.rc'.
+[  164.045795] target2 im-config[7150]:     is_package_installed(''): No (1), as expected for ''
+[  164.049931] target2 im-config[7151]:     echo_auto_selected_im: im=$(echo_highest_priority_installed_im) for not_GNOME and not_CJKV
+[  164.077213] target2 im-config[7160]:     is_package_installed(ibus): Yes (0), by executing function 'package_auto' in 'ibus.conf'.
+[  164.081955] target2 im-config[7164]:     echo_highest_priority_installed_im 'ibus'
+[  164.087569] target2 im-config[7166]:     run_im: source 'ibus.rc'.
+[  164.092231] target2 im-config[7168]:   >>> GTK_IM_MODULE='ibus' QT_IM_MODULE='ibus' CLUTTER_IM_MODULE='ibus' SDL_IM_MODULE='' XMODIFIERS='@im=ibus'
+[  164.097360] target2 im-config[7170]:   Start daemon from /etc/X11/Xsession.d/99x11-common_start (variables untouched from /etc/X11/Xsession.d/70im-config_launch)
+[  164.103126] target2 im-config[7174]:   @ IM_CONFIG_PHASE='2'
+[  164.107866] target2 im-config[7175]:     Source IM_CONFIG_XINPUTRC_SYS='/etc/X11/xinit/xinputrc' (system)
+[  164.113102] target2 im-config[7177]:     run_im: source 'default.rc'.
+[  164.117971] target2 im-config[7180]:     run_im: source 'auto.rc'.
+[  164.127250] target2 im-config[7189]:     is_package_installed(''): No (1), as expected for ''
+[  164.132293] target2 im-config[7191]:     echo_auto_selected_im: im=$(echo_highest_priority_installed_im) for not_GNOME and not_CJKV
+[  164.160306] target2 im-config[7199]:     is_package_installed(ibus): Yes (0), by executing function 'package_auto' in 'ibus.conf'.
+[  164.165041] target2 im-config[7200]:     echo_highest_priority_installed_im 'ibus'
+[  164.169917] target2 im-config[7202]:     run_im: source 'ibus.rc'.
+[  164.178120] target2 im-config[7207]:   EXIT  for xsession-im-launch-success * x11 (/etc/X11/Xsession.d/99x11-common_start)
+[  164.203764] target2 systemd[1215]: Stopping app-indicator\x2dapplication@autostart.service - Indicator Application...
+[  164.204413] target2 systemd[1215]: Stopping gvfs-afc-volume-monitor.service - Virtual filesystem service - Apple File Conduit monitor...
+[  164.206860] target2 systemd[1215]: Stopping gvfs-daemon.service - Virtual filesystem service...
+[  164.207297] target2 systemd[1215]: Stopping gvfs-goa-volume-monitor.service - Virtual filesystem service - GNOME Online Accounts monitor...
+[  164.207664] target2 systemd[1215]: Stopping gvfs-gphoto2-volume-monitor.service - Virtual filesystem service - digital camera monitor...
+[  164.207955] target2 systemd[1215]: Stopping gvfs-metadata.service - Virtual filesystem metadata service...
+[  164.211725] target2 systemd[1215]: Stopping gvfs-mtp-volume-monitor.service - Virtual filesystem service - Media Transfer Protocol monitor...
+[  164.212323] target2 systemd[1215]: Stopping gvfs-udisks2-volume-monitor.service - Virtual filesystem service - disk device monitor...
+[  164.212750] target2 systemd[1215]: Stopping hud.service - Unity HUD...
+[  164.214280] target2 systemd[1215]: Stopping indicator-datetime.service - Indicator Date & Time Backend...
+[  164.215360] target2 systemd[1215]: Stopping indicator-power.service - Indicator Power...
+[  164.216448] target2 systemd[1215]: Stopping indicator-session.service - Indicator Session Service...
+[  164.216750] target2 systemd[1215]: Stopping indicator-sound.service - Indicator Sound Service...
+[  164.218652] target2 systemd[1215]: Stopping window-stack-bridge.service - Window Stack Bridge...
+[  164.219211] target2 systemd[1215]: xdg-document-portal.service: Failed to kill control group /user.slice/user-1000.slice/user@1000.service/session.slice/xdg-document-portal.service, ignoring: Operation not permitted
+[  164.219614] target2 systemd[1215]: Stopping xdg-document-portal.service - flatpak document portal service...
+[  164.219830] target2 systemd[1215]: Stopping xdg-permission-store.service - sandboxed app permission store...
+[  164.220382] target2 systemd[1215]: Stopping zeitgeist-fts.service - Zeitgeist full-text search indexer...
+[  164.221131] target2 systemd[1215]: Stopping zeitgeist.service - Zeitgeist activity log service...
+[  164.251289] target2 systemd[1215]: Stopped gvfs-daemon.service - Virtual filesystem service.
+[  164.255644] target2 systemd[1215]: Stopped xdg-desktop-portal.service - Portal service.
+[  164.256825] target2 systemd[1215]: Stopped xdg-permission-store.service - sandboxed app permission store.
+[  164.258589] target2 systemd[1215]: Stopped xdg-document-portal.service - flatpak document portal service.
+[  164.260194] target2 systemd[1215]: Stopped gvfs-metadata.service - Virtual filesystem metadata service.
+[  164.260808] target2 systemd[1215]: Stopped indicator-datetime.service - Indicator Date & Time Backend.
+[  164.261873] target2 systemd[1215]: Stopped indicator-power.service - Indicator Power.
+[  164.265760] target2 systemd[1215]: Stopped indicator-session.service - Indicator Session Service.
+[  164.266764] target2 systemd[1215]: Stopped indicator-sound.service - Indicator Sound Service.
+[  164.267199] target2 dbus-daemon[1255]: [session uid=1000 pid=1255 pidfd=5] Activating via systemd: service name='org.gtk.vfs.Daemon' unit='gvfs-daemon.service' requested by ':1.189' (uid=1000 pid=7217 comm="/usr/libexec/ibus-dconf" label="unconfined")
+[  164.267957] target2 systemd[1215]: Stopped window-stack-bridge.service - Window Stack Bridge.
+[  164.268608] target2 systemd[1215]: Stopped app-indicator\x2dapplication@autostart.service - Indicator Application.
+[  164.269418] target2 systemd[1215]: Stopped zeitgeist.service - Zeitgeist activity log service.
+[  164.269969] target2 systemd[1215]: Stopped zeitgeist-fts.service - Zeitgeist full-text search indexer.
+[  164.270804] target2 systemd[1215]: Stopped gvfs-udisks2-volume-monitor.service - Virtual filesystem service - disk device monitor.
+[  164.271464] target2 systemd[1215]: Stopped gvfs-mtp-volume-monitor.service - Virtual filesystem service - Media Transfer Protocol monitor.
+[  164.271981] target2 systemd[1215]: Stopped gvfs-goa-volume-monitor.service - Virtual filesystem service - GNOME Online Accounts monitor.
+[  164.272777] target2 systemd[1215]: Stopped gvfs-gphoto2-volume-monitor.service - Virtual filesystem service - digital camera monitor.
+[  164.273799] target2 systemd[1215]: Stopped gvfs-afc-volume-monitor.service - Virtual filesystem service - Apple File Conduit monitor.
+[  164.274687] target2 systemd[1215]: Stopped hud.service - Unity HUD.
+[  164.279800] target2 systemd[1215]: Stopped target graphical-session.target - Current graphical user session.
+[  164.280472] target2 systemd[1215]: Stopped update-notifier-crash.path - Path trigger for Apport crash notifications.
+[  164.281043] target2 systemd[1215]: Stopped update-notifier-release.path - Path trigger for new release of Ubuntu notifications.
+[  164.286408] target2 systemd[1215]: Starting gvfs-daemon.service - Virtual filesystem service...
+[  164.294280] target2 dbus-daemon[1255]: [session uid=1000 pid=1255 pidfd=5] Activating service name='org.freedesktop.portal.IBus' requested by ':1.188' (uid=1000 pid=7206 comm="/usr/bin/ibus-daemon --daemonize --xim" label="unconfined")
+[  164.308753] target2 dbus-daemon[1255]: [session uid=1000 pid=1255 pidfd=5] Successfully activated service 'org.freedesktop.portal.IBus'
+[  164.343924] target2 dbus-daemon[1255]: [session uid=1000 pid=1255 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+[  164.344292] target2 systemd[1215]: Started gvfs-daemon.service - Virtual filesystem service.
+[  164.476102] target2 dbus-daemon[1255]: [session uid=1000 pid=1255 pidfd=5] Activating via systemd: service name='org.a11y.Bus' unit='at-spi-dbus-bus.service' requested by ':1.195' (uid=1000 pid=7249 comm="/usr/libexec/ibus-ui-gtk3" label="unconfined")
+[  164.478309] target2 systemd[1215]: Starting at-spi-dbus-bus.service - Accessibility services bus...
+[  164.516870] target2 dbus-daemon[1255]: [session uid=1000 pid=1255 pidfd=5] Successfully activated service 'org.a11y.Bus'
+[  164.519061] target2 systemd[1215]: Started at-spi-dbus-bus.service - Accessibility services bus.
+[  164.544123] target2 at-spi-bus-launcher[7318]: dbus-daemon[7318]: Activating service name='org.a11y.atspi.Registry' requested by ':1.1' (uid=1000 pid=7249 comm="/usr/libexec/ibus-ui-gtk3" label="unconfined")
+[  164.553336] target2 (sd-pam)[7321]: pam_unix(login:session): session closed for user mike
+[  164.560977] target2 at-spi-bus-launcher[7318]: dbus-daemon[7318]: Successfully activated service 'org.a11y.atspi.Registry'
+[  164.561190] target2 at-spi-bus-launcher[7326]: SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+[  164.638963] target2 (sd-pam)[7352]: pam_unix(login:session): session closed for user mike
+[  164.657755] target2 dbus-daemon[1255]: [session uid=1000 pid=1255 pidfd=5] Activating via systemd: service name='org.gtk.vfs.Metadata' unit='gvfs-metadata.service' requested by ':1.193' (uid=1000 pid=7249 comm="/usr/libexec/ibus-ui-gtk3" label="unconfined")
+[  164.666365] target2 systemd[1215]: Starting gvfs-metadata.service - Virtual filesystem metadata service...
+[  164.687902] target2 dbus-daemon[1255]: [session uid=1000 pid=1255 pidfd=5] Successfully activated service 'org.gtk.vfs.Metadata'
+[  164.692793] target2 systemd[1215]: Started gvfs-metadata.service - Virtual filesystem metadata service.
+[  164.709079] target2 (sd-pam)[7380]: pam_unix(login:session): session closed for user mike
+[  164.796213] target2 (sd-pam)[7404]: pam_unix(login:session): session closed for user mike
+[  164.950257] target2 systemd[1215]: /usr/lib/systemd/user/spice-vdagent.service:23: Unknown key 'StandardError' in section [Install], ignoring.
+[  165.208759] target2 systemd[1215]: /usr/lib/systemd/user/spice-vdagent.service:23: Unknown key 'StandardError' in section [Install], ignoring.

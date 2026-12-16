@@ -1,0 +1,17 @@
+== capture F7CB13 scope session-12.scope start 23:22:10.404Z uptime 158.91
+-- t=158.93 scope_procs=12
+-- t=160.05 scope_procs=12
+   job: 1239 update-notifier-release.path                                 stop waiting
+   job: 1294 graphical-session-pre.target                                 stop waiting
+   job: 1223 graphical-session.target                                     stop waiting
+   job: 1268 unity-panel-service.service                                  stop running
+   job: 1262 app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service stop running
+   job: 1257 update-notifier-crash.path                                   stop waiting
+   unit: ● app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service loaded deactivating stop-sigterm stop Events and Tasks Reminders
+   unit: ● unity-panel-service.service                                  loaded deactivating stop-sigterm stop Backing Service for the Unity Panel
+-- t=160.85 scope_procs=12
+   job: 1294 graphical-session-pre.target stop waiting
+   job: 1268 unity-panel-service.service  stop running
+-- t=161.68 scope_procs=gone
+== scope gone and no jobs at t=161.68
+== capture end 23:22:13Z

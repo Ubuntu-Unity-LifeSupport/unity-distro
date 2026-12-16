@@ -1,0 +1,18 @@
+== install 2026-12-16T00:01:18Z, boot 2026-12-16 02:00:18
+   ls: cannot access '/home/mike/.dirty': No such file or directory
+   update rc=0
+   install rc=0
+   ibus upgrade rc=0
+  unity-session:
+    Установлен: 49.4+unity7
+    Кандидат:   49.4+unity7
+  unity	7.7.1+26.04.20260306-0ubuntu3+unity21
+  unity-session	49.4+unity7
+  unity-settings-daemon	15.04.1+21.10.20220802-0ubuntu7+unity19
+  dpkg -V unity-session rc=0
+  d35704e76acc21e8d0a2d5116f41c837667523486e35e7f515c51746e236d719  /var/cache/apt/archives/unity-session_49.4+unity7_all.deb
+  bamfdaemon: Restart=on-failure RestartPreventExitStatus=1 
+  unity-panel-service: Restart=on-failure RestartPreventExitStatus=1 
+  unity-settings-daemon: Restart=on-failure RestartPreventExitStatus=1 
+  indicator-keyboard: Restart=on-failure RestartPreventExitStatus=1 
+  app-onboard\x2dautostart@autostart: Restart=on-failure RestartPreventExitStatus=1 

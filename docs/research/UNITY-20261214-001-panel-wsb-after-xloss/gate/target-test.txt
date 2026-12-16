@@ -1,0 +1,32 @@
+UNITY-20261214-001: target test of unity-session 49.4+unity7 (source 73f158e), target2, 2026-12-15/16.
+Details: README.md section 3; logs/10-16, fixcb/, fixcb-analysis.txt.
+
+**Target.** target-desktop-2 from Clean-2, with the restore confirmed in the guest (no ~/.dirty) and NTP synchronized.
+Installed on it:
+- the live stack from the archive (setup.sh): unity +unity21, unity-settings-daemon +unity19, bamfdaemon,
+  indicator-keyboard;
+- then the gated deb with dpkg -i:
+  d35704e76acc21e8d0a2d5116f41c837667523486e35e7f515c51746e236d719  unity-session_49.4+unity7_all.deb
+
+**Results:**
+- **Property check** (logs/10): the 4 covered units and the 4 autostart units show `RestartPreventExitStatus=1`;
+  Restart is still on-failure.
+- **CB pattern ×20** (X loss right after login, then the logout of the next session; logs/fixcb):
+  - 20 of 20 closed, in 1.6-3.4 s;
+  - 0 auto-restarts and 0 start-limit-hit;
+  - bamf up 1.2-5.0 s after every next graphical-session.target.
+  Before the fix (logs/cb): 9 of 10 closed, 1 slow (10.5 s), restart storms in 9 of 10, and bamf missing for a whole
+  session once.
+- **Two stop timeouts in units not covered by the change:**
+  - unity7, X loss 6 s into compiz's start, killed at UNITY-20261212-020's 15 s cap;
+  - zeitgeist.service, 90 s. Shown not to be reachable by the change (logs/16); UNITY-20261215-011.
+- **10 logouts with a quick re-login, and 5 X losses of sessions at least 60 s old** (logs/12, 13): all clean, with 0
+  auto-restarts and no stop timeouts.
+- **Crash restart** (logs/11, 11b):
+  - a SEGV of bamfdaemon, unity-panel-service, unity-settings-daemon and indicator-keyboard restarted each;
+  - the four autostart units restarted after a crash signal (SEGV or ABRT of their processes).
+- **Reset at session start** (logs/14): a failed graphical-session unit was reset and started again. A not-found unit
+  in memory did no harm.
+- **Outside a Unity session:** not testable on Clean-2 (Cinnamon is not installed; logs/15), so stated as reasoning.
+
+Result: PASS.

@@ -1,0 +1,69 @@
+[  330.640901] target2 sshd-session[8399]: Received disconnect from 192.168.56.10 port 56212:11: disconnected by user
+[  330.641037] target2 sshd-session[8399]: Disconnected from user mike 192.168.56.10 port 56212
+[  335.829135] target2 sshd-session[8441]: Received disconnect from 192.168.56.10 port 56226:11: disconnected by user
+[  335.829660] target2 sshd-session[8441]: Disconnected from user mike 192.168.56.10 port 56226
+[  336.003659] target2 sudo[8484]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+[  336.003745] target2 sudo[8484]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/bash /home/mike/p1/logout.sh F7A2
+[  336.149270] target2 (sd-pam)[8539]: pam_unix(login:session): session closed for user mike
+[  336.209836] target2 (sd-pam)[8550]: pam_unix(login:session): session closed for user mike
+[  336.265830] target2 (sd-pam)[8562]: pam_unix(login:session): session closed for user mike
+[  336.829914] target2 (sd-pam)[8577]: pam_unix(login:session): session closed for user mike
+[  336.886269] target2 (sd-pam)[8587]: pam_unix(login:session): session closed for user mike
+[  336.942054] target2 (sd-pam)[8599]: pam_unix(login:session): session closed for user mike
+[  337.102363] target2 sudo[8484]: pam_unix(sudo:session): session closed for user root
+[  337.103533] target2 sshd-session[8483]: Received disconnect from 192.168.56.10 port 56236:11: disconnected by user
+[  337.103639] target2 sshd-session[8483]: Disconnected from user mike 192.168.56.10 port 56236
+[  337.116143] target2 gdbus[8606]: ()
+[  337.146508] target2 systemd[1229]: Stopped target unity-session.target - User systemd services for the Unity graphical session.
+[  337.149698] target2 systemd[1229]: Requested transaction contradicts existing jobs: Transaction for graphical-session.target/stop is destructive (update-notifier-crash.service has 'start' job queued, but 'stop' is included in transaction).
+[  337.149723] target2 systemd[1229]: graphical-session.target: Failed to enqueue stop job, ignoring: Transaction for graphical-session.target/stop is destructive (update-notifier-crash.service has 'start' job queued, but 'stop' is included in transaction).
+[  337.154073] target2 systemd[1229]: Stopped target graphical-session-pre.target - Session services which should run early before the graphical session is brought up.
+[  337.154292] target2 systemd[1229]: Stopped target xdg-desktop-autostart.target - Startup of XDG autostart applications.
+[  337.200105] target2 systemd[1229]: unity7.service: Consumed 1.467s CPU time over 1min 6.188s wall clock time, 47.1M memory peak.
+[  337.253614] target2 pulseaudio[1256]: X11 I/O error handler called
+[  337.253624] target2 pulseaudio[1256]: X11 I/O error exit handler called, preparing to tear down X11 modules
+[  337.280524] target2 systemd[1229]: bamfdaemon.service: Main process exited, code=exited, status=1/FAILURE
+[  337.280580] target2 systemd[1229]: bamfdaemon.service: Failed with result 'exit-code'.
+[  337.281233] target2 systemd[1229]: app-update\x2dnotifier@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  337.285252] target2 systemd[1229]: app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  337.285360] target2 systemd[1229]: app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service: Failed with result 'exit-code'.
+[  337.287428] target2 systemd[1229]: xdg-desktop-portal-gtk.service: Main process exited, code=exited, status=1/FAILURE
+[  337.287490] target2 systemd[1229]: xdg-desktop-portal-gtk.service: Failed with result 'exit-code'.
+[  337.287836] target2 systemd[1229]: app-notify\x2dosd@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  337.287945] target2 systemd[1229]: app-notify\x2dosd@autostart.service: Failed with result 'exit-code'.
+[  337.290145] target2 systemd[1229]: indicator-keyboard.service: Main process exited, code=exited, status=1/FAILURE
+[  337.290336] target2 systemd[1229]: indicator-keyboard.service: Failed with result 'exit-code'.
+[  337.293524] target2 systemd[1229]: app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  337.293657] target2 systemd[1229]: app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service: Failed with result 'exit-code'.
+[  337.296457] target2 systemd[1229]: app-nm\x2dapplet@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  337.296563] target2 systemd[1229]: app-nm\x2dapplet@autostart.service: Failed with result 'exit-code'.
+[  337.296934] target2 systemd[1229]: unity-panel-service.service: Main process exited, code=exited, status=1/FAILURE
+[  337.297069] target2 systemd[1229]: unity-panel-service.service: Failed with result 'exit-code'.
+[  337.301838] target2 systemd[1229]: app-unity\x2dindicator\x2dappearance@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  337.305941] target2 systemd[1229]: app-onboard\x2dautostart@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  337.306126] target2 systemd[1229]: app-onboard\x2dautostart@autostart.service: Failed with result 'exit-code'.
+[  337.306934] target2 systemd[1229]: app-unity\x2dindicator\x2dappearance@autostart.service: Failed with result 'exit-code'.
+[  337.310083] target2 systemd[1229]: app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  337.310203] target2 systemd[1229]: app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service: Failed with result 'exit-code'.
+[  337.312186] target2 systemd[1229]: app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service: Main process exited, code=exited, status=1/FAILURE
+[  337.312289] target2 systemd[1229]: app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service: Failed with result 'exit-code'.
+[  337.315875] target2 systemd[1229]: unity-settings-daemon.service: Main process exited, code=exited, status=1/FAILURE
+[  337.315993] target2 systemd[1229]: unity-settings-daemon.service: Failed with result 'exit-code'.
+[  337.319385] target2 systemd[1229]: update-notifier-crash.service: Main process exited, code=exited, status=1/FAILURE
+[  337.319400] target2 systemd[1229]: update-notifier-crash.service: Failed with result 'exit-code'.
+[  337.319610] target2 systemd[1229]: Failed to start update-notifier-crash.service - Notification regarding a crash report.
+[  337.319865] target2 systemd[1229]: app-update\x2dnotifier@autostart.service: Failed with result 'exit-code'.
+[  337.320057] target2 systemd[1229]: app-update\x2dnotifier@autostart.service: Consumed 3.989s CPU time over 1min 6.395s wall clock time, 172.5M memory peak.
+[  337.509239] target2 (sd-pam)[8681]: pam_unix(login:session): session closed for user mike
+[  337.576822] target2 (sd-pam)[8691]: pam_unix(login:session): session closed for user mike
+[  337.627670] target2 (sd-pam)[8703]: pam_unix(login:session): session closed for user mike
+[  337.692585] target2 (sd-pam)[8715]: pam_unix(login:session): session closed for user mike
+[  337.850152] target2 sshd-session[8763]: Received disconnect from 192.168.56.10 port 56242:11: disconnected by user
+[  337.850260] target2 sshd-session[8763]: Disconnected from user mike 192.168.56.10 port 56242
+[  338.083915] target2 sudo[8826]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+[  338.084035] target2 sudo[8826]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/systemctl restart lightdm
+[  338.327248] target2 sudo[8826]: pam_unix(sudo:session): session closed for user root
+[  338.328437] target2 sshd-session[8825]: Received disconnect from 192.168.56.10 port 56252:11: disconnected by user
+[  338.328544] target2 sshd-session[8825]: Disconnected from user mike 192.168.56.10 port 56252
+[  338.513065] target2 sudo[8924]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+[  338.513144] target2 sudo[8924]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/bash /home/mike/p1/result.sh F7A2

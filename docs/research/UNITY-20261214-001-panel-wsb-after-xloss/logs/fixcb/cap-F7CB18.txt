@@ -1,0 +1,17 @@
+== capture F7CB18 scope session-12.scope start 23:39:16.049Z uptime 157.21
+-- t=157.21 scope_procs=12
+-- t=158.10 scope_procs=12
+   unit: ● app-onboard\x2dautostart@autostart.service                   loaded deactivating stop-sigterm stop Onboard
+   unit: ● app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service loaded deactivating stop-sigterm stop Events and Tasks Reminders
+   unit: ● indicator-sound.service                                      loaded deactivating stop-sigterm stop Indicator Sound Service
+   unit: ● unity-panel-service.service                                  loaded deactivating stop-sigterm stop Backing Service for the Unity Panel
+-- t=159.09 scope_procs=12
+   job: 1162 graphical-session-pre.target stop waiting
+   job: 1116 unity-panel-service.service  stop running
+   unit: ● unity-panel-service.service loaded deactivating stop-sigterm stop Backing Service for the Unity Panel
+-- t=159.84 scope_procs=12
+   job: 1162 graphical-session-pre.target stop waiting
+   job: 1116 unity-panel-service.service  stop running
+-- t=160.60 scope_procs=gone
+== scope gone and no jobs at t=160.60
+== capture end 23:39:19Z

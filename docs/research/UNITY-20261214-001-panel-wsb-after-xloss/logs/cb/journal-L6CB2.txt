@@ -1,0 +1,291 @@
+[  145.916445] target2 sshd-session[5844]: Received disconnect from 192.168.56.10 port 55688:11: disconnected by user
+[  145.916558] target2 sshd-session[5844]: Disconnected from user mike 192.168.56.10 port 55688
+[  151.191220] target2 sshd-session[5886]: Received disconnect from 192.168.56.10 port 55694:11: disconnected by user
+[  151.191586] target2 sshd-session[5886]: Disconnected from user mike 192.168.56.10 port 55694
+[  151.539341] target2 sudo[5929]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+[  151.539476] target2 sudo[5929]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/bash /home/mike/p1/logout.sh L6CB2
+[  151.884604] target2 (sd-pam)[5984]: pam_unix(login:session): session closed for user mike
+[  151.945228] target2 (sd-pam)[5995]: pam_unix(login:session): session closed for user mike
+[  152.013661] target2 (sd-pam)[6007]: pam_unix(login:session): session closed for user mike
+[  152.677083] target2 (sd-pam)[6021]: pam_unix(login:session): session closed for user mike
+[  152.732294] target2 sudo[5929]: pam_unix(sudo:session): session closed for user root
+[  152.740401] target2 sshd-session[5928]: Received disconnect from 192.168.56.10 port 55698:11: disconnected by user
+[  152.740623] target2 sshd-session[5928]: Disconnected from user mike 192.168.56.10 port 55698
+[  152.776515] target2 gdbus[6031]: ()
+[  152.794801] target2 (sd-pam)[6040]: pam_unix(login:session): session closed for user mike
+[  152.837367] target2 systemd[1203]: Stopped target unity-session.target - User systemd services for the Unity graphical session.
+[  152.837790] target2 systemd[1203]: Stopped target xdg-desktop-autostart.target - Startup of XDG autostart applications.
+[  152.839954] target2 systemd[1203]: Stopping app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service - Accessibility Profile Manager Indicator...
+[  152.840097] target2 systemd[1203]: Stopping app-indicator\x2dapplication@autostart.service - Indicator Application...
+[  152.840332] target2 systemd[1203]: Stopping app-nm\x2dapplet@autostart.service - NetworkManager Applet...
+[  152.843245] target2 systemd[1203]: Stopping app-notify\x2dosd@autostart.service - Notify OSD...
+[  152.843388] target2 systemd[1203]: Stopping app-onboard\x2dautostart@autostart.service - Onboard...
+[  152.843586] target2 systemd[1203]: Stopping app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service - Events and Tasks Reminders...
+[  152.843653] target2 systemd[1203]: Stopping app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service - PolicyKit Authentication Agent...
+[  152.843940] target2 systemd[1203]: Stopping app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service - Mount Helper...
+[  152.845424] target2 systemd[1203]: Stopping app-unity\x2dindicator\x2dappearance@autostart.service - Unity Indicator Appearance...
+[  152.866321] target2 systemd[1203]: Stopping app-update\x2dnotifier@autostart.service - Update Notifier...
+[  152.867490] target2 systemd[1203]: Stopping app-zeitgeist\x2ddatahub@autostart.service - Zeitgeist Datahub...
+[  152.867587] target2 systemd[1203]: Stopping at-spi-dbus-bus.service - Accessibility services bus...
+[  152.867894] target2 systemd[1203]: Stopping bamfdaemon.service - BAMF Application Matcher Framework...
+[  152.867988] target2 systemd[1203]: Stopping gvfs-afc-volume-monitor.service - Virtual filesystem service - Apple File Conduit monitor...
+[  152.868296] target2 systemd[1203]: Stopping gvfs-daemon.service - Virtual filesystem service...
+[  152.868386] target2 systemd[1203]: Stopping gvfs-goa-volume-monitor.service - Virtual filesystem service - GNOME Online Accounts monitor...
+[  152.868465] target2 systemd[1203]: Stopping gvfs-gphoto2-volume-monitor.service - Virtual filesystem service - digital camera monitor...
+[  152.868568] target2 systemd[1203]: Stopping gvfs-metadata.service - Virtual filesystem metadata service...
+[  152.868642] target2 systemd[1203]: Stopping gvfs-mtp-volume-monitor.service - Virtual filesystem service - Media Transfer Protocol monitor...
+[  152.868691] target2 systemd[1203]: Stopping gvfs-udisks2-volume-monitor.service - Virtual filesystem service - disk device monitor...
+[  152.872041] target2 systemd[1203]: Stopping hud.service - Unity HUD...
+[  152.872179] target2 systemd[1203]: Stopping indicator-datetime.service - Indicator Date & Time Backend...
+[  152.872234] target2 systemd[1203]: Stopping indicator-keyboard.service - Indicator Keyboard Backend...
+[  152.872823] target2 systemd[1203]: Stopping indicator-power.service - Indicator Power...
+[  152.872965] target2 systemd[1203]: Stopping indicator-session.service - Indicator Session Service...
+[  152.873525] target2 systemd[1203]: Stopping indicator-sound.service - Indicator Sound Service...
+[  152.873789] target2 systemd[1203]: Stopping unity-panel-service.service - Backing Service for the Unity Panel...
+[  152.874887] target2 systemd[1203]: Stopping window-stack-bridge.service - Window Stack Bridge...
+[  152.875091] target2 systemd[1203]: Stopping xdg-desktop-portal-gtk.service - Portal service (GTK/GNOME implementation)...
+[  152.875186] target2 systemd[1203]: Stopping xdg-desktop-portal.service - Portal service...
+[  152.875287] target2 systemd[1203]: xdg-document-portal.service: Failed to kill control group /user.slice/user-1000.slice/user@1000.service/session.slice/xdg-document-portal.service, ignoring: Operation not permitted
+[  152.875297] target2 systemd[1203]: Stopping xdg-document-portal.service - flatpak document portal service...
+[  152.875422] target2 systemd[1203]: Stopping xdg-permission-store.service - sandboxed app permission store...
+[  152.875646] target2 systemd[1203]: Stopping zeitgeist-fts.service - Zeitgeist full-text search indexer...
+[  152.875689] target2 systemd[1203]: Stopping zeitgeist.service - Zeitgeist activity log service...
+[  152.912783] target2 systemd[1203]: Stopped xdg-desktop-portal.service - Portal service.
+[  152.913600] target2 systemd[1203]: Stopped gvfs-metadata.service - Virtual filesystem metadata service.
+[  152.913916] target2 systemd[1203]: Stopped xdg-permission-store.service - sandboxed app permission store.
+[  152.914279] target2 systemd[1203]: Stopped xdg-desktop-portal-gtk.service - Portal service (GTK/GNOME implementation).
+[  152.914581] target2 systemd[1203]: Stopped app-zeitgeist\x2ddatahub@autostart.service - Zeitgeist Datahub.
+[  152.914948] target2 systemd[1203]: Stopped bamfdaemon.service - BAMF Application Matcher Framework.
+[  152.918420] target2 systemd[1203]: Stopped indicator-datetime.service - Indicator Date & Time Backend.
+[  152.922315] target2 systemd[1203]: Stopped indicator-keyboard.service - Indicator Keyboard Backend.
+[  152.952791] target2 systemd[1203]: Stopped indicator-power.service - Indicator Power.
+[  152.953572] target2 systemd[1203]: Stopped indicator-session.service - Indicator Session Service.
+[  152.955371] target2 systemd[1203]: Stopped window-stack-bridge.service - Window Stack Bridge.
+[  152.957429] target2 systemd[1203]: Stopped app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service - Accessibility Profile Manager Indicator.
+[  152.959492] target2 systemd[1203]: Stopped app-indicator\x2dapplication@autostart.service - Indicator Application.
+[  152.960561] target2 systemd[1203]: Stopped app-nm\x2dapplet@autostart.service - NetworkManager Applet.
+[  152.961124] target2 systemd[1203]: Stopped app-notify\x2dosd@autostart.service - Notify OSD.
+[  152.962576] target2 systemd[1203]: Stopped app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service - PolicyKit Authentication Agent.
+[  152.963816] target2 systemd[1203]: Stopped app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service - Mount Helper.
+[  152.966115] target2 systemd[1203]: Stopped app-unity\x2dindicator\x2dappearance@autostart.service - Unity Indicator Appearance.
+[  152.966870] target2 systemd[1203]: Stopped app-update\x2dnotifier@autostart.service - Update Notifier.
+[  152.966885] target2 systemd[1203]: app-update\x2dnotifier@autostart.service: Consumed 3.342s CPU time over 1min 6.753s wall clock time, 438.2M memory peak.
+[  152.968711] target2 systemd[1203]: Stopped gvfs-udisks2-volume-monitor.service - Virtual filesystem service - disk device monitor.
+[  152.970385] target2 systemd[1203]: Stopped gvfs-mtp-volume-monitor.service - Virtual filesystem service - Media Transfer Protocol monitor.
+[  152.970931] target2 systemd[1203]: Stopped gvfs-goa-volume-monitor.service - Virtual filesystem service - GNOME Online Accounts monitor.
+[  152.971440] target2 systemd[1203]: Stopped gvfs-gphoto2-volume-monitor.service - Virtual filesystem service - digital camera monitor.
+[  152.973467] target2 systemd[1203]: Stopped gvfs-afc-volume-monitor.service - Virtual filesystem service - Apple File Conduit monitor.
+[  152.973939] target2 systemd[1203]: Stopped hud.service - Unity HUD.
+[  152.977526] target2 systemd[1203]: Stopped gvfs-daemon.service - Virtual filesystem service.
+[  152.991918] target2 systemd[1203]: Stopped unity-session.service - Unity Session Manager.
+[  152.994993] target2 systemd[1203]: Stopped xdg-document-portal.service - flatpak document portal service.
+[  152.999660] target2 systemd[1203]: Stopped zeitgeist-fts.service - Zeitgeist full-text search indexer.
+[  153.008820] target2 unity-panel-service[4265]: Could not activate service 'indicator-session': GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.indicator.session was not provided by any .service files
+[  153.017452] target2 unity-panel-service[4265]: Could not activate service 'indicator-keyboard': GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.indicator.keyboard was not provided by any .service files
+[  153.017652] target2 unity-panel-service[4265]: Could not activate service 'indicator-datetime': GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.indicator.datetime was not provided by any .service files
+[  153.028489] target2 (sd-pam)[6096]: pam_unix(login:session): session closed for user mike
+[  153.044117] target2 systemd[1203]: Stopped indicator-sound.service - Indicator Sound Service.
+[  153.049526] target2 systemd[1203]: Stopped at-spi-dbus-bus.service - Accessibility services bus.
+[  153.050432] target2 compiz[4256]: WARN  2026-12-15 23:09:28 unity <unknown>:0 Failed to get active window: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name :1.117 was not provided by any .service files
+[  153.052451] target2 unity-panel-service[4265]: Could not activate service 'indicator-sound': GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.indicator.sound was not provided by any .service files
+[  153.059258] target2 compiz[4256]: WARN  2026-12-15 23:09:28 unity <unknown>:0 Failed to fetch paths: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name :1.117 was not provided by any .service files
+[  153.069870] target2 compiz[4256]: WARN  2026-12-15 23:09:28 unity.lockscreen.dbus ScreenSaverDBusManager.cpp:129 Unity's lockscreen is the screen locker: it owns org.gnome.ScreenSaver
+[  153.070187] target2 compiz[4256]: WARN  2026-12-15 23:09:28 unity_param_values == 6 <unknown>:0 Owner of volume monitor org.gtk.vfs.AfcVolumeMonitor disconnected from the bus; removing drives/volumes/mounts
+[  153.070266] target2 compiz[4256]: WARN  2026-12-15 23:09:28 unity_param_values == 6 <unknown>:0 Owner of volume monitor org.gtk.vfs.GPhoto2VolumeMonitor disconnected from the bus; removing drives/volumes/mounts
+[  153.070266] target2 compiz[4256]: WARN  2026-12-15 23:09:28 unity_param_values == 6 <unknown>:0 Owner of volume monitor org.gtk.vfs.GoaVolumeMonitor disconnected from the bus; removing drives/volumes/mounts
+[  153.070266] target2 compiz[4256]: WARN  2026-12-15 23:09:28 unity_param_values == 6 <unknown>:0 Owner of volume monitor org.gtk.vfs.MTPVolumeMonitor disconnected from the bus; removing drives/volumes/mounts
+[  153.070405] target2 compiz[4256]: WARN  2026-12-15 23:09:28 unity_param_values == 6 <unknown>:0 Owner of volume monitor org.gtk.vfs.UDisks2VolumeMonitor disconnected from the bus; removing drives/volumes/mounts
+[  153.071888] target2 dbus-daemon[1237]: [session uid=1000 pid=1237 pidfd=5] Activating via systemd: service name='org.ayatana.bamf' unit='bamfdaemon.service' requested by ':1.162' (uid=1000 pid=4256 comm="/usr/bin/Compiz" label="unconfined")
+[  153.074283] target2 systemd[1203]: Stopped unity-settings-daemon.service - Unity Settings Daemon.
+[  153.086458] target2 systemd[1203]: Stopped unity-panel-service.service - Backing Service for the Unity Panel.
+[  153.087578] target2 systemd[1203]: Stopping unity7.service - Unity Shell v7...
+[  153.129089] target2 systemd[1203]: Stopped app-onboard\x2dautostart@autostart.service - Onboard.
+[  153.144838] target2 systemd[1203]: Stopped app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service - Events and Tasks Reminders.
+[  153.148642] target2 systemd[1203]: Stopped zeitgeist.service - Zeitgeist activity log service.
+[  153.149884] target2 systemd[1203]: Stopped target graphical-session.target - Current graphical user session.
+[  153.150545] target2 systemd[1203]: Stopped update-notifier-crash.path - Path trigger for Apport crash notifications.
+[  153.151095] target2 systemd[1203]: Stopped update-notifier-release.path - Path trigger for new release of Ubuntu notifications.
+[  153.517203] target2 sshd-session[6150]: Received disconnect from 192.168.56.10 port 55702:11: disconnected by user
+[  153.517317] target2 sshd-session[6150]: Disconnected from user mike 192.168.56.10 port 55702
+[  153.570800] target2 compiz[4256]: WARN  2026-12-15 23:09:28 unity <unknown>:0 Failed to get active window: Истекло время ожидания
+[  153.583452] target2 (sd-pam)[6164]: pam_unix(login:session): session closed for user mike
+[  153.630417] target2 (sd-pam)[6174]: pam_unix(login:session): session closed for user mike
+[  153.682403] target2 (sd-pam)[6186]: pam_unix(login:session): session closed for user mike
+[  154.176428] target2 compiz[4256]: WARN  2026-12-15 23:09:29 unity <unknown>:0 Failed to fetch paths: Истекло время ожидания
+[  154.255318] target2 (sd-pam)[6219]: pam_unix(login:session): session closed for user mike
+[  154.321729] target2 (sd-pam)[6243]: pam_unix(login:session): session closed for user mike
+[  154.340617] target2 sshd-session[6245]: Received disconnect from 192.168.56.10 port 49914:11: disconnected by user
+[  154.340721] target2 sshd-session[6245]: Disconnected from user mike 192.168.56.10 port 49914
+[  154.425249] target2 (sd-pam)[6262]: pam_unix(login:session): session closed for user mike
+[  154.706026] target2 compiz[4256]: WARN  2026-12-15 23:09:30 unity <unknown>:0 Failed to get active window: Истекло время ожидания
+[  154.996784] target2 (sd-pam)[6278]: pam_unix(login:session): session closed for user mike
+[  155.070289] target2 (sd-pam)[6309]: pam_unix(login:session): session closed for user mike
+[  155.124477] target2 sshd-session[6332]: Received disconnect from 192.168.56.10 port 49920:11: disconnected by user
+[  155.124936] target2 sshd-session[6332]: Disconnected from user mike 192.168.56.10 port 49920
+[  155.128934] target2 (sd-pam)[6337]: pam_unix(login:session): session closed for user mike
+[  155.216564] target2 compiz[4256]: WARN  2026-12-15 23:09:30 unity <unknown>:0 Failed to fetch paths: Истекло время ожидания
+[  155.264241] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Stopping plugin: unityshell
+[  155.266439] target2 compiz[4256]: ERROR 2026-12-15 23:09:30 unity.shell.compiz unityshell.cpp:4218 Impossible to delete the unity locked stamp file
+[  155.431679] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Unloading plugin: unityshell
+[  155.431679] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Stopping plugin: switcher
+[  155.433082] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Unloading plugin: switcher
+[  155.433082] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Stopping plugin: ezoom
+[  155.433082] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Unloading plugin: ezoom
+[  155.433082] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Stopping plugin: expo
+[  155.433641] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Unloading plugin: expo
+[  155.433641] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Stopping plugin: workarounds
+[  155.433641] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Unloading plugin: workarounds
+[  155.433641] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Stopping plugin: scale
+[  155.434521] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Unloading plugin: scale
+[  155.434521] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Stopping plugin: move
+[  155.434961] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Unloading plugin: move
+[  155.434961] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Stopping plugin: mousepoll
+[  155.434961] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Unloading plugin: mousepoll
+[  155.434961] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Stopping plugin: imgpng
+[  155.434961] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Unloading plugin: imgpng
+[  155.434961] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Stopping plugin: grid
+[  155.438458] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Unloading plugin: grid
+[  155.438458] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Stopping plugin: fade
+[  155.438458] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Unloading plugin: fade
+[  155.438458] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Stopping plugin: compiztoolbox
+[  155.439240] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Unloading plugin: compiztoolbox
+[  155.439240] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Stopping plugin: animation
+[  155.439240] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Unloading plugin: animation
+[  155.439240] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Stopping plugin: wall
+[  155.441872] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Unloading plugin: wall
+[  155.441872] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Stopping plugin: vpswitch
+[  155.442276] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Unloading plugin: vpswitch
+[  155.442276] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Stopping plugin: snap
+[  155.442276] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Unloading plugin: snap
+[  155.442276] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Stopping plugin: session
+[  155.442276] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Unloading plugin: session
+[  155.442276] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Stopping plugin: resize
+[  155.442894] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Unloading plugin: resize
+[  155.442894] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Stopping plugin: regex
+[  155.442894] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Unloading plugin: regex
+[  155.442894] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Stopping plugin: place
+[  155.442894] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Unloading plugin: place
+[  155.442894] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Stopping plugin: opengl
+[  155.450944] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Unloading plugin: opengl
+[  155.450944] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Stopping plugin: composite
+[  155.450944] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Unloading plugin: composite
+[  155.450944] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Stopping plugin: ccp
+[  155.454042] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Unloading plugin: ccp
+[  155.454042] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Stopping plugin: core
+[  155.454042] target2 compiz[4256]: /usr/bin/compiz (core) - Info: Unloading plugin: core
+[  155.472736] target2 systemd[1203]: Stopped unity7.service - Unity Shell v7.
+[  155.473240] target2 systemd[1203]: unity7.service: Consumed 1.601s CPU time over 1min 9.047s wall clock time, 63.1M memory peak.
+[  155.474210] target2 systemd[1203]: Stopped target graphical-session-pre.target - Session services which should run early before the graphical session is brought up.
+[  155.475975] target2 systemd[1203]: Starting bamfdaemon.service - BAMF Application Matcher Framework...
+[  155.486483] target2 pulseaudio[1231]: X11 I/O error handler called
+[  155.486497] target2 pulseaudio[1231]: X11 I/O error exit handler called, preparing to tear down X11 modules
+[  155.553584] target2 bamfdaemon[6354]: cannot open display: :0
+[  155.556156] target2 systemd[1203]: bamfdaemon.service: Main process exited, code=exited, status=1/FAILURE
+[  155.556250] target2 systemd[1203]: bamfdaemon.service: Failed with result 'exit-code'.
+[  155.557120] target2 systemd[1203]: Failed to start bamfdaemon.service - BAMF Application Matcher Framework.
+[  155.706263] target2 systemd[1203]: bamfdaemon.service: Scheduled restart job, restart counter is at 1.
+[  155.707103] target2 systemd[1203]: Starting bamfdaemon.service - BAMF Application Matcher Framework...
+[  155.710441] target2 (sd-pam)[6390]: pam_unix(login:session): session closed for user mike
+[  155.804546] target2 (sd-pam)[6411]: pam_unix(login:session): session closed for user mike
+[  155.879077] target2 (sd-pam)[6446]: pam_unix(login:session): session closed for user mike
+[  155.904365] target2 sshd-session[6449]: Received disconnect from 192.168.56.10 port 49930:11: disconnected by user
+[  155.904472] target2 sshd-session[6449]: Disconnected from user mike 192.168.56.10 port 49930
+[  155.938359] target2 (sd-pam)[6466]: pam_unix(login:session): session closed for user mike
+[  156.060134] target2 bamfdaemon[6391]: Authorization required, but no authorization protocol specified
+[  156.061025] target2 bamfdaemon[6391]: cannot open display: :0
+[  156.064685] target2 systemd[1203]: bamfdaemon.service: Main process exited, code=exited, status=1/FAILURE
+[  156.064789] target2 systemd[1203]: bamfdaemon.service: Failed with result 'exit-code'.
+[  156.065001] target2 systemd[1203]: Failed to start bamfdaemon.service - BAMF Application Matcher Framework.
+[  156.085395] target2 sudo[6511]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+[  156.085771] target2 sudo[6511]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/systemctl restart lightdm
+[  156.218731] target2 systemd[1203]: bamfdaemon.service: Scheduled restart job, restart counter is at 2.
+[  156.221343] target2 systemd[1203]: Starting bamfdaemon.service - BAMF Application Matcher Framework...
+[  156.266666] target2 bamfdaemon[6543]: cannot open display: :0
+[  156.275290] target2 systemd[1203]: bamfdaemon.service: Main process exited, code=exited, status=1/FAILURE
+[  156.275385] target2 systemd[1203]: bamfdaemon.service: Failed with result 'exit-code'.
+[  156.275631] target2 systemd[1203]: Failed to start bamfdaemon.service - BAMF Application Matcher Framework.
+[  156.323207] target2 sudo[6511]: pam_unix(sudo:session): session closed for user root
+[  156.326743] target2 sshd-session[6510]: Received disconnect from 192.168.56.10 port 49936:11: disconnected by user
+[  156.327172] target2 sshd-session[6510]: Disconnected from user mike 192.168.56.10 port 49936
+[  156.464826] target2 systemd[1203]: bamfdaemon.service: Scheduled restart job, restart counter is at 3.
+[  156.465829] target2 systemd[1203]: Starting bamfdaemon.service - BAMF Application Matcher Framework...
+[  156.551162] target2 (sd-pam)[6613]: pam_unix(login:session): session closed for user mike
+[  156.617375] target2 sudo[6648]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+[  156.617807] target2 sudo[6648]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/bash /home/mike/p1/result.sh L6CB2
+[  156.621491] target2 (sd-pam)[6649]: pam_unix(login:session): session closed for user mike
+[  156.680917] target2 (sd-pam)[6666]: pam_unix(login:session): session closed for user mike
+[  156.740848] target2 (sd-pam)[6678]: pam_unix(login:session): session closed for user mike
+[  156.776482] target2 bamfdaemon[6603]: Authorization required, but no authorization protocol specified
+[  156.776910] target2 bamfdaemon[6603]: cannot open display: :0
+[  156.778411] target2 systemd[1203]: bamfdaemon.service: Main process exited, code=exited, status=1/FAILURE
+[  156.778508] target2 systemd[1203]: bamfdaemon.service: Failed with result 'exit-code'.
+[  156.778861] target2 systemd[1203]: Failed to start bamfdaemon.service - BAMF Application Matcher Framework.
+[  156.893370] target2 systemd[1203]: bamfdaemon.service: Scheduled restart job, restart counter is at 4.
+[  156.896207] target2 systemd[1203]: Starting bamfdaemon.service - BAMF Application Matcher Framework...
+[  156.964464] target2 im-config[6758]: @ IM_CONFIG_ENTRY='profile' XDG_SESSION_TYPE ='x11' UID=1000 PID=6699 PPID=6686
+[  156.970516] target2 im-config[6759]:   GTK_IM_MODULE='' QT_IM_MODULE='' CLUTTER_IM_MODULE='' SDL_IM_MODULE='' XMODIFIERS=''
+[  156.975242] target2 im-config[6761]:   Set IM_CONFIG_CURRENT_DESKTOP <- XDG_CURRENT_DESKTOP='Unity:Unity7:ubuntu'
+[  156.988315] target2 dbus-daemon[1237]: [session uid=1000 pid=1237 pidfd=5] Activating via systemd: service name='org.gtk.vfs.Daemon' unit='gvfs-daemon.service' requested by ':1.194' (uid=1000 pid=6713 comm="/usr/lib/x86_64-linux-gnu/bamf/bamfdaemon" label="unconfined")
+[  156.992131] target2 systemd[1203]: Starting gvfs-daemon.service - Virtual filesystem service...
+[  157.007598] target2 dbus-daemon[1237]: [session uid=1000 pid=1237 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+[  157.007844] target2 systemd[1203]: Started gvfs-daemon.service - Virtual filesystem service.
+[  157.070267] target2 dbus-daemon[1237]: [session uid=1000 pid=1237 pidfd=5] Activating via systemd: service name='org.a11y.Bus' unit='at-spi-dbus-bus.service' requested by ':1.198' (uid=1000 pid=6713 comm="/usr/lib/x86_64-linux-gnu/bamf/bamfdaemon" label="unconfined")
+[  157.072311] target2 systemd[1203]: Starting at-spi-dbus-bus.service - Accessibility services bus...
+[  157.076157] target2 im-config[6823]: Parse /etc/default/im-config
+[  157.086444] target2 dbus-daemon[1237]: [session uid=1000 pid=1237 pidfd=5] Successfully activated service 'org.a11y.Bus'
+[  157.086692] target2 systemd[1203]: Started at-spi-dbus-bus.service - Accessibility services bus.
+[  157.091053] target2 im-config[6835]: Set
+[  157.099694] target2 at-spi-bus-launcher[6839]: dbus-daemon[6839]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=1000 pid=6713 comm="/usr/lib/x86_64-linux-gnu/bamf/bamfdaemon" label="unconfined")
+[  157.111114] target2 at-spi-bus-launcher[6839]: dbus-daemon[6839]: Successfully activated service 'org.a11y.atspi.Registry'
+[  157.111251] target2 at-spi-bus-launcher[6848]: SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+[  157.111222] target2 dbus-daemon[1237]: [session uid=1000 pid=1237 pidfd=5] Successfully activated service 'org.ayatana.bamf'
+[  157.113111] target2 systemd[1203]: Started bamfdaemon.service - BAMF Application Matcher Framework.
+[  157.113533] target2 im-config[6849]: Set
+[  157.127287] target2 im-config[6860]: Set
+[  157.139481] target2 im-config[6868]: Set
+[  157.151914] target2 im-config[6876]: Set
+[  157.163930] target2 im-config[6884]: Set
+[  157.176582] target2 im-config[6892]: Set
+[  157.185555] target2 im-config[6895]: @ IM_CONFIG_ENTRY='xsession' XDG_SESSION_TYPE ='x11' UID=1000 PID=6699 PPID=6686
+[  157.191517] target2 im-config[6897]:   GTK_IM_MODULE='' QT_IM_MODULE='' CLUTTER_IM_MODULE='' SDL_IM_MODULE='' XMODIFIERS=''
+[  157.197489] target2 im-config[6899]:   Set IM_CONFIG_CURRENT_DESKTOP <- XDG_CURRENT_DESKTOP='Unity:Unity7:ubuntu'
+[  157.203271] target2 im-config[6901]:   Set environment variables from /etc/X11/Xsession.d/70im-config_launch (all empty strings)
+[  157.210769] target2 im-config[6905]:   @ IM_CONFIG_PHASE='1'
+[  157.216827] target2 im-config[6907]:     Source IM_CONFIG_XINPUTRC_SYS='/etc/X11/xinit/xinputrc' (system)
+[  157.222816] target2 im-config[6909]:     run_im: source 'default.rc'.
+[  157.228737] target2 im-config[6911]:     run_im: source 'auto.rc'.
+[  157.238691] target2 im-config[6920]:     is_package_installed(''): No (1), as expected for ''
+[  157.245013] target2 im-config[6922]:     echo_auto_selected_im: im=$(echo_highest_priority_installed_im) for not_GNOME and not_CJKV
+[  157.293787] target2 im-config[6936]:     is_package_installed(ibus): Yes (0), by executing function 'package_auto' in 'ibus.conf'.
+[  157.300451] target2 im-config[6939]:     echo_highest_priority_installed_im 'ibus'
+[  157.308906] target2 (sd-pam)[6937]: pam_unix(login:session): session closed for user mike
+[  157.314547] target2 im-config[6948]:     run_im: source 'ibus.rc'.
+[  157.320660] target2 im-config[6949]:   >>> GTK_IM_MODULE='ibus' QT_IM_MODULE='ibus' CLUTTER_IM_MODULE='ibus' SDL_IM_MODULE='' XMODIFIERS='@im=ibus'
+[  157.329264] target2 im-config[6952]:   EXIT @xsession IM_CONFIG_ENTRY='xsession' (/etc/X11/Xsession.d/70im-config_launch)
+[  157.373041] target2 (sd-pam)[6962]: pam_unix(login:session): session closed for user mike
+[  157.457045] target2 (sd-pam)[7005]: pam_unix(login:session): session closed for user mike
+[  157.501228] target2 im-config[7043]: @ IM_CONFIG_ENTRY='xsession-im-launch' XDG_SESSION_TYPE ='x11' UID=1000 PID=6699 PPID=6686
+[  157.509967] target2 im-config[7044]:   GTK_IM_MODULE='ibus' QT_IM_MODULE='ibus' CLUTTER_IM_MODULE='ibus' SDL_IM_MODULE='' XMODIFIERS='@im=ibus'
+[  157.521110] target2 im-config[7048]:   Set IM_CONFIG_CURRENT_DESKTOP <- XDG_CURRENT_DESKTOP='Unity:Unity7:ubuntu'
+[  157.521163] target2 (sd-pam)[7046]: pam_unix(login:session): session closed for user mike
+[  157.527039] target2 im-config[7054]:   BEGIN for xsession-im-launch * x11 (/etc/X11/Xsession.d/99x11-common_start)
+[  157.579508] target2 im-config[7101]: @ IM_CONFIG_ENTRY='subshell' XDG_SESSION_TYPE ='x11' UID=1000 PID=7056 PPID=6699
+[  157.583463] target2 im-config[7102]:   GTK_IM_MODULE='' QT_IM_MODULE='' CLUTTER_IM_MODULE='' SDL_IM_MODULE='' XMODIFIERS=''
+[  157.587589] target2 im-config[7104]:   Set IM_CONFIG_CURRENT_DESKTOP <- XDG_CURRENT_DESKTOP='Unity:Unity7:ubuntu'
+[  157.592282] target2 im-config[7109]:   @ IM_CONFIG_PHASE='1'
+[  157.597043] target2 im-config[7111]:     Source IM_CONFIG_XINPUTRC_SYS='/etc/X11/xinit/xinputrc' (system)
+[  157.601187] target2 im-config[7113]:     run_im: source 'default.rc'.
+[  157.605817] target2 im-config[7114]:     run_im: source 'auto.rc'.
+[  157.613444] target2 im-config[7124]:     is_package_installed(''): No (1), as expected for ''
+[  157.617952] target2 im-config[7126]:     echo_auto_selected_im: im=$(echo_highest_priority_installed_im) for not_GNOME and not_CJKV
+[  157.649335] target2 im-config[7144]:     is_package_installed(ibus): Yes (0), by executing function 'package_auto' in 'ibus.conf'.
+[  157.653958] target2 im-config[7146]:     echo_highest_priority_installed_im 'ibus'
+[  157.658737] target2 im-config[7148]:     run_im: source 'ibus.rc'.
+[  157.663520] target2 im-config[7150]:   >>> GTK_IM_MODULE='ibus' QT_IM_MODULE='ibus' CLUTTER_IM_MODULE='ibus' SDL_IM_MODULE='' XMODIFIERS='@im=ibus'
+[  157.669424] target2 im-config[7152]:   Start daemon from /etc/X11/Xsession.d/99x11-common_start (variables untouched from /etc/X11/Xsession.d/70im-config_launch)
+[  157.675218] target2 im-config[7156]:   @ IM_CONFIG_PHASE='2'
+[  157.679856] target2 im-config[7157]:     Source IM_CONFIG_XINPUTRC_SYS='/etc/X11/xinit/xinputrc' (system)
+[  157.684569] target2 im-config[7159]:     run_im: source 'default.rc'.
+[  157.688906] target2 im-config[7161]:     run_im: source 'auto.rc'.
+[  157.699605] target2 im-config[7177]:     is_package_installed(''): No (1), as expected for ''
+[  157.710728] target2 im-config[7184]:     echo_auto_selected_im: im=$(echo_highest_priority_installed_im) for not_GNOME and not_CJKV
