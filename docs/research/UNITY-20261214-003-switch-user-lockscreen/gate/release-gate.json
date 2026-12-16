@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261214-003",
+  "package": "indicator-session",
+  "target_series": "resolute",
+  "candidate_version": "17.3.20+21.10.20210613.1-0ubuntu5+unity2",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/b/unity-distro-1214-003/packages/indicator-session",
+  "source_remote_ref": "origin/b/UNITY-20261214-003",
+  "source_commit": "b445fca2e6bb028ed6ec01941c2085886532aecc",
+  "source_tree_hash": "f5361d5f5050ec83162493ac40ef3a198cb09a5e",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "diff 47aac89..b445fca, gated deb 9271f537 contents, build manifest/log, card logs 01-65 (cold-boot reruns 50-64), DC rounds 1-2, evidence JSON (verifier.md rounds 1-2), REVIEWED",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261214-003"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261214-003-switch-user-lockscreen/build-unity2/UNITY-20261214-003-indicator-session-build-manifest.json",
+    "sha256": "863768089f15cc7800eaa3d407113847de26d7dc14b19caf1684aa70217b6e64"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261214-003-switch-user-lockscreen/gate/evidence-manifest.json",
+    "sha256": "6e87e5f2d5f8daf1db889105782af0ff1fe03f3ec67ce394c27692ea0a528afc"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261214-003-switch-user-lockscreen/gate/target-test.txt",
+        "sha256": "eed144c2fd4b9d4209bb93ac51f8538c67c84870569562774bc27a68f195d821"
+      },
+      "debs": {
+        "indicator-session_17.3.20+21.10.20210613.1-0ubuntu5+unity2_amd64.deb": "9271f537ae52fcabc57c3e277fd966d5900374c48d8aca7378603642e10d4321"
+      }
+    }
+  }
+}
