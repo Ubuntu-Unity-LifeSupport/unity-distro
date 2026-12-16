@@ -1,5 +1,13 @@
 # UNITY-20261214-003: Switch user from the lock screen's session menu does nothing
 
+**Scope (widened, section 1):** indicator-session: direct user switching does nothing. This covers Switch Account on
+the lock screen and the user items in both menus, and the user list's session state is wrong. The cause is that the
+seat and session lookup uses only environment variables, which a systemd --user service does not have. The board
+title is kept as first filed.
+
+**Test-only change on target2:** a second user, t003u2 "Test Two", was created for the normal-panel cases. It is
+removed with the rest of the test state when target2 is restored to Clean-2 at the end of the task.
+
 ```yaml
 task: UNITY-20261214-003
 package: indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity1

@@ -97,6 +97,15 @@ Rejected: it reverses dbus's decision for every unit (db9c0253, fd.o #61301).
 
 ## Tests planned for A (target2, live stack plus the gated indicator-session)
 
+0. **Scope matrix (C, after the normal-panel finding).**
+   - Switch to Test Two from the normal panel's menu.
+   - Switch to Test Two from the lock screen's menu.
+   - Switch Account from Unity's lock screen.
+   - The logged-in marker in the user list.
+   - The guest item: guest sessions are not enabled on this stack (logs/13-guest-state.txt). LightDM Seat0 has
+     `HasGuestAccount false` and no guest-account script is installed, so the menus show no guest item. The guest
+     path is stated as reasoning: switch-to-guest uses the same dm_seat, and guest.c's session matching changes only
+     by getting the seat and session ids.
 1. **Repro scenario.** Unity's own lock screen with light-locker ended, then "Switch Account" opens the greeter on
    VT 8; then unlock. Run 5 times.
 2. **light-locker path.** Lock with light-locker, unlock: unchanged; the greeter's menu is not affected.
