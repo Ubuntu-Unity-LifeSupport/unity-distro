@@ -1,6 +1,7 @@
 # UNITY-20261214-003: design options
 
 Revised after DC round 1 (dc-round1.md: REVISE). Changes are marked "(DC 1.n)", where n is the finding.
+DC round 2 (dc-round2.md): **APPROVE**, with conditions C1-C3. They are recorded below, marked "(DC 2 Cn)".
 
 ## The problem
 
@@ -63,8 +64,10 @@ Sufficiency (logs/08): the three variables given to the unit by a temporary runt
     lightdm-gtk-greeter. So the greeter seen in README section 1 and in shots/a2, a3, c1 and d3 is
     lightdm-gtk-greeter, which runs no indicator-session.
   - unity-greeter (`/usr/share/lightdm/lightdm.conf.d/50-unity-greeter.conf`, overridden by `/etc`) starts
-    indicator-session as `indicator-session.service` in the lightdm user's manager (logs/16). Its environment has
-    no XDG_SEAT* at all, and its actions show `active-user ''` and `logged-in-users []`.
+    indicator-session as `indicator-session.service` in the lightdm user's manager (logs/16).
+  - Its environment, read as root (logs/16b; logs/16's read had failed, DC 2 C3), has 29 variables and no
+    XDG_SEAT*.
+  - Its actions show `active-user ''` and `logged-in-users []`.
   - For the greeter-instance tests, target2 was switched to unity-greeter by editing `/etc/lightdm/lightdm.conf`. This
     is test state, undone by the Clean-2 restore.
 
@@ -80,8 +83,8 @@ Sufficiency (logs/08): the three variables given to the unit by a temporary runt
 
 **Lookup, inside `indicator_session_util_get_session_proxies` (DC 1.4).** Asynchronous, as extra steps of the existing
 `pending` counter, using `data->cancellable`:
-1. **Variables set.** If XDG_SEAT (and XDG_SESSION_ID) or XDG_SEAT_PATH are set, they are used exactly as today and
-   the corresponding lookup is not made.
+1. **Variables set (DC 2 C2).** XDG_SEAT and XDG_SESSION_ID form a pair. If either is set, the environment is used for
+   both exactly as today and logind is not asked. XDG_SEAT_PATH is independent: if set, it is used as today.
 2. **Otherwise, logind.** Get `session/auto`'s `Id`, `Class`, `User` and `Seat` (one async proxy or GetAll). Accept the
    result only if both hold:
    - `Class` is `user` (DC 1.2): a greeter instance keeps exactly today's behaviour;
@@ -90,7 +93,10 @@ Sufficiency (logs/08): the three variables given to the unit by a temporary runt
    - the session id becomes the helper's current session id;
    - a non-empty seat id becomes the helper's current seat id and starts the login1 seat proxy (DC 1.5).
    An empty seat id, a failed call, or a rejected result leaves both NULL, as today, with a `g_debug`.
-3. **Otherwise, LightDM.** Get `Sessions` from `/org/freedesktop/DisplayManager`, then `UserName` and `Seat` of each.
+3. **LightDM, only if XDG_SEAT_PATH is unset and step 2 accepted a session** (class `user`, own uid; DC 2 C1). If the
+   pair came from the environment, or logind failed or was rejected, dm_seat stays NULL as today. So the greeter
+   instance (class `greeter`) never asks LightDM. Get `Sessions` from `/org/freedesktop/DisplayManager`, then
+   `UserName` and `Seat` of each.
    - Keep only the sessions whose `UserName` equals `g_get_user_name ()`.
    - If they all name one seat, create `dm_seat` for that path.
    - If they name none, nothing is created (a `g_debug`).
@@ -172,7 +178,9 @@ lightdm-gtk-greeter as configured, and unity-greeter where stated.
    outside this task, and is recorded, not changed.
 7. **Greeter instance unchanged** (DC 1.2, 1.3). With unity-greeter, its indicator-session-service:
    - has the same environment, and its actions show the same state as before (logs/16);
-   - creates no login1 seat proxy and no dm_seat (session/auto is class `greeter`);
+   - creates no login1 seat proxy (session/auto is class `greeter`, rejected) and no dm_seat (the LightDM step runs only
+     after an accepted logind session; DC 2 C1);
+   - the baseline environment is read as root (logs/16b, DC 2 C3);
    - the greeter's menu is unchanged (screenshot).
 8. **Guest.** `HasGuestAccount false` recorded; no guest item in any menu.
 9. **Variables set.** The service started with the variables (the drop-in of logs/08) uses them. The build's own unit
