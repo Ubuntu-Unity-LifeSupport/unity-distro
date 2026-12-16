@@ -181,4 +181,4 @@ journal), on the same gated deb 9271f537…:
       removed at 03:12:09. users.c re-lists 5 s after a removal, so the last possible user-section rebuild was at
       03:12:14. The lock screen panel started only at 03:12:20.8, and the click was at about 03:12:25. The ssh and
       lightdm-manager sessions created and removed in between have no seat and change nothing.
-  - Recorded as an observation on the lock screen panel, not attributed to this change.
+  - Recorded as an observation on the lock screen panel, not attributed to this change. Backlog: UNITY-20261216-001.
