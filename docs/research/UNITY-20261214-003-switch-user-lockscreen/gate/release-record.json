@@ -1,0 +1,29 @@
+{
+ "task_id": "UNITY-20261214-003",
+ "package": "indicator-session",
+ "target_series": "resolute",
+ "candidate_version": "17.3.20+21.10.20210613.1-0ubuntu5+unity2",
+ "source_commit": "b445fca2e6bb028ed6ec01941c2085886532aecc",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/b/UNITY-20261214-003",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261214-003-switch-user-lockscreen/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "diff 47aac89..b445fca, gated deb 9271f537 contents, build manifest/log, card logs 01-65 (cold-boot reruns 50-64), DC rounds 1-2, evidence JSON (verifier.md rounds 1-2), REVIEWED",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261214-003-switch-user-lockscreen/gate/target-test.txt",
+  "debs": {
+   "indicator-session_17.3.20+21.10.20210613.1-0ubuntu5+unity2_amd64.deb": "9271f537ae52fcabc57c3e277fd966d5900374c48d8aca7378603642e10d4321"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261214-003-switch-user-lockscreen/README.md",
+  "verification_record": "docs/research/UNITY-20261214-003-switch-user-lockscreen/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}
