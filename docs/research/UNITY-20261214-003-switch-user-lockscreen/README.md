@@ -132,3 +132,47 @@ woken with a key, under the 5 min watchdog limit. The run was repeated with the 
 
 **Test-state cleanup:** target2 is restored to Clean-2 at the end of the task. That removes the deb, t003u2, the
 lightdm.conf greeter edit and every helper in ~/p1.
+
+### 3.1 Counted runs repeated on a cold boot (C, after the accidental suspend)
+
+**Why:** logs/30-40 ran in the boot of 02:16:53, the boot in which the guest was suspended for about 2 min (logs/26).
+logs/27 shows no watchdog action afterwards:
+- 0 watchdog lines;
+- systemd-logind, journald and resolved with NRestarts 0 and no failure lines;
+- the "Killing process" lines are all session-scope, gvfs and document-portal stops at session or greeter ends.
+
+Every counted test was still repeated after a cold power cycle (boot 03:05:07, NTP synchronized, no resume in the
+journal), on the same gated deb 9271f537…:
+
+| DESIGN test | cold-boot result | evidence |
+|---|---|---|
+| 1. Lock screen, Switch Account | 5/5, greeter in 0.12-0.13 s, 0 warnings; plus 20/20 more in greeterloop (menu, then Switch Account, greeter on VT 9) | logs/57, 63 |
+| 2. Lock screen, Test Two | greeter with Test Two selected, 0 warnings (on the second attempt, see below) | logs/58, shots/k2 |
+| 3. Normal panel, Test Two | the session locks and the greeter shows Test Two, 0 warnings | logs/55, shots/k1 |
+| 4. Normal panel, Lock/Switch | unchanged: light-locker and greeter on VT 8 | logs/54 |
+| 5. User list | both instances `logged-in-users ['t003u2','mike']`; Test Two → Mike switch, 0 warnings | logs/56 |
+| 6. Seat proxies | login1 seat0 and LightDM Seat0 rules, no XDG_SEAT* | logs/50 |
+| 7. Greeter instance (unity-greeter) | 0 of 29 variables, `active-user ''`, `[]`, no seat rules, 0 warnings | logs/64 |
+| 9. Variables set | 3 present, used; off again: 0, lookup | logs/52 |
+| 10. Seatless | no seat rules, 0 warnings | logs/51 |
+| 11. Crash | SIGSEGV: NRestarts 1, same rules | logs/53 |
+
+**One observation, not explained** (logs/59, shots/m1-m3):
+- In the first attempt at test 2 on the cold boot, the session menu of Unity's lock screen panel did not open.
+  - The indicator was highlighted but no popup appeared, on repeated clicks too, and arrow-key navigation stopped at
+    the clock.
+  - Other indicators' menus opened (sound).
+- indicator-session took no action: no switch call, no LightDM log entry, 0 warnings. Its `desktop_lockscreen` menu
+  was exported complete at that moment (logs/59).
+- After an unlock and a new lock, the menu opened (shots/m4), and the test passed.
+- It did not reproduce in 40 further locks:
+  - logs/61: 20 locks, menu opened 20 of 20;
+  - logs/63: 20 locks, each after a trip to the greeter (the sequence that preceded the failure), menu opened 20 of 20
+    and switched 20 of 20.
+- That is 1 failure in about 80 menu openings on this build. The cause is not known.
+  - The failure is on the lock screen panel side (unity-panel-service `--lockscreen-mode`), which this change does not
+    touch.
+  - Ruled out: the greeter's org.bluez activation timeouts (logs/62), which happen on every greeter start, including
+    in the passing runs.
+  - Not ruled out: the menu's user section is now rebuilt when sessions appear and end. With +unity1 it never changed,
+    so the panel never had to follow such a change.
