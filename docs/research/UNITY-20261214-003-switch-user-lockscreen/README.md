@@ -190,3 +190,23 @@ journal), on the same gated deb 9271f537…:
     grab right after a greeter trip, the VT switch back and Unity's shield regrab, with a 5 s-old panel service.
     A has a passive bpftrace script for XIGrabDevice in unity-panel-service and XGrabPointer/XGrabKeyboard in compiz,
     for UNITY-20261216-001. Verifier round 2 also lists ways to separate a menu-rebuild race from a panel race.
+
+## 4. Publication and check on the live archive
+
+Published 2026-12-16T05:12:39Z in snapshot unity-resolute-20261214-003 (gate `gate/release-gate.json`, source commit
+`b445fca`). Checked on target2 from Clean-2 against the live archive (`gate/target-verification.txt`,
+`gate/live-01-install.txt`, `gate/live-02-session.txt`, `gate/live-03..06-*.png`):
+
+- the apt candidate and installed version is +unity2, and the deb's sha256 is the gated build's;
+- after a cold boot, no XDG_SEAT* variables, both seat proxies present, and the user list is right;
+- lock screen Switch Account brings up the greeter (0.69 s);
+- lock screen Test Two brings up the greeter with Test Two selected (0.41 s);
+- after logging in as Test Two, mike's instance shows logged-in-users ['t003u2', 'mike']; 0 warnings.
+
+Two things on the way, neither in this change:
+
+- The lock screen panel's session menu did not open on the first lock after the greeter trip of test 1, the same
+  order as logs/59. That makes 2 of 2 in this order across two cold boots (UNITY-20261216-001).
+- One Test Two run went to the greeter left over from test 1. LightDM did get "Switching to user t003u2", but it
+  reused that existing greeter session, which still had Mike selected. The leftover was there because the test had
+  returned from the greeter with `loginctl unlock-session` and `chvt 7`.

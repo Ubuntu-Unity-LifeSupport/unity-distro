@@ -1,0 +1,22 @@
+UNITY-20261214-003 target verification of the published indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+(snapshot unity-resolute-20261214-003, published 2026-12-16T05:12:39Z) on target-desktop-2 (target2).
+
+Machine: restored to Clean-2 at 05:13Z, booted at 05:13:40Z. Confirmed inside the guest: no ~/.dirty, no ~/p1, no user t003u2, indicator-session at the archive's 0ubuntu5, NTPSynchronized=yes.
+
+Install (live-01-install.txt, 05:15:03Z): setup.sh installed from the live archive (update, install and ibus upgrade all rc=0). Results:
+- apt candidate and installed version +unity2; dpkg -V clean;
+- the downloaded deb's sha256 is 9271f537ae52fcabc57c3e277fd966d5900374c48d8aca7378603642e10d4321, the same as the gated build;
+- unity +unity21 and unity-session +unity7. This install came before unity +unity22 went live at 05:23:45Z;
+- test user t003u2 "Test Two" created.
+
+Session (live-02-session.txt), checked after a cold power cycle (boot 05:18:28Z), with the session older than 60 s:
+- state: the service has no XDG_SEAT* variables. It has seat match rules on login1 seat0 and on LightDM Seat0. switch-to-greeter is enabled. switch-to-user gives active-user mike and logged-in-users [mike]. 0 warnings.
+- live1, lock screen Switch Account: the greeter came up on VT 8 in 0.69 s, with 0 warnings (live-03-greeter-switch.png).
+- live2, lock screen Test Two: the session menu of the lock screen panel did not open, on repeated clicks too. The sound menu did open. indicator-session's desktop_lockscreen menu was complete. This is the symptom of backlog UNITY-20261216-001 again, and in the same order as logs/59: the first lock after a trip to the greeter in test 1 (live-04-menu-not-open.png).
+- live3, lock screen Test Two after unlock and relock: the menu opened. LightDM logged "Switching to user t003u2" and then reused the greeter left over from live1 (VT 8, Mike selected; live-05-greeter-reused.png). That reuse is LightDM's behaviour.
+- live4, lock screen Test Two with no greeter left over: the greeter came up on VT 8 with Test Two selected, in 0.41 s, with 0 warnings (live-06-greeter-test-two.png).
+- User list: after logging in as Test Two, mike's instance reports logged-in-users ['t003u2', 'mike'], with 0 warnings.
+
+Result: PASS for the published package. The lock screen Switch Account and Test Two items switch, and the user list is right.
+
+Not settled: the lock screen panel menu again failed to open on the first lock after a greeter trip, now 2 of 2 times in this test order across two cold boots. It stays with UNITY-20261216-001 on the unity-panel-service side.
