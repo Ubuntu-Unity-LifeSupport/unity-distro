@@ -1,0 +1,33 @@
+{
+ "task_id": "UNITY-20261215-001",
+ "package": "unity",
+ "target_series": "resolute",
+ "candidate_version": "7.7.1+26.04.20260306-0ubuntu3+unity22",
+ "source_commit": "aca5c04d178af38b2fc0c02b98a2f22603f3664b",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/a/UNITY-20261215-001-u22",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261215-001-lockscreen-clicks/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "diff 340dcc8b..aca5c04d (lock guard, lockscreen grab handling, packaging), binding of every test to the tested build and of the publication build to it, crash and lock scenarios and the everyday regression suite against the published +unity21, public wording (verifier.md)",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261215-001-lockscreen-clicks/gate/target-test.txt",
+  "debs": {
+   "unity_7.7.1+26.04.20260306-0ubuntu3+unity22_amd64.deb": "330ffd447a52f84dc8badc03712fab6df08b4070afe53c278a582e251ff78e79",
+   "libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity22_amd64.deb": "99bad4e3e8e5ec0615e05c0277d0f7caed7f2a9e3b46cfa7cc931a00ff087f07",
+   "unity-services_7.7.1+26.04.20260306-0ubuntu3+unity22_amd64.deb": "caeaa59a0f2ac0bee27ef18dae090c69d47608f4df8a16f0dd6edb25efbca057",
+   "unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity22_all.deb": "d33bb6daa9d2b13539a50b93428d0406137ada23cbfb915886f0232f07a450a8",
+   "unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity22_all.deb": "2f3dcd5ff3ab4d5f662b76662492c95ccf595f78eb5e0954ab7696a09f979f0e"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261215-001-lockscreen-clicks/README.md",
+  "verification_record": "docs/research/UNITY-20261215-001-lockscreen-clicks/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}

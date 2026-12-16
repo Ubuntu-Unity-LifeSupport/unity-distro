@@ -1,0 +1,16 @@
+UNITY-20261215-001: target test of unity 7.7.1+26.04.20260306-0ubuntu3+unity22 (source aca5c04d), target, 2026-12-16.
+
+Target: target-desktop with the published stack (unity-session 49.4+unity7, unity-settings-daemon +unity19), NTP
+synchronized. The gate debs below were installed with dpkg -i before a cold boot:
+  330ffd447a52f84dc8badc03712fab6df08b4070afe53c278a582e251ff78e79  unity_7.7.1+26.04.20260306-0ubuntu3+unity22_amd64.deb
+  99bad4e3e8e5ec0615e05c0277d0f7caed7f2a9e3b46cfa7cc931a00ff087f07  libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity22_amd64.deb
+  caeaa59a0f2ac0bee27ef18dae090c69d47608f4df8a16f0dd6edb25efbca057  unity-services_7.7.1+26.04.20260306-0ubuntu3+unity22_amd64.deb
+  d33bb6daa9d2b13539a50b93428d0406137ada23cbfb915886f0232f07a450a8  unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity22_all.deb
+  2f3dcd5ff3ab4d5f662b76662492c95ccf595f78eb5e0954ab7696a09f979f0e  unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity22_all.deb
+
+- The installed libunityshell.so and unity-lock-guard have the md5 sums recorded in the package.
+- The code of this build is identical to the tested build: the allocated sections of every ELF file are equal (build
+  IDs and package notes excluded); the debs differ only in the changelog and in PNG time/text chunks.
+- While locked, the lock guard holds its grab of the pointer buttons; after unlock it holds none.
+- Crash scenarios while locked, as in the tests of the card: in every case the screen stayed locked, the guard was
+  ready again afterwards, and no click reached a window behind the lockscreen.
