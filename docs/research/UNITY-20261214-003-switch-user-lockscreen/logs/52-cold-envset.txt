@@ -1,0 +1,25 @@
+== envset on 2026-12-16T01:07:35Z: XDG_SEAT=seat0 XDG_SEAT_PATH=/org/freedesktop/DisplayManager/Seat0 XDG_SESSION_ID=4 
+  drop-in: 90-t003-seat-env.conf
+  drop-in: graphical-session-pre.conf
+  XDG_SEAT* in its environment: 3
+  'switch-to-greeter': (true, signature '', @av [])
+  'switch-to-guest': (true, '', [<{'is-active': <false>, 'is-logged-in': <false>}>])
+  'switch-to-user': (true, 's', [<{'active-user': <'mike'>, 'logged-in-users': <['mike']>}>])
+  system bus connection :1.173 of pid 4364, match rules on seats and sessions:
+    type='signal',interface='org.freedesktop.DisplayManager.Seat',path='/org/freedesktop/DisplayManager/Seat0',sender='org.freedesktop.DisplayManager'
+    type='signal',interface='org.freedesktop.login1.Seat',path='/org/freedesktop/login1/seat/seat0',sender='org.freedesktop.login1'
+    type='signal',interface='org.freedesktop.DBus',member='NameOwnerChanged',path='/org/freedesktop/DBus',sender='org.freedesktop.DBus',arg0='org.freedesktop.DisplayManager'
+    type='signal',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',path='/org/freedesktop/login1/seat/seat0',sender='org.freedesktop.login1',arg0='org.freedesktop.login1.Seat'
+    type='signal',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',path='/org/freedesktop/DisplayManager/Seat0',sender='org.freedesktop.DisplayManager',arg0='org.freedesktop.DisplayManager.Seat'
+== envset off 2026-12-16T01:07:38Z
+  drop-in: graphical-session-pre.conf
+  XDG_SEAT* in its environment: 0
+  'switch-to-greeter': (true, signature '', @av [])
+  'switch-to-guest': (true, '', [<{'is-active': <false>, 'is-logged-in': <false>}>])
+  'switch-to-user': (true, 's', [<{'active-user': <'mike'>, 'logged-in-users': <['mike']>}>])
+  system bus connection :1.222 of pid 4585, match rules on seats and sessions:
+    type='signal',interface='org.freedesktop.DisplayManager.Seat',path='/org/freedesktop/DisplayManager/Seat0',sender='org.freedesktop.DisplayManager'
+    type='signal',interface='org.freedesktop.login1.Seat',path='/org/freedesktop/login1/seat/seat0',sender='org.freedesktop.login1'
+    type='signal',interface='org.freedesktop.DBus',member='NameOwnerChanged',path='/org/freedesktop/DBus',sender='org.freedesktop.DBus',arg0='org.freedesktop.DisplayManager'
+    type='signal',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',path='/org/freedesktop/login1/seat/seat0',sender='org.freedesktop.login1',arg0='org.freedesktop.login1.Seat'
+    type='signal',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',path='/org/freedesktop/DisplayManager/Seat0',sender='org.freedesktop.DisplayManager',arg0='org.freedesktop.DisplayManager.Seat'

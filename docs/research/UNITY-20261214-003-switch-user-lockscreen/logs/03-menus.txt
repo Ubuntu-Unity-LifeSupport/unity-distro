@@ -1,0 +1,21 @@
+== menus 2026-12-16T00:19:54Z boot 2026-12-16 02:16:53
+  service MainPID 2261, owner of com.canonical.indicator.session: (uint32 2261,)
+  org.gnome.ScreenSaver: pid 2714 light-locker
+  org.freedesktop.ScreenSaver: pid 2714 light-locker
+  -- profile desktop
+         'action': <'indicator._header'>      'action': <'indicator.switch-to-screensaver'>      'label': <'Заблокировать'>      'action': <'indicator.switch-to-user'>      'label': <'Mike'>      'action'
+    : <'indicator.about'>      'label': <'Сведения о системе'>      'action': <'indicator.help'>      'label': <'Справка Ubuntu…'>      'action': <'indicator.suspend'>      'label': <'Ждущий режим'>      
+    'action': <'indicator.power-off'>      'label': <'Выключить...'>      'action': <'indicator.logout'>      'label': <'Завершить сеанс...'>      'action': <'indicator.settings'>      'label': <'Параметр
+    ы системы...'>
+  -- profile desktop_lockscreen
+         'action': <'indicator._header'>      'action': <'indicator.switch-to-greeter'>      'label': <'Смена пользователя...'>      'action': <'indicator.switch-to-user'>      'label': <'Mike'>      'act
+    ion': <'indicator.suspend'>      'label': <'Ждущий режим'>
+  -- profile greeter
+    
+  -- profile lockscreen
+    
+  -- actions
+    'switch-to-greeter': (true, signature '', @av [])
+    'switch-to-screensaver': (true, '', [])
+    'switch-to-guest': (true, '', [<{'is-active': <false>, 'is-logged-in': <false>}>])
+    'switch-to-user': (true, 's', [<{'active-user': <''>, 'logged-in-users': <@as []>}>])

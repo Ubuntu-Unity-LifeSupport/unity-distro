@@ -1,0 +1,61 @@
+== state 2026-12-16T05:20:46Z boot 2026-12-16 07:18:28; seat0 session of mike: 3; indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+  service pid 2145, started Wed Dec 16 07:19:39 2026, binary: /usr/lib/x86_64-linux-gnu/indicator-session/indicator-session-service  
+  XDG_SEAT* in its environment: 0
+  'switch-to-greeter': (true, signature '', @av [])
+  'switch-to-guest': (true, '', [<{'is-active': <false>, 'is-logged-in': <false>}>])
+  'switch-to-user': (true, 's', [<{'active-user': <'mike'>, 'logged-in-users': <['mike']>}>])
+  system bus connection :1.38 of pid 2145, match rules on seats and sessions:
+    type='signal',interface='org.freedesktop.DisplayManager.Seat',path='/org/freedesktop/DisplayManager/Seat0',sender='org.freedesktop.DisplayManager'
+    type='signal',interface='org.freedesktop.login1.Seat',path='/org/freedesktop/login1/seat/seat0',sender='org.freedesktop.login1'
+    type='signal',interface='org.freedesktop.DBus',member='NameOwnerChanged',path='/org/freedesktop/DBus',sender='org.freedesktop.DBus',arg0='org.freedesktop.DisplayManager'
+    type='signal',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',path='/org/freedesktop/login1/seat/seat0',sender='org.freedesktop.login1',arg0='org.freedesktop.login1.Seat'
+    type='signal',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',path='/org/freedesktop/DisplayManager/Seat0',sender='org.freedesktop.DisplayManager',arg0='org.freedesktop.DisplayManager.Seat'
+  journal of the service since it started:
+    unit: [   71.092492] target2 systemd[1222]: Started indicator-session.service - Indicator Session Service.
+== lockswitch live1 switch 2026-12-16T05:20:58Z; session 3; light-locker none; org.gnome.ScreenSaver owner pid 2586
+  locked: yes, VT tty7
+  click at 2026-12-16T05:21:05Z; VT tty8 after .692 s
+   2 1000 mike    -     1222 manager       - no -
+   3 1000 mike    seat0 1256 user          - no -
+   5 1000 mike    -     4059 user          - no -
+   6  109 lightdm -     4321 manager-early - no -
+  c1  109 lightdm seat0 4314 greeter       - no -
+  indicator-session warnings since the click: 0
+  returned: VT tty7, LockedHint no
+== lockswitch live2 testtwo 2026-12-16T05:21:25Z; session 3; light-locker none; org.gnome.ScreenSaver owner pid 2586
+  locked: yes, VT tty7
+  click at 2026-12-16T05:21:33Z; VT tty7 after 15.5 s
+   2 1000 mike    -     1222 manager       - no -
+   3 1000 mike    seat0 1256 user          - no -
+   6  109 lightdm -     4321 manager-early - no -
+   8 1000 mike    -     4578 user          - no -
+  c1  109 lightdm seat0 4314 greeter       - no -
+  indicator-session warnings since the click: 0
+  live2 note (05:21:33Z-05:23Z): the session menu of the lock screen panel (pid 4657, started 05:21:25Z) did not open; the click at y=73 hit nothing. Manual retries 05:22:08Z and 05:22:40Z: no popup (only a 10x10 window at 10,10); the indicator is highlighted (live-04-menu-not-open.png). The sound indicator's menu in the same panel opened (246x118 at 1034,30). indicator-session-service pid 2145 (NRestarts 0) serves desktop_lockscreen with sections [Switch Account, Test Two (target t003u2)] and [Suspend]; switch-to-user state active-user mike, logged-in-users [mike]. Same symptom as backlog UNITY-20261216-001; this lock came right after a trip to the greeter (greeter session c1 still on VT8).
+== lockswitch live3 testtwo 2026-12-16T05:22:53Z; session 3; light-locker none; org.gnome.ScreenSaver owner pid 2586
+  locked: yes, VT tty7
+  click at 2026-12-16T05:23:01Z; VT tty9 after 1.10 s
+  15 1000 mike    -     5191 user          - no -
+   2 1000 mike    -     1222 manager       - no -
+   3 1000 mike    seat0 1256 user          - no -
+   6  109 lightdm -     4321 manager-early - no -
+  c1  109 lightdm seat0 4314 greeter       - no -
+  indicator-session warnings since the click: 0
+  live3 note: indicator-session asked LightDM to switch to t003u2 (lightdm.log +229.91s "Seat seat0: Switching to user t003u2"; non-interactive auth failed as expected, greeter started on VT 9). LightDM then found the greeter session c1 left from live1 (I had returned from it with loginctl unlock-session and chvt 7, not by logging in) and reused it: "Session authenticated, switching to existing user session", "Activating VT 8", VT 9 released. That greeter still had Mike selected, so the screen showed Mike (live-05-greeter-reused.png). Greeter reuse is LightDM's, not indicator-session's. Logged in as mike from that greeter at about 05:24Z (password typed on the VM console); c1 ended; live4 repeats test 2 with no greeter left over.
+== lockswitch live4 testtwo 2026-12-16T05:23:50Z; session 3; light-locker none; org.gnome.ScreenSaver owner pid 2586
+  locked: yes, VT tty7
+  click at 2026-12-16T05:23:57Z; VT tty8 after .408 s
+   2 1000 mike    -     1222 manager       - no -
+  20 1000 mike    -     5707 user          - no -
+  21  109 lightdm -     5963 manager-early - no -
+   3 1000 mike    seat0 1256 user          - no -
+  c2  109 lightdm seat0 5957 greeter       - no -
+  indicator-session warnings since the click: 0
+== user list 2026-12-16T05:24:37Z: VT tty8
+   2 1000 mike   -     1222 manager - no -
+  23 1001 t003u2 seat0 6099 user    - no -
+  24 1001 t003u2 -     6250 manager - no -
+  25 1000 mike   -     8620 user    - no -
+   3 1000 mike   seat0 1256 user    - no -
+  mike instance: ((true, signature 's', [<{'active-user': <'mike'>, 'logged-in-users': <['t003u2', 'mike']>}>]),)
+  mike service warnings: 0

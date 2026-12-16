@@ -1,0 +1,34 @@
+== watchdog check 2026-12-16T01:04:28Z, boot 2026-12-16 02:16:53
+гру 16 02:47:03 target2 systemd[1]: session-c14.scope: Killing process 22524 (lightdm) with signal SIGTERM.
+гру 16 02:47:03 target2 systemd[1]: session-c14.scope: Killing process 22560 (lightdm-greeter) with signal SIGTERM.
+гру 16 02:47:03 target2 systemd[1]: session-c14.scope: Killing process 22561 (lightdm-gtk-gre) with signal SIGTERM.
+гру 16 02:47:03 target2 systemd[1]: session-c14.scope: Killing process 22617 (bwrap) with signal SIGTERM.
+гру 16 02:47:03 target2 systemd[1]: session-c14.scope: Killing process 22618 (bwrap) with signal SIGTERM.
+гру 16 02:47:03 target2 systemd[1]: session-c14.scope: Killing process 22619 (glycin-image-rs) with signal SIGTERM.
+гру 16 02:47:03 target2 systemd[1]: session-c14.scope: Killing process 22624 (bwrap) with signal SIGTERM.
+гру 16 02:47:03 target2 systemd[1]: session-c14.scope: Killing process 22625 (bwrap) with signal SIGTERM.
+гру 16 02:47:03 target2 systemd[1]: session-c14.scope: Killing process 22626 (glycin-svg) with signal SIGTERM.
+гру 16 02:47:27 target2 systemd[1]: session-c15.scope: Killing process 22987 (lightdm) with signal SIGTERM.
+matches: 177
+  systemd-logind: NRestarts 0, active since Wed 2026-12-16 02:17:12 EET
+  systemd-journald: NRestarts 0, active since Wed 2026-12-16 02:16:58 EET
+  systemd-resolved: NRestarts 0, active since Wed 2026-12-16 02:17:03 EET
+-- narrowed: watchdog lines, and lines of systemd-logind/journald/resolved units since 02:47
+watchdog lines: 0
+  systemd-logind unit lines since 02:47: 0
+  systemd-journald unit lines since 02:47: 0
+  systemd-resolved unit lines since 02:47: 0
+  the Killing process lines are all session-*.scope stops: 13
+гру 16 02:47:37 target2 systemd[22995]: gvfs-daemon.service: Killing process 23048 (gvfsd-fuse) with signal SIGKILL.
+гру 16 02:47:37 target2 systemd[22995]: gvfs-daemon.service: Killing process 23246 (fusermount3) with signal SIGKILL.
+гру 16 02:47:37 target2 systemd[22995]: gvfs-daemon.service: Killing process 23247 (fusermount3) with signal SIGKILL.
+гру 16 02:50:45 target2 systemd[24523]: gvfs-daemon.service: Killing process 24575 (gvfsd-fuse) with signal SIGKILL.
+гру 16 02:50:45 target2 systemd[24523]: gvfs-daemon.service: Killing process 24769 (fusermount3) with signal SIGKILL.
+гру 16 02:50:45 target2 systemd[24523]: gvfs-daemon.service: Killing process 24770 (fusermount3) with signal SIGKILL.
+гру 16 02:54:56 target2 systemd[17713]: xdg-document-portal.service: Killing process 18321 (fusermount3) with signal SIGKILL.
+гру 16 02:54:56 target2 systemd[17713]: xdg-document-portal.service: Killing process 25064 (fusermount3) with signal SIGKILL.
+гру 16 02:59:29 target2 systemd[32807]: gvfs-daemon.service: Killing process 32863 (gvfsd-fuse) with signal SIGKILL.
+гру 16 02:59:29 target2 systemd[32807]: gvfs-daemon.service: Killing process 33058 (fusermount3) with signal SIGKILL.
+гру 16 02:59:29 target2 systemd[32807]: gvfs-daemon.service: Killing process 33059 (umount) with signal SIGKILL.
+гру 16 03:01:33 target2 systemd[29621]: xdg-document-portal.service: Killing process 30193 (fusermount3) with signal SIGKILL.
+гру 16 03:01:33 target2 systemd[1202]: xdg-document-portal.service: Killing process 25663 (fusermount3) with signal SIGKILL.

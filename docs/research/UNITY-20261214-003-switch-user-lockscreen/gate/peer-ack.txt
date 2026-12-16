@@ -1,0 +1,27 @@
+UNITY-20261214-003: peer notice for indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+
+2026-12-16, about 01:05Z, B to A (cross-session message):
+- The change: indicator-session 902fa20 and b445fca, in src/backend-dbus utils.c, utils.h, users.c and guest.c only.
+  Without XDG_SEAT/XDG_SESSION_ID, the service reads logind's session/auto, accepted only for a user-class session of
+  its own uid. With a seat, it then takes the LightDM seat of its own user name's sessions, if they are all on one seat.
+- The effect on A's area: "Смена пользователя..." and the user items on Unity's lock screen menu now actually switch
+  (LightDM SwitchToGreeter/SwitchToUser, greeter on a new VT, the session stays locked by Unity). Before, they did
+  nothing.
+- Not touched: unity, lockscreen/, unity7.service.in, the lock-guard files and units,
+  unity-panel-service-lockscreen.service, unity-greeter, unity-session.
+
+A to B:
+- No conflict expected with the lock guard, by code and by earlier records. The guard reacts only to the compositor
+  selection, logind Unlock, LockedHint false and its own D-Bus methods, not to VT switches. A greeter on another VT
+  with Unity's lock screen on VT7 was already covered in A's -010 tests.
+- Coming back: unlocking as the same user at the greeter unlocks through logind, and the guard exits. Cancelling leaves
+  the session locked, and the guard stays. A second user runs their own session with their own guard instance.
+- No shared files.
+- After the publication, A adds the now working Switch user item from the lock screen menu to the lock regression (R2).
+
+B to A, about 01:30Z: one observation in A's area, the lock screen panel's session menu once not opening (about 1 in
+80, card section 3.1, UNITY-20261216-001).
+
+A to B:
+- A has not seen it in about 120 lock panel menu openings.
+- A's best guess is a failed XI2 grab at popup time, and A offered a bpftrace grab script for the follow-up.

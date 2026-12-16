@@ -1,0 +1,11 @@
+click Lock/Switch at 2026-12-16T00:27:31Z
+VT tty8 LockedHint yes
+ 2 1000 mike    -     1202 manager       - no -
+31 1000 mike    seat0 6411 user          - no -
+35 1000 mike    -     9158 user          - no -
+36  109 lightdm -     9254 manager-early - no -
+c4  109 lightdm seat0 9248 greeter       - no -
+гру 16 02:27:33 target2 lightdm[9248]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=109) by (uid=0)
+гру 16 02:27:33 target2 systemd-logind[875]: New session 'c4' of user 'lightdm' with class 'greeter' and type 'x11'.
+гру 16 02:27:33 target2 lightdm[9248]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=109) by (uid=0)
+гру 16 02:27:33 target2 dbus-daemon[9288]: [session uid=109 pid=9288 pidfd=5] Activating via systemd: service name='org.a11y.Bus' unit='at-spi-dbus-bus.service' requested by ':1.2' (uid=109 pid=9284 comm="/usr/sbin/lightdm-gtk-greeter" label="unconfined")

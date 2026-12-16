@@ -1,0 +1,46 @@
+== menu-not-opening 2026-12-16T01:12:57Z boot 2026-12-16 03:05:07
+indicator-session.service              loaded active running Indicator Session Service
+unity-panel-service-lockscreen.service loaded active running Backing Service for the Unity Panel in Lockscreen mode
+unity-panel-service.service            loaded active running Backing Service for the Unity Panel
+unity-panel-service-lockscreen: pid 11293 NRestarts 0 since Wed 2026-12-16 03:12:20 EET
+unity-panel-service: pid 2633 NRestarts 0 since Wed 2026-12-16 03:06:22 EET
+indicator-session: pid 4864 NRestarts 1 since Wed 2026-12-16 03:07:45 EET
+-- user journal since 03:12:00:
+[  422.118374] target2 compiz[2627]: pam_unix(unity:auth): conversation failed
+[  422.118806] target2 compiz[2627]: pam_unix(unity:auth): auth could not identify password for [mike]
+[  422.451836] target2 unity-panel-service[2633]: menus_destroyed: assertion 'IS_WINDOW_MENU(wm)' failed
+[  422.461555] target2 compiz[2627]: WARN  2026-12-16 03:12:09 unity.glib.dbus.proxy GLibDBusProxy.cpp:487 Calling method "EmitEvent" on object path: "/com/ubuntu/Upstart" failed: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.Unity.Test.Upstart was not provided by any .service files
+[  422.453594] target2 systemd[1198]: Stopped target unity-screen-locked.target - A target that, when running, represents the screen being locked.
+[  422.454758] target2 systemd[1198]: Stopping unity-panel-service-lockscreen.service - Backing Service for the Unity Panel in Lockscreen mode...
+[  423.948167] target2 systemd[1198]: Stopped unity-panel-service-lockscreen.service - Backing Service for the Unity Panel in Lockscreen mode.
+[  423.948208] target2 systemd[1198]: unity-panel-service-lockscreen.service: Consumed 1.666s CPU time over 14.580s wall clock time, 14.2M memory peak.
+[  433.429815] target2 unity-panel-service[2633]: menus_destroyed: assertion 'IS_WINDOW_MENU(wm)' failed
+[  433.455452] target2 compiz[2627]: WARN  2026-12-16 03:12:20 unity.glib.dbus.proxy GLibDBusProxy.cpp:487 Calling method "EmitEvent" on object path: "/com/ubuntu/Upstart" failed: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.Unity.Test.Upstart was not provided by any .service files
+[  433.461364] target2 systemd[1198]: Starting unity-panel-service-lockscreen.service - Backing Service for the Unity Panel in Lockscreen mode...
+[  433.470447] target2 systemd[1198]: Started unity-lock-guard@4.service - Unity lock guard for session 4.
+[  433.493571] target2 systemd-prestart-check[11290]: grep: /usr/share/gnome-session/sessions/ubuntu.session: Нет такого файла или каталога
+[  433.494219] target2 systemd[1198]: Started unity-panel-service-lockscreen.service - Backing Service for the Unity Panel in Lockscreen mode.
+[  433.494340] target2 systemd[1198]: Reached target unity-screen-locked.target - A target that, when running, represents the screen being locked.
+[  433.516484] target2 unity-lock-guar[11286]: started for /org/freedesktop/login1/session/_34
+[  453.605995] target2 sudo[11480]: pam_unix(sudo:session): session opened for user root(uid=0) by mike(uid=1000)
+[  453.606708] target2 sudo[11480]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/journalctl -b --since 2026-12-16T01:12:27Z --no-pager
+[  453.610425] target2 sudo[11480]: pam_unix(sudo:session): session closed for user root
+[  453.634089] target2 sshd-session[11214]: Received disconnect from 192.168.56.10 port 34072:11: disconnected by user
+[  453.634686] target2 sshd-session[11214]: Disconnected from user mike 192.168.56.10 port 34072
+[  458.128987] target2 sshd-session[11519]: Received disconnect from 192.168.56.10 port 50810:11: disconnected by user
+[  458.129147] target2 sshd-session[11519]: Disconnected from user mike 192.168.56.10 port 50810
+[  462.978117] target2 sshd-session[11556]: Received disconnect from 192.168.56.10 port 50814:11: disconnected by user
+[  462.978488] target2 sshd-session[11556]: Disconnected from user mike 192.168.56.10 port 50814
+-- desktop_lockscreen menu:
+  -- profile desktop_lockscreen
+         'action': <'indicator._header'>      'action': <'indicator.switch-to-greeter'>      'label': <'Смена пользователя...'>      'action': <'indicator.switch-to-user'>      'label': <'Test Two'>      
+    'action': <'indicator.suspend'>      'label': <'Ждущий режим'>
+  -- profile greeter
+-- system journal 03:12:25-03:12:40 (lightdm, indicator, greeter)
+гру 16 03:12:29 target2 dbus-daemon[851]: [system] Failed to activate service 'org.bluez': timed out (service_start_timeout=25000ms)
+-- lightdm log tail
+[+384.96s] DEBUG: Releasing VT 9
+[+384.96s] DEBUG: XServer 2: Removing X server authority /var/run/lightdm/root/:2
+[+384.96s] DEBUG: Seat seat0: Display server stopped
+[+385.07s] DEBUG: Seat seat0 changes active session to 4
+[+385.07s] DEBUG: Session 4 is already active

@@ -1,0 +1,31 @@
+lock session 47 (unity-greeter), script sha256 e1d977e859a77d50
+== greeter instance 2026-12-16T00:34:49Z boot 2026-12-16 02:16:53; greeter-session unity-greeter
+/usr/lib/lightdm/lightdm-greeter-session
+   2 1000 mike    -     1202  manager       - no -
+  47 1000 mike    seat0 10256 user          - no -
+  54 1000 mike    -     13390 user          - no -
+  55  109 lightdm -     13468 manager-early - no -
+  c7  109 lightdm seat0 13460 greeter       - no -
+    13495 /bin/sh /usr/lib/lightdm/lightdm-greeter-session /usr/sbin/unity-greeter
+    13496 /usr/sbin/unity-greeter
+    13548 /usr/lib/x86_64-linux-gnu/indicator-power/indicator-power-service
+    13549 /usr/lib/x86_64-linux-gnu/indicator-datetime/indicator-datetime-service
+    13550 /usr/libexec/indicator-keyboard/indicator-keyboard-service --use-gtk
+    13553 /usr/lib/x86_64-linux-gnu/indicator-session/indicator-session-service
+    13559 /usr/lib/x86_64-linux-gnu/indicator-sound/indicator-sound-service
+  indicator-session-service pid 13553 cgroup 0::/user.slice/user-109.slice/user@109.service/app.slice/indicator-session.service
+    env: 
+    session/auto Id: s "c7"
+    session/auto Class: s "greeter"
+    session/auto Seat: (so) "seat0" "/org/freedesktop/login1/seat/seat0"
+    session/auto User: (uo) 109 "/org/freedesktop/login1/user/_109"
+    user/self Display: (so) "c7" "/org/freedesktop/login1/session/c7"
+  greeter instance menus and actions:
+    greeter profile: 
+    'switch-to-greeter': (true, signature '', @av [])
+    'switch-to-screensaver': (true, '', [])
+    'switch-to-guest': (true, '', [<{'is-active': <false>, 'is-logged-in': <false>}>])
+    'switch-to-user': (true, 's', [<{'active-user': <''>, 'logged-in-users': <@as []>}>])
+  root read of pid 13553 environ: 29
+  root read of pid 13553 environ: XDG_RUNTIME_DIR=/run/user/109
+  root read of pid 13553 environ: XDG_DATA_DIRS=/usr/local/share/:/usr/share/:/var/lib/snapd/desktop

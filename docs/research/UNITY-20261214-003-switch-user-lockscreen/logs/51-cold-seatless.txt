@@ -1,0 +1,12 @@
+== seatless 2026-12-16T01:07:25Z; ssh session 6, seat ''
+  hand-run service pid 4118 (session 6), XDG_SEAT* 0
+  system bus connection :1.124, match rules on seats:
+    none
+  output lines: 30; warnings/criticals: 0
+    (process:4118): dconf-DEBUG: 03:07:25.932: watch_fast: "/apps/indicator-session/" (establishing: 0, active: 0)
+    (process:4118): dconf-DEBUG: 03:07:25.933: watch_fast: "/apps/indicator-session/" (establishing: 1, active: 0)
+    (process:4118): dconf-DEBUG: 03:07:25.935: watch_established: "/apps/indicator-session/" (establishing: 2)
+    ** (process:4118): DEBUG: 03:07:25.937: bus acquired: com.canonical.indicator.session
+    ** (process:4118): DEBUG: 03:07:25.939: ./src/actions.c:366 notify_func emitting 'can-show-end-session-dialog' prop notify
+    dbus-daemon[4117]: [session uid=1000 pid=4117 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.0' (uid=1000 pid=4118 comm="/usr/lib/x86_64-linux-gnu/indicator-session/indica" label="unconfined")
+    dbus-daemon[4117]: [session uid=1000 pid=4117 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'

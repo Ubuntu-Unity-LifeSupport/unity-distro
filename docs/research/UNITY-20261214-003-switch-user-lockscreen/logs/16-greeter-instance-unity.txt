@@ -1,0 +1,37 @@
+tty7
+103:greeter-session=unity-greeter
+lock session 47 (unity-greeter)
+== greeter instance 2026-12-16T00:31:51Z boot 2026-12-16 02:16:53; greeter-session unity-greeter
+/usr/lib/lightdm/lightdm-greeter-session
+   2 1000 mike    -     1202  manager       - no -
+  47 1000 mike    seat0 10256 user          - no -
+  48 1000 mike    -     12566 user          - no -
+  49  109 lightdm -     12796 manager-early - no -
+  c6  109 lightdm seat0 12787 greeter       - no -
+    12822 /bin/sh /usr/lib/lightdm/lightdm-greeter-session /usr/sbin/unity-greeter
+    12823 /usr/sbin/unity-greeter
+    12873 /usr/lib/x86_64-linux-gnu/indicator-power/indicator-power-service
+    12874 /usr/lib/x86_64-linux-gnu/indicator-datetime/indicator-datetime-service
+    12883 /usr/libexec/indicator-keyboard/indicator-keyboard-service --use-gtk
+    12889 /usr/lib/x86_64-linux-gnu/indicator-session/indicator-session-service
+    12891 /usr/lib/x86_64-linux-gnu/indicator-sound/indicator-sound-service
+  indicator-session-service pid 12889 cgroup 0::/user.slice/user-109.slice/user@109.service/app.slice/indicator-session.service
+/home/mike/p1/greeter-instance.sh: line 12: /proc/12889/environ: Permission denied
+    env: 
+    session/auto Id: s "c6"
+    session/auto Class: s "greeter"
+    session/auto Seat: (so) "seat0" "/org/freedesktop/login1/seat/seat0"
+    session/auto User: (uo) 109 "/org/freedesktop/login1/user/_109"
+    user/self Display: (so) "c6" "/org/freedesktop/login1/session/c6"
+    env: 
+    session/auto Id: s "c6"
+    session/auto Class: s "greeter"
+    session/auto Seat: (so) "seat0" "/org/freedesktop/login1/seat/seat0"
+    session/auto User: (uo) 109 "/org/freedesktop/login1/user/_109"
+    user/self Display: (so) "c6" "/org/freedesktop/login1/session/c6"
+  greeter instance menus and actions:
+    greeter profile: 
+    'switch-to-greeter': (true, signature '', @av [])
+    'switch-to-screensaver': (true, '', [])
+    'switch-to-guest': (true, '', [<{'is-active': <false>, 'is-logged-in': <false>}>])
+    'switch-to-user': (true, 's', [<{'active-user': <''>, 'logged-in-users': <@as []>}>])

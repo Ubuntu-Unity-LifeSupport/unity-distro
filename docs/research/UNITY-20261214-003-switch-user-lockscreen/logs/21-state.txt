@@ -1,0 +1,14 @@
+== state 2026-12-16T00:43:00Z boot 2026-12-16 02:16:53; seat0 session of mike: 61; indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+  service pid 15414, started Wed Dec 16 02:41:53 2026, binary: /usr/lib/x86_64-linux-gnu/indicator-session/indicator-session-service  
+  XDG_SEAT* in its environment: 0
+  'switch-to-greeter': (true, signature '', @av [])
+  'switch-to-guest': (true, '', [<{'is-active': <false>, 'is-logged-in': <false>}>])
+  'switch-to-user': (true, 's', [<{'active-user': <'mike'>, 'logged-in-users': <['mike']>}>])
+  system bus connection :1.322 of pid 15414, match rules on seats and sessions:
+    type='signal',interface='org.freedesktop.DisplayManager.Seat',path='/org/freedesktop/DisplayManager/Seat0',sender='org.freedesktop.DisplayManager'
+    type='signal',interface='org.freedesktop.login1.Seat',path='/org/freedesktop/login1/seat/seat0',sender='org.freedesktop.login1'
+    type='signal',interface='org.freedesktop.DBus',member='NameOwnerChanged',path='/org/freedesktop/DBus',sender='org.freedesktop.DBus',arg0='org.freedesktop.DisplayManager'
+    type='signal',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',path='/org/freedesktop/login1/seat/seat0',sender='org.freedesktop.login1',arg0='org.freedesktop.login1.Seat'
+    type='signal',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',path='/org/freedesktop/DisplayManager/Seat0',sender='org.freedesktop.DisplayManager',arg0='org.freedesktop.DisplayManager.Seat'
+  journal of the service since it started:
+    unit: [ 1500.169172] target2 systemd[1202]: Started indicator-session.service - Indicator Session Service.

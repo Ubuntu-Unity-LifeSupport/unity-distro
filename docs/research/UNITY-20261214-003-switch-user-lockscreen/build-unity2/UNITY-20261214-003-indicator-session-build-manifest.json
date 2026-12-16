@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261214-003",
+  "package": "indicator-session",
+  "candidate_version": "17.3.20+21.10.20210613.1-0ubuntu5+unity2",
+  "target_series": "resolute",
+  "source_repo": "/home/claude/work/b/unity-distro-1214-003/packages/indicator-session",
+  "source_commit": "b445fca2e6bb028ed6ec01941c2085886532aecc",
+  "source_tree_hash": "f5361d5f5050ec83162493ac40ef3a198cb09a5e",
+  "build_command": [
+    "sbuild",
+    "-d",
+    "resolute",
+    "--no-clean-source",
+    "--verbose",
+    "--dpkg-source-opt=-i",
+    "--dpkg-source-opt=-I",
+    "--chroot-mode=unshare",
+    "--chroot=/home/claude/.cache/sbuild/chroots/resolute-amd64-20261210T000000Z.tar.zst"
+  ],
+  "build_started": "2026-12-16T00:51:06.684410+00:00",
+  "build_finished": "2026-12-16T00:54:46.732113+00:00",
+  "result": "PASS",
+  "log": {
+    "file": "UNITY-20261214-003-indicator-session-17.3.20+21.10.20210613.1-0ubuntu5+unity2-sbuild.log",
+    "sha256": "6a8040b70f34c753f904819e789c37f1940e927c2f6fcbc022a64b498c0172f2"
+  },
+  "artifacts": [
+    {
+      "file": "indicator-session_17.3.20+21.10.20210613.1-0ubuntu5+unity2.dsc",
+      "sha256": "4b5b35a76903e97ea37af913e03ab366a808afd763664ffb8bb13f1118c58deb",
+      "size": 1266,
+      "kind": "source",
+      "package": "indicator-session",
+      "version": "17.3.20+21.10.20210613.1-0ubuntu5+unity2"
+    },
+    {
+      "file": "indicator-session_17.3.20+21.10.20210613.1-0ubuntu5+unity2_amd64.changes",
+      "sha256": "56b4b37e015bd1500d7a59e1973ac0da19bbeabe56784d5d2628ef943707fbdd",
+      "size": 2327,
+      "kind": "changes"
+    },
+    {
+      "file": "indicator-session_17.3.20+21.10.20210613.1-0ubuntu5+unity2.tar.gz",
+      "sha256": "bbc41d43364b410ae16d1474a03b1c4e8fa4279de276f8bcf1767ff17603b960",
+      "size": 224109,
+      "kind": "source_file",
+      "package": "indicator-session",
+      "version": "17.3.20+21.10.20210613.1-0ubuntu5+unity2"
+    },
+    {
+      "file": "indicator-session-dbgsym_17.3.20+21.10.20210613.1-0ubuntu5+unity2_amd64.ddeb",
+      "sha256": "6be4c300dd59563607eea8855c7fa4f35abd2599857ec8d3d20091b180cba741",
+      "size": 296514,
+      "kind": "binary",
+      "package": "indicator-session-dbgsym",
+      "version": "17.3.20+21.10.20210613.1-0ubuntu5+unity2",
+      "architecture": "amd64"
+    },
+    {
+      "file": "indicator-session_17.3.20+21.10.20210613.1-0ubuntu5+unity2_amd64.buildinfo",
+      "sha256": "3c57fb543fa1c937a206bb46c94e7dd3357e382eba8dffa3562a29c3385212f5",
+      "size": 12655,
+      "kind": "buildinfo"
+    },
+    {
+      "file": "indicator-session_17.3.20+21.10.20210613.1-0ubuntu5+unity2_amd64.deb",
+      "sha256": "9271f537ae52fcabc57c3e277fd966d5900374c48d8aca7378603642e10d4321",
+      "size": 149938,
+      "kind": "binary",
+      "package": "indicator-session",
+      "version": "17.3.20+21.10.20210613.1-0ubuntu5+unity2",
+      "architecture": "amd64"
+    }
+  ],
+  "chroot": {
+    "tarball": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20261210T000000Z.tar.zst",
+    "sha256": "32e9939d42b8517f580c351c7ecaf08b6e7e0dbf1eb09b74a78ea695b11a9e33",
+    "size": 143373936,
+    "sidecar": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20261210T000000Z.json",
+    "sidecar_sha256": "f0b087d57757b8ab7e4eb7238e4348f30ead15f8c836587151a7c9602d724873",
+    "snapshot": "20261210T000000Z",
+    "sources": [
+      "deb https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute-updates main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute-security main universe restricted"
+    ],
+    "inrelease": {
+      "resolute": {
+        "date": "Thu, 23 Apr 2026 17:07:15 UTC",
+        "sha256": "45f95ce276cdba3e41870516a130e03c58b8b7a79e9546b0efe9e526d255740c"
+      },
+      "resolute-updates": {
+        "date": "Wed, 09 Dec 2026 20:48:59 UTC",
+        "sha256": "2c14f93cecd4b867ced5c09f599664db51ad6fc70d06697453e895d88a42862e"
+      },
+      "resolute-security": {
+        "date": "Wed, 09 Dec 2026 22:03:28 UTC",
+        "sha256": "afa677d186c141c12898057810799ddd6fbe6017227c4d30a656762affc92fd4"
+      }
+    },
+    "allow_old_chroot": false,
+    "older_than_max_age": false,
+    "log_inrelease": [
+      "Get:1 https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute InRelease [136 kB]",
+      "Get:2 https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute-updates InRelease [137 kB]",
+      "Get:3 https://snapshot.ubuntu.com/ubuntu/20261210T000000Z resolute-security InRelease [137 kB]"
+    ],
+    "sbuild_config": {
+      "file": "/home/claude/work/b/unity-distro-1214-003/build/sbuild-config.pl",
+      "sha256": "9f65e2d27494d46cd3dc99a5eef7ded8d7efddcfd3af328718bb260b6befbe43"
+    }
+  }
+}

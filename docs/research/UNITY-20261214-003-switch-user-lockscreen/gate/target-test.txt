@@ -1,0 +1,33 @@
+UNITY-20261214-003: target test of indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2 (source b445fca),
+target2, 2026-12-16.
+Details: README.md sections 3 and 3.1; logs/30-40 (first boot) and logs/50-64 (cold boot); fix/ scripts.
+
+**Target.**
+- target-desktop-2 from Clean-2, with the restore confirmed in the guest (no ~/.dirty) and NTP synchronized.
+- The live stack from the archive (setup.sh): unity +unity21, unity-session +unity7, light-locker, lightdm,
+  unity-greeter.
+- Then the gated deb with dpkg -i (logs/30: dpkg -V rc 0):
+  9271f537ae52fcabc57c3e277fd966d5900374c48d8aca7378603642e10d4321  indicator-session_17.3.20+21.10.20210613.1-0ubuntu5+unity2_amd64.deb
+- Test-only state: a second user t003u2 "Test Two"; for test 7, greeter-session=unity-greeter. Both are removed by the
+  Clean-2 restore.
+
+**Counted results**, cold boot 03:05:07 (repeated after an accidental 2-minute suspend in the first boot; no watchdog
+action, logs/27):
+- **Unity's lock screen, Switch Account:**
+  - 5/5, greeter on a new VT in 0.12-0.13 s, 0 indicator-session warnings (logs/57);
+  - 20/20 more through the menu (logs/63).
+- **Lock screen, Test Two:** greeter with Test Two selected (logs/58).
+- **Normal panel, Test Two:** the session locks and the greeter shows Test Two (logs/55).
+- **Normal panel, Lock/Switch:** unchanged (logs/54).
+- **User list:** both users' instances `logged-in-users ['t003u2','mike']`; Test Two → Mike switch works (logs/56).
+- **Seat proxies:** login1 seat0 and LightDM Seat0 subscriptions with no XDG_SEAT* in the environment (logs/50).
+- **unity-greeter's own instance:** unchanged, with 0 XDG_SEAT*, `[]`, no seat subscriptions (logs/64).
+- **Variables set:** used as before (logs/52).
+- **Seatless (ssh):** no seat subscriptions, no warnings (logs/51).
+- **SIGSEGV:** restarted and found again (logs/53).
+- **Guest:** not enabled on this stack (HasGuestAccount false, logs/13); stated as reasoning.
+
+**Observation, not attributed to the change** (logs/59, 65; UNITY-20261216-001): the lock screen panel's session menu
+once did not open, 1 in about 80. The last possible user-section rebuild was before the panel started.
+
+Result: PASS.
