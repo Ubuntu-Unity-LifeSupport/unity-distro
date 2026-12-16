@@ -23,7 +23,9 @@ The session menu item "Switch Account…" ("Смена пользователя.
 **Path 1: light-locker (the usual one on this stack).** light-locker owns org.gnome.ScreenSaver and
 org.freedesktop.ScreenSaver (logs/03-menus.txt).
 - `loginctl lock-session` shows light-locker's "session locked" screen (shots/a1-light-locker-lock.png).
-- Then LightDM's greeter, unity-greeter in lock mode, on VT 8 (shots/a2-greeter-vt8.png).
+- Then LightDM's greeter on VT 8 (shots/a2-greeter-vt8.png). On target2 that greeter is lightdm-gtk-greeter:
+  `/etc/lightdm/lightdm.conf` sets `greeter-session=lightdm-greeter`, which points to lightdm-gtk-greeter
+  (logs/14-greeter-config.txt; corrected after DC round 1, which caught it).
 - Its power menu offers suspend, hibernate, restart and shut down, and no "Switch Account" (shots/a3-greeter-power-menu.png).
 - Switching user there means picking another user in the greeter's own user list.
 - This menu belongs to the greeter, run by the lightdm user, not to mike's indicator-session-service.

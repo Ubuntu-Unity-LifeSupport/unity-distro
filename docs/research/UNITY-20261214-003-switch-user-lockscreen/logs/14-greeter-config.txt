@@ -1,0 +1,7 @@
+/etc/lightdm/lightdm.conf: [Seat:*] [LightDM] [Seat:*] greeter-session=lightdm-greeter [XDMCPServer] [VNCServer] 
+/etc/lightdm/lightdm.conf.d/02_ubuntu.conf: [LightDM] [Seat:*] 
+/usr/share/lightdm/lightdm.conf.d/50-unity-greeter.conf: [Seat:*] greeter-session=unity-greeter 
+/usr/share/lightdm/lightdm.conf.d/60-lightdm-gtk-greeter.conf: [Seat:*] greeter-session=lightdm-gtk-greeter 
+G  greeter-session=lightdm-greeter
+B  user-session=unity
+E  greeter-wrapper=/usr/lib/lightdm/lightdm-greeter-session
