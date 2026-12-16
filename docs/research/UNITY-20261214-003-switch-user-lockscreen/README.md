@@ -37,6 +37,21 @@ ended with SIGTERM, which made compiz the owner of org.gnome.ScreenSaver (logs/0
 - `switch-to-greeter` is reported enabled. `can_switch` is `seat_allows_activation`, initialised TRUE and only updated
   from the login1 seat proxy, which is missing too (section 2).
 
+**The normal panel (C's scope question).** The unlocked panel's session menu is served by the same process (`desktop`
+profile). With one user on the machine it offers only "Lock", so the test needed a second user: t003u2 "Test Two" was
+created on target2. Then, in a fresh session after `systemctl restart lightdm` with light-locker running
+(logs/10-menus-two-users.txt, shots/d1-normal-panel-menu-two-users.png):
+- the menu shows "Блокировка/смена пользователя..." (`switch-to-screensaver`), then "Mike" and "Test Two"
+  (`switch-to-user`). Mike carries no logged-in marker: `logged-in-users []`, `active-user ''`;
+- **a click on "Test Two" does nothing**: VT 7 stays, and the journal has
+  `my_switch_to_username: assertion 'p->dm_seat != NULL' failed` (logs/11-normal-panel-switch-to-user.txt,
+  shots/d2-after-test-two-click.png);
+- **"Lock/Switch Account" works.** It locks through light-locker, and LightDM's greeter on VT 8 lets the user pick
+  Test Two (logs/12-normal-panel-lock-switch.txt, shots/d3-lock-switch-greeter.png).
+
+So the defect covers every direct switch from either menu (to the greeter, to a user, to the guest) and the user list's
+session state. Only the lock path through light-locker works.
+
 ## 2. Root cause
 
 - indicator-session-service is a systemd user unit (`PartOf=graphical-session.target`), so its environment is the user
