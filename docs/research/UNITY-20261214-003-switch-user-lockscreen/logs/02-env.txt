@@ -1,0 +1,27 @@
+== env 2026-12-16T00:19:10Z boot 2026-12-16 02:16:53; indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity1
+pgrep: pattern that searches for process name longer than 15 characters will result in zero matches
+Try `pgrep -f' option to match against the complete command line.
+pgrep: pattern that searches for process name longer than 15 characters will result in zero matches
+Try `pgrep -f' option to match against the complete command line.
+  unity-session [/bin/sh /usr/bin/unity-session] pid 1482 (unity-session): XDG_SEAT=seat0 XDG_SESSION_TYPE=x11 XDG_SEAT_PATH=/org/freedesktop/DisplayManager/Seat0 XDG_SESSION_ID=6 XDG_SESSION_PATH=/org/freedesktop/DisplayManager/Session0 XDG_CURRENT_DESKTOP=Unity:Unity7:ubuntu 
+  compiz [/usr/bin/compiz] pid 2675 (compiz): XDG_CURRENT_DESKTOP=Unity:Unity7:ubuntu XDG_SESSION_TYPE=x11 
+  light-locker [/usr/bin/light-locker] pid 2714 (light-locker): XDG_SESSION_TYPE=x11 XDG_CURRENT_DESKTOP=Unity:Unity7:ubuntu 
+pgrep: pattern that searches for process name longer than 15 characters will result in zero matches
+Try `pgrep -f' option to match against the complete command line.
+pgrep: pattern that searches for process name longer than 15 characters will result in zero matches
+Try `pgrep -f' option to match against the complete command line.
+  user manager: 
+  loginctl: 2 1000 mike - 1202 manager - no -;5 1000 mike - 1413 user - no -;6 1000 mike seat0 1458 user - no -;
+  unit: indicator-session.service   loaded active running Indicator Session Service
+  unit: unity-panel-service.service loaded active running Backing Service for the Unity Panel
+  | # /usr/lib/systemd/user/indicator-session.service
+  | [Unit]
+  | Description=Indicator Session Service
+  | PartOf=graphical-session.target
+  | After=indicators-pre.target
+  | [Service]
+  | ExecStart=/usr/lib/x86_64-linux-gnu/indicator-session/indicator-session-service
+  | Restart=on-failure
+  | # /run/user/1000/systemd/user/indicator-session.service.d/graphical-session-pre.conf
+  | [Unit]
+  | After=graphical-session-pre.target

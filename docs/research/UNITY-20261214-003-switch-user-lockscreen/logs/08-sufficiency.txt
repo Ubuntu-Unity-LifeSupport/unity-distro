@@ -1,0 +1,26 @@
+== sufficiency 2026-12-16T00:23:14Z boot 2026-12-16 02:16:53
+  service pid 5554: XDG_SEAT=seat0 XDG_SEAT_PATH=/org/freedesktop/DisplayManager/Seat0 XDG_SESSION_ID=6 
+  'switch-to-greeter': (true, signature '', @av [])
+  'switch-to-user': (true, 's', [<{'active-user': <'mike'>, 'logged-in-users': <['mike']>}>])
+  locked: yes, VT tty7
+  click Switch Account at 2026-12-16T00:23:25Z
+  VT tty8
+   2 1000 mike    -     1202 manager       - no -
+  24 1000 mike    -     5506 user          - no -
+  25  109 lightdm -     5762 manager-early - no -
+   6 1000 mike    seat0 1458 user          - no -
+  c3  109 lightdm seat0 5754 greeter       - no -
+  Dec 16 02:23:25 target2 lightdm[5754]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=109) by (uid=0)
+  Dec 16 02:23:25 target2 systemd-logind[875]: New session 'c3' of user 'lightdm' with class 'greeter' and type 'x11'.
+  Dec 16 02:23:25 target2 (systemd)[5762]: pam_unix(systemd-user:session): session opened for user lightdm(uid=109) by lightdm(uid=0)
+  Dec 16 02:23:25 target2 systemd-logind[875]: New session '25' of user 'lightdm' with class 'manager-early' and type 'unspecified'.
+  Dec 16 02:23:25 target2 systemd[1]: Started session-c3.scope - Session c3 of User lightdm.
+  Dec 16 02:23:25 target2 lightdm[5754]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=109) by (uid=0)
+  Dec 16 02:23:26 target2 dbus-daemon[5794]: [session uid=109 pid=5794 pidfd=5] Activating via systemd: service name='org.a11y.Bus' unit='at-spi-dbus-bus.service' requested by ':1.2' (uid=109 pid=5790 comm="/usr/sbin/lightdm-gtk-greeter" label="unconfined")
+  Dec 16 02:23:26 target2 dbus-daemon[5794]: [session uid=109 pid=5794 pidfd=5] Activating via systemd: service name='org.gtk.vfs.Daemon' unit='gvfs-daemon.service' requested by ':1.4' (uid=109 pid=5790 comm="/usr/sbin/lightdm-gtk-greeter" label="unconfined")
+tty7
+LockedHint=no
+/home/mike/p1/sufficiency.sh: line 12: /proc/6022/environ: Permission denied
+cleaned; env of the service: 0
+graphical-session-pre.conf
+pid 6022 env: .
