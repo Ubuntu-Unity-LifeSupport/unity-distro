@@ -4,119 +4,165 @@ Scope (C, 2026-12-18): fix only (b), the Return lost during a slow first search.
 is recorded as a session-startup limit (README section 2, and b4's 10 s window as a separate startup observation). No
 code before Design Challenger APPROVE.
 
+Revision 2 addresses dc-round1.md (REVISE). Each change carries its DC point number as "DC n".
+
 ## Invariant
 
-A Return in the dash search bar launches the first result of the search for the text the user typed in the scope
-that was active. It launches nothing else. If those results do not exist yet, the Return is kept until they arrive,
-but only while the user is still waiting:
-- no further input;
-- the dash is still open;
-- the same scope and text;
-- inside a deadline.
+A Return in the dash search bar activates what `ScopeView::ActivateFirst()` finds for the text typed in the active
+scope.
 
-If any of these fails, the Return is dropped, as it is today. A Return made while results are already present behaves
-exactly as upstream: at once, or after upstream's 300 ms wait.
+- **When results are already in the model at the Return, nothing changes.** The Return activates the first displayed
+  result at once, or through upstream's 300 ms wait. That includes partial results from a scope that has replied
+  while others have not, and stale results from an earlier text. This is upstream semantics; LP #1154364 is not
+  touched by this change (DC 12).
+- **When the model is empty** (the new case), the Return is kept until the search for exactly that text in exactly
+  that scope finishes, and then activates its first result. It is kept only while the user is still waiting:
+  - no further input;
+  - the dash still open;
+  - the same scope and text;
+  - inside a 5 s deadline.
+- If any of these fails, nothing is launched, now or later.
+- Activating the first displayed result, even when it is not the expected application, is upstream semantics
+  (DC 12).
 
 ## Change (dash/DashView.cpp, .h; dash/ScopeView.cpp, .h)
 
-1. **`ScopeView::ActivateFirst()` returns `bool`**: true if it activated a result, false if there was none.
-   - Today it returns void and does nothing on empty results.
-   - Its only caller is DashView: `git grep ActivateFirst` finds ScopeView and DashView. `LockScreenPanel::ActivateFirst`
-     and `PanelView::ActivateFirstSensitive` are unrelated functions.
-   - It stays virtual, with the same name and arguments.
+1. **`ScopeView::ActivateFirst()` returns `bool`**: true if it activated a result, false if not.
+   - It returns false for an empty model, empty category views, or a result with no URI. So it is a stronger test
+     than `results()->count()` (DC 3).
+   - ScopeView lives in `dash-lib`, a static library that is not installed. `libunity-core-6.0-dev` ships only
+     UnityCore headers, and no test overrides `ActivateFirst`. No API or ABI is at stake (DC 3).
 
-2. **DashView remembers the search in flight.** `OnLiveSearchReached` records
-   `pending_search_ = {scope id, search string}` when `PerformSearch` returns true. `OnScopeSearchFinished` clears it
-   for the matching scope and string.
+2. **`pending_search_ = {scope id, text}`.**
+   - `OnLiveSearchReached` overwrites it on every `PerformSearch` that returns true.
+   - `OnScopeSearchFinished` clears it for the matching scope and text.
+   - A cancelled search never calls back (`ScopeProxy.cpp:148`). Neither does ScopeView's reconnect search
+     (`ScopeView.cpp:187`, callback nullptr). In both cases a pending activation is dropped by the deadline. That is
+     intended (DC 11).
 
-3. **A pending activation binds to that search** (C's point 2). `activate_on_finish_` becomes a struct
-   `PendingActivation { std::string scope_id; std::string search; }`, empty when nothing is pending. It is set:
-   - in `OnEntryActivated`, when the 300 ms window or the debounce is running (as today);
-   - in `OnEntryActivated` or in the 300 ms timer, when `ActivateFirst()` returns false and `pending_search_` equals
-     (active scope, current text). This is the new case.
+3. **The pending activation** replaces `bool activate_on_finish_` with `PendingActivation { scope_id; text; }` and one
+   deadline timer.
+   - It is set only from `OnEntryActivated`, in two cases:
+     - the existing one: the 300 ms window or the debounce is running;
+     - the new one: `ActivateFirst()` returned false and `pending_search_` equals (active scope, current text).
+   - Setting it, which is also re-setting it on a second Return, replaces any earlier pending activation and
+     restarts the 5 s deadline (DC 10).
+   - The existing flag moves into the bound struct, so the close and scope-switch cancels also cover the existing path
+     (DC 13).
 
-   It is set only from a Return, never from anything else.
+4. **Activation paths.** Every path clears the pending struct and its deadline before calling `ActivateFirst()`
+   (DC 8).
+   - **300 ms timer.** If a pending activation exists and equals (active scope, current text): clear it, then call
+     `ActivateFirst()`. If that returns false and `pending_search_` still equals the binding, re-set it with the
+     remaining deadline; the deadline is not restarted. If the binding no longer matches, drop it. Today the timer
+     would activate in a scope switched to within the 300 ms (DC 10).
+   - **`OnScopeSearchFinished(scope_id, text, err)`.** The existing `search_string == search_bar_->search_string`
+     check stays (DC 9).
+     - If the pending activation equals (scope_id, text) and the scope is the active one:
+       - with `!err`: clear it, then call `ActivateFirst()`. If that returns false (zero results), nothing; never
+         re-arm.
+       - with `err`: drop it (DC 9).
+     - A finish that does not match leaves the pending activation untouched.
 
-4. **Activation only from that search.** `OnScopeSearchFinished(scope_id, search_string, err)` activates only if the
-   pending activation equals (scope_id, search_string), the scope is still the active one, and `!err`. In every other
-   case the pending activation stays as it is: a finished search for other text, another scope, or an error. Only a
-   match activates.
+5. **Deadline.** `MAX_PENDING_ACTIVATION_TIMEOUT` = 5000 ms, counted from the Return. When it fires, it drops the
+   activation and never activates.
+   - Measured first searches took 0.54, 2.55 and 3.40 s. The largest gap after a Return was 2.25 s, in b2.
+   - The value is a static member that tests can override (DC 4, 14).
 
-   Today's `search_string == search_bar_->search_string` check stays.
+6. **Cancellation on further user input** (C's point 1; DC 6, 7). All cancels are idempotent: clear the struct and
+   reset the timer.
+   - **Keys.** In `FindKeyFocusArea`, only when the event type is `NUX_KEYDOWN`. Releases are ignored.
+     - `NUX_VK_ENTER` and `NUX_KP_ENTER` are exempt. A Return re-arms itself through `OnEntryActivated`. This way the
+       fix does not depend on the order in which nux calls `FindKeyFocusArea` and the entry's `activated`.
+     - Modifier-only keysyms are ignored: Shift, Ctrl, Alt, Super, ISO_Level3_Shift, Caps/Num/Scroll Lock. Alt-tap
+       and Super close the dash and cancel through `AboutToHide`.
+     - A held Return (auto-repeat) re-arms on each repeat. That is harmless: one pending activation, one launch.
+     - Keys taken by an IME pre-edit may never reach DashView. Committed text cancels through `OnSearchChanged`.
+       That is acceptable.
+   - **Mouse.** In `FindAreaUnderMouse`, only for `NUX_MOUSE_PRESSED`, `NUX_MOUSE_DOUBLECLICK` and
+     `NUX_MOUSE_WHEEL`. Never on motion, enter or leave.
+   - **Text change:** `OnSearchChanged`, as today.
+   - **Scope or lens switch:** `OnScopeBarActivated`. That covers Ctrl+Tab, Super+A and a scope-bar click.
+   - **Dash close:** `AboutToHide`. Today `activate_on_finish_` survives a close, and `AboutToShow` →
+     `ForceLiveSearch()` could then launch after a reopen. The new cancel fixes that too, and it is recorded as an
+     intended change (DC 13).
+   - No cancel in `OnResultActivated`. It is redundant with the key and mouse cancels, and the pending activation
+     reaches it on its own launch (DC 8).
 
-5. **Deadline.** When the new case arms, a `glib::Timeout` (`MAX_PENDING_ACTIVATION_TIMEOUT`) starts, counted from
-   the Return. When it fires, it drops the pending activation. It does not activate.
-   - The value is for the DC. The first searches measured took 0.54, 2.55 and 3.40 s (README section 1).
-   - C asks the DC to weigh about 5 s against the stale-launch risk of LP #1154364.
-   - My proposal: 5 s. It covers every measured case, with margin for a slower boot than b3. The cancellation rules
-     in point 6 mean a late launch can only happen while the user has done nothing else and the dash is still open.
-
-6. **Cancellation on any further user input** (C's point 1). A pending activation (point 3) and its deadline are
-   dropped:
-   - on any key press that reaches the dash. `DashView::FindKeyFocusArea` is called for each key press before the
-     search bar handles it, so the cancel runs before a new Return re-arms. A second Return therefore restarts the
-     wait for the current text instead of stacking;
-   - on a mouse button press in the dash: `FindAreaUnderMouse` with a press event type. Motion is ignored;
-   - on a text change: `OnSearchChanged`, as today;
-   - on a scope or lens switch: `OnScopeBarActivated`;
-   - on dash close: `AboutToHide`;
-   - on preview open: a result activated by the user through `OnResultActivated`.
-
-   The Verifier checks that the pending activation itself (point 4) does not cancel its own launch on its way through
-   `OnResultActivated`.
-
-7. **Feedback** (C's point 3).
-   - The search bar spinner already turns while a search is in flight, and stops at `SetSearchFinished`. It is visible
-     in shots/b1-pre.png. So the user sees that the dash is still working while a Return is pending.
-   - Changing the spinner or adding a "launching…" hint would be new UI with new translated strings. That is not
-     cheap, and not proposed.
+7. **Feedback.** The search bar spinner already turns while a search is in flight (shots/b1-pre.png). New UI or new
+   strings would not be cheap, and none are proposed (DC 5).
 
 8. **Unchanged.**
-   - With results present: `ActivateFirst()` returns true, and the behaviour is exactly today's, both the immediate
-     path and the 300 ms path.
-   - The 300 ms constant, the 40 ms debounce, and `SearchBar` are not touched.
-   - The HUD has its own `HudView`/`HudController` and does not use DashView or ScopeView activation. It is in the
-     regression list anyway (C's point 5).
+   - With results present at the Return, both today's paths are unchanged.
+   - The 300 ms constant, the 40 ms debounce, SearchBar, and the HUD (its own HudView/HudController) are untouched.
 
-## Tests
+## Tests (DC 14)
 
-Unit tests in `tests/test_dash_view.cpp`, if the dash view can be built with a mocked scope there. Otherwise in a
-new test with a mock ScopeView. Each mutation should fail its test:
+`tests/test_dashview.cpp` already has a harness (`MockDashView`, `MockApplicationStarter`, `MockGSettingsScopes`).
+`MockScopeProxy::Search` completes on its own on idle, and repeats, so the tests add a test-local scope proxy that:
+- holds the search callback until the test releases it;
+- has a settable result count.
+The deadline is overridden to a short value.
 
 | case | expectation |
 |---|---|
-| Return with no results, search in flight, then the search finishes | one activation of the first result |
-| the same, but the text changes before it finishes | no activation |
-| the same, but the deadline passes first | no activation, even when the search finishes later |
-| the same, but another key, a mouse press, a scope switch or a close comes first | no activation |
-| a finished search for other text or another scope | no activation from it; the pending activation stays for its own search |
-| results present at Return | activation at once, or via the 300 ms path, as today |
+| empty model, search in flight, Return, then the search finishes with results | exactly one activation |
+| the same, then the text changes before the finish | none |
+| the same, then the deadline passes, then the finish | none |
+| the same, then a key-down (non-Enter, non-modifier), a mouse press, a wheel, a scope switch or AboutToHide | none |
+| the same, but a key release or a modifier-only press | still one activation |
+| a finish for other text or another scope | none from it; the pending activation stays for its own search |
+| finish with err | none, and dropped |
+| finish with zero results | none, never re-armed |
+| results present at Return (immediate, and within the 300 ms) | as today |
 
-Mutations for the Verifier (C's point 4):
+Mutations for the Verifier, each of which must fail a test (C's point 4):
 - pending + finish → launch;
 - pending + text change → no launch;
 - pending + deadline → no launch;
 - results present → unchanged 300 ms behaviour.
 
-## Target checks (after the build; regression scope, C's point 5)
+How they run: `debian/rules` builds with `-DENABLE_UNIT_TESTS=OFF`, so the package build does not run them. The
+Verifier builds the source tree in a resolute sbuild chroot with `-DENABLE_UNIT_TESTS=ON` and runs the dash test
+binary under xvfb (`xvfb-run`), plus the gtest filter for DashView. If that is not feasible in the chroot, the four
+mutations are checked on target instead, each with its own build.
 
-On target2 from Clean-2 with the candidate build, on cold boots:
-- the first search after login with Return at 0.2 s launches. That is the b1/b2 case; also on a slow boot, if one
-  occurs;
-- the control with Return at 6 s still launches;
-- on a warm session:
-  - Return with results launches the first result at once;
-  - fast typing then Return launches the result for the full text, not a stale one;
-  - Escape and close with a pending Return launch nothing afterwards;
-  - a scope switch with a pending Return launches nothing;
-- the HUD (Alt): query and Return run the action as before;
-- the deadline: hold the Applications scope back so the first search outlasts the deadline, and check that nothing
-  launches after it. Method for the DC; for example, stop the scope daemon's start with a systemd user drop-in for the
-  first search only. Passive observation otherwise.
+## Target checks (regression scope; C's point 5, DC 15, 16)
+
+On target2 from Clean-2 with the candidate build, on cold boots.
+
+**First search after login:**
+- Return at 0.2 s launches. This is the b1/b2 replay. It also proves on target two things that no unit test can:
+  - that the scope's Search reply comes only after the results model has synced;
+  - the nux key-event order.
+  Also on a slow boot, if one occurs.
+- The control with Return at 6 s still launches.
+
+**Warm session:**
+- Return with results launches the first result at once.
+- Fast typing then Return launches the first result, as today.
+- Arrow keys to a result, then Return.
+- Return held down with results present: the same number of launches as today.
+- Return in the commands scope (Alt+F2).
+- With a Return pending:
+  - Escape;
+  - close;
+  - reopen;
+  - Ctrl+Tab;
+  - Super+A;
+  - a modifier-only press, which still launches.
+  Only the modifier-only press may launch.
+- A search that finishes with zero results (`xtermzz`), then Return: nothing launches, now or later.
+- An IME pre-edit committed with Return.
+- The HUD (Alt): query and Return run the action as before.
+
+**Deadline:** a first search that outlasts 5 s must launch nothing afterwards. Method: delay the Applications scope's
+start for one boot with a test-only systemd user drop-in (`ExecStartPre=sleep 8`). If the scope is D-Bus-activated
+without a systemd unit, use a test-only copy of its D-Bus service file in `~/.local/share/dbus-1/services` with
+`Exec=/bin/sh -c 'sleep 8; exec <original Exec>'`. Either way, Unity itself is not touched.
 
 ## Risks
 
-- A launch up to the deadline after the Return. It is bounded and cancelled by any input. Within the deadline it
-  launches the first result of exactly the typed text, which is what the user asked for.
-- The `ActivateFirst()` signature change: a subclass or mock overriding it must change too. In tree that is ScopeView
-  only, plus any test mocks; the build shows it.
+- A launch up to 5 s after the Return. It is bounded, cancelled by any key-down, button or wheel, and it activates
+  the first result of the exact text in the exact scope.
+- `ActivateFirst()` now returns bool. That is in-tree only, and the build shows any miss.
