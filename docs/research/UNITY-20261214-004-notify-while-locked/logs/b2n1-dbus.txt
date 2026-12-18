@@ -1,0 +1,284 @@
+18:10:38.800 signal time=1797617438.793394 sender=org.freedesktop.DBus -> destination=:1.89 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+18:10:38.809    string ":1.89"
+18:10:38.819 signal time=1797617438.794011 sender=org.freedesktop.DBus -> destination=:1.89 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+18:10:38.827    string ":1.89"
+18:10:39.823 method return time=1797617439.809646 sender=org.freedesktop.DBus -> destination=:1.90 serial=1 reply_serial=1
+18:10:39.835    string ":1.90"
+18:10:39.853 method return time=1797617439.809780 sender=org.freedesktop.DBus -> destination=:1.90 serial=3 reply_serial=2
+18:10:39.868    string "<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+18:10:39.882 "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+18:10:39.895 <node>
+18:10:39.916   <interface name="org.freedesktop.DBus">
+18:10:39.932     <method name="Hello">
+18:10:39.952       <arg direction="out" type="s"/>
+18:10:39.987     </method>
+18:10:40.000     <method name="RequestName">
+18:10:40.031       <arg direction="in" type="s"/>
+18:10:40.070       <arg direction="in" type="u"/>
+18:10:40.083       <arg direction="out" type="u"/>
+18:10:40.094     </method>
+18:10:40.103     <method name="ReleaseName">
+18:10:40.111       <arg direction="in" type="s"/>
+18:10:40.120       <arg direction="out" type="u"/>
+18:10:40.133     </method>
+18:10:40.142     <method name="StartServiceByName">
+18:10:40.151       <arg direction="in" type="s"/>
+18:10:40.161       <arg direction="in" type="u"/>
+18:10:40.171       <arg direction="out" type="u"/>
+18:10:40.179     </method>
+18:10:40.187     <method name="UpdateActivationEnvironment">
+18:10:40.197       <arg direction="in" type="a{ss}"/>
+18:10:40.206     </method>
+18:10:40.214     <method name="NameHasOwner">
+18:10:40.224       <arg direction="in" type="s"/>
+18:10:40.234       <arg direction="out" type="b"/>
+18:10:40.243     </method>
+18:10:40.253     <method name="ListNames">
+18:10:40.262       <arg direction="out" type="as"/>
+18:10:40.271     </method>
+18:10:40.282     <method name="ListActivatableNames">
+18:10:40.290       <arg direction="out" type="as"/>
+18:10:40.301     </method>
+18:10:40.309     <method name="AddMatch">
+18:10:40.320       <arg direction="in" type="s"/>
+18:10:40.331     </method>
+18:10:40.341     <method name="RemoveMatch">
+18:10:40.349       <arg direction="in" type="s"/>
+18:10:40.358     </method>
+18:10:40.369     <method name="GetNameOwner">
+18:10:40.379       <arg direction="in" type="s"/>
+18:10:40.388       <arg direction="out" type="s"/>
+18:10:40.395     </method>
+18:10:40.402     <method name="ListQueuedOwners">
+18:10:40.410       <arg direction="in" type="s"/>
+18:10:40.418       <arg direction="out" type="as"/>
+18:10:40.428     </method>
+18:10:40.437     <method name="GetConnectionUnixUser">
+18:10:40.447       <arg direction="in" type="s"/>
+18:10:40.456       <arg direction="out" type="u"/>
+18:10:40.466     </method>
+18:10:40.476     <method name="GetConnectionUnixProcessID">
+18:10:40.486       <arg direction="in" type="s"/>
+18:10:40.498       <arg direction="out" type="u"/>
+18:10:40.507     </method>
+18:10:40.517     <method name="GetAdtAuditSessionData">
+18:10:40.526       <arg direction="in" type="s"/>
+18:10:40.534       <arg direction="out" type="ay"/>
+18:10:40.544     </method>
+18:10:40.554     <method name="GetConnectionSELinuxSecurityContext">
+18:10:40.562       <arg direction="in" type="s"/>
+18:10:40.570       <arg direction="out" type="ay"/>
+18:10:40.578     </method>
+18:10:40.588     <method name="GetConnectionAppArmorSecurityContext">
+18:10:40.597       <arg direction="in" type="s"/>
+18:10:40.606       <arg direction="out" type="s"/>
+18:10:40.615     </method>
+18:10:40.624     <method name="ReloadConfig">
+18:10:40.634     </method>
+18:10:40.643     <method name="GetId">
+18:10:40.653       <arg direction="out" type="s"/>
+18:10:40.664     </method>
+18:10:40.673     <method name="GetConnectionCredentials">
+18:10:40.682       <arg direction="in" type="s"/>
+18:10:40.691       <arg direction="out" type="a{sv}"/>
+18:10:40.699     </method>
+18:10:40.709     <property name="Features" type="as" access="read">
+18:10:40.719       <annotation name="org.freedesktop.DBus.Property.EmitsChangedSignal" value="const"/>
+18:10:40.727     </property>
+18:10:40.734     <property name="Interfaces" type="as" access="read">
+18:10:40.744       <annotation name="org.freedesktop.DBus.Property.EmitsChangedSignal" value="const"/>
+18:10:40.752     </property>
+18:10:40.762     <signal name="NameOwnerChanged">
+18:10:40.773       <arg type="s"/>
+18:10:40.783       <arg type="s"/>
+18:10:40.795       <arg type="s"/>
+18:10:40.803     </signal>
+18:10:40.813     <signal name="NameLost">
+18:10:40.821       <arg type="s"/>
+18:10:40.830     </signal>
+18:10:40.839     <signal name="NameAcquired">
+18:10:40.848       <arg type="s"/>
+18:10:40.856     </signal>
+18:10:40.864     <signal name="ActivatableServicesChanged">
+18:10:40.873     </signal>
+18:10:40.882   </interface>
+18:10:40.890   <interface name="org.freedesktop.DBus.Properties">
+18:10:40.899     <method name="Get">
+18:10:40.907       <arg direction="in" type="s"/>
+18:10:40.916       <arg direction="in" type="s"/>
+18:10:40.925       <arg direction="out" type="v"/>
+18:10:40.936     </method>
+18:10:40.943     <method name="GetAll">
+18:10:40.952       <arg direction="in" type="s"/>
+18:10:40.962       <arg direction="out" type="a{sv}"/>
+18:10:40.971     </method>
+18:10:40.980     <method name="Set">
+18:10:40.987       <arg direction="in" type="s"/>
+18:10:40.998       <arg direction="in" type="s"/>
+18:10:41.008       <arg direction="in" type="v"/>
+18:10:41.017     </method>
+18:10:41.025     <signal name="PropertiesChanged">
+18:10:41.033       <arg type="s" name="interface_name"/>
+18:10:41.043       <arg type="a{sv}" name="changed_properties"/>
+18:10:41.052       <arg type="as" name="invalidated_properties"/>
+18:10:41.061     </signal>
+18:10:41.069   </interface>
+18:10:41.078   <interface name="org.freedesktop.DBus.Introspectable">
+18:10:41.087     <method name="Introspect">
+18:10:41.094       <arg direction="out" type="s"/>
+18:10:41.101     </method>
+18:10:41.109   </interface>
+18:10:41.119   <interface name="org.freedesktop.DBus.Monitoring">
+18:10:41.126     <method name="BecomeMonitor">
+18:10:41.134       <arg direction="in" type="as"/>
+18:10:41.141       <arg direction="in" type="u"/>
+18:10:41.148     </method>
+18:10:41.157   </interface>
+18:10:41.164   <interface name="org.freedesktop.DBus.Debug.Stats">
+18:10:41.172     <method name="GetStats">
+18:10:41.179       <arg direction="out" type="a{sv}"/>
+18:10:41.187     </method>
+18:10:41.195     <method name="GetConnectionStats">
+18:10:41.202       <arg direction="in" type="s"/>
+18:10:41.210       <arg direction="out" type="a{sv}"/>
+18:10:41.217     </method>
+18:10:41.224     <method name="GetAllMatchRules">
+18:10:41.233       <arg direction="out" type="a{sas}"/>
+18:10:41.241     </method>
+18:10:41.249   </interface>
+18:10:41.258   <interface name="org.freedesktop.DBus.Peer">
+18:10:41.266     <method name="GetMachineId">
+18:10:41.275       <arg direction="out" type="s"/>
+18:10:41.283     </method>
+18:10:41.291     <method name="Ping">
+18:10:41.300     </method>
+18:10:41.309   </interface>
+18:10:41.317 </node>
+18:10:41.326 "
+18:10:41.336 method return time=1797617439.811528 sender=org.freedesktop.DBus -> destination=:1.90 serial=4 reply_serial=3
+18:10:41.345    uint32 2632
+18:10:44.946 method return time=1797617444.934959 sender=org.freedesktop.DBus -> destination=:1.91 serial=1 reply_serial=1
+18:10:44.964    string ":1.91"
+18:10:44.980 method return time=1797617444.937289 sender=:1.76 -> destination=:1.91 serial=15 reply_serial=2
+18:10:44.997    string "<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+18:10:45.011 "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+18:10:45.030 <node>
+18:10:45.043   <interface name="org.freedesktop.DBus.Introspectable">
+18:10:45.052     <method name="Introspect">
+18:10:45.071       <arg name="data" direction="out" type="s"/>
+18:10:45.079     </method>
+18:10:45.087   </interface>
+18:10:45.099   <interface name="org.freedesktop.ScreenSaver">
+18:10:45.110     <method name="Lock">
+18:10:45.119     </method>
+18:10:45.131     <method name="SimulateUserActivity">
+18:10:45.141     </method>
+18:10:45.153     <method name="GetActive">
+18:10:45.163       <arg direction="out" type="b"/>
+18:10:45.170     </method>
+18:10:45.179     <method name="GetActiveTime">
+18:10:45.188       <arg name="seconds" direction="out" type="u"/>
+18:10:45.198     </method>
+18:10:45.210     <method name="GetSessionIdleTime">
+18:10:45.218       <arg name="seconds" direction="out" type="u"/>
+18:10:45.226     </method>
+18:10:45.236     <method name="SetActive">
+18:10:45.244       <arg direction="out" type="b"/>
+18:10:45.254       <arg name="e" direction="in" type="b"/>
+18:10:45.264     </method>
+18:10:45.273     <method name="Inhibit">
+18:10:45.283       <arg direction="out" type="u"/>
+18:10:45.295       <arg name="application_name" direction="in" type="s"/>
+18:10:45.307       <arg name="reason_for_inhibit" direction="in" type="s"/>
+18:10:45.320     </method>
+18:10:45.334     <method name="UnInhibit">
+18:10:45.344       <arg name="cookie" direction="in" type="u"/>
+18:10:45.353     </method>
+18:10:45.360     <signal name="ActiveChanged">
+18:10:45.369       <arg type="b"/>
+18:10:45.378     </signal>
+18:10:45.385   </interface>
+18:10:45.395   <interface name="org.gnome.ScreenSaver">
+18:10:45.406     <method name="Lock">
+18:10:45.415     </method>
+18:10:45.424     <method name="SimulateUserActivity">
+18:10:45.432     </method>
+18:10:45.443     <method name="GetActive">
+18:10:45.453       <arg direction="out" type="b"/>
+18:10:45.463     </method>
+18:10:45.472     <method name="GetActiveTime">
+18:10:45.479       <arg name="seconds" direction="out" type="u"/>
+18:10:45.487     </method>
+18:10:45.496     <method name="SetActive">
+18:10:45.503       <arg name="e" direction="in" type="b"/>
+18:10:45.513     </method>
+18:10:45.522     <signal name="ActiveChanged">
+18:10:45.531       <arg type="b"/>
+18:10:45.541     </signal>
+18:10:45.552   </interface>
+18:10:45.560 </node>
+18:10:45.568 "
+18:10:45.578 method call time=1797617444.940198 sender=:1.91 -> destination=org.gnome.ScreenSaver serial=3 path=/org/gnome/ScreenSaver; interface=org.gnome.ScreenSaver; member=GetActive
+18:10:45.585 method return time=1797617444.940206 sender=:1.76 -> destination=:1.91 serial=16 reply_serial=3
+18:10:45.593    boolean true
+18:10:45.602 method return time=1797617445.007848 sender=org.freedesktop.DBus -> destination=:1.92 serial=1 reply_serial=1
+18:10:45.610    string ":1.92"
+18:10:45.620 method return time=1797617445.010627 sender=org.freedesktop.DBus -> destination=:1.92 serial=3 reply_serial=2
+18:10:45.628 method return time=1797617445.010834 sender=org.freedesktop.DBus -> destination=:1.92 serial=4 reply_serial=3
+18:10:45.638    string ":1.41"
+18:10:45.648 method return time=1797617445.010839 sender=org.freedesktop.DBus -> destination=:1.92 serial=5 reply_serial=4
+18:10:45.658 method return time=1797617445.011653 sender=org.freedesktop.DBus -> destination=:1.92 serial=7 reply_serial=6
+18:10:45.665    string ":1.41"
+18:10:45.673 method call time=1797617445.012858 sender=:1.92 -> destination=:1.41 serial=7 path=/org/freedesktop/Notifications; interface=org.freedesktop.Notifications; member=GetServerInformation
+18:10:45.681 method return time=1797617445.013274 sender=:1.41 -> destination=:1.92 serial=23 reply_serial=7
+18:10:45.689    string "notify-osd"
+18:10:45.702    string "Canonical Ltd"
+18:10:45.712    string "1.0"
+18:10:45.719    string "1.1"
+18:10:45.729 method call time=1797617445.014119 sender=:1.92 -> destination=:1.41 serial=8 path=/org/freedesktop/Notifications; interface=org.freedesktop.Notifications; member=GetServerInformation
+18:10:45.738 method return time=1797617445.014558 sender=:1.41 -> destination=:1.92 serial=24 reply_serial=8
+18:10:45.749    string "notify-osd"
+18:10:45.758    string "Canonical Ltd"
+18:10:45.767    string "1.0"
+18:10:45.776    string "1.1"
+18:10:45.784 method call time=1797617445.015871 sender=:1.92 -> destination=:1.41 serial=9 path=/org/freedesktop/Notifications; interface=org.freedesktop.Notifications; member=Notify
+18:10:45.792    string "notify-send"
+18:10:45.801    uint32 0
+18:10:45.809    string ""
+18:10:45.818    string "t004 b2n1"
+18:10:45.827    string "sent at 18:10:44.994, urgency normal"
+18:10:45.837    array [
+18:10:45.846    ]
+18:10:45.858    array [
+18:10:45.869       dict entry(
+18:10:45.877          string "urgency"
+18:10:45.884          variant             byte 1
+18:10:45.891       )
+18:10:45.900       dict entry(
+18:10:45.910          string "sender-pid"
+18:10:45.921          variant             int64 5471
+18:10:45.929       )
+18:10:45.937    ]
+18:10:45.949    int32 -1
+18:10:45.959 method call time=1797617445.056233 sender=:1.41 -> destination=org.gnome.ScreenSaver serial=25 path=/org/gnome/ScreenSaver; interface=org.gnome.ScreenSaver; member=GetActive
+18:10:45.970 method return time=1797617445.056241 sender=:1.76 -> destination=:1.41 serial=17 reply_serial=25
+18:10:45.980    boolean true
+18:10:45.989 method return time=1797617445.056244 sender=:1.41 -> destination=:1.92 serial=26 reply_serial=9
+18:10:45.999    uint32 2
+18:10:46.007 method return time=1797617445.101184 sender=:1.78 -> destination=:1.80 serial=314 reply_serial=913
+18:10:46.017    array [
+18:10:46.025       struct {
+18:10:46.035          string "libnotifications.so"
+18:10:46.044          string "0x60c53b7a70c8"
+18:10:46.052          string ""
+18:10:46.062          uint32 0
+18:10:46.072          string ""
+18:10:46.089          boolean false
+18:10:46.104          boolean false
+18:10:46.115          uint32 5
+18:10:46.127          string "indicator-notification-unread"
+18:10:46.140          boolean true
+18:10:46.148          boolean true
+18:10:46.157          int32 1000
+18:10:46.166       }
+18:10:46.175    ]
