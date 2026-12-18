@@ -193,3 +193,64 @@ These bind the implementation and the Verifier.
   - the drop-in or service-file override in effect on that bus.
 - **Minor.** `FindKeyFocusArea` also runs during an IME pre-edit, so a key-down there cancels. The outcome is the
   same.
+
+## Amendment (revision 3): the first search before the home scope is connected (target run c3)
+
+**What c3 showed** (logs/56-c3*):
+- Unity was ready, but the home scope's channel opened only 0.87 s after the Return.
+- The dash's search for the text failed at once with "not connected". `ScopeView::PerformSearch`'s callback then sets
+  `search_on_next_connect_` (ScopeView.cpp:860) and reports the error. Point 4 drops a pending activation on a matching
+  finish with an error, so the Return was dropped.
+- After the connect, ScopeView re-runs the search itself as `PerformSearch(search_string_, nullptr)`
+  (ScopeView.cpp:186). With no callback, DashView never hears that it finished.
+- The same sequence loses the Return on +unity22. It is the session's first search on a slow start, the case C wants
+  covered.
+
+**Change.**
+- **(a) ScopeView stores the callback of its last PerformSearch** (`last_search_callback_`), next to `search_string_`.
+  - Every PerformSearch with a callback replaces both. The reconnect search passes the stored callback instead of
+    nullptr.
+  - The stored callback was always registered for `search_string_` in this view's scope, the text the retry
+    searches.
+- **(b) ScopeView gets `bool SearchWillBeRetried() const`**, which returns `search_on_next_connect_`.
+  - The search callback sets that flag, exactly when ScopeView will re-run the search on connect (`err &&
+    !scope_connected_`), before it calls DashView's callback.
+  - `DashView::OnScopeSearchFinished`: on a matching finish with an error, while
+    `active_scope_view_->SearchWillBeRetried()` is true, the pending activation is kept. It still runs under the 5 s
+    deadline counted from the Return, and every cancel still applies. Any other error drops it, as before.
+  - This is ScopeView's own retry state, not a guess from the error text (C's point 2).
+
+**C's point 1: the stored callback reports only for its own search.** Both safeguards hold:
+- **ScopeView side.** The stored callback and `search_string_` are replaced together on every PerformSearch with a
+  callback. The reconnect re-runs exactly `search_string_` in the view's own scope (one ScopeView per scope). Either
+  the text has not changed since the callback was stored, and the retry is its own search; or a newer PerformSearch
+  has replaced both.
+- **DashView side, independently.** `OnScopeSearchFinished` activates only if the pending activation equals
+  (scope_id, text) of the finish, that scope is the active view, and the text equals the search bar. A finish that
+  belongs to an old search or another scope is rejected, as before.
+
+**Lifetime.** The callback is `sigc::mem_fun(DashView, &DashView::OnScopeSearchFinished)`, the same object today's
+code already passes into `scope_->Search` for every search.
+- DashView owns its ScopeViews (`scope_views_`, `active_scope_view_`, `preview_scope_view_` are its members), so a
+  ScopeView holding the callback does not outlive DashView in practice. Nothing else in the tree keeps a ScopeView.
+- The reconnect handler is a lambda on `scope_->connected.changed` that captures the ScopeView, as today.
+- Lifetime risk is therefore unchanged from today's in-flight search callbacks. The stored callback is dropped when
+  the ScopeView is destroyed.
+
+**Side effect** (C's point 3, listed). The retried search now reaches `OnScopeSearchFinished`, which calls
+`search_bar_->SetSearchFinished()`. So the search bar spinner now stops after a reconnect retry. Today it keeps
+spinning until the next search.
+
+**Tests** (C's point 4):
+- an error with `SearchWillBeRetried()` true, then the retry's finish with results: one activation;
+- an error with `SearchWillBeRetried()` false: dropped.
+The test ScopeView overrides `SearchWillBeRetried`, which is made virtual for the test seam.
+
+Mutations:
+- keep nullptr in the reconnect search: needs a ScopeView-level test, so this one is checked on target (c-run
+  replay);
+- ignore `SearchWillBeRetried`: the retry test fails;
+- keep on every error: the drop test fails.
+
+**Target.** The cold-boot series restarts from c1 on the rebuilt package. A c3-like run, with the home scope not yet
+connected at the Return, must launch. Its timeline must show the error finish and the retry reply before the Activate.
