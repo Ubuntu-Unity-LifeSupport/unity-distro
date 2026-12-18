@@ -6,7 +6,8 @@ while locked. GNOME (since 3.14) and KDE (6.3+) show one summary after unlock in
 notify-osd and MATE discard them. No code before Design Challenger APPROVE. notify-osd +unity1 would be a new package
 for us, so its first publication goes to May.
 
-Revision 2 addresses dc-round1.md (REVISE, required changes A-K, cited below).
+Revision 2 addresses dc-round1.md (REVISE, required changes A-K). Revision 3 addresses dc-round2.md points 1-5
+(cited as R2.n) and takes its points 6-9 as conditions (section "Conditions from DC round 2").
 
 ## Invariant
 
@@ -61,24 +62,41 @@ Unity, `IsActive()` covers both; with light-locker, the screen is locked. Nobody
      - `held_expire(now)`;
      - `held_take()`: returns either the one entry, or a summary (count, top senders) and the list of ids to close.
 
-2. **Hold where the notification is first seen** (DC 2, 3, A, B, C, D).
-   - In `stack_notify_handler`, once the hints are parsed and before `stack_push_bubble`, if all of these hold:
-     - locked;
-     - not urgent;
-     - not synchronous;
-     - not turned into a dialog;
-     then the notification is held, not pushed:
-     - **replaces-id of a held id from the same sender:** update in place;
-     - **replaces-id of a held id from another sender:** treated as id 0, as for live bubbles (DC C);
-     - **same sender, app_name and summary as a held entry:** collapse into it. The older id gets reason 1. With the
-       append flag, the bodies are joined, within the cap (DC D).
-   - The handler returns the id as today.
-   - `stack_layout` keeps a safety net: if the head is non-urgent and the screen is locked, it moves the head into
-     the held list instead of discarding it.
-   - On `ActiveChanged(true)`, every non-visible, non-urgent, non-synchronous bubble still in `self->list` moves into
-     the held list. These are the bubbles queued behind a visible one (DC A).
-   - GetActive is called once per layout and passed on, not once for the lock check and again for the other
-     reasons (DC I).
+2. **Hold where the notification is first seen** (DC 2, 3, A, B, C, D; R2.1-R2.3).
+   - **The decision** is taken in `stack_notify_handler`. It uses the raw arguments and hints, right after the
+     dialog check and before any live-bubble lookup, `bubble_new` or append merge.
+   - **Hold-eligible:** locked, urgency below critical, not synchronous, not turned into a dialog.
+   - **The held path builds no Bubble.** It calls `dbus_g_method_return` with the id and returns early, before the
+     `FORCED_SHUTDOWN_THRESHOLD` check, which dereferences the bubble.
+   - **Replaces-id on the held path:**
+     - same sender as a held entry: update that entry in place;
+     - another sender: treated as id 0 (DC C);
+     - an id that belongs to a live bubble (visible or queued behind the lock): today's in-place live update, unchanged.
+   - **Collapse** by sender + app_name + summary. The older id gets reason 1. With the append flag, the body is joined
+     to the held entry's body, within the cap. That append keeps the entry's id and closes nothing, as the live append
+     path does today. Appends only ever match held entries.
+   - **Cap.** `MAX_STACK_SIZE` counts only `self->list`, so it does not limit the held path. The held list has its
+     own cap of 50.
+   - **One id allocator** (R2.2). `stack_alloc_id()` in stack.c skips ids in `self->list` and in the held list. Both
+     `stack_push_bubble` and the held path use it.
+     - A held notification with replaces-id 0, or with an unknown id, always gets a fresh allocated id. It never
+       keeps the client's unknown value. That way a released entry can never collide with a live bubble.
+   - **Held lookup on every Notify,** not only on hold-eligible ones. When a critical, synchronous, or unlocked Notify
+     carries a replaces-id equal to a held id:
+     - same sender: the held entry is removed silently and the notification goes live with that id;
+     - another sender: id 0.
+   - **Bubble gets an `app_name` field and getter** (R2.3), set in the handler. The summary then has names for
+     bubbles moved into the held list at `ActiveChanged(true)` or by the `stack_layout` safety net.
+   - **Stored fields:** id, sender, app_name, summary, body, icon name or an opaque pixbuf with its free function,
+     icon-only flag, urgency, append flag, count, arrival time (`CLOCK_BOOTTIME`).
+     - The body is capped at 1024 bytes, and summary and app_name at 256 bytes each, all cut on a UTF-8 boundary.
+   - **`stack_layout` safety net:** if the head is non-urgent and GetActive says locked, the head moves into the held
+     list instead of being discarded.
+   - **At `ActiveChanged(true)`:** every bubble in `self->list` that is not `bubble_is_visible()`, not urgent, not
+     synchronous and not the summary moves into the held list. Those bubbles hold no display slot. They are removed
+     with delete-link and unref, the same pattern as today's discard.
+   - **One GetActive per layout:** `dnd_dont_disturb_user` becomes a reason result (locked / other / none), and the
+     value is reused for the Notify that computed it (DC I).
 
 3. **`CloseNotification` on a held id** removes it and sends reason 3 to its sender (DC E).
 
@@ -96,8 +114,11 @@ Unity, `IsActive()` covers both; with light-locker, the screen is locked. Nobody
      - else: send reason 1 for all held ids and push one summary bubble (DC F).
 
 5. **Summary bubble** (DC 7, 11, 13; H).
-   - It has no sender. `bubble.c`'s close path must not send a broadcast `NotificationClosed` for a bubble without a
-     sender.
+   - It has no sender. The guard sits in `dbus_send_close_signal` itself: if `dest` is NULL, return. That covers
+     bubble.c (both close paths), `stack_close_notification_handler` and the release paths together (R2.4).
+   - It is marked as the summary. It is never moved into the held list (R2.5). At a re-lock before it is shown, its
+     count and per-app tallies fold back into the held list's carried tallies. The next summary counts them, and the
+     summary bubble itself is dropped. Its ids were already closed at release.
    - Title: `ngettext("%d notification while the screen was locked", "%d notifications while the screen was locked", n)`.
    - Body: up to three app names, by count then recency, each markup-escaped, with "(N)" for repeats and "+M" for the
      rest. For example "Thunderbird (3), Telegram (2) +1". "+M" avoids "and M others", which does not inflect.
@@ -186,3 +207,25 @@ Unity's own lock, with dbus-monitor on `org.freedesktop.Notifications` and `org.
 - The patch is larger than a typical carried fix: a new module, gettext, and a ru.po. notify-osd upstream is
   inactive, so we carry it for as long as Ubuntu Unity ships notify-osd.
 - Privacy: nothing is shown on the lock screen. The summary names apps only, after unlock.
+
+## Conditions from DC round 2 (dc-round2.md 6-9; binding the implementation and the Verifier)
+
+- **Name proxy.** `dnd.c` already holds a `dbus_g_proxy_new_for_name` proxy for `org.gnome.ScreenSaver`.
+  `ActiveChanged` is added and connected on that proxy. The bus delivers signals on a well-known-name match only from
+  the primary owner.
+- **Release triggers.** Any GetActive=false seen while entries are held triggers the release, not only the 60 s poll
+  or the signal.
+- **Markup.** App names are markup-escaped in the summary body.
+- **held.c** keeps the pixbuf as an opaque pointer plus a free function, so test-held links GLib only.
+- **Tests.** `test-held` is added to `check_PROGRAMS`/`TESTS`. `debian/rules` runs only
+  `$(MAKE) -C tests check TESTS=test-held`, under a `nocheck` guard. The autopkgtest's full `make check` also runs it.
+  test-held runs in the C locale, so its plural checks are for English.
+- **Gettext.** The patch carries:
+  - `po/Makevars`, `po/Makefile.in` in `AC_OUTPUT`, `GETTEXT_PACKAGE` and `-DLOCALEDIR`;
+  - `bindtextdomain`, `bind_textdomain_codeset(..., "UTF-8")` and `textdomain` in main.c;
+  - `ru.po` with the 3-form Plural-Forms header and `%d` in every form, passing `msgfmt -c`.
+
+  The Verifier confirms in the build log that `./autogen.sh` (gnome-autogen.sh) ran autopoint and generated
+  `po/Makefile`, and that `notify-osd.mo` (ru) is in the .deb.
+- **Target.** notify-osd's own debug log (`G_MESSAGES_DEBUG`) runs next to dbus-monitor, to show which locker's
+  signal it acted on.
