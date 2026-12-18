@@ -254,3 +254,14 @@ Mutations:
 
 **Target.** The cold-boot series restarts from c1 on the rebuilt package. A c3-like run, with the home scope not yet
 connected at the Return, must launch. Its timeline must show the error finish and the retry reply before the Activate.
+
+**Status of this amendment: withdrawn after DC round 3 (dc-round3.md, REVISE).** The diagnosis of c3 above is
+wrong.
+- `ScopeProxy::Impl::Search` waits up to 2 s for the connection and then continues the same search. There was no
+  "not connected" error: no "Search failed" line, and only one Unity Search, serial 940.
+- In c3 the home scope's own sub-search of the Applications scope never returned within the 12.5 s capture, so
+  Unity's Search("xterm") had no reply.
+- The Return was dropped by the 5 s deadline, as designed, and (a)+(b) would not change that.
+- The open question goes to C: is a first search that takes longer than the deadline in scope? The +unity22 control
+  k1 took 7.96 s (logs/61-k1*).
+- No code was written for the amendment.

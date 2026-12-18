@@ -13,19 +13,24 @@
 set -u
 TAG=${1:?tag}; AGE=${2:-20}; Q=${3:-0.2}
 until cp=$(pgrep -u mike -x compiz | head -1) && [ -n "$cp" ] && [ "$(ps -o etimes= -p $cp | tr -d ' ')" -ge "$AGE" ]; do sleep 0.5; done
+# READY=1: also wait until Unity has finished starting (compiz's "DBus name lost 'com.canonical.Unity'"), plus 1 s, so a
+# run measures (b) and not the startup limit (a).
+if [ "${READY:-0}" = 1 ]; then
+  until journalctl --user -b --no-pager | grep -q "DBus name lost .com.canonical.Unity."; do sleep 0.5; done; sleep 1
+fi
 export $(tr '\0' '\n' < /proc/$cp/environ | grep -E '^(DISPLAY|XAUTHORITY|DBUS_SESSION_BUS_ADDRESS|XDG_RUNTIME_DIR)=') LC_ALL=C
-O=/home/mike/p1; mkdir -p /var/tmp/t1215s
+O=/home/mike/p1; mkdir -p /var/tmp/.t1215s
 now() { date +%s.%N | cut -c1-14; }
-dashv() { xdotool search --onlyvisible --name '^unity-dash$' > /dev/null 2>&1 && echo open || echo closed; }
+dashv() { local w x; w=$(xdotool search --name '^unity-dash$' 2>/dev/null | head -1); x=$(xdotool getwindowgeometry $w 2>/dev/null | awk '/Position/{split($2,a,","); print a[1]}'); [ -n "$x" ] && [ "$x" -ge 0 ] && echo open || echo closed; }  # the hidden dash stays mapped, moved off screen
 dbus-monitor --session --monitor "interface='com.canonical.Unity.Scope'" "interface='com.canonical.Unity.ScopeChannel'" "type='method_return'" "type='error'" > $O/$TAG-dbus.txt 2>&1 &
 M=$!; sleep 0.3
 echo "== dashtest $TAG $(date -u +%FT%TZ) boot $(uptime -s) (local); compiz $cp age $(ps -o etimes= -p $cp | tr -d ' ') s; unity $(dpkg-query -W -f='${Version}' unity); Q $Q; NTP $(timedatectl show -p NTPSynchronized --value)"
 before=$(pgrep -u mike -x xterm | tr '\n' ' ')
 ts=$(now); xdotool key super; sleep 2
 tt=$(now); xdotool type --delay 80 xterm; te=$(now); sleep $Q
-gnome-screenshot -f /var/tmp/t1215s/$TAG-pre.png 2>/dev/null &
+gnome-screenshot -f /var/tmp/.t1215s/$TAG-pre.png 2>/dev/null &
 d1=$(dashv); tr=$(now); xdotool key Return; sleep 10
-d2=$(dashv); tc=$(now); gnome-screenshot -f /var/tmp/t1215s/$TAG-post.png 2>/dev/null
+d2=$(dashv); tc=$(now); gnome-screenshot -f /var/tmp/.t1215s/$TAG-post.png 2>/dev/null
 new=$(comm -13 <(echo "$before" | tr ' ' '\n' | sort) <(pgrep -u mike -x xterm | sort) | head -1)
 kill $M 2>/dev/null
 echo "  Super $ts, typing $tt-$te, Return $tr, check $tc (epoch s)"

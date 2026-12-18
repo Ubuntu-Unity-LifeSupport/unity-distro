@@ -97,3 +97,85 @@ The deadline is a design choice for the DC. Measured first searches took 0.54-3.
 starts to feel unconnected to the key press, against the "stale Return" risk C named.
 
 **(a)** Nothing in DashView to change. Recorded as a session-startup limit.
+
+## 5. Implementation and tests so far (state at the pause, 2026-12-18 21:50Z)
+
+**Code** (unity repo, branch `b/UNITY-20261215-004`, on aca5c04 = +unity22):
+- `2ce7542f` dash: the pending Return (DESIGN revision 2 with DC round 2 conditions);
+- `001f5986` tests;
+- `1175c1e9`, `a3df38ba`, `a12179bb` d/changelog +unity23. The entry states the stale-results limit and refers to
+  Launchpad bug 1154364 without a closer.
+
+**Unit tests** (`ut/`, a resolute chroot under /srv/build/B-1215-004/ut, harness of
+docs/upstream/unity-stale-pending-action):
+- `test-dashview`: 18/18 (3 old, 15 new), also on a rerun after the mutations (ut/results/01, 09).
+- Each of the five mutations is caught (ut/results/summary.txt): m1 6 failures, m2 1, m3 1, m4 3, m5 1.
+- Harness-only addition: Unity's icons copied to /usr/local/share/unity/icons in the chroot. Without them
+  SearchBarSpinner segfaults in the old TestConstruct.
+
+**Test build** (build-unity23):
+- sbuild run 2 is the test build:
+  - chroot tarball resolute-amd64-20261218T000000Z, sha256 604510aa5559e856f412cdbafa6e635b5c7bbf62f7b9fdc5c563092e16b925bd
+    (fresh, per the refresh rule);
+  - our nux +unity3 as build dependencies;
+  - source 1175c1e9;
+  - Status successful.
+- Run 1 failed at configure because resolute's nux was used (build-unity23-run1-failed/).
+- The changelog commits a3df38ba and a12179bb came after the test build. The gated build needs a rebuild in any case.
+
+**Target, target2 from Clean-2 with the live stack plus the five runtime debs** (logs/41: sha256 match the manifest,
+dpkg -V clean, apt-daily timers disabled for the test boots).
+
+*Cold boots, session's first search, Return 0.2 s after typing, `READY=1` (Unity finished starting):*
+
+| run | unity | Search("xterm") relative to Return: sent / reply | result |
+|---|---|---|---|
+| c1 (logs/50) | +unity23 | -0.594 / +0.931 | **launched**, Activate at +1.018 |
+| c2 (logs/53) | +unity23 | -0.275 / +2.059 (Return inside the 300 ms window: re-arm path) | **launched**, Activate at +2.070 |
+| c3 (logs/56) | +unity23 | +1.050 (home scope connected late) / no reply within 12.5 s: the home scope's Applications sub-search never returned | nothing launched: dropped by the 5 s deadline, as designed (dc-round3.md) |
+| k1 (logs/61) | +unity22 | -0.274 / +7.689 | nothing launched (control) |
+
+*Warm session, scopes restarted before each pending case and the Applications scope's start delayed 3 s by a
+test-only D-Bus service file copy in ~/.local/share/dbus-1/services. warm.sh removes it at the end; it is not left on
+the VM.* Runs 57 (+unity23) and 62 (+unity22, control), same order:
+
+| case | +unity23 (57) | +unity22 (62) |
+|---|---|---|
+| W1 Return with results | launched at once | same |
+| W13 arrows then Return | launched | same |
+| W14 Return held 1.5 s | one xterm | same |
+| W15 fast typing then Return | launched | same |
+| W16 Alt+F2 | launched | same |
+| W17 click on a result | launched | same |
+| W12 "xtermzz" | xterm launched (the Applications scope's fuzzy match) | same |
+| W18 scope browsing, W19 Super tap open/close, HUD opens | fine | same |
+| W2 pending, then finish | **launched** at +0.21 s | nothing |
+| W8 pending, then Shift | **launched** at +0.73 s | nothing |
+| W3 Escape, W4 Down, W5 Tab, W6 Ctrl+Tab, W7 Super+A, W9 close/reopen, W10 click in the search bar, all while pending | nothing launched | nothing |
+| W11 wheel | launched at +0.09 s: results were already there, so not a pending case (harness limit) | same |
+| W20 repeat of W1 (sanity at the end) | launched | same |
+
+*Lock smoke* (logs/52, 63):
+- light-locker lock shows tty7 at 6 s and tty8 21 s after the lock, on +unity22 (control). That is light-locker's own
+  delay before the greeter.
+- Unity's lock with unity-lock-guard active.
+- The lock-panel session menu opens: 1 popup.
+- Unlock works.
+- The same on +unity23.
+
+*INVALID runs, kept with their reason:*
+- logs/31: broken dash-visible detector. The hidden dash stays mapped, moved off screen.
+- logs/32: stopping only the Applications scope left the home scope without results.
+- logs/33, 34: a screenshot opened by an earlier stray Return had become a recent file.
+- logs/51 W11-W19: a click on a recent-apps tile launched Firefox.
+- logs/55 W9-W19: dash filter state changed by earlier keys. W1-W8 of 55 are valid.
+- logs/30 (c1 of the first install): Super came before Unity had finished starting; that is case (a).
+- On the VM, the zeitgeist history was moved aside once (logs/54, test-only). Clean-2 restores it.
+
+**Known limits:**
+- *Stale results.* When the dash still shows rows of an earlier search, such as the home page's recent apps, a fast
+  Return activates one of them at once, as before. This is Launchpad bug 1154364, and the backlog task is
+  UNITY-20261218-002. It is seen in 51 W11.
+- *Slow first search.* A first search that takes longer than the 5 s deadline still launches nothing: c3 (home scope
+  sub-search hung) and the k1-like 7.96 s case. Whether to lengthen the deadline or treat this as a startup limit is
+  open with C.
