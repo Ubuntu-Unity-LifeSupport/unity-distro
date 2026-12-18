@@ -35,3 +35,16 @@ Not counted, all on the tester's side:
   for the test boots.
 
 target2 was restored to Clean-2 and checked in the guest afterwards (logs/39).
+
+## 2. Outcome: NOT_REPRODUCED
+
+- 0 failures in 30 counted runs (2026-12-18). Cells A and B: 10/10 each on +unity22. Cell F, on cold boots: 5/5 on
+  +unity22 and 5/5 on +unity21. Every cell F run used the boot's first greeter trip.
+- The two earlier sightings were both on +unity21: -003 logs/59, and the -003 live check. Neither unity version nor
+  the first greeter trip of a boot reproduces it here.
+- With no failure to observe, the side that drops the popup is not known. The code path that fits the symptom is in
+  `services/panel-service.c`: the popup's grab fails twice, gtk_menu_popup stays hidden, and no EntryActivated with
+  geometry follows. That is unconfirmed.
+- "The lock screen session menu opens" stays in the everyday regression suite (A's R2 list: lock, click the session
+  indicator, the menu appears). A recurrence is caught there. The next step after a recurrence is a passive soak with
+  `gdk_seat_grab`/`gdk_device_grab` return values traced in the lockscreen panel service.
