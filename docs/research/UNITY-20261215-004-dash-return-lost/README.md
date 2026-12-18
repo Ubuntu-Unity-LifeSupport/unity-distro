@@ -59,6 +59,8 @@ When the results arrive later, the dash shows them and stays open (shots/b1-post
   not recorded.
 - Before unityshell has registered its key bindings, there is nothing in Unity to receive the keys. X delivers them to
   the focused window, and they cannot be replayed afterwards. (a) is a session-startup limit, not a DashView defect.
+- **Separate startup observation (no task opened):** in b4, Unity took about 10 s after the Super press to finish
+  starting (compiz 3 s old at the press). Super and the keys typed in that window do not reach Unity.
 
 ## 3. Upstream
 
