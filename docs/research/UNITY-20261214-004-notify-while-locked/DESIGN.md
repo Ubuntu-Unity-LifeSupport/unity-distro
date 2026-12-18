@@ -135,7 +135,8 @@ Unity, `IsActive()` covers both; with light-locker, the screen is locked. Nobody
 7. **Forced quit** (DC 12). `_arm_forced_quit` also needs an empty held list.
 
 8. **Limits** (DC 10, 11).
-   - At most 50 held entries (`MAX_STACK_SIZE`). Above that, the oldest gets reason 1.
+   - At most 50 held entries, as the held list's own named constant (`MAX_HELD`). It is not the live `MAX_STACK_SIZE`.
+     Above that, the oldest gets reason 1.
    - Entries older than 4 h (`CLOCK_BOOTTIME`) get reason 1. Expiry runs at each hold and at unlock.
 
 ## Tests (DC 14, J)
@@ -229,3 +230,20 @@ Unity's own lock, with dbus-monitor on `org.freedesktop.Notifications` and `org.
   `po/Makefile`, and that `notify-osd.mo` (ru) is in the .deb.
 - **Target.** notify-osd's own debug log (`G_MESSAGES_DEBUG`) runs next to dbus-monitor, to show which locker's
   signal it acted on.
+
+## DC round 3: APPROVE with conditions (dc-round3.md 6-11; binding)
+
+- **Carried tallies.** A release counts carried tallies plus entries. Any carried tally means a summary, also with 0
+  or 1 entries. A discard for another do-not-disturb reason clears them. The age limit applies to carried tallies too.
+  test-held covers this.
+- **Safety net.** The `stack_layout` safety net treats a summary at the head with fold-back, never with a hold.
+- **Live bubble from another sender while locked.** A hold-eligible Notify whose replaces-id hits a live bubble of
+  another sender becomes a new held entry with a fresh id.
+- **Forced-quit threshold.** The memory-leak work-around is armed when the allocator first hands out an id of at
+  least `FORCED_SHUTDOWN_THRESHOLD`, whether that id goes to a live or a held notification. It is one-shot.
+  `_arm_forced_quit` still waits for both lists to be empty.
+- **Held cap.** `MAX_HELD` (50) is its own constant.
+- **More mutations for the Verifier:**
+  - drop the NULL-dest guard;
+  - let held entries keep the client's unknown id;
+  - re-hold the summary.
