@@ -166,3 +166,30 @@ without a systemd unit, use a test-only copy of its D-Bus service file in `~/.lo
 - A launch up to 5 s after the Return. It is bounded, cancelled by any key-down, button or wheel, and it activates
   the first result of the exact text in the exact scope.
 - `ActivateFirst()` now returns bool. That is in-tree only, and the build shows any miss.
+
+## DC round 2: APPROVE with conditions (dc-round2.md)
+
+These bind the implementation and the Verifier.
+
+- **C1. Remaining deadline.** Store the monotonic time of the Return. When the 300 ms path re-arms, rebuild the
+  deadline from that time, or drop the activation if the time has passed. Never restart it at 5 s.
+- **C2. Invariant wording.** A Return inside the 300 ms window with an empty model does not always wait for the
+  finish. If partial results arrive before the timer fires (b2: LocalFiles replied well before Applications), the
+  timer activates them. That is upstream semantics. The second invariant bullet applies when the model is still
+  empty when the timer fires, or when the Return comes after it.
+- **C3. Unit tests.**
+  - Test-only access to DashView's private members: `protected` or a friend declaration, stated in the patch.
+  - The test scope proxy supplies a results model with `application://` rows and counts `Activate` calls.
+  - Explicit rows for both lost paths: Return inside the 300 ms window with the finish after it, and Return after
+    300 ms.
+  - One more mutation: removing the 300 ms re-arm must fail a test.
+- **C4. Cancel placement.** The key and mouse cancels go at the very top of `FindKeyFocusArea` and
+  `FindAreaUnderMouse`, before any early return.
+- **C5. On target, with a Return pending:**
+  - an arrow key or Tab, then the finish: nothing launches;
+  - a click on a partial result: exactly one launch.
+- **C6. The deadline run must actually test the deadline.** The dbus-monitor timeline must show:
+  - the home `Search("xterm")` reply more than 5 s after the Return, and with results;
+  - the drop-in or service-file override in effect on that bus.
+- **Minor.** `FindKeyFocusArea` also runs during an IME pre-edit, so a key-down there cancels. The outcome is the
+  same.
