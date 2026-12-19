@@ -1,0 +1,21 @@
+UNITY-20261215-006: live check of the published indicator-keyboard 0.0.0+19.10.20240924-0ubuntu1+unity5, target, 2026-12-19 20:18-20:26Z.
+
+Publication:
+- published 2026-12-19T20:17:52Z, snapshot unity-resolute-20261215-006, made on unity-resolute-20261219-001;
+- record /home/claude/coordinator/publish-records/UNITY-20261215-006.json (sha256 8bbab7d7...), signer approval
+  by policy.
+
+Install:
+- target-desktop with the published stack, NTP synchronized;
+- apt's candidate for indicator-keyboard is +unity5 from the live archive; it was reinstalled from it, and the
+  downloaded deb has the sha256 of the gate deb (f5b1c0283ecbc3717658cd92c8f465efb97693218a8b14af8fa0b8a791ea622a);
+  dpkg -V is clean.
+
+After a cold boot:
+- the service runs the installed binary (no "(deleted)" maps); SIGTERM is not caught (SigCgt 0000000100000000);
+- 5 restarts: stops mean 0.012 s, max 0.024 s, no timeout;
+- layout switching through the indicator's `current` action: gb,us -> us and back (a first attempt right after the
+  last restart came before the service had its bus name again and was repeated once it had);
+- the poweroff before this boot: the service ended without a stop timeout (it exited on the loss of X).
+
+Result: PASS.
