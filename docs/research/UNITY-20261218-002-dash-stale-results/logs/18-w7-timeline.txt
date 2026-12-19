@@ -1,0 +1,28 @@
+  -4.144 CALL SetViewType :1.83->com.canonical.Unity.Scope.Home serial=1999 uint32 2 | method return time=1797711021.936687 sender=:1.85 -> destination=:1.83 serial=3
+  -4.143 METHOD RETURN SetViewType from :1.85 to :1.83 (call at -4.144, took 0.001 s)
+  -4.091 CALL Search :1.83->com.canonical.Unity.Scope.Home serial=2000 string "0x61b2e7537990" | string "pluma"
+  -4.089 CALL Search :1.85->com.canonical.Unity.Scope.Home serial=348 string "0x61b2e754bee0" | string "pluma"
+  -4.088 CALL Search :1.85->com.canonical.Unity.Scope.Applications serial=349 string "0x63c8570bb050" | string "pluma"
+  -4.086 METHOD RETURN Search from :1.116 to :1.85 (call at -4.088, took 0.002 s)
+  -4.085 METHOD RETURN Search from :1.85 to :1.85 (call at -4.089, took 0.004 s)
+  -4.083 METHOD RETURN Search from :1.85 to :1.83 (call at -4.091, took 0.008 s)
+  -0.354 CALL Search :1.83->com.canonical.Unity.Scope.Home serial=2051 string "0x61b2e7537990" | string "xt"
+  -0.352 CALL Search :1.85->com.canonical.Unity.Scope.Home serial=355 string "0x61b2e754bee0" | string "xt"
+  -0.350 CALL OpenChannel :1.85->com.canonical.Unity.Scope.Applications serial=356 uint32 1 | array [
+  -0.311 CALL Search :1.83->com.canonical.Unity.Scope.Home serial=2052 string "0x61b2e7537990" | string "xte"
+  -0.308 CALL Search :1.85->com.canonical.Unity.Scope.Home serial=357 string "0x61b2e754bee0" | string "xte"
+  -0.222 CALL Search :1.83->com.canonical.Unity.Scope.Home serial=2053 string "0x61b2e7537990" | string "xterm"
+  -0.222 CALL Search :1.85->com.canonical.Unity.Scope.Home serial=359 string "0x61b2e754bee0" | string "xterm"
+  +0.077 CALL Activate :1.83->com.canonical.Unity.Scope.Home serial=2054 string "0x61b2e7537990" | array [
+  +0.078 CALL Activate :1.85->com.canonical.Unity.Scope.Home serial=361 string "0x61b2e754bee0" | array [
+  +2.957 METHOD RETURN OpenChannel from :1.121 to :1.85 (call at -0.350, took 3.308 s)
+  +2.960 CALL Search :1.85->com.canonical.Unity.Scope.Applications serial=374 string "0x55e9e00f67a0" | string "xterm"
+  +2.960 CALL Activate :1.85->com.canonical.Unity.Scope.Applications serial=375 string "0x55e9e00f67a0" | array [
+  +2.965 METHOD RETURN Activate from :1.121 to :1.85 (call at +2.960, took 0.006 s)
+  +2.967 METHOD RETURN Activate from :1.85 to :1.85 (call at +0.078, took 2.889 s)
+  +2.967 METHOD RETURN Activate from :1.85 to :1.83 (call at +0.077, took 2.891 s)
+  +2.978 METHOD RETURN Search from :1.121 to :1.85 (call at +2.960, took 0.018 s)
+  +2.979 METHOD RETURN Search from :1.85 to :1.85 (call at -0.222, took 3.201 s)
+  +2.981 METHOD RETURN Search from :1.85 to :1.83 (call at -0.222, took 3.202 s)
+  +3.024 CALL SetViewType :1.83->com.canonical.Unity.Scope.Home serial=2105 uint32 0 | method return time=1797711029.104119 sender=:1.85 -> destination=:1.83 serial=3
+  +3.024 METHOD RETURN SetViewType from :1.85 to :1.83 (call at +3.024, took 0.000 s)
