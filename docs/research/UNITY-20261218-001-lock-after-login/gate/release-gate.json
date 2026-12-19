@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261218-001",
+  "package": "unity-session",
+  "target_series": "resolute",
+  "candidate_version": "49.4+unity8",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/a/unity-distro-1218-001/packages/unity-session",
+  "source_remote_ref": "origin/a/UNITY-20261218-001-u8",
+  "source_commit": "0df1b02a75329695766e0064409d2fed3d5e028d",
+  "source_tree_hash": "142c5c7d680d095322eaac73575fe9aa7a02a195",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "diff 73f158e..0df1b02 (helper, sleep hook, system service, postrm, packaging), privileges and inputs of the root parts, binding of the tests to the tested build and of the publication build to it, target tests with both screen lockers and both login paths, everyday locking, package transitions, public wording (verifier.md)",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261218-001"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261218-001-lock-after-login/build-gate/UNITY-20261218-001-unity-session-build-manifest.json",
+    "sha256": "380bd788a6cf60839415b11e1229148ee116c37c97bc94cabcc934c57b54526c"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261218-001-lock-after-login/gate/evidence-manifest.json",
+    "sha256": "85affdc102a26241b3f1b17cf343b10a87b334e5d4437f9df972140ffef4d42a"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261218-001-lock-after-login/gate/target-test.txt",
+        "sha256": "ad5d94e86018ef11aa6552ba1937f0960fde0854e91f51a44f35ee37b37395de"
+      },
+      "debs": {
+        "unity-session_49.4+unity8_all.deb": "bd057b2e66deafb2285c34c72685a3673ab9a8ea5cc2a2ede1a2cbf19523e48d"
+      }
+    }
+  }
+}
