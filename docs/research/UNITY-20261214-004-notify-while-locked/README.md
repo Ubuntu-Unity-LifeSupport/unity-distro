@@ -165,4 +165,9 @@ The 50-entry cap and the 4 h age limit remain unit-test only.
 - A bubble already on screen at the lock times out behind it (design).
 - The body of a bubble moved from the live queue into the held list is filtered twice (dc-patch-round1 finding 6).
 - The dnd.h include guard typo is left as found.
+- DESIGN's target check with notify-osd's `G_MESSAGES_DEBUG` log was replaced by behaviour: a spoofed
+  ActiveChanged from a non-owner releases nothing (logs/54, 56), and the name proxy followed the owner from light-locker
+  to compiz in one process (logs/63, 64).
+- Not run on target: notify-send --wait, an append client, Notify within 0–1 s of a lock or unlock, 60
+  notifications, and suspend while held.
 - Covered only by the unit test: the 50-entry cap and the 4 h age limit (expiry now also runs at each hold).

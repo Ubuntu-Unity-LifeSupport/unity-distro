@@ -68,3 +68,42 @@ Two crash reports on this boot are unrelated to notify-osd:
 - `light-locker` SIGABRT at session start, journal "session_id is not set". It happened on the Clean-2 boot
   before the install, in the stock 1.8.0-3ubuntu4: the crash is dated 18:16:14 local, and dpkg.log has the upgrade
   to +unity6 at 18:17:18. The executable timestamp in the report is March 2026.
+
+## Pass 2 (2026-12-19, source 8bea43c, deb sha256 1730547d…)
+
+**Verdict: PASS. Finding: PATCH_CORRECT. Review status: REVIEWED.** The Verifier had no target VM. The verdict rests on
+code review, the Verifier's own unit and mutation runs, and the target logs and screenshots, which it read and viewed.
+
+**Identity.**
+- The series at 8bea43c, applied to the orig tarball (3148c4bf…), is byte-identical to the patch-queue tree 1572499
+  outside debian/.
+- Manifest: source_commit 8bea43c, tree 82a7720.
+- The log, deb, ddeb, dsc and debian.tar.xz match the manifest hashes.
+- The binary in the deb (e5226667…) matches the one installed in logs/62, and `dpkg -V` is clean.
+- The sbuild log shows test-held PASS, with nocheck not set.
+
+**The five missing proofs from pass 1:**
+1. Another do-not-disturb reason at unlock: supplied, by the unit test `discard-all-closes-reason-1` and by fullscreen
+   at unlock on both lockers (logs/63, 64, shots).
+2. Which signal is acted on: sufficient, answered by behaviour.
+   - A spoofed `ActiveChanged(false)` from a non-owner releases nothing (logs/54, 56).
+   - The same notify-osd process followed the name owner from light-locker to compiz between logs/63 and 64, and its
+     releases still worked.
+   - The debug log asked for in the DC round-2 conditions was not produced. This replaces it; recorded as a deviation
+     in README §5.
+3. Unity re-lock summary on screen: supplied (shots/64 relock-05, relock-09).
+4. Bubbles queued behind a visible one: supplied on both lockers. This also kills the "hold only the head" mutation.
+5. Expiry at each hold: in the code (`stack_hold_bubble`, and `stack_notify_held` after the reply).
+
+**Amendment.** Correct, in agreement with dc-patch-round3. test-held passes 16/16 under fatal-warnings. 21 mutations of
+held.c were tried and all were killed, including the two discard mutations that survived pass 1, the age refresh on
+replace and on append, the cap, the expiry and the summary.
+
+**Run 5 on target.** Consistent with README §5. In queued-behind the «2 … C, B» summary is not on screen, because the
+shot was taken while q1 was still visible. For that case only the closes show it; queued-visible does show it.
+
+**Remaining gaps (accepted, recorded):**
+- The placement of the two `held_expire` calls is shown by review only; nothing on target reaches 4 h.
+- The cap, `notify-send --wait`, append clients and suspend while held are unit-only or not run on target.
+- A missed `ActiveChanged(true)` during a re-lock with a summary queued is still not proven harmless.
+- The Verifier did not reproduce the bug before and after the fix itself.
