@@ -187,3 +187,22 @@ the session menu, the user list with two users, logout and poweroff. Tests:
   Accounts name, remove a session, expect no abort and get_user() returning NULL, then the
   name back and the user rebuilt;
 - the package's whole test suite in the build.
+
+## Implementation
+
+indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity3: commit `90ccb2d` (users.c) and `d6acebc`
+(changelog) on Ubuntu-Unity-LifeSupport/indicator-session `a/UNITY-20261219-001`, on `b445fca`.
+Changes 1-5 of the design; users.c only (+71 -9).
+
+Build: sbuild on chroot resolute-amd64-20261218T000000Z, build-gate/ (manifest, log, dsc, source,
+buildinfo). The package build runs no unit tests (Ubuntu switched them off in -0ubuntu3).
+
+## Tests
+
+- Unit test LogOutWithoutAccountsService in scratch builds with the tests switched on
+  (evidence/unit-tests.md): before the fix it aborts on the field assertion; without the refresh
+  handler it fails its user-changed check; with the fix 11/11 Users tests pass, 5 runs of 5. The
+  scratch build of the fix also ran test-service (21), test-actions (18) and test-guest (5): all passed.
+- Target (gate/target-test.txt): the reproduction 0/2 (2/2 on +unity2), another user's session ending
+  while accounts-daemon is down, an accounts-daemon restart with two users logged in, switching from
+  the menus, logout and poweroff: PASS.

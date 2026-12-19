@@ -1,0 +1,153 @@
+=== +unity3 target tests (2026-12-19T17:13:59Z); deb sha256 4f962fdf63872dbb303611de5eda8e13f710e3048bdb20e4b74d06a333e8bcab; test user t1219u2 created
+2026-12-19T17:13:59Z U3-P1 poweroff
+== U3-P1 boot 3028524c prev a1fa96ea indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity3
+assert/abort lines: 6
+гру 19 18:27:28.474157 mike-virtualbox indicator-session-service[22314]: ERROR:./src/backend-dbus/users.c:583:my_get_user: assertion failed: (uid == accounts_user_get_uid (au))
+гру 19 18:27:28.474157 mike-virtualbox indicator-session-service[22314]: Bail out! ERROR:./src/backend-dbus/users.c:583:my_get_user: assertion failed: (uid == accounts_user_get_uid (au))
+гру 19 18:27:30.103126 mike-virtualbox systemd[21389]: indicator-session.service: Main process exited, code=dumped, status=6/ABRT
+гру 19 18:15:46.318676 mike-virtualbox systemd[1238]: Stopping indicator-session.service - Indicator Session Service...
+гру 19 18:15:46.529497 mike-virtualbox systemd[1238]: Stopped indicator-session.service - Indicator Session Service.
+гру 19 18:16:01.740718 mike-virtualbox systemd[1238]: Reached target shutdown.target - Shutdown.
+гру 19 18:16:12.029029 mike-virtualbox systemd[4259]: Reached target shutdown.target - Shutdown.
+гру 19 18:18:34.509138 mike-virtualbox systemd[4500]: Stopping indicator-session.service - Indicator Session Service...
+гру 19 18:18:34.762007 mike-virtualbox systemd[4500]: Stopped indicator-session.service - Indicator Session Service.
+гру 19 18:18:49.132761 mike-virtualbox systemd[4500]: Reached target shutdown.target - Shutdown.
+гру 19 18:18:59.483425 mike-virtualbox systemd[7622]: Reached target shutdown.target - Shutdown.
+crash files: 0 indicator-session, newest: _usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash
+/proc/:0
+NTPSynchronized=yes
+гру 19 19:14:00.328290 mike-virtualbox systemd[1]: Stopped dpkg-db-backup.timer - Daily dpkg database backup timer.
+гру 19 19:14:00.332335 mike-virtualbox systemd[1]: Stopping accounts-daemon.service - Accounts Service...
+гру 19 19:14:00.471143 mike-virtualbox dbus-daemon[850]: [system] Activating via systemd: service name='org.freedesktop.Accounts' unit='accounts-daemon.service' requested
+гру 19 19:14:00.650086 mike-virtualbox systemd[1]: accounts-daemon.service: Deactivated successfully.
+гру 19 19:14:00.652641 mike-virtualbox systemd[1]: Stopped accounts-daemon.service - Accounts Service.
+гру 19 19:14:00.758670 mike-virtualbox systemd[1]: Requested transaction contradicts existing jobs: Transaction for accounts-daemon.service/start is destructive (systemd-
+гру 19 19:14:00.770405 mike-virtualbox dbus-daemon[850]: [system] Activation via systemd failed for unit 'accounts-daemon.service': Transaction for accounts-daemon.servic
+гру 19 19:14:00.776051 mike-virtualbox ayatana-indicat[39113]: Unable to get a proxy on accounts service for touch settings: Ошибка вызова StartServiceByName для org.free
+гру 19 19:14:00.951012 mike-virtualbox systemd[34652]: Stopping indicator-session.service - Indicator Session Service...
+гру 19 19:14:01.134515 mike-virtualbox systemd[34652]: Stopped indicator-session.service - Indicator Session Service.
+pid 2411 deleted: 0
+2026-12-19T17:17:26Z U3-T1 mask+stop accounts-daemon, terminate-session seat0
+indicator pid 2411 version 17.3.20+21.10.20210613.1-0ubuntu5+unity3 deleted maps: 0; seat0 session 4
+Created symlink '/run/systemd/system/accounts-daemon.service' → '/dev/null'.
+before terminate: indicator pid 2411, accounts-daemon inactive
+10 s after terminate: indicator pid now '2411' (was 2411)
+Removed '/run/systemd/system/accounts-daemon.service'.
+гру 19 19:17:15.031391 mike-virtualbox systemd-logind[879]: Removed session 11.
+гру 19 19:17:20.301738 mike-virtualbox systemd-logind[879]: Removed session 12.
+гру 19 19:17:26.784500 mike-virtualbox systemd-logind[879]: Removed session 14.
+гру 19 19:17:30.181308 mike-virtualbox systemd-logind[879]: Removed session 15.
+гру 19 19:17:30.662586 mike-virtualbox systemd-logind[879]: Removed session 4.
+гру 19 19:17:33.611359 mike-virtualbox systemd-logind[879]: Removed session 17.
+гру 19 19:17:36.909664 mike-virtualbox systemd-logind[879]: Removed session 18.
+гру 19 19:17:40.250389 mike-virtualbox systemd-logind[879]: Removed session 19.
+crash files: 0 indicator-session
+-- No entries --
+    PID                  STARTED
+   2411 сб гру 19 19:16:06 2026
+2026-12-19T17:18:59Z U3-T2 mask+stop accounts-daemon, terminate-session seat0
+indicator pid 5955 version 17.3.20+21.10.20210613.1-0ubuntu5+unity3 deleted maps: 0; seat0 session 22
+Created symlink '/run/systemd/system/accounts-daemon.service' → '/dev/null'.
+before terminate: indicator pid 5955, accounts-daemon inactive
+10 s after terminate: indicator pid now '5955' (was 5955)
+Removed '/run/systemd/system/accounts-daemon.service'.
+гру 19 19:19:01.002496 mike-virtualbox systemd-logind[879]: Removed session 26.
+гру 19 19:19:03.795585 mike-virtualbox systemd-logind[879]: Removed session 22.
+гру 19 19:19:04.579076 mike-virtualbox systemd-logind[879]: Removed session 27.
+гру 19 19:19:07.952275 mike-virtualbox systemd-logind[879]: Removed session 29.
+гру 19 19:19:11.278429 mike-virtualbox systemd-logind[879]: Removed session 30.
+crash files: 0 indicator-session
+0
+2026-12-19T17:20:49Z U3-S1 menu item Test Two (switch-to-user t1219u2)
+indicator pid 9308 (17.3.20+21.10.20210613.1-0ubuntu5+unity3)
+((true, signature 's', [<{'active-user': <'mike'>, 'logged-in-users': <['mike']>}>]),)
+'label': <'Блокировка/смена пользователя...'> 'action': <'indicator.switch-to-user'> 'target': <'mike'> 'label': <'Mike'> 'action': <'indicator.switch-to-user'> 'target': <'t1219u2'> 'label': <'Test Two'> 'label': <'Сведения о системе'> 'label': <'Справка Ubuntu…'> 'label': <'Ждущий режим'> 'label': <'Выключить...'> 'label': <'Завершить сеанс...'> 'label': <'Параметры системы...'> 
+
+'switch-to-greeter' 'switch-to-screensaver' 'switch-to-user' 
+()
+33 1000 mike    seat0 8067  user    - no -
+44 1001 t1219u2 seat0 11347 user    - no -
+-- mike:
+indicator pid 9308
+12516 (17.3.20+21.10.20210613.1-0ubuntu5+unity3)
+-- t1219u2:
+12516 (17.3.20+21.10.20210613.1-0ubuntu5+unity3)
+-- mike:
+((true, signature 's', [<{'active-user': <'mike'>, 'logged-in-users': <['t1219u2', 'mike']>}>]),)
+2026-12-19T17:22:10Z U3-R1 systemctl restart accounts-daemon, both users logged in
+pids mike 9308 t1219u2 12516
+accounts-daemon active pid 14393
+pids now mike 9308 t1219u2 12516
+-- mike:
+12516 (17.3.20+21.10.20210613.1-0ubuntu5+unity3)
+((true, signature 's', [<{'active-user': <'mike'>, 'logged-in-users': <['t1219u2', 'mike']>}>]),)
+-- t1219u2:
+12516 (17.3.20+21.10.20210613.1-0ubuntu5+unity3)
+((true, signature 's', [<{'active-user': <'t1219u2'>, 'logged-in-users': <['t1219u2', 'mike']>}>]),)
+гру 19 19:21:51 mike-virtualbox update-notifier[12878]: WARNING:root:timeout reached, exiting
+-- mike menu:
+'label': <'Блокировка/смена пользователя...'> 'action': <'indicator.switch-to-user'> 'target': <'mike'> 'label': <'Mike'> 'action': <'indicator.switch-to-user'> 'target': <'t1219u2'> 'label': <'Test Two'> 'label': <'Сведения о системе'> 'label': <'Справка Ubun
+-- t1219u2 menu:
+'label': <'Блокировка/смена пользователя...'> 'action': <'indicator.switch-to-user'> 'target': <'mike'> 'label': <'Mike'> 'action': <'indicator.switch-to-user'> 'target': <'t1219u2'> 'label': <'Test Two'> 'label': <'Ждущий режим'> 'label': <'Выключить...'> 'la
+2026-12-19T17:22:30Z U3-R2 mask+stop accounts-daemon, terminate t1219u2's seat0 session, unmask+start
+t1219u2 session 44, mike indicator 9308
+daemon down: mike indicator 9308
+((true, signature 's', [<{'active-user': <'mike'>, 'logged-in-users': <['t1219u2', 'mike']>}>]),)
+daemon back: mike indicator 9308
+((true, signature 's', [<{'active-user': <'mike'>, 'logged-in-users': <['mike']>}>]),)
+'label': <'Блокировка/смена пользователя...'> 'action': <'indicator.switch-to-user'> 'target': <'mike'> 'label': <'Mike'> 'action': <'indicator.switch-to-user'> 'target': <'t1219u2'> 'label': <'Test T
+гру 19 19:22:44 mike-virtualbox systemd[11528]: Stopping indicator-session.service - Indicator Session Service...
+гру 19 19:22:44 mike-virtualbox systemd[11528]: Stopped indicator-session.service - Indicator Session Service.
+2026-12-19T17:22:54Z U3-S2 menu item Lock/Switch Account (switch-to-greeter), back to mike
+33 1000 mike    seat0 8067  user          - no -
+c4  109 lightdm seat0 14864 greeter       - no -
+()
+33 1000 mike    seat0 8067  user          - no -
+c4  109 lightdm seat0 14864 greeter       - no -
+2026-12-19T17:23:49Z U3-S3 from t1219u2: menu item Mike (switch-to-user mike)
+33 1000 mike    seat0 8067  user    - no -
+56 1001 t1219u2 seat0 15014 user    - no -
+((true, signature 's', [<{'active-user': <'t1219u2'>, 'logged-in-users': <['t1219u2', 'mike']>}>]),)
+()
+33 1000 mike    seat0 8067  user          - no -
+56 1001 t1219u2 seat0 15014 user          - no -
+c6  109 lightdm seat0 18314 greeter       - no -
+ActiveSession=c6
+((true, signature 's', [<{'active-user': <'mike'>, 'logged-in-users': <['t1219u2', 'mike']>}>]),)
+2026-12-19T17:24:49Z U3-S3 result: greeter for Mike (Unlock), first unlock -> new greeter c6 (session 33 LockedHint=yes), second unlock -> session 33 active. Control without indicator: dm-tool switch-to-user
+2026-12-19T17:26:09Z control without indicator: dm-tool switch mike->t1219u2 and back: one unlock each (sessions left without a light-locker lock). U3-S3's second prompt follows mike's light-locker lock from U3-S2; the switch/lock path (actions.c) is not changed by the patch.
+2026-12-19T17:26:09Z U3-L1 t1219u2 logout (SessionManager.Logout from its session)
+()
+33 1000 mike    seat0 8067  user    - no -
+56 1001 t1219u2 seat0 15014 user    - no -
+((true, signature 's', [<{'active-user': <'mike'>, 'logged-in-users': <['t1219u2', 'mike']>}>]),)
+0
+U3-L1: Logout in the background session had no effect within 30 s; ended instead with loginctl terminate-session 56 (accounts-daemon running)
+33 1000 mike    seat0 8067  user    - no -
+'label': <'Блокировка/смена пользователя...'> 'action': <'indicator.switch-to-user'> 'target': <'mike'> 'label': <'Mike'> 'action': <'indicator.switch-to-user'> 'target': <'t1219u2'> 'label': <'Test Two'> 'label': <'Сведения о системе'> 'label': <'Справка Ubuntu…'> 'label': <'Ждущий режим'> 'label': <'Выключить...'> 'label': <'Завершить сеанс...'> 'label': <'Параметры системы...'> 
+0
+2026-12-19T17:27:01Z U3-L2 mike logout
+== U3-L2 boot 3028524c indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity3
+marker: 2026-12-19T19:27:02.210865+02:00
+assert/abort lines: 0
+гру 19 19:27:02.379864 mike-virtualbox systemd[1229]: Stopping indicator-session.service - Indicator Session Service...
+гру 19 19:27:02.618840 mike-virtualbox systemd[1229]: Stopped indicator-session.service - Indicator Session Service.
+гру 19 19:27:25.815468 mike-virtualbox systemd[20334]: Started indicator-session.service - Indicator Session Service.
+crash files: 0 indicator-session, newest: _usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash
+sessions: 85:mike:20260 86:mike:20334 90:mike:22917 
+((true, signature 's', [<{'active-user': <'mike'>, 'logged-in-users': <['mike']>}>]),)
+2026-12-19T17:28:31Z U3-P2 poweroff
+== U3-P2 boot ac02882f prev 3028524c indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity3
+assert/abort lines: 0
+гру 19 19:17:27.481354 mike-virtualbox systemd[1]: Stopping accounts-daemon.service...
+гру 19 19:17:27.489110 mike-virtualbox systemd[1]: accounts-daemon.service: Deactivated successfully.
+гру 19 19:17:27.489347 mike-virtualbox systemd[1]: Stopped accounts-daemon.service.
+гру 19 19:17:52.468548 mike-virtualbox systemd[1229]: Stopping indicator-session.service - Indicator Session Service...
+гру 19 19:17:52.534409 mike-virtualbox systemd[1229]: Stopped indicator-session.service - Indicator Session Service.
+гру 19 19:18:01.202751 mike-virtualbox systemd[4498]: Reached target shutdown.target - Shutdown.
+гру 19 19:19:00.355939 mike-virtualbox systemd[1]: Stopping accounts-daemon.service...
+гру 19 19:19:00.361748 mike-virtualbox systemd[1]: accounts-daemon.service: Deactivated successfully.
+crash files: 0 indicator-session, newest: _usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash
+0
+indicator pid 2478 (17.3.20+21.10.20210613.1-0ubuntu5+unity3)
+((true, signature 's', [<{'active-user': <'mike'>, 'logged-in-users': <['mike']>}>]),)

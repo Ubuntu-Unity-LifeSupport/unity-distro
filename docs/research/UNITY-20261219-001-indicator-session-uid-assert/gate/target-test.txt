@@ -1,0 +1,32 @@
+UNITY-20261219-001: target test of indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity3, target-desktop, 2026-12-19 17:13-17:36Z.
+
+Tested build:
+- indicator-session_17.3.20+21.10.20210613.1-0ubuntu5+unity3_amd64.deb
+  sha256 4f962fdf63872dbb303611de5eda8e13f710e3048bdb20e4b74d06a333e8bcab
+  (the deb of build-gate/UNITY-20261219-001-indicator-session-build-manifest.json, source d6acebc),
+  installed with dpkg -i over the published +unity2, on the published stack; NTP synchronized.
+- each run used a freshly started indicator-session-service of that version (no "(deleted)" maps).
+- test-only state: a second user t1219u2 "Test Two", removed afterwards with userdel -r.
+
+Results (log: evidence/u3-tests.txt, ev-U3-T1.log, ev-U3-T2.log; state read with evidence/menu-state.sh
+from the service's own org.gtk.Actions / org.gtk.Menus export):
+
+1. Reproduction (evidence/ev-stopad-terminate.sh: accounts-daemon stopped under a runtime mask, then
+   loginctl terminate-session of the user's seat0 session with the user manager up):
+   U3-T1, U3-T2: no assertion, the same service process keeps running (on +unity2: 2/2 abort).
+2. Another user's seat0 session ends while accounts-daemon is down, then the daemon returns (U3-R2):
+   mike's service keeps running; while the daemon is down the switch-to-user state keeps
+   logged-in-users ['t1219u2', 'mike']; after the daemon is back it is ['mike'].
+3. accounts-daemon restart without a mask with two users logged in (U3-R1): both services keep
+   running; both list Mike and Test Two in the menu, logged-in-users ['t1219u2', 'mike'] in both.
+4. Switching (scope of UNITY-20261214-003):
+   - menu item "Test Two" from mike's session: greeter with Test Two selected, login, second session;
+   - menu item "Mike" from Test Two's session: greeter with Mike (logged in, Unlock), session 33 resumed;
+   - "Lock/Switch Account..." (switch-to-greeter) from mike's session: greeter on seat0.
+   Observation, not caused by the change: after "Lock/Switch Account..." locked mike's session through
+   light-locker, the switch back from Test Two needed the password twice (LightDM's unlock, then
+   light-locker's own lock). The same switch with dm-tool from an unlocked session needed it once in
+   each direction. The change touches only users.c, not the switch and lock path (actions.c).
+5. Logout (U3-L2) and two poweroffs (U3-P1, U3-P2): no assertion, no crash file.
+
+Result: PASS.
