@@ -1,0 +1,45 @@
+UNITY-20261214-004: target test of notify-osd 0.9.35+20.04.20191129-3+unity1 (source 8bea43c, sbuild run 5,
+build-unity1-c), target2, 2026-12-19. Details are in README.md section 5, logs/40-65, shots/ and the fix/ scripts.
+
+**Target.**
+- target-desktop-2 from Clean-2, with the restore confirmed in the guest (logs/40: no ~/.dirty, stock notify-osd) and
+  NTP synchronized.
+- The live stack from the archive, then the run-4 deb (logs/41), and for this build the run-5 deb with dpkg -i
+  (logs/62). dpkg -V rc 0; the installed /usr/libexec/notify-osd has the same sha256 as the one in the deb
+  (e5226667...). The sha256 of the deb is listed at the end of this record.
+- The apt-daily timers were disabled for the test boots. The session runs in ru_UA.UTF-8.
+- Each lock set was preceded by a cold boot and a warm-up lock.
+
+**Run-5 build, both lockers** (logs/63 light-locker, owner light-locker; logs/64 Unity's own lock, owner compiz,
+light-locker stopped):
+- An ordinary lock with 3 notifications from 2 apps. Nothing is shown on the lock screen. At unlock the ids get reason
+  1 together and one summary «3 уведомления, пока экран был заблокирован» / «Chat (2), Mail» is shown (shots/63,
+  shots/64).
+- queued-behind, queued-visible: the bubble on screen at the lock stays live and times out on its own. The queued
+  ones are held, get reason 1 at unlock and become «2 … C, B».
+- fs-at-unlock (a fullscreen window up at unlock, 2 held): both ids get reason 1 and no summary is shown.
+- relock-shots (a re-lock with the summary queued behind a critical bubble): one combined «3 … C, B, A» after the
+  critical bubble closes.
+- dbus-monitor shows ActiveChanged only from the owner in these runs.
+
+**Earlier builds of the same patch** (run 4, the same code except for expiry at hold and the unit tests):
+- logs/50 (light-locker), 51 (Unity), 52 (en):
+  - a held single is shown as itself;
+  - unlocked ordinary;
+  - critical is not held;
+  - the synchronous OSD gets id 0 and is not held;
+  - replaces-id keeps the id;
+  - CloseNotification on a held id gives reason 3;
+  - re-lock;
+  - fullscreen discard gives reason 1;
+  - the English summary text.
+- logs/53: the real volume key (XF86AudioRaiseVolume), unlocked and locked.
+- logs/54-61: a spoofed ActiveChanged(false) from a non-owner releases nothing; fullscreen at unlock; queued behind
+  a visible bubble.
+
+**Not counted, kept:** logs/56 queued-visible, logs/57-60 (harness: light-locker re-locks after a lock of about
+10 s; the slow greeter on the first lock after boot; a stale summary on screen). See verifier.md.
+
+**After the tests:** target2 restored to Clean-2 and confirmed in the guest (logs/65).
+
+notify-osd_0.9.35+20.04.20191129-3+unity1_amd64.deb 1730547da678b6f3f7decc93ee85297bfd158e85f27fd84a4b1760e41fc86ebf

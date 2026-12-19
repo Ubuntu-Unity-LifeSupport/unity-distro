@@ -174,6 +174,24 @@ The 50-entry cap and the 4 h age limit remain unit-test only.
 - DESIGN's target check with notify-osd's `G_MESSAGES_DEBUG` log was replaced by behaviour: a spoofed
   ActiveChanged from a non-owner releases nothing (logs/54, 56), and the name proxy followed the owner from light-locker
   to compiz in one process (logs/63, 64).
+- Lock paths covered: light-locker and Unity's own lock, both owners of org.gnome.ScreenSaver. Not covered:
+  unity-session's lock fallback (LightDM Session.Lock, used only when no screen locker has locked, for example a lock
+  or suspend in the first seconds after login). It sets nothing on org.gnome.ScreenSaver, so bubbles that arrive
+  while its greeter is up are shown on the hidden VT and expire, as with stock.
 - Not run on target: notify-send --wait, an append client, Notify within 0–1 s of a lock or unlock, 60
   notifications, and suspend while held.
 - Covered only by the unit test: the 50-entry cap and the 4 h age limit (expiry now also runs at each hold).
+
+## 6. Gate (2026-12-19)
+
+- aptly db backup: /home/claude/backups/UNITY-20261214-004-20261219T173230Z, list sha256
+  f0361f9b19aa5f684b4b496ec08a3ffe4088eb3f546a59d218d016a9224bf258.
+- `aptly repo add` of the run-5 .dsc, .deb and .ddeb (gate/repo-add.txt). Every pool file's sha256 equals the
+  manifest (gate/pool-check.txt).
+- Snapshot unity-resolute-20261214-004 on the live unity-resolute-20261218-001 (the latest publish record; the
+  Packages files under /srv/aptly/public are unchanged since that publication). The diff (gate/snapshot-diff.txt) is
+  only notify-osd, notify-osd-dbgsym and the source, all added.
+- Version safety: SAFE (gate/version-safety.json, 17:34:56Z). The candidate is newer than resolute -3, and both
+  binaries are apt's candidate at their own versions.
+- Peer notice: ACK from A (gate/peer-ack.txt).
+- Target test record: gate/target-test.txt.
