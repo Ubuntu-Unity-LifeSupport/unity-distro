@@ -152,7 +152,15 @@ in place, not autoremoved), screensaver idle-delay 0.
   (README §3.4) in every mode. It is process-local and did not reach the manager in any run.
 - The forward of the empty values from dbus-daemon to the manager is a no-reply message. If it arrives after the
   unset, the manager holds empty values instead of none. This is functionally the same: GTK, Qt and XIM type normally
-  with empty values. It was not seen in the P2 runs.
+  with empty values (verified for GTK 3, Qt 6 and XIM; other toolkits expected from code reading). It was not seen in
+  the P2 runs.
+
+**After the patch review** (dc-patch-round1.md, REVISE):
+- dc69bf7 leaves out XDG_SEAT, XDG_SEAT_PATH, XDG_SESSION_ID, XDG_SESSION_PATH and XDG_VTNR from the re-import,
+  as 95dbus does, and unquotes environment.d values;
+- the baseline with the stock file has none of them in the manager (logs/31);
+- P3 (dc69bf7, placed test-only 22:15:34-22:18:15Z) passes Q1, a quoted environment.d value and E4, with none
+  of them in the manager (logs/32-34).
 
 **Still to do with the real build:** a short repeat with the package installed (Q1, envd, E4 once, autologin), then
 the Verifier.
