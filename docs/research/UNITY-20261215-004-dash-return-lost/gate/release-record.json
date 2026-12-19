@@ -1,0 +1,33 @@
+{
+ "task_id": "UNITY-20261215-004",
+ "package": "unity",
+ "target_series": "resolute",
+ "candidate_version": "7.7.1+26.04.20260306-0ubuntu3+unity23",
+ "source_commit": "a5c6572d7ed39206154d0ae9640c60d1fa984bfc",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/b/UNITY-20261215-004",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261215-004-dash-return-lost/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "diff aca5c04..a5c6572d, unit tests 19/19 + mutations m1-m6 (ut/results, Verifier rerun 19/19 exit 0), build-unity23-b manifest/log/deb hashes, target logs 70-96 (d1-d8, warm 81/84, lock 82) with +unity22 controls 61-63, DC rounds 1-4, REVIEWED",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261215-004-dash-return-lost/gate/target-test.txt",
+  "debs": {
+   "unity_7.7.1+26.04.20260306-0ubuntu3+unity23_amd64.deb": "f518a2a460beab79146e15e40e5c89227f403727dce60640d5a79ab26ddd0bf7",
+   "libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity23_amd64.deb": "b9019e37924fce4ca8deb6655f54bafc280bf91a9b5121edc415255e32481a7e",
+   "unity-services_7.7.1+26.04.20260306-0ubuntu3+unity23_amd64.deb": "de816e149029410765e0dbbb1d8177bf16193b90de96b124123c2ceaadbd4c7d",
+   "unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity23_all.deb": "1cac3e5ee4632b32fa9ccb0506853c2b8cebd6a1c81660986a3d3c5ff15e1a3d",
+   "unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity23_all.deb": "a72ae73cab157674f770690b5d97c425aa20043960c20fd2d9bf13ba6835e6c0"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261215-004-dash-return-lost/README.md",
+  "verification_record": "docs/research/UNITY-20261215-004-dash-return-lost/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}

@@ -1,0 +1,3380 @@
+signal time=1797689297.695057 sender=org.freedesktop.DBus -> destination=:1.119 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+   string ":1.119"
+signal time=1797689297.695092 sender=org.freedesktop.DBus -> destination=:1.119 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+   string ":1.119"
+method return time=1797689297.872571 sender=:1.118 -> destination=:1.81 serial=20 reply_serial=2271
+   array [
+      dict entry(
+         string "ProtocolVersion"
+         variant             int32 1
+      )
+      dict entry(
+         string "Visible"
+         variant             boolean true
+      )
+      dict entry(
+         string "IsMaster"
+         variant             boolean true
+      )
+      dict entry(
+         string "SearchHint"
+         variant             string "Поиск файлов и папок"
+      )
+      dict entry(
+         string "Metadata"
+         variant             array [
+            ]
+      )
+      dict entry(
+         string "OptionalMetadata"
+         variant             array [
+            ]
+      )
+      dict entry(
+         string "Categories"
+         variant             variant                struct {
+                  array [
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "a{sv}"
+                  ]
+                  array [
+                     array [
+                        variant                            string "global"
+                        variant                            string "Файлы и папки"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-files.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "default"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "recent"
+                        variant                            string "Недавние"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-recent.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "default"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "downloads"
+                        variant                            string "Загрузки"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-downloads.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "default"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "folders"
+                        variant                            string "Папки"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-folders.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "default"
+                              )
+                           ]
+                     ]
+                  ]
+                  struct {
+                     uint64 0
+                     uint64 4
+                  }
+                  array [
+                     dict entry(
+                        string "column-names"
+                        variant                            array [
+                           ]
+                     )
+                     dict entry(
+                        string "fields"
+                        variant                            array [
+                           ]
+                     )
+                  ]
+               }
+      )
+      dict entry(
+         string "Filters"
+         variant             variant                struct {
+                  array [
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "a{sv}"
+                     string "b"
+                     string "b"
+                     string "b"
+                  ]
+                  array [
+                     array [
+                        variant                            string "modified"
+                        variant                            string "Последнее изменение"
+                        variant                            string ""
+                        variant                            string "filter-radiooption"
+                        variant                            array [
+                              dict entry(
+                                 string "show-all-button"
+                                 variant                                     boolean true
+                              )
+                              dict entry(
+                                 string "options"
+                                 variant                                     array [
+                                       struct {
+                                          string "last-7-days"
+                                          string "7дней"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "last-30-days"
+                                          string "30 дней"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "last-year"
+                                          string "год"
+                                          string ""
+                                          boolean false
+                                       }
+                                    ]
+                              )
+                           ]
+                        variant                            boolean true
+                        variant                            boolean false
+                        variant                            boolean false
+                     ]
+                     array [
+                        variant                            string "type"
+                        variant                            string "Тип"
+                        variant                            string ""
+                        variant                            string "filter-checkoption"
+                        variant                            array [
+                              dict entry(
+                                 string "show-all-button"
+                                 variant                                     boolean true
+                              )
+                              dict entry(
+                                 string "options"
+                                 variant                                     array [
+                                       struct {
+                                          string "audio"
+                                          string "Аудио"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "videos"
+                                          string "Видео"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "documents"
+                                          string "Документы"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "other"
+                                          string "Другое"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "images"
+                                          string "Изображения"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "folders"
+                                          string "Папки"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "presentations"
+                                          string "Презентации"
+                                          string ""
+                                          boolean false
+                                       }
+                                    ]
+                              )
+                           ]
+                        variant                            boolean true
+                        variant                            boolean false
+                        variant                            boolean false
+                     ]
+                     array [
+                        variant                            string "size"
+                        variant                            string "Размер"
+                        variant                            string ""
+                        variant                            string "filter-multirange"
+                        variant                            array [
+                              dict entry(
+                                 string "show-all-button"
+                                 variant                                     boolean true
+                              )
+                              dict entry(
+                                 string "options"
+                                 variant                                     array [
+                                       struct {
+                                          string "1KB"
+                                          string "1КБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "100KB"
+                                          string "100КБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "1MB"
+                                          string "1МБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "10MB"
+                                          string "10МБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "100MB"
+                                          string "100МБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "1GB"
+                                          string "1ГБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string ">1GB"
+                                          string ">1ГБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                    ]
+                              )
+                           ]
+                        variant                            boolean true
+                        variant                            boolean false
+                        variant                            boolean false
+                     ]
+                  ]
+                  struct {
+                     uint64 0
+                     uint64 3
+                  }
+                  array [
+                     dict entry(
+                        string "column-names"
+                        variant                            array [
+                           ]
+                     )
+                     dict entry(
+                        string "fields"
+                        variant                            array [
+                           ]
+                     )
+                  ]
+               }
+      )
+      dict entry(
+         string "Hints"
+         variant             array [
+            ]
+      )
+   ]
+method call time=1797689297.873446 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=2272 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=OpenChannel
+   uint32 0
+   array [
+      dict entry(
+         string "diff-model"
+         variant             boolean true
+      )
+   ]
+method call time=1797689297.874457 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=2273 path=/com/canonical/unity/masterscope/applications; interface=com.canonical.Unity.Scope; member=OpenChannel
+   uint32 0
+   array [
+      dict entry(
+         string "diff-model"
+         variant             boolean true
+      )
+   ]
+method return time=1797689297.877152 sender=org.freedesktop.DBus -> destination=:1.118 serial=13 reply_serial=21
+method return time=1797689297.877161 sender=org.freedesktop.DBus -> destination=:1.118 serial=14 reply_serial=23
+method return time=1797689297.877447 sender=org.freedesktop.DBus -> destination=:1.118 serial=16 reply_serial=24
+   uint32 1
+method return time=1797689297.879070 sender=org.freedesktop.DBus -> destination=:1.118 serial=17 reply_serial=25
+method return time=1797689297.879586 sender=org.freedesktop.DBus -> destination=:1.118 serial=18 reply_serial=26
+   string ":1.118"
+method return time=1797689297.879594 sender=org.freedesktop.DBus -> destination=:1.118 serial=19 reply_serial=27
+method return time=1797689297.879595 sender=org.freedesktop.DBus -> destination=:1.118 serial=20 reply_serial=29
+method return time=1797689297.880057 sender=org.freedesktop.DBus -> destination=:1.118 serial=22 reply_serial=30
+   uint32 1
+method return time=1797689297.880065 sender=org.freedesktop.DBus -> destination=:1.118 serial=23 reply_serial=31
+method return time=1797689297.880067 sender=org.freedesktop.DBus -> destination=:1.118 serial=24 reply_serial=32
+   string ":1.118"
+method return time=1797689297.881518 sender=org.freedesktop.DBus -> destination=:1.118 serial=25 reply_serial=35
+method return time=1797689297.881526 sender=:1.118 -> destination=:1.81 serial=36 reply_serial=2272
+   array [
+      dict entry(
+         string "model-swarm-name"
+         variant             string "com.canonical.Unity.Master.Scope.home.T2822678932950"
+      )
+   ]
+   string "0x650957df73c0"
+method return time=1797689297.881537 sender=:1.118 -> destination=:1.81 serial=39 reply_serial=2273
+   array [
+      dict entry(
+         string "model-swarm-name"
+         variant             string "com.canonical.Unity.Master.Scope.applications.T2822694017407"
+      )
+   ]
+   string "0x650957debc90"
+method call time=1797689297.906113 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=2274 path=/com/canonical/unity/masterscope/files; interface=com.canonical.Unity.Scope; member=OpenChannel
+   uint32 0
+   array [
+      dict entry(
+         string "diff-model"
+         variant             boolean true
+      )
+   ]
+method return time=1797689297.907536 sender=org.freedesktop.DBus -> destination=:1.118 serial=26 reply_serial=42
+method return time=1797689297.907546 sender=org.freedesktop.DBus -> destination=:1.118 serial=27 reply_serial=44
+method return time=1797689297.908107 sender=org.freedesktop.DBus -> destination=:1.118 serial=29 reply_serial=45
+   uint32 1
+method return time=1797689297.908115 sender=org.freedesktop.DBus -> destination=:1.118 serial=30 reply_serial=46
+method return time=1797689297.908117 sender=org.freedesktop.DBus -> destination=:1.118 serial=31 reply_serial=47
+   string ":1.118"
+method return time=1797689297.909381 sender=:1.118 -> destination=:1.81 serial=50 reply_serial=2274
+   array [
+      dict entry(
+         string "model-swarm-name"
+         variant             string "com.canonical.Unity.Master.Scope.files.T2823005832227"
+      )
+   ]
+   string "0x650957df7290"
+method call time=1797689298.194122 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=2275 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=SetViewType
+   uint32 2
+method return time=1797689298.195303 sender=:1.118 -> destination=:1.81 serial=52 reply_serial=2275
+method return time=1797689298.265880 sender=:1.43 -> destination=:1.80 serial=1926 reply_serial=1053
+   string ""
+method return time=1797689298.271080 sender=:1.43 -> destination=:1.80 serial=1927 reply_serial=1054
+   string ""
+method return time=1797689298.275179 sender=:1.29 -> destination=:1.81 serial=1484 reply_serial=2276
+   string ""
+method return time=1797689298.287363 sender=:1.29 -> destination=:1.81 serial=1485 reply_serial=2278
+   string ""
+method return time=1797689298.295604 sender=:1.29 -> destination=:1.81 serial=1486 reply_serial=2280
+   string ""
+method return time=1797689298.303095 sender=:1.29 -> destination=:1.81 serial=1487 reply_serial=2282
+   string ""
+method return time=1797689298.311231 sender=:1.29 -> destination=:1.81 serial=1488 reply_serial=2284
+   string ""
+method return time=1797689298.318298 sender=:1.29 -> destination=:1.81 serial=1489 reply_serial=2286
+   string ""
+method return time=1797689298.323603 sender=:1.29 -> destination=:1.81 serial=1490 reply_serial=2288
+   string ""
+method return time=1797689298.329216 sender=org.freedesktop.DBus -> destination=:1.81 serial=894 reply_serial=2290
+method return time=1797689298.329670 sender=org.freedesktop.DBus -> destination=:1.81 serial=895 reply_serial=2292
+method return time=1797689298.329677 sender=org.freedesktop.DBus -> destination=:1.81 serial=896 reply_serial=2293
+   uint32 2
+method return time=1797689298.330361 sender=org.freedesktop.DBus -> destination=:1.81 serial=897 reply_serial=2294
+method return time=1797689298.330760 sender=org.freedesktop.DBus -> destination=:1.81 serial=898 reply_serial=2295
+   string ":1.118"
+method return time=1797689298.366086 sender=org.freedesktop.DBus -> destination=:1.81 serial=899 reply_serial=2296
+method return time=1797689298.366101 sender=org.freedesktop.DBus -> destination=:1.81 serial=900 reply_serial=2298
+method return time=1797689298.366299 sender=org.freedesktop.DBus -> destination=:1.81 serial=901 reply_serial=2299
+   uint32 2
+method return time=1797689298.366306 sender=org.freedesktop.DBus -> destination=:1.81 serial=902 reply_serial=2300
+method return time=1797689298.368442 sender=org.freedesktop.DBus -> destination=:1.81 serial=903 reply_serial=2301
+   string ":1.118"
+method call time=1797689298.387373 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=2302 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=Search
+   string "0x650957df73c0"
+   string ""
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+   ]
+signal time=1797689298.389838 sender=:1.118 -> destination=(null destination) serial=53 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=FilterSettingsChanged
+   string "0x650957df73c0"
+   array [
+      struct {
+         string "sources"
+         string "Источники"
+         string ""
+         string "filter-checkoption"
+         array [
+            dict entry(
+               string "show-all-button"
+               variant                   boolean false
+            )
+            dict entry(
+               string "options"
+               variant                   array [
+                     struct {
+                        string "applications-scopes.scope"
+                        string "Надстройки поиска"
+                        string ""
+                        boolean true
+                     }
+                     struct {
+                        string "applications-applications.scope"
+                        string "Приложения"
+                        string ""
+                        boolean true
+                     }
+                     struct {
+                        string "files-local.scope"
+                        string "Файлы и папки"
+                        string ""
+                        boolean true
+                     }
+                  ]
+            )
+         ]
+         boolean true
+         boolean false
+         boolean true
+      }
+      struct {
+         string "categories"
+         string "Категории"
+         string ""
+         string "filter-checkoption"
+         array [
+            dict entry(
+               string "show-all-button"
+               variant                   boolean false
+            )
+            dict entry(
+               string "options"
+               variant                   array [
+                     struct {
+                        string "applications.scope"
+                        string "Приложения"
+                        string ""
+                        boolean true
+                     }
+                     struct {
+                        string "files.scope"
+                        string "Файлы и папки"
+                        string ""
+                        boolean true
+                     }
+                  ]
+            )
+         ]
+         boolean true
+         boolean false
+         boolean true
+      }
+   ]
+signal time=1797689298.389936 sender=:1.118 -> destination=(null destination) serial=54 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=FilterSettingsChanged
+   string "0x650957df73c0"
+   array [
+      struct {
+         string "sources"
+         string "Источники"
+         string ""
+         string "filter-checkoption"
+         array [
+            dict entry(
+               string "show-all-button"
+               variant                   boolean false
+            )
+            dict entry(
+               string "options"
+               variant                   array [
+                     struct {
+                        string "applications-scopes.scope"
+                        string "Надстройки поиска"
+                        string ""
+                        boolean true
+                     }
+                     struct {
+                        string "applications-applications.scope"
+                        string "Приложения"
+                        string ""
+                        boolean true
+                     }
+                     struct {
+                        string "files-local.scope"
+                        string "Файлы и папки"
+                        string ""
+                        boolean true
+                     }
+                  ]
+            )
+         ]
+         boolean true
+         boolean false
+         boolean true
+      }
+      struct {
+         string "categories"
+         string "Категории"
+         string ""
+         string "filter-checkoption"
+         array [
+            dict entry(
+               string "show-all-button"
+               variant                   boolean false
+            )
+            dict entry(
+               string "options"
+               variant                   array [
+                     struct {
+                        string "applications.scope"
+                        string "Приложения"
+                        string ""
+                        boolean true
+                     }
+                     struct {
+                        string "files.scope"
+                        string "Файлы и папки"
+                        string ""
+                        boolean true
+                     }
+                  ]
+            )
+         ]
+         boolean true
+         boolean false
+         boolean true
+      }
+   ]
+method return time=1797689298.390418 sender=:1.43 -> destination=:1.81 serial=1928 reply_serial=2303
+   string "/org/ayatana/bamf/window/56623109"
+method return time=1797689298.391462 sender=org.freedesktop.DBus -> destination=:1.118 serial=32 reply_serial=55
+method return time=1797689298.391473 sender=org.freedesktop.DBus -> destination=:1.118 serial=33 reply_serial=56
+   uint32 2
+method return time=1797689298.391477 sender=org.freedesktop.DBus -> destination=:1.118 serial=34 reply_serial=57
+   uint32 2
+method return time=1797689298.393430 sender=:1.43 -> destination=:1.81 serial=1929 reply_serial=2304
+   array [
+      string "/org/ayatana/bamf/window/33554472"
+      string "/org/ayatana/bamf/window/58720288"
+      string "/org/ayatana/bamf/window/56623106"
+      string "/org/ayatana/bamf/window/56623107"
+      string "/org/ayatana/bamf/window/56623108"
+      string "/org/ayatana/bamf/window/56623109"
+      string "/org/ayatana/bamf/window/56623110"
+   ]
+method return time=1797689298.395445 sender=org.freedesktop.DBus -> destination=:1.118 serial=35 reply_serial=58
+   string ":1.118"
+method return time=1797689298.395651 sender=org.freedesktop.DBus -> destination=:1.118 serial=36 reply_serial=59
+   string ":1.118"
+method return time=1797689298.396592 sender=org.freedesktop.DBus -> destination=:1.81 serial=904 reply_serial=2307
+method return time=1797689298.396603 sender=org.freedesktop.DBus -> destination=:1.81 serial=905 reply_serial=2309
+method return time=1797689298.396605 sender=org.freedesktop.DBus -> destination=:1.81 serial=906 reply_serial=2310
+   uint32 2
+method return time=1797689298.396608 sender=org.freedesktop.DBus -> destination=:1.81 serial=907 reply_serial=2311
+method return time=1797689298.396609 sender=org.freedesktop.DBus -> destination=:1.81 serial=908 reply_serial=2312
+   string ":1.118"
+method return time=1797689298.396612 sender=:1.118 -> destination=:1.81 serial=60 reply_serial=2305
+   array [
+      string ":1.118"
+   ]
+method return time=1797689298.396617 sender=:1.118 -> destination=:1.81 serial=61 reply_serial=2313
+   array [
+      string ":1.118"
+   ]
+method return time=1797689298.398585 sender=org.freedesktop.DBus -> destination=:1.118 serial=37 reply_serial=62
+   string ":1.118"
+method return time=1797689298.398604 sender=org.freedesktop.DBus -> destination=:1.118 serial=38 reply_serial=63
+method return time=1797689298.398613 sender=org.freedesktop.DBus -> destination=:1.118 serial=39 reply_serial=64
+method return time=1797689298.399124 sender=org.freedesktop.DBus -> destination=:1.118 serial=40 reply_serial=65
+   uint32 2
+method return time=1797689298.399133 sender=org.freedesktop.DBus -> destination=:1.118 serial=41 reply_serial=66
+method return time=1797689298.399134 sender=org.freedesktop.DBus -> destination=:1.118 serial=42 reply_serial=67
+method return time=1797689298.399136 sender=org.freedesktop.DBus -> destination=:1.118 serial=43 reply_serial=68
+   uint32 2
+method return time=1797689298.399138 sender=:1.118 -> destination=:1.81 serial=69 reply_serial=2306
+   string "com.canonical.Unity.Master.Scope.home.T2822678932950"
+   array [
+      string "s"
+      string "s"
+      string "u"
+      string "u"
+      string "s"
+      string "s"
+      string "s"
+      string "s"
+      string "a{sv}"
+   ]
+   array [
+   ]
+   array [
+   ]
+   array [
+   ]
+   struct {
+      uint64 0
+      uint64 0
+   }
+   array [
+      dict entry(
+         string "column-names"
+         variant             array [
+               string "uri"
+               string "icon_hint"
+               string "category"
+               string "result_type"
+               string "mimetype"
+               string "title"
+               string "comment"
+               string "dnd_uri"
+               string "metadata"
+            ]
+      )
+      dict entry(
+         string "fields"
+         variant             array [
+            ]
+      )
+   ]
+method return time=1797689298.399184 sender=:1.118 -> destination=:1.81 serial=70 reply_serial=2314
+   string "com.canonical.Unity.Master.Scope.applications.T2822694017407"
+   array [
+      string "s"
+      string "s"
+      string "u"
+      string "u"
+      string "s"
+      string "s"
+      string "s"
+      string "s"
+      string "a{sv}"
+   ]
+   array [
+   ]
+   array [
+   ]
+   array [
+   ]
+   struct {
+      uint64 0
+      uint64 0
+   }
+   array [
+      dict entry(
+         string "column-names"
+         variant             array [
+               string "uri"
+               string "icon_hint"
+               string "category"
+               string "result_type"
+               string "mimetype"
+               string "title"
+               string "comment"
+               string "dnd_uri"
+               string "metadata"
+            ]
+      )
+      dict entry(
+         string "fields"
+         variant             array [
+               struct {
+                  uint32 8
+                  string "scope_disabled"
+                  string "u"
+               }
+            ]
+      )
+   ]
+method return time=1797689298.399552 sender=org.freedesktop.DBus -> destination=:1.118 serial=44 reply_serial=71
+   string ":1.118"
+method return time=1797689298.400126 sender=org.freedesktop.DBus -> destination=:1.118 serial=45 reply_serial=72
+   string ":1.118"
+method return time=1797689298.401193 sender=:1.118 -> destination=:1.118 serial=75 reply_serial=73
+   array [
+      dict entry(
+         string "ProtocolVersion"
+         variant             int32 1
+      )
+      dict entry(
+         string "Visible"
+         variant             boolean true
+      )
+      dict entry(
+         string "IsMaster"
+         variant             boolean true
+      )
+      dict entry(
+         string "SearchHint"
+         variant             string "Поиск приложений"
+      )
+      dict entry(
+         string "Metadata"
+         variant             array [
+            ]
+      )
+      dict entry(
+         string "OptionalMetadata"
+         variant             array [
+               dict entry(
+                  string "scope_disabled"
+                  string "u"
+               )
+            ]
+      )
+      dict entry(
+         string "Categories"
+         variant             variant                struct {
+                  array [
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "a{sv}"
+                  ]
+                  array [
+                     array [
+                        variant                            string "global"
+                        variant                            string "Приложения"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-apps.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "apps"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "apps"
+                        variant                            string "Приложения"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-apps.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "apps"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "recently-used"
+                        variant                            string "Недавние"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-apps.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "apps"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "recent"
+                        variant                            string "Недавние"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-apps.svg"
+                        variant                            string "special"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "apps"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "installed"
+                        variant                            string "Установленные"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-installed.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "apps"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "more"
+                        variant                            string "Другие варианты"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-treat-yourself.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "apps"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "updates"
+                        variant                            string "Обновления"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-installed.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "apps"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "scopes"
+                        variant                            string "Поисковые надстройки"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-installed.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "renderer-hint"
+                                 variant                                     string "toggled"
+                              )
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "apps"
+                              )
+                           ]
+                     ]
+                  ]
+                  struct {
+                     uint64 0
+                     uint64 8
+                  }
+                  array [
+                     dict entry(
+                        string "column-names"
+                        variant                            array [
+                           ]
+                     )
+                     dict entry(
+                        string "fields"
+                        variant                            array [
+                           ]
+                     )
+                  ]
+               }
+      )
+      dict entry(
+         string "Filters"
+         variant             variant                struct {
+                  array [
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "a{sv}"
+                     string "b"
+                     string "b"
+                     string "b"
+                  ]
+                  array [
+                     array [
+                        variant                            string "type"
+                        variant                            string "Тип"
+                        variant                            string ""
+                        variant                            string "filter-checkoption"
+                        variant                            array [
+                              dict entry(
+                                 string "show-all-button"
+                                 variant                                     boolean true
+                              )
+                              dict entry(
+                                 string "options"
+                                 variant                                     array [
+                                       struct {
+                                          string "graphics"
+                                          string "Графика"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "game"
+                                          string "Игры"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "internet"
+                                          string "Интернет"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "media"
+                                          string "Мультимедиа"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "science-and-engineering"
+                                          string "Наука и проектирование"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "education"
+                                          string "Образование"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "office"
+                                          string "Офис"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "customisation"
+                                          string "Персонализация"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "scopes"
+                                          string "Поисковые плагины"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "developer"
+                                          string "Разработка"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "system"
+                                          string "Система"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "accessibility"
+                                          string "Специальные возможности"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "accessories"
+                                          string "Стандартные"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "fonts"
+                                          string "Шрифты"
+                                          string ""
+                                          boolean false
+                                       }
+                                    ]
+                              )
+                           ]
+                        variant                            boolean true
+                        variant                            boolean false
+                        variant                            boolean false
+                     ]
+                     array [
+                        variant                            string "unity-sources"
+                        variant                            string "Источники"
+                        variant                            string ""
+                        variant                            string "filter-checkoption"
+                        variant                            array [
+                              dict entry(
+                                 string "show-all-button"
+                                 variant                                     boolean true
+                              )
+                              dict entry(
+                                 string "options"
+                                 variant                                     array [
+                                       struct {
+                                          string "local"
+                                          string "Локальные приложения"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "usc"
+                                          string "Центр приложений"
+                                          string ""
+                                          boolean false
+                                       }
+                                    ]
+                              )
+                           ]
+                        variant                            boolean true
+                        variant                            boolean false
+                        variant                            boolean false
+                     ]
+                  ]
+                  struct {
+                     uint64 0
+                     uint64 2
+                  }
+                  array [
+                     dict entry(
+                        string "column-names"
+                        variant                            array [
+                           ]
+                     )
+                     dict entry(
+                        string "fields"
+                        variant                            array [
+                           ]
+                     )
+                  ]
+               }
+      )
+      dict entry(
+         string "Hints"
+         variant             array [
+            ]
+      )
+   ]
+method return time=1797689298.402011 sender=:1.118 -> destination=:1.118 serial=76 reply_serial=74
+   array [
+      dict entry(
+         string "ProtocolVersion"
+         variant             int32 1
+      )
+      dict entry(
+         string "Visible"
+         variant             boolean true
+      )
+      dict entry(
+         string "IsMaster"
+         variant             boolean true
+      )
+      dict entry(
+         string "SearchHint"
+         variant             string "Поиск файлов и папок"
+      )
+      dict entry(
+         string "Metadata"
+         variant             array [
+            ]
+      )
+      dict entry(
+         string "OptionalMetadata"
+         variant             array [
+            ]
+      )
+      dict entry(
+         string "Categories"
+         variant             variant                struct {
+                  array [
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "a{sv}"
+                  ]
+                  array [
+                     array [
+                        variant                            string "global"
+                        variant                            string "Файлы и папки"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-files.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "default"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "recent"
+                        variant                            string "Недавние"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-recent.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "default"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "downloads"
+                        variant                            string "Загрузки"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-downloads.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "default"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "folders"
+                        variant                            string "Папки"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-folders.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "default"
+                              )
+                           ]
+                     ]
+                  ]
+                  struct {
+                     uint64 0
+                     uint64 4
+                  }
+                  array [
+                     dict entry(
+                        string "column-names"
+                        variant                            array [
+                           ]
+                     )
+                     dict entry(
+                        string "fields"
+                        variant                            array [
+                           ]
+                     )
+                  ]
+               }
+      )
+      dict entry(
+         string "Filters"
+         variant             variant                struct {
+                  array [
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "a{sv}"
+                     string "b"
+                     string "b"
+                     string "b"
+                  ]
+                  array [
+                     array [
+                        variant                            string "modified"
+                        variant                            string "Последнее изменение"
+                        variant                            string ""
+                        variant                            string "filter-radiooption"
+                        variant                            array [
+                              dict entry(
+                                 string "show-all-button"
+                                 variant                                     boolean true
+                              )
+                              dict entry(
+                                 string "options"
+                                 variant                                     array [
+                                       struct {
+                                          string "last-7-days"
+                                          string "7дней"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "last-30-days"
+                                          string "30 дней"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "last-year"
+                                          string "год"
+                                          string ""
+                                          boolean false
+                                       }
+                                    ]
+                              )
+                           ]
+                        variant                            boolean true
+                        variant                            boolean false
+                        variant                            boolean false
+                     ]
+                     array [
+                        variant                            string "type"
+                        variant                            string "Тип"
+                        variant                            string ""
+                        variant                            string "filter-checkoption"
+                        variant                            array [
+                              dict entry(
+                                 string "show-all-button"
+                                 variant                                     boolean true
+                              )
+                              dict entry(
+                                 string "options"
+                                 variant                                     array [
+                                       struct {
+                                          string "audio"
+                                          string "Аудио"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "videos"
+                                          string "Видео"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "documents"
+                                          string "Документы"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "other"
+                                          string "Другое"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "images"
+                                          string "Изображения"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "folders"
+                                          string "Папки"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "presentations"
+                                          string "Презентации"
+                                          string ""
+                                          boolean false
+                                       }
+                                    ]
+                              )
+                           ]
+                        variant                            boolean true
+                        variant                            boolean false
+                        variant                            boolean false
+                     ]
+                     array [
+                        variant                            string "size"
+                        variant                            string "Размер"
+                        variant                            string ""
+                        variant                            string "filter-multirange"
+                        variant                            array [
+                              dict entry(
+                                 string "show-all-button"
+                                 variant                                     boolean true
+                              )
+                              dict entry(
+                                 string "options"
+                                 variant                                     array [
+                                       struct {
+                                          string "1KB"
+                                          string "1КБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "100KB"
+                                          string "100КБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "1MB"
+                                          string "1МБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "10MB"
+                                          string "10МБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "100MB"
+                                          string "100МБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "1GB"
+                                          string "1ГБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string ">1GB"
+                                          string ">1ГБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                    ]
+                              )
+                           ]
+                        variant                            boolean true
+                        variant                            boolean false
+                        variant                            boolean false
+                     ]
+                  ]
+                  struct {
+                     uint64 0
+                     uint64 3
+                  }
+                  array [
+                     dict entry(
+                        string "column-names"
+                        variant                            array [
+                           ]
+                     )
+                     dict entry(
+                        string "fields"
+                        variant                            array [
+                           ]
+                     )
+                  ]
+               }
+      )
+      dict entry(
+         string "Hints"
+         variant             array [
+            ]
+      )
+   ]
+method call time=1797689298.402517 sender=:1.118 -> destination=com.canonical.Unity.Scope.Home serial=77 path=/com/canonical/unity/masterscope/applications; interface=com.canonical.Unity.Scope; member=OpenChannel
+   uint32 1
+   array [
+      dict entry(
+         string "private-channel"
+         variant             boolean true
+      )
+   ]
+method call time=1797689298.402538 sender=:1.118 -> destination=com.canonical.Unity.Scope.Home serial=78 path=/com/canonical/unity/masterscope/files; interface=com.canonical.Unity.Scope; member=OpenChannel
+   uint32 1
+   array [
+      dict entry(
+         string "private-channel"
+         variant             boolean true
+      )
+   ]
+method return time=1797689298.403198 sender=org.freedesktop.DBus -> destination=:1.118 serial=46 reply_serial=79
+method return time=1797689298.403992 sender=:1.118 -> destination=:1.118 serial=80 reply_serial=77
+   array [
+      dict entry(
+         string "model-swarm-name"
+         variant             string "com.canonical.Unity.Master.Scope.applications.T2827964595704"
+      )
+   ]
+   string "0x650957e0b4b0"
+method call time=1797689298.404155 sender=:1.118 -> destination=com.canonical.Unity.Scope.Home serial=81 path=/com/canonical/unity/masterscope/applications; interface=com.canonical.Unity.Scope; member=Search
+   string "0x650957e0b4b0"
+   string ""
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+      dict entry(
+         string "subscopes-filter"
+         variant             array [
+               string "applications-applications.scope"
+               string "applications-scopes.scope"
+            ]
+      )
+   ]
+method return time=1797689298.404411 sender=:1.118 -> destination=:1.118 serial=82 reply_serial=78
+   array [
+      dict entry(
+         string "model-swarm-name"
+         variant             string "com.canonical.Unity.Master.Scope.files.T282797547487"
+      )
+   ]
+   string "0x650957e19920"
+method call time=1797689298.405166 sender=:1.118 -> destination=com.canonical.Unity.Scope.Home serial=83 path=/com/canonical/unity/masterscope/files; interface=com.canonical.Unity.Scope; member=Search
+   string "0x650957e19920"
+   string ""
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+      dict entry(
+         string "subscopes-filter"
+         variant             array [
+               string "files-local.scope"
+            ]
+      )
+   ]
+signal time=1797689298.410204 sender=:1.118 -> destination=(null destination) serial=84 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=CategoryOrderChanged
+   string "0x650957df73c0"
+   array [
+      uint32 12
+      uint32 10
+      uint32 14
+      uint32 4
+      uint32 18
+      uint32 1
+      uint32 16
+      uint32 9
+      uint32 19
+      uint32 6
+      uint32 7
+      uint32 20
+      uint32 3
+      uint32 11
+      uint32 15
+      uint32 13
+      uint32 2
+      uint32 0
+      uint32 5
+      uint32 8
+      uint32 17
+   ]
+method return time=1797689298.410244 sender=org.freedesktop.DBus -> destination=:1.118 serial=47 reply_serial=85
+method return time=1797689298.410430 sender=org.freedesktop.DBus -> destination=:1.118 serial=48 reply_serial=86
+   uint32 2
+method return time=1797689298.410436 sender=org.freedesktop.DBus -> destination=:1.118 serial=49 reply_serial=87
+method return time=1797689298.410674 sender=org.freedesktop.DBus -> destination=:1.118 serial=50 reply_serial=90
+   string ":1.89"
+method return time=1797689298.412091 sender=org.freedesktop.DBus -> destination=:1.118 serial=51 reply_serial=91
+   string ":1.89"
+method return time=1797689298.412309 sender=org.freedesktop.DBus -> destination=:1.118 serial=52 reply_serial=92
+method return time=1797689298.412523 sender=org.freedesktop.DBus -> destination=:1.118 serial=53 reply_serial=93
+method return time=1797689298.413325 sender=org.freedesktop.DBus -> destination=:1.118 serial=54 reply_serial=94
+   uint32 2
+method return time=1797689298.414039 sender=org.freedesktop.DBus -> destination=:1.118 serial=55 reply_serial=95
+   string ":1.89"
+method return time=1797689298.415297 sender=:1.89 -> destination=:1.118 serial=148 reply_serial=96
+   array [
+      dict entry(
+         string "ProtocolVersion"
+         variant             int32 1
+      )
+      dict entry(
+         string "Visible"
+         variant             boolean true
+      )
+      dict entry(
+         string "IsMaster"
+         variant             boolean false
+      )
+      dict entry(
+         string "SearchHint"
+         variant             string "Поиск файлов и папок"
+      )
+      dict entry(
+         string "Metadata"
+         variant             array [
+            ]
+      )
+      dict entry(
+         string "OptionalMetadata"
+         variant             array [
+            ]
+      )
+      dict entry(
+         string "Categories"
+         variant             variant                struct {
+                  array [
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "a{sv}"
+                  ]
+                  array [
+                     array [
+                        variant                            string "global"
+                        variant                            string "Файлы и папки"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-folders.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "default"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "recent"
+                        variant                            string "Недавние"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-recent.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "default"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "downloads"
+                        variant                            string "Загрузки"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-downloads.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "default"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "folders"
+                        variant                            string "Папки"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-folders.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "default"
+                              )
+                           ]
+                     ]
+                  ]
+                  struct {
+                     uint64 0
+                     uint64 4
+                  }
+                  array [
+                     dict entry(
+                        string "column-names"
+                        variant                            array [
+                           ]
+                     )
+                     dict entry(
+                        string "fields"
+                        variant                            array [
+                           ]
+                     )
+                  ]
+               }
+      )
+      dict entry(
+         string "Filters"
+         variant             variant                struct {
+                  array [
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "a{sv}"
+                     string "b"
+                     string "b"
+                     string "b"
+                  ]
+                  array [
+                     array [
+                        variant                            string "modified"
+                        variant                            string "Изменён за последние"
+                        variant                            string ""
+                        variant                            string "filter-radiooption"
+                        variant                            array [
+                              dict entry(
+                                 string "show-all-button"
+                                 variant                                     boolean true
+                              )
+                              dict entry(
+                                 string "options"
+                                 variant                                     array [
+                                       struct {
+                                          string "last-7-days"
+                                          string "7 дней"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "last-30-days"
+                                          string "30 дней"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "last-year"
+                                          string "Год"
+                                          string ""
+                                          boolean false
+                                       }
+                                    ]
+                              )
+                           ]
+                        variant                            boolean true
+                        variant                            boolean false
+                        variant                            boolean false
+                     ]
+                     array [
+                        variant                            string "type"
+                        variant                            string "Тип"
+                        variant                            string ""
+                        variant                            string "filter-checkoption"
+                        variant                            array [
+                              dict entry(
+                                 string "show-all-button"
+                                 variant                                     boolean true
+                              )
+                              dict entry(
+                                 string "options"
+                                 variant                                     array [
+                                       struct {
+                                          string "audio"
+                                          string "Аудио"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "videos"
+                                          string "Видео"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "documents"
+                                          string "Документы"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "other"
+                                          string "Другое"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "images"
+                                          string "Изображения"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "folders"
+                                          string "Папки"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "presentations"
+                                          string "Презентации"
+                                          string ""
+                                          boolean false
+                                       }
+                                    ]
+                              )
+                           ]
+                        variant                            boolean true
+                        variant                            boolean false
+                        variant                            boolean false
+                     ]
+                     array [
+                        variant                            string "size"
+                        variant                            string "Размер"
+                        variant                            string ""
+                        variant                            string "filter-multirange"
+                        variant                            array [
+                              dict entry(
+                                 string "show-all-button"
+                                 variant                                     boolean true
+                              )
+                              dict entry(
+                                 string "options"
+                                 variant                                     array [
+                                       struct {
+                                          string "1kB"
+                                          string "1 КБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "100kB"
+                                          string "100 КБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "1MB"
+                                          string "1 МБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "10MB"
+                                          string "10 МБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "100MB"
+                                          string "100 МБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "1GB"
+                                          string "1 ГБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string ">1GB"
+                                          string ">1 ГБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                    ]
+                              )
+                           ]
+                        variant                            boolean true
+                        variant                            boolean false
+                        variant                            boolean false
+                     ]
+                  ]
+                  struct {
+                     uint64 0
+                     uint64 3
+                  }
+                  array [
+                     dict entry(
+                        string "column-names"
+                        variant                            array [
+                           ]
+                     )
+                     dict entry(
+                        string "fields"
+                        variant                            array [
+                           ]
+                     )
+                  ]
+               }
+      )
+      dict entry(
+         string "Hints"
+         variant             array [
+            ]
+      )
+   ]
+method call time=1797689298.416303 sender=:1.118 -> destination=com.canonical.Unity.Scope.LocalFiles serial=97 path=/com/canonical/unity/scope/files; interface=com.canonical.Unity.Scope; member=OpenChannel
+   uint32 1
+   array [
+      dict entry(
+         string "private-channel"
+         variant             boolean true
+      )
+   ]
+method return time=1797689298.416320 sender=:1.89 -> destination=:1.118 serial=149 reply_serial=97
+   array [
+      dict entry(
+         string "model-swarm-name"
+         variant             string "com.canonical.Unity.Scope.files.T2828096741135"
+      )
+   ]
+   string "0x5bbf48d26c50"
+method call time=1797689298.418263 sender=:1.118 -> destination=com.canonical.Unity.Scope.LocalFiles serial=98 path=/com/canonical/unity/scope/files; interface=com.canonical.Unity.Scope; member=Search
+   string "0x5bbf48d26c50"
+   string ""
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+      dict entry(
+         string "subscopes-filter"
+         variant             array [
+               string "files-local.scope"
+            ]
+      )
+   ]
+method return time=1797689298.421286 sender=:1.89 -> destination=:1.118 serial=150 reply_serial=98
+   array [
+      dict entry(
+         string "model-seqnum"
+         variant             uint64 0
+      )
+      dict entry(
+         string "no-results-hint"
+         variant             string "К сожалению, поиск не дал результатов."
+      )
+   ]
+method return time=1797689298.421558 sender=:1.118 -> destination=:1.118 serial=99 reply_serial=83
+   array [
+      dict entry(
+         string "model-seqnum"
+         variant             uint64 0
+      )
+      dict entry(
+         string "no-results-hint"
+         variant             string "К сожалению, поиск не дал результатов."
+      )
+   ]
+method return time=1797689298.436276 sender=:1.118 -> destination=:1.81 serial=100 reply_serial=2315
+   array [
+      string ":1.118"
+   ]
+method return time=1797689298.437066 sender=:1.118 -> destination=:1.81 serial=101 reply_serial=2316
+   string "com.canonical.Unity.Master.Scope.files.T2823005832227"
+   array [
+      string "s"
+      string "s"
+      string "u"
+      string "u"
+      string "s"
+      string "s"
+      string "s"
+      string "s"
+      string "a{sv}"
+   ]
+   array [
+   ]
+   array [
+   ]
+   array [
+   ]
+   struct {
+      uint64 0
+      uint64 0
+   }
+   array [
+      dict entry(
+         string "column-names"
+         variant             array [
+               string "uri"
+               string "icon_hint"
+               string "category"
+               string "result_type"
+               string "mimetype"
+               string "title"
+               string "comment"
+               string "dnd_uri"
+               string "metadata"
+            ]
+      )
+      dict entry(
+         string "fields"
+         variant             array [
+            ]
+      )
+   ]
+method call time=1797689299.729589 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=2318 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=Search
+   string "0x650957df73c0"
+   string "xterm"
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+   ]
+method call time=1797689299.729618 sender=:1.118 -> destination=com.canonical.Unity.Scope.Home serial=102 path=/com/canonical/unity/masterscope/applications; interface=com.canonical.Unity.Scope; member=Search
+   string "0x650957e0b4b0"
+   string "xterm"
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+      dict entry(
+         string "subscopes-filter"
+         variant             array [
+               string "applications-applications.scope"
+               string "applications-scopes.scope"
+            ]
+      )
+   ]
+method call time=1797689299.729636 sender=:1.118 -> destination=com.canonical.Unity.Scope.Home serial=103 path=/com/canonical/unity/masterscope/files; interface=com.canonical.Unity.Scope; member=Search
+   string "0x650957e19920"
+   string "xterm"
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+      dict entry(
+         string "subscopes-filter"
+         variant             array [
+               string "files-local.scope"
+            ]
+      )
+   ]
+method call time=1797689299.729660 sender=:1.118 -> destination=com.canonical.Unity.Scope.LocalFiles serial=105 path=/com/canonical/unity/scope/files; interface=com.canonical.Unity.Scope; member=Search
+   string "0x5bbf48d26c50"
+   string "xterm"
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+      dict entry(
+         string "subscopes-filter"
+         variant             array [
+               string "files-local.scope"
+            ]
+      )
+   ]
+method return time=1797689299.732082 sender=:1.53 -> destination=:1.39 serial=54 reply_serial=170
+   array [
+   ]
+   uint32 0
+method return time=1797689299.732097 sender=:1.39 -> destination=:1.89 serial=171 reply_serial=151
+   array [
+   ]
+   uint32 0
+method return time=1797689300.239023 sender=:1.89 -> destination=:1.118 serial=152 reply_serial=105
+   array [
+      dict entry(
+         string "model-seqnum"
+         variant             uint64 0
+      )
+      dict entry(
+         string "no-results-hint"
+         variant             string "К сожалению, поиск не дал результатов."
+      )
+   ]
+method return time=1797689300.239563 sender=:1.118 -> destination=:1.118 serial=106 reply_serial=103
+   array [
+      dict entry(
+         string "model-seqnum"
+         variant             uint64 0
+      )
+      dict entry(
+         string "no-results-hint"
+         variant             string "К сожалению, поиск не дал результатов."
+      )
+   ]
+method return time=1797689300.600939 sender=org.freedesktop.DBus -> destination=:1.120 serial=1 reply_serial=1
+   string ":1.120"
+method return time=1797689300.601825 sender=org.freedesktop.DBus -> destination=:1.120 serial=3 reply_serial=2
+method return time=1797689300.601844 sender=org.freedesktop.DBus -> destination=:1.120 serial=4 reply_serial=3
+method return time=1797689300.601847 sender=org.freedesktop.DBus -> destination=:1.120 serial=5 reply_serial=4
+method return time=1797689300.603065 sender=org.freedesktop.DBus -> destination=:1.120 serial=6 reply_serial=5
+method return time=1797689300.603129 sender=org.freedesktop.DBus -> destination=:1.120 serial=7 reply_serial=6
+   uint32 2
+method return time=1797689300.603549 sender=org.freedesktop.DBus -> destination=:1.120 serial=8 reply_serial=7
+   string ":1.9"
+method return time=1797689300.604901 sender=:1.9 -> destination=:1.120 serial=84 reply_serial=8
+   array [
+      struct {
+         string "ftp"
+         string "ftp"
+         array [
+         ]
+         int32 21
+         boolean true
+      }
+      struct {
+         string "archive"
+         string "archive"
+         array [
+         ]
+         int32 0
+         boolean false
+      }
+      struct {
+         string "nfs"
+         string "nfs"
+         array [
+         ]
+         int32 0
+         boolean false
+      }
+      struct {
+         string "trash"
+         string "trash"
+         array [
+         ]
+         int32 0
+         boolean false
+      }
+      struct {
+         string "wsdd"
+         string "wsdd"
+         array [
+         ]
+         int32 0
+         boolean false
+      }
+      struct {
+         string "davs+sd"
+         string "davs+sd"
+         array [
+         ]
+         int32 0
+         boolean false
+      }
+      struct {
+         string "dav+sd"
+         string "dav+sd"
+         array [
+         ]
+         int32 0
+         boolean false
+      }
+      struct {
+         string "cdda"
+         string "cdda"
+         array [
+         ]
+         int32 0
+         boolean false
+      }
+      struct {
+         string "afp-server"
+         string "afp"
+         array [
+         ]
+         int32 548
+         boolean true
+      }
+      struct {
+         string "afc"
+         string "afc"
+         array [
+         ]
+         int32 1
+         boolean false
+      }
+      struct {
+         string "network"
+         string "network"
+         array [
+         ]
+         int32 0
+         boolean false
+      }
+      struct {
+         string "recent"
+         string "recent"
+         array [
+         ]
+         int32 0
+         boolean false
+      }
+      struct {
+         string "ftpis"
+         string "ftpis"
+         array [
+         ]
+         int32 990
+         boolean true
+      }
+      struct {
+         string "gphoto2"
+         string "gphoto2"
+         array [
+         ]
+         int32 0
+         boolean false
+      }
+      struct {
+         string "ftps"
+         string "ftps"
+         array [
+         ]
+         int32 21
+         boolean true
+      }
+      struct {
+         string "dns-sd"
+         string "dns-sd"
+         array [
+         ]
+         int32 0
+         boolean false
+      }
+      struct {
+         string "afp-volume"
+         string "afp"
+         array [
+         ]
+         int32 548
+         boolean true
+      }
+      struct {
+         string "http"
+         string "http"
+         array [
+         ]
+         int32 0
+         boolean false
+      }
+      struct {
+         string "computer"
+         string "computer"
+         array [
+         ]
+         int32 0
+         boolean false
+      }
+      struct {
+         string "localtest"
+         string "localtest"
+         array [
+         ]
+         int32 0
+         boolean false
+      }
+      struct {
+         string "davs"
+         string "davs"
+         array [
+         ]
+         int32 0
+         boolean false
+      }
+      struct {
+         string "dav"
+         string "dav"
+         array [
+         ]
+         int32 0
+         boolean false
+      }
+      struct {
+         string "admin"
+         string "admin"
+         array [
+         ]
+         int32 0
+         boolean false
+      }
+      struct {
+         string "smb-share"
+         string "smb"
+         array [
+         ]
+         int32 0
+         boolean false
+      }
+      struct {
+         string "sftp"
+         string "sftp"
+         array [
+            string "ssh"
+         ]
+         int32 22
+         boolean true
+      }
+      struct {
+         string "smb-server"
+         string "smb"
+         array [
+         ]
+         int32 0
+         boolean false
+      }
+      struct {
+         string "smb-network"
+         string "smb"
+         array [
+         ]
+         int32 0
+         boolean false
+      }
+      struct {
+         string "onedrive"
+         string "onedrive"
+         array [
+         ]
+         int32 0
+         boolean false
+      }
+      struct {
+         string "mtp"
+         string "mtp"
+         array [
+         ]
+         int32 0
+         boolean false
+      }
+   ]
+method return time=1797689300.605236 sender=org.freedesktop.DBus -> destination=:1.120 serial=9 reply_serial=9
+method return time=1797689300.841403 sender=org.freedesktop.DBus -> destination=:1.120 serial=10 reply_serial=10
+method return time=1797689300.841477 sender=org.freedesktop.DBus -> destination=:1.120 serial=11 reply_serial=11
+method return time=1797689300.842535 sender=org.freedesktop.DBus -> destination=:1.120 serial=12 reply_serial=12
+   string ":1.43"
+method return time=1797689300.842999 sender=org.freedesktop.DBus -> destination=:1.120 serial=13 reply_serial=13
+method return time=1797689300.843464 sender=org.freedesktop.DBus -> destination=:1.120 serial=14 reply_serial=15
+method return time=1797689300.843510 sender=org.freedesktop.DBus -> destination=:1.120 serial=15 reply_serial=16
+method return time=1797689300.843770 sender=:1.43 -> destination=:1.120 serial=1930 reply_serial=14
+   array [
+      string "/usr/share/applications/compiz.desktop"
+      string "/usr/share/applications/debian-xterm.desktop"
+   ]
+method return time=1797689300.849322 sender=org.freedesktop.DBus -> destination=:1.120 serial=16 reply_serial=17
+method return time=1797689300.849339 sender=org.freedesktop.DBus -> destination=:1.120 serial=17 reply_serial=18
+   string ":1.39"
+method return time=1797689300.849342 sender=org.freedesktop.DBus -> destination=:1.120 serial=18 reply_serial=19
+method return time=1797689300.849353 sender=org.freedesktop.DBus -> destination=:1.120 serial=19 reply_serial=20
+method return time=1797689300.849355 sender=org.freedesktop.DBus -> destination=:1.120 serial=20 reply_serial=21
+   uint32 2
+method return time=1797689300.849357 sender=org.freedesktop.DBus -> destination=:1.120 serial=21 reply_serial=22
+method return time=1797689300.849359 sender=org.freedesktop.DBus -> destination=:1.120 serial=22 reply_serial=23
+method return time=1797689300.849372 sender=org.freedesktop.DBus -> destination=:1.120 serial=23 reply_serial=24
+   uint32 2
+method return time=1797689300.849375 sender=org.freedesktop.DBus -> destination=:1.120 serial=24 reply_serial=25
+method return time=1797689300.849377 sender=org.freedesktop.DBus -> destination=:1.120 serial=25 reply_serial=27
+method return time=1797689300.850136 sender=org.freedesktop.DBus -> destination=:1.120 serial=27 reply_serial=28
+   uint32 1
+method return time=1797689300.852050 sender=org.freedesktop.DBus -> destination=:1.120 serial=28 reply_serial=29
+method return time=1797689300.852062 sender=org.freedesktop.DBus -> destination=:1.120 serial=29 reply_serial=30
+   string ":1.120"
+signal time=1797689300.852066 sender=:1.120 -> destination=(null destination) serial=31 path=/com/canonical/unity/scope/applications; interface=com.canonical.Unity.Scope; member=ResultsInvalidated
+   uint32 0
+signal time=1797689300.852070 sender=:1.120 -> destination=(null destination) serial=32 path=/com/canonical/unity/scope/applications; interface=com.canonical.Unity.Scope; member=ResultsInvalidated
+   uint32 1
+method return time=1797689300.852073 sender=org.freedesktop.DBus -> destination=:1.120 serial=30 reply_serial=33
+   string ":1.39"
+method return time=1797689300.852606 sender=org.freedesktop.DBus -> destination=:1.118 serial=56 reply_serial=88
+   uint32 1
+method return time=1797689300.852636 sender=org.freedesktop.DBus -> destination=:1.118 serial=57 reply_serial=89
+   uint32 1
+method return time=1797689300.852653 sender=org.freedesktop.DBus -> destination=:1.120 serial=32 reply_serial=34
+   uint32 1
+method return time=1797689300.856083 sender=org.freedesktop.DBus -> destination=:1.120 serial=33 reply_serial=35
+   string ":1.39"
+method return time=1797689300.856301 sender=org.freedesktop.DBus -> destination=:1.81 serial=911 reply_serial=2319
+   uint32 2
+method return time=1797689300.856381 sender=org.freedesktop.DBus -> destination=:1.118 serial=59 reply_serial=107
+   string ":1.120"
+method return time=1797689300.856421 sender=org.freedesktop.DBus -> destination=:1.118 serial=60 reply_serial=108
+   string ":1.120"
+method return time=1797689300.857197 sender=:1.39 -> destination=:1.120 serial=172 reply_serial=38
+   array [
+      dict entry(
+         string "extensions"
+         variant             array [
+               string "DataSourceRegistryExtension"
+               string "Blacklist"
+               string "Histogram"
+               string "StorageMonitor"
+               string "SearchEngine"
+               string "Benchmarker"
+            ]
+      )
+      dict entry(
+         string "version"
+         variant             struct {
+               int32 1
+               int32 0
+               int32 4
+            }
+      )
+      dict entry(
+         string "datapath"
+         variant             string "/home/mike/.local/share/zeitgeist/activity.sqlite"
+      )
+   ]
+method return time=1797689300.857620 sender=org.freedesktop.DBus -> destination=:1.81 serial=912 reply_serial=2321
+   string ":1.120"
+method return time=1797689300.861280 sender=:1.39 -> destination=:1.120 serial=173 reply_serial=40
+   array [
+   ]
+method return time=1797689300.861410 sender=:1.120 -> destination=:1.81 serial=42 reply_serial=2320
+   array [
+      dict entry(
+         string "ProtocolVersion"
+         variant             int32 1
+      )
+      dict entry(
+         string "Visible"
+         variant             boolean true
+      )
+      dict entry(
+         string "IsMaster"
+         variant             boolean false
+      )
+      dict entry(
+         string "SearchHint"
+         variant             string "Выполнить команду"
+      )
+      dict entry(
+         string "Metadata"
+         variant             array [
+            ]
+      )
+      dict entry(
+         string "OptionalMetadata"
+         variant             array [
+            ]
+      )
+      dict entry(
+         string "Categories"
+         variant             variant                struct {
+                  array [
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "a{sv}"
+                  ]
+                  array [
+                     array [
+                        variant                            string "results"
+                        variant                            string "Результаты"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-installed.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "default"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "history"
+                        variant                            string "Журнал"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-available.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "default"
+                              )
+                           ]
+                     ]
+                  ]
+                  struct {
+                     uint64 0
+                     uint64 2
+                  }
+                  array [
+                     dict entry(
+                        string "column-names"
+                        variant                            array [
+                           ]
+                     )
+                     dict entry(
+                        string "fields"
+                        variant                            array [
+                           ]
+                     )
+                  ]
+               }
+      )
+      dict entry(
+         string "Filters"
+         variant             variant                struct {
+                  array [
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "a{sv}"
+                     string "b"
+                     string "b"
+                     string "b"
+                  ]
+                  array [
+                  ]
+                  struct {
+                     uint64 0
+                     uint64 0
+                  }
+                  array [
+                     dict entry(
+                        string "column-names"
+                        variant                            array [
+                           ]
+                     )
+                     dict entry(
+                        string "fields"
+                        variant                            array [
+                           ]
+                     )
+                  ]
+               }
+      )
+      dict entry(
+         string "Hints"
+         variant             array [
+            ]
+      )
+   ]
+method return time=1797689300.863577 sender=org.freedesktop.DBus -> destination=:1.118 serial=61 reply_serial=109
+   string ":1.120"
+method return time=1797689300.863916 sender=org.freedesktop.DBus -> destination=:1.118 serial=62 reply_serial=110
+method return time=1797689300.863928 sender=org.freedesktop.DBus -> destination=:1.118 serial=63 reply_serial=111
+method return time=1797689300.863930 sender=org.freedesktop.DBus -> destination=:1.118 serial=64 reply_serial=112
+   uint32 2
+method return time=1797689300.863933 sender=org.freedesktop.DBus -> destination=:1.118 serial=65 reply_serial=113
+method return time=1797689300.863935 sender=org.freedesktop.DBus -> destination=:1.118 serial=66 reply_serial=114
+method return time=1797689300.863937 sender=org.freedesktop.DBus -> destination=:1.118 serial=67 reply_serial=115
+   uint32 2
+method return time=1797689300.866219 sender=org.freedesktop.DBus -> destination=:1.118 serial=68 reply_serial=116
+   string ":1.120"
+method return time=1797689300.867146 sender=:1.39 -> destination=:1.120 serial=174 reply_serial=43
+method return time=1797689300.867417 sender=org.freedesktop.DBus -> destination=:1.39 serial=33 reply_serial=175
+method return time=1797689300.868286 sender=org.freedesktop.DBus -> destination=:1.118 serial=69 reply_serial=117
+   string ":1.120"
+method return time=1797689300.876383 sender=:1.120 -> destination=:1.118 serial=44 reply_serial=118
+   array [
+      dict entry(
+         string "ProtocolVersion"
+         variant             int32 1
+      )
+      dict entry(
+         string "Visible"
+         variant             boolean true
+      )
+      dict entry(
+         string "IsMaster"
+         variant             boolean false
+      )
+      dict entry(
+         string "SearchHint"
+         variant             string "Поиск приложений"
+      )
+      dict entry(
+         string "Metadata"
+         variant             array [
+            ]
+      )
+      dict entry(
+         string "OptionalMetadata"
+         variant             array [
+            ]
+      )
+      dict entry(
+         string "Categories"
+         variant             variant                struct {
+                  array [
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "a{sv}"
+                  ]
+                  array [
+                     array [
+                        variant                            string "apps"
+                        variant                            string "Приложения"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-apps.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "default"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "recently-used"
+                        variant                            string "Недавние"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-recent.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "default"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "recent"
+                        variant                            string "Недавние приложения"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-apps.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "default"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "installed"
+                        variant                            string "Установленные"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-installed.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "default"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "more"
+                        variant                            string "Другие варианты"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-treat-yourself.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "default"
+                              )
+                           ]
+                     ]
+                  ]
+                  struct {
+                     uint64 0
+                     uint64 5
+                  }
+                  array [
+                     dict entry(
+                        string "column-names"
+                        variant                            array [
+                           ]
+                     )
+                     dict entry(
+                        string "fields"
+                        variant                            array [
+                           ]
+                     )
+                  ]
+               }
+      )
+      dict entry(
+         string "Filters"
+         variant             variant                struct {
+                  array [
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "a{sv}"
+                     string "b"
+                     string "b"
+                     string "b"
+                  ]
+                  array [
+                     array [
+                        variant                            string "type"
+                        variant                            string "Тип"
+                        variant                            string ""
+                        variant                            string "filter-checkoption"
+                        variant                            array [
+                              dict entry(
+                                 string "show-all-button"
+                                 variant                                     boolean true
+                              )
+                              dict entry(
+                                 string "options"
+                                 variant                                     array [
+                                       struct {
+                                          string "accessibility"
+                                          string "Вспомогательные"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "graphics"
+                                          string "Графика"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "game"
+                                          string "Игры"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "internet"
+                                          string "Интернет"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "media"
+                                          string "Мультимедиа"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "scopes"
+                                          string "Надстройки поиска"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "customization"
+                                          string "Настройка"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "science-and-engineering"
+                                          string "Наука и проектирование"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "education"
+                                          string "Образование"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "office"
+                                          string "Офис"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "developer"
+                                          string "Разработка"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "system"
+                                          string "Системные"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "accessories"
+                                          string "Стандартные"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "fonts"
+                                          string "Шрифты"
+                                          string ""
+                                          boolean false
+                                       }
+                                    ]
+                              )
+                           ]
+                        variant                            boolean true
+                        variant                            boolean false
+                        variant                            boolean false
+                     ]
+                     array [
+                        variant                            string "unity-sources"
+                        variant                            string "Источники"
+                        variant                            string ""
+                        variant                            string "filter-checkoption"
+                        variant                            array [
+                              dict entry(
+                                 string "show-all-button"
+                                 variant                                     boolean true
+                              )
+                              dict entry(
+                                 string "options"
+                                 variant                                     array [
+                                       struct {
+                                          string "local"
+                                          string "Локальные приложения"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "usc"
+                                          string "Центр приложений"
+                                          string ""
+                                          boolean false
+                                       }
+                                    ]
+                              )
+                           ]
+                        variant                            boolean true
+                        variant                            boolean false
+                        variant                            boolean false
+                     ]
+                  ]
+                  struct {
+                     uint64 0
+                     uint64 2
+                  }
+                  array [
+                     dict entry(
+                        string "column-names"
+                        variant                            array [
+                           ]
+                     )
+                     dict entry(
+                        string "fields"
+                        variant                            array [
+                           ]
+                     )
+                  ]
+               }
+      )
+      dict entry(
+         string "Hints"
+         variant             array [
+            ]
+      )
+   ]
+method return time=1797689300.877696 sender=:1.120 -> destination=:1.81 serial=45 reply_serial=2322
+   array [
+      dict entry(
+         string "ProtocolVersion"
+         variant             int32 1
+      )
+      dict entry(
+         string "Visible"
+         variant             boolean true
+      )
+      dict entry(
+         string "IsMaster"
+         variant             boolean false
+      )
+      dict entry(
+         string "SearchHint"
+         variant             string "Выполнить команду"
+      )
+      dict entry(
+         string "Metadata"
+         variant             array [
+            ]
+      )
+      dict entry(
+         string "OptionalMetadata"
+         variant             array [
+            ]
+      )
+      dict entry(
+         string "Categories"
+         variant             variant                struct {
+                  array [
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "a{sv}"
+                  ]
+                  array [
+                     array [
+                        variant                            string "results"
+                        variant                            string "Результаты"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-installed.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "default"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "history"
+                        variant                            string "Журнал"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-available.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "default"
+                              )
+                           ]
+                     ]
+                  ]
+                  struct {
+                     uint64 0
+                     uint64 2
+                  }
+                  array [
+                     dict entry(
+                        string "column-names"
+                        variant                            array [
+                           ]
+                     )
+                     dict entry(
+                        string "fields"
+                        variant                            array [
+                           ]
+                     )
+                  ]
+               }
+      )
+      dict entry(
+         string "Filters"
+         variant             variant                struct {
+                  array [
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "a{sv}"
+                     string "b"
+                     string "b"
+                     string "b"
+                  ]
+                  array [
+                  ]
+                  struct {
+                     uint64 0
+                     uint64 0
+                  }
+                  array [
+                     dict entry(
+                        string "column-names"
+                        variant                            array [
+                           ]
+                     )
+                     dict entry(
+                        string "fields"
+                        variant                            array [
+                           ]
+                     )
+                  ]
+               }
+      )
+      dict entry(
+         string "Hints"
+         variant             array [
+            ]
+      )
+   ]
+method return time=1797689300.878143 sender=:1.120 -> destination=:1.118 serial=46 reply_serial=119
+   array [
+      dict entry(
+         string "ProtocolVersion"
+         variant             int32 1
+      )
+      dict entry(
+         string "Visible"
+         variant             boolean true
+      )
+      dict entry(
+         string "IsMaster"
+         variant             boolean false
+      )
+      dict entry(
+         string "SearchHint"
+         variant             string ""
+      )
+      dict entry(
+         string "Metadata"
+         variant             array [
+            ]
+      )
+      dict entry(
+         string "OptionalMetadata"
+         variant             array [
+               dict entry(
+                  string "scope_disabled"
+                  string "u"
+               )
+            ]
+      )
+      dict entry(
+         string "Categories"
+         variant             variant                struct {
+                  array [
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "a{sv}"
+                  ]
+                  array [
+                     array [
+                        variant                            string "scopes"
+                        variant                            string "Надстройки поиска"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-installed.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "default"
+                              )
+                           ]
+                     ]
+                  ]
+                  struct {
+                     uint64 0
+                     uint64 1
+                  }
+                  array [
+                     dict entry(
+                        string "column-names"
+                        variant                            array [
+                           ]
+                     )
+                     dict entry(
+                        string "fields"
+                        variant                            array [
+                           ]
+                     )
+                  ]
+               }
+      )
+      dict entry(
+         string "Filters"
+         variant             variant                struct {
+                  array [
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "a{sv}"
+                     string "b"
+                     string "b"
+                     string "b"
+                  ]
+                  array [
+                     array [
+                        variant                            string "type"
+                        variant                            string "Тип"
+                        variant                            string ""
+                        variant                            string "filter-checkoption"
+                        variant                            array [
+                              dict entry(
+                                 string "show-all-button"
+                                 variant                                     boolean true
+                              )
+                              dict entry(
+                                 string "options"
+                                 variant                                     array [
+                                       struct {
+                                          string "accessibility"
+                                          string "Вспомогательные"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "graphics"
+                                          string "Графика"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "game"
+                                          string "Игры"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "internet"
+                                          string "Интернет"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "media"
+                                          string "Мультимедиа"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "scopes"
+                                          string "Надстройки поиска"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "customization"
+                                          string "Настройка"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "science-and-engineering"
+                                          string "Наука и проектирование"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "education"
+                                          string "Образование"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "office"
+                                          string "Офис"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "developer"
+                                          string "Разработка"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "system"
+                                          string "Системные"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "accessories"
+                                          string "Стандартные"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "fonts"
+                                          string "Шрифты"
+                                          string ""
+                                          boolean false
+                                       }
+                                    ]
+                              )
+                           ]
+                        variant                            boolean true
+                        variant                            boolean false
+                        variant                            boolean false
+                     ]
+                  ]
+                  struct {
+                     uint64 0
+                     uint64 1
+                  }
+                  array [
+                     dict entry(
+                        string "column-names"
+                        variant                            array [
+                           ]
+                     )
+                     dict entry(
+                        string "fields"
+                        variant                            array [
+                           ]
+                     )
+                  ]
+               }
+      )
+      dict entry(
+         string "Hints"
+         variant             array [
+            ]
+      )
+   ]
+method call time=1797689300.883107 sender=:1.118 -> destination=com.canonical.Unity.Scope.Applications serial=120 path=/com/canonical/unity/scope/applications; interface=com.canonical.Unity.Scope; member=OpenChannel
+   uint32 1
+   array [
+      dict entry(
+         string "private-channel"
+         variant             boolean true
+      )
+   ]
+method call time=1797689300.883135 sender=:1.118 -> destination=com.canonical.Unity.Scope.Applications serial=121 path=/com/canonical/unity/scope/scopes; interface=com.canonical.Unity.Scope; member=OpenChannel
+   uint32 1
+   array [
+      dict entry(
+         string "private-channel"
+         variant             boolean true
+      )
+   ]
+method return time=1797689300.887481 sender=org.freedesktop.DBus -> destination=:1.120 serial=34 reply_serial=47
+method return time=1797689300.887499 sender=:1.120 -> destination=:1.118 serial=48 reply_serial=120
+   array [
+      dict entry(
+         string "model-swarm-name"
+         variant             string "com.canonical.Unity.Scope.applications.T2852777552980"
+      )
+   ]
+   string "0x56b8e59d6990"
+method return time=1797689300.893996 sender=:1.120 -> destination=:1.118 serial=49 reply_serial=121
+   array [
+      dict entry(
+         string "model-swarm-name"
+         variant             string "com.canonical.Unity.Scope.scopes.T2852784654592"
+      )
+   ]
+   string "0x56b8e59c4830"
+method call time=1797689300.894098 sender=:1.81 -> destination=com.canonical.Unity.Scope.Applications serial=2323 path=/com/canonical/unity/scope/commands; interface=com.canonical.Unity.Scope; member=OpenChannel
+   uint32 0
+   array [
+      dict entry(
+         string "diff-model"
+         variant             boolean true
+      )
+   ]
+method call time=1797689300.894144 sender=:1.118 -> destination=com.canonical.Unity.Scope.Applications serial=122 path=/com/canonical/unity/scope/applications; interface=com.canonical.Unity.Scope; member=Search
+   string "0x56b8e59d6990"
+   string "xterm"
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+      dict entry(
+         string "subscopes-filter"
+         variant             array [
+               string "applications-applications.scope"
+               string "applications-scopes.scope"
+            ]
+      )
+   ]
+method call time=1797689300.897193 sender=:1.118 -> destination=com.canonical.Unity.Scope.Applications serial=123 path=/com/canonical/unity/scope/scopes; interface=com.canonical.Unity.Scope; member=Search
+   string "0x56b8e59c4830"
+   string "xterm"
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+      dict entry(
+         string "subscopes-filter"
+         variant             array [
+               string "applications-applications.scope"
+               string "applications-scopes.scope"
+            ]
+      )
+   ]
+method return time=1797689300.900500 sender=org.freedesktop.DBus -> destination=:1.120 serial=35 reply_serial=50
+method return time=1797689300.900562 sender=org.freedesktop.DBus -> destination=:1.120 serial=36 reply_serial=52
+method return time=1797689300.901552 sender=org.freedesktop.DBus -> destination=:1.120 serial=38 reply_serial=53
+   uint32 1
+method return time=1797689300.909968 sender=org.freedesktop.DBus -> destination=:1.120 serial=39 reply_serial=54
+method return time=1797689300.909991 sender=org.freedesktop.DBus -> destination=:1.120 serial=40 reply_serial=55
+   string ":1.120"
+method return time=1797689300.909995 sender=:1.120 -> destination=:1.118 serial=57 reply_serial=123
+   array [
+      dict entry(
+         string "model-seqnum"
+         variant             uint64 0
+      )
+   ]
+method return time=1797689300.910005 sender=org.freedesktop.DBus -> destination=:1.120 serial=41 reply_serial=60
+method return time=1797689300.910019 sender=:1.120 -> destination=:1.81 serial=61 reply_serial=2323
+   array [
+      dict entry(
+         string "model-swarm-name"
+         variant             string "com.canonical.Unity.Scope.commands.T285292326264"
+      )
+   ]
+   string "0x56b8e59c4490"
+method return time=1797689300.916114 sender=:1.39 -> destination=:1.120 serial=176 reply_serial=56
+   array [
+      struct {
+         array [
+            string "35"
+            string "1797689237892"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#AccessEvent"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#UserActivity"
+            string "application://compiz.desktop"
+            string ""
+         ]
+         array [
+            array [
+               string "application://debian-xterm.desktop"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#Software"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#SoftwareItem"
+               string ""
+               string "application/x-desktop"
+               string "XTerm"
+               string "unknown"
+               string "application://debian-xterm.desktop"
+               string ""
+            ]
+         ]
+         array [
+         ]
+      }
+   ]
+method return time=1797689300.918107 sender=:1.120 -> destination=:1.118 serial=63 reply_serial=122
+   array [
+      dict entry(
+         string "model-seqnum"
+         variant             uint64 2
+      )
+   ]
+method return time=1797689300.918490 sender=:1.118 -> destination=:1.118 serial=125 reply_serial=102
+   array [
+      dict entry(
+         string "model-seqnum"
+         variant             uint64 2
+      )
+   ]
+signal time=1797689300.919459 sender=:1.118 -> destination=(null destination) serial=126 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=CategoryOrderChanged
+   string "0x650957df73c0"
+   array [
+      uint32 0
+      uint32 12
+      uint32 10
+      uint32 14
+      uint32 4
+      uint32 18
+      uint32 1
+      uint32 16
+      uint32 9
+      uint32 19
+      uint32 6
+      uint32 7
+      uint32 20
+      uint32 3
+      uint32 11
+      uint32 15
+      uint32 13
+      uint32 2
+      uint32 5
+      uint32 8
+      uint32 17
+   ]
+signal time=1797689300.920508 sender=:1.118 -> destination=(null destination) serial=128 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=CategoryOrderChanged
+   string "0x650957df73c0"
+   array [
+      uint32 0
+      uint32 12
+      uint32 10
+      uint32 14
+      uint32 4
+      uint32 18
+      uint32 1
+      uint32 16
+      uint32 9
+      uint32 19
+      uint32 6
+      uint32 7
+      uint32 20
+      uint32 3
+      uint32 11
+      uint32 15
+      uint32 13
+      uint32 2
+      uint32 5
+      uint32 8
+      uint32 17
+   ]
+signal time=1797689300.920549 sender=:1.118 -> destination=(null destination) serial=129 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=FilterSettingsChanged
+   string "0x650957df73c0"
+   array [
+      struct {
+         string "sources"
+         string "Источники"
+         string ""
+         string "filter-checkoption"
+         array [
+            dict entry(
+               string "show-all-button"
+               variant                   boolean false
+            )
+            dict entry(
+               string "options"
+               variant                   array [
+                     struct {
+                        string "applications-scopes.scope"
+                        string "Надстройки поиска"
+                        string ""
+                        boolean false
+                     }
+                     struct {
+                        string "applications-applications.scope"
+                        string "Приложения"
+                        string ""
+                        boolean true
+                     }
+                     struct {
+                        string "files-local.scope"
+                        string "Файлы и папки"
+                        string ""
+                        boolean false
+                     }
+                  ]
+            )
+         ]
+         boolean true
+         boolean false
+         boolean true
+      }
+      struct {
+         string "categories"
+         string "Категории"
+         string ""
+         string "filter-checkoption"
+         array [
+            dict entry(
+               string "show-all-button"
+               variant                   boolean false
+            )
+            dict entry(
+               string "options"
+               variant                   array [
+                     struct {
+                        string "applications.scope"
+                        string "Приложения"
+                        string ""
+                        boolean true
+                     }
+                     struct {
+                        string "files.scope"
+                        string "Файлы и папки"
+                        string ""
+                        boolean false
+                     }
+                  ]
+            )
+         ]
+         boolean true
+         boolean false
+         boolean true
+      }
+   ]
+method return time=1797689300.920646 sender=:1.118 -> destination=:1.81 serial=130 reply_serial=2318
+   array [
+      dict entry(
+         string "model-seqnum"
+         variant             uint64 2
+      )
+      dict entry(
+         string "no-results-hint"
+         variant             string "К сожалению, поиск не дал результатов."
+      )
+   ]
+method return time=1797689300.927481 sender=org.freedesktop.DBus -> destination=:1.81 serial=914 reply_serial=2324
+method return time=1797689300.927499 sender=org.freedesktop.DBus -> destination=:1.81 serial=915 reply_serial=2326
+method return time=1797689300.927501 sender=org.freedesktop.DBus -> destination=:1.81 serial=916 reply_serial=2327
+   uint32 2
+method return time=1797689300.927505 sender=org.freedesktop.DBus -> destination=:1.81 serial=917 reply_serial=2328
+method return time=1797689300.927506 sender=org.freedesktop.DBus -> destination=:1.81 serial=918 reply_serial=2329
+   string ":1.120"
+method return time=1797689300.957390 sender=:1.120 -> destination=:1.81 serial=64 reply_serial=2330
+   array [
+      string ":1.120"
+   ]
+method return time=1797689300.958531 sender=:1.120 -> destination=:1.81 serial=65 reply_serial=2331
+   string "com.canonical.Unity.Scope.commands.T285292326264"
+   array [
+      string "s"
+      string "s"
+      string "u"
+      string "u"
+      string "s"
+      string "s"
+      string "s"
+      string "s"
+      string "a{sv}"
+   ]
+   array [
+   ]
+   array [
+   ]
+   array [
+   ]
+   struct {
+      uint64 0
+      uint64 0
+   }
+   array [
+      dict entry(
+         string "column-names"
+         variant             array [
+               string "uri"
+               string "icon_hint"
+               string "category"
+               string "result_type"
+               string "mimetype"
+               string "title"
+               string "comment"
+               string "dnd_uri"
+               string "metadata"
+            ]
+      )
+      dict entry(
+         string "fields"
+         variant             array [
+            ]
+      )
+   ]

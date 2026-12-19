@@ -1,0 +1,14 @@
+diff --git a/dash/DashView.cpp b/dash/DashView.cpp
+index c8b7f2d6..bb4e53a1 100644
+--- a/dash/DashView.cpp
++++ b/dash/DashView.cpp
+@@ -1187,8 +1187,7 @@ void DashView::OnScopeSearchFinished(std::string const& scope_id, std::string co
+       CancelPendingActivation();
+       activate_delay_.reset();
+ 
+-      if (!err)
+-        active_scope_view_->ActivateFirst();
++      (void) err;
+     }
+   }
+ }

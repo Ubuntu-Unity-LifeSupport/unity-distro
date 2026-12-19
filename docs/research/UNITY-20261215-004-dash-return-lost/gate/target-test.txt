@@ -1,0 +1,46 @@
+UNITY-20261215-004: target test of unity 7.7.1+26.04.20260306-0ubuntu3+unity23 (source a5c6572d), target2,
+2026-12-19. Details are in README.md section 6, logs/70-96, and the fix/ scripts.
+
+**Target.**
+- target-desktop-2 from Clean-2, with the restore confirmed in the guest (logs/70: no ~/.dirty, stock unity) and NTP
+  synchronized.
+- The live stack from the archive (setup.sh, logs/71): unity +unity22, indicator-session +unity2, light-locker,
+  lightdm.
+- Then the five runtime debs of the gated build with dpkg -i (logs/72: dpkg -V rc 0 for each):
+  the sha256 values are listed at the end of this record.
+- apt-daily timers were disabled for the test boots.
+- Test-only: a copy of the Applications scope's D-Bus service file with a start delay, for d4 and d8 only. It was
+  removed after each (logs/90, 94, 96: 0 files left).
+
+**Counted results, cold boots, Return 0.2 s after typing in the session's first dash search:**
+- d1 (logs/80): Search reply +3.770 s, Activate +3.776 s, xterm launched.
+- d2 (logs/83): reply +6.261 s, Activate +6.267 s, launched. This is the 5-10 s case that +unity22 loses (k1,
+  logs/61).
+- d3 (logs/85, Return 6 s after typing): the search took 7.18 s; Activate +2.149 s after Return.
+- d4 (logs/87, Applications start +7 s): reply +10.531 s, after the 10 s deadline. No Activate, nothing launched.
+- d8 (logs/95, Applications start +13 s): reply +12.538 s, with results (shots/95-d8-late.png). 0 Activate calls and
+  0 xterm 35 s after the Return. The override was in effect: activation took 14.5 s.
+
+**Warm session (logs/81 W1-W9, logs/84):**
+- Pending Return then finish, or then Shift: launched.
+- Pending Return then Escape, Down, Tab, Ctrl+Tab, Super+A, close/reopen, a click in the search entry or a wheel:
+  nothing launched.
+- Ordinary use (Return with results, arrows, held Return, fast typing, Alt+F2, a click on a result, scope browsing,
+  Super tap, HUD): the same as on +unity22 (logs/62).
+
+**Lock smoke (logs/82):**
+- light-locker lock: tty8 at 21 s;
+- Unity's lock with unity-lock-guard active;
+- the lock-panel session menu opens;
+- unlock works.
+It is the same as the +unity22 control (logs/63).
+
+**Not counted, kept:** d5, d6 and d7 are INCOMPLETE (capture or result proof missing). The INVALID harness runs are
+listed in README section 5.
+
+**Debs installed (sha256):**
+  f518a2a460beab79146e15e40e5c89227f403727dce60640d5a79ab26ddd0bf7  unity_7.7.1+26.04.20260306-0ubuntu3+unity23_amd64.deb
+  b9019e37924fce4ca8deb6655f54bafc280bf91a9b5121edc415255e32481a7e  libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity23_amd64.deb
+  de816e149029410765e0dbbb1d8177bf16193b90de96b124123c2ceaadbd4c7d  unity-services_7.7.1+26.04.20260306-0ubuntu3+unity23_amd64.deb
+  1cac3e5ee4632b32fa9ccb0506853c2b8cebd6a1c81660986a3d3c5ff15e1a3d  unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity23_all.deb
+  a72ae73cab157674f770690b5d97c425aa20043960c20fd2d9bf13ba6835e6c0  unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity23_all.deb

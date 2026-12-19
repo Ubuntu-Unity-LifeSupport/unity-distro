@@ -1,0 +1,13 @@
+diff --git a/dash/DashView.cpp b/dash/DashView.cpp
+index 23e33e58..21694774 100644
+--- a/dash/DashView.cpp
++++ b/dash/DashView.cpp
+@@ -178,8 +178,6 @@ DashView::DashView(Scopes::Ptr const& scopes, ApplicationStarter::Ptr const& app
+   }
+ 
+   // If nux resets the focus, we need to set it back to the default focus item.
+-  resuming_connection_ = UScreen::GetDefault()->resuming.connect(sigc::mem_fun(this, &DashView::CancelPendingActivation));
+-
+   key_nav_focus_change_connection_ = nux::GetWindowCompositor().key_nav_focus_change.connect([this](nux::Area *area, bool has_focus, nux::KeyNavDirection direction) {
+     if (visible_ && !area)
+       nux::GetWindowCompositor().SetKeyFocusArea(default_focus());

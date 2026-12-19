@@ -1,0 +1,3481 @@
+signal time=1797689249.478447 sender=org.freedesktop.DBus -> destination=:1.108 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+   string ":1.108"
+signal time=1797689249.478827 sender=org.freedesktop.DBus -> destination=:1.108 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+   string ":1.108"
+method call time=1797689249.969557 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=1818 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=SetViewType
+   uint32 2
+method return time=1797689249.971050 sender=:1.87 -> destination=:1.81 serial=310 reply_serial=1818
+method return time=1797689250.046299 sender=:1.43 -> destination=:1.80 serial=1627 reply_serial=903
+   string ""
+method return time=1797689250.055105 sender=:1.43 -> destination=:1.80 serial=1628 reply_serial=904
+   string ""
+method call time=1797689250.064648 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=1819 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=Search
+   string "0x627998c934f0"
+   string "xtermzz"
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+   ]
+method call time=1797689250.065976 sender=:1.87 -> destination=com.canonical.Unity.Scope.Home serial=311 path=/com/canonical/unity/masterscope/applications; interface=com.canonical.Unity.Scope; member=Search
+   string "0x627998c69cc0"
+   string "xtermzz"
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+      dict entry(
+         string "subscopes-filter"
+         variant             array [
+               string "applications-applications.scope"
+            ]
+      )
+   ]
+method call time=1797689250.066318 sender=:1.87 -> destination=com.canonical.Unity.Scope.Applications serial=312 path=/com/canonical/unity/scope/applications; interface=com.canonical.Unity.Scope; member=Search
+   string "0x64c24f3a5ce0"
+   string "xtermzz"
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+      dict entry(
+         string "subscopes-filter"
+         variant             array [
+               string "applications-applications.scope"
+            ]
+      )
+   ]
+method return time=1797689250.068535 sender=:1.39 -> destination=:1.90 serial=135 reply_serial=140
+   array [
+      struct {
+         array [
+            string "35"
+            string "1797689237892"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#AccessEvent"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#UserActivity"
+            string "application://compiz.desktop"
+            string ""
+         ]
+         array [
+            array [
+               string "application://debian-xterm.desktop"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#Software"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#SoftwareItem"
+               string ""
+               string "application/x-desktop"
+               string "XTerm"
+               string "unknown"
+               string "application://debian-xterm.desktop"
+               string ""
+            ]
+         ]
+         array [
+         ]
+      }
+   ]
+method return time=1797689250.071294 sender=:1.90 -> destination=:1.87 serial=141 reply_serial=312
+   array [
+      dict entry(
+         string "model-seqnum"
+         variant             uint64 79
+      )
+   ]
+method return time=1797689250.072149 sender=:1.87 -> destination=:1.87 serial=313 reply_serial=311
+   array [
+      dict entry(
+         string "model-seqnum"
+         variant             uint64 79
+      )
+   ]
+signal time=1797689250.072167 sender=:1.87 -> destination=(null destination) serial=314 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=CategoryOrderChanged
+   string "0x627998c934f0"
+   array [
+      uint32 0
+      uint32 12
+      uint32 10
+      uint32 14
+      uint32 4
+      uint32 18
+      uint32 1
+      uint32 16
+      uint32 9
+      uint32 19
+      uint32 6
+      uint32 7
+      uint32 20
+      uint32 3
+      uint32 11
+      uint32 15
+      uint32 13
+      uint32 2
+      uint32 5
+      uint32 8
+      uint32 17
+   ]
+method return time=1797689250.072410 sender=:1.87 -> destination=:1.81 serial=315 reply_serial=1819
+   array [
+      dict entry(
+         string "model-seqnum"
+         variant             uint64 3
+      )
+   ]
+method return time=1797689250.076498 sender=:1.29 -> destination=:1.81 serial=1348 reply_serial=1820
+   string ""
+method return time=1797689250.085168 sender=:1.29 -> destination=:1.81 serial=1349 reply_serial=1822
+   string ""
+method return time=1797689250.091918 sender=:1.29 -> destination=:1.81 serial=1350 reply_serial=1824
+   string ""
+method return time=1797689250.097055 sender=:1.29 -> destination=:1.81 serial=1351 reply_serial=1826
+   string ""
+method return time=1797689250.102943 sender=:1.29 -> destination=:1.81 serial=1352 reply_serial=1828
+   string ""
+method return time=1797689250.108265 sender=:1.29 -> destination=:1.81 serial=1353 reply_serial=1830
+   string ""
+method return time=1797689250.113011 sender=:1.29 -> destination=:1.81 serial=1354 reply_serial=1832
+   string ""
+method return time=1797689250.129730 sender=:1.43 -> destination=:1.81 serial=1629 reply_serial=1834
+   string "/org/ayatana/bamf/window/56623109"
+method return time=1797689250.132227 sender=:1.43 -> destination=:1.81 serial=1630 reply_serial=1835
+   array [
+      string "/org/ayatana/bamf/window/33554472"
+      string "/org/ayatana/bamf/window/58720288"
+      string "/org/ayatana/bamf/window/56623106"
+      string "/org/ayatana/bamf/window/56623107"
+      string "/org/ayatana/bamf/window/56623108"
+      string "/org/ayatana/bamf/window/56623109"
+      string "/org/ayatana/bamf/window/56623110"
+   ]
+method call time=1797689251.652512 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=1836 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=SetViewType
+   uint32 0
+method return time=1797689251.652530 sender=:1.87 -> destination=:1.81 serial=316 reply_serial=1836
+method return time=1797689251.693994 sender=org.freedesktop.DBus -> destination=:1.81 serial=665 reply_serial=1837
+   uint32 2
+method return time=1797689251.700456 sender=org.freedesktop.DBus -> destination=:1.81 serial=666 reply_serial=1838
+   string ":1.87"
+method return time=1797689251.701426 sender=org.freedesktop.DBus -> destination=:1.81 serial=667 reply_serial=1839
+method return time=1797689251.701435 sender=org.freedesktop.DBus -> destination=:1.81 serial=668 reply_serial=1840
+method return time=1797689251.701437 sender=org.freedesktop.DBus -> destination=:1.81 serial=669 reply_serial=1841
+   uint32 2
+method return time=1797689251.702383 sender=org.freedesktop.DBus -> destination=:1.81 serial=670 reply_serial=1842
+   string ":1.87"
+method return time=1797689251.703944 sender=:1.87 -> destination=:1.81 serial=317 reply_serial=1843
+   array [
+      dict entry(
+         string "ProtocolVersion"
+         variant             int32 1
+      )
+      dict entry(
+         string "Visible"
+         variant             boolean true
+      )
+      dict entry(
+         string "IsMaster"
+         variant             boolean true
+      )
+      dict entry(
+         string "SearchHint"
+         variant             string "Поиск приложений"
+      )
+      dict entry(
+         string "Metadata"
+         variant             array [
+            ]
+      )
+      dict entry(
+         string "OptionalMetadata"
+         variant             array [
+               dict entry(
+                  string "scope_disabled"
+                  string "u"
+               )
+            ]
+      )
+      dict entry(
+         string "Categories"
+         variant             variant                struct {
+                  array [
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "a{sv}"
+                  ]
+                  array [
+                     array [
+                        variant                            string "global"
+                        variant                            string "Приложения"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-apps.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "apps"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "apps"
+                        variant                            string "Приложения"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-apps.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "apps"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "recently-used"
+                        variant                            string "Недавние"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-apps.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "apps"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "recent"
+                        variant                            string "Недавние"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-apps.svg"
+                        variant                            string "special"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "apps"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "installed"
+                        variant                            string "Установленные"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-installed.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "apps"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "more"
+                        variant                            string "Другие варианты"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-treat-yourself.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "apps"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "updates"
+                        variant                            string "Обновления"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-installed.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "apps"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "scopes"
+                        variant                            string "Поисковые надстройки"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-installed.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "renderer-hint"
+                                 variant                                     string "toggled"
+                              )
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "apps"
+                              )
+                           ]
+                     ]
+                  ]
+                  struct {
+                     uint64 0
+                     uint64 8
+                  }
+                  array [
+                     dict entry(
+                        string "column-names"
+                        variant                            array [
+                           ]
+                     )
+                     dict entry(
+                        string "fields"
+                        variant                            array [
+                           ]
+                     )
+                  ]
+               }
+      )
+      dict entry(
+         string "Filters"
+         variant             variant                struct {
+                  array [
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "a{sv}"
+                     string "b"
+                     string "b"
+                     string "b"
+                  ]
+                  array [
+                     array [
+                        variant                            string "type"
+                        variant                            string "Тип"
+                        variant                            string ""
+                        variant                            string "filter-checkoption"
+                        variant                            array [
+                              dict entry(
+                                 string "show-all-button"
+                                 variant                                     boolean true
+                              )
+                              dict entry(
+                                 string "options"
+                                 variant                                     array [
+                                       struct {
+                                          string "graphics"
+                                          string "Графика"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "game"
+                                          string "Игры"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "internet"
+                                          string "Интернет"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "media"
+                                          string "Мультимедиа"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "science-and-engineering"
+                                          string "Наука и проектирование"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "education"
+                                          string "Образование"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "office"
+                                          string "Офис"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "customisation"
+                                          string "Персонализация"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "scopes"
+                                          string "Поисковые плагины"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "developer"
+                                          string "Разработка"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "system"
+                                          string "Система"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "accessibility"
+                                          string "Специальные возможности"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "accessories"
+                                          string "Стандартные"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "fonts"
+                                          string "Шрифты"
+                                          string ""
+                                          boolean false
+                                       }
+                                    ]
+                              )
+                           ]
+                        variant                            boolean true
+                        variant                            boolean false
+                        variant                            boolean false
+                     ]
+                     array [
+                        variant                            string "unity-sources"
+                        variant                            string "Источники"
+                        variant                            string ""
+                        variant                            string "filter-checkoption"
+                        variant                            array [
+                              dict entry(
+                                 string "show-all-button"
+                                 variant                                     boolean true
+                              )
+                              dict entry(
+                                 string "options"
+                                 variant                                     array [
+                                       struct {
+                                          string "local"
+                                          string "Локальные приложения"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "usc"
+                                          string "Центр приложений"
+                                          string ""
+                                          boolean false
+                                       }
+                                    ]
+                              )
+                           ]
+                        variant                            boolean true
+                        variant                            boolean false
+                        variant                            boolean false
+                     ]
+                  ]
+                  struct {
+                     uint64 0
+                     uint64 2
+                  }
+                  array [
+                     dict entry(
+                        string "column-names"
+                        variant                            array [
+                           ]
+                     )
+                     dict entry(
+                        string "fields"
+                        variant                            array [
+                           ]
+                     )
+                  ]
+               }
+      )
+      dict entry(
+         string "Hints"
+         variant             array [
+            ]
+      )
+   ]
+method call time=1797689251.705488 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=1844 path=/com/canonical/unity/masterscope/applications; interface=com.canonical.Unity.Scope; member=OpenChannel
+   uint32 0
+   array [
+      dict entry(
+         string "diff-model"
+         variant             boolean true
+      )
+   ]
+method return time=1797689251.706568 sender=org.freedesktop.DBus -> destination=:1.87 serial=59 reply_serial=318
+method return time=1797689251.706577 sender=org.freedesktop.DBus -> destination=:1.87 serial=60 reply_serial=320
+method return time=1797689251.707014 sender=org.freedesktop.DBus -> destination=:1.87 serial=62 reply_serial=321
+   uint32 1
+method return time=1797689251.708454 sender=org.freedesktop.DBus -> destination=:1.87 serial=63 reply_serial=322
+method return time=1797689251.708463 sender=org.freedesktop.DBus -> destination=:1.87 serial=64 reply_serial=323
+   string ":1.87"
+method return time=1797689251.709266 sender=:1.87 -> destination=:1.81 serial=326 reply_serial=1844
+   array [
+      dict entry(
+         string "model-swarm-name"
+         variant             string "com.canonical.Unity.Master.Scope.applications.T2360998267559"
+      )
+   ]
+   string "0x627998c9a320"
+method call time=1797689251.730389 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=1845 path=/com/canonical/unity/masterscope/applications; interface=com.canonical.Unity.Scope; member=Search
+   string "0x627998c9a320"
+   string ""
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+   ]
+method call time=1797689251.731309 sender=:1.87 -> destination=com.canonical.Unity.Scope.Applications serial=328 path=/com/canonical/unity/scope/applications; interface=com.canonical.Unity.Scope; member=OpenChannel
+   uint32 0
+   array [
+      dict entry(
+         string "private-channel"
+         variant             boolean true
+      )
+   ]
+method call time=1797689251.731327 sender=:1.87 -> destination=com.canonical.Unity.Scope.Applications serial=329 path=/com/canonical/unity/scope/scopes; interface=com.canonical.Unity.Scope; member=OpenChannel
+   uint32 0
+   array [
+      dict entry(
+         string "private-channel"
+         variant             boolean true
+      )
+   ]
+method return time=1797689251.732469 sender=:1.90 -> destination=:1.87 serial=142 reply_serial=328
+   array [
+      dict entry(
+         string "model-swarm-name"
+         variant             string "com.canonical.Unity.Scope.applications.T2361261276331"
+      )
+   ]
+   string "0x74d258017ca0"
+method return time=1797689251.732486 sender=:1.90 -> destination=:1.87 serial=143 reply_serial=329
+   array [
+      dict entry(
+         string "model-swarm-name"
+         variant             string "com.canonical.Unity.Scope.scopes.T2361263138193"
+      )
+   ]
+   string "0x74d25800a290"
+method call time=1797689251.733613 sender=:1.87 -> destination=com.canonical.Unity.Scope.Applications serial=330 path=/com/canonical/unity/scope/applications; interface=com.canonical.Unity.Scope; member=Search
+   string "0x74d258017ca0"
+   string ""
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+   ]
+method call time=1797689251.738096 sender=:1.87 -> destination=com.canonical.Unity.Scope.Applications serial=331 path=/com/canonical/unity/scope/scopes; interface=com.canonical.Unity.Scope; member=Search
+   string "0x74d25800a290"
+   string ""
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+   ]
+method return time=1797689251.743035 sender=:1.90 -> destination=:1.87 serial=145 reply_serial=331
+   array [
+      dict entry(
+         string "model-seqnum"
+         variant             uint64 3
+      )
+   ]
+method return time=1797689251.743319 sender=:1.53 -> destination=:1.39 serial=45 reply_serial=136
+   array [
+      struct {
+         array [
+            string "35"
+            string "1797689237892"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#AccessEvent"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#UserActivity"
+            string "application://compiz.desktop"
+            string ""
+         ]
+         array [
+            array [
+               string "application://debian-xterm.desktop"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#Software"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#SoftwareItem"
+               string ""
+               string "application/x-desktop"
+               string "XTerm"
+               string "unknown"
+               string "application://debian-xterm.desktop"
+               string ""
+            ]
+         ]
+         array [
+         ]
+      }
+      struct {
+         array [
+            string "9"
+            string "1790089816909"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#AccessEvent"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#UserActivity"
+            string "application://compiz.desktop"
+            string ""
+         ]
+         array [
+            array [
+               string "application://firefox_firefox.desktop"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#Software"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#SoftwareItem"
+               string ""
+               string "application/x-desktop"
+               string "Firefox"
+               string "unknown"
+               string "application://firefox_firefox.desktop"
+               string ""
+            ]
+         ]
+         array [
+         ]
+      }
+      struct {
+         array [
+            string "6"
+            string "1790088103445"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#AccessEvent"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#UserActivity"
+            string "application://zeitgeist-datahub.desktop"
+            string ""
+         ]
+         array [
+            array [
+               string "application://yelp.desktop"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#Software"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#SoftwareItem"
+               string ""
+               string "application/x-desktop"
+               string ""
+               string "unknown"
+               string "application://yelp.desktop"
+               string ""
+            ]
+         ]
+         array [
+         ]
+      }
+      struct {
+         array [
+            string "5"
+            string "1790088103444"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#AccessEvent"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#UserActivity"
+            string "application://zeitgeist-datahub.desktop"
+            string ""
+         ]
+         array [
+            array [
+               string "application://thunderbird.desktop"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#Software"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#SoftwareItem"
+               string ""
+               string "application/x-desktop"
+               string ""
+               string "unknown"
+               string "application://thunderbird.desktop"
+               string ""
+            ]
+         ]
+         array [
+         ]
+      }
+      struct {
+         array [
+            string "4"
+            string "1790088103443"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#AccessEvent"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#UserActivity"
+            string "application://zeitgeist-datahub.desktop"
+            string ""
+         ]
+         array [
+            array [
+               string "application://org.gnome.Totem.desktop"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#Software"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#SoftwareItem"
+               string ""
+               string "application/x-desktop"
+               string ""
+               string "unknown"
+               string "application://org.gnome.Totem.desktop"
+               string ""
+            ]
+         ]
+         array [
+         ]
+      }
+      struct {
+         array [
+            string "3"
+            string "1790088103442"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#AccessEvent"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#UserActivity"
+            string "application://zeitgeist-datahub.desktop"
+            string ""
+         ]
+         array [
+            array [
+               string "application://org.gnome.gedit.desktop"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#Software"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#SoftwareItem"
+               string ""
+               string "application/x-desktop"
+               string ""
+               string "unknown"
+               string "application://org.gnome.gedit.desktop"
+               string ""
+            ]
+         ]
+         array [
+         ]
+      }
+      struct {
+         array [
+            string "2"
+            string "1790088103441"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#AccessEvent"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#UserActivity"
+            string "application://zeitgeist-datahub.desktop"
+            string ""
+         ]
+         array [
+            array [
+               string "application://org.gnome.Calculator.desktop"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#Software"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#SoftwareItem"
+               string ""
+               string "application/x-desktop"
+               string ""
+               string "unknown"
+               string "application://org.gnome.Calculator.desktop"
+               string ""
+            ]
+         ]
+         array [
+         ]
+      }
+      struct {
+         array [
+            string "1"
+            string "1790088103440"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#AccessEvent"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#UserActivity"
+            string "application://zeitgeist-datahub.desktop"
+            string ""
+         ]
+         array [
+            array [
+               string "application://rhythmbox.desktop"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#Software"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#SoftwareItem"
+               string ""
+               string "application/x-desktop"
+               string ""
+               string "unknown"
+               string "application://rhythmbox.desktop"
+               string ""
+            ]
+         ]
+         array [
+         ]
+      }
+   ]
+   uint32 8
+method return time=1797689251.743564 sender=:1.39 -> destination=:1.90 serial=137 reply_serial=144
+   array [
+      struct {
+         array [
+            string "35"
+            string "1797689237892"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#AccessEvent"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#UserActivity"
+            string "application://compiz.desktop"
+            string ""
+         ]
+         array [
+            array [
+               string "application://debian-xterm.desktop"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#Software"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#SoftwareItem"
+               string ""
+               string "application/x-desktop"
+               string "XTerm"
+               string "unknown"
+               string "application://debian-xterm.desktop"
+               string ""
+            ]
+         ]
+         array [
+         ]
+      }
+      struct {
+         array [
+            string "9"
+            string "1790089816909"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#AccessEvent"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#UserActivity"
+            string "application://compiz.desktop"
+            string ""
+         ]
+         array [
+            array [
+               string "application://firefox_firefox.desktop"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#Software"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#SoftwareItem"
+               string ""
+               string "application/x-desktop"
+               string "Firefox"
+               string "unknown"
+               string "application://firefox_firefox.desktop"
+               string ""
+            ]
+         ]
+         array [
+         ]
+      }
+      struct {
+         array [
+            string "6"
+            string "1790088103445"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#AccessEvent"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#UserActivity"
+            string "application://zeitgeist-datahub.desktop"
+            string ""
+         ]
+         array [
+            array [
+               string "application://yelp.desktop"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#Software"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#SoftwareItem"
+               string ""
+               string "application/x-desktop"
+               string ""
+               string "unknown"
+               string "application://yelp.desktop"
+               string ""
+            ]
+         ]
+         array [
+         ]
+      }
+      struct {
+         array [
+            string "5"
+            string "1790088103444"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#AccessEvent"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#UserActivity"
+            string "application://zeitgeist-datahub.desktop"
+            string ""
+         ]
+         array [
+            array [
+               string "application://thunderbird.desktop"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#Software"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#SoftwareItem"
+               string ""
+               string "application/x-desktop"
+               string ""
+               string "unknown"
+               string "application://thunderbird.desktop"
+               string ""
+            ]
+         ]
+         array [
+         ]
+      }
+      struct {
+         array [
+            string "4"
+            string "1790088103443"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#AccessEvent"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#UserActivity"
+            string "application://zeitgeist-datahub.desktop"
+            string ""
+         ]
+         array [
+            array [
+               string "application://org.gnome.Totem.desktop"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#Software"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#SoftwareItem"
+               string ""
+               string "application/x-desktop"
+               string ""
+               string "unknown"
+               string "application://org.gnome.Totem.desktop"
+               string ""
+            ]
+         ]
+         array [
+         ]
+      }
+      struct {
+         array [
+            string "3"
+            string "1790088103442"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#AccessEvent"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#UserActivity"
+            string "application://zeitgeist-datahub.desktop"
+            string ""
+         ]
+         array [
+            array [
+               string "application://org.gnome.gedit.desktop"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#Software"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#SoftwareItem"
+               string ""
+               string "application/x-desktop"
+               string ""
+               string "unknown"
+               string "application://org.gnome.gedit.desktop"
+               string ""
+            ]
+         ]
+         array [
+         ]
+      }
+      struct {
+         array [
+            string "2"
+            string "1790088103441"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#AccessEvent"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#UserActivity"
+            string "application://zeitgeist-datahub.desktop"
+            string ""
+         ]
+         array [
+            array [
+               string "application://org.gnome.Calculator.desktop"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#Software"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#SoftwareItem"
+               string ""
+               string "application/x-desktop"
+               string ""
+               string "unknown"
+               string "application://org.gnome.Calculator.desktop"
+               string ""
+            ]
+         ]
+         array [
+         ]
+      }
+      struct {
+         array [
+            string "1"
+            string "1790088103440"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#AccessEvent"
+            string "http://www.zeitgeist-project.com/ontologies/2010/01/27/zg#UserActivity"
+            string "application://zeitgeist-datahub.desktop"
+            string ""
+         ]
+         array [
+            array [
+               string "application://rhythmbox.desktop"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#Software"
+               string "http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#SoftwareItem"
+               string ""
+               string "application/x-desktop"
+               string ""
+               string "unknown"
+               string "application://rhythmbox.desktop"
+               string ""
+            ]
+         ]
+         array [
+         ]
+      }
+   ]
+   uint32 8
+method return time=1797689251.750247 sender=:1.90 -> destination=:1.87 serial=146 reply_serial=330
+   array [
+      dict entry(
+         string "model-seqnum"
+         variant             uint64 77
+      )
+   ]
+method return time=1797689251.753421 sender=:1.87 -> destination=:1.81 serial=333 reply_serial=1845
+   array [
+      dict entry(
+         string "model-seqnum"
+         variant             uint64 80
+      )
+   ]
+method return time=1797689251.755434 sender=org.freedesktop.DBus -> destination=:1.81 serial=672 reply_serial=1846
+method return time=1797689251.755449 sender=org.freedesktop.DBus -> destination=:1.81 serial=673 reply_serial=1848
+method return time=1797689251.755452 sender=org.freedesktop.DBus -> destination=:1.81 serial=674 reply_serial=1849
+   uint32 2
+method return time=1797689251.755455 sender=org.freedesktop.DBus -> destination=:1.81 serial=675 reply_serial=1850
+method return time=1797689251.755457 sender=org.freedesktop.DBus -> destination=:1.81 serial=676 reply_serial=1851
+   string ":1.87"
+method return time=1797689251.758516 sender=:1.87 -> destination=:1.81 serial=334 reply_serial=1852
+   array [
+      string ":1.87"
+   ]
+method return time=1797689251.760274 sender=:1.87 -> destination=:1.81 serial=335 reply_serial=1853
+   string "com.canonical.Unity.Master.Scope.applications.T2360998267559"
+   array [
+      string "s"
+      string "s"
+      string "u"
+      string "u"
+      string "s"
+      string "s"
+      string "s"
+      string "s"
+      string "a{sv}"
+   ]
+   array [
+      array [
+         variant             string "application://firefox_firefox.desktop"
+         variant             string "/snap/firefox/current/default256.png"
+         variant             uint32 2
+         variant             uint32 0
+         variant             string "application/x-desktop"
+         variant             string "Firefox"
+         variant             string "firefox"
+         variant             string "file:///var/lib/snapd/desktop/applications/firefox_firefox.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://unity-bluetooth-panel.desktop"
+         variant             string "bluetooth"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Bluetooth"
+         variant             string "unity-control-center"
+         variant             string "file:///usr/share/applications/unity-bluetooth-panel.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://fcitx.desktop"
+         variant             string "fcitx"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Fcitx"
+         variant             string "fcitx"
+         variant             string "file:///usr/share/applications/fcitx.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://fcitx-qimpanel-configtool.desktop"
+         variant             string "fcitx"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "fcitx-qimpanel-configtool"
+         variant             string "fcitx-qimpanel-configtool"
+         variant             string "file:///usr/share/applications/fcitx-qimpanel-configtool.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://org.gnome.FileRoller.desktop"
+         variant             string "org.gnome.FileRoller"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "File Roller"
+         variant             string "file-roller"
+         variant             string "file:///usr/share/applications/org.gnome.FileRoller.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://firefox_firefox.desktop"
+         variant             string "/snap/firefox/current/default256.png"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Firefox"
+         variant             string "firefox"
+         variant             string "file:///var/lib/snapd/desktop/applications/firefox_firefox.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://gparted.desktop"
+         variant             string "gparted"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "GParted Partition Editor"
+         variant             string "gparted"
+         variant             string "file:///usr/share/applications/gparted.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://libreoffice-startcenter.desktop"
+         variant             string "libreoffice-startcenter"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "LibreOffice"
+         variant             string "libreoffice"
+         variant             string "file:///usr/share/applications/libreoffice-startcenter.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://libreoffice-calc.desktop"
+         variant             string "libreoffice-calc"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "LibreOffice Calc"
+         variant             string "libreoffice"
+         variant             string "file:///usr/share/applications/libreoffice-calc.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://libreoffice-draw.desktop"
+         variant             string "libreoffice-draw"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "LibreOffice Draw"
+         variant             string "libreoffice"
+         variant             string "file:///usr/share/applications/libreoffice-draw.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://libreoffice-impress.desktop"
+         variant             string "libreoffice-impress"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "LibreOffice Impress"
+         variant             string "libreoffice"
+         variant             string "file:///usr/share/applications/libreoffice-impress.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://libreoffice-math.desktop"
+         variant             string "libreoffice-math"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "LibreOffice Math"
+         variant             string "libreoffice"
+         variant             string "file:///usr/share/applications/libreoffice-math.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://libreoffice-writer.desktop"
+         variant             string "libreoffice-writer"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "LibreOffice Writer"
+         variant             string "libreoffice"
+         variant             string "file:///usr/share/applications/libreoffice-writer.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://logout.desktop"
+         variant             string "/usr/share/unity/icons/logout_highlight.png"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Logout"
+         variant             string "gnome-session-quit"
+         variant             string "file:///usr/share/applications/logout.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://setup-mozc.desktop"
+         variant             string "/usr/share/icons/mozc/product_icon_32bpp-128.png"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Mozc Setup"
+         variant             string "mozc_tool"
+         variant             string "file:///usr/share/applications/setup-mozc.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://onboard.desktop"
+         variant             string "onboard"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Onboard"
+         variant             string "onboard"
+         variant             string "file:///usr/share/applications/onboard.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://pluma.desktop"
+         variant             string "accessories-text-editor"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Pluma"
+         variant             string "pluma"
+         variant             string "file:///usr/share/applications/pluma.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://reboot.desktop"
+         variant             string "/usr/share/unity/icons/restart_highlight.png"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Reboot"
+         variant             string "gnome-session-quit"
+         variant             string "file:///usr/share/applications/reboot.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://org.remmina.Remmina.desktop"
+         variant             string "org.remmina.Remmina"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Remmina Remote Desktop Client"
+         variant             string "remmina-file-wrapper"
+         variant             string "file:///usr/share/applications/org.remmina.Remmina.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://unity-activity-log-manager-panel.desktop"
+         variant             string "activity-log-manager"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Security & Privacy"
+         variant             string "unity-control-center"
+         variant             string "file:///usr/share/applications/unity-activity-log-manager-panel.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://unity-sharing-panel.desktop"
+         variant             string "preferences-system-sharing"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Sha­ring"
+         variant             string "unity-control-center"
+         variant             string "file:///usr/share/applications/unity-sharing-panel.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://org.gnome.Shotwell.desktop"
+         variant             string "org.gnome.Shotwell"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Shotwell Photo Manager"
+         variant             string "shotwell"
+         variant             string "file:///usr/share/applications/org.gnome.Shotwell.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://shutdown.desktop"
+         variant             string "/usr/share/unity/icons/shutdown_highlight.png"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Shutdown"
+         variant             string "gnome-session-quit"
+         variant             string "file:///usr/share/applications/shutdown.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://info.desktop"
+         variant             string "dialog-information"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "TeXInfo"
+         variant             string "info"
+         variant             string "file:///usr/share/applications/info.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://transmission-gtk.desktop"
+         variant             string "transmission-gtk"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Transmission"
+         variant             string "transmission-gtk"
+         variant             string "file:///usr/share/applications/transmission-gtk.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://unity-tweak-tool.desktop"
+         variant             string "unity-tweak-tool"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Unity Tweak Tool"
+         variant             string "unity-tweak-tool"
+         variant             string "file:///usr/share/applications/unity-tweak-tool.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://debian-uxterm.desktop"
+         variant             string "mini.xterm"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "UXTerm"
+         variant             string "uxterm"
+         variant             string "file:///usr/share/applications/debian-uxterm.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://debian-xterm.desktop"
+         variant             string "mini.xterm"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "XTerm"
+         variant             string "xterm"
+         variant             string "file:///usr/share/applications/debian-xterm.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://unity-region-panel.desktop"
+         variant             string "preferences-desktop-keyboard-shortcuts"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Ввод текста"
+         variant             string "unity-control-center"
+         variant             string "file:///usr/share/applications/unity-region-panel.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://unity-datetime-panel.desktop"
+         variant             string "unity-datetime-panel"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Время и дата"
+         variant             string "unity-control-center"
+         variant             string "file:///usr/share/applications/unity-datetime-panel.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://time.desktop"
+         variant             string "time-admin"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Дата и время"
+         variant             string "time-admin"
+         variant             string "file:///usr/share/applications/time.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://org.gnome.DiskUtility.desktop"
+         variant             string "org.gnome.DiskUtility"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Диски"
+         variant             string "gnome-disks"
+         variant             string "file:///usr/share/applications/org.gnome.DiskUtility.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://kvantummanager.desktop"
+         variant             string "kvantum"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Диспетчер Kvantum"
+         variant             string "kvantummanager"
+         variant             string "file:///usr/share/applications/kvantummanager.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://software-properties-drivers.desktop"
+         variant             string "jockey"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Драйверы"
+         variant             string "software-properties-gtk"
+         variant             string "file:///usr/share/applications/software-properties-drivers.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://unity-sound-panel.desktop"
+         variant             string "unity-sound-panel"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Звук"
+         variant             string "unity-control-center"
+         variant             string "file:///usr/share/applications/unity-sound-panel.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://mate-calc.desktop"
+         variant             string "accessories-calculator"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Калькулятор MATE"
+         variant             string "mate-calc"
+         variant             string "file:///usr/share/applications/mate-calc.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://unity-keyboard-panel.desktop"
+         variant             string "input-keyboard"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Клавиатура"
+         variant             string "unity-control-center"
+         variant             string "file:///usr/share/applications/unity-keyboard-panel.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://org.gnome.Mahjongg.desktop"
+         variant             string "org.gnome.Mahjongg"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Маджонг"
+         variant             string "gnome-mahjongg"
+         variant             string "file:///usr/share/applications/org.gnome.Mahjongg.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://vlc.desktop"
+         variant             string "vlc"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Медиаплеер VLC"
+         variant             string "vlc"
+         variant             string "file:///usr/share/applications/vlc.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://synaptic.desktop"
+         variant             string "synaptic"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Менеджер пакетов Synaptic"
+         variant             string "synaptic-pkexec"
+         variant             string "file:///usr/share/applications/synaptic.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://org.gnome.Mines.desktop"
+         variant             string "org.gnome.Mines"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Мины"
+         variant             string "gnome-mines"
+         variant             string "file:///usr/share/applications/org.gnome.Mines.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://org.gnome.Rhythmbox3.desktop"
+         variant             string "org.gnome.Rhythmbox3"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Музыкальный проигрыватель Rhythmbox"
+         variant             string "rhythmbox"
+         variant             string "file:///usr/share/applications/org.gnome.Rhythmbox3.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://unity-mouse-panel.desktop"
+         variant             string "input-mouse"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Мышь и сенсорная панель"
+         variant             string "unity-control-center"
+         variant             string "file:///usr/share/applications/unity-mouse-panel.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://fcitx-configtool.desktop"
+         variant             string "fcitx"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Настройка Fcitx"
+         variant             string "fcitx-configtool"
+         variant             string "file:///usr/share/applications/fcitx-configtool.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://unity-display-panel.desktop"
+         variant             string "unity-display-panel"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Настройка экранов"
+         variant             string "unity-control-center"
+         variant             string "file:///usr/share/applications/unity-display-panel.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://light-locker-settings.desktop"
+         variant             string "preferences-desktop-screensaver"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Настройки Light Locker"
+         variant             string "light-locker-settings"
+         variant             string "file:///usr/share/applications/light-locker-settings.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://onboard-settings.desktop"
+         variant             string "onboard"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Настройки Onboard"
+         variant             string "onboard-settings"
+         variant             string "file:///usr/share/applications/onboard-settings.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://update-manager.desktop"
+         variant             string "system-software-update"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Обновление приложений"
+         variant             string "update-manager"
+         variant             string "file:///usr/share/applications/update-manager.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://unity-appearance-panel.desktop"
+         variant             string "preferences-desktop-wallpaper"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Оформление"
+         variant             string "unity-control-center"
+         variant             string "file:///usr/share/applications/unity-appearance-panel.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://unity-control-center.desktop"
+         variant             string "preferences-system"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Параметры системы"
+         variant             string "unity-control-center"
+         variant             string "file:///usr/share/applications/unity-control-center.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://org.gnome.seahorse.Application.desktop"
+         variant             string "org.gnome.seahorse.Application"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Пароли и ключи"
+         variant             string "seahorse"
+         variant             string "file:///usr/share/applications/org.gnome.seahorse.Application.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://sol.desktop"
+         variant             string "gnome-aisleriot"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Пасьянс Айслериот"
+         variant             string "sol"
+         variant             string "file:///usr/share/applications/sol.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://unity-power-panel.desktop"
+         variant             string "unity-power-panel"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Питание"
+         variant             string "unity-control-center"
+         variant             string "file:///usr/share/applications/unity-power-panel.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://unity-wacom-panel.desktop"
+         variant             string "input-tablet"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Планшет Wacom"
+         variant             string "unity-control-center"
+         variant             string "file:///usr/share/applications/unity-wacom-panel.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://users.desktop"
+         variant             string "config-users"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Пользователи и группы"
+         variant             string "users-admin"
+         variant             string "file:///usr/share/applications/users.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://system-config-printer.desktop"
+         variant             string "printer"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Принтеры"
+         variant             string "system-config-printer"
+         variant             string "file:///usr/share/applications/system-config-printer.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://eom.desktop"
+         variant             string "eom"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Программа просмотра изображений «Глаз MATE»"
+         variant             string "eom"
+         variant             string "file:///usr/share/applications/eom.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://gdebi.desktop"
+         variant             string "package-x-generic"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Программа установки пакетов GDebi"
+         variant             string "gdebi-gtk"
+         variant             string "file:///usr/share/applications/gdebi.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://software-properties-gtk.desktop"
+         variant             string "software-properties"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Программы и обновления"
+         variant             string "software-properties-gtk"
+         variant             string "file:///usr/share/applications/software-properties-gtk.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://atril.desktop"
+         variant             string "atril"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Просмотрщик документов Atril"
+         variant             string "atril"
+         variant             string "file:///usr/share/applications/atril.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://nm-connection-editor.desktop"
+         variant             string "preferences-system-network"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Расширенная конфигурация сети"
+         variant             string "nm-connection-editor"
+         variant             string "file:///usr/share/applications/nm-connection-editor.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://unity-info-panel.desktop"
+         variant             string "applications-system"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Сведения о системе"
+         variant             string "unity-control-center"
+         variant             string "file:///usr/share/applications/unity-info-panel.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://unity-network-panel.desktop"
+         variant             string "network-workgroup"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Сеть"
+         variant             string "unity-control-center"
+         variant             string "file:///usr/share/applications/unity-network-panel.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://simple-scan.desktop"
+         variant             string "org.gnome.SimpleScan"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Сканер документов"
+         variant             string "simple-scan"
+         variant             string "file:///usr/share/applications/simple-scan.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://org.gnome.Screenshot.desktop"
+         variant             string "org.gnome.Screenshot"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Снимок экрана"
+         variant             string "gnome-screenshot"
+         variant             string "file:///usr/share/applications/org.gnome.Screenshot.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://usb-creator-gtk.desktop"
+         variant             string "usb-creator-gtk"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Создание загрузочного диска"
+         variant             string "usb-creator-gtk"
+         variant             string "file:///usr/share/applications/usb-creator-gtk.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://unity-universal-access-panel.desktop"
+         variant             string "preferences-desktop-accessibility"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Специальные возможности"
+         variant             string "unity-control-center"
+         variant             string "file:///usr/share/applications/unity-universal-access-panel.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://org.gnome.Yelp.desktop"
+         variant             string "org.gnome.Yelp"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Справка"
+         variant             string "yelp"
+         variant             string "file:///usr/share/applications/org.gnome.Yelp.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://org.gnome.PowerStats.desktop"
+         variant             string "org.gnome.PowerStats"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Статистика энергопотребления"
+         variant             string "gnome-power-statistics"
+         variant             string "file:///usr/share/applications/org.gnome.PowerStats.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://org.gnome.Sudoku.desktop"
+         variant             string "org.gnome.Sudoku"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Судоку"
+         variant             string "gnome-sudoku"
+         variant             string "file:///usr/share/applications/org.gnome.Sudoku.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://gucharmap.desktop"
+         variant             string "accessories-character-map"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Таблица символов"
+         variant             string "gucharmap"
+         variant             string "file:///usr/share/applications/gucharmap.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://org.gnome.Terminal.desktop"
+         variant             string "org.gnome.Terminal"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Терминал"
+         variant             string "gnome-terminal"
+         variant             string "file:///usr/share/applications/org.gnome.Terminal.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://unity-user-accounts-panel.desktop"
+         variant             string "system-users"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Учётные записи"
+         variant             string "unity-control-center"
+         variant             string "file:///usr/share/applications/unity-user-accounts-panel.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://nemo.desktop"
+         variant             string "system-file-manager"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Файлы"
+         variant             string "nemo"
+         variant             string "file:///usr/share/applications/nemo.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://unity-color-panel.desktop"
+         variant             string "unity-color-panel"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Цвет"
+         variant             string "unity-control-center"
+         variant             string "file:///usr/share/applications/unity-color-panel.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://gnome-language-selector.desktop"
+         variant             string "preferences-desktop-locale"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Язык системы"
+         variant             string "gnome-language-selector"
+         variant             string "file:///usr/share/applications/gnome-language-selector.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "application://unity-screen-panel.desktop"
+         variant             string "system-lock-screen"
+         variant             uint32 4
+         variant             uint32 1
+         variant             string "application/x-desktop"
+         variant             string "Яркость и блокировка"
+         variant             string "unity-control-center"
+         variant             string "file:///usr/share/applications/unity-screen-panel.desktop"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-applications.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "scope://commands.scope"
+         variant             string ". UnityProtocolAnnotatedIcon %7B'base-icon':%20%3C'/usr/share/icons/unity-icon-theme/places/svg/service-generic.svg'%3E,%20'use-small-icon':%20%3Ctrue%3E%7D"
+         variant             uint32 7
+         variant             uint32 0
+         variant             string "application/x-unity-scope"
+         variant             string "Команды"
+         variant             string ""
+         variant             string ""
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-scopes.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                        dict entry(
+                           string "scope_disabled"
+                           variant                               uint32 0
+                        )
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "scope://applications-applications.scope"
+         variant             string ". UnityProtocolAnnotatedIcon %7B'base-icon':%20%3C'/usr/share/unity/icons/lens-nav-app.svg'%3E,%20'use-small-icon':%20%3Ctrue%3E%7D"
+         variant             uint32 7
+         variant             uint32 0
+         variant             string "application/x-unity-scope"
+         variant             string "Приложения"
+         variant             string ""
+         variant             string ""
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-scopes.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                        dict entry(
+                           string "scope_disabled"
+                           variant                               uint32 0
+                        )
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "scope://files-local.scope"
+         variant             string ". UnityProtocolAnnotatedIcon %7B'base-icon':%20%3C'/usr/share/unity/icons/lens-nav-file.svg'%3E,%20'use-small-icon':%20%3Ctrue%3E%7D"
+         variant             uint32 7
+         variant             uint32 0
+         variant             string "application/x-unity-scope"
+         variant             string "Файлы и папки"
+         variant             string ""
+         variant             string ""
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "applications-scopes.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                        dict entry(
+                           string "scope_disabled"
+                           variant                               uint32 0
+                        )
+                     ]
+               )
+            ]
+      ]
+   ]
+   array [
+      uint32 0
+      uint32 1
+      uint32 2
+      uint32 3
+      uint32 4
+      uint32 5
+      uint32 6
+      uint32 7
+      uint32 8
+      uint32 9
+      uint32 10
+      uint32 11
+      uint32 12
+      uint32 13
+      uint32 14
+      uint32 15
+      uint32 16
+      uint32 17
+      uint32 18
+      uint32 19
+      uint32 20
+      uint32 21
+      uint32 22
+      uint32 23
+      uint32 24
+      uint32 25
+      uint32 26
+      uint32 27
+      uint32 28
+      uint32 29
+      uint32 30
+      uint32 31
+      uint32 32
+      uint32 33
+      uint32 34
+      uint32 35
+      uint32 36
+      uint32 37
+      uint32 38
+      uint32 39
+      uint32 40
+      uint32 41
+      uint32 42
+      uint32 43
+      uint32 44
+      uint32 45
+      uint32 46
+      uint32 47
+      uint32 48
+      uint32 49
+      uint32 50
+      uint32 51
+      uint32 52
+      uint32 53
+      uint32 54
+      uint32 55
+      uint32 56
+      uint32 57
+      uint32 58
+      uint32 59
+      uint32 60
+      uint32 61
+      uint32 62
+      uint32 63
+      uint32 64
+      uint32 65
+      uint32 66
+      uint32 67
+      uint32 68
+      uint32 69
+      uint32 70
+      uint32 71
+      uint32 72
+      uint32 73
+      uint32 74
+      uint32 75
+      uint32 76
+      uint32 77
+      uint32 78
+      uint32 79
+   ]
+   array of bytes [
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00
+   ]
+   struct {
+      uint64 0
+      uint64 80
+   }
+   array [
+      dict entry(
+         string "column-names"
+         variant             array [
+               string "uri"
+               string "icon_hint"
+               string "category"
+               string "result_type"
+               string "mimetype"
+               string "title"
+               string "comment"
+               string "dnd_uri"
+               string "metadata"
+            ]
+      )
+      dict entry(
+         string "fields"
+         variant             array [
+               struct {
+                  uint32 8
+                  string "scope_disabled"
+                  string "u"
+               }
+            ]
+      )
+   ]
+method return time=1797689251.787613 sender=:1.29 -> destination=:1.81 serial=1362 reply_serial=1854
+   string ""
+method return time=1797689251.788045 sender=:1.29 -> destination=:1.81 serial=1363 reply_serial=1855
+   string ""
+method return time=1797689252.051157 sender=:1.29 -> destination=:1.81 serial=1364 reply_serial=1858
+   string ""
+method return time=1797689252.060419 sender=:1.29 -> destination=:1.81 serial=1365 reply_serial=1860
+   string ""
+method return time=1797689252.060536 sender=:1.29 -> destination=:1.81 serial=1366 reply_serial=1861
+   string ""
+method return time=1797689252.061150 sender=:1.29 -> destination=:1.81 serial=1367 reply_serial=1862
+   string ""
+method return time=1797689252.068768 sender=:1.29 -> destination=:1.81 serial=1368 reply_serial=1866
+   string ""
+method return time=1797689252.107269 sender=:1.29 -> destination=:1.81 serial=1369 reply_serial=1868
+   string ""
+method return time=1797689252.117682 sender=:1.29 -> destination=:1.81 serial=1370 reply_serial=1870
+   string ""
+method return time=1797689252.166034 sender=:1.29 -> destination=:1.81 serial=1371 reply_serial=1872
+   string ""
+method return time=1797689254.493865 sender=org.freedesktop.DBus -> destination=:1.81 serial=677 reply_serial=1874
+   uint32 2
+method return time=1797689254.497899 sender=org.freedesktop.DBus -> destination=:1.81 serial=678 reply_serial=1875
+   string ":1.87"
+method return time=1797689254.498934 sender=org.freedesktop.DBus -> destination=:1.81 serial=679 reply_serial=1876
+method return time=1797689254.499307 sender=org.freedesktop.DBus -> destination=:1.81 serial=680 reply_serial=1877
+method return time=1797689254.499672 sender=org.freedesktop.DBus -> destination=:1.81 serial=681 reply_serial=1878
+   uint32 2
+method return time=1797689254.500975 sender=org.freedesktop.DBus -> destination=:1.81 serial=682 reply_serial=1879
+   string ":1.87"
+method return time=1797689254.503426 sender=:1.87 -> destination=:1.81 serial=336 reply_serial=1880
+   array [
+      dict entry(
+         string "ProtocolVersion"
+         variant             int32 1
+      )
+      dict entry(
+         string "Visible"
+         variant             boolean true
+      )
+      dict entry(
+         string "IsMaster"
+         variant             boolean true
+      )
+      dict entry(
+         string "SearchHint"
+         variant             string "Поиск файлов и папок"
+      )
+      dict entry(
+         string "Metadata"
+         variant             array [
+            ]
+      )
+      dict entry(
+         string "OptionalMetadata"
+         variant             array [
+            ]
+      )
+      dict entry(
+         string "Categories"
+         variant             variant                struct {
+                  array [
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "a{sv}"
+                  ]
+                  array [
+                     array [
+                        variant                            string "global"
+                        variant                            string "Файлы и папки"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-files.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "default"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "recent"
+                        variant                            string "Недавние"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-recent.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "default"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "downloads"
+                        variant                            string "Загрузки"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-downloads.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "default"
+                              )
+                           ]
+                     ]
+                     array [
+                        variant                            string "folders"
+                        variant                            string "Папки"
+                        variant                            string "/usr/share/icons/unity-icon-theme/places/svg/group-folders.svg"
+                        variant                            string "default"
+                        variant                            array [
+                              dict entry(
+                                 string "content-type"
+                                 variant                                     string "default"
+                              )
+                           ]
+                     ]
+                  ]
+                  struct {
+                     uint64 0
+                     uint64 4
+                  }
+                  array [
+                     dict entry(
+                        string "column-names"
+                        variant                            array [
+                           ]
+                     )
+                     dict entry(
+                        string "fields"
+                        variant                            array [
+                           ]
+                     )
+                  ]
+               }
+      )
+      dict entry(
+         string "Filters"
+         variant             variant                struct {
+                  array [
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "s"
+                     string "a{sv}"
+                     string "b"
+                     string "b"
+                     string "b"
+                  ]
+                  array [
+                     array [
+                        variant                            string "modified"
+                        variant                            string "Последнее изменение"
+                        variant                            string ""
+                        variant                            string "filter-radiooption"
+                        variant                            array [
+                              dict entry(
+                                 string "show-all-button"
+                                 variant                                     boolean true
+                              )
+                              dict entry(
+                                 string "options"
+                                 variant                                     array [
+                                       struct {
+                                          string "last-7-days"
+                                          string "7дней"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "last-30-days"
+                                          string "30 дней"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "last-year"
+                                          string "год"
+                                          string ""
+                                          boolean false
+                                       }
+                                    ]
+                              )
+                           ]
+                        variant                            boolean true
+                        variant                            boolean false
+                        variant                            boolean false
+                     ]
+                     array [
+                        variant                            string "type"
+                        variant                            string "Тип"
+                        variant                            string ""
+                        variant                            string "filter-checkoption"
+                        variant                            array [
+                              dict entry(
+                                 string "show-all-button"
+                                 variant                                     boolean true
+                              )
+                              dict entry(
+                                 string "options"
+                                 variant                                     array [
+                                       struct {
+                                          string "audio"
+                                          string "Аудио"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "videos"
+                                          string "Видео"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "documents"
+                                          string "Документы"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "other"
+                                          string "Другое"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "images"
+                                          string "Изображения"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "folders"
+                                          string "Папки"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "presentations"
+                                          string "Презентации"
+                                          string ""
+                                          boolean false
+                                       }
+                                    ]
+                              )
+                           ]
+                        variant                            boolean true
+                        variant                            boolean false
+                        variant                            boolean false
+                     ]
+                     array [
+                        variant                            string "size"
+                        variant                            string "Размер"
+                        variant                            string ""
+                        variant                            string "filter-multirange"
+                        variant                            array [
+                              dict entry(
+                                 string "show-all-button"
+                                 variant                                     boolean true
+                              )
+                              dict entry(
+                                 string "options"
+                                 variant                                     array [
+                                       struct {
+                                          string "1KB"
+                                          string "1КБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "100KB"
+                                          string "100КБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "1MB"
+                                          string "1МБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "10MB"
+                                          string "10МБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "100MB"
+                                          string "100МБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string "1GB"
+                                          string "1ГБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                       struct {
+                                          string ">1GB"
+                                          string ">1ГБ"
+                                          string ""
+                                          boolean false
+                                       }
+                                    ]
+                              )
+                           ]
+                        variant                            boolean true
+                        variant                            boolean false
+                        variant                            boolean false
+                     ]
+                  ]
+                  struct {
+                     uint64 0
+                     uint64 3
+                  }
+                  array [
+                     dict entry(
+                        string "column-names"
+                        variant                            array [
+                           ]
+                     )
+                     dict entry(
+                        string "fields"
+                        variant                            array [
+                           ]
+                     )
+                  ]
+               }
+      )
+      dict entry(
+         string "Hints"
+         variant             array [
+            ]
+      )
+   ]
+method call time=1797689254.506550 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=1881 path=/com/canonical/unity/masterscope/files; interface=com.canonical.Unity.Scope; member=OpenChannel
+   uint32 0
+   array [
+      dict entry(
+         string "diff-model"
+         variant             boolean true
+      )
+   ]
+method return time=1797689254.508307 sender=org.freedesktop.DBus -> destination=:1.87 serial=65 reply_serial=337
+method return time=1797689254.508325 sender=org.freedesktop.DBus -> destination=:1.87 serial=66 reply_serial=339
+method return time=1797689254.508327 sender=org.freedesktop.DBus -> destination=:1.87 serial=68 reply_serial=340
+   uint32 1
+method return time=1797689254.509722 sender=org.freedesktop.DBus -> destination=:1.87 serial=69 reply_serial=341
+method return time=1797689254.510409 sender=org.freedesktop.DBus -> destination=:1.87 serial=70 reply_serial=342
+   string ":1.87"
+method return time=1797689254.510553 sender=:1.87 -> destination=:1.81 serial=345 reply_serial=1881
+   array [
+      dict entry(
+         string "model-swarm-name"
+         variant             string "com.canonical.Unity.Master.Scope.files.T2389012951844"
+      )
+   ]
+   string "0x627998ce8ad0"
+method call time=1797689254.559052 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=1882 path=/com/canonical/unity/masterscope/files; interface=com.canonical.Unity.Scope; member=Search
+   string "0x627998ce8ad0"
+   string ""
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+   ]
+method call time=1797689254.559465 sender=:1.87 -> destination=com.canonical.Unity.Scope.LocalFiles serial=347 path=/com/canonical/unity/scope/files; interface=com.canonical.Unity.Scope; member=OpenChannel
+   uint32 0
+   array [
+      dict entry(
+         string "private-channel"
+         variant             boolean true
+      )
+   ]
+method return time=1797689254.560252 sender=:1.89 -> destination=:1.87 serial=130 reply_serial=347
+   array [
+      dict entry(
+         string "model-swarm-name"
+         variant             string "com.canonical.Unity.Scope.files.T23895425093"
+      )
+   ]
+   string "0x5bbf48d1edb0"
+method call time=1797689254.561005 sender=:1.87 -> destination=com.canonical.Unity.Scope.LocalFiles serial=348 path=/com/canonical/unity/scope/files; interface=com.canonical.Unity.Scope; member=Search
+   string "0x5bbf48d1edb0"
+   string ""
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+   ]
+method return time=1797689254.567094 sender=:1.89 -> destination=:1.87 serial=131 reply_serial=348
+   array [
+      dict entry(
+         string "model-seqnum"
+         variant             uint64 6
+      )
+   ]
+method return time=1797689254.567575 sender=:1.87 -> destination=:1.81 serial=350 reply_serial=1882
+   array [
+      dict entry(
+         string "model-seqnum"
+         variant             uint64 6
+      )
+   ]
+method return time=1797689254.573502 sender=org.freedesktop.DBus -> destination=:1.81 serial=684 reply_serial=1883
+method return time=1797689254.573564 sender=org.freedesktop.DBus -> destination=:1.81 serial=685 reply_serial=1885
+method return time=1797689254.573604 sender=org.freedesktop.DBus -> destination=:1.81 serial=686 reply_serial=1886
+   uint32 2
+method return time=1797689254.573643 sender=org.freedesktop.DBus -> destination=:1.81 serial=687 reply_serial=1887
+method return time=1797689254.573678 sender=org.freedesktop.DBus -> destination=:1.81 serial=688 reply_serial=1888
+   string ":1.87"
+method return time=1797689254.574561 sender=:1.87 -> destination=:1.81 serial=351 reply_serial=1889
+   array [
+      string ":1.87"
+   ]
+method return time=1797689254.575104 sender=:1.87 -> destination=:1.81 serial=352 reply_serial=1890
+   string "com.canonical.Unity.Master.Scope.files.T2389012951844"
+   array [
+      string "s"
+      string "s"
+      string "u"
+      string "u"
+      string "s"
+      string "s"
+      string "s"
+      string "s"
+      string "a{sv}"
+   ]
+   array [
+      array [
+         variant             string "bookmark:file:///home/mike/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B"
+         variant             string ". GThemedIcon folder-documents folder folder-documents-symbolic folder-symbolic"
+         variant             uint32 3
+         variant             uint32 1
+         variant             string "inode/directory"
+         variant             string "Документы"
+         variant             string ""
+         variant             string "file:///home/mike/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "files-local.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "bookmark:file:///home/mike/%D0%9C%D1%83%D0%B7%D1%8B%D0%BA%D0%B0"
+         variant             string ". GThemedIcon folder-music folder folder-music-symbolic folder-symbolic"
+         variant             uint32 3
+         variant             uint32 1
+         variant             string "inode/directory"
+         variant             string "Музыка"
+         variant             string ""
+         variant             string "file:///home/mike/%D0%9C%D1%83%D0%B7%D1%8B%D0%BA%D0%B0"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "files-local.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "bookmark:file:///home/mike/%D0%98%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F"
+         variant             string ". GThemedIcon folder-pictures folder folder-pictures-symbolic folder-symbolic"
+         variant             uint32 3
+         variant             uint32 1
+         variant             string "inode/directory"
+         variant             string "Изображения"
+         variant             string ""
+         variant             string "file:///home/mike/%D0%98%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "files-local.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "bookmark:file:///home/mike/%D0%92%D0%B8%D0%B4%D0%B5%D0%BE"
+         variant             string ". GThemedIcon folder-videos folder folder-videos-symbolic folder-symbolic"
+         variant             uint32 3
+         variant             uint32 1
+         variant             string "inode/directory"
+         variant             string "Видео"
+         variant             string ""
+         variant             string "file:///home/mike/%D0%92%D0%B8%D0%B4%D0%B5%D0%BE"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "files-local.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "bookmark:file:///home/mike/%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8"
+         variant             string ". GThemedIcon folder-download folder folder-download-symbolic folder-symbolic"
+         variant             uint32 3
+         variant             uint32 1
+         variant             string "inode/directory"
+         variant             string "Загрузки"
+         variant             string ""
+         variant             string "file:///home/mike/%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "files-local.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+      array [
+         variant             string "bookmark:file:///home/mike/%D0%A0%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D0%B9%20%D1%81%D1%82%D0%BE%D0%BB"
+         variant             string "user-desktop"
+         variant             uint32 3
+         variant             uint32 1
+         variant             string "inode/directory"
+         variant             string "Рабочий стол"
+         variant             string ""
+         variant             string "file:///home/mike/%D0%A0%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D0%B9%20%D1%81%D1%82%D0%BE%D0%BB"
+         variant             array [
+               dict entry(
+                  string "scope-id"
+                  variant                      string "files-local.scope"
+               )
+               dict entry(
+                  string "content"
+                  variant                      array [
+                     ]
+               )
+            ]
+      ]
+   ]
+   array [
+      uint32 0
+      uint32 1
+      uint32 2
+      uint32 3
+      uint32 4
+      uint32 5
+   ]
+   array of bytes [
+      00 00 00 00 00 00
+   ]
+   struct {
+      uint64 0
+      uint64 6
+   }
+   array [
+      dict entry(
+         string "column-names"
+         variant             array [
+               string "uri"
+               string "icon_hint"
+               string "category"
+               string "result_type"
+               string "mimetype"
+               string "title"
+               string "comment"
+               string "dnd_uri"
+               string "metadata"
+            ]
+      )
+      dict entry(
+         string "fields"
+         variant             array [
+            ]
+      )
+   ]
+method return time=1797689254.587044 sender=:1.29 -> destination=:1.81 serial=1382 reply_serial=1891
+   string ""
+method return time=1797689254.653634 sender=:1.29 -> destination=:1.81 serial=1383 reply_serial=1893
+   string ""
+method return time=1797689254.675783 sender=:1.29 -> destination=:1.81 serial=1384 reply_serial=1895
+   string ""
+method return time=1797689254.678163 sender=:1.29 -> destination=:1.81 serial=1385 reply_serial=1897
+   string ""
+method return time=1797689254.688559 sender=:1.29 -> destination=:1.81 serial=1386 reply_serial=1899
+   string ""
+method return time=1797689254.689088 sender=:1.29 -> destination=:1.81 serial=1387 reply_serial=1900
+   string ""
+method return time=1797689254.692070 sender=:1.29 -> destination=:1.81 serial=1388 reply_serial=1903
+   string ""
+method return time=1797689254.692253 sender=:1.29 -> destination=:1.81 serial=1389 reply_serial=1904
+   string ""
+method return time=1797689254.695449 sender=:1.29 -> destination=:1.81 serial=1390 reply_serial=1905
+   string ""
+method return time=1797689255.547692 sender=:1.29 -> destination=:1.81 serial=1400 reply_serial=1909
+   string ""
+method return time=1797689255.558207 sender=:1.29 -> destination=:1.81 serial=1401 reply_serial=1911
+   string ""
+method return time=1797689255.564134 sender=:1.29 -> destination=:1.81 serial=1402 reply_serial=1913
+   string ""
+method return time=1797689255.568980 sender=:1.29 -> destination=:1.81 serial=1403 reply_serial=1915
+   string ""
+method return time=1797689255.574284 sender=:1.29 -> destination=:1.81 serial=1404 reply_serial=1917
+   string ""
+method return time=1797689255.579412 sender=:1.29 -> destination=:1.81 serial=1405 reply_serial=1919
+   string ""
+method return time=1797689255.584639 sender=:1.29 -> destination=:1.81 serial=1406 reply_serial=1921
+   string ""
+method return time=1797689255.609277 sender=:1.43 -> destination=:1.80 serial=1643 reply_serial=905
+   string ""
+method return time=1797689255.610041 sender=:1.43 -> destination=:1.80 serial=1644 reply_serial=906
+   string ""
+method return time=1797689255.622366 sender=:1.43 -> destination=:1.81 serial=1645 reply_serial=1923
+   string "/org/ayatana/bamf/window/58720288"

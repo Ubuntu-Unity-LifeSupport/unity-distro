@@ -1,0 +1,12 @@
+diff --git a/dash/DashView.cpp b/dash/DashView.cpp
+index c8b7f2d6..36dc4405 100644
+--- a/dash/DashView.cpp
++++ b/dash/DashView.cpp
+@@ -1135,7 +1135,6 @@ void DashView::UpdateScopeFilterValue(Filter::Ptr filter, std::string value)
+ 
+ void DashView::OnSearchChanged(std::string const& search_string)
+ {
+-  CancelPendingActivation();
+ }
+ 
+ void DashView::OnLiveSearchReached(std::string const& search_string)

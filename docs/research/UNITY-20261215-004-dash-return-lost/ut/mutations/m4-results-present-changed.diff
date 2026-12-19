@@ -1,0 +1,15 @@
+diff --git a/dash/DashView.cpp b/dash/DashView.cpp
+index c8b7f2d6..fe000cef 100644
+--- a/dash/DashView.cpp
++++ b/dash/DashView.cpp
+@@ -1414,7 +1414,9 @@ void DashView::ActivateFirstOrWait()
+   gint64 return_time = pending_activation_ ? pending_activation_->return_time : g_get_monotonic_time();
+   CancelPendingActivation();
+ 
+-  if (active_scope_view_->ActivateFirst())
++  if (search_in_flight_ != CurrentSearch() && active_scope_view_->ActivateFirst())
++    return;
++  if (search_in_flight_ != CurrentSearch())
+     return;
+ 
+   if (!search_in_flight_.first.empty() && search_in_flight_ == CurrentSearch())
