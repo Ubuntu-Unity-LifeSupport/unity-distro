@@ -265,3 +265,30 @@ wrong.
 - The open question goes to C: is a first search that takes longer than the deadline in scope? The +unity22 control
   k1 took 7.96 s (logs/61-k1*).
 - No code was written for the amendment.
+
+## Revision 4: the deadline becomes 10 s (C, 2026-12-19)
+
+**Measured.**
+- First searches at the session start took 0.54, 2.55, 3.40 s (b1-b3), 1.53 and 2.33 s (c1, c2) and 7.96 s (k1, on
+  +unity22).
+- c3 hung for more than 12.5 s: the home scope's Applications sub-search never returned.
+- With 5 s, k1 would still lose the Return.
+
+**Change.** `MAX_PENDING_ACTIVATION_TIMEOUT` = 10000 ms, still counted from the Return and still rebuilt from the
+stored Return time on a re-arm (C1). Nothing else changes.
+
+**Why a late launch stays acceptable.** A pending Return is bound to the exact scope and text, and any key-down (except
+Enter and modifiers), mouse press, double click, wheel, text change, scope switch or dash close cancels it. A launch
+up to 10 s after the Return can therefore only happen while the user still sits in the open dash with the typed text,
+the spinner turning, and has done nothing else. That is the user who is waiting for exactly this launch.
+
+**Search that hangs beyond 10 s:** a recorded startup limit (c3, logs/56). Nothing is launched and nothing is shown.
+That is today's behaviour in that case, too.
+
+**Open for the DC** (C's questions):
+- Is 10 s with the existing spinner acceptable against the stale-launch risk of Launchpad bug 1154364?
+- Should anything else cancel the pending Return, for example focus moving to another window while the dash stays
+  open?
+
+**Target.** The deadline run delays the Applications scope's start by 13 s, past 10 s. Per C6, the dbus timeline must
+show the home Search("xterm") reply more than 10 s after the Return, with results, and no launch.
