@@ -67,4 +67,36 @@ second session (TTY, ssh, another seat) and linger.
 
 ## 4. Upstream and existing fixes
 
-Delegated search: pending.
+From a delegated read-only search: gnome-session, gnome-settings-daemon, im-config (salsa), cinnamon-session
+(GitHub), dbus, mate-session-manager, budgie-session and xfce4-session sources; the Launchpad and Debian bug trackers.
+**Outcome: NOT_FIXED.**
+
+**cinnamon-session upstream knows the leak.** Commit 071312e (2026-07-12, first in 6.8.0), "Clear IM-related
+environment values between sessions", says "the user session bus can outlive the user's session, some environment
+variables can leak into different session types".
+- On **Wayland** it clears GTK_IM_MODULE, CLUTTER_IM_MODULE, QT_IM_MODULE(S), XMODIFIERS and SDL_IM_MODULE
+  (main.c:378-393).
+- On **X11** it clears only SDL_IM_MODULE when fcitx is not active, with the comment "X11 is left untouched".
+- The export at exit is still there (main.c:476; commit 59acfe1, 2024).
+- Debian sid and the next Ubuntu series ship 6.6.4, without 071312e.
+
+**im-config:** resolute has 0.62; the next series and sid have 1.1. In 1.1, mode none still sets nothing, and
+nothing unsets.
+
+**dbus:** `UpdateActivationEnvironment` is forwarded to systemd `SetEnvironment` on the user bus (bus/driver.c:1199-1214).
+`dbus-update-activation-environment(1)` documents that it cannot unset.
+
+**GNOME:**
+- gnome-session 46 re-exports its environment at exit and sets QT_IM_MODULE/XMODIFIERS=ibus when they are empty. Its
+  unset list has no IM variables.
+- gnome-settings-daemon sets no GTK_IM_MODULE since 42 (LP #1969637).
+- GNOME avoids the problem by being Wayland without Xsession, not by cleaning.
+
+**Other desktops:** MATE, Budgie and Xfce have no unset either.
+
+**Bugs:** none found in Launchpad or Debian for stale IM variables after an im-config mode change.
+
+**Gaps:**
+- the dbus forwarding was read on master, not the resolute 1.16.2 source (the code is long-standing);
+- the Launchpad search was not exhaustive;
+- GitHub issues of linuxmint/cinnamon-session and mintlocale were not read.
