@@ -1,6 +1,6 @@
 # UNITY-20261215-007 design: the user manager's input-method variables follow the current session
 
-Revision 1, 2026-12-19. For the Design Challenger. Card: README.md (reproduction in §2, mechanism in §3, upstream in §4).
+Revision 2, 2026-12-19 (after dc-round1.md, APPROVE with conditions; section 7 supersedes section 3 where they differ). For the Design Challenger. Card: README.md (reproduction in §2, mechanism in §3, upstream in §4).
 
 ## 1. Invariant
 
@@ -92,3 +92,59 @@ calls, covering: each variable present, absent, and empty; `set -e` with systemc
    left out: im-config does not set it.
 3. Should dbus-daemon's activation environment be reconciled too, given that it cannot unset?
 4. Order with +unity9 (section 4).
+
+## 7. Revision 2 (DC round 1 conditions, owner checks in logs/15)
+
+**Owner checks.**
+- **environment.d (DC 5).** `systemctl --user unset-environment` does not remove a value from
+  ~/.config/environment.d. The manager falls back to the generator's value: `GTK_IM_MODULE=xim` came back after the
+  unset and after a reload. A user's environment.d choice survives the reconcile, so no generator comparison is needed.
+  Values the session itself has already override environment.d today, through 95dbus `--all`.
+- **dbus-daemon's own activation environment (DC 7).** Many GUI services on the target are D-Bus-activated without
+  `SystemdService=`: nemo, file-roller, rhythmbox, gnome-screenshot, onboard, the Unity scopes, ibus-daemon,
+  fcitx5 and others (logs/15). With GTK_IM_MODULE already unset in the manager, a gnome-screenshot service activated
+  over D-Bus still got `GTK_IM_MODULE=ibus` and the other stale values. dbus-daemon keeps its own copy and cannot unset,
+  so the reconcile also sets each variable the session lacks to the empty string there. GTK, Qt and Xlib treat an
+  empty value as no choice: GTK tries no module and falls back to its default, Qt does the same, and an empty
+  XMODIFIERS means no IM.
+- **unity-settings-daemon's Setenv (DC 3).** The journal of these boots has no Setenv refusal or error. The reason it
+  did not land in R1 and R2 is not established, so the test plan checks the settled manager and a D-Bus-activated
+  process in fcitx5 and none modes.
+
+**The block, placed after the `daemon-reload` and before `systemctl --user start --wait "$1"`:**
+
+```sh
+# Bring the user manager's and dbus-daemon's activation environments back to
+# this session's: an earlier session in this user manager may have left other
+# values (dbus-update-activation-environment only sets, and a cinnamon-session
+# that exits late re-exports its old environment, DISPLAY included).
+dbus-update-activation-environment --systemd --all || true
+im_unset=
+for v in GTK_IM_MODULE QT_IM_MODULE QT_IM_MODULES XMODIFIERS CLUTTER_IM_MODULE SDL_IM_MODULE GLFW_IM_MODULE; do
+    if [ -z "$(printenv "$v")" ]; then
+        im_unset="$im_unset $v"
+    fi
+done
+if [ -n "$im_unset" ]; then
+    systemctl --user unset-environment $im_unset || true
+    dbus-update-activation-environment $(printf '%s= ' $im_unset) || true
+fi
+```
+
+- It re-runs the Xsession's own import (DC 2). This restores DISPLAY, XAUTHORITY and every value the session has; it
+  changes nothing when nothing is stale.
+- It makes one unset-environment call and one dbus call for the missing variables (DC 8).
+- The stop loop's ordering depends on the previous session's `After=graphical-session-pre.target` drop-ins
+  (DC 1). This is recorded here; a residual race with the no-reply forward is covered by repeated E4 runs.
+
+**Tests, adding DC 1, 3, 9 and 10 to section 5:**
+- unit harness: a value with spaces; a set-but-empty variable (counts as unset); a systemctl or dbus call failing under
+  set -e;
+- target:
+  - E4 five times, with the manager read 30 s after login;
+  - DISPLAY after E4;
+  - the environment.d case;
+  - one autologin run;
+  - in fcitx5 and none modes, the settled manager and a D-Bus-activated process (gnome-screenshot);
+  - the E/R/Q matrix and the regressions of section 5.
+
