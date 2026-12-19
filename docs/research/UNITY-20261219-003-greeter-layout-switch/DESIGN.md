@@ -1,6 +1,64 @@
 # UNITY-20261219-003 design: layout switching and visibility at the login and unlock screen
 
-Revision 1, 2026-12-19. For the Design Challenger. Card: README.md.
+Revision 2, 2026-12-19 (after dc-round1.md: APPROVE with conditions, B alone). Revision 1 is kept below section 5 for the record. For the Design Challenger. Card: README.md.
+
+## 5. Revision 2 (after DC round 1): B alone
+
+**Invariant.** At lightdm-gtk-greeter, both at login and at the light-locker unlock screen:
+- (a) the session's *default* switch key, Super+Space, switches layouts and types nothing;
+- (b) with a single layout, Super+Space types nothing (a behaviour change from today's space);
+- (c) where /etc/default/keyboard already has a `grp:` option, such as Alt+Shift from calamares, it keeps working, so
+  the greeter has two switch keys. This is acceptable.
+
+Out of scope:
+- a rebound session key;
+- ibus engines;
+- the selected user's own layouts;
+- the layout indicator (A, a separate optional task).
+
+**Hook.** `greeter-setup-script`, not `display-setup-script`: it runs only for greeter sessions, the unlock greeter
+included, as root with DISPLAY and XAUTHORITY set. The script:
+
+```sh
+#!/bin/sh
+# Make the session's default layout-switch key, Super+Space, switch layouts at the greeter too (UNITY-20261219-003).
+command -v setxkbmap >/dev/null 2>&1 || exit 0
+case "$(timeout 5 setxkbmap -query 2>/dev/null)" in *grp:win_space_toggle*) exit 0;; esac
+timeout 5 setxkbmap -option grp:win_space_toggle >/dev/null 2>&1
+exit 0
+```
+
+**Placement.** The proposal is **unity-session** (+unity9), which already ships
+/usr/share/lightdm/lightdm.conf.d/50-unity.conf (`[Seat:*] user-session=unity`):
+- add `greeter-setup-script=/usr/lib/unity-session/greeter-setup-keyboard` to that file, or to a new 51- drop-in;
+- add Depends on x11-xkb-utils.
+
+The alternative is our lightdm (+unity3). It is generic, so the Unity-specific key fits the flavour's session package
+better. The order with A's unity-session work is for C to set.
+
+**Admin override.** An admin's own greeter-setup-script in /etc/lightdm replaces ours, because the later key wins. That
+is documented and not chained. None is set today (logs/05).
+
+**Known limits:**
+- the option leaks into the session on :0 until the session resets xkb options. unity-settings-daemon does reset them
+  (logs/03); this is to be re-measured with the option in place, including ibus sources;
+- another X session that keeps the server defaults would inherit Super+Space switching;
+- a keyboard plugged in after the greeter starts does not get the option.
+
+**Tests.** As in dc-round1.md item 10:
+- three paths (unlock, boot greeter, after logout) × two keyboard states (Russian install, plain us);
+- G1, Alt+Shift, single layout;
+- the session's options, with autologin on and off;
+- fail and hang test copies of the script;
+- 10 lock cycles;
+- the unity-greeter path.
+
+**Rejected alternatives** (dc-round1.md item 9): the greeter has no xkb-options key; an xorg.conf.d snippet;
+/etc/default/keyboard through calamares or udev.
+
+---
+
+## Revision 1 (kept for the record)
 
 ## 1. Invariant
 
