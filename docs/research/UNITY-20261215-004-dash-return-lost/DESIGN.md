@@ -20,7 +20,7 @@ scope.
   - no further input;
   - the dash still open;
   - the same scope and text;
-  - inside a 5 s deadline.
+  - inside a 10 s deadline (revision 4).
 - If any of these fails, nothing is launched, now or later.
 - Activating the first displayed result, even when it is not the expected application, is upstream semantics
   (DC 12).
@@ -46,7 +46,7 @@ scope.
      - the existing one: the 300 ms window or the debounce is running;
      - the new one: `ActivateFirst()` returned false and `pending_search_` equals (active scope, current text).
    - Setting it, which is also re-setting it on a second Return, replaces any earlier pending activation and
-     restarts the 5 s deadline (DC 10).
+     restarts the 10 s deadline (DC 10).
    - The existing flag moves into the bound struct, so the close and scope-switch cancels also cover the existing path
      (DC 13).
 
@@ -64,7 +64,7 @@ scope.
        - with `err`: drop it (DC 9).
      - A finish that does not match leaves the pending activation untouched.
 
-5. **Deadline.** `MAX_PENDING_ACTIVATION_TIMEOUT` = 5000 ms, counted from the Return. When it fires, it drops the
+5. **Deadline.** `MAX_PENDING_ACTIVATION_TIMEOUT` = 10000 ms (revision 4; was 5000), counted from the Return. When it fires, it drops the
    activation and never activates.
    - Measured first searches took 0.54, 2.55 and 3.40 s. The largest gap after a Return was 2.25 s, in b2.
    - The value is a static member that tests can override (DC 4, 14).
@@ -156,14 +156,14 @@ On target2 from Clean-2 with the candidate build, on cold boots.
 - An IME pre-edit committed with Return.
 - The HUD (Alt): query and Return run the action as before.
 
-**Deadline:** a first search that outlasts 5 s must launch nothing afterwards. Method: delay the Applications scope's
+**Deadline:** a first search that outlasts 10 s (revision 4) must launch nothing afterwards. Method: delay the Applications scope's
 start for one boot with a test-only systemd user drop-in (`ExecStartPre=sleep 8`). If the scope is D-Bus-activated
 without a systemd unit, use a test-only copy of its D-Bus service file in `~/.local/share/dbus-1/services` with
 `Exec=/bin/sh -c 'sleep 8; exec <original Exec>'`. Either way, Unity itself is not touched.
 
 ## Risks
 
-- A launch up to 5 s after the Return. It is bounded, cancelled by any key-down, button or wheel, and it activates
+- A launch up to 10 s after the Return. It is bounded, cancelled by any key-down, button or wheel, and it activates
   the first result of the exact text in the exact scope.
 - `ActivateFirst()` now returns bool. That is in-tree only, and the build shows any miss.
 
@@ -172,7 +172,7 @@ without a systemd unit, use a test-only copy of its D-Bus service file in `~/.lo
 These bind the implementation and the Verifier.
 
 - **C1. Remaining deadline.** Store the monotonic time of the Return. When the 300 ms path re-arms, rebuild the
-  deadline from that time, or drop the activation if the time has passed. Never restart it at 5 s.
+  deadline from that time, or drop the activation if the time has passed. Never restart it at the full deadline.
 - **C2. Invariant wording.** A Return inside the 300 ms window with an empty model does not always wait for the
   finish. If partial results arrive before the timer fires (b2: LocalFiles replied well before Applications), the
   timer activates them. That is upstream semantics. The second invariant bullet applies when the model is still
@@ -189,7 +189,7 @@ These bind the implementation and the Verifier.
   - an arrow key or Tab, then the finish: nothing launches;
   - a click on a partial result: exactly one launch.
 - **C6. The deadline run must actually test the deadline.** The dbus-monitor timeline must show:
-  - the home `Search("xterm")` reply more than 5 s after the Return, and with results;
+  - the home `Search("xterm")` reply more than 10 s (revision 4) after the Return, and with results;
   - the drop-in or service-file override in effect on that bus.
 - **Minor.** `FindKeyFocusArea` also runs during an IME pre-edit, so a key-down there cancels. The outcome is the
   same.
@@ -292,3 +292,23 @@ That is today's behaviour in that case, too.
 
 **Target.** The deadline run delays the Applications scope's start by 13 s, past 10 s. Per C6, the dbus timeline must
 show the home Search("xterm") reply more than 10 s after the Return, with results, and no launch.
+
+## DC round 4: APPROVE with conditions (dc-round4.md)
+
+- **C-a, done.** A pending Return is dropped when the machine resumes from suspend. `UScreen::resuming`, emitted on
+  logind `PrepareForSleep(false)`, is connected to `CancelPendingActivation` (unity `caabc233`, with a test in
+  `96823ed9`).
+  - Without it, the monotonic deadline stops during suspend, and a reply right after resume could launch the app
+    long after the Return.
+  - Mutation m6, which drops the connection, fails `PendingReturnDroppedOnResume`.
+- **C-b, recorded limit.** When another program owns the lock (light-locker, legacy mode), a lock from outside Unity
+  does not hide the dash. That covers lid close, `loginctl lock-session` and light-locker's own lock. A pending Return
+  can then launch behind the lock within the deadline. It does not get past the lock; the user finds the app after
+  unlocking.
+- **C-c, Verifier on target:**
+  - a positive run with a first search of 5-10 s (Applications start delayed about 7 s, a replay of k1) launches
+    exactly once;
+  - the deadline run with a 13 s delay shows the C6 evidence.
+- **C-d, done.** "5 s" is now "10 s" in the active sections above and in `debian/changelog` (`a5c6572d`). The round-2
+  record stays as written.
+
