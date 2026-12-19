@@ -71,6 +71,10 @@ These natural runs did not give the wrong launch.
   Commands) are written to exit after 45 s without a query plus 30 s (`PROCESS_TIMEOUT_SEC`, delegated source read).
   The loader did not exit here in 20 minutes of idle (the watch on target2, 19:47-20:06Z), so the natural trigger was
   not observed on this VM.
+- **Why not.** The installed applications.scope (unity-lens-applications) has `Timeout=-1`, and libunity disables
+  the idle exit for good for a negative value (logs/20; dc-round1.md). So in a default session the Applications
+  scope starts again only after a crash or a kill. The stale-rows window then needs such a restart while the dash
+  shows rows.
 
 **Mechanism shown, with a test-only condition** (logs/16-18, `fix/setdelay.sh`, and `KILLLOADER=1` in stale.sh). With
 the dash open on the last text's rows, the Applications scope loader was stopped by its exact PID, as after an idle
