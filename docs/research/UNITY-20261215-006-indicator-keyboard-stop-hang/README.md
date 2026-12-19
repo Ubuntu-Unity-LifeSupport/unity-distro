@@ -54,6 +54,10 @@ bit 14). The kernel blocks a signal while its handler runs (the handler is insta
 FACT, baseline (evidence/sigstate.txt, target, a healthy instance of the same version): `SigBlk` is 0,
 SIGTERM is caught by a plain handler (`SigCgt` bit 14), no signalfd is open.
 
+**Strength of the evidence.** The hang is not reproduced on demand (see "Reproduction"). That the hang
+was this deadlock is an inference from two facts: the main thread's SigBlk during the hang and the code
+of the handler. No stack or core of a hung instance exists.
+
 INFERENCE: during the hang the main thread was executing the SIGTERM handler and waiting on a futex. In
 that handler the only lock taken is the GMainContext mutex (the `loop = null` in `down()` drops a
 reference; `up()` still holds one, so nothing is freed). So the wait was the self-deadlock above. A
@@ -75,6 +79,28 @@ wchan and kernel stacks, a core (gcore) and a backtrace.
   UNITY-20261214-002 (kill ibus-daemon, `ibus-daemon -drx` from ssh, kill it, restart lightdm).
 - Result: 0 of 9. indicator-keyboard stopped in 0.2-0.3 s every time; nothing was captured.
 
+## Stress runs on the stock build (+unity4)
+
+evidence/sigstress.sh: repeated `systemctl --user restart indicator-keyboard.service` (systemd's SIGTERM to
+the running instance) while a background job switches the current input source with gsettings.
+
+- **S1** (SIGTERM 1-2 s after the previous start, switching without pause; evidence/stress-S1-S2/): 19 of 22
+  stops took 5-51 s. Not the deadlock: the main thread was in poll, SigBlk 0. The core of round 12 (with
+  indicator-keyboard-dbgsym) shows the service's loop running the name-appeared callback
+  `handle_keyboard_name_appeared` (`lib/main.vala:1292`), which calls `Bus.get_proxy_sync` on
+  `org.gnome.SettingsDaemon.Keyboard`; the flood kept unity-settings-daemon too busy to answer, so the
+  call waited for GDBus's 25 s timeout. The handler had run (`g_main_loop_quit` succeeded: the main thread
+  held no lock of the default context inside the synchronous call), but the loop could only end after the
+  call returned. Two such calls in a row gave 50 s.
+- **S2** (SIGTERM 6-8 s after the start, same flood): the same, now in `handle_unity_name_appeared`
+  (`Bus.get_proxy_sync` on `com.canonical.Unity`), about 45 s per stop.
+
+FACT from these: a SIGTERM that lands while the service is inside one of its synchronous proxy calls takes
+effect only when the call returns, up to 25 s per call. This is a second, smaller way the stop can be slow;
+it needs an unresponsive peer, which only the flood produced here. Relevant to the choice below:
+`g_unix_signal_add` dispatches in the main loop too, so it would wait for such a call the same way; with
+no handler the default action ends the process at once.
+
 ## Existing fix
 
 NOT_FIXED (evidence/existing-fix-discovery.txt): Ubuntu's newest indicator-keyboard
@@ -89,9 +115,17 @@ indicator-session, -datetime and -power install no handler.
 Replace the plain signal handler with `GLib.Unix.signal_add (Posix.SIGTERM, ...)` (g_unix_signal_add),
 whose callback runs in the main loop and calls `down()` there; this is the pattern indicator-sound and
 indicator-messages already use. The handler GLib installs only writes to a wakeup pipe. Alternative:
-install no handler (default action terminates), as indicator-session does. After the loop `main()` only
-returns 0 (`lib/main.vala:1379-1381`), so the difference is the exit status: a clean 0 instead of death by
-SIGTERM, which systemd also accepts as a clean stop.
+install no handler (default action terminates), as indicator-session does.
+
+What `down()` does beyond a default SIGTERM exit (FACT, lib/main.vala at 5d6a8c5): only `loop.quit()`
+and dropping the field's reference (`down()`, 289-293). After the loop `main()` returns 0 (1379-1381).
+There is no destructor of Service, no saved state, no GSettings sync, and no ibus or panel cleanup on the
+way out. So the two options differ only in the exit: status 0 through `main()`'s return (atexit handlers
+run) versus death by SIGTERM, which systemd also counts as a clean stop and does not restart
+(`Restart=on-failure`).
+
+Packaging: indicator-keyboard is already in our archive (+unity1 to +unity4), so a fix would be +unity5,
+not a first publication.
 
 Test plan to be settled with the DC: a deterministic check that SIGTERM ends the service while its main
 loop is busy (repeated SIGTERM during a high event rate, passive measurement only), the logs/16 sequence,
