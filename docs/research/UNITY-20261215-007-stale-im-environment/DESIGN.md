@@ -104,9 +104,9 @@ calls, covering: each variable present, absent, and empty; `set -e` with systemc
   `SystemdService=`: nemo, file-roller, rhythmbox, gnome-screenshot, onboard, the Unity scopes, ibus-daemon,
   fcitx5 and others (logs/15). With GTK_IM_MODULE already unset in the manager, a gnome-screenshot service activated
   over D-Bus still got `GTK_IM_MODULE=ibus` and the other stale values. dbus-daemon keeps its own copy and cannot unset,
-  so the reconcile also sets each variable the session lacks to the empty string there. GTK, Qt and Xlib treat an
-  empty value as no choice: GTK tries no module and falls back to its default, Qt does the same, and an empty
-  XMODIFIERS means no IM.
+  so the reconcile also sets each variable the session lacks to the empty string there. GTK, Qt and Xlib are expected
+  to treat an empty value as no choice; this is read from the code and **to be verified on the target** (typing into a
+  GTK, a Qt and an XIM application started over D-Bus, with the empty values in place).
 - **unity-settings-daemon's Setenv (DC 3).** The journal of these boots has no Setenv refusal or error. The reason it
   did not land in R1 and R2 is not established, so the test plan checks the settled manager and a D-Bus-activated
   process in fcitx5 and none modes.
