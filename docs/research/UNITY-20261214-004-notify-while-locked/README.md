@@ -161,6 +161,12 @@ The 50-entry cap and the 4 h age limit remain unit-test only.
 - en (notify-osd restarted with LANG=C.UTF-8, logs/52): "3 notifications while the screen was locked", "Chat (2), Mail"
   (shots/52/en-summary.png).
 
+**Existing-fix recheck at gate time** (2026-12-19T17:30Z, rmadison):
+- Ubuntu: resolute has -3; the next series, stonking and tenacious, have 0.9.35+20.04.20191129-4.
+- Debian: stable has -2; unstable has -4.
+- -4 changes only debian/tests, and its `stack_layout()` discard is unchanged (section 3), so no newer version fixes
+  this. Our -3+unity1 sorts between -3 and -4.
+
 **Known, recorded:**
 - A bubble already on screen at the lock times out behind it (design).
 - The body of a bubble moved from the live queue into the held list is filtered twice (dc-patch-round1 finding 6).
