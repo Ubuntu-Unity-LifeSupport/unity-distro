@@ -1,0 +1,48 @@
+== none (rc 0)
+  dbus-uae [--systemd] [GNOME_DESKTOP_SESSION_ID=this-is-deprecated]
+  systemctl --user unset-environment SESSION_MANAGER
+  dbus-uae [--systemd] [--all]
+  systemctl --user unset-environment GTK_IM_MODULE QT_IM_MODULE QT_IM_MODULES XMODIFIERS CLUTTER_IM_MODULE SDL_IM_MODULE GLFW_IM_MODULE
+  dbus-uae [GTK_IM_MODULE=] [QT_IM_MODULE=] [QT_IM_MODULES=] [XMODIFIERS=] [CLUTTER_IM_MODULE=] [SDL_IM_MODULE=] [GLFW_IM_MODULE=]
+  dbus-uae [--systemd] [GNOME_DESKTOP_SESSION_ID=]
+  systemctl --user unset-environment SESSION_MANAGER
+== ibus (rc 0)
+  dbus-uae [--systemd] [GNOME_DESKTOP_SESSION_ID=this-is-deprecated]
+  systemctl --user unset-environment SESSION_MANAGER
+  dbus-uae [--systemd] [--all]
+  systemctl --user unset-environment QT_IM_MODULES SDL_IM_MODULE GLFW_IM_MODULE
+  dbus-uae [QT_IM_MODULES=] [SDL_IM_MODULE=] [GLFW_IM_MODULE=]
+  dbus-uae [--systemd] [GNOME_DESKTOP_SESSION_ID=]
+  systemctl --user unset-environment SESSION_MANAGER
+== fcitx5 (rc 0)
+  dbus-uae [--systemd] [GNOME_DESKTOP_SESSION_ID=this-is-deprecated]
+  systemctl --user unset-environment SESSION_MANAGER
+  dbus-uae [--systemd] [--all]
+  systemctl --user unset-environment QT_IM_MODULES GLFW_IM_MODULE
+  dbus-uae [QT_IM_MODULES=] [GLFW_IM_MODULE=]
+  dbus-uae [--systemd] [GNOME_DESKTOP_SESSION_ID=]
+  systemctl --user unset-environment SESSION_MANAGER
+== spaces (rc 0)
+  dbus-uae [--systemd] [GNOME_DESKTOP_SESSION_ID=this-is-deprecated]
+  systemctl --user unset-environment SESSION_MANAGER
+  dbus-uae [--systemd] [--all]
+  systemctl --user unset-environment QT_IM_MODULE QT_IM_MODULES CLUTTER_IM_MODULE SDL_IM_MODULE GLFW_IM_MODULE
+  dbus-uae [QT_IM_MODULE=] [QT_IM_MODULES=] [CLUTTER_IM_MODULE=] [SDL_IM_MODULE=] [GLFW_IM_MODULE=]
+  dbus-uae [--systemd] [GNOME_DESKTOP_SESSION_ID=]
+  systemctl --user unset-environment SESSION_MANAGER
+== empty (rc 0)
+  dbus-uae [--systemd] [GNOME_DESKTOP_SESSION_ID=this-is-deprecated]
+  systemctl --user unset-environment SESSION_MANAGER
+  dbus-uae [--systemd] [--all]
+  systemctl --user unset-environment GTK_IM_MODULE QT_IM_MODULES XMODIFIERS CLUTTER_IM_MODULE SDL_IM_MODULE GLFW_IM_MODULE
+  dbus-uae [GTK_IM_MODULE=] [QT_IM_MODULES=] [XMODIFIERS=] [CLUTTER_IM_MODULE=] [SDL_IM_MODULE=] [GLFW_IM_MODULE=]
+  dbus-uae [--systemd] [GNOME_DESKTOP_SESSION_ID=]
+  systemctl --user unset-environment SESSION_MANAGER
+== failing (rc 0)
+  dbus-uae [--systemd] [GNOME_DESKTOP_SESSION_ID=this-is-deprecated]
+  systemctl --user unset-environment SESSION_MANAGER
+  dbus-uae [--systemd] [--all]
+  systemctl --user unset-environment QT_IM_MODULE QT_IM_MODULES XMODIFIERS CLUTTER_IM_MODULE SDL_IM_MODULE GLFW_IM_MODULE
+  dbus-uae [QT_IM_MODULE=] [QT_IM_MODULES=] [XMODIFIERS=] [CLUTTER_IM_MODULE=] [SDL_IM_MODULE=] [GLFW_IM_MODULE=]
+  dbus-uae [--systemd] [GNOME_DESKTOP_SESSION_ID=]
+  systemctl --user unset-environment SESSION_MANAGER
