@@ -1,0 +1,20 @@
+UNITY-20261219-003: peer notice for unity-session 49.4+unity9
+
+2026-12-19, about 22:23Z, B to A (cross-session message; unity-session is A's package area):
+- The change, on the published +unity8 0df1b02, source f963412:
+  - a new /usr/libexec/unity-session-greeter-keyboard, a LightDM greeter-setup-script that adds
+    grp:win_space_toggle to the greeter's X server (each setxkbmap call under `timeout 5`, skipped when already set,
+    always exit 0);
+  - 50-unity.conf gains `greeter-setup-script=`;
+  - Depends gain x11-xkb-utils.
+- Not touched: the lock fallback (helper, sleep hook, service), the hand-written postrm, run-systemd-session,
+  unity-session.service and the target. On target2 the upgrade from +unity8 to +unity9 kept
+  unity-session-lock-fallback.service enabled and active, with dpkg -V clean.
+- The snapshot unity-resolute-20261219-003 is built on the live unity-resolute-20261215-006; the diff is only
+  unity-session +unity9.
+- UNITY-20261215-007 will follow as +unity10 on top of this (the coordinator's order).
+
+About 22:24Z, A to B: ACK, no conflict.
+- The greeter-setup-script touches only the greeter's X server, and the lock fallback is not affected.
+- A agrees with the order: +unity10 goes on top.
+- A later unity-session change of A's goes through C onto the version live then, after a peer notice.

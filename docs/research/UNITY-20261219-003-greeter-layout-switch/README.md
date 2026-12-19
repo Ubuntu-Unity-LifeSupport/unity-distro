@@ -158,3 +158,14 @@ touched):
 - lightdm-gtk-greeter: resolute and stonking have 2.0.9-0ubuntu3.1; tenacious and Debian unstable have 2.0.9-6.
 - Neither adds a layout-switch key or the ~layout indicator to the greeter (section 4), so no newer version fixes this.
 
+## 7. Gate (2026-12-19)
+
+- aptly db backup: /home/claude/backups/UNITY-20261219-003-20261219T222210Z, list sha256
+  25fb20aa98c27123c32203fef8453b68913c12ee67bbe6da24ea653a5ff6b91a.
+- `aptly repo add` of the .dsc and the arch-all .deb (gate/repo-add.txt); the pool check passes (gate/pool-check.txt).
+- Snapshot unity-resolute-20261219-003 on the live unity-resolute-20261215-006, which is the latest publish record.
+  The diff (gate/snapshot-diff.txt) is only unity-session 49.4+unity9, source and all, added.
+- Version safety: SAFE at 22:22:21Z (gate/version-safety.json).
+- Peer notice: ACK from A (gate/peer-ack.txt).
+- Target test record: gate/target-test.txt.
+
