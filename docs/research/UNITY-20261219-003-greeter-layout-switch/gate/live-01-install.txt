@@ -1,0 +1,16 @@
+clean2: dirty 0, p1-before 0, unity-session 49.4, NTP yes
+  update rc=0
+  install rc=0
+  ibus upgrade rc=0
+  unity-session 49.4+unity9
+  Установлен: 49.4+unity9
+  Кандидат:   49.4+unity9
+dpkg -V rc=0
+8c048b130a33561adca9349d15acb1093171c7699c7026bc2c5249d24b12d3df  /var/cache/apt/archives/unity-session_49.4+unity9_all.deb
+enabled
+Removed '/etc/systemd/system/timers.target.wants/apt-daily.timer'.
+Removed '/etc/systemd/system/timers.target.wants/apt-daily-upgrade.timer'.
+          Option "XkbVariant" ","
+          Option "XkbOptions" "grp:alt_shift_toggle"
+  session sources: [('xkb', 'us'), ('xkb', 'ru')]
+  session switch key: ['<Super>space', 'XF86Keyboard']
