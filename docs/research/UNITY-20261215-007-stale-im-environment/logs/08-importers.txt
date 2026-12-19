@@ -1,0 +1,42 @@
+== import/set-environment callers 2026-12-19T21:26:03Z
+-- /usr/lib/systemd/user/gpg-agent.socket (gpg-agent)
+8:ExecStartPost=systemctl --user set-environment GPG_AGENT_INFO=%t/gnupg/S.gpg-agent:0:1
+9:ExecStopPre=systemctl --user unset-environment GPG_AGENT_INFO
+-- /usr/lib/systemd/user/gpg-agent-ssh.socket (gpg-agent)
+11:ExecStartPost=sh -c '[ -z "$$(gpgconf --list-options gpg-agent | awk -F: \'/^enable-ssh-support:/{print$$10}\')" ] || systemctl --user set-environment "$$@"' - "SSH_AUTH_SOCK=%t/gnupg/S.gpg-agent.ssh"
+14:ExecStopPre=sh -c '[ -z "$$(gpgconf --list-options gpg-agent | awk -F: \'/^enable-ssh-support:/{print$$10}\')" ] || systemctl --user unset-environment SSH_AUTH_SOCK'
+-- /usr/lib/systemd/user/appmenu-gtk-module.service (appmenu-gtk-module-common)
+12:        /usr/bin/dbus-update-activation-environment --verbose --systemd GTK_MODULES'
+15:        /usr/bin/dbus-update-activation-environment --verbose --systemd GTK_MODULES'
+-- /usr/lib/systemd/user/gcr-ssh-agent.socket (gcr4)
+12:ExecStartPost=-/usr/bin/systemctl --user set-environment SSH_AUTH_SOCK=%t/gcr/ssh
+-- /usr/lib/systemd/user/dbus.socket (dbus-user-session)
+6:ExecStartPost=-/bin/systemctl --user set-environment DBUS_SESSION_BUS_ADDRESS=unix:path=%t/bus
+-- /usr/lib/systemd/user/ssh-agent.socket (openssh-client)
+9:ExecStartPost=/usr/bin/systemctl --user set-environment SSH_AUTH_SOCK=%t/openssh_agent
+10:ExecStopPre=/usr/bin/systemctl --user unset-environment SSH_AUTH_SOCK
+-- /usr/libexec/run-systemd-session (unity-session)
+5:dbus-update-activation-environment --systemd GNOME_DESKTOP_SESSION_ID=this-is-deprecated
+45:systemctl --user unset-environment SESSION_MANAGER || true
+49:dbus-update-activation-environment --systemd GNOME_DESKTOP_SESSION_ID=
+50:systemctl --user unset-environment SESSION_MANAGER || true
+-- /usr/libexec/gnome-session-service (gnome-session-bin)
+-- /usr/libexec/gnome-session-init-worker (gnome-session-bin)
+-- /usr/lib/x86_64-linux-gnu/unity/compiz-profile-selector (unity)
+117:dbus-update-activation-environment $update_env_args --verbose COMPIZ_CONFIG_PROFILE
+118:dbus-update-activation-environment $update_env_args --verbose UNITY_HAS_3D_SUPPORT
+119:dbus-update-activation-environment $update_env_args --verbose UNITY_DEFAULT_PROFILE
+-- /etc/X11/Xsession.d/75dbus_dbus-launch (dbus-x11)
+19:  # environment variable also calls dbus-update-activation-environment.
+-- /etc/X11/Xsession.d/90qt-a11y (at-spi2-core)
+10:if [ -x "/usr/bin/dbus-update-activation-environment" ]; then
+11:        dbus-update-activation-environment --verbose --systemd QT_ACCESSIBILITY
+-- /etc/X11/Xsession.d/95dbus_update-activation-env (dbus-x11)
+4:    [ -x "/usr/bin/dbus-update-activation-environment" ]; then
+17:    dbus-update-activation-environment --verbose --systemd --all
+-- /etc/X11/Xsession.d/90atk-adaptor (libatk-adaptor)
+26:if [ -x "/usr/bin/dbus-update-activation-environment" ]; then
+27:        dbus-update-activation-environment --verbose --systemd GTK_MODULES
+-- /etc/X11/Xsession.d/20dbus_xdg-runtime (dbus-user-session)
+18:if [ -x "/usr/bin/dbus-update-activation-environment" ]; then
+22:  dbus-update-activation-environment --verbose --systemd \
