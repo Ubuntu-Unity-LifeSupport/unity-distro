@@ -30,7 +30,7 @@ exit 0
 
 **Placement.** The proposal is **unity-session** (+unity9), which already ships
 /usr/share/lightdm/lightdm.conf.d/50-unity.conf (`[Seat:*] user-session=unity`):
-- add `greeter-setup-script=/usr/lib/unity-session/greeter-setup-keyboard` to that file, or to a new 51- drop-in;
+- add `greeter-setup-script=/usr/libexec/unity-session-greeter-keyboard` to that file (as implemented; the path matches unity-session-lock-fallback);
 - add Depends on x11-xkb-utils.
 
 The alternative is our lightdm (+unity3). It is generic, so the Unity-specific key fits the flavour's session package
