@@ -176,10 +176,9 @@ the VM.* Runs 57 (+unity23) and 62 (+unity22, control), same order:
 - *Stale results.* When the dash still shows rows of an earlier search, such as the home page's recent apps, a fast
   Return activates one of them at once, as before. This is Launchpad bug 1154364, and the backlog task is
   UNITY-20261218-002. It is seen in 51 W11.
-- *Slow first search.* (Revision 4: the deadline is now 10 s, so k1's 7.96 s is covered.) A first search that
-  takes longer than the deadline still launches nothing: c3 (home scope
-  sub-search hung) and the k1-like 7.96 s case. Whether to lengthen the deadline or treat this as a startup limit is
-  open with C.
+- *Slow first search.* The deadline is now 10 s (revision 4). A natural 6.27 s case launched (d2, the k1 case).
+  A first search that takes longer than 10 s still launches nothing, as recorded for c3 (home scope sub-search hung for
+  more than 12.5 s), d4 (reply at +10.53 s) and d8 (+12.54 s). That is a recorded startup limit.
 - *Lock from outside Unity.* When light-locker owns the lock (or legacy mode), a lock that Unity does not handle
   does not hide the dash: lid close, `loginctl lock-session`, light-locker's own lock. A pending Return can then
   launch behind the lock within the deadline. It does not get past the lock (dc-round4.md, C-b).
@@ -235,3 +234,15 @@ Return 0.2 s after typing unless noted:
   observed poweroffs. Crash file kept in /home/claude/work/b/B-1215-004-crash.
 - Stock light-locker 1.8.0-3ubuntu4 SIGABRT on Clean-2 at login, before our packages were installed. This is the
   abort our light-locker +unity2 fixes.
+
+**Verifier** (verifier.md): PASS, REVIEWED. Its unit-test rerun was 19/19 with exit status 0 (ut/results/13). It
+confirmed the d4/d2 reading. Disclosed after its review:
+- *C3 test double.* The unit tests stub `ScopeView::ActivateFirst` with a view that reports a flag. They do not use a
+  proxy with `application://` rows and counted `Activate` calls. So the new bool return of `ActivateFirst` is
+  exercised on target (d1, d2: both branches) and not in a unit test.
+- *C1* (the deadline rebuilt from the stored Return time on a re-arm) has no unit test or mutation. It is checked
+  by code review.
+- *Scope switch, wheel, double click* have no unit test. They are covered on target: W6, W7, W11.
+- *Cosmetic.* In DashView's constructor the new `resuming_connection_` line sits between the existing "If nux resets
+  the focus…" comment and the code that comment describes. It is left as is, because moving it would change the
+  tested source.
