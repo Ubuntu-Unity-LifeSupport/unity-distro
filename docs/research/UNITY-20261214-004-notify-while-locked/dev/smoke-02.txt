@@ -1,0 +1,69 @@
+build src rc=0 (warnings in held/stack/display/dnd/dbus/main.c: 0, new held.c: 0)
+== case startup-unlocked (locker active at start: 0)
+  owner of org.freedesktop.Notifications: (false,)
+    0.002 notify Mail/one -> id=0 ERROR GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Notifications was not provided by any .service files
+  notify-osd alive: NO
+  mapped notify-osd windows: 0
+  log: (notify-osd:38): dbind-WARNING **: 16:00:04.325: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+== case lock-three-two-apps (locker active at start: 0)
+  owner of org.freedesktop.Notifications: (false,)
+    0.002 lock
+    0.080 notify Mail/m1 -> id=0 ERROR GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Notifications was not provided by any .service files
+    0.142 notify Chat/c1 -> id=0 ERROR GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Notifications was not provided by any .service files
+    0.205 notify Chat/c2 -> id=0 ERROR GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Notifications was not provided by any .service files
+    1.356 unlock
+  notify-osd alive: NO
+  mapped notify-osd windows: 0
+  log: (notify-osd:77): dbind-WARNING **: 16:00:19.641: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+== case lock-single (locker active at start: 0)
+  owner of org.freedesktop.Notifications: (false,)
+    0.002 lock
+    0.066 notify Mail/only -> id=0 ERROR GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Notifications was not provided by any .service files
+    1.233 unlock
+  notify-osd alive: NO
+  mapped notify-osd windows: 0
+  log: (notify-osd:116): dbind-WARNING **: 16:00:26.433: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+== case critical-while-locked (locker active at start: 0)
+  owner of org.freedesktop.Notifications: (false,)
+    0.002 lock
+    0.061 notify Sys/crit -> id=0 ERROR GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Notifications was not provided by any .service files
+    2.257 unlock
+  notify-osd alive: NO
+  mapped notify-osd windows: 0
+  log: (notify-osd:155): dbind-WARNING **: 16:00:42.918: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+== case sync-while-locked (locker active at start: 0)
+  owner of org.freedesktop.Notifications: (false,)
+    0.002 lock
+    0.064 notify Vol/vol -> id=0 ERROR GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Notifications was not provided by any .service files
+    1.275 unlock
+  notify-osd alive: NO
+  mapped notify-osd windows: 0
+  log: (notify-osd:194): dbind-WARNING **: 16:00:49.416: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+== case close-held (locker active at start: 0)
+  owner of org.freedesktop.Notifications: (false,)
+    0.001 lock
+    0.055 notify A/x -> id=0 ERROR GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Notifications was not provided by any .service files
+    0.680 close-call id=1
+    1.315 unlock
+  notify-osd alive: NO
+  mapped notify-osd windows: 0
+  log: (notify-osd:233): dbind-WARNING **: 16:00:54.964: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+== case startup-locked (locker active at start: 1)
+  owner of org.freedesktop.Notifications: (false,)
+    0.003 notify Mail/early -> id=0 ERROR GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Notifications was not provided by any .service files
+    1.124 unlock
+  notify-osd alive: NO
+  mapped notify-osd windows: 0
+  log: (notify-osd:272): dbind-WARNING **: 16:01:01.583: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+== case relock-summary-pending (locker active at start: 0)
+  owner of org.freedesktop.Notifications: (false,)
+    0.002 lock
+    0.082 notify A/a1 -> id=0 ERROR GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Notifications was not provided by any .service files
+    0.181 notify B/b1 -> id=0 ERROR GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Notifications was not provided by any .service files
+    0.835 unlock
+    1.259 lock
+    2.420 notify C/c1 -> id=0 ERROR GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Notifications was not provided by any .service files
+    3.045 unlock
+  notify-osd alive: NO
+  mapped notify-osd windows: 0
+  log: (notify-osd:311): dbind-WARNING **: 16:01:18.068: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
