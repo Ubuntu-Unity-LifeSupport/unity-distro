@@ -3,7 +3,7 @@
 Independent verifier, 2026-12-19, on indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity3
 (source `d6acebc`, diff `b445fca..d6acebc`: src/backend-dbus/users.c +71 -9, debian/changelog).
 
-**Result: PASS_WITH_NOTES.** No blocking finding.
+**Result: PASS (REVIEWED).** No blocking finding; seven non-blocking notes, listed below with how each was resolved.
 
 Verified:
 - GLib behaviour the patch relies on (gio/gdbusproxy.c): the cache is emptied with an all-invalidated
