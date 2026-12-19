@@ -86,3 +86,69 @@ xkeyboard-config 2.46 has `grp:win_space_toggle` (Win+Space).
 
 Gaps: Ubuntu MATE and Lubuntu (other greeters) were not checked. Whether localed or unity-settings-daemon later
 rewrites /etc/default/keyboard was not checked.
+
+## 5. Design and implementation
+
+- DESIGN.md revision 2 and dc-round1.md: **option B**. Super+Space switches layouts at the greeter.
+- The layout indicator (A: rebuild with libxklavier) is a separate optional backlog task.
+- Patch review: dc-patch-round1.md, APPROVE.
+
+**The change: unity-session 49.4+unity9** (Ubuntu-Unity-LifeSupport/unity-session b/UNITY-20261219-003: da7bdc2 and
+f963412, on +unity8 0df1b02).
+- New /usr/libexec/unity-session-greeter-keyboard, a LightDM `greeter-setup-script`:
+  - if setxkbmap is missing, it exits 0;
+  - if `grp:win_space_toggle` is already in `setxkbmap -query`, it exits 0;
+  - otherwise it runs `timeout 5 setxkbmap -option grp:win_space_toggle`;
+  - it always exits 0.
+- /usr/share/lightdm/lightdm.conf.d/50-unity.conf gains `greeter-setup-script=` under `[Seat:*]`. An admin's own key in
+  /etc/lightdm replaces it.
+- Depends gain x11-xkb-utils. It comes with the ISO install, and xserver-xorg depends on it (logs/06), so existing
+  systems pull nothing new.
+- The +unity8 postrm is unchanged.
+- **User-visible:**
+  - Super+Space switches layouts at the login and unlock screen;
+  - where /etc/default/keyboard already has a switch key, such as calamares' Alt+Shift, both keys work there;
+  - **with a single layout, Super+Space at the greeter now types nothing instead of a space.**
+
+**Build.** sbuild run 1 (build-unity9) PASS, source f963412, tree fe17e9a.
+- deb sha256 8c048b130a33561adca9349d15acb1093171c7699c7026bc2c5249d24b12d3df
+- The file is mode 755 in the deb.
+
+**Target matrix** (target2, live stack). Installed as an upgrade from +unity8 (logs/07): dpkg -V clean, and
+unity-session-lock-fallback.service still enabled and active. Every measurement followed a reboot or a lightdm
+restart. Keys were real scancodes through VirtualBox; xkb state was read with setxkbmap -query and XkbGetState.
+
+| keyboard state | path | greeter X options | Super+Space then the password | other |
+|---|---|---|---|---|
+| Russian install (us,ru + Alt+Shift) | unlock, light-locker → :1 (logs/08) | grp:win_space_toggle,grp:alt_shift_toggle | group 0→1 and back, no character typed; unlocked | Alt+Shift 0→1 still works; in the session, Super+Space still switches (layout ru,us) |
+| | boot greeter :0 (logs/09) | the same | logged in | session :0 after login: layout us, **no options** (no leak) |
+| | after logout (logs/10) | the same | logged in | session :0: no options |
+| plain us, single layout | boot greeter (logs/12) | grp:win_space_toggle | Super+Space twice: the field stays empty; logged in | session :0: no options |
+| | unlock (logs/12) | grp:win_space_toggle | unlocked | |
+| | after logout (logs/18) | grp:win_space_toggle | logged in | |
+| autologin (Russian state) | session :0 (logs/08) | - | - | the hook does not run for autologin; session layout us, no options |
+| ibus source in the session (us + ibus xkb:ru::rus) | boot greeter → session (logs/17) | grp:win_space_toggle | logged in | session :0 after login: no options (no leak) |
+| unity-greeter (test-only: greeter-session in lightdm.conf) | boot greeter (logs/15) | grp:win_space_toggle | logged in | the option is still set after unity-greeter selected the user |
+
+**Robustness** (test-only copies through an /etc/lightdm/lightdm.conf.d override; the packaged files were not
+touched):
+- **setxkbmap failing** (logs/13): exit 0 in 0.21 s; the greeter is up in 2.5 s, without the option.
+- **setxkbmap hanging** (logs/14): exit 0 after 10.1 s (two 5 s timeouts); the greeter is up in 11.8 s; no leftover
+  processes.
+- **Normal run time of the hook:** 0.21-0.31 s per greeter start, from lightdm.log (logs/16).
+- **10 lock/unlock cycles** (logs/16): all unlocked, the option is set on the unlock greeter :1 every time, and no
+  leftover processes. light-locker keeps the unlock greeter running between locks, so the hook runs once per greeter
+  start, not once per lock.
+
+**Not counted, kept:**
+- logs/16-cycles-INVALID-no-session: no session was logged in after a lightdm restart.
+- logs/17-ibus-leak-INVALID-relogin-on-lock-greeter: a login on the leftover unlock greeter (:1) after
+  `loginctl terminate-session`. The long-lived user manager kept the old DISPLAY and the session services could not
+  connect. That is an artefact of the test sequence, not of the change; the clean repeat is logs/17.
+
+**Known limits:**
+- a rebound session switch key is not followed;
+- an X session other than Unity that keeps the server's options inherits Super+Space switching;
+- a keyboard plugged in after the greeter starts does not get the option;
+- the layout is still not shown at the greeter (backlog A).
+

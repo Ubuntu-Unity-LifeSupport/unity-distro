@@ -1,0 +1,10 @@
+== upgrade 2026-12-19T20:39:16Z
+  before: 49.4+unity8, lock-fallback enabled
+  dpkg -i rc=0
+  after: 49.4+unity9, lock-fallback enabled active
+  dpkg -V rc=0
+8c048b130a33561adca9349d15acb1093171c7699c7026bc2c5249d24b12d3df  /home/mike/p1/debs9/unity-session_49.4+unity9_all.deb
+-rwxr-xr-x 1 root root 566 Dec 19 22:35 /usr/libexec/unity-session-greeter-keyboard
+[Seat:*]
+user-session=unity
+greeter-setup-script=/usr/libexec/unity-session-greeter-keyboard
