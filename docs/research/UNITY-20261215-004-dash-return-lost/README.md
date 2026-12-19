@@ -176,6 +176,10 @@ the VM.* Runs 57 (+unity23) and 62 (+unity22, control), same order:
 - *Stale results.* When the dash still shows rows of an earlier search, such as the home page's recent apps, a fast
   Return activates one of them at once, as before. This is Launchpad bug 1154364, and the backlog task is
   UNITY-20261218-002. It is seen in 51 W11.
-- *Slow first search.* A first search that takes longer than the 5 s deadline still launches nothing: c3 (home scope
+- *Slow first search.* (Revision 4: the deadline is now 10 s, so k1's 7.96 s is covered.) A first search that
+  takes longer than the deadline still launches nothing: c3 (home scope
   sub-search hung) and the k1-like 7.96 s case. Whether to lengthen the deadline or treat this as a startup limit is
   open with C.
+- *Lock from outside Unity.* When light-locker owns the lock (or legacy mode), a lock that Unity does not handle
+  does not hide the dash: lid close, `loginctl lock-session`, light-locker's own lock. A pending Return can then
+  launch behind the lock within the deadline. It does not get past the lock (dc-round4.md, C-b).
