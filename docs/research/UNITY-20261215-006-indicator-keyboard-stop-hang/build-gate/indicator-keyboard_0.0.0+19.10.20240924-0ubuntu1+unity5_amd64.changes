@@ -1,0 +1,34 @@
+Format: 1.8
+Date: Sat, 19 Dec 2026 19:35:26 +0000
+Source: indicator-keyboard
+Binary: indicator-keyboard
+Built-For-Profiles: derivative.ubuntu noudeb
+Architecture: amd64
+Version: 0.0.0+19.10.20240924-0ubuntu1+unity5
+Distribution: resolute
+Urgency: medium
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Changed-By: Ubuntu Unity Life Support <mihail.rozshko@gmail.com>
+Description:
+ indicator-keyboard - Keyboard indicator
+Changes:
+ indicator-keyboard (0.0.0+19.10.20240924-0ubuntu1+unity5) resolute; urgency=medium
+ .
+   * lib/main.vala: remove the SIGTERM handler. It called g_main_loop_quit()
+     from a signal handler; that takes the main context's lock, so a SIGTERM
+     arriving while the main loop held it left the service waiting on that
+     lock until systemd killed it 90 s later, and the logout waited with it.
+     SIGTERM now ends the service at once; nothing ran after the loop.
+Checksums-Sha1:
+ be6b581cbf384d061ef630d40f1267941fa1ff9f 238708 indicator-keyboard-dbgsym_0.0.0+19.10.20240924-0ubuntu1+unity5_amd64.ddeb
+ 2b4be0a21a5e310c58eed3574029060af2e1fd47 20102 indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity5_amd64.buildinfo
+ 84fdf5c53c4417ad3c26d0d8d33ef6b46873d3df 54300 indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity5_amd64.deb
+Checksums-Sha256:
+ 342aa6ece743a35dd66862f8cdcec5c97ba8181a83782c061787cabdf80153a4 238708 indicator-keyboard-dbgsym_0.0.0+19.10.20240924-0ubuntu1+unity5_amd64.ddeb
+ 2e620df09391f80ca7de0533d6df7209d57a2892bf5634905c6aab6f34a02d06 20102 indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity5_amd64.buildinfo
+ f5b1c0283ecbc3717658cd92c8f465efb97693218a8b14af8fa0b8a791ea622a 54300 indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity5_amd64.deb
+Files:
+ add6a3b41589464f8a99e13c9d039787 238708 debug optional indicator-keyboard-dbgsym_0.0.0+19.10.20240924-0ubuntu1+unity5_amd64.ddeb
+ edbcf6d4a4aeb16900bb5400d86da753 20102 gnome optional indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity5_amd64.buildinfo
+ 80d6125b16a8e50d9753341dd79f3b35 54300 gnome optional indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity5_amd64.deb
+Original-Maintainer: William Hua <william.hua@canonical.com>

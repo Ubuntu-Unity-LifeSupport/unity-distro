@@ -1,0 +1,30 @@
+== SEGV test 2026-12-19 22:05 (same boot): systemd and apport lines
+Dec 19 22:05:14.541776 mike-virtualbox systemd[1265]: Started indicator-keyboard.service - Indicator Keyboard Backend.
+Dec 19 22:05:21.995872 mike-virtualbox systemd[1265]: indicator-keyboard.service: Main process exited, code=dumped, status=11/SEGV
+Dec 19 22:05:21.995979 mike-virtualbox systemd[1265]: indicator-keyboard.service: Failed with result 'core-dump'.
+Dec 19 22:05:22.149783 mike-virtualbox systemd[1265]: indicator-keyboard.service: Scheduled restart job, restart counter is at 1.
+Dec 19 22:05:22.151426 mike-virtualbox systemd[1265]: Started indicator-keyboard.service - Indicator Keyboard Backend.
+INFO: apport (pid 4621) 2026-12-19 22:05:17,758: called for global pid 4582, signal 11, core limit 0, dump mode 1
+INFO: apport (pid 4621) 2026-12-19 22:05:18,837: executable: /usr/libexec/indicator-keyboard/indicator-keyboard-service (command line "/usr/libexec/indicator-keyboard/ind
+INFO: apport (pid 4621) 2026-12-19 22:05:21,910: wrote report /var/crash/_usr_libexec_indicator-keyboard_indicator-keyboard-service.1000.crash
+== dpkg -V indicator-keyboard: rc 0, output: []
+== how indicator-keyboard ended in each boot of 2026-12-19 (version from dpkg.log at that time)
+boot -13: Dec 19 18:02:43.329019 mike-virtualbox systemd[4534]: indicator-keyboard.service: Main process exited, code=exited, status=1/FAILURE
+boot -12: Dec 19 18:07:28.474875 mike-virtualbox systemd[4605]: indicator-keyboard.service: Main process exited, code=exited, status=1/FAILURE
+boot -11: Dec 19 18:12:08.714120 mike-virtualbox systemd[4570]: Stopped indicator-keyboard.service - Indicator Keyboard Backend.
+boot -10: Dec 19 19:14:00.553640 mike-virtualbox systemd[34652]: indicator-keyboard.service: Main process exited, code=exited, status=1/FAILURE
+boot -9: Dec 19 19:28:32.934215 mike-virtualbox systemd[20334]: Stopped indicator-keyboard.service - Indicator Keyboard Backend.
+boot -8: Dec 19 19:40:17.495422 mike-virtualbox systemd[1214]: indicator-keyboard.service: Main process exited, code=exited, status=1/FAILURE
+boot -7: Dec 19 19:46:36.018087 mike-virtualbox systemd[1235]: indicator-keyboard.service: Main process exited, code=exited, status=1/FAILURE
+boot -6: Dec 19 19:54:55.573523 mike-virtualbox systemd[1198]: Stopped indicator-keyboard.service - Indicator Keyboard Backend.
+boot -5: Dec 19 21:18:20.702169 mike-virtualbox systemd[5132]: indicator-keyboard.service: Main process exited, code=exited, status=1/FAILURE
+boot -4: Dec 19 21:42:45.086353 mike-virtualbox systemd[1259]: indicator-keyboard.service: Main process exited, code=exited, status=1/FAILURE
+boot -3: Dec 19 21:54:18.583356 mike-virtualbox systemd[1264]: Stopped indicator-keyboard.service - Indicator Keyboard Backend.
+boot -2: Dec 19 21:57:33.937593 mike-virtualbox systemd[1275]: indicator-keyboard.service: Main process exited, code=exited, status=1/FAILURE
+boot -1: Dec 19 22:00:47.291101 mike-virtualbox systemd[1285]: indicator-keyboard.service: Main process exited, code=exited, status=1/FAILURE
+boot 0: Dec 19 22:05:21.995872 mike-virtualbox systemd[1265]: indicator-keyboard.service: Main process exited, code=dumped, status=11/SEGV
+== nm -D, signal-related imports (builder, extracted debs)
++unity4 (pool deb):  U signal@GLIBC_2.2.5
++unity5 (build-u5 deb): []
+== which boots ran which version: +unity5 installed 2026-12-19 19:42Z (21:42 local); boots ending before that ran +unity4
+2026-12-19 21:42:42 upgrade indicator-keyboard:amd64 0.0.0+19.10.20240924-0ubuntu1+unity4 0.0.0+19.10.20240924-0ubuntu1+unity5

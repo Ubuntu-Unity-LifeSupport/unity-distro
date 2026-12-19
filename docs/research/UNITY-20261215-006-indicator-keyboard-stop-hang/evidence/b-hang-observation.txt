@@ -1,0 +1,19 @@
+Observation recorded by agent B during the stop-sigterm wait of UNITY-20261214-002 logs/16 (target2,
+2026-12-15T18:29:43Z, between journal 1423 "Stopping indicator-keyboard.service" and 1513 "Killing"; not in
+the public logs/16). Read once from /proc (per thread: comm, wchan, state; then the process status), no stack,
+gdb or core.
+
+    PID STAT ELAPSED CMD
+  40226 Ssl      117 /usr/libexec/indicator-keyboard/indicator-keyboard-service --use-gtk
+40226 indicator-keybo futex_do_wait S
+40320 [pango] fontcon futex_do_wait fontcon)
+40368 pool-spawner futex_do_wait S
+40369 gmain poll_schedule_timeout.constprop.0 S
+40381 gdbus futex_do_wait S
+40386 dconf worker poll_schedule_timeout.constprop.0 worker)
+5            (socket fds)
+SigBlk: 0000000000004000
+SigIgn: 0000000000001000
+SigCgt: 0000000100004000
+
+The SigBlk line of /proc/PID/status is the main thread's mask: SIGTERM (bit 14) blocked.

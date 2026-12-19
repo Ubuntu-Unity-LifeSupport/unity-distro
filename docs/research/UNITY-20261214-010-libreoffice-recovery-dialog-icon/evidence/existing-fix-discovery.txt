@@ -1,0 +1,39 @@
+Existing-fix discovery (subagent), 2026-12-19:
+
+I couldn't find a fix for this in bamf, Unity or the LibreOffice desktop files, in resolute or in the newer series. I read bamf's matcher code in the resolute source and current upstream master, plus Launchpad, TDF Bugzilla and Plank master. Nothing local or on the system was changed; downloads went to the scratchpad.
+
+**1. bamf**
+- Versions: resolute, stonking and tenacious all ship `0.5.6+22.04.20220217-0ubuntu6`, which is a no-change rebuild. Upstream `git.launchpad.net/bamf` master is at `9183645` (2025-08-08, a flatpak/snap App ID change). The LibreOffice code in `src/bamf-matcher.c` is the same in both.
+- The only special case is `is_libreoffice_window()`. It checks whether the window class *starts with* "libreoffice" or "openoffice", so "soffice"/"Soffice" is not recognised as LibreOffice.
+- The command-line path doesn't save it either: bamf strips `.bin` from `soffice.bin`, leaving "soffice". Its list of known launcher commands has "libreoffice" and "ooffice", not "soffice", and no desktop file has `StartupWMClass=soffice`. So nothing matches and the window becomes an unknown app. I'm inferring this from the code; I haven't traced it on a running system.
+- bamf re-matches a window when its class changes (commit `dd81623`, 2013, in 0.5.0). That only helps if the recovery dialog's class changes later, and it does not.
+- Closest bug: [LP #1097422](https://bugs.launchpad.net/bugs/1097422) "LibreOffice not matched after recovering document", Fix Released (2013). It is about the recovered *document* window, not the dialog, and I couldn't tie it to a specific commit.
+- **Verdict: NOT_FIXED.**
+
+**2. Launchpad bugs**
+- [#1238122](https://bugs.launchpad.net/bugs/1238122): StartupWMClass confused bamf on precise. Fix Released.
+- [#1063862](https://bugs.launchpad.net/bugs/1063862) and [#1072642](https://bugs.launchpad.net/bugs/1072642): Base icon and Base dialog matching. Fix Released.
+- [#1018995](https://bugs.launchpad.net/bugs/1018995): "phantom" LibreOffice icon in Plank. Confirmed/New, no fix.
+- [#1429445](https://bugs.launchpad.net/bugs/1429445): multiple LibreOffice icons. New.
+- [#1050996](https://bugs.launchpad.net/bugs/1050996): blank "soffice calc" launcher icon. Invalid.
+- None is about the recovery dialog or a "Soffice" class. Searching unity for "soffice" found nothing.
+- **Verdict for unity: NOT_FIXED.**
+
+**3. LibreOffice desktop files**
+- Resolute `4:26.2.7.3-0ubuntu0.26.04.1` (checked in the .deb): the startcenter file has `StartupWMClass=libreoffice-startcenter`, the writer file has `StartupWMClass=libreoffice-writer`.
+- Upstream master (`sysui/desktop/menus/*.desktop`) has the same values.
+- They were added in [`4d479ebf15`](https://github.com/LibreOffice/core/commit/4d479ebf15) (2013-06-06, "add StartupWMClass= to .desktop files", bnc#777070), and the startcenter file's history shows no WMClass change since then. No file has ever used `soffice`.
+- Related upstream bug: [tdf#170674](https://bugs.documentfoundation.org/show_bug.cgi?id=170674) (NEW), where the window class switches from libreoffice-writer to soffice when entering/leaving fullscreen. So LibreOffice falling back to "soffice" is known and still open.
+- **Verdict: NOT_FIXED.**
+
+**4. Ayatana and docks**
+- I found no Ayatana fork of bamf.
+- Plank master (`396b871`, 2023) has only a "Nasty hack for libreoffice" in `lib/Items/ApplicationDockItem.vala:71`, about LibreOffice's bamf app object being destroyed on close. Nothing for soffice windows.
+- **Verdict: NOT_FIXED** for Plank; Docky and DockbarX not checked.
+
+**Gaps**
+- I didn't check the desktop files in the stonking (`26.8.3.1`) and tenacious (`26.8.4.1`) packages directly; my "unchanged" assumes they follow upstream master.
+- I didn't find which LibreOffice code gives the recovery dialog the "soffice" class.
+- Docky, DockbarX and any Ayatana/Debian bamf fork were not examined.
+- #1097422 has no linked commit.
+

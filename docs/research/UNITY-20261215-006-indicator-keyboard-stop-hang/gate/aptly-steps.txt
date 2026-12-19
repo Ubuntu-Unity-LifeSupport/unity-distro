@@ -1,0 +1,10 @@
+UNITY-20261215-006: repository steps, 2026-12-19T20:14-20:15Z.
+- live snapshot: unity-resolute-20261219-001 (record UNITY-20261219-001, 2026-12-19T19:16:18Z;
+  /srv/aptly/public serves indicator-session +unity3 and indicator-keyboard +unity4, as that snapshot).
+- db backup: /home/claude/backups/UNITY-20261215-006-20261219T201422Z, 14 files, equal to live,
+  list sha256 643bfd0b66e76101c8373f013b64b1e2be0c6d42d4640d503dc231a295ba82f0.
+- repo add unity-resolute: the manifest's .dsc (with its .tar.gz), .deb and .ddeb from packages/build-u5 (308699d);
+  pool sha256 equal to the manifest (pool-check.txt).
+- snapshot unity-resolute-20261215-006 from repo unity-resolute; diff against unity-resolute-20261219-001: only
+  indicator-keyboard and indicator-keyboard-dbgsym +unity5 (amd64) and the +unity5 source added (snapshot-diff.txt).
+- version-check.json / version-safety.json: SAFE.

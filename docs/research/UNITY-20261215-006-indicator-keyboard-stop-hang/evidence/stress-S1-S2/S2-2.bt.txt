@@ -1,0 +1,106 @@
+[New LWP 176441]
+[New LWP 176436]
+[New LWP 176432]
+[New LWP 176431]
+[New LWP 176414]
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/x86_64-linux-gnu/libthread_db.so.1".
+__syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+
+warning: 56	../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S: Нет такого файла или каталога
+  Id   Target Id                                            Frame 
+* 1    Thread 0x796c62e51440 (LWP 176400) "indicator-keybo" __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+  2    Thread 0x796c5b7fe6c0 (LWP 176441) "dconf worker"    __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+  3    Thread 0x796c5bfff6c0 (LWP 176436) "gdbus"           __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+  4    Thread 0x796c60a166c0 (LWP 176432) "gmain"           __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+  5    Thread 0x796c612176c0 (LWP 176431) "pool-spawner"    syscall () at ../sysdeps/unix/sysv/linux/x86_64/syscall.S:38
+  6    Thread 0x796c61bff6c0 (LWP 176414) "[pango] fontcon" syscall () at ../sysdeps/unix/sysv/linux/x86_64/syscall.S:38
+
+Thread 6 (Thread 0x796c61bff6c0 (LWP 176414) "[pango] fontcon"):
+#0  syscall () at ../sysdeps/unix/sysv/linux/x86_64/syscall.S:38
+#1  0x0000796c645200ab in g_cond_wait () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#2  0x0000796c644baf6c in ??? () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#3  0x0000796c644bafdc in g_async_queue_pop () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#4  0x0000796c63e0cdcb in ??? () at /usr/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0
+#5  0x0000796c64529479 in ??? () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#6  0x0000796c642a3eda in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#7  0x0000796c6433770c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 5 (Thread 0x796c612176c0 (LWP 176431) "pool-spawner"):
+#0  syscall () at ../sysdeps/unix/sysv/linux/x86_64/syscall.S:38
+#1  0x0000796c645200ab in g_cond_wait () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#2  0x0000796c644baf6c in ??? () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#3  0x0000796c64529914 in ??? () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#4  0x0000796c64529479 in ??? () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#5  0x0000796c642a3eda in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#6  0x0000796c6433770c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 4 (Thread 0x796c60a166c0 (LWP 176432) "gmain"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000796c642a047c in __internal_syscall_cancel (a1=<optimized out>, a2=<optimized out>, a3=<optimized out>, a4=<optimized out>, a5=8, a6=0, nr=271) at ./nptl/cancellation.c:49
+#2  __syscall_cancel (a1=<optimized out>, a2=<optimized out>, a3=<optimized out>, a4=<optimized out>, a5=a5@entry=8, a6=a6@entry=0, nr=271) at ./nptl/cancellation.c:75
+#3  0x0000796c64328276 in __GI_ppoll (fds=<optimized out>, nfds=<optimized out>, timeout=<optimized out>, sigmask=<optimized out>) at ../sysdeps/unix/sysv/linux/ppoll.c:42
+#4  0x0000796c644f4371 in ??? () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#5  0x0000796c644f4443 in g_main_context_iteration () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#6  0x0000796c644f4491 in ??? () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#7  0x0000796c64529479 in ??? () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#8  0x0000796c642a3eda in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#9  0x0000796c6433770c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 3 (Thread 0x796c5bfff6c0 (LWP 176436) "gdbus"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000796c642a047c in __internal_syscall_cancel (a1=<optimized out>, a2=<optimized out>, a3=<optimized out>, a4=<optimized out>, a5=8, a6=0, nr=271) at ./nptl/cancellation.c:49
+#2  __syscall_cancel (a1=<optimized out>, a2=<optimized out>, a3=<optimized out>, a4=<optimized out>, a5=a5@entry=8, a6=a6@entry=0, nr=271) at ./nptl/cancellation.c:75
+#3  0x0000796c64328276 in __GI_ppoll (fds=<optimized out>, nfds=<optimized out>, timeout=<optimized out>, sigmask=<optimized out>) at ../sysdeps/unix/sysv/linux/ppoll.c:42
+#4  0x0000796c644f4371 in ??? () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#5  0x0000796c644f45f7 in g_main_loop_run () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#6  0x0000796c647731d2 in ??? () at /usr/lib/x86_64-linux-gnu/libgio-2.0.so.0
+#7  0x0000796c64529479 in ??? () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#8  0x0000796c642a3eda in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#9  0x0000796c6433770c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 2 (Thread 0x796c5b7fe6c0 (LWP 176441) "dconf worker"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000796c642a047c in __internal_syscall_cancel (a1=<optimized out>, a2=<optimized out>, a3=<optimized out>, a4=<optimized out>, a5=8, a6=0, nr=271) at ./nptl/cancellation.c:49
+#2  __syscall_cancel (a1=<optimized out>, a2=<optimized out>, a3=<optimized out>, a4=<optimized out>, a5=a5@entry=8, a6=a6@entry=0, nr=271) at ./nptl/cancellation.c:75
+#3  0x0000796c64328276 in __GI_ppoll (fds=<optimized out>, nfds=<optimized out>, timeout=<optimized out>, sigmask=<optimized out>) at ../sysdeps/unix/sysv/linux/ppoll.c:42
+#4  0x0000796c644f4371 in ??? () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#5  0x0000796c644f4443 in g_main_context_iteration () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#6  0x0000796c601a097d in ??? () at /usr/lib/x86_64-linux-gnu/gio/modules/libdconfsettings.so
+#7  0x0000796c64529479 in ??? () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#8  0x0000796c642a3eda in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#9  0x0000796c6433770c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 1 (Thread 0x796c62e51440 (LWP 176400) "indicator-keybo"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000796c642a047c in __internal_syscall_cancel (a1=<optimized out>, a2=<optimized out>, a3=<optimized out>, a4=<optimized out>, a5=8, a6=0, nr=271) at ./nptl/cancellation.c:49
+#2  __syscall_cancel (a1=<optimized out>, a2=<optimized out>, a3=<optimized out>, a4=<optimized out>, a5=a5@entry=8, a6=a6@entry=0, nr=271) at ./nptl/cancellation.c:75
+#3  0x0000796c64328276 in __GI_ppoll (fds=<optimized out>, nfds=<optimized out>, timeout=<optimized out>, sigmask=<optimized out>) at ../sysdeps/unix/sysv/linux/ppoll.c:42
+#4  0x0000796c644f4371 in ??? () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#5  0x0000796c644f45f7 in g_main_loop_run () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#6  0x0000796c6477b43f in ??? () at /usr/lib/x86_64-linux-gnu/libgio-2.0.so.0
+#7  0x0000796c646d3c6c in g_initable_new_valist () at /usr/lib/x86_64-linux-gnu/libgio-2.0.so.0
+#8  0x0000796c646d3d5b in g_initable_new () at /usr/lib/x86_64-linux-gnu/libgio-2.0.so.0
+#9  0x00005660bcba8eba in indicator_keyboard_service_handle_unity_name_appeared (self=0x5660ef15d390, connection=<optimized out>, name=0x5660ef5b7860 "com.canonical.Unity", name_owner=<optimized out>) at main.c:6299
+#10 _indicator_keyboard_service_handle_unity_name_appeared_gbus_name_appeared_callback (connection=<optimized out>, name=0x5660ef5b7860 "com.canonical.Unity", name_owner=<optimized out>, self=0x5660ef15d390) at main.c:907
+#11 0x0000796c6351c056 in ??? () at /usr/lib/x86_64-linux-gnu/libffi.so.8
+#12 0x0000796c63517d16 in ??? () at /usr/lib/x86_64-linux-gnu/libffi.so.8
+#13 0x0000796c6351a7ae in ffi_call () at /usr/lib/x86_64-linux-gnu/libffi.so.8
+#14 0x0000796c64606e3e in g_cclosure_marshal_generic () at /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
+#15 0x0000796c6460068c in g_closure_invoke () at /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0
+#16 0x0000796c64778851 in ??? () at /usr/lib/x86_64-linux-gnu/libgio-2.0.so.0
+#17 0x0000796c64772f4f in ??? () at /usr/lib/x86_64-linux-gnu/libgio-2.0.so.0
+#18 0x0000796c6477777d in ??? () at /usr/lib/x86_64-linux-gnu/libgio-2.0.so.0
+#19 0x0000796c647065eb in ??? () at /usr/lib/x86_64-linux-gnu/libgio-2.0.so.0
+#20 0x0000796c6470bd90 in ??? () at /usr/lib/x86_64-linux-gnu/libgio-2.0.so.0
+#21 0x0000796c64772232 in ??? () at /usr/lib/x86_64-linux-gnu/libgio-2.0.so.0
+#22 0x0000796c647065eb in ??? () at /usr/lib/x86_64-linux-gnu/libgio-2.0.so.0
+#23 0x0000796c64706625 in ??? () at /usr/lib/x86_64-linux-gnu/libgio-2.0.so.0
+#24 0x0000796c644f2c1b in ??? () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#25 0x0000796c644f4257 in ??? () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#26 0x0000796c644f45f7 in g_main_loop_run () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#27 0x00005660bcbb03fc in indicator_keyboard_service_up (self=0x5660ef15d390) at main.c:1583
+#28 indicator_keyboard_service_up (self=0x5660ef15d390) at main.c:1565
+#29 0x00005660bcba87c4 in indicator_keyboard_service_main (args=<optimized out>, args_length1=<optimized out>) at main.c:6518
+#30 main (argc=<optimized out>, argv=<optimized out>) at main.c:6527
+[Inferior 1 (process 176400) detached]

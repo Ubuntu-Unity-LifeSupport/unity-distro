@@ -1,0 +1,4 @@
+// count.bt - UNITY-20261215-006: hits of the address of g_main_context_check_unlocked (static, from the
+// libglib debug file of build-id c26be71d) in processes named sigtoy, for 2 s. Checks the probe address.
+uprobe:/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8800.0:g_main_context_check_unlocked /comm == "sigtoy"/ { @hits[pid] = count(); }
+interval:s:2 { exit(); }
