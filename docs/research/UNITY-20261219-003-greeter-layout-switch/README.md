@@ -152,3 +152,9 @@ touched):
 - a keyboard plugged in after the greeter starts does not get the option;
 - the layout is still not shown at the greeter (backlog A).
 
+## 6. Gate-time existing-fix recheck (2026-12-19T22:21Z, rmadison)
+
+- unity-session: resolute, stonking and tenacious have 49.4 (the Ubuntu package, without the greeter hook).
+- lightdm-gtk-greeter: resolute and stonking have 2.0.9-0ubuntu3.1; tenacious and Debian unstable have 2.0.9-6.
+- Neither adds a layout-switch key or the ~layout indicator to the greeter (section 4), so no newer version fixes this.
+
