@@ -1,0 +1,16 @@
+== rec R3 2026-12-19T20:42:43Z: unity 7.7.1+26.04.20260306-0ubuntu3+unity23, bamf 0.5.6+22.04.20220217-0ubuntu6, libreoffice 4:26.2.7.3-0ubuntu0.26.04.1
+-- first Writer, document open:
+   window 62915028 'Без имени 1 — LibreOffice Writer' WM_CLASS "libreoffice", "libreoffice-writer" pid 5976
+      process: /usr/lib/libreoffice/program/soffice.bin --writer --splash-pipe=5  | unit app-gnome-libreoffice\x2dwriter-5935.scope | env: GIO_LAUNCHED_DESKTOP_FILE=/usr/share/applications/libreoffice-writer.desktop 
+      bamf: app 746707297 desktop '/usr/share/applications/libreoffice-writer.desktop'
+   window 62917966 'a1214text.txt — LibreOffice Writer' WM_CLASS "libreoffice", "libreoffice-writer" pid 5976
+      process: /usr/lib/libreoffice/program/soffice.bin --writer --splash-pipe=5  | unit app-gnome-libreoffice\x2dwriter-5935.scope | env: GIO_LAUNCHED_DESKTOP_FILE=/usr/share/applications/libreoffice-writer.desktop 
+      bamf: app 746707297 desktop '/usr/share/applications/libreoffice-writer.desktop'
+   bamf running apps: (['/usr/share/applications/compiz.desktop', '/usr/share/applications/libreoffice-writer.desktop'],)
+-- after kill -TERM 5976: soffice.bin none
+-- Writer from the dash again:
+   window 62914597 'Восстановление документа LibreOffice 26.2' WM_CLASS "soffice", "Soffice" pid 6988
+      process: /usr/lib/libreoffice/program/soffice.bin --writer --splash-pipe=5  | unit app-gnome-libreoffice\x2dwriter-6951.scope | env: GIO_LAUNCHED_DESKTOP_FILE=/usr/share/applications/libreoffice-writer.desktop 
+      bamf: app 0x7d7ca400d340 desktop ''
+   bamf running apps: (['/usr/share/applications/compiz.desktop'],)
+   screenshot rc=0

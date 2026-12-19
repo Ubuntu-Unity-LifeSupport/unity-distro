@@ -1,0 +1,21 @@
+== rec R1 2026-12-19T20:38:43Z: unity 7.7.1+26.04.20260306-0ubuntu3+unity23, bamf 0.5.6+22.04.20220217-0ubuntu6, libreoffice 4:26.2.7.3-0ubuntu0.26.04.1
+X Error of failed request:  BadWindow (invalid Window parameter)
+  Major opcode of failed request:  3 (X_GetWindowAttributes)
+  Resource id in failed request:  0x0
+  Serial number of failed request:  23
+  Current serial number in output stream:  24
+X Error of failed request:  BadWindow (invalid Window parameter)
+  Major opcode of failed request:  3 (X_GetWindowAttributes)
+  Resource id in failed request:  0x0
+  Serial number of failed request:  23
+  Current serial number in output stream:  24
+-- first Writer, document open:
+   bamf running apps: (['/usr/share/applications/compiz.desktop'],)
+a1214/rec.sh: строка 40: kill: «»: это не идентификатор процесса и не допустимый указатель задания
+-- after kill -TERM : soffice.bin none
+-- Writer from the dash again:
+   window 60817548 'Без имени 1 — LibreOffice Writer' WM_CLASS "libreoffice", "libreoffice-writer" pid 4901
+      process: /usr/lib/libreoffice/program/soffice.bin --writer  | unit app-gnome-libreoffice\x2dwriter-4807.scope | env: GIO_LAUNCHED_DESKTOP_FILE=/usr/share/applications/libreoffice-writer.desktop 
+      bamf: app 746707297 desktop '/usr/share/applications/libreoffice-writer.desktop'
+   bamf running apps: (['/usr/share/applications/compiz.desktop', '/usr/share/applications/libreoffice-writer.desktop'],)
+   screenshot rc=0
