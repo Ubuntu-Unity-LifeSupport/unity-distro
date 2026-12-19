@@ -107,3 +107,38 @@ shot was taken while q1 was still visible. For that case only the closes show it
 - The cap, `notify-send --wait`, append clients and suspend while held are unit-only or not run on target.
 - A missed `ActiveChanged(true)` during a re-lock with a summary queued is still not proven harmless.
 - The Verifier did not reproduce the bug before and after the fix itself.
+
+## Pass 3 (2026-12-19, dev chroot, independent before/after)
+
+**Verdict: PASS. Finding: PATCH_CORRECT. Review status: INDEPENDENTLY_REPRODUCED.**
+
+**Sources.** The Verifier built both versions itself, from the source packages:
+- stock: the archive's `notify-osd_0.9.35+20.04.20191129-3.dsc`;
+- patched: our `build-unity1-c/notify-osd_0.9.35+20.04.20191129-3+unity1.dsc`.
+
+The orig tarball and each debian.tar.xz match their .dsc checksums. Each tree was unpacked with `dpkg-source -x` (stock
+applies 0001; patched applies 0001 and 0002) and built with autogen, configure and `make -C src`.
+
+**Harness.** The Verifier wrote its own scripts (verifier-pass3/run.sh, probe.sh and xshot.c). Each case gets a fresh
+`dbus-run-session`, Xvfb, the test stand-in `ss-stub` for org.gnome.ScreenSaver, and `nclient`. dbus-monitor records
+every case. Bubble windows are found with xwininfo (their map state) and from a root-window screenshot.
+
+| case | stock | patched |
+|---|---|---|
+| c1: 1 ordinary while locked | never shown (0 viewable windows locked, +1 s and +4 s after unlock; black screenshot); no NotificationClosed ever | not shown while locked; shown as itself at unlock; reason 1 at its timeout |
+| c2: 3 from 2 apps while locked | none shown; ids 1–3 never closed | none while locked; 31 ms after unlock ids 1–3 get reason 1 and one summary is shown: "3 notifications while the screen was locked / Chat (2), Mail" |
+| c3: critical while locked | shown at once | the same |
+| c4: ordinary, unlocked | shown, reason 1 at its timeout | the same |
+
+Screenshots are in verifier-pass3/shots/grid.png (top row stock, bottom row patched). Both builds kept the bus name
+and stayed alive.
+
+**Limits.**
+- ss-stub stands in for the real lockers. The real lock path (light-locker and Unity's own lock) is the implementer's
+  target evidence in logs/50–64: cited, not reproduced by the Verifier.
+- Not exercised in this pass: replace, close of a held id, re-lock, fullscreen, the synchronous path, and starting
+  while locked. These are covered by smoke-03/04 and the target logs.
+- The Verifier did not compare its patched binary with the one in the run-5 deb.
+
+Logs (copied from the Verifier's directory): verifier-pass3/ (build-*.out, dsc-checksums.txt, binaries.sha256,
+run-*.out, out-*/ D-Bus traces and daemon logs, shots/).
