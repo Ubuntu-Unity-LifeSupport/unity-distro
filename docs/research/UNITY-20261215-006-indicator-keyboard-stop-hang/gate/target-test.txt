@@ -1,32 +1,51 @@
-UNITY-20261215-006: target test of indicator-keyboard 0.0.0+19.10.20240924-0ubuntu1+unity5, target-desktop, 2026-12-19 19:43-20:06Z.
+UNITY-20261215-006: target test of indicator-keyboard 0.0.0+19.10.20240924-0ubuntu1+unity5, target-desktop, 2026-12-19 19:43-20:12Z.
 
 Tested build:
 - indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity5_amd64.deb
   sha256 f5b1c0283ecbc3717658cd92c8f465efb97693218a8b14af8fa0b8a791ea622a
   (the deb of build-gate/UNITY-20261215-006-indicator-keyboard-build-manifest.json, source 308699d),
   installed with dpkg -i over the published +unity4 on the published stack (with indicator-session +unity3);
-  dpkg -V clean; after a cold boot the service runs that binary (no "(deleted)" maps).
+  dpkg -V clean (evidence/u5-tests-addendum.txt); after a cold boot the service runs that binary (no "(deleted)" maps).
 - Build: the package's test passed in the build (PASS: indicator-keyboard-test, 1 test).
 
-Results (evidence/u5-tests.txt; scripts evidence/stoptime.sh, ikexit.sh, ikpoff.sh):
-a. The fix: `nm -D` of the binary shows no signal import (+unity4: `signal@GLIBC_2.2.5`); on the running
+Results (evidence/u5-tests.txt, u5-tests-addendum.txt, lock-tests.txt; scripts evidence/stoptime.sh, ikexit.sh,
+ikpoff.sh):
+a. The fix: `nm -D` of the binary shows no signal import (+unity4: `signal@GLIBC_2.2.5`; addendum); on the running
    service SigCgt is 0000000100000000 (+unity4: 0000000100004000), SIGTERM is not caught.
 c. Stop timing (systemctl --user restart, 3 s after each start):
    - idle, 20 restarts: mean 0.006 s, max 0.013 s;
    - input source switched every 0.1 s, 20 restarts: mean 0.010 s, max 0.019 s;
    - input source switched without pause (S1's flood, where +unity4 took 5-51 s), 10 restarts: mean 0.014 s,
-     max 0.026 s; no timeout in any run.
+     max 0.026 s; no timeout in any run. Each run's journal window (one-second `--since`) also caught the
+     previous run's last restart, so C2 and C3 count 21 and 11 stops.
 d. Session exit: 3 logouts, indicator-keyboard stopped in 0.27, 0.28 and 0.16 s; 3 poweroffs: once stopped
-   in 0.20 s, twice it exited by itself with status 1 when the session's X server went away before the stop
-   (also seen with +unity4 in earlier boots on target); no timeout.
+   in 0.20 s, twice it exited by itself with status 1 when the session's X server went away before the stop,
+   so only one poweroff exercised the SIGTERM path; no timeout. Both endings also occur with +unity4: of
+   the boots of 2026-12-19 on target before the install (addendum), 3 ended with a stop and 6 with exit 1.
 e. Normal behaviour:
-   - the indicator shows in the panel (its icon goes when the service is stopped);
+   - the indicator shows in the panel (its globe icon is gone while the service is stopped; screenshots,
+     not kept);
    - layout switching through the indicator's `current` action (the menu items) and with Super+Space;
      xkb follows (gb,us / us);
    - per-window sources on: switching through the action works; setting restored;
-   - `kill -TERM` leaves the service inactive (result success, no restart); `kill -SEGV` dumps and systemd
-     restarts it (the crash report written by that test was removed);
+   - `kill -TERM` leaves the service inactive (result success, no restart); `kill -SEGV`: apport takes the
+     core for about 4 s (the first check, 4 s after the signal, still saw the old pid), then systemd logs
+     code=dumped, status=11/SEGV and "Scheduled restart job, restart counter is at 1" and starts a new
+     process (addendum: systemd and apport lines); the crash report written by that test was removed;
    - not covered: the switch to an xkb source on lock, which only acts on ibus sources; target has xkb
      sources only, and the change does not touch that path.
+f. Lock screens with two xkb layouts (us, ru set through org.gnome.desktop.input-sources, restored to
+   gb, us afterwards; evidence/lock-tests.txt):
+   - Unity's own lock screen (light-locker ended, `loginctl lock-session`): the keyboard indicator shows in
+     the lock screen panel; Super+Space switches us -> ru; the indicator's `current` action switches back to
+     us; Super+Space to ru again; the password typed with ru active unlocks; the session keeps ru.
+   - light-locker (`light-locker-command -l`, lightdm-gtk-greeter on VT8): with us, and with ru active in the
+     session before the lock, the password unlocks and the session's layout is unchanged afterwards.
+     Super+Space in lightdm-gtk-greeter is not a layout switch there: it typed a space into the password
+     field, and that attempt was rejected. The greeter runs in the lightdm user's session, without this
+     service, so it is independent of this change.
+   - Limit: the test password is digits, which type the same in us and ru, so a password typed in the wrong
+     layout could not be shown to fail; the layout in force was read from xkb and the settings each time.
+   - Nothing differed from the expected behaviour, so no comparison run with +unity4 was made.
 
 Result: PASS.
