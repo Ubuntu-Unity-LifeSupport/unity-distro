@@ -33,7 +33,7 @@ echo "== nt2 $SET $(date -u +%FT%TZ) boot $(uptime -s); notify-osd $(dpkg-query 
 dbus-monitor --session "type='signal',interface='org.gnome.ScreenSaver'" > /var/tmp/.t004/nt2-$SET-ss.txt 2>&1 & M=$!; sleep 0.5
 run() { local name=$1; shift; [ -n "${CASES:-}" ] && [[ " $CASES " != *" $name "* ]] && return; [ "$(loginctl show-session $S -p LockedHint --value)" = yes ] && echo "   WARNING: session already locked at start of $name"; echo "-- case $name $(date -u +%T.%N | cut -c1-12)"; $N "$@" | sed 's/^/   /'; echo "   LockedHint $(loginctl show-session $S -p LockedHint --value), VT $(cat /sys/class/tty/tty0/active)"; sleep 2; }
 
-run queued-behind n:A:q1 n:B:q2 n:C:q3 s:0.3 "$L" s:12 "$U" "$V" s:1 "$(shot queued-behind)" s:12
+run queued-behind n:A:q1 n:B:q2 n:C:q3 s:0.3 "$L" s:6 "$U" "$V" s:1 "$(shot queued-behind)" s:12
 run queued-visible n:A:v1 s:1.5 "$(shot queued-visible-before)" n:B:v2 n:C:v3 s:0.3 "$L" s:6 "$U" "$V" s:1 "$(shot queued-visible)" s:6 "$(shot queued-visible-2)" s:12  # 6 s lock: light-locker blanks after ~10 s locked and then re-locks right after an unlock
 run fs-at-unlock "x:sh -c 'xterm -fullscreen -e sleep 40 >/dev/null 2>&1 &'" s:3 "$L" s:4 n:A:fa n:B:fb s:1 "$U" "$V" s:2 "$(shot fs-at-unlock)" "x:pkill -u mike -x xterm" s:2
 run spoof-signal "$L" s:4 n:A:sp s:1 "x:gdbus emit --session -o /org/gnome/ScreenSaver -s org.gnome.ScreenSaver.ActiveChanged false" s:3 "$(shot spoof-locked)" "$U" "$V" s:1.5 "$(shot spoof-after-unlock)" s:12

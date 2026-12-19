@@ -103,6 +103,11 @@ debian/ (Build-Depends autopoint and gettext, test-held in `override_dh_auto_tes
   - test-held PASS (13 cases);
   - `ru/LC_MESSAGES/notify-osd.mo` is in the deb;
   - deb sha256 80841e91c4d41b0a3b6769ad5c2d2b6c5ae42f89bdd21221ab11f41c3c8c9a20.
+- Run 5 (build-unity1-c), source 8bea43c (after Verifier pass 1; dc-patch-round3 APPROVE, dev/smoke-04):
+  - expiry at each hold, as DESIGN §8 says, and three more test-held cases (discard closes, replace and append refresh the age);
+  - tarball 20261218T000000Z;
+  - test-held PASS (16 cases);
+  - deb sha256 1730547da678b6f3f7decc93ee85297bfd158e85f27fd84a4b1760e41fc86ebf. This is the candidate; runs 1–4 are superseded.
 
 **Dev-chroot smoke test** (dev/, smoke-03; smoke-01 and smoke-02 are harness failures: missing GSettings schemas).
 Setup: the built src/notify-osd under Xvfb and dbus-run-session, with a test-only `org.gnome.ScreenSaver` stand-in
@@ -144,6 +149,13 @@ no separate brightness run.
 - the re-lock summary is caught on screen under Unity's lock;
 - bubbles queued behind a visible one at lock are held, and the visible one is not.
 
+**Run 5 on target** (logs/62 install: dpkg -V clean, the installed binary matches the deb; cold boot; logs/63 light-locker, logs/64 Unity's lock; shots/63, 64):
+- the ordinary lock → summary case: «3 уведомления…», «Chat (2), Mail», with all 3 ids closed at unlock;
+- queued-behind and queued-visible: the bubble on screen at the lock stays live and times out on its own, while the queued ones are held and become «2 … C, B»;
+- fullscreen at unlock: both ids get reason 1 and no summary is shown;
+- re-lock: «3 … C, B, A» after crit2.
+The 50-entry cap and the 4 h age limit remain unit-test only.
+
 **Summary text, on screen:**
 - ru (session locale ru_UA.UTF-8): «3 уведомления, пока экран был заблокирован», «Chat (2), Mail» (shots/50/ll-summary.png);
 - en (notify-osd restarted with LANG=C.UTF-8, logs/52): "3 notifications while the screen was locked", "Chat (2), Mail"
@@ -153,4 +165,4 @@ no separate brightness run.
 - A bubble already on screen at the lock times out behind it (design).
 - The body of a bubble moved from the live queue into the held list is filtered twice (dc-patch-round1 finding 6).
 - The dnd.h include guard typo is left as found.
-- Unchanged and covered only by the unit test: the 50-entry cap and the 4 h age limit.
+- Covered only by the unit test: the 50-entry cap and the 4 h age limit (expiry now also runs at each hold).

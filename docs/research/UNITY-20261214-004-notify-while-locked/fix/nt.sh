@@ -4,6 +4,7 @@
 # with times) with loginctl lock/unlock and screenshots (/var/tmp/.t004/SET-CASE-*.png) as steps.
 # SET: ll (light-locker locks), unity (light-locker stopped, Unity locks), en (notify-osd restarted with LANG=C.UTF-8,
 # light-locker locks; only the summary case).
+# CASES="a b" runs only those cases.
 set -u
 SET=${1:?ll|unity|en}
 cp=$(pgrep -u mike -x compiz | head -1)
@@ -22,7 +23,7 @@ if [ "$SET" = en ]; then
 fi
 nosd=$(pgrep -u mike -x notify-osd | head -1)
 echo "== nt $SET $(date -u +%FT%TZ) boot $(uptime -s); notify-osd $(dpkg-query -W -f='${Version}' notify-osd) pid ${nosd:-none} LANG=$(tr '\0' '\n' < /proc/${nosd:-1}/environ 2>/dev/null | grep -E '^LANG=' | head -1); session $S; light-locker $(pgrep -u mike -x light-locker || echo none); screensaver owner $(gdbus call --session -d org.freedesktop.DBus -o /org/freedesktop/DBus -m org.freedesktop.DBus.GetConnectionUnixProcessID org.gnome.ScreenSaver 2>/dev/null | grep -o '[0-9]\+' | tail -1)"
-run() { local name=$1; shift; echo "-- case $name"; $N "$@" | sed 's/^/   /'; echo "   LockedHint $(loginctl show-session $S -p LockedHint --value), VT $(cat /sys/class/tty/tty0/active)"; sleep 2; }
+run() { local name=$1; shift; [ -n "${CASES:-}" ] && [[ " $CASES " != *" $name "* ]] && return; echo "-- case $name"; $N "$@" | sed 's/^/   /'; echo "   LockedHint $(loginctl show-session $S -p LockedHint --value), VT $(cat /sys/class/tty/tty0/active)"; sleep 2; }
 
 run summary "$L" s:4 n:Mail:m1 n:Chat:c1 n:Chat:c2 s:1 "$(shot summary-locked)" "$U" "$V" s:1.5 "$(shot summary)" s:12
 [ "$SET" = en ] && { pkill -u mike -x notify-osd; exit 0; }
