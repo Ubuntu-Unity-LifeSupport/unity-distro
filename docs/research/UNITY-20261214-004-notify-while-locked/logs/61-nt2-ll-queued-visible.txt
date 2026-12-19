@@ -1,0 +1,21 @@
+LockedHint=no
+== nt2 ll 2026-12-19T16:51:14Z boot 2026-12-19 18:42:35; notify-osd 0.9.35+20.04.20191129-3+unity1 pid 2289; session 3; light-locker 2736; screensaver owner :1.75 pid 2736 (light-locker)
+-- case queued-visible 16:51:15.195
+     0.205 notify A/v1 -> id=35
+     2.458 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-queued-visible-before.png' status 0
+     2.543 notify B/v2 -> id=36
+     2.633 notify C/v3 -> id=37
+     3.059 ran 'loginctl lock-session 3' status 0
+     9.184 ran 'loginctl unlock-session 3' status 0
+     9.387 ran 'sh -c 'sudo chvt 7; xdotool mousemove_relative -- 1 1'' status 0
+     9.533 closed id=36 reason=1
+     9.533 closed id=37 reason=1
+    11.357 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-queued-visible.png' status 0
+    11.357 closed id=35 reason=1
+    18.200 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-queued-visible-2.png' status 0
+   LockedHint no, VT tty7
+-- ScreenSaver signals (sender, member, value):
+   time=1797699074.670984 sender=org.freedesktop.DBus member=NameAcquired    string ":1.134"
+   time=1797699074.671023 sender=org.freedesktop.DBus member=NameLost    string ":1.134"
+   time=1797699078.288765 sender=:1.75 member=ActiveChanged    boolean true
+   time=1797699084.415665 sender=:1.75 member=ActiveChanged    boolean false

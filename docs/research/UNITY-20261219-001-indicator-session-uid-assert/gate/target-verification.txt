@@ -1,0 +1,21 @@
+UNITY-20261219-001: live check of the published indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity3, target, 2026-12-19 19:17-19:26Z.
+
+Publication:
+- published 2026-12-19T19:16:18Z, snapshot unity-resolute-20261219-001, made on unity-resolute-20261214-004;
+- record /home/claude/coordinator/publish-records/UNITY-20261219-001.json (sha256 617b2a6a...), signer approval by policy.
+
+Install:
+- target-desktop with the published stack, NTP synchronized;
+- apt's candidate for indicator-session is +unity3 from the live archive; it was reinstalled from it, and the
+  downloaded deb has the sha256 of the gate deb (4f962fdf63872dbb303611de5eda8e13f710e3048bdb20e4b74d06a333e8bcab);
+  dpkg -V is clean.
+
+After a cold boot:
+- the service runs the installed binary (no deleted maps); no assertion in the journal of the boot or of the
+  poweroff before it;
+- the reproduction (evidence/ev-stopad-terminate.sh: accounts-daemon stopped under a runtime mask, the seat0
+  session ended with loginctl terminate-session): the same service process keeps running, no assertion, no
+  crash file; the mask was removed and accounts-daemon is active again;
+- after a new login the menu lists the user and the Lock item, and the switch-to-user state reports mike.
+
+Result: PASS.

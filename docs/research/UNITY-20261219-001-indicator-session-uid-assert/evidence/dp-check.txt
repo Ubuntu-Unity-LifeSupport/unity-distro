@@ -1,0 +1,131 @@
+=== double-prompt check on published +unity2 (2026-12-19T17:40:02Z)
+Обрабатываются триггеры для hicolor-icon-theme (0.18-2build1) …
+indicator-session	17.3.20+21.10.20210613.1-0ubuntu5+unity2
+created t1219u2
+0
+-- start 17:43:32Z indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+   4 mike 1346
+   active: 4
+   indicator 2402 deleted maps 0
+step 2: mike menu item Test Two (switch-to-user t1219u2)
+-- step2-greeter 17:43:48Z indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+   4 mike 1346
+   c1 lightdm 4263
+   active: c1
+-- step2-loggedin 17:44:37Z indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+   16 t1219u2 4432
+   4 mike 1346
+   active: 16
+step 3: Test Two menu item Mike (switch-to-user mike)
+-- step3-greeter 17:44:47Z indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+   16 t1219u2 4432
+   4 mike 1346
+   c2 lightdm 7306
+   active: c2
+-- step3-greeter 17:44:52Z indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+   16 t1219u2 4432
+   4 mike 1346
+   c2 lightdm 7306
+   active: c2
+   session 16 t1219u2 LockedHint=yes
+   session 4 mike LockedHint=yes
+-- step3-after-1-unlock 17:45:05Z indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+   16 t1219u2 4432
+   4 mike 1346
+   active: 4
+   session 16 t1219u2 LockedHint=yes
+   session 4 mike LockedHint=no
+step 4: mike Lock/Switch Account (switch-to-greeter)
+-- step4-greeter 17:45:23Z indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+   16 t1219u2 4432
+   4 mike 1346
+   c3 lightdm 7865
+   active: c3
+   session 16 t1219u2 LockedHint=yes
+   session 4 mike LockedHint=yes
+-- step4-after-unlock-t1219u2 17:45:44Z indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+   16 t1219u2 4432
+   4 mike 1346
+   active: 16
+   session 16 t1219u2 LockedHint=no
+   session 4 mike LockedHint=yes
+step 5: Test Two menu item Mike, mike locked by Lock/Switch Account
+-- step5-greeter 17:45:58Z indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+   16 t1219u2 4432
+   4 mike 1346
+   c4 lightdm 8430
+   active: c4
+   session 16 t1219u2 LockedHint=yes
+   session 4 mike LockedHint=yes
+-- step5-after-1-unlock 17:46:11Z indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+   16 t1219u2 4432
+   4 mike 1346
+   active: 4
+   session 16 t1219u2 LockedHint=yes
+   session 4 mike LockedHint=no
++unity2 result: steps 3 and 5 one unlock each
+=== same sequence on +unity3 (2026-12-19T17:46:19Z)
+-- start 17:49:39Z indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity3
+   4 mike 1372
+   active: 4
+   session 4 mike LockedHint=no
+step 2: mike menu item Test Two
+-- step2-greeter 17:49:48Z indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity3
+   4 mike 1372
+   c1 lightdm 4141
+   active: c1
+   session 4 mike LockedHint=yes
+-- step2-loggedin 17:50:30Z indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity3
+   15 t1219u2 4282
+   4 mike 1372
+   active: 15
+   session 15 t1219u2 LockedHint=no
+   session 4 mike LockedHint=yes
+step 3: Test Two menu item Mike
+-- step3-greeter 17:50:40Z indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity3
+   15 t1219u2 4282
+   4 mike 1372
+   c2 lightdm 6999
+   active: c2
+   session 15 t1219u2 LockedHint=yes
+   session 4 mike LockedHint=yes
+-- step3-after-1-unlock 17:50:58Z indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity3
+   15 t1219u2 4282
+   4 mike 1372
+   active: 4
+   session 15 t1219u2 LockedHint=yes
+   session 4 mike LockedHint=no
+step 4: mike Lock/Switch Account
+-- step4-greeter 17:51:08Z indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity3
+   15 t1219u2 4282
+   4 mike 1372
+   c3 lightdm 7520
+   active: c3
+   session 15 t1219u2 LockedHint=yes
+   session 4 mike LockedHint=yes
+-- step4-after-unlock-t1219u2 17:51:29Z indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity3
+   15 t1219u2 4282
+   4 mike 1372
+   active: 15
+   session 15 t1219u2 LockedHint=no
+   session 4 mike LockedHint=yes
+step 5: Test Two menu item Mike, mike locked by Lock/Switch Account
+-- step5-greeter 17:51:38Z indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity3
+   15 t1219u2 4282
+   4 mike 1372
+   c4 lightdm 8086
+   active: c4
+   session 15 t1219u2 LockedHint=yes
+   session 4 mike LockedHint=yes
+-- step5-after-1-unlock 17:51:55Z indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity3
+   15 t1219u2 4282
+   4 mike 1372
+   active: 4
+   session 15 t1219u2 LockedHint=yes
+   session 4 mike LockedHint=no
++unity3 result: steps 3 and 5 one unlock each (same as +unity2)
+Будут установлены следующие дополнительные пакеты:
+  libxdo3
+Следующие НОВЫЕ пакеты будут установлены:
+Commandline: apt-get install -y xdotool
+Install: libxdo3:amd64 (1:3.20160805.1-5.1build1, automatic), xdotool:amd64 (1:3.20160805.1-5.1build1)

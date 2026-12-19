@@ -1,0 +1,86 @@
+== nt2 ll 2026-12-19T16:44:29Z boot 2026-12-19 18:42:35; notify-osd 0.9.35+20.04.20191129-3+unity1 pid 2289; session 3; light-locker 2736; screensaver owner :1.75 pid 2736 (light-locker)
+-- case queued-behind 16:44:30.486
+     0.309 notify A/q1 -> id=1
+     0.389 notify B/q2 -> id=2
+     0.469 notify C/q3 -> id=3
+     0.891 ran 'loginctl lock-session 3' status 0
+    10.720 closed id=1 reason=1
+    13.011 ran 'loginctl unlock-session 3' status 0
+    13.350 ran 'sudo chvt 7' status 0
+    13.350 closed id=2 reason=1
+    13.350 closed id=3 reason=1
+    15.676 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-queued-behind.png' status 0
+   LockedHint yes, VT tty8
+-- case queued-visible 16:45:00.359
+     0.002 notify A/v1 -> id=5
+     2.030 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-queued-visible-before.png' status 0
+     2.084 notify B/v2 -> id=6
+     2.138 notify C/v3 -> id=7
+     2.554 ran 'loginctl lock-session 3' status 0
+    14.676 ran 'loginctl unlock-session 3' status 0
+    14.788 ran 'sudo chvt 7' status 0
+    15.633 closed id=5 reason=1
+    15.633 closed id=6 reason=1
+    15.633 closed id=7 reason=1
+    16.569 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-queued-visible.png' status 0
+   LockedHint no, VT tty7
+-- case fs-at-unlock 16:45:31.089
+     0.004 ran 'sh -c 'xterm -fullscreen -e sleep 40 >/dev/null 2>&1 &'' status 0
+     3.121 ran 'loginctl lock-session 3' status 0
+     7.233 notify A/fa -> id=9
+     7.288 notify B/fb -> id=10
+     8.411 ran 'loginctl unlock-session 3' status 0
+     8.483 ran 'sudo chvt 7' status 0
+     8.670 closed id=9 reason=1
+     8.670 closed id=10 reason=1
+    12.061 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-fs-at-unlock.png' status 0
+    12.137 ran 'pkill -u mike -x xterm' status 0
+   LockedHint no, VT tty7
+-- case spoof-signal 16:45:47.386
+     0.012 ran 'loginctl lock-session 3' status 0
+     4.124 notify A/sp -> id=11
+     5.244 ran 'gdbus emit --session -o /org/gnome/ScreenSaver -s org.gnome.ScreenSaver.ActiveChanged false' status 0
+     9.087 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-spoof-locked.png' status 0
+     9.157 ran 'loginctl unlock-session 3' status 0
+     9.251 ran 'sudo chvt 7' status 0
+    11.600 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-spoof-after-unlock.png' status 0
+    20.847 closed id=11 reason=1
+   LockedHint no, VT tty7
+-- case relock-shots 16:46:13.146
+     0.011 ran 'loginctl lock-session 3' status 0
+     4.365 notify Sys/crit2 -> id=12
+     4.420 notify A/a1 -> id=13
+     4.475 notify B/b1 -> id=14
+     5.598 ran 'loginctl unlock-session 3' status 0
+     5.699 ran 'sudo chvt 7' status 0
+     5.956 closed id=13 reason=1
+     5.956 closed id=14 reason=1
+     6.314 ran 'loginctl lock-session 3' status 0
+    10.434 notify C/c1 -> id=16
+    11.557 ran 'loginctl unlock-session 3' status 0
+    11.634 ran 'sudo chvt 7' status 0
+    11.846 closed id=16 reason=1
+    13.390 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-relock-01.png' status 0
+    15.088 closed id=12 reason=1
+    18.067 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-relock-05.png' status 0
+    23.108 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-relock-09.png' status 0
+    27.851 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-relock-13.png' status 0
+    32.720 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-relock-17.png' status 0
+    37.429 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-relock-21.png' status 0
+   LockedHint no, VT tty7
+-- ScreenSaver signals (sender, member, value):
+   time=1797698670.015545 sender=org.freedesktop.DBus member=NameAcquired    string ":1.88"
+   time=1797698670.015703 sender=org.freedesktop.DBus member=NameLost    string ":1.88"
+   time=1797698671.483484 sender=:1.75 member=ActiveChanged    boolean true
+   time=1797698683.553695 sender=:1.75 member=ActiveChanged    boolean false
+   time=1797698686.217081 sender=:1.75 member=ActiveChanged    boolean true
+   time=1797698715.064083 sender=:1.75 member=ActiveChanged    boolean false
+   time=1797698734.240600 sender=:1.75 member=ActiveChanged    boolean true
+   time=1797698739.535512 sender=:1.75 member=ActiveChanged    boolean false
+   time=1797698747.425059 sender=:1.75 member=ActiveChanged    boolean true
+   time=1797698752.642996 sender=:1.97 member=ActiveChanged    boolean false
+   time=1797698756.580803 sender=:1.75 member=ActiveChanged    boolean false
+   time=1797698773.195449 sender=:1.75 member=ActiveChanged    boolean true
+   time=1797698778.781131 sender=:1.75 member=ActiveChanged    boolean false
+   time=1797698779.488856 sender=:1.75 member=ActiveChanged    boolean true
+   time=1797698784.729532 sender=:1.75 member=ActiveChanged    boolean false

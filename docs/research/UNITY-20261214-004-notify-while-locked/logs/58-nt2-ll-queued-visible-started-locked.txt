@@ -1,0 +1,19 @@
+== nt2 ll 2026-12-19T16:48:35Z boot 2026-12-19 18:42:35; notify-osd 0.9.35+20.04.20191129-3+unity1 pid 2289; session 3; light-locker 2736; screensaver owner :1.75 pid 2736 (light-locker)
+   WARNING: session already locked at start of queued-visible
+-- case queued-visible 16:48:36.054
+     0.003 notify A/v1 -> id=22
+     2.211 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-queued-visible-before.png' status 0
+     2.267 notify B/v2 -> id=23
+     2.320 notify C/v3 -> id=24
+     2.752 ran 'loginctl lock-session 3' status 0
+    14.871 ran 'loginctl unlock-session 3' status 0
+    16.060 ran 'sh -c 'sudo chvt 7; xdotool mousemove_relative -- 1 1'' status 0
+    16.175 closed id=22 reason=1
+    16.175 closed id=23 reason=1
+    16.175 closed id=24 reason=1
+    17.868 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-queued-visible.png' status 0
+   LockedHint no, VT tty7
+-- ScreenSaver signals (sender, member, value):
+   time=1797698915.533233 sender=org.freedesktop.DBus member=NameAcquired    string ":1.115"
+   time=1797698915.533279 sender=org.freedesktop.DBus member=NameLost    string ":1.115"
+   time=1797698930.947090 sender=:1.75 member=ActiveChanged    boolean false

@@ -1,0 +1,14 @@
+indicator pid 35652 version 17.3.20+21.10.20210613.1-0ubuntu5+unity2 deleted maps: 0; seat0 session 130
+Created symlink '/run/systemd/system/accounts-daemon.service' → '/dev/null'.
+before terminate: indicator pid 35652, accounts-daemon inactive
+10 s after terminate: indicator pid now '37670' (was 35652)
+Removed '/run/systemd/system/accounts-daemon.service'.
+гру 19 18:33:48.760235 mike-virtualbox systemd-logind[889]: Removed session 135.
+гру 19 18:33:51.515552 mike-virtualbox systemd-logind[889]: Removed session 130.
+гру 19 18:33:51.554174 mike-virtualbox indicator-session-service[35652]: **
+гру 19 18:33:51.554174 mike-virtualbox indicator-session-service[35652]: ERROR:./src/backend-dbus/users.c:583:my_get_user: assertion failed: (uid == accounts_user_get_uid (au))
+гру 19 18:33:51.554174 mike-virtualbox indicator-session-service[35652]: Bail out! ERROR:./src/backend-dbus/users.c:583:my_get_user: assertion failed: (uid == accounts_user_get_uid (au))
+гру 19 18:33:52.257229 mike-virtualbox systemd-logind[889]: Removed session 136.
+гру 19 18:33:52.984567 mike-virtualbox systemd[34652]: indicator-session.service: Main process exited, code=dumped, status=6/ABRT
+гру 19 18:33:52.986585 mike-virtualbox systemd[34652]: indicator-session.service: Failed with result 'core-dump'.
+crash files: 0 indicator-session

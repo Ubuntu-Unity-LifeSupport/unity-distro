@@ -1,0 +1,2853 @@
+18:04:32.518 signal time=1797617072.507453 sender=org.freedesktop.DBus -> destination=:1.126 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+18:04:32.531    string ":1.126"
+18:04:32.544 signal time=1797617072.508355 sender=org.freedesktop.DBus -> destination=:1.126 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+18:04:32.562    string ":1.126"
+18:04:33.526 method return time=1797617073.518395 sender=org.freedesktop.DBus -> destination=:1.127 serial=1 reply_serial=1
+18:04:33.540    string ":1.127"
+18:04:33.551 method return time=1797617073.521899 sender=org.freedesktop.DBus -> destination=:1.127 serial=3 reply_serial=2
+18:04:33.566    string "<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+18:04:33.579 "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+18:04:33.590 <node>
+18:04:33.607   <interface name="org.freedesktop.DBus">
+18:04:33.625     <method name="Hello">
+18:04:33.643       <arg direction="out" type="s"/>
+18:04:33.777     </method>
+18:04:33.793     <method name="RequestName">
+18:04:33.801       <arg direction="in" type="s"/>
+18:04:33.822       <arg direction="in" type="u"/>
+18:04:33.832       <arg direction="out" type="u"/>
+18:04:33.848     </method>
+18:04:33.858     <method name="ReleaseName">
+18:04:33.870       <arg direction="in" type="s"/>
+18:04:33.883       <arg direction="out" type="u"/>
+18:04:33.892     </method>
+18:04:33.904     <method name="StartServiceByName">
+18:04:33.915       <arg direction="in" type="s"/>
+18:04:33.926       <arg direction="in" type="u"/>
+18:04:33.938       <arg direction="out" type="u"/>
+18:04:33.952     </method>
+18:04:33.964     <method name="UpdateActivationEnvironment">
+18:04:33.977       <arg direction="in" type="a{ss}"/>
+18:04:33.989     </method>
+18:04:33.999     <method name="NameHasOwner">
+18:04:34.014       <arg direction="in" type="s"/>
+18:04:34.027       <arg direction="out" type="b"/>
+18:04:34.040     </method>
+18:04:34.051     <method name="ListNames">
+18:04:34.064       <arg direction="out" type="as"/>
+18:04:34.076     </method>
+18:04:34.089     <method name="ListActivatableNames">
+18:04:34.100       <arg direction="out" type="as"/>
+18:04:34.112     </method>
+18:04:34.125     <method name="AddMatch">
+18:04:34.138       <arg direction="in" type="s"/>
+18:04:34.155     </method>
+18:04:34.181     <method name="RemoveMatch">
+18:04:34.205       <arg direction="in" type="s"/>
+18:04:34.245     </method>
+18:04:34.267     <method name="GetNameOwner">
+18:04:34.282       <arg direction="in" type="s"/>
+18:04:34.305       <arg direction="out" type="s"/>
+18:04:34.322     </method>
+18:04:34.341     <method name="ListQueuedOwners">
+18:04:34.360       <arg direction="in" type="s"/>
+18:04:34.372       <arg direction="out" type="as"/>
+18:04:34.395     </method>
+18:04:34.409     <method name="GetConnectionUnixUser">
+18:04:34.423       <arg direction="in" type="s"/>
+18:04:34.438       <arg direction="out" type="u"/>
+18:04:34.449     </method>
+18:04:34.462     <method name="GetConnectionUnixProcessID">
+18:04:34.471       <arg direction="in" type="s"/>
+18:04:34.484       <arg direction="out" type="u"/>
+18:04:34.498     </method>
+18:04:34.511     <method name="GetAdtAuditSessionData">
+18:04:34.523       <arg direction="in" type="s"/>
+18:04:34.540       <arg direction="out" type="ay"/>
+18:04:34.549     </method>
+18:04:34.562     <method name="GetConnectionSELinuxSecurityContext">
+18:04:34.572       <arg direction="in" type="s"/>
+18:04:34.582       <arg direction="out" type="ay"/>
+18:04:34.596     </method>
+18:04:34.610     <method name="GetConnectionAppArmorSecurityContext">
+18:04:34.629       <arg direction="in" type="s"/>
+18:04:34.640       <arg direction="out" type="s"/>
+18:04:34.651     </method>
+18:04:34.664     <method name="ReloadConfig">
+18:04:34.675     </method>
+18:04:34.693     <method name="GetId">
+18:04:34.703       <arg direction="out" type="s"/>
+18:04:34.714     </method>
+18:04:34.736     <method name="GetConnectionCredentials">
+18:04:34.756       <arg direction="in" type="s"/>
+18:04:34.771       <arg direction="out" type="a{sv}"/>
+18:04:34.784     </method>
+18:04:34.793     <property name="Features" type="as" access="read">
+18:04:34.803       <annotation name="org.freedesktop.DBus.Property.EmitsChangedSignal" value="const"/>
+18:04:34.818     </property>
+18:04:34.833     <property name="Interfaces" type="as" access="read">
+18:04:34.850       <annotation name="org.freedesktop.DBus.Property.EmitsChangedSignal" value="const"/>
+18:04:34.874     </property>
+18:04:34.890     <signal name="NameOwnerChanged">
+18:04:34.901       <arg type="s"/>
+18:04:34.911       <arg type="s"/>
+18:04:34.920       <arg type="s"/>
+18:04:34.928     </signal>
+18:04:34.936     <signal name="NameLost">
+18:04:34.944       <arg type="s"/>
+18:04:34.951     </signal>
+18:04:34.959     <signal name="NameAcquired">
+18:04:34.968       <arg type="s"/>
+18:04:34.975     </signal>
+18:04:34.983     <signal name="ActivatableServicesChanged">
+18:04:34.992     </signal>
+18:04:35.000   </interface>
+18:04:35.008   <interface name="org.freedesktop.DBus.Properties">
+18:04:35.018     <method name="Get">
+18:04:35.027       <arg direction="in" type="s"/>
+18:04:35.035       <arg direction="in" type="s"/>
+18:04:35.044       <arg direction="out" type="v"/>
+18:04:35.053     </method>
+18:04:35.060     <method name="GetAll">
+18:04:35.069       <arg direction="in" type="s"/>
+18:04:35.078       <arg direction="out" type="a{sv}"/>
+18:04:35.086     </method>
+18:04:35.096     <method name="Set">
+18:04:35.105       <arg direction="in" type="s"/>
+18:04:35.112       <arg direction="in" type="s"/>
+18:04:35.120       <arg direction="in" type="v"/>
+18:04:35.128     </method>
+18:04:35.137     <signal name="PropertiesChanged">
+18:04:35.146       <arg type="s" name="interface_name"/>
+18:04:35.153       <arg type="a{sv}" name="changed_properties"/>
+18:04:35.162       <arg type="as" name="invalidated_properties"/>
+18:04:35.169     </signal>
+18:04:35.177   </interface>
+18:04:35.186   <interface name="org.freedesktop.DBus.Introspectable">
+18:04:35.193     <method name="Introspect">
+18:04:35.201       <arg direction="out" type="s"/>
+18:04:35.211     </method>
+18:04:35.218   </interface>
+18:04:35.225   <interface name="org.freedesktop.DBus.Monitoring">
+18:04:35.232     <method name="BecomeMonitor">
+18:04:35.242       <arg direction="in" type="as"/>
+18:04:35.249       <arg direction="in" type="u"/>
+18:04:35.257     </method>
+18:04:35.264   </interface>
+18:04:35.272   <interface name="org.freedesktop.DBus.Debug.Stats">
+18:04:35.280     <method name="GetStats">
+18:04:35.288       <arg direction="out" type="a{sv}"/>
+18:04:35.296     </method>
+18:04:35.303     <method name="GetConnectionStats">
+18:04:35.310       <arg direction="in" type="s"/>
+18:04:35.319       <arg direction="out" type="a{sv}"/>
+18:04:35.330     </method>
+18:04:35.337     <method name="GetAllMatchRules">
+18:04:35.346       <arg direction="out" type="a{sas}"/>
+18:04:35.355     </method>
+18:04:35.363   </interface>
+18:04:35.371   <interface name="org.freedesktop.DBus.Peer">
+18:04:35.379     <method name="GetMachineId">
+18:04:35.388       <arg direction="out" type="s"/>
+18:04:35.395     </method>
+18:04:35.403     <method name="Ping">
+18:04:35.411     </method>
+18:04:35.419   </interface>
+18:04:35.426 </node>
+18:04:35.434 "
+18:04:35.442 method return time=1797617073.522134 sender=org.freedesktop.DBus -> destination=:1.127 serial=4 reply_serial=3
+18:04:35.449    uint32 2656
+18:04:35.456 method return time=1797617073.606639 sender=org.freedesktop.DBus -> destination=:1.80 serial=646 reply_serial=1409
+18:04:35.464 method return time=1797617073.618036 sender=org.freedesktop.DBus -> destination=:1.80 serial=647 reply_serial=1411
+18:04:35.471 method return time=1797617073.618045 sender=:1.79 -> destination=:1.80 serial=469 reply_serial=1410
+18:04:35.477 method return time=1797617073.655274 sender=org.freedesktop.DBus -> destination=:1.80 serial=648 reply_serial=1413
+18:04:35.485 method return time=1797617073.655281 sender=org.freedesktop.DBus -> destination=:1.80 serial=649 reply_serial=1414
+18:04:35.492 method return time=1797617073.655283 sender=org.freedesktop.DBus -> destination=:1.80 serial=650 reply_serial=1415
+18:04:35.498 method return time=1797617073.655284 sender=org.freedesktop.DBus -> destination=:1.80 serial=651 reply_serial=1416
+18:04:35.505 method return time=1797617073.655285 sender=org.freedesktop.DBus -> destination=:1.80 serial=652 reply_serial=1417
+18:04:35.512 method return time=1797617073.655286 sender=org.freedesktop.DBus -> destination=:1.80 serial=653 reply_serial=1418
+18:04:35.520 method return time=1797617073.655288 sender=org.freedesktop.DBus -> destination=:1.80 serial=654 reply_serial=1419
+18:04:35.528 method return time=1797617073.655289 sender=org.freedesktop.DBus -> destination=:1.80 serial=655 reply_serial=1420
+18:04:35.535 method return time=1797617073.655290 sender=org.freedesktop.DBus -> destination=:1.80 serial=656 reply_serial=1421
+18:04:35.543 method return time=1797617073.655292 sender=org.freedesktop.DBus -> destination=:1.80 serial=657 reply_serial=1422
+18:04:35.549 method return time=1797617073.655293 sender=org.freedesktop.DBus -> destination=:1.80 serial=658 reply_serial=1423
+18:04:35.557 method return time=1797617073.655294 sender=org.freedesktop.DBus -> destination=:1.80 serial=659 reply_serial=1424
+18:04:35.564 method return time=1797617073.655295 sender=org.freedesktop.DBus -> destination=:1.80 serial=660 reply_serial=1425
+18:04:35.571 method return time=1797617073.655297 sender=org.freedesktop.DBus -> destination=:1.80 serial=661 reply_serial=1426
+18:04:35.579 method return time=1797617073.655298 sender=org.freedesktop.DBus -> destination=:1.80 serial=662 reply_serial=1427
+18:04:35.586 method return time=1797617073.655299 sender=org.freedesktop.DBus -> destination=:1.80 serial=663 reply_serial=1428
+18:04:35.594 method return time=1797617073.655301 sender=org.freedesktop.DBus -> destination=:1.80 serial=664 reply_serial=1429
+18:04:35.601 method return time=1797617073.655302 sender=org.freedesktop.DBus -> destination=:1.80 serial=665 reply_serial=1430
+18:04:35.609 method return time=1797617073.655303 sender=org.freedesktop.DBus -> destination=:1.80 serial=666 reply_serial=1431
+18:04:35.618 method return time=1797617073.655304 sender=org.freedesktop.DBus -> destination=:1.80 serial=667 reply_serial=1432
+18:04:35.627 method return time=1797617073.655306 sender=org.freedesktop.DBus -> destination=:1.80 serial=668 reply_serial=1433
+18:04:35.635 method return time=1797617073.655307 sender=org.freedesktop.DBus -> destination=:1.80 serial=669 reply_serial=1434
+18:04:35.643 method return time=1797617073.655308 sender=org.freedesktop.DBus -> destination=:1.80 serial=670 reply_serial=1435
+18:04:35.653 method return time=1797617073.655310 sender=org.freedesktop.DBus -> destination=:1.80 serial=671 reply_serial=1436
+18:04:35.661 method return time=1797617073.655312 sender=org.freedesktop.DBus -> destination=:1.80 serial=672 reply_serial=1437
+18:04:35.670 method return time=1797617073.655313 sender=org.freedesktop.DBus -> destination=:1.80 serial=673 reply_serial=1438
+18:04:35.678 method return time=1797617073.655315 sender=org.freedesktop.DBus -> destination=:1.80 serial=674 reply_serial=1439
+18:04:35.686 method return time=1797617073.655316 sender=org.freedesktop.DBus -> destination=:1.80 serial=675 reply_serial=1440
+18:04:35.694 method return time=1797617073.655317 sender=org.freedesktop.DBus -> destination=:1.80 serial=676 reply_serial=1441
+18:04:35.702 method return time=1797617073.655319 sender=org.freedesktop.DBus -> destination=:1.80 serial=677 reply_serial=1442
+18:04:35.710 method return time=1797617073.655320 sender=org.freedesktop.DBus -> destination=:1.80 serial=678 reply_serial=1443
+18:04:35.718 method return time=1797617073.655321 sender=org.freedesktop.DBus -> destination=:1.80 serial=679 reply_serial=1444
+18:04:35.725 method return time=1797617073.655323 sender=org.freedesktop.DBus -> destination=:1.80 serial=680 reply_serial=1445
+18:04:35.735 method return time=1797617073.655324 sender=org.freedesktop.DBus -> destination=:1.80 serial=681 reply_serial=1446
+18:04:35.743 method return time=1797617073.656171 sender=org.freedesktop.DBus -> destination=:1.80 serial=682 reply_serial=1447
+18:04:35.752 method return time=1797617073.656177 sender=org.freedesktop.DBus -> destination=:1.80 serial=683 reply_serial=1448
+18:04:35.760 method return time=1797617073.657033 sender=org.freedesktop.DBus -> destination=:1.80 serial=684 reply_serial=1449
+18:04:35.768 method return time=1797617073.657037 sender=org.freedesktop.DBus -> destination=:1.80 serial=685 reply_serial=1450
+18:04:35.776 method return time=1797617073.657038 sender=org.freedesktop.DBus -> destination=:1.80 serial=686 reply_serial=1451
+18:04:35.784 method return time=1797617073.657040 sender=org.freedesktop.DBus -> destination=:1.80 serial=687 reply_serial=1452
+18:04:35.794 method return time=1797617073.657588 sender=org.freedesktop.DBus -> destination=:1.80 serial=688 reply_serial=1453
+18:04:35.801 method return time=1797617073.657592 sender=org.freedesktop.DBus -> destination=:1.80 serial=689 reply_serial=1454
+18:04:35.809 method return time=1797617073.658477 sender=org.freedesktop.DBus -> destination=:1.80 serial=690 reply_serial=1455
+18:04:35.817 method return time=1797617073.658481 sender=org.freedesktop.DBus -> destination=:1.80 serial=691 reply_serial=1456
+18:04:35.824 method return time=1797617073.658482 sender=org.freedesktop.DBus -> destination=:1.80 serial=692 reply_serial=1457
+18:04:35.832 method return time=1797617073.658483 sender=org.freedesktop.DBus -> destination=:1.80 serial=693 reply_serial=1458
+18:04:35.840 method return time=1797617073.658484 sender=org.freedesktop.DBus -> destination=:1.80 serial=694 reply_serial=1459
+18:04:35.847 method return time=1797617073.661104 sender=org.freedesktop.DBus -> destination=:1.80 serial=695 reply_serial=1460
+18:04:35.854 method return time=1797617073.661108 sender=org.freedesktop.DBus -> destination=:1.80 serial=696 reply_serial=1461
+18:04:35.861 method return time=1797617073.662303 sender=org.freedesktop.DBus -> destination=:1.80 serial=697 reply_serial=1462
+18:04:35.873 method return time=1797617073.662308 sender=org.freedesktop.DBus -> destination=:1.80 serial=698 reply_serial=1463
+18:04:35.881 method return time=1797617073.662309 sender=org.freedesktop.DBus -> destination=:1.80 serial=699 reply_serial=1464
+18:04:35.889 method return time=1797617073.663862 sender=org.freedesktop.DBus -> destination=:1.80 serial=700 reply_serial=1465
+18:04:35.896 method return time=1797617073.663867 sender=org.freedesktop.DBus -> destination=:1.80 serial=701 reply_serial=1466
+18:04:35.903 method return time=1797617073.663868 sender=org.freedesktop.DBus -> destination=:1.80 serial=702 reply_serial=1467
+18:04:35.911 method return time=1797617073.663869 sender=org.freedesktop.DBus -> destination=:1.80 serial=703 reply_serial=1468
+18:04:35.918 method return time=1797617073.663871 sender=org.freedesktop.DBus -> destination=:1.80 serial=704 reply_serial=1469
+18:04:35.926 method return time=1797617073.663872 sender=org.freedesktop.DBus -> destination=:1.80 serial=705 reply_serial=1470
+18:04:35.935 method return time=1797617073.664067 sender=org.freedesktop.DBus -> destination=:1.80 serial=706 reply_serial=1471
+18:04:35.942 method return time=1797617073.664071 sender=org.freedesktop.DBus -> destination=:1.80 serial=707 reply_serial=1472
+18:04:35.949 method return time=1797617073.664080 sender=org.freedesktop.DBus -> destination=:1.80 serial=708 reply_serial=1473
+18:04:35.957 method return time=1797617073.664415 sender=org.freedesktop.DBus -> destination=:1.80 serial=709 reply_serial=1474
+18:04:35.964 method return time=1797617073.664566 sender=org.freedesktop.DBus -> destination=:1.80 serial=710 reply_serial=1475
+18:04:35.971 method return time=1797617073.664569 sender=org.freedesktop.DBus -> destination=:1.80 serial=711 reply_serial=1476
+18:04:35.979 method return time=1797617073.664814 sender=org.freedesktop.DBus -> destination=:1.80 serial=712 reply_serial=1477
+18:04:35.987 method return time=1797617073.664818 sender=org.freedesktop.DBus -> destination=:1.80 serial=713 reply_serial=1478
+18:04:35.994 method return time=1797617073.664819 sender=org.freedesktop.DBus -> destination=:1.80 serial=714 reply_serial=1479
+18:04:36.001 method return time=1797617073.665311 sender=org.freedesktop.DBus -> destination=:1.80 serial=715 reply_serial=1480
+18:04:36.010 method return time=1797617073.665315 sender=org.freedesktop.DBus -> destination=:1.80 serial=716 reply_serial=1481
+18:04:36.017 method return time=1797617073.665540 sender=org.freedesktop.DBus -> destination=:1.80 serial=717 reply_serial=1482
+18:04:36.024 method return time=1797617073.665544 sender=org.freedesktop.DBus -> destination=:1.80 serial=718 reply_serial=1483
+18:04:36.031 method return time=1797617073.665671 sender=org.freedesktop.DBus -> destination=:1.80 serial=719 reply_serial=1484
+18:04:36.039 method return time=1797617073.666003 sender=org.freedesktop.DBus -> destination=:1.80 serial=720 reply_serial=1485
+18:04:36.046 method return time=1797617073.669646 sender=org.freedesktop.DBus -> destination=:1.80 serial=721 reply_serial=1486
+18:04:36.053 method return time=1797617073.669653 sender=org.freedesktop.DBus -> destination=:1.80 serial=722 reply_serial=1487
+18:04:36.061 method return time=1797617073.669655 sender=org.freedesktop.DBus -> destination=:1.80 serial=723 reply_serial=1488
+18:04:36.068 method return time=1797617073.669656 sender=org.freedesktop.DBus -> destination=:1.80 serial=724 reply_serial=1489
+18:04:36.076 method return time=1797617073.669658 sender=org.freedesktop.DBus -> destination=:1.80 serial=725 reply_serial=1490
+18:04:36.084 method return time=1797617073.669659 sender=org.freedesktop.DBus -> destination=:1.80 serial=726 reply_serial=1491
+18:04:36.091 method return time=1797617073.669660 sender=org.freedesktop.DBus -> destination=:1.80 serial=727 reply_serial=1492
+18:04:36.098 method return time=1797617073.669662 sender=org.freedesktop.DBus -> destination=:1.80 serial=728 reply_serial=1493
+18:04:36.105 method return time=1797617073.669663 sender=org.freedesktop.DBus -> destination=:1.80 serial=729 reply_serial=1494
+18:04:36.113 method return time=1797617073.669664 sender=org.freedesktop.DBus -> destination=:1.80 serial=730 reply_serial=1495
+18:04:36.120 method return time=1797617073.669665 sender=org.freedesktop.DBus -> destination=:1.80 serial=731 reply_serial=1496
+18:04:36.127 method return time=1797617073.669667 sender=org.freedesktop.DBus -> destination=:1.80 serial=732 reply_serial=1497
+18:04:36.134 method return time=1797617073.669668 sender=org.freedesktop.DBus -> destination=:1.80 serial=733 reply_serial=1498
+18:04:36.142 method return time=1797617073.669669 sender=org.freedesktop.DBus -> destination=:1.80 serial=734 reply_serial=1499
+18:04:36.150 method return time=1797617073.669676 sender=org.freedesktop.DBus -> destination=:1.80 serial=735 reply_serial=1500
+18:04:36.158 method return time=1797617073.674432 sender=:1.71 -> destination=:1.38 serial=1120 reply_serial=510
+18:04:36.164    string ""
+18:04:36.171 method return time=1797617073.684086 sender=:1.71 -> destination=:1.38 serial=1121 reply_serial=512
+18:04:36.178    string ""
+18:04:36.185 method return time=1797617073.698520 sender=org.freedesktop.DBus -> destination=:1.79 serial=236 reply_serial=470
+18:04:36.194 method return time=1797617073.698527 sender=org.freedesktop.DBus -> destination=:1.79 serial=237 reply_serial=471
+18:04:36.202 method return time=1797617073.698529 sender=org.freedesktop.DBus -> destination=:1.79 serial=238 reply_serial=472
+18:04:36.209    uint32 2
+18:04:36.217 method return time=1797617073.700500 sender=:1.38 -> destination=:1.45 serial=520 reply_serial=86
+18:04:36.224    uint32 56623115
+18:04:36.232 method return time=1797617073.700509 sender=org.freedesktop.DBus -> destination=:1.79 serial=239 reply_serial=473
+18:04:36.241    string ":1.38"
+18:04:36.248 method return time=1797617073.706453 sender=:1.38 -> destination=:1.45 serial=521 reply_serial=87
+18:04:36.256    array [
+18:04:36.263       string "/org/ayatana/bamf/application/885622223"
+18:04:36.276    ]
+18:04:36.284 method return time=1797617073.706464 sender=:1.38 -> destination=:1.79 serial=522 reply_serial=474
+18:04:36.294    array [
+18:04:36.303       dict entry(
+18:04:36.314          string "Name"
+18:04:36.322          variant             string "nux input window"
+18:04:36.330       )
+18:04:36.339       dict entry(
+18:04:36.350          string "Icon"
+18:04:36.358          variant             string ""
+18:04:36.367       )
+18:04:36.374       dict entry(
+18:04:36.382          string "UserVisible"
+18:04:36.390          variant             boolean false
+18:04:36.397       )
+18:04:36.405       dict entry(
+18:04:36.412          string "Running"
+18:04:36.420          variant             boolean false
+18:04:36.428       )
+18:04:36.436       dict entry(
+18:04:36.444          string "Starting"
+18:04:36.453          variant             boolean false
+18:04:36.461       )
+18:04:36.471       dict entry(
+18:04:36.478          string "Urgent"
+18:04:36.486          variant             boolean false
+18:04:36.494       )
+18:04:36.502       dict entry(
+18:04:36.510          string "Active"
+18:04:36.519          variant             boolean false
+18:04:36.531       )
+18:04:36.540    ]
+18:04:36.548 method return time=1797617073.707425 sender=org.freedesktop.DBus -> destination=:1.79 serial=240 reply_serial=475
+18:04:36.556 method return time=1797617073.707429 sender=:1.38 -> destination=:1.45 serial=523 reply_serial=88
+18:04:36.564    string "/usr/share/applications/compiz.desktop"
+18:04:36.572 method return time=1797617073.707784 sender=org.freedesktop.DBus -> destination=:1.79 serial=241 reply_serial=476
+18:04:36.580 method return time=1797617073.707788 sender=org.freedesktop.DBus -> destination=:1.79 serial=242 reply_serial=477
+18:04:36.588    uint32 2
+18:04:36.597 method return time=1797617073.708827 sender=org.freedesktop.DBus -> destination=:1.79 serial=243 reply_serial=478
+18:04:36.610    string ":1.38"
+18:04:36.618 method return time=1797617073.710332 sender=:1.38 -> destination=:1.79 serial=524 reply_serial=479
+18:04:36.627    array [
+18:04:36.635    ]
+18:04:36.643 method return time=1797617073.711600 sender=:1.38 -> destination=:1.79 serial=525 reply_serial=480
+18:04:36.650    uint32 56623115
+18:04:36.658 method return time=1797617073.714512 sender=:1.38 -> destination=:1.79 serial=526 reply_serial=481
+18:04:36.665    uint32 2
+18:04:36.674 method return time=1797617073.715859 sender=:1.38 -> destination=:1.79 serial=527 reply_serial=482
+18:04:36.682    int32 0
+18:04:36.690 method return time=1797617073.725152 sender=:1.38 -> destination=:1.79 serial=528 reply_serial=483
+18:04:36.698    int32 0
+18:04:36.706 method return time=1797617073.729151 sender=:1.38 -> destination=:1.79 serial=529 reply_serial=484
+18:04:36.713    string ""
+18:04:36.721 method return time=1797617073.730852 sender=:1.38 -> destination=:1.79 serial=530 reply_serial=485
+18:04:36.731    string ""
+18:04:36.739 method return time=1797617074.149676 sender=:1.71 -> destination=:1.38 serial=1122 reply_serial=531
+18:04:36.749    string ""
+18:04:36.757 method return time=1797617074.166192 sender=org.freedesktop.DBus -> destination=:1.80 serial=736 reply_serial=1503
+18:04:36.766 method return time=1797617074.166199 sender=org.freedesktop.DBus -> destination=:1.80 serial=738 reply_serial=1505
+18:04:36.774 method return time=1797617074.166200 sender=:1.71 -> destination=:1.38 serial=1123 reply_serial=533
+18:04:36.786    string ""
+18:04:36.795 method return time=1797617074.166935 sender=org.freedesktop.DBus -> destination=:1.80 serial=740 reply_serial=1507
+18:04:36.803 method return time=1797617074.167425 sender=org.freedesktop.DBus -> destination=:1.80 serial=742 reply_serial=1509
+18:04:36.811 method return time=1797617074.169794 sender=org.freedesktop.DBus -> destination=:1.80 serial=743 reply_serial=1510
+18:04:36.819    uint32 2
+18:04:36.826 method return time=1797617074.172571 sender=org.freedesktop.DBus -> destination=:1.80 serial=744 reply_serial=1511
+18:04:36.833 method return time=1797617074.172579 sender=org.freedesktop.DBus -> destination=:1.80 serial=745 reply_serial=1512
+18:04:36.840 method return time=1797617074.172580 sender=org.freedesktop.DBus -> destination=:1.80 serial=746 reply_serial=1513
+18:04:36.848    uint32 2
+18:04:36.855 method return time=1797617074.172851 sender=org.freedesktop.DBus -> destination=:1.80 serial=747 reply_serial=1514
+18:04:36.863    string ":1.38"
+18:04:36.872 method return time=1797617074.177252 sender=:1.38 -> destination=:1.80 serial=540 reply_serial=1515
+18:04:36.879    array [
+18:04:36.886       dict entry(
+18:04:36.893          string "Name"
+18:04:36.901          variant             string "nux input window"
+18:04:36.908       )
+18:04:36.916       dict entry(
+18:04:36.923          string "Icon"
+18:04:36.931          variant             string ""
+18:04:36.938       )
+18:04:36.946       dict entry(
+18:04:36.953          string "UserVisible"
+18:04:36.960          variant             boolean false
+18:04:36.968       )
+18:04:36.976       dict entry(
+18:04:36.983          string "Running"
+18:04:36.991          variant             boolean false
+18:04:36.998       )
+18:04:37.005       dict entry(
+18:04:37.012          string "Starting"
+18:04:37.019          variant             boolean false
+18:04:37.027       )
+18:04:37.034       dict entry(
+18:04:37.041          string "Urgent"
+18:04:37.048          variant             boolean false
+18:04:37.055       )
+18:04:37.064       dict entry(
+18:04:37.078          string "Active"
+18:04:37.088          variant             boolean false
+18:04:37.099       )
+18:04:37.107    ]
+18:04:37.115 method return time=1797617074.177530 sender=org.freedesktop.DBus -> destination=:1.79 serial=244 reply_serial=486
+18:04:37.123 method return time=1797617074.177533 sender=org.freedesktop.DBus -> destination=:1.79 serial=245 reply_serial=487
+18:04:37.131 method return time=1797617074.177534 sender=org.freedesktop.DBus -> destination=:1.79 serial=246 reply_serial=488
+18:04:37.140    uint32 2
+18:04:37.148 method return time=1797617074.179139 sender=org.freedesktop.DBus -> destination=:1.80 serial=748 reply_serial=1516
+18:04:37.156 method return time=1797617074.180163 sender=org.freedesktop.DBus -> destination=:1.80 serial=749 reply_serial=1517
+18:04:37.165 method return time=1797617074.180167 sender=org.freedesktop.DBus -> destination=:1.80 serial=750 reply_serial=1518
+18:04:37.173    uint32 2
+18:04:37.181 method return time=1797617074.180583 sender=org.freedesktop.DBus -> destination=:1.79 serial=247 reply_serial=489
+18:04:37.187    string ":1.38"
+18:04:37.195 method return time=1797617074.181127 sender=org.freedesktop.DBus -> destination=:1.80 serial=751 reply_serial=1519
+18:04:37.204    string ":1.38"
+18:04:37.212 method return time=1797617074.185522 sender=:1.38 -> destination=:1.45 serial=550 reply_serial=90
+18:04:37.219    uint32 56623116
+18:04:37.227 method return time=1797617074.185528 sender=:1.38 -> destination=:1.79 serial=551 reply_serial=490
+18:04:37.236    array [
+18:04:37.244       dict entry(
+18:04:37.255          string "Name"
+18:04:37.262          variant             string "nux input window"
+18:04:37.270       )
+18:04:37.277       dict entry(
+18:04:37.285          string "Icon"
+18:04:37.292          variant             string ""
+18:04:37.300       )
+18:04:37.308       dict entry(
+18:04:37.316          string "UserVisible"
+18:04:37.323          variant             boolean false
+18:04:37.332       )
+18:04:37.339       dict entry(
+18:04:37.346          string "Running"
+18:04:37.354          variant             boolean false
+18:04:37.362       )
+18:04:37.368       dict entry(
+18:04:37.375          string "Starting"
+18:04:37.383          variant             boolean false
+18:04:37.390       )
+18:04:37.397       dict entry(
+18:04:37.405          string "Urgent"
+18:04:37.413          variant             boolean false
+18:04:37.420       )
+18:04:37.427       dict entry(
+18:04:37.436          string "Active"
+18:04:37.443          variant             boolean true
+18:04:37.451       )
+18:04:37.458    ]
+18:04:37.467 method return time=1797617074.187554 sender=org.freedesktop.DBus -> destination=:1.79 serial=248 reply_serial=491
+18:04:37.480 method return time=1797617074.187560 sender=:1.38 -> destination=:1.45 serial=565 reply_serial=91
+18:04:37.488    array [
+18:04:37.495       string "/org/ayatana/bamf/application/885622223"
+18:04:37.501    ]
+18:04:37.508 method return time=1797617074.187565 sender=org.freedesktop.DBus -> destination=:1.79 serial=249 reply_serial=492
+18:04:37.515 method return time=1797617074.190308 sender=org.freedesktop.DBus -> destination=:1.79 serial=250 reply_serial=493
+18:04:37.523    uint32 2
+18:04:37.529 method return time=1797617074.190313 sender=:1.38 -> destination=:1.45 serial=566 reply_serial=92
+18:04:37.536    string "/usr/share/applications/compiz.desktop"
+18:04:37.544 method return time=1797617074.190316 sender=org.freedesktop.DBus -> destination=:1.79 serial=251 reply_serial=494
+18:04:37.552    string ":1.38"
+18:04:37.560 method return time=1797617074.191332 sender=:1.38 -> destination=:1.79 serial=568 reply_serial=495
+18:04:37.566    array [
+18:04:37.574    ]
+18:04:37.581 method return time=1797617074.196361 sender=:1.38 -> destination=:1.79 serial=572 reply_serial=496
+18:04:37.589    uint32 56623116
+18:04:37.596 method return time=1797617074.196644 sender=:1.38 -> destination=:1.79 serial=574 reply_serial=497
+18:04:37.603    uint32 2
+18:04:37.611 method return time=1797617074.199511 sender=:1.38 -> destination=:1.79 serial=575 reply_serial=498
+18:04:37.618    int32 0
+18:04:37.625 method return time=1797617074.201454 sender=:1.38 -> destination=:1.79 serial=576 reply_serial=499
+18:04:37.632    int32 0
+18:04:37.640 method return time=1797617074.208758 sender=:1.71 -> destination=:1.80 serial=1124 reply_serial=1529
+18:04:37.647    string ""
+18:04:37.655 method return time=1797617074.220020 sender=:1.38 -> destination=:1.79 serial=577 reply_serial=500
+18:04:37.662    string ""
+18:04:37.671 method return time=1797617074.220968 sender=:1.71 -> destination=:1.80 serial=1125 reply_serial=1531
+18:04:37.679    string ""
+18:04:37.686 method return time=1797617074.223608 sender=:1.38 -> destination=:1.79 serial=578 reply_serial=501
+18:04:37.693    string ""
+18:04:37.701 method return time=1797617074.223614 sender=org.freedesktop.DBus -> destination=:1.79 serial=252 reply_serial=503
+18:04:37.708 method return time=1797617074.223616 sender=org.freedesktop.DBus -> destination=:1.79 serial=253 reply_serial=504
+18:04:37.716 method return time=1797617074.223617 sender=org.freedesktop.DBus -> destination=:1.79 serial=254 reply_serial=505
+18:04:37.722 method return time=1797617074.223618 sender=org.freedesktop.DBus -> destination=:1.79 serial=255 reply_serial=506
+18:04:37.731 method return time=1797617074.230286 sender=:1.38 -> destination=:1.79 serial=579 reply_serial=507
+18:04:37.738    string ""
+18:04:37.746 method return time=1797617074.231301 sender=:1.71 -> destination=:1.80 serial=1126 reply_serial=1533
+18:04:37.753    string ""
+18:04:37.761 method return time=1797617074.237540 sender=:1.38 -> destination=:1.79 serial=580 reply_serial=508
+18:04:37.768    string ""
+18:04:37.778 method return time=1797617074.247800 sender=:1.71 -> destination=:1.80 serial=1127 reply_serial=1535
+18:04:37.791    string ""
+18:04:37.799 method return time=1797617074.259520 sender=:1.71 -> destination=:1.80 serial=1128 reply_serial=1537
+18:04:37.807    string ""
+18:04:37.815 method return time=1797617074.295553 sender=org.freedesktop.DBus -> destination=:1.80 serial=754 reply_serial=1541
+18:04:37.822    string ":1.0"
+18:04:37.830 method return time=1797617074.295561 sender=org.freedesktop.DBus -> destination=:1.80 serial=755 reply_serial=1542
+18:04:37.836 method return time=1797617074.296059 sender=org.freedesktop.DBus -> destination=:1.80 serial=756 reply_serial=1543
+18:04:37.844 method return time=1797617074.296064 sender=org.freedesktop.DBus -> destination=:1.80 serial=757 reply_serial=1544
+18:04:37.851    uint32 2
+18:04:37.859 method return time=1797617074.296720 sender=org.freedesktop.DBus -> destination=:1.80 serial=758 reply_serial=1545
+18:04:37.866    string ":1.38"
+18:04:37.873 method return time=1797617074.297679 sender=:1.38 -> destination=:1.80 serial=581 reply_serial=1546
+18:04:37.880    array [
+18:04:37.888       dict entry(
+18:04:37.895          string "Name"
+18:04:37.904          variant             string "nux input window"
+18:04:37.912       )
+18:04:37.919       dict entry(
+18:04:37.926          string "Icon"
+18:04:37.932          variant             string ""
+18:04:37.940       )
+18:04:37.947       dict entry(
+18:04:37.954          string "UserVisible"
+18:04:37.961          variant             boolean false
+18:04:37.969       )
+18:04:37.977       dict entry(
+18:04:37.984          string "Running"
+18:04:37.991          variant             boolean false
+18:04:37.999       )
+18:04:38.006       dict entry(
+18:04:38.014          string "Starting"
+18:04:38.021          variant             boolean false
+18:04:38.029       )
+18:04:38.037       dict entry(
+18:04:38.044          string "Urgent"
+18:04:38.052          variant             boolean false
+18:04:38.059       )
+18:04:38.066       dict entry(
+18:04:38.074          string "Active"
+18:04:38.081          variant             boolean true
+18:04:38.088       )
+18:04:38.095    ]
+18:04:38.102 method return time=1797617074.298080 sender=org.freedesktop.DBus -> destination=:1.80 serial=759 reply_serial=1547
+18:04:38.109 method return time=1797617074.298347 sender=org.freedesktop.DBus -> destination=:1.80 serial=760 reply_serial=1548
+18:04:38.117 method return time=1797617074.298350 sender=org.freedesktop.DBus -> destination=:1.80 serial=761 reply_serial=1549
+18:04:38.124    uint32 2
+18:04:38.132 method return time=1797617074.298625 sender=org.freedesktop.DBus -> destination=:1.80 serial=762 reply_serial=1550
+18:04:38.140    string ":1.38"
+18:04:38.147 method return time=1797617074.300162 sender=:1.38 -> destination=:1.80 serial=582 reply_serial=1551
+18:04:38.155    array [
+18:04:38.162    ]
+18:04:38.170 method return time=1797617074.301971 sender=:1.38 -> destination=:1.80 serial=583 reply_serial=1552
+18:04:38.178    uint32 56623116
+18:04:38.185 method return time=1797617074.302665 sender=:1.38 -> destination=:1.80 serial=584 reply_serial=1553
+18:04:38.193    uint32 2
+18:04:38.201 method return time=1797617074.304683 sender=:1.38 -> destination=:1.80 serial=585 reply_serial=1554
+18:04:38.209    int32 0
+18:04:38.216 method return time=1797617074.305863 sender=:1.38 -> destination=:1.80 serial=586 reply_serial=1555
+18:04:38.223    int32 0
+18:04:38.231 method return time=1797617074.311816 sender=org.freedesktop.DBus -> destination=:1.80 serial=763 reply_serial=1557
+18:04:38.239 method return time=1797617074.314106 sender=org.freedesktop.DBus -> destination=:1.80 serial=764 reply_serial=1558
+18:04:38.248 method return time=1797617074.314247 sender=org.freedesktop.DBus -> destination=:1.80 serial=765 reply_serial=1559
+18:04:38.256 method return time=1797617074.314249 sender=org.freedesktop.DBus -> destination=:1.80 serial=766 reply_serial=1560
+18:04:38.264 method return time=1797617074.314253 sender=:1.38 -> destination=:1.80 serial=588 reply_serial=1561
+18:04:38.275    string "/org/ayatana/bamf/window/56623116"
+18:04:38.282 method return time=1797617074.314583 sender=:1.38 -> destination=:1.80 serial=589 reply_serial=1562
+18:04:38.289    array [
+18:04:38.297       string "/org/ayatana/bamf/window/29360168"
+18:04:38.304       string "/org/ayatana/bamf/window/16777224"
+18:04:38.314       string "/org/ayatana/bamf/window/56623106"
+18:04:38.322       string "/org/ayatana/bamf/window/56623107"
+18:04:38.329       string "/org/ayatana/bamf/window/56623108"
+18:04:38.338       string "/org/ayatana/bamf/window/56623109"
+18:04:38.346       string "/org/ayatana/bamf/window/56623110"
+18:04:38.354       string "/org/ayatana/bamf/window/56623116"
+18:04:38.361    ]
+18:04:38.369 method return time=1797617074.328792 sender=org.freedesktop.DBus -> destination=:1.0 serial=231 reply_serial=293
+18:04:38.375    uint32 1000
+18:04:38.383 method return time=1797617074.329594 sender=org.freedesktop.DBus -> destination=:1.0 serial=232 reply_serial=294
+18:04:38.390 method return time=1797617074.330345 sender=org.freedesktop.DBus -> destination=:1.0 serial=233 reply_serial=295
+18:04:38.398    string ":1.80"
+18:04:38.406 method return time=1797617074.330415 sender=:1.0 -> destination=:1.80 serial=297 reply_serial=1564
+18:04:38.414    object path "/org/freedesktop/systemd1/job/791"
+18:04:38.421 method return time=1797617074.333522 sender=org.freedesktop.DBus -> destination=:1.80 serial=768 reply_serial=1565
+18:04:38.433 method return time=1797617074.336710 sender=org.freedesktop.DBus -> destination=:1.80 serial=769 reply_serial=1566
+18:04:38.440 method return time=1797617074.347909 sender=org.freedesktop.DBus -> destination=:1.0 serial=234 reply_serial=298
+18:04:38.448    uint32 1000
+18:04:38.456 method return time=1797617074.348411 sender=org.freedesktop.DBus -> destination=:1.0 serial=235 reply_serial=299
+18:04:38.464 method return time=1797617074.348599 sender=org.freedesktop.DBus -> destination=:1.0 serial=236 reply_serial=300
+18:04:38.473    string ":1.80"
+18:04:38.482 method return time=1797617074.411317 sender=org.freedesktop.DBus -> destination=:1.128 serial=1 reply_serial=1
+18:04:38.489    string ":1.128"
+18:04:38.497 method return time=1797617074.435577 sender=org.freedesktop.DBus -> destination=:1.128 serial=4 reply_serial=2
+18:04:38.505    uint32 1
+18:04:38.513 method return time=1797617074.443643 sender=:1.80 -> destination=:1.128 serial=1568 reply_serial=3
+18:04:38.522    boolean true
+18:04:38.531 method return time=1797617074.509375 sender=org.freedesktop.DBus -> destination=:1.129 serial=1 reply_serial=1
+18:04:38.543    string ":1.129"
+18:04:38.554 method return time=1797617074.511522 sender=org.freedesktop.DBus -> destination=:1.129 serial=3 reply_serial=2
+18:04:38.563 method return time=1797617074.511528 sender=org.freedesktop.DBus -> destination=:1.129 serial=4 reply_serial=3
+18:04:38.570    uint32 2
+18:04:38.579 method return time=1797617074.511530 sender=org.freedesktop.DBus -> destination=:1.129 serial=5 reply_serial=4
+18:04:38.587    string ":1.9"
+18:04:38.596 method return time=1797617074.513716 sender=:1.9 -> destination=:1.129 serial=62 reply_serial=5
+18:04:38.606    array [
+18:04:38.613       struct {
+18:04:38.622          string "ftp"
+18:04:38.630          string "ftp"
+18:04:38.643          array [
+18:04:38.655          ]
+18:04:38.672          int32 21
+18:04:38.687          boolean true
+18:04:38.704       }
+18:04:38.715       struct {
+18:04:38.729          string "archive"
+18:04:38.739          string "archive"
+18:04:38.754          array [
+18:04:38.767          ]
+18:04:38.786          int32 0
+18:04:38.809          boolean false
+18:04:38.817       }
+18:04:38.824       struct {
+18:04:38.832          string "nfs"
+18:04:38.840          string "nfs"
+18:04:38.849          array [
+18:04:38.857          ]
+18:04:38.864          int32 0
+18:04:38.872          boolean false
+18:04:38.880       }
+18:04:38.888       struct {
+18:04:38.896          string "trash"
+18:04:38.905          string "trash"
+18:04:38.912          array [
+18:04:38.920          ]
+18:04:38.928          int32 0
+18:04:38.936          boolean false
+18:04:38.943       }
+18:04:38.950       struct {
+18:04:38.958          string "wsdd"
+18:04:38.965          string "wsdd"
+18:04:38.974          array [
+18:04:38.982          ]
+18:04:38.990          int32 0
+18:04:38.997          boolean false
+18:04:39.004       }
+18:04:39.012       struct {
+18:04:39.019          string "davs+sd"
+18:04:39.027          string "davs+sd"
+18:04:39.035          array [
+18:04:39.043          ]
+18:04:39.050          int32 0
+18:04:39.058          boolean false
+18:04:39.066       }
+18:04:39.074       struct {
+18:04:39.084          string "dav+sd"
+18:04:39.093          string "dav+sd"
+18:04:39.101          array [
+18:04:39.109          ]
+18:04:39.117          int32 0
+18:04:39.126          boolean false
+18:04:39.135       }
+18:04:39.145       struct {
+18:04:39.153          string "cdda"
+18:04:39.160          string "cdda"
+18:04:39.169          array [
+18:04:39.177          ]
+18:04:39.185          int32 0
+18:04:39.192          boolean false
+18:04:39.201       }
+18:04:39.209       struct {
+18:04:39.217          string "afp-server"
+18:04:39.225          string "afp"
+18:04:39.233          array [
+18:04:39.242          ]
+18:04:39.250          int32 548
+18:04:39.258          boolean true
+18:04:39.265       }
+18:04:39.274       struct {
+18:04:39.283          string "afc"
+18:04:39.291          string "afc"
+18:04:39.301          array [
+18:04:39.310          ]
+18:04:39.319          int32 1
+18:04:39.327          boolean false
+18:04:39.334       }
+18:04:39.346       struct {
+18:04:39.353          string "network"
+18:04:39.361          string "network"
+18:04:39.369          array [
+18:04:39.377          ]
+18:04:39.385          int32 0
+18:04:39.391          boolean false
+18:04:39.398       }
+18:04:39.405       struct {
+18:04:39.412          string "recent"
+18:04:39.422          string "recent"
+18:04:39.430          array [
+18:04:39.438          ]
+18:04:39.446          int32 0
+18:04:39.454          boolean false
+18:04:39.463       }
+18:04:39.470       struct {
+18:04:39.483          string "ftpis"
+18:04:39.490          string "ftpis"
+18:04:39.499          array [
+18:04:39.507          ]
+18:04:39.514          int32 990
+18:04:39.522          boolean true
+18:04:39.529       }
+18:04:39.536       struct {
+18:04:39.544          string "gphoto2"
+18:04:39.550          string "gphoto2"
+18:04:39.557          array [
+18:04:39.565          ]
+18:04:39.573          int32 0
+18:04:39.579          boolean false
+18:04:39.586       }
+18:04:39.594       struct {
+18:04:39.602          string "ftps"
+18:04:39.609          string "ftps"
+18:04:39.616          array [
+18:04:39.623          ]
+18:04:39.630          int32 21
+18:04:39.638          boolean true
+18:04:39.646       }
+18:04:39.654       struct {
+18:04:39.662          string "dns-sd"
+18:04:39.669          string "dns-sd"
+18:04:39.677          array [
+18:04:39.683          ]
+18:04:39.691          int32 0
+18:04:39.699          boolean false
+18:04:39.707       }
+18:04:39.715       struct {
+18:04:39.722          string "afp-volume"
+18:04:39.729          string "afp"
+18:04:39.737          array [
+18:04:39.744          ]
+18:04:39.754          int32 548
+18:04:39.761          boolean true
+18:04:39.768       }
+18:04:39.775       struct {
+18:04:39.784          string "http"
+18:04:39.793          string "http"
+18:04:39.802          array [
+18:04:39.810          ]
+18:04:39.817          int32 0
+18:04:39.830          boolean false
+18:04:39.844       }
+18:04:39.855       struct {
+18:04:39.866          string "computer"
+18:04:39.882          string "computer"
+18:04:39.890          array [
+18:04:39.897          ]
+18:04:39.904          int32 0
+18:04:39.911          boolean false
+18:04:39.918       }
+18:04:39.926       struct {
+18:04:39.933          string "localtest"
+18:04:39.940          string "localtest"
+18:04:39.947          array [
+18:04:39.955          ]
+18:04:39.963          int32 0
+18:04:39.970          boolean false
+18:04:39.977       }
+18:04:39.985       struct {
+18:04:39.992          string "davs"
+18:04:39.999          string "davs"
+18:04:40.007          array [
+18:04:40.013          ]
+18:04:40.020          int32 0
+18:04:40.029          boolean false
+18:04:40.036       }
+18:04:40.045       struct {
+18:04:40.053          string "dav"
+18:04:40.060          string "dav"
+18:04:40.068          array [
+18:04:40.076          ]
+18:04:40.083          int32 0
+18:04:40.091          boolean false
+18:04:40.098       }
+18:04:40.105       struct {
+18:04:40.113          string "admin"
+18:04:40.120          string "admin"
+18:04:40.128          array [
+18:04:40.138          ]
+18:04:40.146          int32 0
+18:04:40.153          boolean false
+18:04:40.161       }
+18:04:40.169       struct {
+18:04:40.176          string "smb-share"
+18:04:40.184          string "smb"
+18:04:40.191          array [
+18:04:40.199          ]
+18:04:40.207          int32 0
+18:04:40.214          boolean false
+18:04:40.221       }
+18:04:40.230       struct {
+18:04:40.238          string "sftp"
+18:04:40.247          string "sftp"
+18:04:40.254          array [
+18:04:40.262             string "ssh"
+18:04:40.269          ]
+18:04:40.277          int32 22
+18:04:40.286          boolean true
+18:04:40.293       }
+18:04:40.301       struct {
+18:04:40.309          string "smb-server"
+18:04:40.318          string "smb"
+18:04:40.325          array [
+18:04:40.333          ]
+18:04:40.341          int32 0
+18:04:40.350          boolean false
+18:04:40.357       }
+18:04:40.365       struct {
+18:04:40.374          string "smb-network"
+18:04:40.381          string "smb"
+18:04:40.390          array [
+18:04:40.397          ]
+18:04:40.405          int32 0
+18:04:40.415          boolean false
+18:04:40.423       }
+18:04:40.431       struct {
+18:04:40.439          string "onedrive"
+18:04:40.447          string "onedrive"
+18:04:40.454          array [
+18:04:40.462          ]
+18:04:40.469          int32 0
+18:04:40.476          boolean false
+18:04:40.484       }
+18:04:40.492       struct {
+18:04:40.501          string "mtp"
+18:04:40.509          string "mtp"
+18:04:40.516          array [
+18:04:40.524          ]
+18:04:40.533          int32 0
+18:04:40.542          boolean false
+18:04:40.549       }
+18:04:40.557    ]
+18:04:40.566 method return time=1797617074.518255 sender=org.freedesktop.DBus -> destination=:1.129 serial=6 reply_serial=6
+18:04:40.574 method return time=1797617074.518261 sender=org.freedesktop.DBus -> destination=:1.129 serial=7 reply_serial=7
+18:04:40.582    array [
+18:04:40.591       string "org.freedesktop.DBus"
+18:04:40.600       string ":1.128"
+18:04:40.608       string "com.canonical.Unity.Launcher"
+18:04:40.616       string "org.freedesktop.Notifications"
+18:04:40.624       string ":1.129"
+18:04:40.632       string "com.canonical.indicator.datetime"
+18:04:40.639       string "org.freedesktop.network-manager-applet"
+18:04:40.648       string ":1.8"
+18:04:40.655       string "org.freedesktop.portal.Desktop"
+18:04:40.663       string ":1.9"
+18:04:40.671       string "org.freedesktop.systemd1"
+18:04:40.683       string "org.gnome.Mutter.IdleMonitor"
+18:04:40.691       string "org.gnome.evolution.dataserver.AddressBook10"
+18:04:40.697       string "com.canonical.indicator.sound"
+18:04:40.705       string "org.gtk.vfs.Daemon"
+18:04:40.711       string "org.pulseaudio.Server"
+18:04:40.719       string "com.canonical.indicator.application"
+18:04:40.726       string "org.gtk.vfs.mountpoint_2639"
+18:04:40.734       string ":1.80"
+18:04:40.741       string "org.gnome.SessionManager"
+18:04:40.749       string "com.canonical.hud"
+18:04:40.756       string ":1.81"
+18:04:40.762       string "org.freedesktop.impl.portal.desktop.gtk"
+18:04:40.770       string "com.canonical.indicator.session"
+18:04:40.779       string ":1.82"
+18:04:40.787       string ":1.60"
+18:04:40.797       string ":1.83"
+18:04:40.805       string ":1.84"
+18:04:40.812       string "org.gnome.evolution.dataserver.Sources5"
+18:04:40.820       string ":1.62"
+18:04:40.829       string ":1.40"
+18:04:40.837       string ":1.85"
+18:04:40.846       string ":1.63"
+18:04:40.853       string "org.gtk.vfs.UDisks2VolumeMonitor"
+18:04:40.861       string "org.a11y.Bus"
+18:04:40.869       string ":1.41"
+18:04:40.878       string ":1.64"
+18:04:40.887       string ":1.42"
+18:04:40.895       string "org.gnome.SettingsDaemon.Power"
+18:04:40.903       string ":1.65"
+18:04:40.911       string ":1.43"
+18:04:40.919       string ":1.21"
+18:04:40.927       string ":1.66"
+18:04:40.935       string ":1.44"
+18:04:40.943       string ":1.22"
+18:04:40.951       string "org.gnome.keyring"
+18:04:40.961       string "org.gnome.Shell"
+18:04:40.969       string ":1.67"
+18:04:40.977       string "com.canonical.Unity.WindowStack"
+18:04:40.986       string "org.cinnamon.Muffin.IdleMonitor"
+18:04:40.995       string ":1.45"
+18:04:41.003       string "com.canonical.Unity.Panel.Service.Desktop"
+18:04:41.011       string "org.NemoDesktop"
+18:04:41.018       string ":1.46"
+18:04:41.025       string "com.canonical.Unity.LockGuard"
+18:04:41.033       string ":1.69"
+18:04:41.041       string ":1.47"
+18:04:41.048       string ":1.25"
+18:04:41.056       string ":1.48"
+18:04:41.063       string ":1.49"
+18:04:41.071       string ":1.27"
+18:04:41.081       string ":1.28"
+18:04:41.089       string "ca.desrt.dconf"
+18:04:41.097       string "org.gtk.vfs.GPhoto2VolumeMonitor"
+18:04:41.104       string "org.freedesktop.portal.Documents"
+18:04:41.112       string ":1.29"
+18:04:41.121       string "org.gnome.SettingsDaemon"
+18:04:41.130       string "org.gnome.SettingsDaemon.Rfkill"
+18:04:41.138       string "org.freedesktop.ScreenSaver"
+18:04:41.146       string "org.gnome.evolution.dataserver.Calendar8"
+18:04:41.154       string "org.gnome.SettingsDaemon.XRANDR"
+18:04:41.162       string "org.gtk.vfs.AfcVolumeMonitor"
+18:04:41.170       string "org.ayatana.bamf"
+18:04:41.178       string "org.freedesktop.FileManager1"
+18:04:41.186       string "org.PulseAudio1"
+18:04:41.193       string "org.gtk.vfs.GoaVolumeMonitor"
+18:04:41.201       string "org.gnome.SettingsDaemon.Sharing"
+18:04:41.209       string "com.canonical.indicator.keyboard"
+18:04:41.217       string "com.canonical.Unity"
+18:04:41.225       string "org.gnome.Evolution-alarm-notify"
+18:04:41.232       string ":1.70"
+18:04:41.241       string "org.gnome.ScreenSaver"
+18:04:41.251       string ":1.71"
+18:04:41.259       string "org.freedesktop.portal.IBus"
+18:04:41.268       string ":1.72"
+18:04:41.276       string "org.gnome.zeitgeist.Engine"
+18:04:41.285       string ":1.50"
+18:04:41.293       string ":1.73"
+18:04:41.302       string ":1.51"
+18:04:41.310       string "org.gtk.vfs.Metadata"
+18:04:41.318       string ":1.30"
+18:04:41.326       string ":1.31"
+18:04:41.334       string "org.gnome.SettingsDaemon.Keyboard"
+18:04:41.342       string "org.onboard.Onboard"
+18:04:41.352       string "org.freedesktop.impl.portal.PermissionStore"
+18:04:41.360       string ":1.10"
+18:04:41.368       string ":1.32"
+18:04:41.375       string ":1.11"
+18:04:41.383       string ":1.33"
+18:04:41.390       string "com.canonical.AppMenu.Registrar"
+18:04:41.399       string ":1.78"
+18:04:41.408       string ":1.12"
+18:04:41.417       string ":1.34"
+18:04:41.425       string "org.kde.StatusNotifierWatcher"
+18:04:41.433       string ":1.79"
+18:04:41.441       string ":1.0"
+18:04:41.450       string ":1.13"
+18:04:41.457       string ":1.35"
+18:04:41.465       string ":1.58"
+18:04:41.474       string ":1.1"
+18:04:41.482       string ":1.14"
+18:04:41.490       string ":1.36"
+18:04:41.497       string "org.gnome.zeitgeist.datahub"
+18:04:41.506       string ":1.2"
+18:04:41.514       string ":1.15"
+18:04:41.522       string "org.freedesktop.secrets"
+18:04:41.529       string ":1.37"
+18:04:41.537       string "org.gtk.vfs.MTPVolumeMonitor"
+18:04:41.545       string ":1.16"
+18:04:41.552       string ":1.38"
+18:04:41.561       string "org.gnome.zeitgeist.SimpleIndexer"
+18:04:41.570       string ":1.17"
+18:04:41.578       string "org.freedesktop.IBus.Panel.Extension.Gtk3"
+18:04:41.585       string ":1.39"
+18:04:41.593       string ":1.18"
+18:04:41.602       string "org.freedesktop.Telepathy.Client.Zeitgeist"
+18:04:41.610       string "org.freedesktop.IBus"
+18:04:41.619       string ":1.19"
+18:04:41.626       string "com.canonical.indicator.power"
+18:04:41.634    ]
+18:04:41.643 method return time=1797617074.518366 sender=org.freedesktop.DBus -> destination=:1.129 serial=8 reply_serial=8
+18:04:41.651 method return time=1797617074.518367 sender=org.freedesktop.DBus -> destination=:1.129 serial=9 reply_serial=9
+18:04:41.659 method return time=1797617074.584186 sender=org.freedesktop.DBus -> destination=:1.129 serial=10 reply_serial=10
+18:04:41.668 method return time=1797617074.589109 sender=org.freedesktop.DBus -> destination=:1.129 serial=11 reply_serial=11
+18:04:41.676 method return time=1797617074.589117 sender=org.freedesktop.DBus -> destination=:1.129 serial=12 reply_serial=12
+18:04:41.684 method return time=1797617074.602117 sender=org.freedesktop.DBus -> destination=:1.129 serial=13 reply_serial=13
+18:04:41.692 method return time=1797617074.603620 sender=org.freedesktop.DBus -> destination=:1.129 serial=14 reply_serial=14
+18:04:41.700 method return time=1797617074.604851 sender=org.freedesktop.DBus -> destination=:1.129 serial=15 reply_serial=15
+18:04:41.708    string ":1.79"
+18:04:41.715 method return time=1797617074.605205 sender=org.freedesktop.DBus -> destination=:1.129 serial=16 reply_serial=16
+18:04:41.723 method return time=1797617074.608327 sender=org.freedesktop.DBus -> destination=:1.129 serial=18 reply_serial=18
+18:04:41.733 method return time=1797617074.608334 sender=org.freedesktop.DBus -> destination=:1.129 serial=20 reply_serial=20
+18:04:41.741 method return time=1797617074.608856 sender=org.freedesktop.DBus -> destination=:1.129 serial=22 reply_serial=22
+18:04:41.749 method return time=1797617074.609427 sender=org.freedesktop.DBus -> destination=:1.129 serial=24 reply_serial=24
+18:04:41.757 method return time=1797617074.609690 sender=org.freedesktop.DBus -> destination=:1.129 serial=26 reply_serial=26
+18:04:41.765 method return time=1797617074.609694 sender=org.freedesktop.DBus -> destination=:1.129 serial=28 reply_serial=27
+18:04:41.773    uint32 1
+18:04:41.782 method return time=1797617074.611457 sender=org.freedesktop.DBus -> destination=:1.129 serial=29 reply_serial=28
+18:04:41.791 method return time=1797617074.611657 sender=org.freedesktop.DBus -> destination=:1.129 serial=30 reply_serial=29
+18:04:41.800 method return time=1797617074.611660 sender=org.freedesktop.DBus -> destination=:1.129 serial=31 reply_serial=31
+18:04:41.807    string ":1.58"
+18:04:41.816 method return time=1797617074.611663 sender=org.freedesktop.DBus -> destination=:1.129 serial=32 reply_serial=32
+18:04:41.824    string ":1.29"
+18:04:41.832 method return time=1797617074.613484 sender=org.freedesktop.DBus -> destination=:1.129 serial=33 reply_serial=33
+18:04:41.839    string ":1.27"
+18:04:41.848 method return time=1797617074.613489 sender=org.freedesktop.DBus -> destination=:1.129 serial=34 reply_serial=34
+18:04:41.859    string ":1.46"
+18:04:41.867 method return time=1797617074.613492 sender=org.freedesktop.DBus -> destination=:1.129 serial=35 reply_serial=35
+18:04:41.876    string ":1.25"
+18:04:41.887 method return time=1797617074.614324 sender=org.freedesktop.DBus -> destination=:1.129 serial=36 reply_serial=36
+18:04:41.927 method return time=1797617074.614626 sender=:1.58 -> destination=:1.129 serial=129 reply_serial=37
+18:04:41.943    array [
+18:04:41.985       dict entry(
+18:04:41.996          string "calendar"
+18:04:42.009          struct {
+18:04:42.026             boolean true
+18:04:42.040             signature "x"
+18:04:42.053             array [
+18:04:42.069                variant                   array [
+18:04:42.080                      dict entry(
+18:04:42.091                         string "appointment-days"
+18:04:42.105                         variant                            array [
+18:04:42.118                            ]
+18:04:42.128                      )
+18:04:42.146                      dict entry(
+18:04:42.157                         string "calendar-day"
+18:04:42.169                         variant                            int64 1797616765
+18:04:42.180                      )
+18:04:42.192                      dict entry(
+18:04:42.203                         string "show-week-numbers"
+18:04:42.213                         variant                            boolean false
+18:04:42.225                      )
+18:04:42.233                   ]
+18:04:42.245             ]
+18:04:42.254          }
+18:04:42.265       )
+18:04:42.278       dict entry(
+18:04:42.288          string "calendar-active"
+18:04:42.296          struct {
+18:04:42.307             boolean true
+18:04:42.329             signature ""
+18:04:42.342             array [
+18:04:42.357                variant                   boolean false
+18:04:42.368             ]
+18:04:42.383          }
+18:04:42.396       )
+18:04:42.412       dict entry(
+18:04:42.426          string "desktop.open-alarm-app"
+18:04:42.439          struct {
+18:04:42.453             boolean true
+18:04:42.471             signature ""
+18:04:42.492             array [
+18:04:42.509             ]
+18:04:42.521          }
+18:04:42.531       )
+18:04:42.540       dict entry(
+18:04:42.552          string "phone.open-calendar-app"
+18:04:42.562          struct {
+18:04:42.572             boolean true
+18:04:42.581             signature "x"
+18:04:42.593             array [
+18:04:42.606             ]
+18:04:42.617          }
+18:04:42.631       )
+18:04:42.645       dict entry(
+18:04:42.657          string "desktop.open-calendar-app"
+18:04:42.673          struct {
+18:04:42.695             boolean true
+18:04:42.712             signature "x"
+18:04:42.724             array [
+18:04:42.738             ]
+18:04:42.750          }
+18:04:42.759       )
+18:04:42.776       dict entry(
+18:04:42.792          string "phone.open-settings-app"
+18:04:42.806          struct {
+18:04:42.818             boolean true
+18:04:42.830             signature ""
+18:04:42.840             array [
+18:04:42.852             ]
+18:04:42.862          }
+18:04:42.872       )
+18:04:42.885       dict entry(
+18:04:42.895          string "desktop.open-settings-app"
+18:04:42.912          struct {
+18:04:42.921             boolean true
+18:04:42.933             signature ""
+18:04:42.951             array [
+18:04:42.972             ]
+18:04:42.994          }
+18:04:43.009       )
+18:04:43.024       dict entry(
+18:04:43.040          string "phone.open-appointment"
+18:04:43.056          struct {
+18:04:43.069             boolean true
+18:04:43.087             signature "(sx)"
+18:04:43.118             array [
+18:04:43.143             ]
+18:04:43.157          }
+18:04:43.173       )
+18:04:43.182       dict entry(
+18:04:43.197          string "phone.open-alarm-app"
+18:04:43.216          struct {
+18:04:43.231             boolean true
+18:04:43.247             signature ""
+18:04:43.261             array [
+18:04:43.274             ]
+18:04:43.288          }
+18:04:43.299       )
+18:04:43.313       dict entry(
+18:04:43.333          string "set-location"
+18:04:43.349          struct {
+18:04:43.363             boolean true
+18:04:43.376             signature "s"
+18:04:43.389             array [
+18:04:43.406             ]
+18:04:43.420          }
+18:04:43.433       )
+18:04:43.444       dict entry(
+18:04:43.460          string "desktop-header"
+18:04:43.472          struct {
+18:04:43.485             boolean true
+18:04:43.499             signature ""
+18:04:43.512             array [
+18:04:43.524                variant                   array [
+18:04:43.536                      dict entry(
+18:04:43.546                         string "accessible-desc"
+18:04:43.561                         variant                            string "20:04"
+18:04:43.572                      )
+18:04:43.586                      dict entry(
+18:04:43.598                         string "label"
+18:04:43.615                         variant                            string "20:04"
+18:04:43.631                      )
+18:04:43.645                      dict entry(
+18:04:43.654                         string "title"
+18:04:43.662                         variant                            string "Дата и время"
+18:04:43.670                      )
+18:04:43.678                      dict entry(
+18:04:43.685                         string "visible"
+18:04:43.697                         variant                            boolean true
+18:04:43.707                      )
+18:04:43.714                   ]
+18:04:43.722             ]
+18:04:43.729          }
+18:04:43.737       )
+18:04:43.745       dict entry(
+18:04:43.753          string "desktop_greeter-header"
+18:04:43.761          struct {
+18:04:43.768             boolean true
+18:04:43.780             signature ""
+18:04:43.793             array [
+18:04:43.801                variant                   array [
+18:04:43.813                      dict entry(
+18:04:43.820                         string "accessible-desc"
+18:04:43.830                         variant                            string "20:04"
+18:04:43.838                      )
+18:04:43.845                      dict entry(
+18:04:43.857                         string "label"
+18:04:43.868                         variant                            string "20:04"
+18:04:43.877                      )
+18:04:43.886                      dict entry(
+18:04:43.893                         string "title"
+18:04:43.902                         variant                            string "Дата и время"
+18:04:43.911                      )
+18:04:43.920                      dict entry(
+18:04:43.928                         string "visible"
+18:04:43.936                         variant                            boolean true
+18:04:43.945                      )
+18:04:43.952                   ]
+18:04:43.961             ]
+18:04:43.969          }
+18:04:43.978       )
+18:04:43.985       dict entry(
+18:04:43.994          string "desktop.open-appointment"
+18:04:44.002          struct {
+18:04:44.011             boolean true
+18:04:44.019             signature "(sx)"
+18:04:44.026             array [
+18:04:44.034             ]
+18:04:44.042          }
+18:04:44.050       )
+18:04:44.057       dict entry(
+18:04:44.065          string "phone-header"
+18:04:44.072          struct {
+18:04:44.081             boolean true
+18:04:44.089             signature ""
+18:04:44.097             array [
+18:04:44.105                variant                   array [
+18:04:44.113                      dict entry(
+18:04:44.120                         string "title"
+18:04:44.128                         variant                            string "Дата и время"
+18:04:44.136                      )
+18:04:44.144                      dict entry(
+18:04:44.152                         string "visible"
+18:04:44.162                         variant                            boolean true
+18:04:44.171                      )
+18:04:44.178                      dict entry(
+18:04:44.186                         string "label"
+18:04:44.196                         variant                            string "20:04"
+18:04:44.204                      )
+18:04:44.212                      dict entry(
+18:04:44.222                         string "accessible-desc"
+18:04:44.230                         variant                            string "20:04"
+18:04:44.239                      )
+18:04:44.248                   ]
+18:04:44.256             ]
+18:04:44.264          }
+18:04:44.272       )
+18:04:44.280       dict entry(
+18:04:44.290          string "phone_greeter-header"
+18:04:44.300          struct {
+18:04:44.311             boolean true
+18:04:44.323             signature ""
+18:04:44.333             array [
+18:04:44.343                variant                   array [
+18:04:44.351                      dict entry(
+18:04:44.360                         string "title"
+18:04:44.369                         variant                            string "Дата и время"
+18:04:44.378                      )
+18:04:44.388                      dict entry(
+18:04:44.399                         string "visible"
+18:04:44.408                         variant                            boolean true
+18:04:44.416                      )
+18:04:44.425                      dict entry(
+18:04:44.433                         string "label"
+18:04:44.442                         variant                            string "20:04"
+18:04:44.450                      )
+18:04:44.459                      dict entry(
+18:04:44.467                         string "accessible-desc"
+18:04:44.476                         variant                            string "20:04"
+18:04:44.484                      )
+18:04:44.494                   ]
+18:04:44.502             ]
+18:04:44.510          }
+18:04:44.518       )
+18:04:44.527    ]
+18:04:44.536 method return time=1797617074.616663 sender=org.freedesktop.DBus -> destination=:1.129 serial=37 reply_serial=38
+18:04:44.544 method return time=1797617074.616724 sender=org.freedesktop.DBus -> destination=:1.129 serial=38 reply_serial=40
+18:04:44.553 method return time=1797617074.616726 sender=org.freedesktop.DBus -> destination=:1.129 serial=39 reply_serial=42
+18:04:44.560 method return time=1797617074.616727 sender=:1.129 -> destination=:1.80 serial=44 reply_serial=1569
+18:04:44.568    array [
+18:04:44.576       string "/home/mike/.local/share/icons"
+18:04:44.584       string "/home/mike/.icons"
+18:04:44.592       string "/usr/share/unity/icons"
+18:04:44.601       string "/usr/local/share/icons"
+18:04:44.609       string "/usr/share/icons"
+18:04:44.619       string "/var/lib/snapd/desktop/icons"
+18:04:44.626       string "/usr/share/unity/pixmaps"
+18:04:44.633       string "/usr/local/share/pixmaps"
+18:04:44.641       string "/usr/share/pixmaps"
+18:04:44.649       string "/var/lib/snapd/desktop/pixmaps"
+18:04:44.657       string "/usr/share/libindicator/icons/"
+18:04:44.665    ]
+18:04:44.674 method return time=1797617074.616739 sender=:1.129 -> destination=:1.80 serial=45 reply_serial=1570
+18:04:44.681    array [
+18:04:44.691       struct {
+18:04:44.701          string "com.canonical.indicator.datetime"
+18:04:44.708          string ""
+18:04:44.716          string ""
+18:04:44.723          uint32 0
+18:04:44.732          string ""
+18:04:44.740          boolean false
+18:04:44.748          boolean false
+18:04:44.756          uint32 0
+18:04:44.765          string ""
+18:04:44.774          boolean false
+18:04:44.785          boolean false
+18:04:44.793          int32 -1
+18:04:44.801       }
+18:04:44.810       struct {
+18:04:44.818          string "com.canonical.indicator.sound"
+18:04:44.827          string ""
+18:04:44.835          string ""
+18:04:44.843          uint32 0
+18:04:44.851          string ""
+18:04:44.860          boolean false
+18:04:44.868          boolean false
+18:04:44.877          uint32 0
+18:04:44.885          string ""
+18:04:44.893          boolean false
+18:04:44.902          boolean false
+18:04:44.910          int32 -1
+18:04:44.918       }
+18:04:44.926       struct {
+18:04:44.935          string "com.canonical.indicator.bluetooth"
+18:04:44.943          string ""
+18:04:44.951          string ""
+18:04:44.959          uint32 0
+18:04:44.968          string ""
+18:04:44.976          boolean false
+18:04:44.984          boolean false
+18:04:44.992          uint32 0
+18:04:45.001          string ""
+18:04:45.010          boolean false
+18:04:45.019          boolean false
+18:04:45.027          int32 -1
+18:04:45.035       }
+18:04:45.043       struct {
+18:04:45.052          string "com.canonical.indicator.session"
+18:04:45.060          string ""
+18:04:45.068          string ""
+18:04:45.077          uint32 0
+18:04:45.085          string ""
+18:04:45.094          boolean false
+18:04:45.102          boolean false
+18:04:45.109          uint32 0
+18:04:45.118          string ""
+18:04:45.126          boolean false
+18:04:45.134          boolean false
+18:04:45.143          int32 -1
+18:04:45.151       }
+18:04:45.159       struct {
+18:04:45.168          string "com.canonical.indicator.keyboard"
+18:04:45.176          string ""
+18:04:45.183          string ""
+18:04:45.191          uint32 0
+18:04:45.199          string ""
+18:04:45.206          boolean false
+18:04:45.213          boolean false
+18:04:45.220          uint32 0
+18:04:45.228          string ""
+18:04:45.235          boolean false
+18:04:45.243          boolean false
+18:04:45.251          int32 -1
+18:04:45.259       }
+18:04:45.267       struct {
+18:04:45.277          string "com.canonical.indicator.power"
+18:04:45.284          string ""
+18:04:45.293          string ""
+18:04:45.301          uint32 0
+18:04:45.310          string ""
+18:04:45.317          boolean false
+18:04:45.325          boolean false
+18:04:45.333          uint32 0
+18:04:45.342          string ""
+18:04:45.352          boolean false
+18:04:45.360          boolean false
+18:04:45.369          int32 -1
+18:04:45.378       }
+18:04:45.387    ]
+18:04:45.395 method return time=1797617074.617228 sender=:1.129 -> destination=:1.80 serial=46 reply_serial=1571
+18:04:45.403    array [
+18:04:45.412       struct {
+18:04:45.419          string "com.canonical.indicator.datetime"
+18:04:45.427          string ""
+18:04:45.435          string ""
+18:04:45.445          uint32 0
+18:04:45.454          string ""
+18:04:45.462          boolean false
+18:04:45.471          boolean false
+18:04:45.485          uint32 0
+18:04:45.492          string ""
+18:04:45.503          boolean false
+18:04:45.510          boolean false
+18:04:45.520          int32 -1
+18:04:45.528       }
+18:04:45.537       struct {
+18:04:45.544          string "com.canonical.indicator.sound"
+18:04:45.554          string ""
+18:04:45.561          string ""
+18:04:45.572          uint32 0
+18:04:45.580          string ""
+18:04:45.590          boolean false
+18:04:45.600          boolean false
+18:04:45.607          uint32 0
+18:04:45.614          string ""
+18:04:45.624          boolean false
+18:04:45.632          boolean false
+18:04:45.640          int32 -1
+18:04:45.650       }
+18:04:45.659       struct {
+18:04:45.668          string "com.canonical.indicator.bluetooth"
+18:04:45.678          string ""
+18:04:45.690          string ""
+18:04:45.698          uint32 0
+18:04:45.709          string ""
+18:04:45.718          boolean false
+18:04:45.726          boolean false
+18:04:45.736          uint32 0
+18:04:45.744          string ""
+18:04:45.753          boolean false
+18:04:45.762          boolean false
+18:04:45.769          int32 -1
+18:04:45.779       }
+18:04:45.791       struct {
+18:04:45.801          string "com.canonical.indicator.session"
+18:04:45.809          string ""
+18:04:45.816          string ""
+18:04:45.829          uint32 0
+18:04:45.837          string ""
+18:04:45.849          boolean false
+18:04:45.861          boolean false
+18:04:45.871          uint32 0
+18:04:45.878          string ""
+18:04:45.886          boolean false
+18:04:45.895          boolean false
+18:04:45.905          int32 -1
+18:04:45.913       }
+18:04:45.921       struct {
+18:04:45.929          string "com.canonical.indicator.keyboard"
+18:04:45.937          string ""
+18:04:45.946          string ""
+18:04:45.956          uint32 0
+18:04:45.963          string ""
+18:04:45.972          boolean false
+18:04:45.980          boolean false
+18:04:45.992          uint32 0
+18:04:46.000          string ""
+18:04:46.008          boolean false
+18:04:46.017          boolean false
+18:04:46.025          int32 -1
+18:04:46.035       }
+18:04:46.045       struct {
+18:04:46.053          string "com.canonical.indicator.power"
+18:04:46.063          string ""
+18:04:46.075          string ""
+18:04:46.083          uint32 0
+18:04:46.093          string ""
+18:04:46.102          boolean false
+18:04:46.111          boolean false
+18:04:46.118          uint32 0
+18:04:46.127          string ""
+18:04:46.135          boolean false
+18:04:46.145          boolean false
+18:04:46.153          int32 -1
+18:04:46.162       }
+18:04:46.170    ]
+18:04:46.179 method return time=1797617074.617419 sender=org.freedesktop.DBus -> destination=:1.58 serial=78 reply_serial=130
+18:04:46.187 method return time=1797617074.617421 sender=org.freedesktop.DBus -> destination=:1.58 serial=79 reply_serial=131
+18:04:46.198    string ":1.129"
+18:04:46.209 method return time=1797617074.617423 sender=:1.58 -> destination=:1.129 serial=132 reply_serial=39
+18:04:46.217    array [
+18:04:46.229       struct {
+18:04:46.239          uint32 0
+18:04:46.249          uint32 0
+18:04:46.259          array [
+18:04:46.268             array [
+18:04:46.279                dict entry(
+18:04:46.288                   string "action"
+18:04:46.297                   variant                      string "indicator.desktop_greeter-header"
+18:04:46.305                )
+18:04:46.317                dict entry(
+18:04:46.325                   string "submenu-action"
+18:04:46.335                   variant                      string "indicator.calendar-active"
+18:04:46.344                )
+18:04:46.352                dict entry(
+18:04:46.363                   string "x-canonical-type"
+18:04:46.371                   variant                      string "com.canonical.indicator.root"
+18:04:46.380                )
+18:04:46.388                dict entry(
+18:04:46.396                   string ":submenu"
+18:04:46.407                   variant                      struct {
+18:04:46.418                         uint32 1
+18:04:46.429                         uint32 0
+18:04:46.440                      }
+18:04:46.452                )
+18:04:46.462             ]
+18:04:46.477          ]
+18:04:46.487       }
+18:04:46.495    ]
+18:04:46.508 method return time=1797617074.617451 sender=:1.29 -> destination=:1.129 serial=37 reply_serial=41
+18:04:46.520    array [
+18:04:46.527       dict entry(
+18:04:46.539          string "volume-sync"
+18:04:46.550          struct {
+18:04:46.558             boolean true
+18:04:46.569             signature "t"
+18:04:46.576             array [
+18:04:46.591                variant                   uint64 0
+18:04:46.598             ]
+18:04:46.609          }
+18:04:46.617       )
+18:04:46.628       dict entry(
+18:04:46.638          string "desktop-settings"
+18:04:46.645          struct {
+18:04:46.655             boolean true
+18:04:46.663             signature ""
+18:04:46.674             array [
+18:04:46.682             ]
+18:04:46.693          }
+18:04:46.705       )
+18:04:46.715       dict entry(
+18:04:46.728          string "root"
+18:04:46.738          struct {
+18:04:46.747             boolean true
+18:04:46.753             signature ""
+18:04:46.765             array [
+18:04:46.773                variant                   array [
+18:04:46.783                      dict entry(
+18:04:46.794                         string "title"
+18:04:46.802                         variant                            string "Звук"
+18:04:46.812                      )
+18:04:46.820                      dict entry(
+18:04:46.829                         string "accessible-desc"
+18:04:46.837                         variant                            string "Громкость (44%)"
+18:04:46.848                      )
+18:04:46.855                      dict entry(
+18:04:46.865                         string "icon"
+18:04:46.874                         variant                            struct {
+18:04:46.882                               string "themed"
+18:04:46.890                               variant                                  array [
+18:04:46.900                                     string "audio-volume-medium-panel"
+18:04:46.907                                     string "audio-volume-medium"
+18:04:46.917                                     string "audio-volume"
+18:04:46.928                                     string "audio"
+18:04:46.936                                     string "audio-volume-medium-panel-symbolic"
+18:04:46.946                                     string "audio-volume-medium-symbolic"
+18:04:46.954                                     string "audio-volume-symbolic"
+18:04:46.963                                     string "audio-symbolic"
+18:04:46.972                                  ]
+18:04:46.984                            }
+18:04:46.993                      )
+18:04:47.001                      dict entry(
+18:04:47.008                         string "visible"
+18:04:47.017                         variant                            boolean true
+18:04:47.025                      )
+18:04:47.034                   ]
+18:04:47.041             ]
+18:04:47.050          }
+18:04:47.057       )
+18:04:47.067       dict entry(
+18:04:47.075          string "high-volume"
+18:04:47.085          struct {
+18:04:47.093             boolean true
+18:04:47.101             signature ""
+18:04:47.109             array [
+18:04:47.118                variant                   boolean false
+18:04:47.126             ]
+18:04:47.138          }
+18:04:47.148       )
+18:04:47.155       dict entry(
+18:04:47.163          string "silent-mode"
+18:04:47.175          struct {
+18:04:47.184             boolean true
+18:04:47.191             signature ""
+18:04:47.198             array [
+18:04:47.209                variant                   boolean false
+18:04:47.216             ]
+18:04:47.227          }
+18:04:47.234       )
+18:04:47.244       dict entry(
+18:04:47.251          string "play.firefox_firefox.desktop"
+18:04:47.261          struct {
+18:04:47.270             boolean true
+18:04:47.277             signature ""
+18:04:47.288             array [
+18:04:47.295                variant                   string "Paused"
+18:04:47.308             ]
+18:04:47.318          }
+18:04:47.327       )
+18:04:47.336       dict entry(
+18:04:47.343          string "previous.firefox_firefox.desktop"
+18:04:47.350          struct {
+18:04:47.359             boolean true
+18:04:47.368             signature ""
+18:04:47.377             array [
+18:04:47.385             ]
+18:04:47.395          }
+18:04:47.403       )
+18:04:47.412       dict entry(
+18:04:47.421          string "mic-volume"
+18:04:47.433          struct {
+18:04:47.443             boolean true
+18:04:47.451             signature ""
+18:04:47.461             array [
+18:04:47.469                variant                   double 0.668335
+18:04:47.479             ]
+18:04:47.488          }
+18:04:47.498       )
+18:04:47.506       dict entry(
+18:04:47.516          string "volume"
+18:04:47.525          struct {
+18:04:47.533             boolean true
+18:04:47.543             signature "i"
+18:04:47.551             array [
+18:04:47.561                variant                   double 0.446686
+18:04:47.569             ]
+18:04:47.579          }
+18:04:47.586       )
+18:04:47.597       dict entry(
+18:04:47.604          string "firefox_firefox.desktop.greeter"
+18:04:47.615          struct {
+18:04:47.623             boolean true
+18:04:47.634             signature ""
+18:04:47.642             array [
+18:04:47.653                variant                   array [
+18:04:47.664                      dict entry(
+18:04:47.673                         string "running"
+18:04:47.682                         variant                            boolean false
+18:04:47.691                      )
+18:04:47.701                      dict entry(
+18:04:47.709                         string "state"
+18:04:47.721                         variant                            string "Paused"
+18:04:47.729                      )
+18:04:47.738                   ]
+18:04:47.746             ]
+18:04:47.755          }
+18:04:47.766       )
+18:04:47.776       dict entry(
+18:04:47.793          string "scroll"
+18:04:47.804          struct {
+18:04:47.822             boolean true
+18:04:47.830             signature "i"
+18:04:47.840             array [
+18:04:47.850             ]
+18:04:47.860          }
+18:04:47.871       )
+18:04:47.878       dict entry(
+18:04:47.889          string "mute"
+18:04:47.896          struct {
+18:04:47.905             boolean true
+18:04:47.913             signature ""
+18:04:47.924             array [
+18:04:47.934                variant                   boolean false
+18:04:47.942             ]
+18:04:47.950          }
+18:04:47.959       )
+18:04:47.967       dict entry(
+18:04:47.978          string "firefox_firefox.desktop"
+18:04:47.990          struct {
+18:04:48.002             boolean true
+18:04:48.008             signature ""
+18:04:48.017             array [
+18:04:48.026                variant                   array [
+18:04:48.036                      dict entry(
+18:04:48.043                         string "running"
+18:04:48.053                         variant                            boolean false
+18:04:48.062                      )
+18:04:48.073                      dict entry(
+18:04:48.080                         string "state"
+18:04:48.090                         variant                            string "Paused"
+18:04:48.098                      )
+18:04:48.109                   ]
+18:04:48.116             ]
+18:04:48.126          }
+18:04:48.134       )
+18:04:48.143       dict entry(
+18:04:48.152          string "indicator-shown"
+18:04:48.163          struct {
+18:04:48.177             boolean true
+18:04:48.191             signature ""
+18:04:48.209             array [
+18:04:48.230                variant                   boolean false
+18:04:48.244             ]
+18:04:48.257          }
+18:04:48.267       )
+18:04:48.279       dict entry(
+18:04:48.291          string "play-playlist.firefox_firefox.desktop"
+18:04:48.299          struct {
+18:04:48.313             boolean true
+18:04:48.325             signature "s"
+18:04:48.333             array [
+18:04:48.345             ]
+18:04:48.358          }
+18:04:48.367       )
+18:04:48.378       dict entry(
+18:04:48.385          string "next.firefox_firefox.desktop"
+18:04:48.397          struct {
+18:04:48.406             boolean true
+18:04:48.417             signature ""
+18:04:48.430             array [
+18:04:48.437             ]
+18:04:48.447          }
+18:04:48.456       )
+18:04:48.466    ]
+18:04:48.474 method return time=1797617074.617632 sender=org.freedesktop.DBus -> destination=:1.29 serial=26 reply_serial=38
+18:04:48.486 method return time=1797617074.617634 sender=org.freedesktop.DBus -> destination=:1.29 serial=27 reply_serial=39
+18:04:48.497    string ":1.129"
+18:04:48.506 method return time=1797617074.617658 sender=:1.29 -> destination=:1.129 serial=40 reply_serial=43
+18:04:48.517    array [
+18:04:48.527       struct {
+18:04:48.536          uint32 0
+18:04:48.549          uint32 0
+18:04:48.561          array [
+18:04:48.569             array [
+18:04:48.581                dict entry(
+18:04:48.589                   string "action"
+18:04:48.603                   variant                      string "indicator.root"
+18:04:48.610                )
+18:04:48.623                dict entry(
+18:04:48.632                   string "submenu-action"
+18:04:48.645                   variant                      string "indicator.indicator-shown"
+18:04:48.658                )
+18:04:48.668                dict entry(
+18:04:48.677                   string "x-canonical-type"
+18:04:48.689                   variant                      string "com.canonical.indicator.root"
+18:04:48.699                )
+18:04:48.711                dict entry(
+18:04:48.723                   string "x-canonical-secondary-action"
+18:04:48.731                   variant                      string "indicator.mute"
+18:04:48.742                )
+18:04:48.749                dict entry(
+18:04:48.761                   string "x-canonical-scroll-action"
+18:04:48.774                   variant                      string "indicator.scroll"
+18:04:48.788                )
+18:04:48.796                dict entry(
+18:04:48.808                   string ":submenu"
+18:04:48.817                   variant                      struct {
+18:04:48.826                         uint32 1
+18:04:48.836                         uint32 0
+18:04:48.846                      }
+18:04:48.857                )
+18:04:48.865             ]
+18:04:48.873          ]
+18:04:48.881       }
+18:04:48.890    ]
+18:04:48.898 method return time=1797617074.617693 sender=org.freedesktop.DBus -> destination=:1.129 serial=40 reply_serial=47
+18:04:48.908 method return time=1797617074.617694 sender=org.freedesktop.DBus -> destination=:1.129 serial=41 reply_serial=49
+18:04:48.917 method return time=1797617074.617695 sender=org.freedesktop.DBus -> destination=:1.129 serial=42 reply_serial=51
+18:04:48.926 method return time=1797617074.617697 sender=org.freedesktop.DBus -> destination=:1.129 serial=43 reply_serial=53
+18:04:48.933 method return time=1797617074.620332 sender=:1.27 -> destination=:1.129 serial=69 reply_serial=48
+18:04:48.942    array [
+18:04:48.951       dict entry(
+18:04:48.960          string "switch-to-greeter"
+18:04:48.971          struct {
+18:04:48.978             boolean true
+18:04:48.988             signature ""
+18:04:48.996             array [
+18:04:49.007             ]
+18:04:49.015          }
+18:04:49.027       )
+18:04:49.036       dict entry(
+18:04:49.044          string "hibernate"
+18:04:49.052          struct {
+18:04:49.062             boolean true
+18:04:49.072             signature ""
+18:04:49.081             array [
+18:04:49.089             ]
+18:04:49.102          }
+18:04:49.112       )
+18:04:49.120       dict entry(
+18:04:49.133          string "suspend"
+18:04:49.150          struct {
+18:04:49.162             boolean true
+18:04:49.169             signature ""
+18:04:49.179             array [
+18:04:49.186             ]
+18:04:49.196          }
+18:04:49.204       )
+18:04:49.212       dict entry(
+18:04:49.221          string "logout"
+18:04:49.233          struct {
+18:04:49.243             boolean true
+18:04:49.253             signature ""
+18:04:49.262             array [
+18:04:49.275             ]
+18:04:49.289          }
+18:04:49.302       )
+18:04:49.317       dict entry(
+18:04:49.331          string "settings"
+18:04:49.340          struct {
+18:04:49.352             boolean true
+18:04:49.362             signature ""
+18:04:49.370             array [
+18:04:49.380             ]
+18:04:49.388          }
+18:04:49.397       )
+18:04:49.406       dict entry(
+18:04:49.418          string "help"
+18:04:49.428          struct {
+18:04:49.438             boolean true
+18:04:49.448             signature ""
+18:04:49.456             array [
+18:04:49.468             ]
+18:04:49.475          }
+18:04:49.484       )
+18:04:49.491       dict entry(
+18:04:49.499          string "switch-to-screensaver"
+18:04:49.509          struct {
+18:04:49.519             boolean true
+18:04:49.528             signature ""
+18:04:49.537             array [
+18:04:49.548             ]
+18:04:49.556          }
+18:04:49.564       )
+18:04:49.573       dict entry(
+18:04:49.582          string "reboot"
+18:04:49.590          struct {
+18:04:49.600             boolean true
+18:04:49.608             signature ""
+18:04:49.616             array [
+18:04:49.626             ]
+18:04:49.636          }
+18:04:49.643       )
+18:04:49.653       dict entry(
+18:04:49.661          string "_header"
+18:04:49.671          struct {
+18:04:49.678             boolean true
+18:04:49.689             signature ""
+18:04:49.697             array [
+18:04:49.707                variant                   array [
+18:04:49.714                      dict entry(
+18:04:49.724                         string "accessible-desc"
+18:04:49.732                         variant                            string "Сообщение системы"
+18:04:49.743                      )
+18:04:49.752                      dict entry(
+18:04:49.763                         string "icon"
+18:04:49.774                         variant                            struct {
+18:04:49.783                               string "themed"
+18:04:49.792                               variant                                  array [
+18:04:49.803                                     string "system-devices-panel"
+18:04:49.812                                     string "system-devices"
+18:04:49.820                                     string "system"
+18:04:49.832                                     string "system-devices-panel-symbolic"
+18:04:49.842                                     string "system-devices-symbolic"
+18:04:49.852                                     string "system-symbolic"
+18:04:49.863                                  ]
+18:04:49.871                            }
+18:04:49.881                      )
+18:04:49.890                      dict entry(
+18:04:49.900                         string "visible"
+18:04:49.908                         variant                            boolean true
+18:04:49.919                      )
+18:04:49.927                   ]
+18:04:49.936             ]
+18:04:49.945          }
+18:04:49.953       )
+18:04:49.961       dict entry(
+18:04:49.971          string "about"
+18:04:49.982          struct {
+18:04:49.989             boolean true
+18:04:49.999             signature ""
+18:04:50.008             array [
+18:04:50.019             ]
+18:04:50.026          }
+18:04:50.037       )
+18:04:50.045       dict entry(
+18:04:50.053          string "power-off"
+18:04:50.061          struct {
+18:04:50.071             boolean true
+18:04:50.081             signature ""
+18:04:50.089             array [
+18:04:50.101             ]
+18:04:50.108          }
+18:04:50.119       )
+18:04:50.126       dict entry(
+18:04:50.135          string "switch-to-guest"
+18:04:50.144          struct {
+18:04:50.151             boolean true
+18:04:50.161             signature ""
+18:04:50.168             array [
+18:04:50.178                variant                   array [
+18:04:50.186                      dict entry(
+18:04:50.195                         string "is-active"
+18:04:50.204                         variant                            boolean false
+18:04:50.212                      )
+18:04:50.222                      dict entry(
+18:04:50.230                         string "is-logged-in"
+18:04:50.240                         variant                            boolean false
+18:04:50.248                      )
+18:04:50.261                   ]
+18:04:50.269             ]
+18:04:50.278          }
+18:04:50.287       )
+18:04:50.296       dict entry(
+18:04:50.308          string "online-accounts"
+18:04:50.315          struct {
+18:04:50.325             boolean true
+18:04:50.333             signature ""
+18:04:50.341             array [
+18:04:50.354             ]
+18:04:50.366          }
+18:04:50.379       )
+18:04:50.386       dict entry(
+18:04:50.402          string "switch-to-user"
+18:04:50.412          struct {
+18:04:50.422             boolean true
+18:04:50.431             signature "s"
+18:04:50.439             array [
+18:04:50.447                variant                   array [
+18:04:50.453                      dict entry(
+18:04:50.461                         string "active-user"
+18:04:50.472                         variant                            string "mike"
+18:04:50.479                      )
+18:04:50.489                      dict entry(
+18:04:50.496                         string "logged-in-users"
+18:04:50.508                         variant                            array [
+18:04:50.516                               string "mike"
+18:04:50.525                            ]
+18:04:50.534                      )
+18:04:50.541                   ]
+18:04:50.548             ]
+18:04:50.560          }
+18:04:50.567       )
+18:04:50.578    ]
+18:04:50.589 method return time=1797617075.173182 sender=org.freedesktop.DBus -> destination=:1.27 serial=46 reply_serial=70
+18:04:50.599 method return time=1797617075.173186 sender=org.freedesktop.DBus -> destination=:1.27 serial=47 reply_serial=71
+18:04:50.609    string ":1.129"
+18:04:50.617 method return time=1797617075.173189 sender=:1.27 -> destination=:1.129 serial=72 reply_serial=50
+18:04:50.634    array [
+18:04:50.647       struct {
+18:04:50.657          uint32 0
+18:04:50.665          uint32 0
+18:04:50.678          array [
+18:04:50.686             array [
+18:04:50.696                dict entry(
+18:04:50.707                   string "action"
+18:04:50.716                   variant                      string "indicator._header"
+18:04:50.724                )
+18:04:50.733                dict entry(
+18:04:50.742                   string "x-canonical-type"
+18:04:50.752                   variant                      string "com.canonical.indicator.root"
+18:04:50.759                )
+18:04:50.772                dict entry(
+18:04:50.781                   string ":submenu"
+18:04:50.790                   variant                      struct {
+18:04:50.799                         uint32 1
+18:04:50.808                         uint32 0
+18:04:50.818                      }
+18:04:50.826                )
+18:04:50.835             ]
+18:04:50.843          ]
+18:04:50.852       }
+18:04:50.860    ]
+18:04:50.870 method return time=1797617075.173213 sender=:1.46 -> destination=:1.129 serial=69 reply_serial=52
+18:04:50.882    array [
+18:04:50.889       dict entry(
+18:04:50.899          string "next"
+18:04:50.906          struct {
+18:04:50.917             boolean true
+18:04:50.924             signature ""
+18:04:50.939             array [
+18:04:50.948             ]
+18:04:50.957          }
+18:04:50.966       )
+18:04:50.977       dict entry(
+18:04:50.987          string "locked_scroll"
+18:04:50.996          struct {
+18:04:51.005             boolean true
+18:04:51.015             signature "i"
+18:04:51.024             array [
+18:04:51.033             ]
+18:04:51.041          }
+18:04:51.052       )
+18:04:51.060       dict entry(
+18:04:51.070          string "map"
+18:04:51.078          struct {
+18:04:51.090             boolean true
+18:04:51.100             signature ""
+18:04:51.107             array [
+18:04:51.116             ]
+18:04:51.125          }
+18:04:51.134       )
+18:04:51.141       dict entry(
+18:04:51.148          string "settings"
+18:04:51.156          struct {
+18:04:51.165             boolean true
+18:04:51.175             signature ""
+18:04:51.182             array [
+18:04:51.193             ]
+18:04:51.202          }
+18:04:51.211       )
+18:04:51.218       dict entry(
+18:04:51.228          string "active"
+18:04:51.237          struct {
+18:04:51.245             boolean true
+18:04:51.251             signature "u"
+18:04:51.260             array [
+18:04:51.268                variant                   uint32 0
+18:04:51.276             ]
+18:04:51.284          }
+18:04:51.293       )
+18:04:51.301       dict entry(
+18:04:51.311          string "locked_next"
+18:04:51.320          struct {
+18:04:51.329             boolean true
+18:04:51.337             signature ""
+18:04:51.346             array [
+18:04:51.355             ]
+18:04:51.364          }
+18:04:51.375       )
+18:04:51.383       dict entry(
+18:04:51.391          string "current"
+18:04:51.399          struct {
+18:04:51.407             boolean true
+18:04:51.416             signature "u"
+18:04:51.426             array [
+18:04:51.435                variant                   uint32 0
+18:04:51.444             ]
+18:04:51.453          }
+18:04:51.463       )
+18:04:51.470       dict entry(
+18:04:51.481          string "scroll"
+18:04:51.490          struct {
+18:04:51.498             boolean true
+18:04:51.506             signature "i"
+18:04:51.516             array [
+18:04:51.525             ]
+18:04:51.534          }
+18:04:51.542       )
+18:04:51.551       dict entry(
+18:04:51.559          string "indicator"
+18:04:51.568          struct {
+18:04:51.576             boolean true
+18:04:51.585             signature ""
+18:04:51.597             array [
+18:04:51.606                variant                   array [
+18:04:51.616                      dict entry(
+18:04:51.623                         string "visible"
+18:04:51.634                         variant                            boolean true
+18:04:51.644                      )
+18:04:51.653                      dict entry(
+18:04:51.661                         string "title"
+18:04:51.671                         variant                            string "Английская (Великобритания)"
+18:04:51.681                      )
+18:04:51.689                      dict entry(
+18:04:51.699                         string "accessible-desc"
+18:04:51.706                         variant                            string "Источник ввода Английская (Великобритания)"
+18:04:51.715                      )
+18:04:51.723                      dict entry(
+18:04:51.733                         string "icon"
+18:04:51.741                         variant                            struct {
+18:04:51.749                               string "themed"
+18:04:51.758                               variant                                  array [
+18:04:51.766                                     string "indicator-keyboard-En-1"
+18:04:51.776                                     string "input-keyboard-symbolic"
+18:04:51.789                                     string "input-keyboard"
+18:04:51.797                                     string "indicator-keyboard-En-1-symbolic"
+18:04:51.808                                  ]
+18:04:51.816                            }
+18:04:51.826                      )
+18:04:51.837                   ]
+18:04:51.844             ]
+18:04:51.858          }
+18:04:51.866       )
+18:04:51.880       dict entry(
+18:04:51.888          string "chart"
+18:04:51.899          struct {
+18:04:51.910             boolean true
+18:04:51.920             signature ""
+18:04:51.929             array [
+18:04:51.938             ]
+18:04:51.944          }
+18:04:51.952       )
+18:04:51.961    ]
+18:04:51.971 method return time=1797617075.638686 sender=org.freedesktop.DBus -> destination=:1.46 serial=53 reply_serial=70
+18:04:51.978 method return time=1797617075.638690 sender=org.freedesktop.DBus -> destination=:1.46 serial=54 reply_serial=71
+18:04:51.987    string ":1.129"
+18:04:51.995 method return time=1797617075.638693 sender=:1.46 -> destination=:1.129 serial=72 reply_serial=54
+18:04:52.002    array [
+18:04:52.011       struct {
+18:04:52.018          uint32 0
+18:04:52.029          uint32 0
+18:04:52.038          array [
+18:04:52.047             array [
+18:04:52.057                dict entry(
+18:04:52.064                   string "action"
+18:04:52.073                   variant                      string "indicator.indicator"
+18:04:52.081                )
+18:04:52.090                dict entry(
+18:04:52.099                   string "x-canonical-type"
+18:04:52.107                   variant                      string "com.canonical.indicator.root"
+18:04:52.115                )
+18:04:52.123                dict entry(
+18:04:52.132                   string "x-canonical-secondary-action"
+18:04:52.143                   variant                      string "indicator.locked_next"
+18:04:52.151                )
+18:04:52.158                dict entry(
+18:04:52.167                   string "x-canonical-scroll-action"
+18:04:52.178                   variant                      string "indicator.locked_scroll"
+18:04:52.186                )
+18:04:52.199                dict entry(
+18:04:52.208                   string ":submenu"
+18:04:52.217                   variant                      struct {
+18:04:52.226                         uint32 1
+18:04:52.234                         uint32 0
+18:04:52.243                      }
+18:04:52.252                )
+18:04:52.262             ]
+18:04:52.271          ]
+18:04:52.280       }
+18:04:52.289    ]
+18:04:52.298 method return time=1797617075.638724 sender=org.freedesktop.DBus -> destination=:1.129 serial=44 reply_serial=55
+18:04:52.305 method return time=1797617075.638726 sender=org.freedesktop.DBus -> destination=:1.129 serial=45 reply_serial=57
+18:04:52.317 method return time=1797617075.638727 sender=:1.29 -> destination=:1.129 serial=41 reply_serial=60
+18:04:52.324    array [
+18:04:52.336       struct {
+18:04:52.344          uint32 1
+18:04:52.355          uint32 0
+18:04:52.366          array [
+18:04:52.373             array [
+18:04:52.383                dict entry(
+18:04:52.391                   string ":section"
+18:04:52.402                   variant                      struct {
+18:04:52.410                         uint32 1
+18:04:52.422                         uint32 1
+18:04:52.429                      }
+18:04:52.439                )
+18:04:52.449             ]
+18:04:52.458          ]
+18:04:52.468       }
+18:04:52.477       struct {
+18:04:52.487          uint32 1
+18:04:52.496          uint32 1
+18:04:52.506          array [
+18:04:52.514             array [
+18:04:52.530                dict entry(
+18:04:52.540                   string "action"
+18:04:52.548                   variant                      string "indicator.mute"
+18:04:52.560                )
+18:04:52.569                dict entry(
+18:04:52.577                   string "label"
+18:04:52.584                   variant                      string "Выключить звук"
+18:04:52.595                )
+18:04:52.604             ]
+18:04:52.612             array [
+18:04:52.623                dict entry(
+18:04:52.631                   string "x-canonical-sync-action"
+18:04:52.641                   variant                      string "indicator.volume-sync"
+18:04:52.649                )
+18:04:52.659                dict entry(
+18:04:52.666                   string "label"
+18:04:52.676                   variant                      string "Громкость"
+18:04:52.684                )
+18:04:52.695                dict entry(
+18:04:52.703                   string "max-value"
+18:04:52.714                   variant                      double 1
+18:04:52.722                )
+18:04:52.732                dict entry(
+18:04:52.742                   string "x-canonical-type"
+18:04:52.750                   variant                      string "com.canonical.unity.slider"
+18:04:52.757                )
+18:04:52.765                dict entry(
+18:04:52.774                   string "target"
+18:04:52.786                   variant                      int32 0
+18:04:52.799                )
+18:04:52.808                dict entry(
+18:04:52.817                   string "min-icon"
+18:04:52.824                   variant                      struct {
+18:04:52.834                         string "themed"
+18:04:52.841                         variant                            array [
+18:04:52.851                               string "audio-volume-low-zero-panel"
+18:04:52.860                               string "audio-volume-low-zero"
+18:04:52.868                               string "audio-volume-low"
+18:04:52.876                               string "audio-volume"
+18:04:52.886                               string "audio"
+18:04:52.897                               string "audio-volume-low-zero-panel-symbolic"
+18:04:52.905                               string "audio-volume-low-zero-symbolic"
+18:04:52.916                               string "audio-volume-low-symbolic"
+18:04:52.926                               string "audio-volume-symbolic"
+18:04:52.933                               string "audio-symbolic"
+18:04:52.942                            ]
+18:04:52.951                      }
+18:04:52.960                )
+18:04:52.968                dict entry(
+18:04:52.975                   string "max-icon"
+18:04:52.987                   variant                      struct {
+18:04:52.996                         string "themed"
+18:04:53.005                         variant                            array [
+18:04:53.016                               string "audio-volume-high-panel"
+18:04:53.024                               string "audio-volume-high"
+18:04:53.034                               string "audio-volume"
+18:04:53.044                               string "audio"
+18:04:53.054                               string "audio-volume-high-panel-symbolic"
+18:04:53.062                               string "audio-volume-high-symbolic"
+18:04:53.070                               string "audio-volume-symbolic"
+18:04:53.078                               string "audio-symbolic"
+18:04:53.089                            ]
+18:04:53.098                      }
+18:04:53.108                )
+18:04:53.119                dict entry(
+18:04:53.126                   string "action"
+18:04:53.136                   variant                      string "indicator.volume"
+18:04:53.143                )
+18:04:53.155                dict entry(
+18:04:53.163                   string "min-value"
+18:04:53.171                   variant                      double 0
+18:04:53.181                )
+18:04:53.191                dict entry(
+18:04:53.200                   string "step"
+18:04:53.210                   variant                      double 0.01
+18:04:53.220                )
+18:04:53.227             ]
+18:04:53.236             array [
+18:04:53.243                dict entry(
+18:04:53.255                   string "max-icon"
+18:04:53.262                   variant                      struct {
+18:04:53.272                         string "themed"
+18:04:53.278                         variant                            array [
+18:04:53.288                               string "audio-input-microphone-high-panel"
+18:04:53.296                               string "audio-input-microphone-high"
+18:04:53.304                               string "audio-input-microphone"
+18:04:53.314                               string "audio-input"
+18:04:53.327                               string "audio"
+18:04:53.338                               string "audio-input-microphone-high-panel-symbolic"
+18:04:53.348                               string "audio-input-microphone-high-symbolic"
+18:04:53.356                               string "audio-input-microphone-symbolic"
+18:04:53.364                               string "audio-input-symbolic"
+18:04:53.374                               string "audio-symbolic"
+18:04:53.384                            ]
+18:04:53.393                      }
+18:04:53.401                )
+18:04:53.410                dict entry(
+18:04:53.419                   string "max-value"
+18:04:53.427                   variant                      double 1
+18:04:53.436                )
+18:04:53.446                dict entry(
+18:04:53.454                   string "min-icon"
+18:04:53.463                   variant                      struct {
+18:04:53.474                         string "themed"
+18:04:53.482                         variant                            array [
+18:04:53.489                               string "audio-input-microphone-low-zero-panel"
+18:04:53.497                               string "audio-input-microphone-low-zero"
+18:04:53.506                               string "audio-input-microphone-low"
+18:04:53.514                               string "audio-input-microphone"
+18:04:53.524                               string "audio-input"
+18:04:53.530                               string "audio"
+18:04:53.539                               string "audio-input-microphone-low-zero-panel-symbolic"
+18:04:53.551                               string "audio-input-microphone-low-zero-symbolic"
+18:04:53.560                               string "audio-input-microphone-low-symbolic"
+18:04:53.569                               string "audio-input-microphone-symbolic"
+18:04:53.579                               string "audio-input-symbolic"
+18:04:53.590                               string "audio-symbolic"
+18:04:53.598                            ]
+18:04:53.610                      }
+18:04:53.621                )
+18:04:53.629                dict entry(
+18:04:53.642                   string "x-canonical-type"
+18:04:53.651                   variant                      string "com.canonical.unity.slider"
+18:04:53.661                )
+18:04:53.673                dict entry(
+18:04:53.681                   string "step"
+18:04:53.690                   variant                      double 0.01
+18:04:53.699                )
+18:04:53.709                dict entry(
+18:04:53.718                   string "label"
+18:04:53.729                   variant                      string "Громкость микрофона"
+18:04:53.739                )
+18:04:53.747                dict entry(
+18:04:53.757                   string "action"
+18:04:53.766                   variant                      string "indicator.mic-volume"
+18:04:53.779                )
+18:04:53.790                dict entry(
+18:04:53.799                   string "min-value"
+18:04:53.811                   variant                      double 0
+18:04:53.818                )
+18:04:53.827             ]
+18:04:53.833          ]
+18:04:53.844       }
+18:04:53.852    ]
+18:04:53.863 method return time=1797617076.204774 sender=:1.58 -> destination=:1.129 serial=133 reply_serial=59
+18:04:53.872    array [
+18:04:53.881       struct {
+18:04:53.890          uint32 1
+18:04:53.898          uint32 0
+18:04:53.908          array [
+18:04:53.916             array [
+18:04:53.925                dict entry(
+18:04:53.932                   string ":section"
+18:04:53.939                   variant                      struct {
+18:04:53.949                         uint32 1
+18:04:53.958                         uint32 1
+18:04:53.967                      }
+18:04:53.976                )
+18:04:53.984             ]
+18:04:53.992             array [
+18:04:54.002                dict entry(
+18:04:54.012                   string ":section"
+18:04:54.020                   variant                      struct {
+18:04:54.030                         uint32 1
+18:04:54.037                         uint32 2
+18:04:54.046                      }
+18:04:54.054                )
+18:04:54.064             ]
+18:04:54.072             array [
+18:04:54.083                dict entry(
+18:04:54.091                   string ":section"
+18:04:54.100                   variant                      struct {
+18:04:54.107                         uint32 1
+18:04:54.116                         uint32 3
+18:04:54.122                      }
+18:04:54.135                )
+18:04:54.143             ]
+18:04:54.153             array [
+18:04:54.162                dict entry(
+18:04:54.172                   string ":section"
+18:04:54.181                   variant                      struct {
+18:04:54.189                         uint32 1
+18:04:54.198                         uint32 4
+18:04:54.207                      }
+18:04:54.215                )
+18:04:54.226             ]
+18:04:54.234          ]
+18:04:54.241       }
+18:04:54.251       struct {
+18:04:54.258          uint32 1
+18:04:54.270          uint32 1
+18:04:54.281          array [
+18:04:54.289             array [
+18:04:54.299                dict entry(
+18:04:54.308                   string "label"
+18:04:54.319                   variant                      string "п'ятниця, 18 грудня 2026"
+18:04:54.329                )
+18:04:54.339                dict entry(
+18:04:54.350                   string "icon"
+18:04:54.358                   variant                      struct {
+18:04:54.371                         string "themed"
+18:04:54.382                         variant                            array [
+18:04:54.389                               string "calendar"
+18:04:54.400                               string "calendar-symbolic"
+18:04:54.408                            ]
+18:04:54.422                      }
+18:04:54.436                )
+18:04:54.447             ]
+18:04:54.454             array [
+18:04:54.462                dict entry(
+18:04:54.472                   string "action"
+18:04:54.479                   variant                      string "indicator.calendar"
+18:04:54.488                )
+18:04:54.495                dict entry(
+18:04:54.505                   string "x-canonical-type"
+18:04:54.516                   variant                      string "com.canonical.indicator.calendar"
+18:04:54.524                )
+18:04:54.535                dict entry(
+18:04:54.544                   string "target"
+18:04:54.553                   variant                      int64 0
+18:04:54.561                )
+18:04:54.571                dict entry(
+18:04:54.580                   string "label"
+18:04:54.589                   variant                      string "[calendar]"
+18:04:54.598                )
+18:04:54.607             ]
+18:04:54.615          ]
+18:04:54.625       }
+18:04:54.632    ]
+18:04:54.640 method return time=1797617076.888213 sender=:1.25 -> destination=:1.129 serial=23 reply_serial=56
+18:04:54.648    array [
+18:04:54.657       dict entry(
+18:04:54.664          string "activate-settings"
+18:04:54.674          struct {
+18:04:54.685             boolean true
+18:04:54.693             signature ""
+18:04:54.704             array [
+18:04:54.713             ]
+18:04:54.724          }
+18:04:54.734       )
+18:04:54.743       dict entry(
+18:04:54.753          string "show-time"
+18:04:54.762          struct {
+18:04:54.772             boolean true
+18:04:54.782             signature ""
+18:04:54.794             array [
+18:04:54.803                variant                   boolean false
+18:04:54.813             ]
+18:04:54.823          }
+18:04:54.831       )
+18:04:54.841       dict entry(
+18:04:54.849          string "device-state"
+18:04:54.858          struct {
+18:04:54.865             boolean false
+18:04:54.874             signature ""
+18:04:54.881             array [
+18:04:54.890                variant                   string "unknown"
+18:04:54.898             ]
+18:04:54.908          }
+18:04:54.915       )
+18:04:54.926       dict entry(
+18:04:54.933          string "_header"
+18:04:54.944          struct {
+18:04:54.950             boolean true
+18:04:54.960             signature ""
+18:04:54.970             array [
+18:04:54.978                variant                   array [
+18:04:54.986                      dict entry(
+18:04:54.996                         string "title"
+18:04:55.004                         variant                            string "Батарея"
+18:04:55.014                      )
+18:04:55.021                      dict entry(
+18:04:55.031                         string "visible"
+18:04:55.039                         variant                            boolean false
+18:04:55.049                      )
+18:04:55.058                      dict entry(
+18:04:55.066                         string "accessible-desc"
+18:04:55.074                         variant                            string "Сетевой адаптер"
+18:04:55.084                      )
+18:04:55.092                      dict entry(
+18:04:55.102                         string "icon"
+18:04:55.114                         variant                            struct {
+18:04:55.121                               string "themed"
+18:04:55.131                               variant                                  array [
+18:04:55.142                                     string "unity-ac-adapter-symbolic"
+18:04:55.150                                     string "unity-ac-adapter"
+18:04:55.158                                     string "ac-adapter-symbolic"
+18:04:55.168                                     string "ac-adapter"
+18:04:55.176                                  ]
+18:04:55.187                            }
+18:04:55.197                      )
+18:04:55.205                   ]
+18:04:55.214             ]
+18:04:55.224          }
+18:04:55.234       )
+18:04:55.242       dict entry(
+18:04:55.251          string "auto-brightness"
+18:04:55.262          struct {
+18:04:55.269             boolean true
+18:04:55.278             signature ""
+18:04:55.287             array [
+18:04:55.296                variant                   boolean false
+18:04:55.303             ]
+18:04:55.313          }
+18:04:55.321       )
+18:04:55.332       dict entry(
+18:04:55.340          string "activate-statistics"
+18:04:55.350          struct {
+18:04:55.358             boolean true
+18:04:55.367             signature "s"
+18:04:55.375             array [
+18:04:55.385             ]
+18:04:55.393          }
+18:04:55.402       )
+18:04:55.410       dict entry(
+18:04:55.419          string "battery-level"
+18:04:55.426          struct {
+18:04:55.435             boolean false
+18:04:55.442             signature ""
+18:04:55.453             array [
+18:04:55.462                variant                   uint32 0
+18:04:55.472             ]
+18:04:55.481          }
+18:04:55.489       )
+18:04:55.498       dict entry(
+18:04:55.506          string "brightness"
+18:04:55.513          struct {
+18:04:55.524             boolean true
+18:04:55.534             signature ""
+18:04:55.542             array [
+18:04:55.552                variant                   double 0
+18:04:55.561             ]
+18:04:55.573          }
+18:04:55.581       )
+18:04:55.588       dict entry(
+18:04:55.596          string "show-percentage"
+18:04:55.607          struct {
+18:04:55.615             boolean true
+18:04:55.627             signature ""
+18:04:55.636             array [
+18:04:55.644                variant                   boolean false
+18:04:55.653             ]
+18:04:55.661          }
+18:04:55.670       )
+18:04:55.677    ]
+18:04:55.690 method return time=1797617076.888317 sender=org.freedesktop.DBus -> destination=:1.25 serial=17 reply_serial=24
+18:04:55.697 method return time=1797617077.650235 sender=org.freedesktop.DBus -> destination=:1.25 serial=18 reply_serial=25
+18:04:55.708    string ":1.129"
+18:04:55.718 method return time=1797617077.650243 sender=:1.25 -> destination=:1.129 serial=26 reply_serial=58
+18:04:55.727    array [
+18:04:55.735       struct {
+18:04:55.744          uint32 0
+18:04:55.755          uint32 0
+18:04:55.763          array [
+18:04:55.772             array [
+18:04:55.789                dict entry(
+18:04:55.797                   string "action"
+18:04:55.814                   variant                      string "indicator._header"
+18:04:55.833                )
+18:04:55.865                dict entry(
+18:04:55.894                   string "x-canonical-type"
+18:04:55.900                   variant                      string "com.canonical.indicator.root"
+18:04:55.916                )
+18:04:55.927                dict entry(
+18:04:55.951                   string ":submenu"
+18:04:55.967                   variant                      struct {
+18:04:55.981                         uint32 1
+18:04:55.997                         uint32 0
+18:04:56.009                      }
+18:04:56.023                )
+18:04:56.038             ]
+18:04:56.055          ]
+18:04:56.067       }
+18:04:56.079    ]
+18:04:56.092 method return time=1797617077.650269 sender=org.freedesktop.DBus -> destination=:1.129 serial=46 reply_serial=61
+18:04:56.102 method return time=1797617077.650272 sender=org.freedesktop.DBus -> destination=:1.129 serial=47 reply_serial=62
+18:04:56.115    uint32 2
+18:04:56.129 method return time=1797617077.650274 sender=org.freedesktop.DBus -> destination=:1.129 serial=48 reply_serial=63
+18:04:56.141    string ":1.71"
+18:04:56.152 method return time=1797617077.650276 sender=:1.71 -> destination=:1.129 serial=1131 reply_serial=64
+18:04:56.163    string ""
+18:04:56.175 method return time=1797617077.650279 sender=:1.27 -> destination=:1.129 serial=73 reply_serial=67
+18:04:56.187    array [
+18:04:56.198       struct {
+18:04:56.208          uint32 1
+18:04:56.220          uint32 0
+18:04:56.231          array [
+18:04:56.243             array [
+18:04:56.259                dict entry(
+18:04:56.271                   string ":section"
+18:04:56.281                   variant                      struct {
+18:04:56.293                         uint32 1
+18:04:56.305                         uint32 1
+18:04:56.318                      }
+18:04:56.328                )
+18:04:56.344             ]
+18:04:56.361             array [
+18:04:56.374                dict entry(
+18:04:56.386                   string ":section"
+18:04:56.399                   variant                      struct {
+18:04:56.419                         uint32 1
+18:04:56.458                         uint32 2
+18:04:56.479                      }
+18:04:56.502                )
+18:04:56.518             ]
+18:04:56.541          ]
+18:04:56.558       }
+18:04:56.580       struct {
+18:04:56.592          uint32 1
+18:04:56.621          uint32 1
+18:04:56.639          array [
+18:04:56.679             array [
+18:04:56.699                dict entry(
+18:04:56.729                   string "action"
+18:04:56.740                   variant                      string "indicator.switch-to-greeter"
+18:04:56.749                )
+18:04:56.761                dict entry(
+18:04:56.780                   string "label"
+18:04:56.794                   variant                      string "Смена пользователя..."
+18:04:56.810                )
+18:04:56.818             ]
+18:04:56.833          ]
+18:04:56.842       }
+18:04:56.853       struct {
+18:04:56.874          uint32 1
+18:04:56.888          uint32 2
+18:04:56.904          array [
+18:04:56.924             array [
+18:04:56.936                dict entry(
+18:04:56.952                   string "action"
+18:04:56.960                   variant                      string "indicator.suspend"
+18:04:56.975                )
+18:04:56.984                dict entry(
+18:04:56.995                   string "label"
+18:04:57.005                   variant                      string "Ждущий режим"
+18:04:57.024                )
+18:04:57.047             ]
+18:04:57.063          ]
+18:04:57.070       }
+18:04:57.082    ]
+18:04:57.091 method return time=1797617077.650328 sender=:1.71 -> destination=:1.129 serial=1132 reply_serial=68
+18:04:57.099    string ""
+18:04:57.115 method return time=1797617077.650331 sender=:1.46 -> destination=:1.129 serial=73 reply_serial=70
+18:04:57.140    array [
+18:04:57.156       struct {
+18:04:57.169          uint32 1
+18:04:57.194          uint32 0
+18:04:57.206          array [
+18:04:57.219             array [
+18:04:57.229                dict entry(
+18:04:57.237                   string ":section"
+18:04:57.244                   variant                      struct {
+18:04:57.251                         uint32 1
+18:04:57.259                         uint32 1
+18:04:57.266                      }
+18:04:57.274                )
+18:04:57.281             ]
+18:04:57.288             array [
+18:04:57.295                dict entry(
+18:04:57.303                   string ":section"
+18:04:57.310                   variant                      struct {
+18:04:57.318                         uint32 1
+18:04:57.325                         uint32 2
+18:04:57.333                      }
+18:04:57.345                )
+18:04:57.358             ]
+18:04:57.379          ]
+18:04:57.386       }
+18:04:57.404       struct {
+18:04:57.417          uint32 1
+18:04:57.424          uint32 1
+18:04:57.431          array [
+18:04:57.438             array [
+18:04:57.446                dict entry(
+18:04:57.453                   string "action"
+18:04:57.460                   variant                      string "indicator.active"
+18:04:57.468                )
+18:04:57.475                dict entry(
+18:04:57.483                   string "target"
+18:04:57.490                   variant                      uint32 0
+18:04:57.497                )
+18:04:57.504                dict entry(
+18:04:57.512                   string "label"
+18:04:57.518                   variant                      string "Английская (Великобритания)"
+18:04:57.526                )
+18:04:57.533                dict entry(
+18:04:57.540                   string "icon"
+18:04:57.547                   variant                      struct {
+18:04:57.555                         string "themed"
+18:04:57.563                         variant                            array [
+18:04:57.572                               string "indicator-keyboard-En-1"
+18:04:57.580                               string "input-keyboard-symbolic"
+18:04:57.587                               string "input-keyboard"
+18:04:57.595                               string "indicator-keyboard-En-1-symbolic"
+18:04:57.601                            ]
+18:04:57.608                      }
+18:04:57.616                )
+18:04:57.624             ]
+18:04:57.631             array [
+18:04:57.638                dict entry(
+18:04:57.645                   string "action"
+18:04:57.652                   variant                      string "indicator.active"
+18:04:57.659                )
+18:04:57.667                dict entry(
+18:04:57.674                   string "target"
+18:04:57.681                   variant                      uint32 1
+18:04:57.688                )
+18:04:57.695                dict entry(
+18:04:57.703                   string "label"
+18:04:57.712                   variant                      string "Английская (США)"
+18:04:57.720                )
+18:04:57.727                dict entry(
+18:04:57.736                   string "icon"
+18:04:57.743                   variant                      struct {
+18:04:57.750                         string "themed"
+18:04:57.757                         variant                            array [
+18:04:57.765                               string "indicator-keyboard-En-2"
+18:04:57.772                               string "input-keyboard-symbolic"
+18:04:57.782                               string "input-keyboard"
+18:04:57.791                               string "indicator-keyboard-En-2-symbolic"
+18:04:57.798                            ]
+18:04:57.805                      }
+18:04:57.812                )
+18:04:57.819             ]
+18:04:57.826          ]
+18:04:57.833       }
+18:04:57.841    ]
+18:04:57.850 method return time=1797617078.243162 sender=:1.71 -> destination=:1.129 serial=1133 reply_serial=71
+18:04:57.858    string ""
+18:04:57.867 method return time=1797617078.243166 sender=:1.25 -> destination=:1.129 serial=27 reply_serial=73
+18:04:57.875    array [
+18:04:57.883       struct {
+18:04:57.891          uint32 1
+18:04:57.898          uint32 0
+18:04:57.906          array [
+18:04:57.914             array [
+18:04:57.922                dict entry(
+18:04:57.930                   string ":section"
+18:04:57.939                   variant                      struct {
+18:04:57.948                         uint32 1
+18:04:57.957                         uint32 1
+18:04:57.965                      }
+18:04:57.973                )
+18:04:57.982             ]
+18:04:57.990          ]
+18:04:58.000       }
+18:04:58.008    ]
+18:04:58.015 method return time=1797617078.243181 sender=:1.71 -> destination=:1.129 serial=1134 reply_serial=74
+18:04:58.024    string ""
+18:04:58.033 method return time=1797617078.243184 sender=:1.129 -> destination=:1.80 serial=76 reply_serial=1572
+18:04:58.041    array [
+18:04:58.050       struct {
+18:04:58.057          string "com.canonical.indicator.datetime"
+18:04:58.065          string "0x5dce44e60bf0"
+18:04:58.073          string "indicator-datetime"
+18:04:58.081          uint32 0
+18:04:58.090          string "20:04"
+18:04:58.098          boolean true
+18:04:58.107          boolean true
+18:04:58.115          uint32 0
+18:04:58.123          string ""
+18:04:58.132          boolean true
+18:04:58.141          boolean false
+18:04:58.153          int32 7480
+18:04:58.162       }
+18:04:58.172    ]
+18:04:58.181 method return time=1797617078.243198 sender=:1.129 -> destination=:1.80 serial=77 reply_serial=1573
+18:04:58.189 method return time=1797617078.243262 sender=:1.129 -> destination=:1.80 serial=79 reply_serial=1574
+18:04:58.197    array [
+18:04:58.206       struct {
+18:04:58.215          string "com.canonical.indicator.sound"
+18:04:58.223          string "0x5dce44dbfc80"
+18:04:58.232          string "indicator-sound"
+18:04:58.240          uint32 0
+18:04:58.247          string ""
+18:04:58.255          boolean true
+18:04:58.263          boolean false
+18:04:58.271          uint32 6
+18:04:58.280          string ". GThemedIcon audio-volume-medium-panel audio-volume-medium audio-volume audio audio-volume-medium-panel-symbolic audio-volume-medium-symbolic audio-volume-symbolic audio-symbolic"
+18:04:58.288          boolean true
+18:04:58.296          boolean true
+18:04:58.306          int32 7470
+18:04:58.314       }
+18:04:58.322    ]
+18:04:58.331 method return time=1797617078.243277 sender=:1.71 -> destination=:1.80 serial=1135 reply_serial=1575
+18:04:58.339    string ""
+18:04:58.346 method return time=1797617078.243279 sender=:1.71 -> destination=:1.80 serial=1136 reply_serial=1577
+18:04:58.355    string ""
+18:04:58.363 method return time=1797617078.243281 sender=:1.71 -> destination=:1.80 serial=1137 reply_serial=1579
+18:04:58.377    string ""
+18:04:58.399 method return time=1797617079.245202 sender=:1.129 -> destination=:1.80 serial=82 reply_serial=1581
+18:04:58.420 method return time=1797617079.245205 sender=:1.129 -> destination=:1.80 serial=83 reply_serial=1582
+18:04:58.437    array [
+18:04:58.456       struct {
+18:04:58.473          string "com.canonical.indicator.session"
+18:04:58.490          string "0x5dce44caf4a0"
+18:04:58.512          string "indicator-session"
+18:04:58.533          uint32 0
+18:04:58.553          string ""
+18:04:58.574          boolean true
+18:04:58.598          boolean false
+18:04:58.616          uint32 6
+18:04:58.628          string ". GThemedIcon system-devices-panel system-devices system system-devices-panel-symbolic system-devices-symbolic system-symbolic"
+18:04:58.641          boolean true
+18:04:58.653          boolean true
+18:04:58.665          int32 7490
+18:04:58.678       }
+18:04:58.687    ]
+18:04:58.704 method return time=1797617079.245223 sender=:1.129 -> destination=:1.80 serial=84 reply_serial=1583
+18:04:58.718    array [
+18:04:58.730       struct {
+18:04:58.745          string "com.canonical.indicator.keyboard"
+18:04:58.756          string "0x5dce44e547e0"
+18:04:58.774          string "indicator-keyboard"
+18:04:58.790          uint32 0
+18:04:58.811          string ""
+18:04:58.825          boolean true
+18:04:58.838          boolean false
+18:04:58.852          uint32 6
+18:04:58.866          string ". GThemedIcon indicator-keyboard-En-1 input-keyboard-symbolic input-keyboard indicator-keyboard-En-1-symbolic"
+18:04:58.880          boolean true
+18:04:58.894          boolean true
+18:04:58.906          int32 7420
+18:04:58.919       }
+18:04:58.931    ]
+18:04:58.944 method return time=1797617079.245237 sender=:1.71 -> destination=:1.80 serial=1138 reply_serial=1584
+18:04:58.955    string ""
+18:04:58.968 method return time=1797617079.245240 sender=:1.71 -> destination=:1.80 serial=1139 reply_serial=1586
+18:04:58.981    string ""
+18:04:58.995 method return time=1797617079.245242 sender=:1.71 -> destination=:1.80 serial=1140 reply_serial=1588
+18:04:59.008    string ""
+18:04:59.019 method return time=1797617079.245244 sender=:1.71 -> destination=:1.80 serial=1141 reply_serial=1590
+18:04:59.033    string ""
+18:04:59.047 method return time=1797617079.245246 sender=:1.71 -> destination=:1.80 serial=1142 reply_serial=1592
+18:04:59.061    string ""
+18:04:59.075 method return time=1797617079.245248 sender=:1.71 -> destination=:1.80 serial=1143 reply_serial=1594
+18:04:59.090    string ""
+18:04:59.105 method return time=1797617079.245250 sender=:1.71 -> destination=:1.80 serial=1144 reply_serial=1596
+18:04:59.119    string ""
+18:04:59.133 method return time=1797617079.245252 sender=:1.129 -> destination=:1.80 serial=85 reply_serial=1598
+18:04:59.147 method return time=1797617079.245332 sender=org.freedesktop.DBus -> destination=:1.130 serial=1 reply_serial=1
+18:04:59.158    string ":1.130"
+18:04:59.171 method return time=1797617079.245335 sender=:1.80 -> destination=:1.130 serial=1599 reply_serial=2
+18:04:59.182    string "<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+18:04:59.195                       "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+18:04:59.210 <!-- GDBus 2.88.0 -->
+18:04:59.221 <node>
+18:04:59.234   <interface name="org.freedesktop.DBus.Properties">
+18:04:59.245     <method name="Get">
+18:04:59.260       <arg type="s" name="interface_name" direction="in"/>
+18:04:59.274       <arg type="s" name="property_name" direction="in"/>
+18:04:59.287       <arg type="v" name="value" direction="out"/>
+18:04:59.300     </method>
+18:04:59.313     <method name="GetAll">
+18:04:59.327       <arg type="s" name="interface_name" direction="in"/>
+18:04:59.341       <arg type="a{sv}" name="properties" direction="out"/>
+18:04:59.358     </method>
+18:04:59.374     <method name="Set">
+18:04:59.388       <arg type="s" name="interface_name" direction="in"/>
+18:04:59.400       <arg type="s" name="property_name" direction="in"/>
+18:04:59.410       <arg type="v" name="value" direction="in"/>
+18:04:59.423     </method>
+18:04:59.434     <signal name="PropertiesChanged">
+18:04:59.449       <arg type="s" name="interface_name"/>
+18:04:59.465       <arg type="a{sv}" name="changed_properties"/>
+18:04:59.478       <arg type="as" name="invalidated_properties"/>
+18:04:59.494     </signal>
+18:04:59.507   </interface>
+18:04:59.520   <interface name="org.freedesktop.DBus.Introspectable">
+18:04:59.535     <method name="Introspect">
+18:04:59.548       <arg type="s" name="xml_data" direction="out"/>
+18:04:59.560     </method>
+18:04:59.572   </interface>
+18:04:59.585   <interface name="org.freedesktop.DBus.Peer">
+18:04:59.597     <method name="Ping"/>
+18:04:59.609     <method name="GetMachineId">
+18:04:59.620       <arg type="s" name="machine_uuid" direction="out"/>
+18:04:59.634     </method>
+18:04:59.650   </interface>
+18:04:59.665   <interface name="org.gnome.ScreenSaver">
+18:04:59.679     <method name="Lock">
+18:04:59.690     </method>
+18:04:59.704     <method name="GetActive">
+18:04:59.716       <arg type="b" name="value" direction="out">
+18:04:59.733       </arg>
+18:04:59.744     </method>
+18:04:59.765     <method name="GetActiveTime">
+18:04:59.778       <arg type="u" name="seconds" direction="out">
+18:04:59.794       </arg>
+18:04:59.809     </method>
+18:04:59.822     <method name="SetActive">
+18:04:59.836       <arg type="b" name="value" direction="in">
+18:04:59.853       </arg>
+18:04:59.869     </method>
+18:04:59.883     <method name="SimulateUserActivity">
+18:04:59.895     </method>
+18:04:59.906     <signal name="ActiveChanged">
+18:04:59.919       <arg type="b" name="new_value">
+18:04:59.934       </arg>
+18:04:59.949     </signal>
+18:04:59.962   </interface>
+18:04:59.975 </node>
+18:04:59.989 "
+18:05:00.005 method call time=1797617080.791335 sender=:1.130 -> destination=org.gnome.ScreenSaver serial=3 path=/org/gnome/ScreenSaver; interface=org.gnome.ScreenSaver; member=GetActive
+18:05:00.018 method return time=1797617080.791339 sender=:1.80 -> destination=:1.130 serial=1600 reply_serial=3
+18:05:00.033    boolean true
+18:05:00.045 method return time=1797617080.791342 sender=org.freedesktop.DBus -> destination=:1.131 serial=1 reply_serial=1
+18:05:00.056    string ":1.131"
+18:05:00.066 method return time=1797617080.791345 sender=org.freedesktop.DBus -> destination=:1.131 serial=3 reply_serial=2
+18:05:00.081 method return time=1797617080.791347 sender=org.freedesktop.DBus -> destination=:1.131 serial=4 reply_serial=3
+18:05:00.098    string ":1.39"
+18:05:00.116 method return time=1797617080.791349 sender=org.freedesktop.DBus -> destination=:1.131 serial=5 reply_serial=4
+18:05:00.134 method return time=1797617080.791351 sender=org.freedesktop.DBus -> destination=:1.131 serial=7 reply_serial=6
+18:05:00.149    string ":1.39"
+18:05:00.160 method call time=1797617080.791353 sender=:1.131 -> destination=:1.39 serial=7 path=/org/freedesktop/Notifications; interface=org.freedesktop.Notifications; member=GetServerInformation
+18:05:00.176 method return time=1797617080.791355 sender=:1.39 -> destination=:1.131 serial=60 reply_serial=7
+18:05:00.188    string "notify-osd"
+18:05:00.201    string "Canonical Ltd"
+18:05:00.216    string "1.0"
+18:05:00.230    string "1.1"
+18:05:00.243 method call time=1797617080.791359 sender=:1.131 -> destination=:1.39 serial=8 path=/org/freedesktop/Notifications; interface=org.freedesktop.Notifications; member=GetServerInformation
+18:05:00.256 method return time=1797617080.791361 sender=:1.39 -> destination=:1.131 serial=61 reply_serial=8
+18:05:00.271    string "notify-osd"
+18:05:00.286    string "Canonical Ltd"
+18:05:00.299    string "1.0"
+18:05:00.315    string "1.1"
+18:05:00.327 method call time=1797617080.791365 sender=:1.131 -> destination=:1.39 serial=9 path=/org/freedesktop/Notifications; interface=org.freedesktop.Notifications; member=Notify
+18:05:00.340    string "notify-send"
+18:05:00.352    uint32 0
+18:05:00.362    string ""
+18:05:00.378    string "t004 u3"
+18:05:00.392    string "sent at 18:04:38.750, urgency low"
+18:05:00.404    array [
+18:05:00.417    ]
+18:05:00.430    array [
+18:05:00.441       dict entry(
+18:05:00.453          string "urgency"
+18:05:00.469          variant             byte 0
+18:05:00.480       )
+18:05:00.493       dict entry(
+18:05:00.504          string "sender-pid"
+18:05:00.517          variant             int64 30093
+18:05:00.533       )
+18:05:00.545    ]
+18:05:00.561    int32 -1
+18:05:00.574 method call time=1797617080.791382 sender=:1.39 -> destination=org.gnome.ScreenSaver serial=62 path=/org/gnome/ScreenSaver; interface=org.gnome.ScreenSaver; member=GetActive
+18:05:00.582 method return time=1797617080.791384 sender=:1.80 -> destination=:1.39 serial=1601 reply_serial=62
+18:05:00.589    boolean true
+18:05:00.597 method return time=1797617080.791386 sender=:1.39 -> destination=:1.131 serial=63 reply_serial=9
+18:05:00.606    uint32 10
+18:05:00.615 method return time=1797617080.791407 sender=:1.79 -> destination=:1.80 serial=510 reply_serial=1602
+18:05:00.624    array [
+18:05:00.633       struct {
+18:05:00.641          string "libnotifications.so"
+18:05:00.649          string "0x5cca8e10ff98"
+18:05:00.657          string ""
+18:05:00.666          uint32 0
+18:05:00.674          string ""
+18:05:00.682          boolean false
+18:05:00.691          boolean false
+18:05:00.698          uint32 5
+18:05:00.706          string "indicator-notification-unread"
+18:05:00.714          boolean true
+18:05:00.722          boolean true
+18:05:00.729          int32 1000
+18:05:00.736       }
+18:05:00.744    ]
+18:05:00.751 method return time=1797617081.986415 sender=org.freedesktop.DBus -> destination=:1.0 serial=237 reply_serial=307
+18:05:00.758    uint32 1000
+18:05:00.766 method return time=1797617081.986423 sender=org.freedesktop.DBus -> destination=:1.0 serial=238 reply_serial=308
+18:05:00.773 method return time=1797617081.986425 sender=org.freedesktop.DBus -> destination=:1.0 serial=239 reply_serial=309
+18:05:00.782    string ":1.80"
+18:05:00.790 method return time=1797617081.986763 sender=:1.38 -> destination=:1.80 serial=600 reply_serial=1606
+18:05:00.798    string "/org/ayatana/bamf/window/16777224"
+18:05:00.806 method return time=1797617082.463806 sender=org.freedesktop.DBus -> destination=:1.80 serial=781 reply_serial=1609
+18:05:00.814 method return time=1797617082.463813 sender=org.freedesktop.DBus -> destination=:1.80 serial=782 reply_serial=1610
+18:05:00.821 method return time=1797617082.463815 sender=:1.47 -> destination=:1.46 serial=197 reply_serial=74
+18:05:00.828 method return time=1797617082.473297 sender=org.freedesktop.DBus -> destination=:1.80 serial=783 reply_serial=1611
+18:05:00.836 method return time=1797617082.473303 sender=org.freedesktop.DBus -> destination=:1.80 serial=785 reply_serial=1613
+18:05:00.842 method return time=1797617082.473305 sender=org.freedesktop.DBus -> destination=:1.80 serial=786 reply_serial=1614
+18:05:00.850    uint32 2
+18:05:00.857 method return time=1797617082.478348 sender=org.freedesktop.DBus -> destination=:1.80 serial=788 reply_serial=1616
+18:05:00.865    string ":1.0"
+18:05:00.872 method return time=1797617082.484295 sender=org.freedesktop.DBus -> destination=:1.80 serial=790 reply_serial=1619
+18:05:00.880 method return time=1797617082.484302 sender=org.freedesktop.DBus -> destination=:1.80 serial=791 reply_serial=1620
+18:05:00.888 method return time=1797617082.484303 sender=org.freedesktop.DBus -> destination=:1.80 serial=792 reply_serial=1621
+18:05:00.895 method return time=1797617082.484305 sender=org.freedesktop.DBus -> destination=:1.80 serial=793 reply_serial=1622
+18:05:00.903 method return time=1797617082.484306 sender=org.freedesktop.DBus -> destination=:1.0 serial=240 reply_serial=314
+18:05:00.910    uint32 1000
+18:05:00.917 method return time=1797617082.485881 sender=org.freedesktop.DBus -> destination=:1.80 serial=794 reply_serial=1623
+18:05:00.925 method return time=1797617082.486504 sender=org.freedesktop.DBus -> destination=:1.0 serial=241 reply_serial=315
+18:05:00.933 method return time=1797617082.488546 sender=org.freedesktop.DBus -> destination=:1.0 serial=242 reply_serial=316
+18:05:00.941    string ":1.80"
+18:05:00.948 method return time=1797617082.488554 sender=:1.0 -> destination=:1.80 serial=318 reply_serial=1618
+18:05:00.956    object path "/org/freedesktop/systemd1/job/852"
+18:05:00.966 method return time=1797617082.488557 sender=org.freedesktop.DBus -> destination=:1.79 serial=256 reply_serial=512
+18:05:00.973 method return time=1797617082.488558 sender=org.freedesktop.DBus -> destination=:1.79 serial=257 reply_serial=513
+18:05:00.981 method return time=1797617082.488560 sender=org.freedesktop.DBus -> destination=:1.79 serial=258 reply_serial=514
+18:05:00.989 method return time=1797617082.488561 sender=org.freedesktop.DBus -> destination=:1.79 serial=259 reply_serial=515
+18:05:00.996 method return time=1797617082.491396 sender=org.freedesktop.DBus -> destination=:1.80 serial=795 reply_serial=1624
+18:05:01.004 method return time=1797617083.619777 sender=org.freedesktop.DBus -> destination=:1.129 serial=50 reply_serial=87
+18:05:01.011    uint32 1
+18:05:01.018 method return time=1797617083.638159 sender=org.freedesktop.DBus -> destination=:1.29 serial=28 reply_serial=42
+18:05:01.024 method return time=1797617083.638166 sender=org.freedesktop.DBus -> destination=:1.46 serial=55 reply_serial=75
+18:05:01.032 method return time=1797617083.638167 sender=org.freedesktop.DBus -> destination=:1.27 serial=48 reply_serial=74
+18:05:01.040 method return time=1797617083.638168 sender=org.freedesktop.DBus -> destination=:1.25 serial=20 reply_serial=28
+18:05:01.047 method return time=1797617083.638170 sender=org.freedesktop.DBus -> destination=:1.58 serial=80 reply_serial=134
+18:05:01.055 method return time=1797617085.476207 sender=org.freedesktop.DBus -> destination=:1.47 serial=161 reply_serial=199
+18:05:01.062    string ":1.43"
+18:05:01.069 method return time=1797617085.476215 sender=:1.47 -> destination=:1.43 serial=200 reply_serial=82
+18:05:01.076    uint32 13

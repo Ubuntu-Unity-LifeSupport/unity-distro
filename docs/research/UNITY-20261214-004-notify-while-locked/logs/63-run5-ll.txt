@@ -1,0 +1,89 @@
+LockedHint=no
+== nt ll 2026-12-19T17:10:27Z boot 2026-12-19 19:08:03; notify-osd 0.9.35+20.04.20191129-3+unity1 pid 2315 LANG=LANG=ru_UA.UTF-8; session 3; light-locker 2808; screensaver owner 2808
+-- case summary
+     0.012 ran 'loginctl lock-session 3' status 0
+     4.156 notify Mail/m1 -> id=1
+     4.208 notify Chat/c1 -> id=2
+     4.274 notify Chat/c2 -> id=3
+     7.006 ran 'gnome-screenshot -f /var/tmp/.t004/ll-summary-locked.png' status 0
+     7.080 ran 'loginctl unlock-session 3' status 0
+     7.178 ran 'sudo chvt 7' status 0
+     7.303 closed id=1 reason=1
+     7.303 closed id=2 reason=1
+     7.303 closed id=3 reason=1
+     9.464 ran 'gnome-screenshot -f /var/tmp/.t004/ll-summary.png' status 0
+   LockedHint no, VT tty7
+== nt2 ll 2026-12-19T17:11:06Z boot 2026-12-19 19:08:03; notify-osd 0.9.35+20.04.20191129-3+unity1 pid 2315; session 3; light-locker 2808; screensaver owner :1.78 pid 2808 (light-locker)
+-- case queued-behind 17:11:07.175
+     0.390 notify A/q1 -> id=5
+     0.508 notify B/q2 -> id=6
+     0.613 notify C/q3 -> id=7
+     1.449 ran 'loginctl lock-session 3' status 0
+     7.593 ran 'loginctl unlock-session 3' status 0
+     7.754 ran 'sh -c 'sudo chvt 7; xdotool mousemove_relative -- 1 1'' status 0
+     7.806 closed id=6 reason=1
+     7.806 closed id=7 reason=1
+     9.775 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-queued-behind.png' status 0
+    11.190 closed id=5 reason=1
+   LockedHint no, VT tty7
+-- case queued-visible 17:11:31.291
+     0.151 notify A/v1 -> id=9
+     2.910 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-queued-visible-before.png' status 0
+     3.053 notify B/v2 -> id=10
+     3.155 notify C/v3 -> id=11
+     3.597 ran 'loginctl lock-session 3' status 0
+     9.720 ran 'loginctl unlock-session 3' status 0
+     9.830 ran 'sh -c 'sudo chvt 7; xdotool mousemove_relative -- 1 1'' status 0
+     9.905 closed id=10 reason=1
+     9.905 closed id=11 reason=1
+    12.034 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-queued-visible.png' status 0
+    12.034 closed id=9 reason=1
+    19.098 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-queued-visible-2.png' status 0
+   LockedHint no, VT tty7
+-- case fs-at-unlock 17:12:04.819
+     0.004 ran 'sh -c 'xterm -fullscreen -e sleep 40 >/dev/null 2>&1 &'' status 0
+     3.205 ran 'loginctl lock-session 3' status 0
+     7.383 notify A/fa -> id=13
+     7.444 notify B/fb -> id=14
+     8.584 ran 'loginctl unlock-session 3' status 0
+     8.678 ran 'sh -c 'sudo chvt 7; xdotool mousemove_relative -- 1 1'' status 0
+     8.835 closed id=13 reason=1
+     8.835 closed id=14 reason=1
+    11.520 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-fs-at-unlock.png' status 0
+    11.644 ran 'pkill -u mike -x xterm' status 0
+   LockedHint no, VT tty7
+-- case relock-shots 17:12:20.869
+     0.009 ran 'loginctl lock-session 3' status 0
+     4.312 notify Sys/crit2 -> id=15
+     4.369 notify A/a1 -> id=16
+     4.427 notify B/b1 -> id=17
+     5.563 ran 'loginctl unlock-session 3' status 0
+     5.693 ran 'sh -c 'sudo chvt 7; xdotool mousemove_relative -- 1 1'' status 0
+     5.745 closed id=16 reason=1
+     5.745 closed id=17 reason=1
+     6.495 ran 'loginctl lock-session 3' status 0
+    10.608 notify C/c1 -> id=19
+    11.755 ran 'loginctl unlock-session 3' status 0
+    11.861 ran 'sh -c 'sudo chvt 7; xdotool mousemove_relative -- 1 1'' status 0
+    11.968 closed id=19 reason=1
+    13.687 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-relock-01.png' status 0
+    14.511 closed id=15 reason=1
+    18.423 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-relock-05.png' status 0
+    23.186 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-relock-09.png' status 0
+    27.984 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-relock-13.png' status 0
+    33.063 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-relock-17.png' status 0
+    37.857 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-relock-21.png' status 0
+   LockedHint no, VT tty7
+-- ScreenSaver signals (sender, member, value):
+   time=1797700266.643698 sender=org.freedesktop.DBus member=NameAcquired    string ":1.93"
+   time=1797700266.644346 sender=org.freedesktop.DBus member=NameLost    string ":1.93"
+   time=1797700268.655486 sender=:1.78 member=ActiveChanged    boolean true
+   time=1797700274.813281 sender=:1.78 member=ActiveChanged    boolean false
+   time=1797700294.927844 sender=:1.78 member=ActiveChanged    boolean true
+   time=1797700301.043764 sender=:1.78 member=ActiveChanged    boolean false
+   time=1797700328.058705 sender=:1.78 member=ActiveChanged    boolean true
+   time=1797700333.445717 sender=:1.78 member=ActiveChanged    boolean false
+   time=1797700340.899937 sender=:1.78 member=ActiveChanged    boolean true
+   time=1797700346.458428 sender=:1.78 member=ActiveChanged    boolean false
+   time=1797700347.390496 sender=:1.78 member=ActiveChanged    boolean true
+   time=1797700352.651724 sender=:1.78 member=ActiveChanged    boolean false

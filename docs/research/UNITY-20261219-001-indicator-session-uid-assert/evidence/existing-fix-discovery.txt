@@ -1,0 +1,36 @@
+Existing-fix discovery subagent result, 2026-12-19 (search budget about 5 min):
+
+I found no existing fix anywhere. The `g_assert (uid == accounts_user_get_uid (au));` is still in every source I checked, and no bug report names this crash. GLib's code confirms your suspected cause.
+
+**1. Upstream, Ubuntu git, Debian**
+- There is no newer version than 17.3.20+21.10.20210613.1. Ubuntu git (https://git.launchpad.net/ubuntu/+source/indicator-session) has only packaging revisions on top of it: -0ubuntu2 and -0ubuntu3 (noble), -0ubuntu4 (plucky), and -0ubuntu5 (resolute, 2026-01-21, a no-change rebuild). The `ubuntu/tenacious-devel` branch is also at -0ubuntu5.
+- In Ubuntu history, `users.c` was last changed by 83c1341 (-0ubuntu1, 2021-06-13, "Fix various compiler warnings"). That diff only touches `G_DEFINE_TYPE_WITH_PRIVATE` and the private struct. Nothing changed in my_get_user(), get_user_for_uid(), on_user_proxy_ready()/track_user(), name-owner handling or the assert. `git log -S` finds the assert only in the 2013 import (e48270c).
+- The user proxy is created at `users.c:279` with `G_DBUS_PROXY_FLAGS_GET_INVALIDATED_PROPERTIES` and the well-known name `org.freedesktop.Accounts`. That matters for point 4.
+- Upstream bzr trunk is `lp:~indicator-applet-developers/indicator-session/trunk.16.10` (the "16.10" series), 514 revisions. Its only open merge proposal is unrelated (+merge/316659, 2017). I could not read the newest bzr revisions, so a trunk change after the 2021 release is UNKNOWN, though Ubuntu has shipped none.
+- Debian: madison returns nothing for `indicator-session`. Debian only ships ayatana-indicator-session: 24.5.1-2 in stable, 26.6.1-2 in testing/sid.
+
+**2. Ayatana fork (github.com/AyatanaIndicators/ayatana-indicator-session)**
+- The assert is unchanged at `src/backend-dbus/users.c:584` in HEAD 69c8211 (2026-11-18, `git describe` 26.6.1-15). my_get_user() matches Ubuntu's code.
+- The file was last touched in 838e2ff (2021-11-03, "Use Ayatana as mock user"). Earlier changes were cd78667 and b3cd9e1 (2020, deprecation and whitespace fixes). None changed this logic.
+
+**3. Bug reports**
+- Launchpad: no hits for `accounts_user_get_uid` or "uid == accounts_user_get_uid". "my_get_user" finds only two NULL-field segfaults in a neighbouring path:
+  - LP #1501244 (winbind, fixed in 12.10.5+14.04.20151008-0ubuntu1)
+  - LP #1290876 (get_user_label)
+- Older assertion reports (LP #842259, #863930) come from the code before the 2013 rewrite and are unrelated.
+- LP #1936736 is still Confirmed: a my_switch_to_username assertion on user switching. It is a different assert.
+- Debian BTS for ayatana-indicator-session: 10 bugs, all about the build or packaging, none about crashes.
+- Ayatana GitHub: nothing for my_get_user, assertion or crash at logout.
+- errors.ubuntu.com: UNKNOWN (needs a login, I could not query it).
+
+**4. GLib GDBusProxy (2.88.0, identical to main; the builder has libglib2.0-0t64 2.88.0-1ubuntu0.1)**
+- `gio/gdbusproxy.c` around lines 1719–1733: the proxy subscribes to NameOwnerChanged whenever it has a name and the connection is a message-bus connection. The system bus qualifies.
+- `on_name_owner_changed()` (line 1223): when the new owner is empty, it sets `name_owner = NULL`. Unless `DO_NOT_LOAD_PROPERTIES` is set, it collects every cached key as invalidated, calls `g_hash_table_remove_all (proxy->priv->properties)` (line 1278), and emits g-properties-changed with all of them invalidated. This does not depend on `GET_INVALIDATED_PROPERTIES`, which only affects the PropertiesChanged handling around line 1050.
+- After that, `g_dbus_proxy_get_cached_property()` (line 701) looks the property up in the now-empty table and returns NULL.
+- `gio/gdbus-2.0/codegen/codegen.py` (2.88.0, lines ~3405–3460): the generated proxy getter starts with `value = ctype_in_default_value` (0 for a uint32) and assigns only `if (variant != NULL)`. So `accounts_user_get_uid()` returns 0 once accounts-daemon has lost the bus name.
+- The hypothesis (owner gone -> empty cache -> uid 0) holds at source level for any uid other than 0. I have not confirmed it at runtime.
+
+**Gaps**
+- The latest upstream bzr revisions, and errors.ubuntu.com crash buckets.
+- I did not check the g-properties-changed handlers in users.c, which would see this invalidation fire.
+

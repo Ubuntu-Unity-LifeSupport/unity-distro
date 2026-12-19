@@ -1,0 +1,6 @@
+$ SBUILD_CONFIG=/home/claude/work/b/unity-distro-1214-004/build/sbuild-config.pl sbuild -d resolute --no-clean-source --verbose --dpkg-source-opt=-i --dpkg-source-opt=-I --chroot-mode=unshare --chroot=/home/claude/.cache/sbuild/chroots/resolute-amd64-20261218T000000Z.tar.zst
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying 0001-Fix-Werror-return-mismatch.patch
+dpkg-source: info: applying 0002-Hold-notifications-that-arrive-while-the-screen-is-l.patch
+dpkg-source: error: cannot build with source format '3.0 (quilt)': no upstream tarball found at ../notify-osd_0.9.35+20.04.20191129.orig.tar.{bz2,gz,lzma,xz}
+E: Failed to package source directory /home/claude/work/b/unity-distro-1214-004/packages/notify-osd

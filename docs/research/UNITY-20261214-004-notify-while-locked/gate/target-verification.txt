@@ -1,0 +1,30 @@
+UNITY-20261214-004: target verification of the published notify-osd 0.9.35+20.04.20191129-3+unity1 (snapshot
+unity-resolute-20261214-004, published 2026-12-19T19:06:52Z) on target-desktop-2 (target2).
+
+**Machine.** Restored to Clean-2 and confirmed in the guest (gate/live-01-install.txt: no ~/.dirty, stock notify-osd
+-3, NTP synchronized).
+
+**Install** (live-01). setup.sh from the live archive; update, install and ibus upgrade all returned rc=0.
+- notify-osd: the apt candidate and the installed version are both +unity1.
+- `dpkg -V notify-osd` is clean.
+- The downloaded deb's sha256 1730547d… equals the gated build.
+- The apt-daily timers were disabled for the test boot. A test-only client, nclient, was built in ~/p1.
+
+**Cold boot, then a warm-up lock** (live-02). The running notify-osd is the published binary: /proc/PID/exe sha256
+e5226667…, the same as the one in the deb.
+
+**Light-locker** (owner light-locker):
+- 3 notifications from 2 apps while locked: nothing on the lock screen. At unlock the 3 ids get reason 1 together, and
+  one summary «3 уведомления, пока экран был заблокирован» / «Chat (2), Mail» is shown.
+- A single one while locked is shown at unlock as itself and gets reason 1 at its timeout.
+- A critical one is shown at once and is still on screen after unlock.
+- With a fullscreen window up at unlock and 2 held, both get reason 1 and no summary is shown.
+- dbus-monitor shows ActiveChanged only from the owner.
+
+**Unity's own lock** (light-locker stopped, owner compiz): the summary case gives the same result.
+
+Screenshots: gate/live-shots/.
+
+**After the check:** target2 restored to Clean-2 and confirmed in the guest (gate/live-03-clean2.txt).
+
+**Result: PASS** for the published package.
