@@ -15,13 +15,13 @@ observed: >
   had replaced the session's daemon), indicator-keyboard.service stayed in stop-sigterm until systemd killed
   it at 90 s. During the wait the main thread was in futex_do_wait with SIGTERM blocked in its signal mask.
 expected: the service exits within a fraction of a second of SIGTERM, as in every other stop measured.
-reproduction: not reproduced; 0 of 9 rounds of the logs/16 sequence and 0 of 16 timed SIGTERMs under load on target
+reproduction: not reproduced; 0 of 9 rounds of the logs/16 sequence and 0 of 16 timed SIGTERMs (input-source switching running) on target
 evidence: evidence/ (b-hang-observation.txt, sigstate.txt, loop1.log, round-R1.txt, stress-S1-S2/, S3-stats.txt, existing-fix-discovery.txt)
 root_cause: see "Root cause" (supported by the one observation and the source; no stack)
-invariant: a SIGTERM to indicator-keyboard-service ends its main loop whatever the main thread is doing
+invariant: a SIGTERM ends indicator-keyboard-service promptly whatever the main thread is doing
 existing_fix_result: NOT_FIXED
 design_challenger_required: true
-design_review_result: REVISE (round 1)
+design_review_result: APPROVE (round 2; dc-round1.md, dc-round2.md)
 architectural_task: false
 unknowns:
   - a stack of a hung instance (none captured; the condition did not recur on target)
@@ -44,8 +44,8 @@ signal handler. In GLib 2.88 `g_main_loop_quit()` starts with `LOCK_CONTEXT (loo
 `g_mutex_lock()` of the GMainContext's non-recursive mutex (`glib/gmain.c:4746`, `LOCK_CONTEXT` at
 `gmain.c:307`). It is not async-signal-safe. The main thread holds that mutex in parts of every main loop
 iteration (prepare, query, check; it is released around poll and dispatch). When SIGTERM is delivered to
-the main thread inside such a part, the handler waits for a mutex its own thread holds: a futex wait that
-only SIGKILL ends.
+the main thread inside such a part, the handler waits for the default-context mutex, typically held by its
+own thread: a futex wait that only SIGKILL ends.
 
 FACT, the one observed hang (evidence/b-hang-observation.txt, B, target2, during the 90 s wait): the main
 thread (40226) was in `futex_do_wait`, and its signal mask had SIGTERM blocked (`SigBlk: 0000000000004000`,
@@ -66,7 +66,7 @@ malloc lock is involved. So the handler blocked on the default-context mutex. Th
 the main thread itself (interrupted inside its iteration), but could be another thread, for example the
 gdbus worker holding it while waiting for a lock the interrupted main thread holds; the fix is the same.
 Supporting detail in the same observation: the gdbus thread (40381) was also in futex_do_wait, where a
-healthy gdbus worker sits in poll (as in evidence/stress-S1-S2/, all rounds). A stack would confirm it;
+healthy gdbus worker sits in poll (as in both captured rounds of evidence/stress-S1-S2/, S1-12 and S2-2). A stack would confirm it;
 none was captured.
 
 Why rare: the handler has to land in the short locked part of an iteration. A busy main loop at logout
@@ -108,7 +108,8 @@ the running instance) while a background job switches the current input source w
   publication of UNITY-20261219-001.
 
 Across the logout rounds and S3, 25 SIGTERMs to a started service: 0 deadlocks. S3's readiness check
-itself is unverified, and its SIGTERMs came to an otherwise quiet service about a minute after the start.
+itself is unverified, and its SIGTERMs came about a minute after the start, to a service long past its
+startup, with the input-source switching as the only load.
 
 FACT from these: a SIGTERM that lands while the service is inside one of its synchronous proxy calls takes
 effect only when the call returns, up to 25 s per call. This is a second, smaller way the stop can be slow;
@@ -125,7 +126,7 @@ ayatana-indicator-keyboard was rewritten in C in 2021 (b85daf9) and uses `g_unix
 only. In the same family, indicator-sound and indicator-messages use `g_unix_signal_add (SIGTERM, ...)`;
 indicator-session, -datetime and -power install no handler.
 
-## Design (after Design Challenger round 1, dc-round1.md)
+## Design (Design Challenger: REVISE, then APPROVE; dc-round1.md, dc-round2.md)
 
 **Change: remove the handler** (delete `lib/main.vala:1375-1377`), so SIGTERM takes its default action and
 ends the process at once, as in indicator-session.
@@ -155,12 +156,14 @@ block startup and the menu while a peer does not answer.
 
 Tests and what each shows:
 - a. **The fix itself:** on the running service SIGTERM is no longer caught (`SigCgt` bit 14 clear) and
-  the binary imports neither `signal` nor `sigaction`; with the gmain.c argument this is the proof that the
-  deadlock cannot happen.
+  `nm -D` of the binary shows no `signal` import (line 1375 is the only use of `Posix` in lib/; the posix
+  vapi stays in the build); with the gmain.c argument this is the proof that the deadlock cannot happen.
 - b. **The mechanism (optional):** a standalone C program with the same `signal` → `g_main_loop_quit`
   pattern; a bpftrace uprobe sends it SIGTERM once while its main thread holds the context lock; expected:
   a hang with the main thread in a futex and SIGTERM in SigBlk, the signature observed. Run against that
-  test program only, never against the service.
+  test program only, never against the service. Needs the libglib2.0 debug symbols (the probed
+  `g_main_context_check_unlocked` / `g_main_context_query_unlocked` are static), bpftrace `--unsafe`, and
+  preferably `signal_thread()` so the signal reaches the thread that holds the lock.
 - c. **Stop timing (regression check, not proof):** 20 restarts idle and 20 under the S3 load, all under
   1 s; a short S1 flood, where stops are now immediate (5-51 s on the stock build).
 - d. **Session exit:** 3 logouts and 3 poweroffs, indicator-keyboard's stop timed from the journal.
