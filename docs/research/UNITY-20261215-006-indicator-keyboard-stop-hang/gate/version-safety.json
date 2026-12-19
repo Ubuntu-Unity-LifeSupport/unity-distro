@@ -1,0 +1,46 @@
+{
+  "schema": 2,
+  "result": "SAFE",
+  "reasons": [
+    "candidate 0.0.0+19.10.20240924-0ubuntu1+unity5 is newer than resolute 0.0.0+19.10.20240924-0ubuntu1",
+    "every built binary is apt's candidate at its own version in the target view"
+  ],
+  "target_series": "resolute",
+  "source_package": "indicator-keyboard",
+  "source_commit": "308699deac5251567fc5fd21ccfd187069d2e4d0",
+  "candidate_source_version": "0.0.0+19.10.20240924-0ubuntu1+unity5",
+  "pockets": {
+    "resolute": "0.0.0+19.10.20240924-0ubuntu1"
+  },
+  "in_archive": true,
+  "checked_at": "2026-12-19T20:14:38Z",
+  "mode": "full",
+  "binaries": [
+    {
+      "package": "indicator-keyboard-dbgsym",
+      "version": "0.0.0+19.10.20240924-0ubuntu1+unity5",
+      "architecture": "amd64",
+      "apt_candidate": "0.0.0+19.10.20240924-0ubuntu1+unity5"
+    },
+    {
+      "package": "indicator-keyboard",
+      "version": "0.0.0+19.10.20240924-0ubuntu1+unity5",
+      "architecture": "amd64",
+      "apt_candidate": "0.0.0+19.10.20240924-0ubuntu1+unity5"
+    }
+  ],
+  "snapshot": {
+    "name": "unity-resolute-20261215-006",
+    "packages": 856,
+    "list_sha256": "2a0d1258491b43fb1c029c63e1d203d26f9bc20e6d6392d43096f72a04a865ab",
+    "content_sha256": "8773160f1e501cc7e7fd7ca6aa2026922c9b2072f9b688c7fd62cfa64b10074d",
+    "model_entries": 751,
+    "model_release": {
+      "Origin": ". resolute",
+      "Label": ". resolute",
+      "Suite": "resolute",
+      "Codename": "resolute"
+    }
+  },
+  "view_sha256": "d9fecfb3d77a168ece56332437256afa48a9a582352c1ffebc82ec10635ceef0"
+}

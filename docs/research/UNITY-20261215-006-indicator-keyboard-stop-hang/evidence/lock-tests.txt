@@ -1,0 +1,23 @@
+original: sources [('xkb', 'gb'), ('xkb', 'us')] current uint32 0
+now: [('xkb', 'us'), ('xkb', 'ru')] current uint32 0; xkb layout: us
+indicator-keyboard	0.0.0+19.10.20240924-0ubuntu1+unity5
+2926 /usr/bin/light-locker
+session 4
+Active=no
+LockedHint=yes
+c1  109 lightdm seat0 5182 greeter       - no -
+tty8
+L1 light-locker: LockedHint yes active c1 VT tty8; current uint32 0, xkb layout: us; indicator-keyboard pid 4671 running
+L1 retry (the first attempt was rejected: Super+Space had typed a space into lightdm-gtk-greeter's password field): LockedHint no active 4 VT tty7; current uint32 0, xkb layout: us
+L2 before lock: current uint32 1, xkb layout: ru,us
+   locked: yes, VT tty8
+   L2 after unlock: LockedHint yes VT tty8; current uint32 1, xkb layout: ru,us
+   L2 retry (greeter had not taken the first input): LockedHint no VT tty7; current uint32 1, xkb layout: ru,us
+light-locker pid 2926 -> SIGTERM (Unity locks itself)
+U1 before lock: current uint32 0, xkb layout: us
+   locked: yes, VT tty7, lockscreen panel running
+   U1 on lock screen after Super+Space: current uint32 1, xkb layout: ru,us, LockedHint yes
+   U1 on lock screen after the indicator action current=0: current uint32 0, xkb layout: us
+   U1 before password: current uint32 1, xkb layout: ru,us
+   U1 after password with ru active: LockedHint no, current uint32 1, xkb layout: ru,us
+restored: [('xkb', 'gb'), ('xkb', 'us')] current uint32 0 (original: sources [('xkb', 'gb'), ('xkb', 'us')] current uint32 0)

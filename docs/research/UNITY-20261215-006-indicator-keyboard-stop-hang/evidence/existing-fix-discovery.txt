@@ -1,0 +1,38 @@
+Existing-fix discovery (subagent), 2026-12-19:
+
+No version of indicator-keyboard changes the SIGTERM handling, so the verdict is **NOT_FIXED**: no newer Ubuntu or upstream version fixes it. The Ayatana fork is not affected, but only because it was rewritten in C, not through a targeted fix.
+
+**1. Newer indicator-keyboard versions**
+- rmadison shows resolute at 0.0.0+19.10.20240924-0ubuntu1. Two later devel series, stonking and tenacious, have **0.0.0+19.10.20240924-0ubuntu4**.
+- In https://git.launchpad.net/ubuntu/+source/indicator-keyboard, branch `applied/ubuntu/devel` (commit c9fdb44), the changes after 0ubuntu1 are only:
+  - ubuntu2: a rebuild for libgnome-desktop-3.
+  - ubuntu3: Build-Depends on lightdm-vala.
+  - ubuntu4: a rebuild for accountsservice.
+- `lib/main.vala` there still has `Posix.signal (Posix.SIGTERM, ...)` at line 1339, plus `loop.quit()` at line 290.
+- The last upstream change is the 20240924 snapshot, which fixed a gresource memory leak (LP #1384384, #2055388). That bug is "Fix Committed" in the upstream Launchpad project.
+- The upstream project has no git repository; `git ls-remote https://git.launchpad.net/indicator-keyboard` asks for credentials. I did not read the bzr trunk directly.
+
+**2. Ayatana fork** (https://github.com/AyatanaIndicators/ayatana-indicator-keyboard, HEAD 7d286d5, tag 26.6.3, 2026-10-13)
+- Commit **b85daf9** (2021-01-24, "100% re-write of the keyboard indicator in plain C") replaced the Vala code.
+- `src/main.c` now uses `g_unix_signal_add(SIGINT, onQuit, loop)`, which is safe. It installs nothing for SIGTERM, so SIGTERM simply kills the process.
+- The commit log has no entry that mentions SIGTERM, a hang or a deadlock. The rewrite removed the problem as a side effect.
+
+**3. Bug reports**
+- Launchpad searches on both the Ubuntu package and the upstream project found nothing about a hang at stop or logout. Terms used: SIGTERM, hang, shutdown, logout, deadlock, timeout, stop, "90 seconds", kill, freeze, reboot.
+- The only near match is LP #2055388 (a freeze at gnome-session-flashback startup from a memory leak), which is a different problem: https://bugs.launchpad.net/ubuntu/+source/indicator-keyboard/+bug/2055388
+- Debian's bug tracker lists no bugs for indicator-keyboard; the package appears not to be in Debian.
+- The GitHub issue search printed nothing at all. That may mean no matches or that gh failed quietly, so treat it as unverified.
+
+**4. Sibling indicators** (from each package's Launchpad git, `applied/ubuntu/devel`)
+- **indicator-sound** 12.10.2+18.10.20180612-0ubuntu10: `src/main.c:92` uses `g_unix_signal_add(SIGTERM, ...)`, which is safe.
+- **indicator-messages** 13.10.1+18.10.20180918-0ubuntu8: `messages-service.c:281` uses `g_unix_signal_add(SIGTERM, ...)`, which is safe.
+- **indicator-session** 17.3.20+21.10.20210613.1-0ubuntu5: no SIGTERM handler, so the default action terminates it.
+- **indicator-datetime** 15.10+21.04.20210304-0ubuntu6 and **indicator-power** 12.10.6+17.10.20170829.1-0ubuntu9: no handler either. Their devel branches were last uploaded in noble.
+
+So the safe `g_unix_signal_add` pattern is already used in the same family. indicator-keyboard appears to be the only one of these with an unsafe handler.
+
+**Gaps**
+- I did not read upstream bzr trunk (lp:indicator-keyboard) directly. Its last snapshot, 20240924, is what Ubuntu ships.
+- I did not search GitHub issues reliably, and I did not search Debian beyond the package bug page.
+- I did not check when indicator-sound and indicator-messages adopted `g_unix_signal_add` (I fetched them with depth 1), so I can't say whether it was a fix for a similar hang.
+- I did not check the Ayatana Vala code from before 2021 for `Posix.signal`.

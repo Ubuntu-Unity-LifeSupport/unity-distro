@@ -1,0 +1,8 @@
+// term-in-check.bt - UNITY-20261215-006: send SIGTERM once to a process named sigtoy at the entry of
+// g_main_context_check_unlocked, where g_main_context_iterate_unlocked holds the context lock. Test program only.
+uprobe:/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8800.0:g_main_context_check_unlocked /comm == "sigtoy" && @sent == 0/ {
+  @sent = 1;
+  printf("SIGTERM to pid %d tid %d at g_main_context_check_unlocked entry\n", pid, tid);
+  signal("SIGTERM");
+}
+interval:s:3 { exit(); }

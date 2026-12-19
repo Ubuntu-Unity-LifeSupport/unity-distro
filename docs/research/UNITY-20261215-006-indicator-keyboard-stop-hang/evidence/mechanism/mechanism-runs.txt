@@ -1,0 +1,60 @@
+== signal run 1 19:33:03Z: SIGTERM to pid 8372 tid 8372 at g_main_context_check_unlocked entry
+   program output: sigtoy signal pid 8372 
+   STILL RUNNING 5 s after SIGTERM: state S wchan futex_do_wait threads 1
+   SigPnd: 0000000000000000
+   ShdPnd: 0000000000000000
+   SigBlk: 0000000000004000
+   SigCgt: 0000000000004000
+   kstack [<0>] futex_do_wait+0x48/0x90
+   kstack [<0>] __futex_wait+0x9c/0x120
+   kstack [<0>] futex_wait+0x7b/0x140
+   kstack [<0>] do_futex+0x102/0x260
+   kstack [<0>] __x64_sys_futex+0x120/0x210
+   kstack [<0>] x64_sys_call+0x198e/0x2390
+   ended with SIGKILL
+== signal run 2 19:33:15Z: SIGTERM to pid 8406 tid 8406 at g_main_context_check_unlocked entry
+   program output: sigtoy signal pid 8406 
+   STILL RUNNING 5 s after SIGTERM: state S wchan futex_do_wait threads 1
+   SigPnd: 0000000000000000
+   ShdPnd: 0000000000000000
+   SigBlk: 0000000000004000
+   SigCgt: 0000000000004000
+   kstack [<0>] futex_do_wait+0x48/0x90
+   kstack [<0>] __futex_wait+0x9c/0x120
+   kstack [<0>] futex_wait+0x7b/0x140
+   kstack [<0>] do_futex+0x102/0x260
+   kstack [<0>] __x64_sys_futex+0x120/0x210
+   kstack [<0>] x64_sys_call+0x198e/0x2390
+   ended with SIGKILL
+== signal run 3 19:33:26Z: SIGTERM to pid 8440 tid 8440 at g_main_context_check_unlocked entry
+   program output: sigtoy signal pid 8440 
+   STILL RUNNING 5 s after SIGTERM: state S wchan futex_do_wait threads 1
+   SigPnd: 0000000000000000
+   ShdPnd: 0000000000000000
+   SigBlk: 0000000000004000
+   SigCgt: 0000000000004000
+   kstack [<0>] futex_do_wait+0x48/0x90
+   kstack [<0>] __futex_wait+0x9c/0x120
+   kstack [<0>] futex_wait+0x7b/0x140
+   kstack [<0>] do_futex+0x102/0x260
+   kstack [<0>] __x64_sys_futex+0x120/0x210
+   kstack [<0>] x64_sys_call+0x198e/0x2390
+   ended with SIGKILL
+== unix run 1 19:33:37Z: SIGTERM to pid 8474 tid 8474 at g_main_context_check_unlocked entry
+   program output: sigtoy unix pid 8474 loop ended 
+   exited by itself, status 0
+== unix run 2 19:33:49Z: SIGTERM to pid 8496 tid 8496 at g_main_context_check_unlocked entry
+   program output: sigtoy unix pid 8496 loop ended 
+   exited by itself, status 0
+== unix run 3 19:34:00Z: SIGTERM to pid 8518 tid 8518 at g_main_context_check_unlocked entry
+   program output: sigtoy unix pid 8518 loop ended 
+   exited by itself, status 0
+== default run 1 19:34:11Z: SIGTERM to pid 8540 tid 8540 at g_main_context_check_unlocked entry
+   program output: sigtoy default pid 8540 
+   exited by itself, status 143
+== default run 2 19:34:22Z: SIGTERM to pid 8562 tid 8562 at g_main_context_check_unlocked entry
+   program output: sigtoy default pid 8562 
+   exited by itself, status 143
+== default run 3 19:34:33Z: SIGTERM to pid 8583 tid 8583 at g_main_context_check_unlocked entry
+   program output: sigtoy default pid 8583 
+   exited by itself, status 143

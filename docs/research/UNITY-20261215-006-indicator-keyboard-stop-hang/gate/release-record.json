@@ -1,0 +1,30 @@
+{
+ "task_id": "UNITY-20261215-006",
+ "package": "indicator-keyboard",
+ "target_series": "resolute",
+ "candidate_version": "0.0.0+19.10.20240924-0ubuntu1+unity5",
+ "source_commit": "308699deac5251567fc5fd21ccfd187069d2e4d0",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/a/UNITY-20261215-006",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261215-006-indicator-keyboard-stop-hang/gate/version-check.json",
+ "verification_result": "PASS",
+ "review_status": "REVIEWED",
+ "verification_scope": "diff 5d6a8c5..308699d (lib/main.vala, changelog) against GLib 2.88 gmain.c and every use of the handler, Posix and down(); the mechanism reproduction on a test program; binding of the tested deb to the manifest and of the source tarball to 308699d; the package's test in the build; target tests a, c, d, e, f; public wording (verifier.md)",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261215-006-indicator-keyboard-stop-hang/gate/target-test.txt",
+  "debs": {
+   "indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity5_amd64.deb": "f5b1c0283ecbc3717658cd92c8f465efb97693218a8b14af8fa0b8a791ea622a"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261215-006-indicator-keyboard-stop-hang/README.md",
+  "verification_record": "docs/research/UNITY-20261215-006-indicator-keyboard-stop-hang/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}
