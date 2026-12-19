@@ -1,0 +1,31 @@
+Design Challenger review of the design in README.md (round 1), 2026-12-19:
+
+APPROVE. The core change is correct and in the right place. Nothing blocks it. Findings 1–3 should go into the card or the plan before coding starts.
+
+**Q1: the root cause holds against the sources.**
+- When the bus owner disappears, GLib empties the property cache. The proxy's name owner becomes NULL (gdbusproxy.c:1253-1288).
+- When an owner appears again, GLib calls GetAll first and only sets the owner in its callback. If GetAll fails, the cache is still cleared and the new owner is set anyway (1160-1199, 1188-1191). So "an owner but an empty cache" is a real state.
+- A freshly created proxy whose GetAll fails ends up the same way (1354-1378, 1391-1399).
+- Uid is type `t` (org.freedesktop.Accounts.User.xml:537), so the generated getter returns 0 when the value is missing. users.c:581 then passes, and users.c:583 asserts 1000 == 0. The stack in the card matches users.c:158-180 → service.c:229-242.
+
+**Q2: users.c is the right layer, and "cached Uid present and equal to the key" is the right check.** Checking only for a name owner misses the case above. Checking SystemAccount does not help, because a missing value reads as FALSE. Checking the list of cached property names proves less than checking Uid itself.
+
+**Q3/Q4: the readers.** The card's table is complete. service.c reads only IndicatorSessionUser records (add_user at service.c:229, maybe_add_users at :262). If my_get_user returns NULL, service.c keeps its last entry. The Switch section never loses a user this way; on_user_removed (:288) is the only thing that removes one. Refusing an empty fresh proxy in on_user_proxy_ready is safe. The old record stays filed under the real uid (track_user, users.c:209, is never reached), and the old proxy refills itself when the daemon returns. Today the same situation files a phantom record under uid 0. untrack_user can never remove that record, because it uses 0 to mean "not found" (users.c:230-240). That is one more reason for change 3.
+
+**Findings**
+
+1. **Non-blocking, recommended: the kept entry stays out of date and nothing refreshes it.** With the fix, the user whose session ended keeps `is_logged_in=TRUE` in service.c. It shows up in "logged-in-users" (service.c:530-540) and in the user's menu item. Nothing later re-reads it:
+   - When the daemon returns, GLib refills the cache and emits only g-properties-changed (gdbusproxy.c:1138-1150). users.c does not listen to that.
+   - set_logins (users.c:158) emits only when the set of logins changes, and the second pass 5 s later sees no change.
+
+   The old crash had a side effect: `Restart=on-failure` (data/indicator-session.service.in:8) restarted the service with correct state. Now the service lives on with the stale entry. The real exposure is small: another user's seat0 session ending while accounts-daemon is down, or a daemon restart whose GetAll fails. Cheap fix: in track_user, also connect g-properties-changed to `emit_user_changed(uid)`, and disconnect it in user_record_free. This does not make users vanish, so it is not the rejected "react to the owner change" option. If you skip it, change the card. It says "treated as absent" (expected, invariant) and "the menu does not change", but the user is in fact kept with stale fields.
+
+2. **Non-blocking: the helper needs two forms.** on_user_proxy_ready has no uid to compare against. Add a "has a cached Uid" variant. Read the value with `g_variant_get_uint64` (Uid is `t`) and compare it as guint64 to the guint key. Do the Uid check before `accounts_user_get_system_account` (users.c:269).
+
+3. **Non-blocking, test plan gap.** Add a restart of accounts-daemon with two users logged in, without the mask, so the daemon comes back through D-Bus activation. Afterwards check that the Switch section still lists both users with the right logged-in marks. This exercises on_user_changed creating a new proxy at a bad moment, and the refill. Also add a unit case to tests/backend-dbus/test-users.cc, which the build runs through dh_auto_test (debian/rules): drop the mock Accounts name, remove a session, and expect no abort and `get_user` returning NULL.
+
+4. **Non-blocking.** maybe_add_users (service.c:262), called when the user-list setting is turned on (:276-283), fills the table from scratch. If accounts-daemon is down at that moment, every read returns NULL and the section is empty until the next event. This is an edge case. Finding 1's handler would fix it too.
+
+5. **Non-blocking, rejected alternatives.** They lose for the stated reasons, and the name-owner-only reason is confirmed at gdbusproxy.c:1188-1191. But "no new signal handlers" rules out the refresh in finding 1 without discussing it.
+
+**Q5: regression scope.** Switch Account, the two-user list, logout and poweroff only ever see loaded proxies, so their behaviour does not change.
