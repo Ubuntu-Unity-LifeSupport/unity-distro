@@ -22,7 +22,7 @@ root_cause: see "Root cause"
 invariant: a LibreOffice window bamf cannot match by its class is matched by the LibreOffice command it was started with
 existing_fix_result: NOT_FIXED
 design_challenger_required: true
-design_review_result: NOT_STARTED
+design_review_result: REVISE (round 1), recommendation DEFERRED
 architectural_task: false
 unknowns:
   - which LibreOffice code gives pre-document dialogs the generic "soffice" class (not needed for the fix)
@@ -47,8 +47,10 @@ Results (R2, R3; R1's first launch timed out on LibreOffice's first start of the
 - after "Discard all", Writer's window (`libreoffice-writer`) joins the Writer application and the "?" goes.
 
 Contrast in the same runs (FACT): "soffice"-class windows of a process that already has a Writer window
-(the welcome dialog, "Tip of the day") are grouped under Writer. Only a "soffice" window that is the first
-window of its process has nothing to join.
+(the welcome dialog, "Tip of the day") are grouped under Writer. They join through bamf's transient-for
+check, which applies to non-normal windows (bamf-matcher.c:1878-1890), not through any grouping by pid
+(DC round 1, finding 3); the dialogs' window type and WM_TRANSIENT_FOR were not recorded. The recovery
+dialog, the first window of its process, has no window to be transient for and nothing to join.
 
 ## Root cause
 
@@ -79,6 +81,42 @@ two later series, upstream master unchanged in this code; no Ayatana fork; no La
 (closest: LP #1097422, the recovered document window, 2013). LibreOffice's desktop files have used
 `StartupWMClass=libreoffice-*` since 2013 and never "soffice"; LibreOffice's generic "soffice" class is a
 known open upstream issue in another form (tdf#170674).
+
+## Outcome: DEFERRED (Design Challenger round 1, dc-round1.md)
+
+The Design Challenger found the first design wrong and recommended deferring:
+- The proposed exec-trimming change alone would not fix the dialog. For class "Soffice" the class filter
+  keeps a process-fallback candidate only if its desktop file has no StartupWMClass or the same class
+  (bamf-matcher.c:1680-1693, 1804-1809); the real libreoffice-writer.desktop has
+  `StartupWMClass=libreoffice-writer`, so the candidate `libreoffice --writer` would be dropped and the "?"
+  would stay. A working fix must also let LibreOffice windows past that filter (for example, append the
+  process candidates when the window counts as LibreOffice).
+- bamf's test desktop files (tests/data/libreoffice-*.desktop) have no StartupWMClass, so unit tests built
+  on them would pass even though the fix fails on a real system; tests need desktop files like the real ones.
+- Further points for a later implementation: an app created from the dialog takes "Soffice" as its class
+  (bamf-matcher.c:2040), so the later Writer window joins it only through the `!best` branch (1916-1919);
+  restrict "options only" trimming to the libreoffice/ooffice/soffice prefix (`^soffice(\.bin)?$`, before
+  the `.bin` suffix is stripped) and leave wine, steam, sol and unity-control-center unchanged; plain
+  `soffice.bin` trims to `libreoffice`, which also matches xsltfilter.desktop; counting "soffice" in
+  `is_libreoffice_window` drops "soffice" splash and toolbar windows from bamf (2278) and stops hints from
+  RegisterApplicationForPid (1582, 2072); all bamf binaries would be rebuilt and published together.
+
+The general alternative (the coordinator's point): matching on `GIO_LAUNCHED_DESKTOP_FILE` and its `_PID`.
+`_PID` is the pid GLib spawned (the launcher wrapper, here 4807), not soffice.bin (4901), so an exact pid
+check misses LibreOffice; an ancestor check catches every descendant, so windows with unknown classes of
+programs started from a terminal or by a file manager would be folded into the terminal's or file
+manager's icon, which is worse than a "?". It could only sit last, after the process stage and past the
+class filter, and would help only apps launched through GIO. Spoofing is not a concern (a process decides
+only its own icon). bamf upstream has been dormant since 2022, so either option means a fork we carry. The
+LibreOffice-specific option is the narrower and safer one; not both.
+
+Value against cost: the visible effect is a "?" launcher icon while the recovery dialog is open after a
+LibreOffice crash, gone after one click. The cost is a new fork of a core component (bamf is not in our
+archive), its first publication, a rebuild and publication of all bamf binaries, and a fix larger than first
+assumed. Recommendation: DEFERRED, keeping this analysis and the corrected design; implement it if bamf is
+forked for another reason.
+
+The first design is kept below as written for round 1.
 
 ## Design (for the Design Challenger)
 
