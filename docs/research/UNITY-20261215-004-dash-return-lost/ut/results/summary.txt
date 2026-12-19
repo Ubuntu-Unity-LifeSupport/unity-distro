@@ -1,0 +1,13 @@
+build m1-finish-no-activate rc=0
+test m1-finish-no-activate rc=1 [  FAILED  ] TestDashView.ReturnAfterWindowWithoutResultsActivatesWhenSearchFinishes (789 ms) [  FAILED  ] TestDashView.ReturnInsideWindowWithoutResultsActivatesWhenSearchFinishes (854 ms) [  FAILED  ] TestDashView.PendingReturnKeptOnKeyReleaseModifierAndEnter (966 ms) [  FAILED  ] TestDashView.PendingReturnKeptOnMouseMotion (839 ms) [  FAILED  ] TestDashView.PendingReturnNotActivatedByOtherSearch (793 ms) [  FAILED  ] TestDashView.PendingReturnNotReArmedAfterEmptyFinish (773 ms) [  PASSED  ] 12 tests. [  FAILED  ] 6 tests, listed below: [  FAILED  ] TestDashView.ReturnAfterWindowWithoutResultsActivatesWhenSearchFinishes [  FAILED  ] TestDashView.ReturnInsideWindowWithoutResultsActivatesWhenSearchFinishes [  FAILED  ] TestDashView.PendingReturnKeptOnKeyReleaseModifierAndEnter [  FAILED  ] TestDashView.PendingReturnKeptOnMouseMotion [  FAILED  ] TestDashView.PendingReturnNotActivatedByOtherSearch [  FAILED  ] TestDashView.PendingReturnNotReArmedAfterEmptyFinish 
+build m2-no-cancel-on-text-change rc=0
+test m2-no-cancel-on-text-change rc=1 [  FAILED  ] TestDashView.PendingReturnDroppedOnTextChange (768 ms) [  PASSED  ] 17 tests. [  FAILED  ] 1 test, listed below: [  FAILED  ] TestDashView.PendingReturnDroppedOnTextChange 
+build m3-no-deadline rc=0
+test m3-no-deadline rc=1 [  FAILED  ] TestDashView.PendingReturnDroppedAfterDeadline (1133 ms) [  PASSED  ] 17 tests. [  FAILED  ] 1 test, listed below: [  FAILED  ] TestDashView.PendingReturnDroppedAfterDeadline 
+build m4-results-present-changed rc=0
+test m4-results-present-changed rc=1 [  FAILED  ] TestDashView.ReturnInsideWindowWithoutResultsActivatesWhenSearchFinishes (892 ms) [  FAILED  ] TestDashView.ReturnWithResultsActivatesAtOnce (913 ms) [  FAILED  ] TestDashView.ReturnInsideWindowWithResultsActivatesWhenWindowEnds (1095 ms) [  PASSED  ] 15 tests. [  FAILED  ] 3 tests, listed below: [  FAILED  ] TestDashView.ReturnInsideWindowWithoutResultsActivatesWhenSearchFinishes [  FAILED  ] TestDashView.ReturnWithResultsActivatesAtOnce [  FAILED  ] TestDashView.ReturnInsideWindowWithResultsActivatesWhenWindowEnds 
+build m5-no-300ms-rearm rc=0
+test m5-no-300ms-rearm rc=1 [  FAILED  ] TestDashView.ReturnInsideWindowWithoutResultsActivatesWhenSearchFinishes (790 ms) [  PASSED  ] 17 tests. [  FAILED  ] 1 test, listed below: [  FAILED  ] TestDashView.ReturnInsideWindowWithoutResultsActivatesWhenSearchFinishes 
+build fix rc=0
+test fix rc=0 [  PASSED  ] 18 tests. 
+DONE

@@ -1,0 +1,842 @@
+[+413.56s] DEBUG: User /org/freedesktop/Accounts/User1001 added
+[+465.95s] DEBUG: Got signal 15 from process 1
+[+465.95s] DEBUG: Caught Terminated signal, shutting down
+[+465.95s] DEBUG: Stopping display manager
+[+465.95s] DEBUG: Seat seat0: Stopping
+[+465.95s] DEBUG: Seat seat0: Stopping display server
+[+465.95s] DEBUG: Sending signal 15 to process 1165
+[+465.95s] DEBUG: Seat seat0: Stopping session
+[+465.95s] DEBUG: Terminating login1 session 3
+[+467.66s] DEBUG: Session pid=1303: Sending SIGTERM
+[+467.66s] DEBUG: Process 1165 exited with return value 0
+[+467.66s] DEBUG: XServer 0: X server stopped
+[+467.66s] DEBUG: Releasing VT 7
+[+467.66s] DEBUG: XServer 0: Removing X server authority /var/run/lightdm/root/:0
+[+467.66s] DEBUG: Seat seat0: Display server stopped
+[+467.69s] DEBUG: Session pid=1303: Exited with return value 0
+[+467.69s] DEBUG: Seat seat0: Session stopped
+[+467.69s] DEBUG: Seat seat0: Stopped
+[+467.69s] DEBUG: Display manager stopped
+[+467.69s] DEBUG: Stopping daemon
+[+467.69s] DEBUG: Exiting with return value 0
+[+0.15s] DEBUG: Logging to /var/log/lightdm/lightdm.log
+[+1.13s] DEBUG: Starting Light Display Manager 1.32.0, UID=0 PID=1109
+[+1.13s] DEBUG: Loading configuration dirs from /usr/share/lightdm/lightdm.conf.d
+[+1.13s] DEBUG: Loading configuration from /usr/share/lightdm/lightdm.conf.d/50-unity-greeter.conf
+[+1.13s] DEBUG: Loading configuration from /usr/share/lightdm/lightdm.conf.d/50-unity.conf
+[+1.13s] DEBUG: Loading configuration from /usr/share/lightdm/lightdm.conf.d/60-lightdm-gtk-greeter.conf
+[+1.13s] DEBUG: Loading configuration dirs from /usr/local/share/lightdm/lightdm.conf.d
+[+1.13s] DEBUG: Loading configuration dirs from /etc/xdg/lightdm/lightdm.conf.d
+[+1.13s] DEBUG: Loading configuration from /etc/lightdm/lightdm.conf.d/01_debian.conf
+[+1.13s] DEBUG: Loading configuration from /etc/lightdm/lightdm.conf.d/02_ubuntu.conf
+[+1.13s] DEBUG: Loading configuration from /etc/lightdm/lightdm.conf.d/50-autologin.conf
+[+1.13s] DEBUG: Loading configuration from /etc/lightdm/lightdm.conf
+[+1.13s] DEBUG: Registered seat module local
+[+1.13s] DEBUG: Registered seat module xremote
+[+1.13s] DEBUG: Using D-Bus name org.freedesktop.DisplayManager
+[+1.13s] DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+[+1.13s] DEBUG: Monitoring logind for seats
+[+1.13s] DEBUG: New seat added from logind: seat0
+[+1.13s] DEBUG: Seat seat0: Loading properties from config section Seat:*
+[+1.13s] DEBUG: Seat seat0 has property CanMultiSession=no
+[+1.13s] DEBUG: Seat seat0: Starting
+[+1.13s] DEBUG: Seat seat0: Creating user session
+[+1.14s] DEBUG: Loading users from org.freedesktop.Accounts
+[+1.14s] DEBUG: User /org/freedesktop/Accounts/User1001 added
+[+12.68s] DEBUG: User /org/freedesktop/Accounts/User1000 added
+[+12.75s] DEBUG: Seat seat0: Creating display server of type x
+[+12.77s] DEBUG: Seat seat0: Plymouth is running on VT 1, but this is less than the configured minimum of 7 so not replacing it
+[+12.77s] DEBUG: Quitting Plymouth
+[+12.85s] DEBUG: Using VT 7
+[+12.85s] DEBUG: Seat seat0: Starting local X display on VT 7
+[+12.85s] DEBUG: XServer 0: Logging to /var/log/lightdm/x-0.log
+[+12.85s] DEBUG: XServer 0: Writing X server authority to /var/run/lightdm/root/:0
+[+12.86s] DEBUG: XServer 0: Launching X Server
+[+12.86s] DEBUG: Launching process 1218: /usr/bin/X -core :0 -seat seat0 -auth /var/run/lightdm/root/:0 -nolisten tcp vt7 -novtswitch
+[+12.86s] DEBUG: XServer 0: Waiting for ready signal from X server :0
+[+12.86s] DEBUG: Acquired bus name org.freedesktop.DisplayManager
+[+12.86s] DEBUG: Registering seat with bus path /org/freedesktop/DisplayManager/Seat0
+[+33.16s] DEBUG: Got signal 10 from process 1218
+[+33.16s] DEBUG: XServer 0: Got signal from X server :0
+[+33.16s] DEBUG: XServer 0: Connecting to XServer :0
+[+33.30s] DEBUG: Seat seat0: Display server ready, starting session authentication
+[+33.31s] DEBUG: Session pid=1411: Started with service 'lightdm-autologin', username 'mike'
+[+33.82s] DEBUG: Session pid=1411: Authentication complete with return value 0: Success
+[+33.82s] DEBUG: Seat seat0: Session authenticated, running command
+[+33.82s] DEBUG: Registering session with bus path /org/freedesktop/DisplayManager/Session0
+[+33.82s] DEBUG: Session pid=1411: Running command /usr/sbin/lightdm-session /usr/bin/unity-session
+[+33.82s] DEBUG: Creating shared data directory /var/lib/lightdm/data/mike
+[+33.82s] DEBUG: Session pid=1411: Logging to .xsession-errors
+[+33.84s] DEBUG: Activating VT 7
+[+33.84s] DEBUG: Activating login1 session 5
+[+33.85s] DEBUG: Seat seat0 changes active session to 5
+[+33.85s] DEBUG: Session 5 is already active
+[+34.01s] DEBUG: Seat seat0 changes active session to 5
+[+34.01s] DEBUG: Session 5 is already active
+[+169.36s] DEBUG: Seat seat0: Creating greeter session
+[+169.49s] DEBUG: Seat seat0: Creating display server of type x
+[+169.49s] DEBUG: Using VT 8
+[+169.49s] DEBUG: Seat seat0: Starting local X display on VT 8
+[+169.49s] DEBUG: XServer 1: Logging to /var/log/lightdm/x-1.log
+[+169.49s] DEBUG: XServer 1: Writing X server authority to /var/run/lightdm/root/:1
+[+169.49s] DEBUG: XServer 1: Launching X Server
+[+169.49s] DEBUG: Launching process 4800: /usr/bin/X -core :1 -seat seat0 -auth /var/run/lightdm/root/:1 -nolisten tcp vt8 -novtswitch
+[+169.49s] DEBUG: XServer 1: Waiting for ready signal from X server :1
+[+169.87s] DEBUG: Seat seat0 changes active session to 
+[+170.29s] DEBUG: Got signal 10 from process 4800
+[+170.29s] DEBUG: XServer 1: Got signal from X server :1
+[+170.29s] DEBUG: XServer 1: Connecting to XServer :1
+[+170.36s] DEBUG: Seat seat0: Display server ready, starting session authentication
+[+170.37s] DEBUG: Session pid=4837: Started with service 'lightdm-greeter', username 'lightdm'
+[+170.43s] DEBUG: Session pid=4837: Authentication complete with return value 0: Success
+[+170.43s] DEBUG: Seat seat0: Session authenticated, running command
+[+170.43s] DEBUG: Session pid=4837: Running command /usr/lib/lightdm/lightdm-greeter-session /usr/sbin/lightdm-gtk-greeter
+[+170.43s] DEBUG: Creating shared data directory /var/lib/lightdm/data/lightdm
+[+170.43s] DEBUG: Session pid=4837: Logging to /var/log/lightdm/seat0-greeter.log
+[+170.94s] DEBUG: Activating VT 8
+[+170.94s] DEBUG: Locking login1 session 5
+[+170.94s] DEBUG: Activating login1 session c1
+[+170.94s] DEBUG: Seat seat0 changes active session to c1
+[+170.94s] DEBUG: Session c1 is already active
+[+170.94s] DEBUG: Seat seat0 changes active session to c1
+[+170.94s] DEBUG: Session c1 is already active
+[+171.66s] DEBUG: Greeter connected version=1.32.0 api=1 resettable=false
+[+174.56s] DEBUG: Seat seat0 changes active session to 5
+[+174.56s] DEBUG: Activating session 5
+[+202.39s] DEBUG: Seat seat0: Switching to existing greeter
+[+202.39s] DEBUG: Activating VT 8
+[+202.49s] DEBUG: Locking login1 session 5
+[+202.54s] DEBUG: Activating login1 session c1
+[+202.96s] DEBUG: Seat seat0 changes active session to c1
+[+202.96s] DEBUG: Session c1 is already active
+[+204.18s] DEBUG: Greeter start authentication for mike
+[+204.18s] DEBUG: Session pid=5996: Started with service 'lightdm', username 'mike'
+[+204.37s] DEBUG: Session pid=5996: Got 1 message(s) from PAM
+[+204.37s] DEBUG: Prompt greeter with 1 message(s)
+[+207.01s] DEBUG: Seat seat0 changes active session to 5
+[+207.01s] DEBUG: Activating session 5
+[+234.52s] DEBUG: Seat seat0: Switching to existing greeter
+[+234.52s] DEBUG: Activating VT 8
+[+234.58s] DEBUG: Locking login1 session 5
+[+234.62s] DEBUG: Activating login1 session c1
+[+234.85s] DEBUG: Seat seat0 changes active session to c1
+[+234.85s] DEBUG: Session c1 is already active
+[+239.19s] DEBUG: Seat seat0 changes active session to 5
+[+239.19s] DEBUG: Activating session 5
+[+266.86s] DEBUG: Seat seat0: Switching to existing greeter
+[+266.86s] DEBUG: Activating VT 8
+[+266.92s] DEBUG: Locking login1 session 5
+[+266.98s] DEBUG: Activating login1 session c1
+[+267.26s] DEBUG: Seat seat0 changes active session to c1
+[+267.26s] DEBUG: Session c1 is already active
+[+271.40s] DEBUG: Seat seat0 changes active session to 5
+[+271.40s] DEBUG: Activating session 5
+[+299.45s] DEBUG: Seat seat0: Switching to existing greeter
+[+299.45s] DEBUG: Activating VT 8
+[+299.51s] DEBUG: Locking login1 session 5
+[+299.55s] DEBUG: Activating login1 session c1
+[+300.01s] DEBUG: Seat seat0 changes active session to c1
+[+300.01s] DEBUG: Session c1 is already active
+[+304.12s] DEBUG: Seat seat0 changes active session to 5
+[+304.12s] DEBUG: Activating session 5
+[+332.00s] DEBUG: Seat seat0: Switching to existing greeter
+[+332.00s] DEBUG: Activating VT 8
+[+332.05s] DEBUG: Locking login1 session 5
+[+332.07s] DEBUG: Activating login1 session c1
+[+332.50s] DEBUG: Seat seat0 changes active session to c1
+[+332.50s] DEBUG: Session c1 is already active
+[+336.51s] DEBUG: Seat seat0 changes active session to 5
+[+336.51s] DEBUG: Activating session 5
+[+364.26s] DEBUG: Seat seat0: Switching to existing greeter
+[+364.26s] DEBUG: Activating VT 8
+[+364.33s] DEBUG: Locking login1 session 5
+[+364.35s] DEBUG: Activating login1 session c1
+[+364.68s] DEBUG: Seat seat0 changes active session to c1
+[+364.68s] DEBUG: Session c1 is already active
+[+368.78s] DEBUG: Seat seat0 changes active session to 5
+[+368.78s] DEBUG: Activating session 5
+[+396.91s] DEBUG: Seat seat0: Switching to existing greeter
+[+396.91s] DEBUG: Activating VT 8
+[+396.97s] DEBUG: Locking login1 session 5
+[+396.98s] DEBUG: Activating login1 session c1
+[+397.32s] DEBUG: Seat seat0 changes active session to c1
+[+397.32s] DEBUG: Session c1 is already active
+[+401.38s] DEBUG: Seat seat0 changes active session to 5
+[+401.38s] DEBUG: Activating session 5
+[+429.32s] DEBUG: Seat seat0: Switching to existing greeter
+[+429.32s] DEBUG: Activating VT 8
+[+429.40s] DEBUG: Locking login1 session 5
+[+429.45s] DEBUG: Activating login1 session c1
+[+429.79s] DEBUG: Seat seat0 changes active session to c1
+[+429.79s] DEBUG: Session c1 is already active
+[+433.97s] DEBUG: Seat seat0 changes active session to 5
+[+433.97s] DEBUG: Activating session 5
+[+461.61s] DEBUG: Seat seat0: Switching to existing greeter
+[+461.61s] DEBUG: Activating VT 8
+[+461.66s] DEBUG: Locking login1 session 5
+[+461.73s] DEBUG: Activating login1 session c1
+[+461.97s] DEBUG: Seat seat0 changes active session to c1
+[+461.97s] DEBUG: Session c1 is already active
+[+466.12s] DEBUG: Seat seat0 changes active session to 5
+[+466.12s] DEBUG: Activating session 5
+[+514.67s] DEBUG: Seat seat0: Switching to existing greeter
+[+514.67s] DEBUG: Activating VT 8
+[+514.74s] DEBUG: Locking login1 session 5
+[+514.78s] DEBUG: Activating login1 session c1
+[+515.22s] DEBUG: Seat seat0 changes active session to c1
+[+515.22s] DEBUG: Session c1 is already active
+[+520.05s] DEBUG: Continue authentication
+[+520.28s] DEBUG: Session pid=5996: Authentication complete with return value 0: Success
+[+520.28s] DEBUG: Authenticate result for user mike: Success
+[+520.28s] DEBUG: User mike authorized
+[+520.28s] DEBUG: Greeter sets language ru_UA.utf8
+[+520.35s] DEBUG: Greeter requests session unity
+[+520.35s] DEBUG: Seat seat0: Returning to existing user session mike
+[+520.35s] DEBUG: Unlocking login1 session 5
+[+520.36s] DEBUG: Activating VT 7
+[+520.42s] DEBUG: Seat seat0: Stopping greeter
+[+520.42s] DEBUG: Terminating login1 session c1
+[+520.46s] DEBUG: Session pid=4837: Sending SIGTERM
+[+520.46s] DEBUG: Activating login1 session 5
+[+520.49s] DEBUG: Session pid=4837: Exited with return value 0
+[+520.49s] DEBUG: Seat seat0: Session stopped
+[+520.49s] DEBUG: Session pid=5996: Exited with return value 0
+[+520.49s] DEBUG: Seat seat0: Session stopped
+[+520.50s] DEBUG: Seat seat0: Stopping display server, no sessions require it
+[+520.50s] DEBUG: Sending signal 15 to process 4800
+[+520.72s] DEBUG: Process 4800 exited with return value 0
+[+520.72s] DEBUG: XServer 1: X server stopped
+[+520.72s] DEBUG: Releasing VT 8
+[+520.72s] DEBUG: XServer 1: Removing X server authority /var/run/lightdm/root/:1
+[+520.72s] DEBUG: Seat seat0: Display server stopped
+[+520.97s] DEBUG: Seat seat0 changes active session to 5
+[+520.97s] DEBUG: Session 5 is already active
+[+549.49s] DEBUG: Seat seat0: Creating greeter session
+[+549.49s] DEBUG: Seat seat0: Creating display server of type x
+[+549.49s] DEBUG: Using VT 8
+[+549.49s] DEBUG: Seat seat0: Starting local X display on VT 8
+[+549.49s] DEBUG: XServer 1: Logging to /var/log/lightdm/x-1.log
+[+549.49s] DEBUG: XServer 1: Writing X server authority to /var/run/lightdm/root/:1
+[+549.49s] DEBUG: XServer 1: Launching X Server
+[+549.50s] DEBUG: Launching process 16533: /usr/bin/X -core :1 -seat seat0 -auth /var/run/lightdm/root/:1 -nolisten tcp vt8 -novtswitch
+[+549.50s] DEBUG: XServer 1: Waiting for ready signal from X server :1
+[+550.28s] DEBUG: Seat seat0 changes active session to 
+[+550.73s] DEBUG: Got signal 10 from process 16533
+[+550.73s] DEBUG: XServer 1: Got signal from X server :1
+[+550.73s] DEBUG: XServer 1: Connecting to XServer :1
+[+550.83s] DEBUG: Seat seat0: Display server ready, starting session authentication
+[+550.83s] DEBUG: Session pid=16604: Started with service 'lightdm-greeter', username 'lightdm'
+[+550.89s] DEBUG: Session pid=16604: Authentication complete with return value 0: Success
+[+550.89s] DEBUG: Seat seat0: Session authenticated, running command
+[+550.89s] DEBUG: Session pid=16604: Running command /usr/lib/lightdm/lightdm-greeter-session /usr/sbin/lightdm-gtk-greeter
+[+550.89s] DEBUG: Creating shared data directory /var/lib/lightdm/data/lightdm
+[+550.89s] DEBUG: Session pid=16604: Logging to /var/log/lightdm/seat0-greeter.log
+[+551.72s] DEBUG: Activating VT 8
+[+551.72s] DEBUG: Locking login1 session 5
+[+551.72s] DEBUG: Activating login1 session c2
+[+551.72s] DEBUG: Seat seat0 changes active session to c2
+[+551.72s] DEBUG: Session c2 is already active
+[+551.72s] DEBUG: Seat seat0 changes active session to c2
+[+551.72s] DEBUG: Session c2 is already active
+[+552.37s] DEBUG: Greeter connected version=1.32.0 api=1 resettable=false
+[+553.41s] DEBUG: Greeter start authentication for mike
+[+553.42s] DEBUG: Session pid=16749: Started with service 'lightdm', username 'mike'
+[+553.65s] DEBUG: Session pid=16749: Got 1 message(s) from PAM
+[+553.65s] DEBUG: Prompt greeter with 1 message(s)
+[+554.86s] DEBUG: Continue authentication
+[+555.22s] DEBUG: Session pid=16749: Authentication complete with return value 0: Success
+[+555.22s] DEBUG: Authenticate result for user mike: Success
+[+555.22s] DEBUG: User mike authorized
+[+555.22s] DEBUG: Greeter sets language ru_UA.utf8
+[+555.27s] DEBUG: Greeter requests session unity
+[+555.27s] DEBUG: Seat seat0: Returning to existing user session mike
+[+555.27s] DEBUG: Unlocking login1 session 5
+[+555.27s] DEBUG: Activating VT 7
+[+555.36s] DEBUG: Seat seat0: Stopping greeter
+[+555.36s] DEBUG: Terminating login1 session c2
+[+555.40s] DEBUG: Session pid=16604: Sending SIGTERM
+[+555.40s] DEBUG: Activating login1 session 5
+[+555.41s] DEBUG: Session pid=16749: Exited with return value 0
+[+555.41s] DEBUG: Seat seat0: Session stopped
+[+555.42s] DEBUG: Session pid=16604: Exited with return value 0
+[+555.42s] DEBUG: Seat seat0: Session stopped
+[+555.42s] DEBUG: Seat seat0: Stopping display server, no sessions require it
+[+555.42s] DEBUG: Sending signal 15 to process 16533
+[+555.72s] DEBUG: Seat seat0 changes active session to 5
+[+555.72s] DEBUG: Session 5 is already active
+[+555.74s] DEBUG: Process 16533 exited with return value 0
+[+555.74s] DEBUG: XServer 1: X server stopped
+[+555.74s] DEBUG: Releasing VT 8
+[+555.74s] DEBUG: XServer 1: Removing X server authority /var/run/lightdm/root/:1
+[+555.74s] DEBUG: Seat seat0: Display server stopped
+[+584.51s] DEBUG: Seat seat0: Creating greeter session
+[+584.52s] DEBUG: Seat seat0: Creating display server of type x
+[+584.52s] DEBUG: Using VT 8
+[+584.52s] DEBUG: Seat seat0: Starting local X display on VT 8
+[+584.52s] DEBUG: XServer 1: Logging to /var/log/lightdm/x-1.log
+[+584.52s] DEBUG: XServer 1: Writing X server authority to /var/run/lightdm/root/:1
+[+584.52s] DEBUG: XServer 1: Launching X Server
+[+584.53s] DEBUG: Launching process 17763: /usr/bin/X -core :1 -seat seat0 -auth /var/run/lightdm/root/:1 -nolisten tcp vt8 -novtswitch
+[+584.53s] DEBUG: XServer 1: Waiting for ready signal from X server :1
+[+585.50s] DEBUG: Seat seat0 changes active session to 
+[+586.11s] DEBUG: Got signal 10 from process 17763
+[+586.11s] DEBUG: XServer 1: Got signal from X server :1
+[+586.11s] DEBUG: XServer 1: Connecting to XServer :1
+[+586.21s] DEBUG: Seat seat0: Display server ready, starting session authentication
+[+586.22s] DEBUG: Session pid=17828: Started with service 'lightdm-greeter', username 'lightdm'
+[+586.25s] DEBUG: Session pid=17828: Authentication complete with return value 0: Success
+[+586.25s] DEBUG: Seat seat0: Session authenticated, running command
+[+586.25s] DEBUG: Session pid=17828: Running command /usr/lib/lightdm/lightdm-greeter-session /usr/sbin/lightdm-gtk-greeter
+[+586.25s] DEBUG: Creating shared data directory /var/lib/lightdm/data/lightdm
+[+586.25s] DEBUG: Session pid=17828: Logging to /var/log/lightdm/seat0-greeter.log
+[+586.81s] DEBUG: Activating VT 8
+[+586.81s] DEBUG: Locking login1 session 5
+[+586.82s] DEBUG: Activating login1 session c3
+[+586.82s] DEBUG: Seat seat0 changes active session to c3
+[+586.82s] DEBUG: Session c3 is already active
+[+586.82s] DEBUG: Seat seat0 changes active session to c3
+[+586.82s] DEBUG: Session c3 is already active
+[+587.32s] DEBUG: Greeter connected version=1.32.0 api=1 resettable=false
+[+588.54s] DEBUG: Greeter start authentication for mike
+[+588.54s] DEBUG: Session pid=17973: Started with service 'lightdm', username 'mike'
+[+588.70s] DEBUG: Session pid=17973: Got 1 message(s) from PAM
+[+588.70s] DEBUG: Prompt greeter with 1 message(s)
+[+590.07s] DEBUG: Continue authentication
+[+590.27s] DEBUG: Session pid=17973: Authentication complete with return value 0: Success
+[+590.27s] DEBUG: Authenticate result for user mike: Success
+[+590.27s] DEBUG: User mike authorized
+[+590.27s] DEBUG: Greeter sets language ru_UA.utf8
+[+590.30s] DEBUG: Greeter requests session unity
+[+590.30s] DEBUG: Seat seat0: Returning to existing user session mike
+[+590.30s] DEBUG: Unlocking login1 session 5
+[+590.33s] DEBUG: Activating VT 7
+[+590.41s] DEBUG: Seat seat0: Stopping greeter
+[+590.41s] DEBUG: Terminating login1 session c3
+[+590.48s] DEBUG: Session pid=17828: Sending SIGTERM
+[+590.48s] DEBUG: Activating login1 session 5
+[+590.52s] DEBUG: Session pid=17828: Exited with return value 0
+[+590.52s] DEBUG: Seat seat0: Session stopped
+[+590.52s] DEBUG: Session pid=17973: Exited with return value 0
+[+590.52s] DEBUG: Seat seat0: Session stopped
+[+590.52s] DEBUG: Seat seat0: Stopping display server, no sessions require it
+[+590.52s] DEBUG: Sending signal 15 to process 17763
+[+590.74s] DEBUG: Process 17763 exited with return value 0
+[+590.74s] DEBUG: XServer 1: X server stopped
+[+590.74s] DEBUG: Releasing VT 8
+[+590.74s] DEBUG: XServer 1: Removing X server authority /var/run/lightdm/root/:1
+[+590.74s] DEBUG: Seat seat0: Display server stopped
+[+590.74s] DEBUG: Seat seat0 changes active session to 5
+[+590.74s] DEBUG: Session 5 is already active
+[+619.83s] DEBUG: Seat seat0: Creating greeter session
+[+619.83s] DEBUG: Seat seat0: Creating display server of type x
+[+619.83s] DEBUG: Using VT 8
+[+619.83s] DEBUG: Seat seat0: Starting local X display on VT 8
+[+619.83s] DEBUG: XServer 1: Logging to /var/log/lightdm/x-1.log
+[+619.83s] DEBUG: XServer 1: Writing X server authority to /var/run/lightdm/root/:1
+[+619.83s] DEBUG: XServer 1: Launching X Server
+[+619.83s] DEBUG: Launching process 19025: /usr/bin/X -core :1 -seat seat0 -auth /var/run/lightdm/root/:1 -nolisten tcp vt8 -novtswitch
+[+619.83s] DEBUG: XServer 1: Waiting for ready signal from X server :1
+[+620.33s] DEBUG: Seat seat0 changes active session to 
+[+620.72s] DEBUG: Got signal 10 from process 19025
+[+620.72s] DEBUG: XServer 1: Got signal from X server :1
+[+620.72s] DEBUG: XServer 1: Connecting to XServer :1
+[+620.84s] DEBUG: Seat seat0: Display server ready, starting session authentication
+[+620.84s] DEBUG: Session pid=19091: Started with service 'lightdm-greeter', username 'lightdm'
+[+620.96s] DEBUG: Session pid=19091: Authentication complete with return value 0: Success
+[+620.96s] DEBUG: Seat seat0: Session authenticated, running command
+[+620.96s] DEBUG: Session pid=19091: Running command /usr/lib/lightdm/lightdm-greeter-session /usr/sbin/lightdm-gtk-greeter
+[+620.96s] DEBUG: Creating shared data directory /var/lib/lightdm/data/lightdm
+[+620.96s] DEBUG: Session pid=19091: Logging to /var/log/lightdm/seat0-greeter.log
+[+621.79s] DEBUG: Activating VT 8
+[+621.79s] DEBUG: Locking login1 session 5
+[+621.79s] DEBUG: Activating login1 session c4
+[+621.79s] DEBUG: Seat seat0 changes active session to c4
+[+621.79s] DEBUG: Session c4 is already active
+[+621.79s] DEBUG: Seat seat0 changes active session to c4
+[+621.79s] DEBUG: Session c4 is already active
+[+622.31s] DEBUG: Greeter connected version=1.32.0 api=1 resettable=false
+[+623.43s] DEBUG: Greeter start authentication for mike
+[+623.44s] DEBUG: Session pid=19236: Started with service 'lightdm', username 'mike'
+[+623.62s] DEBUG: Session pid=19236: Got 1 message(s) from PAM
+[+623.62s] DEBUG: Prompt greeter with 1 message(s)
+[+625.10s] DEBUG: Continue authentication
+[+625.31s] DEBUG: Session pid=19236: Authentication complete with return value 0: Success
+[+625.31s] DEBUG: Authenticate result for user mike: Success
+[+625.31s] DEBUG: User mike authorized
+[+625.31s] DEBUG: Greeter sets language ru_UA.utf8
+[+625.37s] DEBUG: Greeter requests session unity
+[+625.37s] DEBUG: Seat seat0: Returning to existing user session mike
+[+625.37s] DEBUG: Unlocking login1 session 5
+[+625.37s] DEBUG: Activating VT 7
+[+625.46s] DEBUG: Seat seat0: Stopping greeter
+[+625.46s] DEBUG: Terminating login1 session c4
+[+625.50s] DEBUG: Session pid=19091: Sending SIGTERM
+[+625.50s] DEBUG: Activating login1 session 5
+[+625.52s] DEBUG: Session pid=19236: Exited with return value 0
+[+625.52s] DEBUG: Seat seat0: Session stopped
+[+625.54s] DEBUG: Session pid=19091: Exited with return value 0
+[+625.54s] DEBUG: Seat seat0: Session stopped
+[+625.54s] DEBUG: Seat seat0: Stopping display server, no sessions require it
+[+625.54s] DEBUG: Sending signal 15 to process 19025
+[+625.98s] DEBUG: Seat seat0 changes active session to 5
+[+625.98s] DEBUG: Session 5 is already active
+[+626.04s] DEBUG: Process 19025 exited with return value 0
+[+626.04s] DEBUG: XServer 1: X server stopped
+[+626.04s] DEBUG: Releasing VT 8
+[+626.04s] DEBUG: XServer 1: Removing X server authority /var/run/lightdm/root/:1
+[+626.04s] DEBUG: Seat seat0: Display server stopped
+[+655.04s] DEBUG: Seat seat0: Creating greeter session
+[+655.04s] DEBUG: Seat seat0: Creating display server of type x
+[+655.04s] DEBUG: Using VT 8
+[+655.04s] DEBUG: Seat seat0: Starting local X display on VT 8
+[+655.04s] DEBUG: XServer 1: Logging to /var/log/lightdm/x-1.log
+[+655.04s] DEBUG: XServer 1: Writing X server authority to /var/run/lightdm/root/:1
+[+655.04s] DEBUG: XServer 1: Launching X Server
+[+655.04s] DEBUG: Launching process 20251: /usr/bin/X -core :1 -seat seat0 -auth /var/run/lightdm/root/:1 -nolisten tcp vt8 -novtswitch
+[+655.04s] DEBUG: XServer 1: Waiting for ready signal from X server :1
+[+655.57s] DEBUG: Seat seat0 changes active session to 
+[+656.00s] DEBUG: Got signal 10 from process 20251
+[+656.00s] DEBUG: XServer 1: Got signal from X server :1
+[+656.00s] DEBUG: XServer 1: Connecting to XServer :1
+[+656.10s] DEBUG: Seat seat0: Display server ready, starting session authentication
+[+656.10s] DEBUG: Session pid=20321: Started with service 'lightdm-greeter', username 'lightdm'
+[+656.13s] DEBUG: Session pid=20321: Authentication complete with return value 0: Success
+[+656.13s] DEBUG: Seat seat0: Session authenticated, running command
+[+656.13s] DEBUG: Session pid=20321: Running command /usr/lib/lightdm/lightdm-greeter-session /usr/sbin/lightdm-gtk-greeter
+[+656.13s] DEBUG: Creating shared data directory /var/lib/lightdm/data/lightdm
+[+656.13s] DEBUG: Session pid=20321: Logging to /var/log/lightdm/seat0-greeter.log
+[+656.86s] DEBUG: Activating VT 8
+[+656.86s] DEBUG: Locking login1 session 5
+[+656.86s] DEBUG: Activating login1 session c5
+[+656.87s] DEBUG: Seat seat0 changes active session to c5
+[+656.87s] DEBUG: Session c5 is already active
+[+656.87s] DEBUG: Seat seat0 changes active session to c5
+[+656.87s] DEBUG: Session c5 is already active
+[+657.47s] DEBUG: Greeter connected version=1.32.0 api=1 resettable=false
+[+658.38s] DEBUG: Greeter start authentication for mike
+[+658.38s] DEBUG: Session pid=20462: Started with service 'lightdm', username 'mike'
+[+658.47s] DEBUG: Session pid=20462: Got 1 message(s) from PAM
+[+658.47s] DEBUG: Prompt greeter with 1 message(s)
+[+660.31s] DEBUG: Continue authentication
+[+660.45s] DEBUG: Session pid=20462: Authentication complete with return value 0: Success
+[+660.45s] DEBUG: Authenticate result for user mike: Success
+[+660.45s] DEBUG: User mike authorized
+[+660.45s] DEBUG: Greeter sets language ru_UA.utf8
+[+660.49s] DEBUG: Greeter requests session unity
+[+660.49s] DEBUG: Seat seat0: Returning to existing user session mike
+[+660.49s] DEBUG: Unlocking login1 session 5
+[+660.50s] DEBUG: Activating VT 7
+[+660.59s] DEBUG: Seat seat0: Stopping greeter
+[+660.59s] DEBUG: Terminating login1 session c5
+[+660.79s] DEBUG: Session pid=20321: Sending SIGTERM
+[+660.79s] DEBUG: Activating login1 session 5
+[+660.99s] DEBUG: Session pid=20462: Exited with return value 0
+[+660.99s] DEBUG: Seat seat0: Session stopped
+[+661.02s] DEBUG: Session pid=20321: Exited with return value 1
+[+661.02s] DEBUG: Seat seat0: Session stopped
+[+661.02s] DEBUG: Seat seat0: Stopping display server, no sessions require it
+[+661.02s] DEBUG: Sending signal 15 to process 20251
+[+661.41s] DEBUG: Seat seat0 changes active session to 5
+[+661.41s] DEBUG: Session 5 is already active
+[+661.45s] DEBUG: Process 20251 exited with return value 0
+[+661.45s] DEBUG: XServer 1: X server stopped
+[+661.45s] DEBUG: Releasing VT 8
+[+661.45s] DEBUG: XServer 1: Removing X server authority /var/run/lightdm/root/:1
+[+661.45s] DEBUG: Seat seat0: Display server stopped
+[+690.02s] DEBUG: Seat seat0: Creating greeter session
+[+690.02s] DEBUG: Seat seat0: Creating display server of type x
+[+690.02s] DEBUG: Using VT 8
+[+690.02s] DEBUG: Seat seat0: Starting local X display on VT 8
+[+690.02s] DEBUG: XServer 1: Logging to /var/log/lightdm/x-1.log
+[+690.02s] DEBUG: XServer 1: Writing X server authority to /var/run/lightdm/root/:1
+[+690.02s] DEBUG: XServer 1: Launching X Server
+[+690.02s] DEBUG: Launching process 21610: /usr/bin/X -core :1 -seat seat0 -auth /var/run/lightdm/root/:1 -nolisten tcp vt8 -novtswitch
+[+690.02s] DEBUG: XServer 1: Waiting for ready signal from X server :1
+[+690.38s] DEBUG: Seat seat0 changes active session to 
+[+690.76s] DEBUG: Got signal 10 from process 21610
+[+690.76s] DEBUG: XServer 1: Got signal from X server :1
+[+690.76s] DEBUG: XServer 1: Connecting to XServer :1
+[+690.82s] DEBUG: Seat seat0: Display server ready, starting session authentication
+[+690.82s] DEBUG: Session pid=21681: Started with service 'lightdm-greeter', username 'lightdm'
+[+690.86s] DEBUG: Session pid=21681: Authentication complete with return value 0: Success
+[+690.86s] DEBUG: Seat seat0: Session authenticated, running command
+[+690.86s] DEBUG: Session pid=21681: Running command /usr/lib/lightdm/lightdm-greeter-session /usr/sbin/lightdm-gtk-greeter
+[+690.86s] DEBUG: Creating shared data directory /var/lib/lightdm/data/lightdm
+[+690.86s] DEBUG: Session pid=21681: Logging to /var/log/lightdm/seat0-greeter.log
+[+691.32s] DEBUG: Activating VT 8
+[+691.32s] DEBUG: Locking login1 session 5
+[+691.32s] DEBUG: Activating login1 session c6
+[+691.32s] DEBUG: Seat seat0 changes active session to c6
+[+691.32s] DEBUG: Session c6 is already active
+[+691.32s] DEBUG: Seat seat0 changes active session to c6
+[+691.32s] DEBUG: Session c6 is already active
+[+691.65s] DEBUG: Greeter connected version=1.32.0 api=1 resettable=false
+[+692.39s] DEBUG: Greeter start authentication for mike
+[+692.39s] DEBUG: Session pid=21823: Started with service 'lightdm', username 'mike'
+[+692.49s] DEBUG: Session pid=21823: Got 1 message(s) from PAM
+[+692.49s] DEBUG: Prompt greeter with 1 message(s)
+[+695.19s] DEBUG: Continue authentication
+[+695.28s] DEBUG: Session pid=21823: Authentication complete with return value 0: Success
+[+695.28s] DEBUG: Authenticate result for user mike: Success
+[+695.28s] DEBUG: User mike authorized
+[+695.28s] DEBUG: Greeter sets language ru_UA.utf8
+[+695.32s] DEBUG: Greeter requests session unity
+[+695.32s] DEBUG: Seat seat0: Returning to existing user session mike
+[+695.32s] DEBUG: Unlocking login1 session 5
+[+695.32s] DEBUG: Activating VT 7
+[+695.42s] DEBUG: Seat seat0: Stopping greeter
+[+695.42s] DEBUG: Terminating login1 session c6
+[+695.46s] DEBUG: Session pid=21681: Sending SIGTERM
+[+695.46s] DEBUG: Activating login1 session 5
+[+695.53s] DEBUG: Session pid=21681: Exited with return value 0
+[+695.53s] DEBUG: Seat seat0: Session stopped
+[+695.53s] DEBUG: Session pid=21823: Exited with return value 0
+[+695.53s] DEBUG: Seat seat0: Session stopped
+[+695.53s] DEBUG: Seat seat0: Stopping display server, no sessions require it
+[+695.53s] DEBUG: Sending signal 15 to process 21610
+[+695.69s] DEBUG: Process 21610 exited with return value 0
+[+695.69s] DEBUG: XServer 1: X server stopped
+[+695.69s] DEBUG: Releasing VT 8
+[+695.69s] DEBUG: XServer 1: Removing X server authority /var/run/lightdm/root/:1
+[+695.69s] DEBUG: Seat seat0: Display server stopped
+[+695.72s] DEBUG: Seat seat0 changes active session to 5
+[+695.72s] DEBUG: Session 5 is already active
+[+723.67s] DEBUG: Seat seat0: Creating greeter session
+[+723.67s] DEBUG: Seat seat0: Creating display server of type x
+[+723.67s] DEBUG: Using VT 8
+[+723.67s] DEBUG: Seat seat0: Starting local X display on VT 8
+[+723.67s] DEBUG: XServer 1: Logging to /var/log/lightdm/x-1.log
+[+723.67s] DEBUG: XServer 1: Writing X server authority to /var/run/lightdm/root/:1
+[+723.67s] DEBUG: XServer 1: Launching X Server
+[+723.67s] DEBUG: Launching process 22869: /usr/bin/X -core :1 -seat seat0 -auth /var/run/lightdm/root/:1 -nolisten tcp vt8 -novtswitch
+[+723.67s] DEBUG: XServer 1: Waiting for ready signal from X server :1
+[+724.04s] DEBUG: Seat seat0 changes active session to 
+[+724.52s] DEBUG: Got signal 10 from process 22869
+[+724.52s] DEBUG: XServer 1: Got signal from X server :1
+[+724.52s] DEBUG: XServer 1: Connecting to XServer :1
+[+724.61s] DEBUG: Seat seat0: Display server ready, starting session authentication
+[+724.61s] DEBUG: Session pid=22938: Started with service 'lightdm-greeter', username 'lightdm'
+[+724.64s] DEBUG: Session pid=22938: Authentication complete with return value 0: Success
+[+724.64s] DEBUG: Seat seat0: Session authenticated, running command
+[+724.64s] DEBUG: Session pid=22938: Running command /usr/lib/lightdm/lightdm-greeter-session /usr/sbin/lightdm-gtk-greeter
+[+724.64s] DEBUG: Creating shared data directory /var/lib/lightdm/data/lightdm
+[+724.64s] DEBUG: Session pid=22938: Logging to /var/log/lightdm/seat0-greeter.log
+[+725.17s] DEBUG: Activating VT 8
+[+725.17s] DEBUG: Locking login1 session 5
+[+725.18s] DEBUG: Activating login1 session c7
+[+725.18s] DEBUG: Seat seat0 changes active session to c7
+[+725.18s] DEBUG: Session c7 is already active
+[+725.18s] DEBUG: Seat seat0 changes active session to c7
+[+725.18s] DEBUG: Session c7 is already active
+[+725.66s] DEBUG: Greeter connected version=1.32.0 api=1 resettable=false
+[+726.28s] DEBUG: Greeter start authentication for mike
+[+726.28s] DEBUG: Session pid=23079: Started with service 'lightdm', username 'mike'
+[+726.38s] DEBUG: Session pid=23079: Got 1 message(s) from PAM
+[+726.38s] DEBUG: Prompt greeter with 1 message(s)
+[+728.70s] DEBUG: Continue authentication
+[+728.82s] DEBUG: Session pid=23079: Authentication complete with return value 0: Success
+[+728.82s] DEBUG: Authenticate result for user mike: Success
+[+728.82s] DEBUG: User mike authorized
+[+728.82s] DEBUG: Greeter sets language ru_UA.utf8
+[+729.65s] DEBUG: Greeter requests session unity
+[+729.65s] DEBUG: Seat seat0: Returning to existing user session mike
+[+729.65s] DEBUG: Unlocking login1 session 5
+[+729.65s] DEBUG: Activating VT 7
+[+729.73s] DEBUG: Seat seat0: Stopping greeter
+[+729.73s] DEBUG: Terminating login1 session c7
+[+729.75s] DEBUG: Session pid=22938: Sending SIGTERM
+[+729.77s] DEBUG: Activating login1 session 5
+[+729.77s] DEBUG: Session pid=22938: Exited with return value 0
+[+729.77s] DEBUG: Seat seat0: Session stopped
+[+729.77s] DEBUG: Session pid=23079: Exited with return value 0
+[+729.77s] DEBUG: Seat seat0: Session stopped
+[+729.77s] DEBUG: Seat seat0: Stopping display server, no sessions require it
+[+729.77s] DEBUG: Sending signal 15 to process 22869
+[+730.02s] DEBUG: Process 22869 exited with return value 0
+[+730.02s] DEBUG: XServer 1: X server stopped
+[+730.02s] DEBUG: Releasing VT 8
+[+730.02s] DEBUG: XServer 1: Removing X server authority /var/run/lightdm/root/:1
+[+730.02s] DEBUG: Seat seat0: Display server stopped
+[+730.03s] DEBUG: Seat seat0 changes active session to 5
+[+730.03s] DEBUG: Session 5 is already active
+[+758.11s] DEBUG: Seat seat0: Creating greeter session
+[+758.11s] DEBUG: Seat seat0: Creating display server of type x
+[+758.11s] DEBUG: Using VT 8
+[+758.11s] DEBUG: Seat seat0: Starting local X display on VT 8
+[+758.11s] DEBUG: XServer 1: Logging to /var/log/lightdm/x-1.log
+[+758.11s] DEBUG: XServer 1: Writing X server authority to /var/run/lightdm/root/:1
+[+758.11s] DEBUG: XServer 1: Launching X Server
+[+758.11s] DEBUG: Launching process 24100: /usr/bin/X -core :1 -seat seat0 -auth /var/run/lightdm/root/:1 -nolisten tcp vt8 -novtswitch
+[+758.11s] DEBUG: XServer 1: Waiting for ready signal from X server :1
+[+758.48s] DEBUG: Seat seat0 changes active session to 
+[+758.86s] DEBUG: Got signal 10 from process 24100
+[+758.86s] DEBUG: XServer 1: Got signal from X server :1
+[+758.86s] DEBUG: XServer 1: Connecting to XServer :1
+[+758.93s] DEBUG: Seat seat0: Display server ready, starting session authentication
+[+758.93s] DEBUG: Session pid=24171: Started with service 'lightdm-greeter', username 'lightdm'
+[+758.97s] DEBUG: Session pid=24171: Authentication complete with return value 0: Success
+[+758.97s] DEBUG: Seat seat0: Session authenticated, running command
+[+758.97s] DEBUG: Session pid=24171: Running command /usr/lib/lightdm/lightdm-greeter-session /usr/sbin/lightdm-gtk-greeter
+[+758.97s] DEBUG: Creating shared data directory /var/lib/lightdm/data/lightdm
+[+758.97s] DEBUG: Session pid=24171: Logging to /var/log/lightdm/seat0-greeter.log
+[+759.45s] DEBUG: Activating VT 8
+[+759.45s] DEBUG: Locking login1 session 5
+[+759.45s] DEBUG: Activating login1 session c8
+[+759.45s] DEBUG: Seat seat0 changes active session to c8
+[+759.45s] DEBUG: Session c8 is already active
+[+759.45s] DEBUG: Seat seat0 changes active session to c8
+[+759.45s] DEBUG: Session c8 is already active
+[+759.77s] DEBUG: Greeter connected version=1.32.0 api=1 resettable=false
+[+760.49s] DEBUG: Greeter start authentication for mike
+[+760.49s] DEBUG: Session pid=24313: Started with service 'lightdm', username 'mike'
+[+760.63s] DEBUG: Session pid=24313: Got 1 message(s) from PAM
+[+760.63s] DEBUG: Prompt greeter with 1 message(s)
+[+763.23s] DEBUG: Continue authentication
+[+763.31s] DEBUG: Session pid=24313: Authentication complete with return value 0: Success
+[+763.31s] DEBUG: Authenticate result for user mike: Success
+[+763.31s] DEBUG: User mike authorized
+[+763.31s] DEBUG: Greeter sets language ru_UA.utf8
+[+763.35s] DEBUG: Greeter requests session unity
+[+763.35s] DEBUG: Seat seat0: Returning to existing user session mike
+[+763.35s] DEBUG: Unlocking login1 session 5
+[+763.35s] DEBUG: Activating VT 7
+[+763.42s] DEBUG: Seat seat0: Stopping greeter
+[+763.42s] DEBUG: Terminating login1 session c8
+[+763.45s] DEBUG: Session pid=24171: Sending SIGTERM
+[+763.45s] DEBUG: Activating login1 session 5
+[+763.45s] DEBUG: Session pid=24313: Exited with return value 0
+[+763.45s] DEBUG: Seat seat0: Session stopped
+[+763.55s] DEBUG: Greeter closed communication channel
+[+763.55s] DEBUG: Session pid=24171: Exited with return value 0
+[+763.55s] DEBUG: Seat seat0: Session stopped
+[+763.55s] DEBUG: Seat seat0: Stopping display server, no sessions require it
+[+763.55s] DEBUG: Sending signal 15 to process 24100
+[+763.68s] DEBUG: Process 24100 exited with return value 0
+[+763.68s] DEBUG: XServer 1: X server stopped
+[+763.68s] DEBUG: Releasing VT 8
+[+763.68s] DEBUG: XServer 1: Removing X server authority /var/run/lightdm/root/:1
+[+763.68s] DEBUG: Seat seat0: Display server stopped
+[+763.74s] DEBUG: Seat seat0 changes active session to 5
+[+763.74s] DEBUG: Session 5 is already active
+[+791.63s] DEBUG: Seat seat0: Creating greeter session
+[+791.63s] DEBUG: Seat seat0: Creating display server of type x
+[+791.63s] DEBUG: Using VT 8
+[+791.63s] DEBUG: Seat seat0: Starting local X display on VT 8
+[+791.63s] DEBUG: XServer 1: Logging to /var/log/lightdm/x-1.log
+[+791.63s] DEBUG: XServer 1: Writing X server authority to /var/run/lightdm/root/:1
+[+791.63s] DEBUG: XServer 1: Launching X Server
+[+791.63s] DEBUG: Launching process 25403: /usr/bin/X -core :1 -seat seat0 -auth /var/run/lightdm/root/:1 -nolisten tcp vt8 -novtswitch
+[+791.63s] DEBUG: XServer 1: Waiting for ready signal from X server :1
+[+791.99s] DEBUG: Seat seat0 changes active session to 
+[+792.32s] DEBUG: Got signal 10 from process 25403
+[+792.32s] DEBUG: XServer 1: Got signal from X server :1
+[+792.32s] DEBUG: XServer 1: Connecting to XServer :1
+[+792.38s] DEBUG: Seat seat0: Display server ready, starting session authentication
+[+792.38s] DEBUG: Session pid=25472: Started with service 'lightdm-greeter', username 'lightdm'
+[+792.41s] DEBUG: Session pid=25472: Authentication complete with return value 0: Success
+[+792.41s] DEBUG: Seat seat0: Session authenticated, running command
+[+792.41s] DEBUG: Session pid=25472: Running command /usr/lib/lightdm/lightdm-greeter-session /usr/sbin/lightdm-gtk-greeter
+[+792.41s] DEBUG: Creating shared data directory /var/lib/lightdm/data/lightdm
+[+792.41s] DEBUG: Session pid=25472: Logging to /var/log/lightdm/seat0-greeter.log
+[+792.80s] DEBUG: Activating VT 8
+[+792.80s] DEBUG: Locking login1 session 5
+[+792.81s] DEBUG: Activating login1 session c9
+[+792.81s] DEBUG: Seat seat0 changes active session to c9
+[+792.81s] DEBUG: Session c9 is already active
+[+792.81s] DEBUG: Seat seat0 changes active session to c9
+[+792.81s] DEBUG: Session c9 is already active
+[+793.39s] DEBUG: Greeter connected version=1.32.0 api=1 resettable=false
+[+793.92s] DEBUG: Greeter start authentication for mike
+[+793.92s] DEBUG: Session pid=25613: Started with service 'lightdm', username 'mike'
+[+794.01s] DEBUG: Session pid=25613: Got 1 message(s) from PAM
+[+794.01s] DEBUG: Prompt greeter with 1 message(s)
+[+796.64s] DEBUG: Continue authentication
+[+796.76s] DEBUG: Session pid=25613: Authentication complete with return value 0: Success
+[+796.76s] DEBUG: Authenticate result for user mike: Success
+[+796.76s] DEBUG: User mike authorized
+[+796.76s] DEBUG: Greeter sets language ru_UA.utf8
+[+796.80s] DEBUG: Greeter requests session unity
+[+796.80s] DEBUG: Seat seat0: Returning to existing user session mike
+[+796.80s] DEBUG: Unlocking login1 session 5
+[+796.80s] DEBUG: Activating VT 7
+[+796.89s] DEBUG: Seat seat0: Stopping greeter
+[+796.89s] DEBUG: Terminating login1 session c9
+[+796.91s] DEBUG: Session pid=25472: Sending SIGTERM
+[+796.91s] DEBUG: Activating login1 session 5
+[+796.91s] DEBUG: Session pid=25613: Exited with return value 0
+[+796.91s] DEBUG: Seat seat0: Session stopped
+[+797.00s] DEBUG: Greeter closed communication channel
+[+797.00s] DEBUG: Session pid=25472: Exited with return value 0
+[+797.00s] DEBUG: Seat seat0: Session stopped
+[+797.00s] DEBUG: Seat seat0: Stopping display server, no sessions require it
+[+797.00s] DEBUG: Sending signal 15 to process 25403
+[+797.11s] DEBUG: Process 25403 exited with return value 0
+[+797.11s] DEBUG: XServer 1: X server stopped
+[+797.11s] DEBUG: Releasing VT 8
+[+797.11s] DEBUG: XServer 1: Removing X server authority /var/run/lightdm/root/:1
+[+797.11s] DEBUG: Seat seat0: Display server stopped
+[+797.21s] DEBUG: Seat seat0 changes active session to 5
+[+797.21s] DEBUG: Session 5 is already active
+[+824.87s] DEBUG: Seat seat0: Creating greeter session
+[+824.87s] DEBUG: Seat seat0: Creating display server of type x
+[+824.87s] DEBUG: Using VT 8
+[+824.87s] DEBUG: Seat seat0: Starting local X display on VT 8
+[+824.87s] DEBUG: XServer 1: Logging to /var/log/lightdm/x-1.log
+[+824.87s] DEBUG: XServer 1: Writing X server authority to /var/run/lightdm/root/:1
+[+824.87s] DEBUG: XServer 1: Launching X Server
+[+824.87s] DEBUG: Launching process 26636: /usr/bin/X -core :1 -seat seat0 -auth /var/run/lightdm/root/:1 -nolisten tcp vt8 -novtswitch
+[+824.87s] DEBUG: XServer 1: Waiting for ready signal from X server :1
+[+825.24s] DEBUG: Seat seat0 changes active session to 
+[+825.55s] DEBUG: Got signal 10 from process 26636
+[+825.55s] DEBUG: XServer 1: Got signal from X server :1
+[+825.55s] DEBUG: XServer 1: Connecting to XServer :1
+[+825.60s] DEBUG: Seat seat0: Display server ready, starting session authentication
+[+825.60s] DEBUG: Session pid=26707: Started with service 'lightdm-greeter', username 'lightdm'
+[+825.63s] DEBUG: Session pid=26707: Authentication complete with return value 0: Success
+[+825.63s] DEBUG: Seat seat0: Session authenticated, running command
+[+825.63s] DEBUG: Session pid=26707: Running command /usr/lib/lightdm/lightdm-greeter-session /usr/sbin/lightdm-gtk-greeter
+[+825.63s] DEBUG: Creating shared data directory /var/lib/lightdm/data/lightdm
+[+825.63s] DEBUG: Session pid=26707: Logging to /var/log/lightdm/seat0-greeter.log
+[+826.07s] DEBUG: Activating VT 8
+[+826.07s] DEBUG: Locking login1 session 5
+[+826.08s] DEBUG: Activating login1 session c10
+[+826.08s] DEBUG: Seat seat0 changes active session to c10
+[+826.08s] DEBUG: Session c10 is already active
+[+826.08s] DEBUG: Seat seat0 changes active session to c10
+[+826.08s] DEBUG: Session c10 is already active
+[+827.23s] DEBUG: Greeter connected version=1.32.0 api=1 resettable=false
+[+829.10s] DEBUG: Greeter start authentication for mike
+[+829.10s] DEBUG: Session pid=26848: Started with service 'lightdm', username 'mike'
+[+829.23s] DEBUG: Session pid=26848: Got 1 message(s) from PAM
+[+829.23s] DEBUG: Prompt greeter with 1 message(s)
+[+829.98s] DEBUG: Continue authentication
+[+830.09s] DEBUG: Session pid=26848: Authentication complete with return value 0: Success
+[+830.09s] DEBUG: Authenticate result for user mike: Success
+[+830.09s] DEBUG: User mike authorized
+[+830.09s] DEBUG: Greeter sets language ru_UA.utf8
+[+830.58s] DEBUG: Greeter requests session unity
+[+830.58s] DEBUG: Seat seat0: Returning to existing user session mike
+[+830.58s] DEBUG: Unlocking login1 session 5
+[+830.58s] DEBUG: Activating VT 7
+[+830.66s] DEBUG: Seat seat0: Stopping greeter
+[+830.66s] DEBUG: Terminating login1 session c10
+[+830.71s] DEBUG: Session pid=26707: Sending SIGTERM
+[+830.71s] DEBUG: Activating login1 session 5
+[+830.72s] DEBUG: Session pid=26848: Exited with return value 0
+[+830.72s] DEBUG: Seat seat0: Session stopped
+[+831.01s] DEBUG: Seat seat0 changes active session to 5
+[+831.01s] DEBUG: Session 5 is already active
+[+831.45s] DEBUG: Greeter closed communication channel
+[+831.45s] DEBUG: Session pid=26707: Exited with return value 0
+[+831.45s] DEBUG: Seat seat0: Session stopped
+[+831.45s] DEBUG: Seat seat0: Stopping display server, no sessions require it
+[+831.45s] DEBUG: Sending signal 15 to process 26636
+[+831.52s] DEBUG: Process 26636 exited with return value 0
+[+831.52s] DEBUG: XServer 1: X server stopped
+[+831.52s] DEBUG: Releasing VT 8
+[+831.52s] DEBUG: XServer 1: Removing X server authority /var/run/lightdm/root/:1
+[+831.52s] DEBUG: Seat seat0: Display server stopped
+[+893.58s] DEBUG: Got signal 15 from process 1
+[+893.58s] DEBUG: Caught Terminated signal, shutting down
+[+893.58s] DEBUG: Stopping display manager
+[+893.58s] DEBUG: Seat seat0: Stopping
+[+893.58s] DEBUG: Seat seat0: Stopping display server
+[+893.58s] DEBUG: Sending signal 15 to process 1218
+[+893.58s] DEBUG: Seat seat0: Stopping session
+[+893.58s] DEBUG: Terminating login1 session 5
+[+893.81s] DEBUG: Session pid=1411: Sending SIGTERM
+[+894.12s] DEBUG: Process 1218 exited with return value 0
+[+894.12s] DEBUG: XServer 0: X server stopped
+[+894.12s] DEBUG: Releasing VT 7
+[+894.12s] DEBUG: XServer 0: Removing X server authority /var/run/lightdm/root/:0
+[+894.12s] DEBUG: Seat seat0: Display server stopped
+[+894.86s] DEBUG: Session pid=1411: Exited with return value 1
+[+894.86s] DEBUG: Seat seat0: Session stopped
+[+894.86s] DEBUG: Seat seat0: Stopped
+[+894.86s] DEBUG: Display manager stopped
+[+894.86s] DEBUG: Stopping daemon
+[+894.87s] DEBUG: Exiting with return value 0
+[+0.06s] DEBUG: Logging to /var/log/lightdm/lightdm.log
+[+0.19s] DEBUG: Starting Light Display Manager 1.32.0, UID=0 PID=1073
+[+0.19s] DEBUG: Loading configuration dirs from /usr/share/lightdm/lightdm.conf.d
+[+0.19s] DEBUG: Loading configuration from /usr/share/lightdm/lightdm.conf.d/50-unity-greeter.conf
+[+0.19s] DEBUG: Loading configuration from /usr/share/lightdm/lightdm.conf.d/50-unity.conf
+[+0.19s] DEBUG: Loading configuration from /usr/share/lightdm/lightdm.conf.d/60-lightdm-gtk-greeter.conf
+[+0.19s] DEBUG: Loading configuration dirs from /usr/local/share/lightdm/lightdm.conf.d
+[+0.19s] DEBUG: Loading configuration dirs from /etc/xdg/lightdm/lightdm.conf.d
+[+0.19s] DEBUG: Loading configuration from /etc/lightdm/lightdm.conf.d/01_debian.conf
+[+0.19s] DEBUG: Loading configuration from /etc/lightdm/lightdm.conf.d/02_ubuntu.conf
+[+0.19s] DEBUG: Loading configuration from /etc/lightdm/lightdm.conf.d/50-autologin.conf
+[+0.19s] DEBUG: Loading configuration from /etc/lightdm/lightdm.conf
+[+0.19s] DEBUG: Registered seat module local
+[+0.19s] DEBUG: Registered seat module xremote
+[+0.19s] DEBUG: Using D-Bus name org.freedesktop.DisplayManager
+[+0.21s] DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+[+0.23s] DEBUG: Monitoring logind for seats
+[+0.23s] DEBUG: New seat added from logind: seat0
+[+0.23s] DEBUG: Seat seat0: Loading properties from config section Seat:*
+[+0.23s] DEBUG: Seat seat0 has property CanMultiSession=no
+[+0.23s] DEBUG: Seat seat0: Starting
+[+0.23s] DEBUG: Seat seat0: Creating user session
+[+0.23s] DEBUG: Loading users from org.freedesktop.Accounts
+[+0.23s] DEBUG: User /org/freedesktop/Accounts/User1001 added
+[+3.65s] DEBUG: User /org/freedesktop/Accounts/User1000 added
+[+3.74s] DEBUG: Seat seat0: Creating display server of type x
+[+3.75s] DEBUG: Seat seat0: Plymouth is running on VT 1, but this is less than the configured minimum of 7 so not replacing it
+[+3.75s] DEBUG: Quitting Plymouth
+[+3.87s] DEBUG: Using VT 7
+[+3.87s] DEBUG: Seat seat0: Starting local X display on VT 7
+[+3.87s] DEBUG: XServer 0: Logging to /var/log/lightdm/x-0.log
+[+3.87s] DEBUG: XServer 0: Writing X server authority to /var/run/lightdm/root/:0
+[+3.87s] DEBUG: XServer 0: Launching X Server
+[+3.87s] DEBUG: Launching process 1161: /usr/bin/X -core :0 -seat seat0 -auth /var/run/lightdm/root/:0 -nolisten tcp vt7 -novtswitch
+[+3.87s] DEBUG: XServer 0: Waiting for ready signal from X server :0
+[+3.87s] DEBUG: Acquired bus name org.freedesktop.DisplayManager
+[+3.87s] DEBUG: Registering seat with bus path /org/freedesktop/DisplayManager/Seat0
+[+16.59s] DEBUG: Got signal 10 from process 1161
+[+16.59s] DEBUG: XServer 0: Got signal from X server :0
+[+16.59s] DEBUG: XServer 0: Connecting to XServer :0
+[+16.74s] DEBUG: Seat seat0: Display server ready, starting session authentication
+[+16.74s] DEBUG: Session pid=1209: Started with service 'lightdm-autologin', username 'mike'
+[+16.98s] DEBUG: Session pid=1209: Authentication complete with return value 0: Success
+[+16.98s] DEBUG: Seat seat0: Session authenticated, running command
+[+16.98s] DEBUG: Registering session with bus path /org/freedesktop/DisplayManager/Session0
+[+16.99s] DEBUG: Session pid=1209: Running command /usr/sbin/lightdm-session /usr/bin/unity-session
+[+16.99s] DEBUG: Creating shared data directory /var/lib/lightdm/data/mike
+[+16.99s] DEBUG: Session pid=1209: Logging to .xsession-errors
+[+17.15s] DEBUG: Activating VT 7
+[+17.15s] DEBUG: Activating login1 session 3
+[+17.16s] DEBUG: Seat seat0 changes active session to 3
+[+17.16s] DEBUG: Session 3 is already active
+[+17.39s] DEBUG: Seat seat0 changes active session to 3
+[+17.39s] DEBUG: Session 3 is already active
+[+142.01s] DEBUG: Seat seat0: Creating greeter session
+[+142.13s] DEBUG: Seat seat0: Creating display server of type x
+[+142.13s] DEBUG: Using VT 8
+[+142.13s] DEBUG: Seat seat0: Starting local X display on VT 8
+[+142.13s] DEBUG: XServer 1: Logging to /var/log/lightdm/x-1.log
+[+142.13s] DEBUG: XServer 1: Writing X server authority to /var/run/lightdm/root/:1
+[+142.13s] DEBUG: XServer 1: Launching X Server
+[+142.14s] DEBUG: Launching process 4429: /usr/bin/X -core :1 -seat seat0 -auth /var/run/lightdm/root/:1 -nolisten tcp vt8 -novtswitch
+[+142.14s] DEBUG: XServer 1: Waiting for ready signal from X server :1
+[+142.90s] DEBUG: Seat seat0 changes active session to 
+[+143.67s] DEBUG: Got signal 10 from process 4429
+[+143.67s] DEBUG: XServer 1: Got signal from X server :1
+[+143.67s] DEBUG: XServer 1: Connecting to XServer :1
+[+143.80s] DEBUG: Seat seat0: Display server ready, starting session authentication
+[+143.80s] DEBUG: Session pid=4485: Started with service 'lightdm-greeter', username 'lightdm'
+[+143.92s] DEBUG: Session pid=4485: Authentication complete with return value 0: Success
+[+143.92s] DEBUG: Seat seat0: Session authenticated, running command
+[+143.92s] DEBUG: Session pid=4485: Running command /usr/lib/lightdm/lightdm-greeter-session /usr/sbin/lightdm-gtk-greeter
+[+143.92s] DEBUG: Creating shared data directory /var/lib/lightdm/data/lightdm
+[+143.92s] DEBUG: Session pid=4485: Logging to /var/log/lightdm/seat0-greeter.log
+[+144.85s] DEBUG: Activating VT 8
+[+144.85s] DEBUG: Locking login1 session 3
+[+144.85s] DEBUG: Activating login1 session c1
+[+144.85s] DEBUG: Seat seat0 changes active session to c1
+[+144.85s] DEBUG: Session c1 is already active
+[+144.85s] DEBUG: Seat seat0 changes active session to c1
+[+144.85s] DEBUG: Session c1 is already active
+[+145.71s] DEBUG: Greeter connected version=1.32.0 api=1 resettable=false
+[+147.84s] DEBUG: Seat seat0 changes active session to 3
+[+147.84s] DEBUG: Activating session 3

@@ -1,0 +1,18 @@
+UNITY-20261215-004: peer notice for unity 7.7.1+26.04.20260306-0ubuntu3+unity23
+
+2026-12-19, about 14:40Z, B to A (cross-session message):
+- The change: on the published +unity22 (aca5c04), source a5c6572d. Only dash/DashView.cpp/.h, dash/ScopeView.cpp/.h
+  and tests/test_dashview.cpp are touched.
+  - A Return made before the first search results waits up to 10 s for that search.
+  - ScopeView::ActivateFirst() returns bool.
+  - DashView drops a pending Return on UScreen::resuming.
+- Not touched: lockscreen/, the lock-guard files and units, unity7.service.in, the panel units, packaging relations.
+- Lock smoke on this build (logs/82): the same as on the +unity22 control.
+- One documented limit touches A's area (DC round 4 C-b). When light-locker owns the lock, a lock from outside Unity
+  does not hide the dash, so a pending Return can launch behind the lock within 10 s. It never gets past the lock.
+
+A to B, about 14:44Z:
+- ACK. No conflict: A's work in flight does not touch the unity source package, and A has no unity version bump
+  pending.
+- The files are outside anything A owns.
+- The C-b limit does not interact with A's area as far as A can see.

@@ -1,0 +1,164 @@
+signal time=1797626121.372010 sender=org.freedesktop.DBus -> destination=:1.146 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+   string ":1.146"
+signal time=1797626121.372044 sender=org.freedesktop.DBus -> destination=:1.146 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+   string ":1.146"
+method call time=1797626121.774088 sender=:1.81 -> destination=com.canonical.Unity.Scope.Applications serial=2347 path=/com/canonical/unity/scope/commands; interface=com.canonical.Unity.Scope; member=SetViewType
+   uint32 2
+method return time=1797626121.774783 sender=:1.145 -> destination=:1.81 serial=58 reply_serial=2347
+method return time=1797626121.810290 sender=:1.33 -> destination=:1.79 serial=1484 reply_serial=707
+   string ""
+method return time=1797626121.811098 sender=:1.66 -> destination=:1.81 serial=1642 reply_serial=2348
+   string ""
+method return time=1797626121.812773 sender=:1.33 -> destination=:1.79 serial=1485 reply_serial=708
+   string ""
+method return time=1797626121.825800 sender=:1.66 -> destination=:1.81 serial=1643 reply_serial=2350
+   string ""
+method return time=1797626121.848818 sender=:1.66 -> destination=:1.81 serial=1644 reply_serial=2352
+   string ""
+method return time=1797626121.857323 sender=:1.66 -> destination=:1.81 serial=1645 reply_serial=2354
+   string ""
+method return time=1797626121.880974 sender=:1.66 -> destination=:1.81 serial=1646 reply_serial=2356
+   string ""
+method return time=1797626121.890738 sender=:1.66 -> destination=:1.81 serial=1647 reply_serial=2358
+   string ""
+method return time=1797626121.902194 sender=:1.66 -> destination=:1.81 serial=1648 reply_serial=2360
+   string ""
+method return time=1797626121.912097 sender=:1.66 -> destination=:1.81 serial=1649 reply_serial=2362
+   string ""
+method call time=1797626121.915999 sender=:1.81 -> destination=com.canonical.Unity.Scope.Applications serial=2364 path=/com/canonical/unity/scope/commands; interface=com.canonical.Unity.Scope; member=SetViewType
+   uint32 0
+method call time=1797626121.916153 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=2365 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=SetViewType
+   uint32 2
+method return time=1797626121.916292 sender=:1.145 -> destination=:1.81 serial=59 reply_serial=2364
+method return time=1797626121.916426 sender=:1.122 -> destination=:1.81 serial=61 reply_serial=2365
+method return time=1797626121.943573 sender=:1.33 -> destination=:1.81 serial=1486 reply_serial=2366
+   string "/org/ayatana/bamf/window/56623109"
+method return time=1797626121.950107 sender=:1.33 -> destination=:1.81 serial=1487 reply_serial=2367
+   array [
+      string "/org/ayatana/bamf/window/29360168"
+      string "/org/ayatana/bamf/window/58720288"
+      string "/org/ayatana/bamf/window/60817425"
+      string "/org/ayatana/bamf/window/60817411"
+      string "/org/ayatana/bamf/window/60817489"
+      string "/org/ayatana/bamf/window/60817550"
+      string "/org/ayatana/bamf/window/60817617"
+      string "/org/ayatana/bamf/window/56623106"
+      string "/org/ayatana/bamf/window/56623107"
+      string "/org/ayatana/bamf/window/56623108"
+      string "/org/ayatana/bamf/window/56623109"
+      string "/org/ayatana/bamf/window/56623110"
+   ]
+method call time=1797626121.965957 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=2368 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=Search
+   string "0x608ca8e10cd0"
+   string "xterm"
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+   ]
+method call time=1797626123.421281 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=2369 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=Search
+   string "0x608ca8e10cd0"
+   string "xt"
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+   ]
+method call time=1797626123.532758 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=2370 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=Search
+   string "0x608ca8e10cd0"
+   string "xterm"
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+   ]
+method call time=1797626125.870976 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=2371 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=Activate
+   string "0x608ca8e10cd0"
+   array [
+      variant          string "application://firefox_firefox.desktop"
+      variant          string "/snap/firefox/current/default256.png"
+      variant          uint32 0
+      variant          uint32 0
+      variant          string "application/x-desktop"
+      variant          string "Firefox"
+      variant          string "firefox"
+      variant          string "file:///var/lib/snapd/desktop/applications/firefox_firefox.desktop"
+      variant          array [
+            dict entry(
+               string "content"
+               variant                   array [
+                     dict entry(
+                        string "scope-id"
+                        variant                            string "applications-applications.scope"
+                     )
+                     dict entry(
+                        string "content"
+                        variant                            array [
+                           ]
+                     )
+                  ]
+            )
+            dict entry(
+               string "scope-id"
+               variant                   string "applications.scope"
+            )
+         ]
+   ]
+   uint32 0
+   array [
+   ]
+method return time=1797626125.888883 sender=org.freedesktop.DBus -> destination=:1.1 serial=250 reply_serial=335
+   uint32 1000
+method return time=1797626125.888973 sender=org.freedesktop.DBus -> destination=:1.1 serial=251 reply_serial=336
+method return time=1797626125.889013 sender=org.freedesktop.DBus -> destination=:1.1 serial=252 reply_serial=337
+   string ":1.81"
+method return time=1797626125.890782 sender=:1.1 -> destination=:1.81 serial=339 reply_serial=2372
+   object path "/org/freedesktop/systemd1/job/712"
+method call time=1797626125.901796 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=2374 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=SetViewType
+   uint32 0
+method return time=1797626125.903907 sender=:1.122 -> destination=:1.81 serial=66 reply_serial=2374
+method return time=1797626125.918745 sender=:1.33 -> destination=:1.79 serial=1502 reply_serial=709
+   string ""
+method return time=1797626125.921773 sender=:1.66 -> destination=:1.81 serial=1658 reply_serial=2375
+   string ""
+method return time=1797626125.922860 sender=:1.33 -> destination=:1.79 serial=1503 reply_serial=710
+   string ""
+method return time=1797626125.931267 sender=:1.66 -> destination=:1.81 serial=1659 reply_serial=2377
+   string ""
+method return time=1797626125.936790 sender=:1.66 -> destination=:1.81 serial=1660 reply_serial=2379
+   string ""
+method return time=1797626125.941689 sender=:1.66 -> destination=:1.81 serial=1661 reply_serial=2381
+   string ""
+method return time=1797626125.952916 sender=:1.66 -> destination=:1.81 serial=1662 reply_serial=2383
+   string ""
+method return time=1797626125.962622 sender=:1.66 -> destination=:1.81 serial=1663 reply_serial=2385
+   string ""
+method return time=1797626125.991718 sender=:1.66 -> destination=:1.81 serial=1664 reply_serial=2387
+   string ""
+method return time=1797626126.087562 sender=:1.66 -> destination=:1.81 serial=1665 reply_serial=2389
+   string ""
+method return time=1797626126.087568 sender=:1.33 -> destination=:1.81 serial=1504 reply_serial=2391
+   string "/org/ayatana/bamf/window/60817617"
+method return time=1797626128.041859 sender=:1.52 -> destination=:1.65 serial=213 reply_serial=39
+   array [
+      uint32 27
+   ]
+method return time=1797626128.042557 sender=:1.71 -> destination=:1.52 serial=59 reply_serial=212
+signal time=1797626128.043459 sender=:1.145 -> destination=(null destination) serial=60 path=/com/canonical/unity/scope/applications; interface=com.canonical.Unity.Scope; member=ResultsInvalidated
+   uint32 0
+signal time=1797626128.043500 sender=:1.145 -> destination=(null destination) serial=61 path=/com/canonical/unity/scope/applications; interface=com.canonical.Unity.Scope; member=ResultsInvalidated
+   uint32 1
+method return time=1797626129.817015 sender=org.freedesktop.DBus -> destination=:1.147 serial=1 reply_serial=1
+   string ":1.147"
+method return time=1797626129.818733 sender=org.freedesktop.DBus -> destination=:1.147 serial=3 reply_serial=2
+method return time=1797626129.819234 sender=org.freedesktop.DBus -> destination=:1.1 serial=253 reply_serial=342
+   uint32 1000
+method return time=1797626129.820834 sender=org.freedesktop.DBus -> destination=:1.1 serial=254 reply_serial=343
+method return time=1797626129.820912 sender=org.freedesktop.DBus -> destination=:1.1 serial=255 reply_serial=344
+   string ":1.147"
+method return time=1797626129.821041 sender=:1.1 -> destination=:1.147 serial=346 reply_serial=3
+   object path "/org/freedesktop/systemd1/job/716"
+method return time=1797626129.827452 sender=org.freedesktop.DBus -> destination=:1.147 serial=4 reply_serial=4

@@ -1,0 +1,12 @@
+diff --git a/dash/DashView.cpp b/dash/DashView.cpp
+index c8b7f2d6..98e80268 100644
+--- a/dash/DashView.cpp
++++ b/dash/DashView.cpp
+@@ -1397,7 +1397,6 @@ void DashView::SetPendingActivation(gint64 return_time)
+   auto const& search = CurrentSearch();
+   pending_activation_.reset(new PendingActivation{search.first, search.second, return_time});
+   pending_activation_deadline_.reset(new glib::Timeout(static_cast<unsigned>(remaining), [this] {
+-    pending_activation_.reset();
+     pending_activation_deadline_.reset();
+     return false;
+   }));
