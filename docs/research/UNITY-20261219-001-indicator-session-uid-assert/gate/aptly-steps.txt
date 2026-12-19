@@ -1,0 +1,10 @@
+UNITY-20261219-001: repository steps, 2026-12-19T19:14:07Z.
+- live snapshot: unity-resolute-20261214-004 (publish record UNITY-20261214-004, published 2026-12-19T19:06:52Z;
+  /srv/aptly/public serves notify-osd 0.9.35+20.04.20191129-3+unity1 and indicator-session +unity2, as that snapshot).
+- db backup: /home/claude/backups/UNITY-20261219-001-20261219T191301Z, 15 files, equal to live,
+  list sha256 2643bb5287d6303b593ec9ccc89527bee8ead7071d0d5ba57bf80e43aa248727.
+- repo add unity-resolute: the manifest's .dsc (with its .tar.gz), .deb and .ddeb from packages/build-u3b (d6acebc);
+  pool sha256 equal to the manifest (pool-check.txt).
+- snapshot unity-resolute-20261219-001 from repo unity-resolute; diff against unity-resolute-20261214-004:
+  only indicator-session and indicator-session-dbgsym +unity3 (amd64) and the +unity3 source added (snapshot-diff.txt).
+- version-check.json / version-safety.json: SAFE.

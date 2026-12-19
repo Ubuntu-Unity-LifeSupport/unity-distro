@@ -1,0 +1,30 @@
+{
+ "task_id": "UNITY-20261219-001",
+ "package": "indicator-session",
+ "target_series": "resolute",
+ "candidate_version": "17.3.20+21.10.20210613.1-0ubuntu5+unity3",
+ "source_commit": "d6acebcd9c1b94310d1899b9f2433fec30037b2b",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/a/UNITY-20261219-001",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261219-001-indicator-session-uid-assert/gate/version-check.json",
+ "verification_result": "PASS",
+ "review_status": "REVIEWED",
+ "verification_scope": "diff b445fca..d6acebc (users.c, changelog) against GLib GDBusProxy behaviour, handler lifetime, re-entrancy, uid handling and every AccountsUser reader; binding of the tested deb to the manifest and of the source tarball to d6acebc; unit runs before and after the fix and without the refresh handler; target tests of the reproduction and the UNITY-20261214-003 scope; public wording (verifier.md)",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261219-001-indicator-session-uid-assert/gate/target-test.txt",
+  "debs": {
+   "indicator-session_17.3.20+21.10.20210613.1-0ubuntu5+unity3_amd64.deb": "4f962fdf63872dbb303611de5eda8e13f710e3048bdb20e4b74d06a333e8bcab"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261219-001-indicator-session-uid-assert/README.md",
+  "verification_record": "docs/research/UNITY-20261219-001-indicator-session-uid-assert/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}
