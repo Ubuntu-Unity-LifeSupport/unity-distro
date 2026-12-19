@@ -15,7 +15,7 @@ observed: >
   had replaced the session's daemon), indicator-keyboard.service stayed in stop-sigterm until systemd killed
   it at 90 s. During the wait the main thread was in futex_do_wait with SIGTERM blocked in its signal mask.
 expected: the service exits within a fraction of a second of SIGTERM, as in every other stop measured.
-reproduction: not reproduced; 0 of 9 rounds of the logs/16 sequence on target (see "Reproduction")
+reproduction: not reproduced; 0 of 9 rounds of the logs/16 sequence and 0 of 16 timed SIGTERMs under load on target
 evidence: evidence/ (b-hang-observation.txt, sigstate.txt, loop1.log, round-R1.txt, existing-fix-discovery.txt)
 root_cause: see "Root cause" (supported by the one observation and the source; no stack)
 invariant: a SIGTERM to indicator-keyboard-service ends its main loop whatever the main thread is doing
@@ -94,6 +94,14 @@ the running instance) while a background job switches the current input source w
   call returned. Two such calls in a row gave 50 s.
 - **S2** (SIGTERM 6-8 s after the start, same flood): the same, now in `handle_unity_name_appeared`
   (`Bus.get_proxy_sync` on `com.canonical.Unity`), about 45 s per stop.
+
+- **S3** (switching every 0.1 s so the peers answer; SIGTERM 1-2 s after a readiness check on the
+  service's bus name, which in most rounds ran into its 60 s limit, so SIGTERM came about a minute after
+  the start): 16 stops, mean 0.015 s, max 0.033 s, none slow, no timeout (evidence/S3-stats.txt, from the
+  user journal; the script's own log was in /tmp and lost at the next reboot). Stopped early for the
+  publication of UNITY-20261219-001.
+
+Across the logout rounds and S3, 25 SIGTERMs to a started service: 0 deadlocks.
 
 FACT from these: a SIGTERM that lands while the service is inside one of its synchronous proxy calls takes
 effect only when the call returns, up to 25 s per call. This is a second, smaller way the stop can be slow;
