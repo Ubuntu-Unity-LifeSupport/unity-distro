@@ -1,0 +1,145 @@
+signal time=1797626634.392693 sender=org.freedesktop.DBus -> destination=:1.127 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+   string ":1.127"
+signal time=1797626634.393321 sender=org.freedesktop.DBus -> destination=:1.127 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+   string ":1.127"
+method return time=1797626634.443788 sender=org.freedesktop.DBus -> destination=:1.81 serial=523 reply_serial=1889
+method return time=1797626634.443975 sender=org.freedesktop.DBus -> destination=:1.81 serial=524 reply_serial=1891
+method return time=1797626634.444096 sender=org.freedesktop.DBus -> destination=:1.81 serial=525 reply_serial=1892
+   uint32 2
+method return time=1797626634.444246 sender=org.freedesktop.DBus -> destination=:1.81 serial=526 reply_serial=1893
+method return time=1797626634.444423 sender=org.freedesktop.DBus -> destination=:1.81 serial=527 reply_serial=1894
+   string ":1.126"
+method return time=1797626634.446915 sender=:1.126 -> destination=:1.81 serial=28 reply_serial=1895
+   array [
+      string ":1.126"
+   ]
+method return time=1797626634.446934 sender=:1.126 -> destination=:1.81 serial=29 reply_serial=1896
+   string "com.canonical.Unity.Master.Scope.applications.T2941177484632"
+   array [
+      string "s"
+      string "s"
+      string "u"
+      string "u"
+      string "s"
+      string "s"
+      string "s"
+      string "s"
+      string "a{sv}"
+   ]
+   array [
+   ]
+   array [
+   ]
+   array [
+   ]
+   struct {
+      uint64 0
+      uint64 0
+   }
+   array [
+      dict entry(
+         string "column-names"
+         variant             array [
+               string "uri"
+               string "icon_hint"
+               string "category"
+               string "result_type"
+               string "mimetype"
+               string "title"
+               string "comment"
+               string "dnd_uri"
+               string "metadata"
+            ]
+      )
+      dict entry(
+         string "fields"
+         variant             array [
+               struct {
+                  uint32 8
+                  string "scope_disabled"
+                  string "u"
+               }
+            ]
+      )
+   ]
+method call time=1797626634.888274 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=1897 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=SetViewType
+   uint32 2
+method return time=1797626634.888819 sender=:1.126 -> destination=:1.81 serial=30 reply_serial=1897
+method call time=1797626634.973038 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=1898 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=Search
+   string "0x615ce3dc5fb0"
+   string ""
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+   ]
+method return time=1797626634.986848 sender=:1.36 -> destination=:1.79 serial=1017 reply_serial=551
+   string ""
+method return time=1797626634.988505 sender=:1.36 -> destination=:1.79 serial=1018 reply_serial=552
+   string ""
+method return time=1797626634.991531 sender=:1.67 -> destination=:1.81 serial=1408 reply_serial=1899
+   string ""
+method return time=1797626634.999265 sender=:1.67 -> destination=:1.81 serial=1409 reply_serial=1901
+   string ""
+method return time=1797626635.003623 sender=:1.67 -> destination=:1.81 serial=1410 reply_serial=1903
+   string ""
+method return time=1797626635.012207 sender=:1.67 -> destination=:1.81 serial=1411 reply_serial=1905
+   string ""
+method return time=1797626635.018327 sender=:1.67 -> destination=:1.81 serial=1412 reply_serial=1907
+   string ""
+method return time=1797626635.024532 sender=:1.67 -> destination=:1.81 serial=1413 reply_serial=1909
+   string ""
+method return time=1797626635.030680 sender=:1.67 -> destination=:1.81 serial=1414 reply_serial=1911
+   string ""
+method return time=1797626635.036717 sender=:1.67 -> destination=:1.81 serial=1415 reply_serial=1913
+   string ""
+method return time=1797626635.054886 sender=:1.36 -> destination=:1.81 serial=1019 reply_serial=1915
+   string "/org/ayatana/bamf/window/56623109"
+method return time=1797626635.055659 sender=:1.36 -> destination=:1.81 serial=1020 reply_serial=1916
+   array [
+      string "/org/ayatana/bamf/window/29360168"
+      string "/org/ayatana/bamf/window/58720288"
+      string "/org/ayatana/bamf/window/56623106"
+      string "/org/ayatana/bamf/window/56623107"
+      string "/org/ayatana/bamf/window/56623108"
+      string "/org/ayatana/bamf/window/56623109"
+      string "/org/ayatana/bamf/window/56623110"
+   ]
+method call time=1797626636.587195 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=1917 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=Search
+   string "0x615ce3dc5fb0"
+   string "xte"
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+   ]
+method call time=1797626636.661774 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=1918 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=Search
+   string "0x615ce3dc5fb0"
+   string "xterm"
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+   ]
+method return time=1797626637.282361 sender=:1.67 -> destination=:1.81 serial=1424 reply_serial=1919
+   string ""
+method return time=1797626640.082779 sender=:1.79 -> destination=:1.81 serial=554 reply_serial=1921
+   array [
+      struct {
+         string "com.canonical.indicator.datetime"
+         string "0x60982881a640"
+         string "indicator-datetime"
+         uint32 0
+         string "22:44"
+         boolean true
+         boolean true
+         uint32 0
+         string ""
+         boolean true
+         boolean false
+         int32 7480
+      }
+   ]

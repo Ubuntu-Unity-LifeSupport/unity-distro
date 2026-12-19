@@ -1,0 +1,33 @@
+UNITY-20261215-004: target verification of the published unity 7.7.1+26.04.20260306-0ubuntu3+unity23 (snapshot
+unity-resolute-20261215-004, published 2026-12-19T14:48:23Z) on target-desktop-2 (target2).
+
+**Machine.** Restored to Clean-2 and confirmed in the guest (gate/live-01-install.txt: no ~/.dirty, no ~/p1, stock
+unity, NTP synchronized).
+
+**Install** (live-01). setup.sh installed from the live archive: update, install and ibus upgrade all rc=0.
+- unity: the apt candidate and the installed version are both +unity23.
+- dpkg -V is clean for unity, libunity-core-6.0-9, unity-services, unity-schemas and unity-uwidgets.
+- The sha256 of the five downloaded debs equal the gated build: unity f518a2a4…, libunity-core b9019e37…,
+  unity-services de816e14…, unity-schemas 1cac3e5e…, unity-uwidgets a72ae73c….
+- The apt-daily timers were disabled for the test boot.
+
+**Cold boot** (live-02, logs/97). The session's first dash search, with Return 0.2 s after typing "xterm", once Unity
+had finished starting:
+- the search was sent 0.349 s before the Return, and the reply came at +3.741 s (4.09 s in all);
+- Activate followed at +3.750 s, and xterm launched.
+- +unity22 lost this Return (README sections 1 and 5).
+
+**Warm session** (live-02, logs/98), with the test-only scope start delay of 3 s, removed at the end:
+- W1 (Return with results), W16 (Alt+F2) and W20: launched at once.
+- W2 (pending, then the finish) and W8 (pending, then Shift): launched.
+- W3 (Escape) and W4 (Down), while pending: nothing launched.
+- W19, Super tap: opens and closes the dash.
+- HUD: opens.
+
+**Lock smoke** (live-03):
+- light-locker lock: tty8 at 21 s;
+- Unity's lock: unity-lock-guard active;
+- the lock-panel session menu opens: 1 popup;
+- unlock works.
+
+**Result: PASS** for the published package.

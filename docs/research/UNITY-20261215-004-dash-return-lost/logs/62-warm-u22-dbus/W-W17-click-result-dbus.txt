@@ -1,0 +1,847 @@
+signal time=1797627737.853788 sender=org.freedesktop.DBus -> destination=:1.104 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+   string ":1.104"
+signal time=1797627737.854052 sender=org.freedesktop.DBus -> destination=:1.104 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+   string ":1.104"
+method call time=1797627738.311343 sender=:1.81 -> destination=com.canonical.Unity.Scope.Applications serial=1700 path=/com/canonical/unity/scope/commands; interface=com.canonical.Unity.Scope; member=SetViewType
+   uint32 2
+method return time=1797627738.316870 sender=:1.90 -> destination=:1.81 serial=119 reply_serial=1700
+method return time=1797627738.343180 sender=:1.32 -> destination=:1.80 serial=1269 reply_serial=813
+   string ""
+method return time=1797627738.343787 sender=:1.32 -> destination=:1.80 serial=1270 reply_serial=814
+   string ""
+method call time=1797627738.365131 sender=:1.81 -> destination=com.canonical.Unity.Scope.Applications serial=1701 path=/com/canonical/unity/scope/commands; interface=com.canonical.Unity.Scope; member=Search
+   string "0x7ab3500076a0"
+   string "xterm"
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+   ]
+method return time=1797627738.368366 sender=:1.90 -> destination=:1.81 serial=120 reply_serial=1701
+   array [
+      dict entry(
+         string "model-seqnum"
+         variant             uint64 3
+      )
+   ]
+method return time=1797627738.374278 sender=:1.27 -> destination=:1.81 serial=1324 reply_serial=1702
+   string ""
+method return time=1797627738.391648 sender=:1.27 -> destination=:1.81 serial=1325 reply_serial=1704
+   string ""
+method return time=1797627738.402765 sender=:1.27 -> destination=:1.81 serial=1326 reply_serial=1706
+   string ""
+method return time=1797627738.409261 sender=:1.27 -> destination=:1.81 serial=1327 reply_serial=1708
+   string ""
+method return time=1797627738.415104 sender=:1.27 -> destination=:1.81 serial=1328 reply_serial=1710
+   string ""
+method return time=1797627738.422054 sender=:1.27 -> destination=:1.81 serial=1329 reply_serial=1712
+   string ""
+method return time=1797627738.426494 sender=:1.27 -> destination=:1.81 serial=1330 reply_serial=1714
+   string ""
+method return time=1797627738.433844 sender=:1.27 -> destination=:1.81 serial=1331 reply_serial=1716
+   string ""
+method call time=1797627738.442252 sender=:1.81 -> destination=com.canonical.Unity.Scope.Applications serial=1718 path=/com/canonical/unity/scope/commands; interface=com.canonical.Unity.Scope; member=SetViewType
+   uint32 0
+method call time=1797627738.442744 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=1719 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=SetViewType
+   uint32 2
+method return time=1797627738.443682 sender=:1.90 -> destination=:1.81 serial=121 reply_serial=1718
+method return time=1797627738.444748 sender=:1.87 -> destination=:1.81 serial=235 reply_serial=1719
+method return time=1797627738.445688 sender=:1.32 -> destination=:1.81 serial=1271 reply_serial=1720
+   string "/org/ayatana/bamf/window/56623109"
+method return time=1797627738.446699 sender=:1.32 -> destination=:1.81 serial=1272 reply_serial=1721
+   array [
+      string "/org/ayatana/bamf/window/33554472"
+      string "/org/ayatana/bamf/window/56623106"
+      string "/org/ayatana/bamf/window/56623107"
+      string "/org/ayatana/bamf/window/56623108"
+      string "/org/ayatana/bamf/window/56623109"
+      string "/org/ayatana/bamf/window/56623110"
+   ]
+method call time=1797627738.486628 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=1722 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=Search
+   string "0x631424d905d0"
+   string "xterm"
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+   ]
+method call time=1797627738.488030 sender=:1.87 -> destination=com.canonical.Unity.Scope.Home serial=236 path=/com/canonical/unity/masterscope/applications; interface=com.canonical.Unity.Scope; member=Search
+   string "0x631424da7ea0"
+   string "xterm"
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+      dict entry(
+         string "subscopes-filter"
+         variant             array [
+               string "applications-applications.scope"
+            ]
+      )
+   ]
+method call time=1797627738.488506 sender=:1.87 -> destination=com.canonical.Unity.Scope.Applications serial=237 path=/com/canonical/unity/scope/applications; interface=com.canonical.Unity.Scope; member=Search
+   string "0x5c1b4ee1aea0"
+   string "xterm"
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+      dict entry(
+         string "subscopes-filter"
+         variant             array [
+               string "applications-applications.scope"
+            ]
+      )
+   ]
+method return time=1797627738.490803 sender=:1.90 -> destination=:1.87 serial=122 reply_serial=237
+   array [
+      dict entry(
+         string "model-seqnum"
+         variant             uint64 26
+      )
+   ]
+method return time=1797627738.492581 sender=:1.87 -> destination=:1.87 serial=238 reply_serial=236
+   array [
+      dict entry(
+         string "model-seqnum"
+         variant             uint64 26
+      )
+   ]
+signal time=1797627738.493462 sender=:1.87 -> destination=(null destination) serial=239 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=CategoryOrderChanged
+   string "0x631424d905d0"
+   array [
+      uint32 0
+      uint32 12
+      uint32 10
+      uint32 14
+      uint32 4
+      uint32 18
+      uint32 1
+      uint32 16
+      uint32 9
+      uint32 19
+      uint32 6
+      uint32 7
+      uint32 20
+      uint32 3
+      uint32 11
+      uint32 15
+      uint32 13
+      uint32 2
+      uint32 5
+      uint32 8
+      uint32 17
+   ]
+method return time=1797627738.494024 sender=:1.87 -> destination=:1.81 serial=240 reply_serial=1722
+   array [
+      dict entry(
+         string "model-seqnum"
+         variant             uint64 4
+      )
+   ]
+method call time=1797627739.892916 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=1723 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=Search
+   string "0x631424d905d0"
+   string "xterm"
+   array [
+      dict entry(
+         string "form-factor"
+         variant             string "desktop"
+      )
+   ]
+method return time=1797627739.893418 sender=:1.87 -> destination=:1.81 serial=241 reply_serial=1723
+   array [
+      dict entry(
+         string "model-seqnum"
+         variant             uint64 4
+      )
+   ]
+method call time=1797627742.115068 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=1724 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=Activate
+   string "0x631424d905d0"
+   array [
+      variant          string "application://debian-xterm.desktop"
+      variant          string "mini.xterm"
+      variant          uint32 0
+      variant          uint32 1
+      variant          string "application/x-desktop"
+      variant          string "XTerm"
+      variant          string "xterm"
+      variant          string "file:///usr/share/applications/debian-xterm.desktop"
+      variant          array [
+            dict entry(
+               string "content"
+               variant                   array [
+                     dict entry(
+                        string "scope-id"
+                        variant                            string "applications-applications.scope"
+                     )
+                     dict entry(
+                        string "content"
+                        variant                            array [
+                           ]
+                     )
+                  ]
+            )
+            dict entry(
+               string "scope-id"
+               variant                   string "applications.scope"
+            )
+         ]
+   ]
+   uint32 0
+   array [
+   ]
+method call time=1797627742.115130 sender=:1.87 -> destination=com.canonical.Unity.Scope.Home serial=242 path=/com/canonical/unity/masterscope/applications; interface=com.canonical.Unity.Scope; member=Activate
+   string "0x631424da7ea0"
+   array [
+      variant          string "application://debian-xterm.desktop"
+      variant          string "mini.xterm"
+      variant          uint32 0
+      variant          uint32 1
+      variant          string "application/x-desktop"
+      variant          string "XTerm"
+      variant          string "xterm"
+      variant          string "file:///usr/share/applications/debian-xterm.desktop"
+      variant          array [
+            dict entry(
+               string "scope-id"
+               variant                   string "applications-applications.scope"
+            )
+            dict entry(
+               string "content"
+               variant                   array [
+                  ]
+            )
+         ]
+   ]
+   uint32 0
+   array [
+   ]
+method call time=1797627742.116835 sender=:1.87 -> destination=com.canonical.Unity.Scope.Applications serial=243 path=/com/canonical/unity/scope/applications; interface=com.canonical.Unity.Scope; member=Activate
+   string "0x5c1b4ee1aea0"
+   array [
+      variant          string "application://debian-xterm.desktop"
+      variant          string "mini.xterm"
+      variant          uint32 0
+      variant          uint32 1
+      variant          string "application/x-desktop"
+      variant          string "XTerm"
+      variant          string "xterm"
+      variant          string "file:///usr/share/applications/debian-xterm.desktop"
+      variant          array [
+         ]
+   ]
+   uint32 0
+   array [
+   ]
+method return time=1797627742.120601 sender=:1.90 -> destination=:1.87 serial=123 reply_serial=243
+   struct {
+      string "application://debian-xterm.desktop"
+      uint32 0
+      array [
+      ]
+   }
+method return time=1797627742.120984 sender=:1.87 -> destination=:1.87 serial=244 reply_serial=242
+   struct {
+      string "application://debian-xterm.desktop"
+      uint32 0
+      array [
+      ]
+   }
+method return time=1797627742.121004 sender=:1.87 -> destination=:1.81 serial=245 reply_serial=1724
+   struct {
+      string "application://debian-xterm.desktop"
+      uint32 0
+      array [
+      ]
+   }
+method return time=1797627742.145118 sender=org.freedesktop.DBus -> destination=:1.2 serial=219 reply_serial=262
+   uint32 1000
+method return time=1797627742.146802 sender=org.freedesktop.DBus -> destination=:1.2 serial=220 reply_serial=263
+method return time=1797627742.146814 sender=org.freedesktop.DBus -> destination=:1.2 serial=221 reply_serial=264
+   string ":1.81"
+method return time=1797627742.146818 sender=:1.2 -> destination=:1.81 serial=266 reply_serial=1725
+   object path "/org/freedesktop/systemd1/job/673"
+method call time=1797627742.161101 sender=:1.81 -> destination=com.canonical.Unity.Scope.Home serial=1727 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=SetViewType
+   uint32 0
+method return time=1797627742.161120 sender=org.freedesktop.DBus -> destination=:1.80 serial=458 reply_serial=815
+method return time=1797627742.161122 sender=org.freedesktop.DBus -> destination=:1.80 serial=459 reply_serial=816
+method return time=1797627742.161124 sender=:1.87 -> destination=:1.81 serial=246 reply_serial=1727
+method return time=1797627742.163880 sender=org.freedesktop.DBus -> destination=:1.80 serial=460 reply_serial=817
+   uint32 2
+method return time=1797627742.164193 sender=:1.70 -> destination=:1.50 serial=44 reply_serial=123
+method return time=1797627742.164555 sender=org.freedesktop.DBus -> destination=:1.80 serial=461 reply_serial=818
+   string ":1.32"
+signal time=1797627742.166574 sender=:1.90 -> destination=(null destination) serial=124 path=/com/canonical/unity/scope/applications; interface=com.canonical.Unity.Scope; member=ResultsInvalidated
+   uint32 0
+signal time=1797627742.166584 sender=:1.90 -> destination=(null destination) serial=125 path=/com/canonical/unity/scope/applications; interface=com.canonical.Unity.Scope; member=ResultsInvalidated
+   uint32 1
+method return time=1797627742.166594 sender=:1.50 -> destination=:1.38 serial=125 reply_serial=40
+   array [
+      uint32 95
+   ]
+signal time=1797627742.166599 sender=:1.87 -> destination=(null destination) serial=247 path=/com/canonical/unity/masterscope/applications; interface=com.canonical.Unity.Scope; member=ResultsInvalidated
+   uint32 1
+signal time=1797627742.166602 sender=:1.87 -> destination=(null destination) serial=248 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=ResultsInvalidated
+   uint32 0
+method return time=1797627742.168096 sender=:1.32 -> destination=:1.80 serial=1278 reply_serial=819
+   array [
+      dict entry(
+         string "Name"
+         variant             string "XTerm"
+      )
+      dict entry(
+         string "Icon"
+         variant             string "mini.xterm"
+      )
+      dict entry(
+         string "UserVisible"
+         variant             boolean true
+      )
+      dict entry(
+         string "Running"
+         variant             boolean false
+      )
+      dict entry(
+         string "Starting"
+         variant             boolean true
+      )
+      dict entry(
+         string "Urgent"
+         variant             boolean false
+      )
+      dict entry(
+         string "Active"
+         variant             boolean false
+      )
+   ]
+method return time=1797627742.169774 sender=org.freedesktop.DBus -> destination=:1.80 serial=462 reply_serial=820
+method return time=1797627742.169783 sender=org.freedesktop.DBus -> destination=:1.80 serial=463 reply_serial=821
+method return time=1797627742.169785 sender=org.freedesktop.DBus -> destination=:1.80 serial=464 reply_serial=822
+   uint32 2
+method return time=1797627742.170621 sender=org.freedesktop.DBus -> destination=:1.80 serial=465 reply_serial=823
+   string ":1.32"
+method return time=1797627742.180309 sender=:1.32 -> destination=:1.80 serial=1279 reply_serial=824
+   array [
+   ]
+method return time=1797627742.184214 sender=:1.32 -> destination=:1.80 serial=1288 reply_serial=825
+   array [
+   ]
+method return time=1797627742.185841 sender=:1.32 -> destination=:1.80 serial=1289 reply_serial=826
+   string "/usr/share/applications/debian-xterm.desktop"
+method return time=1797627742.196008 sender=:1.27 -> destination=:1.81 serial=1340 reply_serial=1728
+   string ""
+method return time=1797627742.200745 sender=:1.32 -> destination=:1.80 serial=1290 reply_serial=827
+   string ":1.46"
+method return time=1797627742.202502 sender=:1.32 -> destination=:1.80 serial=1291 reply_serial=828
+   string ""
+method return time=1797627742.208399 sender=:1.27 -> destination=:1.81 serial=1341 reply_serial=1730
+   string ""
+method return time=1797627742.216265 sender=:1.27 -> destination=:1.81 serial=1342 reply_serial=1732
+   string ""
+method return time=1797627742.225372 sender=:1.27 -> destination=:1.81 serial=1343 reply_serial=1734
+   string ""
+method return time=1797627742.234179 sender=:1.27 -> destination=:1.81 serial=1344 reply_serial=1736
+   string ""
+method return time=1797627742.239499 sender=:1.27 -> destination=:1.81 serial=1345 reply_serial=1738
+   string ""
+method return time=1797627742.247388 sender=:1.27 -> destination=:1.81 serial=1346 reply_serial=1740
+   string ""
+method return time=1797627742.254089 sender=:1.27 -> destination=:1.81 serial=1347 reply_serial=1742
+   string ""
+method return time=1797627742.255910 sender=org.freedesktop.DBus -> destination=:1.81 serial=625 reply_serial=1744
+method return time=1797627742.255921 sender=org.freedesktop.DBus -> destination=:1.81 serial=626 reply_serial=1745
+method return time=1797627742.255923 sender=org.freedesktop.DBus -> destination=:1.81 serial=627 reply_serial=1746
+   uint32 2
+method return time=1797627742.256644 sender=org.freedesktop.DBus -> destination=:1.81 serial=628 reply_serial=1747
+   string ":1.32"
+method return time=1797627742.257393 sender=:1.32 -> destination=:1.81 serial=1292 reply_serial=1748
+   array [
+      dict entry(
+         string "Name"
+         variant             string "XTerm"
+      )
+      dict entry(
+         string "Icon"
+         variant             string "mini.xterm"
+      )
+      dict entry(
+         string "UserVisible"
+         variant             boolean true
+      )
+      dict entry(
+         string "Running"
+         variant             boolean false
+      )
+      dict entry(
+         string "Starting"
+         variant             boolean true
+      )
+      dict entry(
+         string "Urgent"
+         variant             boolean false
+      )
+      dict entry(
+         string "Active"
+         variant             boolean false
+      )
+   ]
+method return time=1797627742.257665 sender=org.freedesktop.DBus -> destination=:1.81 serial=629 reply_serial=1749
+method return time=1797627742.257817 sender=org.freedesktop.DBus -> destination=:1.81 serial=630 reply_serial=1750
+method return time=1797627742.257919 sender=org.freedesktop.DBus -> destination=:1.81 serial=631 reply_serial=1751
+   uint32 2
+method return time=1797627742.258108 sender=org.freedesktop.DBus -> destination=:1.81 serial=632 reply_serial=1752
+   string ":1.32"
+method return time=1797627742.258636 sender=:1.32 -> destination=:1.81 serial=1293 reply_serial=1753
+   array [
+   ]
+method return time=1797627742.259082 sender=:1.32 -> destination=:1.81 serial=1294 reply_serial=1754
+   array [
+   ]
+method return time=1797627742.260014 sender=:1.32 -> destination=:1.81 serial=1295 reply_serial=1755
+   string "/usr/share/applications/debian-xterm.desktop"
+method return time=1797627742.317540 sender=:1.32 -> destination=:1.81 serial=1296 reply_serial=1756
+   string ""
+method return time=1797627742.318167 sender=:1.32 -> destination=:1.81 serial=1297 reply_serial=1757
+   string "/org/ayatana/bamf/window/33554472"
+method return time=1797627742.629300 sender=org.freedesktop.DBus -> destination=:1.80 serial=466 reply_serial=829
+method return time=1797627742.629566 sender=org.freedesktop.DBus -> destination=:1.80 serial=467 reply_serial=830
+method return time=1797627742.629642 sender=org.freedesktop.DBus -> destination=:1.80 serial=468 reply_serial=831
+   uint32 2
+method return time=1797627742.630586 sender=:1.32 -> destination=:1.45 serial=1306 reply_serial=229
+   uint32 60817440
+method return time=1797627742.630596 sender=org.freedesktop.DBus -> destination=:1.80 serial=469 reply_serial=832
+   string ":1.32"
+method return time=1797627742.636047 sender=:1.32 -> destination=:1.80 serial=1308 reply_serial=833
+   array [
+      dict entry(
+         string "Name"
+         variant             string "xterm"
+      )
+      dict entry(
+         string "Icon"
+         variant             string ""
+      )
+      dict entry(
+         string "UserVisible"
+         variant             boolean true
+      )
+      dict entry(
+         string "Running"
+         variant             boolean false
+      )
+      dict entry(
+         string "Starting"
+         variant             boolean false
+      )
+      dict entry(
+         string "Urgent"
+         variant             boolean false
+      )
+      dict entry(
+         string "Active"
+         variant             boolean true
+      )
+   ]
+method return time=1797627742.636253 sender=:1.32 -> destination=:1.45 serial=1309 reply_serial=230
+   array [
+      string "/org/ayatana/bamf/application/1763091491"
+   ]
+method return time=1797627742.640675 sender=:1.32 -> destination=:1.45 serial=1321 reply_serial=231
+   string "/usr/share/applications/debian-xterm.desktop"
+method return time=1797627742.641685 sender=:1.45 -> destination=:1.84 serial=234 reply_serial=158
+   array [
+      string "org.ayatana.bamf"
+      string "/org/ayatana/bamf/window/60817440"
+   ]
+method return time=1797627742.642020 sender=org.freedesktop.DBus -> destination=:1.80 serial=470 reply_serial=834
+method return time=1797627742.642059 sender=org.freedesktop.DBus -> destination=:1.80 serial=471 reply_serial=835
+method return time=1797627742.642102 sender=org.freedesktop.DBus -> destination=:1.80 serial=472 reply_serial=836
+   uint32 2
+method return time=1797627742.642192 sender=:1.32 -> destination=:1.84 serial=1322 reply_serial=162
+   uint32 2
+   struct {
+      int32 0
+      array [
+         dict entry(
+            string "children-display"
+            variant                string "submenu"
+         )
+      ]
+      array [
+         variant             struct {
+               int32 104
+               array [
+                  dict entry(
+                     string "children-display"
+                     variant                         string "submenu"
+                  )
+                  dict entry(
+                     string "label"
+                     variant                         string "Window actions"
+                  )
+               ]
+               array [
+               ]
+            }
+      ]
+   }
+method return time=1797627742.642602 sender=org.freedesktop.DBus -> destination=:1.80 serial=473 reply_serial=837
+   string ":1.32"
+method return time=1797627742.643910 sender=:1.32 -> destination=:1.80 serial=1323 reply_serial=838
+   array [
+   ]
+method return time=1797627742.646134 sender=:1.32 -> destination=:1.80 serial=1324 reply_serial=839
+   uint32 60817440
+method return time=1797627742.647456 sender=:1.32 -> destination=:1.80 serial=1325 reply_serial=840
+   uint32 0
+method return time=1797627742.648234 sender=:1.32 -> destination=:1.80 serial=1326 reply_serial=841
+   int32 0
+method return time=1797627742.650297 sender=:1.32 -> destination=:1.80 serial=1327 reply_serial=842
+   int32 0
+method return time=1797627742.652739 sender=:1.32 -> destination=:1.80 serial=1328 reply_serial=843
+   string ""
+method return time=1797627742.656772 sender=:1.32 -> destination=:1.80 serial=1330 reply_serial=844
+   string ""
+signal time=1797627742.657000 sender=:1.90 -> destination=(null destination) serial=126 path=/com/canonical/unity/scope/applications; interface=com.canonical.Unity.Scope; member=ResultsInvalidated
+   uint32 0
+signal time=1797627742.657075 sender=:1.90 -> destination=(null destination) serial=127 path=/com/canonical/unity/scope/applications; interface=com.canonical.Unity.Scope; member=ResultsInvalidated
+   uint32 1
+signal time=1797627742.659680 sender=:1.87 -> destination=(null destination) serial=249 path=/com/canonical/unity/masterscope/applications; interface=com.canonical.Unity.Scope; member=ResultsInvalidated
+   uint32 1
+method return time=1797627742.659694 sender=:1.32 -> destination=:1.80 serial=1331 reply_serial=845
+   string ""
+signal time=1797627742.660655 sender=:1.87 -> destination=(null destination) serial=250 path=/com/canonical/unity/home; interface=com.canonical.Unity.Scope; member=ResultsInvalidated
+   uint32 0
+method return time=1797627742.660988 sender=:1.32 -> destination=:1.80 serial=1332 reply_serial=846
+   string ""
+method return time=1797627742.665038 sender=:1.32 -> destination=:1.45 serial=1333 reply_serial=235
+   string ""
+method return time=1797627742.666699 sender=:1.32 -> destination=:1.45 serial=1334 reply_serial=236
+   string ""
+method return time=1797627742.667084 sender=:1.32 -> destination=:1.45 serial=1335 reply_serial=237
+   string ""
+method return time=1797627742.667735 sender=:1.32 -> destination=:1.45 serial=1336 reply_serial=238
+   string ""
+method return time=1797627742.668071 sender=:1.32 -> destination=:1.45 serial=1337 reply_serial=239
+   string ""
+method return time=1797627742.668396 sender=:1.32 -> destination=:1.45 serial=1338 reply_serial=240
+   string ""
+method return time=1797627742.668695 sender=:1.45 -> destination=:1.84 serial=241 reply_serial=164
+   array [
+      string ""
+      string ""
+      string ""
+      string ""
+      string ""
+      string ""
+   ]
+method return time=1797627742.669673 sender=:1.32 -> destination=:1.84 serial=1339 reply_serial=165
+   uint32 2
+   struct {
+      int32 104
+      array [
+         dict entry(
+            string "children-display"
+            variant                string "submenu"
+         )
+         dict entry(
+            string "label"
+            variant                string "Window actions"
+         )
+      ]
+      array [
+         variant             struct {
+               int32 105
+               array [
+                  dict entry(
+                     string "label"
+                     variant                         string "_Свернуть"
+                  )
+               ]
+               array [
+               ]
+            }
+         variant             struct {
+               int32 106
+               array [
+                  dict entry(
+                     string "label"
+                     variant                         string "Развернуть на весь _экран"
+                  )
+               ]
+               array [
+               ]
+            }
+         variant             struct {
+               int32 107
+               array [
+                  dict entry(
+                     string "label"
+                     variant                         string "Пере_местить"
+                  )
+               ]
+               array [
+               ]
+            }
+         variant             struct {
+               int32 108
+               array [
+                  dict entry(
+                     string "label"
+                     variant                         string "_Изменить размер"
+                  )
+               ]
+               array [
+               ]
+            }
+         variant             struct {
+               int32 109
+               array [
+                  dict entry(
+                     string "enabled"
+                     variant                         boolean true
+                  )
+                  dict entry(
+                     string "type"
+                     variant                         string "separator"
+                  )
+                  dict entry(
+                     string "visible"
+                     variant                         boolean false
+                  )
+               ]
+               array [
+               ]
+            }
+         variant             struct {
+               int32 110
+               array [
+                  dict entry(
+                     string "toggle-state"
+                     variant                         int32 0
+                  )
+                  dict entry(
+                     string "toggle-type"
+                     variant                         string "checkmark"
+                  )
+                  dict entry(
+                     string "label"
+                     variant                         string "Всегда _наверху"
+                  )
+               ]
+               array [
+               ]
+            }
+         variant             struct {
+               int32 111
+               array [
+                  dict entry(
+                     string "toggle-state"
+                     variant                         int32 0
+                  )
+                  dict entry(
+                     string "visible"
+                     variant                         boolean false
+                  )
+                  dict entry(
+                     string "toggle-type"
+                     variant                         string "radio"
+                  )
+                  dict entry(
+                     string "label"
+                     variant                         string "_Всегда на видимом рабочем месте"
+                  )
+               ]
+               array [
+               ]
+            }
+         variant             struct {
+               int32 112
+               array [
+                  dict entry(
+                     string "toggle-state"
+                     variant                         int32 1
+                  )
+                  dict entry(
+                     string "visible"
+                     variant                         boolean false
+                  )
+                  dict entry(
+                     string "toggle-type"
+                     variant                         string "radio"
+                  )
+                  dict entry(
+                     string "label"
+                     variant                         string "_Только на этом рабочем месте"
+                  )
+               ]
+               array [
+               ]
+            }
+         variant             struct {
+               int32 113
+               array [
+                  dict entry(
+                     string "visible"
+                     variant                         boolean false
+                  )
+                  dict entry(
+                     string "label"
+                     variant                         string "Переместить на рабочее место с_лева"
+                  )
+               ]
+               array [
+               ]
+            }
+         variant             struct {
+               int32 114
+               array [
+                  dict entry(
+                     string "visible"
+                     variant                         boolean false
+                  )
+                  dict entry(
+                     string "label"
+                     variant                         string "_Переместить на рабочее место справа"
+                  )
+               ]
+               array [
+               ]
+            }
+         variant             struct {
+               int32 115
+               array [
+                  dict entry(
+                     string "visible"
+                     variant                         boolean false
+                  )
+                  dict entry(
+                     string "label"
+                     variant                         string "Переместить на рабочее место _выше"
+                  )
+               ]
+               array [
+               ]
+            }
+         variant             struct {
+               int32 116
+               array [
+                  dict entry(
+                     string "visible"
+                     variant                         boolean false
+                  )
+                  dict entry(
+                     string "label"
+                     variant                         string "Переместить на рабочее место _ниже"
+                  )
+               ]
+               array [
+               ]
+            }
+         variant             struct {
+               int32 117
+               array [
+                  dict entry(
+                     string "visible"
+                     variant                         boolean false
+                  )
+                  dict entry(
+                     string "label"
+                     variant                         string "Переместить на другое _рабочее место"
+                  )
+               ]
+               array [
+               ]
+            }
+         variant             struct {
+               int32 118
+               array [
+                  dict entry(
+                     string "enabled"
+                     variant                         boolean true
+                  )
+                  dict entry(
+                     string "type"
+                     variant                         string "separator"
+                  )
+               ]
+               array [
+               ]
+            }
+         variant             struct {
+               int32 119
+               array [
+                  dict entry(
+                     string "label"
+                     variant                         string "_Закрыть"
+                  )
+               ]
+               array [
+               ]
+            }
+      ]
+   }
+method return time=1797627742.672576 sender=org.freedesktop.DBus -> destination=:1.81 serial=633 reply_serial=1758
+method return time=1797627742.672775 sender=org.freedesktop.DBus -> destination=:1.81 serial=634 reply_serial=1759
+method return time=1797627742.672781 sender=org.freedesktop.DBus -> destination=:1.81 serial=635 reply_serial=1760
+   uint32 2
+method return time=1797627742.674452 sender=org.freedesktop.DBus -> destination=:1.81 serial=636 reply_serial=1761
+   string ":1.32"
+method return time=1797627742.675287 sender=:1.32 -> destination=:1.81 serial=1340 reply_serial=1762
+   array [
+      dict entry(
+         string "Name"
+         variant             string "xterm"
+      )
+      dict entry(
+         string "Icon"
+         variant             string ""
+      )
+      dict entry(
+         string "UserVisible"
+         variant             boolean true
+      )
+      dict entry(
+         string "Running"
+         variant             boolean false
+      )
+      dict entry(
+         string "Starting"
+         variant             boolean false
+      )
+      dict entry(
+         string "Urgent"
+         variant             boolean false
+      )
+      dict entry(
+         string "Active"
+         variant             boolean true
+      )
+   ]
+method return time=1797627742.676443 sender=org.freedesktop.DBus -> destination=:1.81 serial=637 reply_serial=1763
+method return time=1797627742.676725 sender=org.freedesktop.DBus -> destination=:1.81 serial=638 reply_serial=1764
+method return time=1797627742.676835 sender=org.freedesktop.DBus -> destination=:1.81 serial=639 reply_serial=1765
+   uint32 2
+method return time=1797627742.678644 sender=org.freedesktop.DBus -> destination=:1.81 serial=640 reply_serial=1766
+   string ":1.32"
+method return time=1797627742.684048 sender=:1.32 -> destination=:1.81 serial=1341 reply_serial=1767
+   array [
+   ]
+method return time=1797627742.685244 sender=:1.32 -> destination=:1.81 serial=1344 reply_serial=1768
+   uint32 60817440
+method return time=1797627742.686276 sender=:1.32 -> destination=:1.81 serial=1345 reply_serial=1769
+   uint32 0
+method return time=1797627742.688729 sender=:1.32 -> destination=:1.81 serial=1346 reply_serial=1770
+   int32 0
+method return time=1797627742.691550 sender=:1.32 -> destination=:1.81 serial=1347 reply_serial=1771
+   int32 0
+method return time=1797627742.693722 sender=:1.32 -> destination=:1.81 serial=1348 reply_serial=1772
+   string "system"
+method return time=1797627742.694692 sender=:1.32 -> destination=:1.81 serial=1349 reply_serial=1773
+   string "/org/ayatana/bamf/window/60817440"
+method return time=1797627742.717044 sender=:1.32 -> destination=:1.81 serial=1350 reply_serial=1774
+   string "/org/ayatana/bamf/window/60817440"

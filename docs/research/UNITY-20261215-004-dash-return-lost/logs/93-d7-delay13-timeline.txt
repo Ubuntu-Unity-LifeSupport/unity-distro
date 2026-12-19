@@ -1,0 +1,24 @@
+  -0.803 CALL OpenChannel :1.81->com.canonical.Unity.Scope.Home serial=935 uint32 0 | array [
+  -0.794 METHOD RETURN OpenChannel from :1.87 to :1.81 (call at -0.803, took 0.009 s)
+  +0.029 CALL Search :1.81->com.canonical.Unity.Scope.Home serial=940 string "0x63119fab52a0" | string ""
+  +0.048 CALL OpenChannel :1.87->com.canonical.Unity.Scope.Home serial=44 uint32 1 | array [
+  +0.048 CALL OpenChannel :1.87->com.canonical.Unity.Scope.Home serial=45 uint32 1 | array [
+  +0.048 METHOD RETURN OpenChannel from :1.87 to :1.87 (call at +0.048, took 0.000 s)
+  +0.048 METHOD RETURN OpenChannel from :1.87 to :1.87 (call at +0.048, took 0.000 s)
+  +0.048 CALL Search :1.87->com.canonical.Unity.Scope.Home serial=49 string "0x63119facb890" | string ""
+  +0.048 CALL Search :1.87->com.canonical.Unity.Scope.Home serial=50 string "0x63119fad34d0" | string ""
+  +0.217 CALL Search :1.81->com.canonical.Unity.Scope.Home serial=949 string "0x63119fab52a0" | string "xterm"
+  +0.226 CALL Search :1.87->com.canonical.Unity.Scope.Home serial=59 string "0x63119facb890" | string "xterm"
+  +0.226 CALL Search :1.87->com.canonical.Unity.Scope.Home serial=60 string "0x63119fad34d0" | string "xterm"
+  +0.389 CALL OpenChannel :1.87->com.canonical.Unity.Scope.LocalFiles serial=69 uint32 1 | array [
+  +0.389 METHOD RETURN OpenChannel from :1.90 to :1.87 (call at +0.389, took 0.000 s)
+  +0.389 CALL Search :1.87->com.canonical.Unity.Scope.LocalFiles serial=70 string "0x643c52beff70" | string "xterm"
+  +1.014 METHOD RETURN Search from :1.90 to :1.87 (call at +0.389, took 0.625 s)
+  +1.015 METHOD RETURN Search from :1.87 to :1.87 (call at +0.226, took 0.789 s)
+ +20.144 CALL OpenChannel :1.87->com.canonical.Unity.Scope.Applications serial=91 uint32 1 | array [
+ +20.144 CALL OpenChannel :1.87->com.canonical.Unity.Scope.Applications serial=92 uint32 1 | array [
+ +20.144 METHOD RETURN OpenChannel from :1.92 to :1.87 (call at +20.144, took 0.000 s)
+ +20.144 METHOD RETURN OpenChannel from :1.92 to :1.87 (call at +20.144, took 0.000 s)
+ +20.144 CALL Search :1.87->com.canonical.Unity.Scope.Applications serial=93 string "0x632c8fb87980" | string "xterm"
+ +20.150 CALL Search :1.87->com.canonical.Unity.Scope.Applications serial=94 string "0x632c8fb843f0" | string "xterm"
+ +20.150 METHOD RETURN Search from :1.92 to :1.87 (call at +20.150, took 0.000 s)
