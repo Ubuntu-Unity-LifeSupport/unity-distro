@@ -1,0 +1,14 @@
+== session 2026-12-19T20:27:41Z boot 2026-12-19 22:25:50
+  session rules:      evdev
+  session model:      pc105
+  session layout:     us
+  session 3, LockedHint no
+  after lock: LockedHint yes, VT tty8
+   1358 root     /usr/lib/xorg/Xorg -core :0 -seat seat0 -auth /var/run/lightdm/root/:0 -nolisten tcp vt7 -novtswitch
+   3155 mike     bash -c until journalctl --user -b --no-pager | grep -q "DBus name lost .com.canonical.Unity."; do sleep 1; done; sleep 10; export DISPLAY=:0; 
+   4179 root     /usr/lib/xorg/Xorg -core :1 -seat seat0 -auth /var/run/lightdm/root/:1 -nolisten tcp vt8 -novtswitch
+   4241 lightdm  /bin/sh /usr/lib/lightdm/lightdm-greeter-session /usr/sbin/lightdm-gtk-greeter
+   4243 lightdm  /usr/sbin/lightdm-gtk-greeter
+   4305 mike     grep -E [l]ightdm-gtk-greeter|[u]nity-greeter|Xorg|[X]wayland
+  X :0: rules:      evdev model:      pc105 layout:     us 
+  X :1: rules:      evdev model:      pc105 layout:     us,ru variant:    , options:    grp:alt_shift_toggle 

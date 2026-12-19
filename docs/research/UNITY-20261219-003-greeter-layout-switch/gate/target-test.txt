@@ -1,0 +1,33 @@
+UNITY-20261219-003: target test of unity-session 49.4+unity9 (source f963412, sbuild run 1, build-unity9), target2,
+2026-12-19. Details are in README.md section 5, logs/07-19 and the fix/ scripts.
+
+**Target.**
+- target-desktop-2 from Clean-2 (logs/01), with the live archive stack and the Russian-install keyboard state
+  (`fix/ru-install.sh`, logs/02): us,ru with grp:alt_shift_toggle, and the session sources us+ru.
+- The build-unity9 deb was installed as an upgrade from +unity8 with dpkg -i (logs/07): dpkg -V clean,
+  unity-session-lock-fallback.service still enabled and active. The deb's sha256 is listed at the end of this record.
+- Reboot, or a lightdm restart, before each measurement. Keys were real scancodes through VirtualBox. xkb state was
+  read with setxkbmap -query and XkbGetState (`fix/gq.sh`, `fix/xkbgroup.py`).
+
+**Results.**
+- **Russian state:**
+  - the unlock greeter (light-locker), the boot greeter and the greeter after logout have
+    grp:win_space_toggle,grp:alt_shift_toggle;
+  - Super+Space switches group 0→1→0 and types nothing; Super+Space and then the password unlocks or logs in;
+  - Alt+Shift still works (logs/08-10).
+- **Single layout us:** the greeter option is grp:win_space_toggle. Super+Space types nothing (the field stays empty),
+  and login and unlock succeed (logs/12, 18).
+- **The session's xkb options after a greeter login:** none in every state, an ibus input source included. There is
+  no leak (logs/09, 10, 12, 17). Autologin does not run the hook (logs/08).
+- **unity-greeter** (test-only greeter-session): the hook runs, the option survives the user selection, and login
+  works (logs/15).
+- **Robustness** (test-only copies through an /etc override): a failing setxkbmap gives exit 0 in 0.21 s; a hanging
+  one gives exit 0 after 10.1 s; the greeter appears each time and nothing is left (logs/13-14). Normal hook time:
+  0.21-0.31 s. 10 lock/unlock cycles succeed (logs/16).
+
+**Not counted, kept:** logs/16-cycles-INVALID-no-session, logs/17-ibus-leak-INVALID-relogin-on-lock-greeter (README
+section 5).
+
+**After the tests:** target2 restored to Clean-2 and confirmed in the guest (logs/19).
+
+unity-session_49.4+unity9_all.deb 8c048b130a33561adca9349d15acb1093171c7699c7026bc2c5249d24b12d3df
