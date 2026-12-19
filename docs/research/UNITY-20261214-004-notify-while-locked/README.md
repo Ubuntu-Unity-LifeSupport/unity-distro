@@ -138,6 +138,12 @@ bubble (shots/52/vol-unlocked.png). The locked press is not held: nothing appear
 Brightness keys take the same synchronous path in notify-osd (hint "brightness"). The VM has no backlight, so there is
 no separate brightness run.
 
+**After the first Verifier pass** (verifier.md; `fix/nt2.sh`, logs/54–61, shots/54–61), these were added on both lockers:
+- fullscreen active at unlock: every held id gets reason 1 and no summary is shown;
+- an ActiveChanged(false) from a connection that does not own org.gnome.ScreenSaver releases nothing;
+- the re-lock summary is caught on screen under Unity's lock;
+- bubbles queued behind a visible one at lock are held, and the visible one is not.
+
 **Summary text, on screen:**
 - ru (session locale ru_UA.UTF-8): «3 уведомления, пока экран был заблокирован», «Chat (2), Mail» (shots/50/ll-summary.png);
 - en (notify-osd restarted with LANG=C.UTF-8, logs/52): "3 notifications while the screen was locked", "Chat (2), Mail"
