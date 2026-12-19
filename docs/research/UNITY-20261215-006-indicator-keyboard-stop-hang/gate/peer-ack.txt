@@ -1,0 +1,12 @@
+UNITY-20261215-006: peer notice for indicator-keyboard 0.0.0+19.10.20240924-0ubuntu1+unity5, 2026-12-19.
+
+Notice (A to B): lib/main.vala only (the plain SIGTERM handler removed, 308699d on the published +unity4
+5d6a8c5) and the changelog; binaries indicator-keyboard and -dbgsym with unchanged relations, file list and
+unit; unity-settings-daemon, ibus, the unity-session drop-ins and the synchronous proxy calls
+(UNITY-20261219-002) not touched.
+
+ACK (B): no conflict. B has no open work on indicator-keyboard; B's UNITY-20261214-002 changes
+(unity-settings-daemon +unity19, ibus start) are published and untouched; B's open UNITY-20261218-002 does not
+touch indicator-keyboard, ibus or the session units. B asked that nothing after the loop did cleanup; the card
+records that down() only quit the loop and main() returned (no saved state, no input source restored, no ibus
+or D-Bus name released by hand).

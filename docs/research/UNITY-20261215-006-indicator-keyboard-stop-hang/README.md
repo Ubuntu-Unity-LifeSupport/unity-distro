@@ -231,4 +231,6 @@ build-gate/ (the package's test passed).
 
 gate/target-test.txt: a (no signal import, SIGTERM not caught), c (stops 6-26 ms idle, under switching and
 under the flood), d (3 logouts, 3 poweroffs, no delay), e (indicator, layout switching by menu action and
-shortcut, per-window sources, kill -TERM / -SEGV): PASS. Test b is the mechanism reproduction above.
+shortcut, per-window sources, kill -TERM / -SEGV), f (Unity's lock screen and light-locker with us and ru):
+PASS (evidence/u5-tests.txt, u5-tests-addendum.txt, lock-tests.txt). Test b is the mechanism reproduction
+above. Verifier: PASS (REVIEWED) in round 2 (verifier.md).

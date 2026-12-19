@@ -8,7 +8,7 @@ LockedHint=yes
 c1  109 lightdm seat0 5182 greeter       - no -
 tty8
 L1 light-locker: LockedHint yes active c1 VT tty8; current uint32 0, xkb layout: us; indicator-keyboard pid 4671 running
-L1 retry: LockedHint no active 4 VT tty7; current uint32 0, xkb layout: us
+L1 retry (the first attempt was rejected: Super+Space had typed a space into lightdm-gtk-greeter's password field): LockedHint no active 4 VT tty7; current uint32 0, xkb layout: us
 L2 before lock: current uint32 1, xkb layout: ru,us
    locked: yes, VT tty8
    L2 after unlock: LockedHint yes VT tty8; current uint32 1, xkb layout: ru,us
@@ -20,3 +20,4 @@ U1 before lock: current uint32 0, xkb layout: us
    U1 on lock screen after the indicator action current=0: current uint32 0, xkb layout: us
    U1 before password: current uint32 1, xkb layout: ru,us
    U1 after password with ru active: LockedHint no, current uint32 1, xkb layout: ru,us
+restored: [('xkb', 'gb'), ('xkb', 'us')] current uint32 0 (original: sources [('xkb', 'gb'), ('xkb', 'us')] current uint32 0)
