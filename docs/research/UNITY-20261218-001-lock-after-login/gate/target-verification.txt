@@ -1,0 +1,19 @@
+UNITY-20261218-001: live check of the published unity-session 49.4+unity8, target, 2026-12-19 15:29-15:34Z.
+
+Publication:
+- published 2026-12-19T15:28:38Z, snapshot unity-resolute-20261218-001, made on unity-resolute-20261215-004;
+- record /home/claude/coordinator/publish-records/UNITY-20261218-001.json.
+
+Install:
+- target-desktop with the published stack (unity +unity22, light-locker +unity6), NTP synchronized;
+- apt's candidate for unity-session is 49.4+unity8 from the live archive; it was reinstalled from it, and the
+  downloaded deb has the sha256 of the gate deb (bd057b2e66deafb2285c34c72685a3673ab9a8ea5cc2a2ede1a2cbf19523e48d);
+  dpkg -V is clean; the service is enabled and running.
+
+After a cold boot:
+- the installed helper, sleep hook and service have the md5 sums recorded in the package;
+- a suspend requested right after login: the session was locked through LightDM before the sleep and showed the
+  greeter after resume; the password unlocked it;
+- a suspend in a running session: the screen locker locked the session itself and the service did nothing.
+
+Result: PASS.
