@@ -5,7 +5,7 @@ task_id: UNITY-20261215-006
 package: indicator-keyboard
 target_series: resolute
 issue: local; indicator-keyboard.service sat in stop-sigterm for 90 s and was killed, so a logout took 90 s (once, UNITY-20261214-002 logs/16)
-status: NOT_REPRODUCED
+status: REPRODUCED (mechanism, on a test program)
 issue_search_result: NOT_FOUND
 source_version: 0.0.0+19.10.20240924-0ubuntu1+unity4
 binary_version: 0.0.0+19.10.20240924-0ubuntu1+unity4
@@ -15,7 +15,7 @@ observed: >
   had replaced the session's daemon), indicator-keyboard.service stayed in stop-sigterm until systemd killed
   it at 90 s. During the wait the main thread was in futex_do_wait with SIGTERM blocked in its signal mask.
 expected: the service exits within a fraction of a second of SIGTERM, as in every other stop measured.
-reproduction: not reproduced; 0 of 9 rounds of the logs/16 sequence and 0 of 16 timed SIGTERMs (input-source switching running) on target
+reproduction: the service hang itself was not reproduced on demand (0 of 9 logs/16 rounds, 0 of 16 timed SIGTERMs); the mechanism was reproduced on a test program 3 of 3 (evidence/mechanism/), and B's SigBlk observation ties it to the service
 evidence: evidence/ (b-hang-observation.txt, sigstate.txt, loop1.log, round-R1.txt, stress-S1-S2/, S3-stats.txt, existing-fix-discovery.txt)
 root_cause: see "Root cause" (supported by the one observation and the source; no stack)
 invariant: a SIGTERM ends indicator-keyboard-service promptly whatever the main thread is doing
@@ -84,6 +84,29 @@ wchan and kernel stacks, a core (gcore) and a backtrace.
 - R1 and loop1 (evidence/ikloop.sh): 9 rounds, the even ones after the hangseq preamble of
   UNITY-20261214-002 (kill ibus-daemon, `ibus-daemon -drx` from ssh, kill it, restart lightdm).
 - Result: 0 of 9. indicator-keyboard stopped in 0.2-0.3 s every time; nothing was captured.
+
+## Mechanism reproduction (test b, test program only)
+
+**The service hang itself was not reproduced on demand; the mechanism was reproduced on a test program,
+and B's SigBlk observation ties it to the service.**
+
+evidence/mechanism/: `sigtoy.c` is a standalone GLib program (never the service) whose loop iterates
+every 1 ms; mode `signal` installs indicator-keyboard's pattern (`signal (SIGTERM, ...)` calling
+`g_main_loop_quit`), mode `unix` uses `g_unix_signal_add`, mode `default` installs nothing.
+`term-in-check.bt` (bpftrace `--unsafe -B line`, no `-p`, filtered on the program's name) sends one SIGTERM at
+the entry of the static `g_main_context_check_unlocked`, which `g_main_context_iterate_unlocked` calls with
+the context lock held (gmain.c; the poll relocks before it). The symbol came from the libglib debug file of
+build-id c26be71d, placed on target for the test and removed afterwards; `count.bt` checked the probe first
+(841 hits in 2 s). `mechanism.sh` looks at the program 5 s later.
+
+| mode | runs | result |
+|---|---|---|
+| `signal` (the service's pattern) | 3 | 3 of 3 still running 5 s later: main thread in `futex_do_wait`, kernel stack in `futex_wait`, SigBlk `0000000000004000`, no signal pending; ended with SIGKILL |
+| `unix` (`g_unix_signal_add`) | 3 | 3 of 3 "loop ended", exit status 0 |
+| `default` (no handler) | 3 | 3 of 3 ended by SIGTERM at once, status 143 |
+
+The `signal` result is the signature B read from the hung service (main thread in futex_do_wait, SigBlk
+0x4000), produced deterministically by a SIGTERM that lands while the main thread holds the context lock.
 
 ## Stress runs on the stock build (+unity4)
 
