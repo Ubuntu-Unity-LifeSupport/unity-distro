@@ -1,0 +1,48 @@
+pid 2544 version 0.0.0+19.10.20240924-0ubuntu1+unity5
+SigBlk:	0000000000000000
+SigIgn:	0000000000001000
+SigCgt:	0000000100000000
+SIGTERM caught: False  SIGINT caught: False
+signalfd descriptors: 0
+threads: 6: indicator-keybo [pango] fontcon pool-spawner gmain gdbus dconf worker 
+deleted maps: 0
+== C1 load none, 20 restarts since 2026-12-19 21:47:25; indicator-keyboard 0.0.0+19.10.20240924-0ubuntu1+unity5; now pid 5585 SigCgt 0000000100000000
+   stops 20, mean 0.006 s, max 0.013 s, >1 s 0, timeouts 0
+== C2 load switch, 20 restarts since 2026-12-19 21:48:28; indicator-keyboard 0.0.0+19.10.20240924-0ubuntu1+unity5; now pid 11037 SigCgt 0000000100000000
+   stops 21, mean 0.010 s, max 0.019 s, >1 s 0, timeouts 0
+== C3 load flood, 10 restarts since 2026-12-19 21:49:30; indicator-keyboard 0.0.0+19.10.20240924-0ubuntu1+unity5; now pid 16247 SigCgt 0000000100000000
+   stops 11, mean 0.014 s, max 0.026 s, >1 s 0, timeouts 0
+== D-L1 boot 0 indicator-keyboard 0.0.0+19.10.20240924-0ubuntu1+unity5
+   indicator-keyboard stops 1, max 0.268 s, timeouts 0
+logout requested
+== D-L2 boot 0 indicator-keyboard 0.0.0+19.10.20240924-0ubuntu1+unity5
+   indicator-keyboard stops 1, max 0.277 s, timeouts 0
+logout requested
+== D-L3 boot 0 indicator-keyboard 0.0.0+19.10.20240924-0ubuntu1+unity5
+   indicator-keyboard stops 1, max 0.158 s, timeouts 0
+== D-P1 previous boot, indicator-keyboard 0.0.0+19.10.20240924-0ubuntu1+unity5
+   last stop 0.201 s, timeouts 0
+== D-P2 previous boot, indicator-keyboard 0.0.0+19.10.20240924-0ubuntu1+unity5
+   last stop 0.000 s, timeouts 0
+== D-P3 previous boot, indicator-keyboard 0.0.0+19.10.20240924-0ubuntu1+unity5
+   last stop 0.000 s, timeouts 0
+-- boot -1 raw:
+Dec 19 21:59:43.038083 mike-virtualbox systemd[1285]: Started indicator-keyboard.service - Indicator Keyboard Backend.
+Dec 19 22:00:47.291101 mike-virtualbox systemd[1285]: indicator-keyboard.service: Main process exited, code=exited, status=1/FAILURE
+Dec 19 22:00:47.291178 mike-virtualbox systemd[1285]: indicator-keyboard.service: Failed with result 'exit-code'.
+-- boot -2 raw:
+Dec 19 21:56:27.557562 mike-virtualbox systemd[1275]: Started indicator-keyboard.service - Indicator Keyboard Backend.
+Dec 19 21:57:33.937593 mike-virtualbox systemd[1275]: indicator-keyboard.service: Main process exited, code=exited, status=1/FAILURE
+Dec 19 21:57:33.938072 mike-virtualbox systemd[1275]: indicator-keyboard.service: Failed with result 'exit-code'.
+before: current uint32 0, xkb layout:     gb,us
+()
+after menu action: current uint32 1, xkb layout:     us, indicator icon indicator-keyboard-En-2
+after kill -TERM 2436: inactive dead success 
+started pid 4582
+after kill -SEGV 4582: active running  new pid 4582 NRestarts 0
+['<Super>space', 'XF86Keyboard']
+current before shortcut: uint32 1
+after Super+Space: current uint32 0, xkb layout: gb,us
+per-window true: switch via action -> current uint32 1, xkb layout: us
+restored per-window false, current uint32 0; service running, warnings since 22:05:30: 0
+0

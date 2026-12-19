@@ -105,6 +105,10 @@ build-id c26be71d, placed on target for the test and removed afterwards; `count.
 | `unix` (`g_unix_signal_add`) | 3 | 3 of 3 "loop ended", exit status 0 |
 | `default` (no handler) | 3 | 3 of 3 ended by SIGTERM at once, status 143 |
 
+READY_FOR_FIX was authorized on this evidence by C (2026-12-19): the service hang itself was not
+reproduced on demand; the mechanism was reproduced on a test program, and B's SigBlk observation ties it to
+the service.
+
 The `signal` result is the signature B read from the hung service (main thread in futex_do_wait, SigBlk
 0x4000), produced deterministically by a SIGTERM that lands while the main thread holds the context lock.
 
@@ -215,3 +219,16 @@ not a first publication.
 Test plan to be settled with the DC: a deterministic check that SIGTERM ends the service while its main
 loop is busy (repeated SIGTERM during a high event rate, passive measurement only), the logs/16 sequence,
 logout and poweroff, the input-source switching that indicator-keyboard serves.
+
+## Implementation
+
+indicator-keyboard 0.0.0+19.10.20240924-0ubuntu1+unity5: commit `308699d` on
+Ubuntu-Unity-LifeSupport/indicator-keyboard `a/UNITY-20261215-006`, on `5d6a8c5`: `lib/main.vala`
+-4 lines (the handler) and the changelog. Build: sbuild on chroot resolute-amd64-20261218T000000Z,
+build-gate/ (the package's test passed).
+
+## Tests
+
+gate/target-test.txt: a (no signal import, SIGTERM not caught), c (stops 6-26 ms idle, under switching and
+under the flood), d (3 logouts, 3 poweroffs, no delay), e (indicator, layout switching by menu action and
+shortcut, per-window sources, kill -TERM / -SEGV): PASS. Test b is the mechanism reproduction above.
