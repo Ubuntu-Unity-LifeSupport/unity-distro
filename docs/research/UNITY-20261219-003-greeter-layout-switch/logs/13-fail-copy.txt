@@ -1,0 +1,22 @@
+== failhang fail 2026-12-19T20:49:39Z
+  [Seat:*]
+  greeter-setup-script=/usr/local/libexec/t1219/greeter-keyboard
+  | #!/bin/sh
+  | # LightDM greeter-setup-script: make Super+Space, the session's default
+  | # layout-switch key, switch keyboard layouts at the greeter as well, instead of
+  | # typing a space into the password field. LightDM runs this as root before
+  | # each greeter, with DISPLAY and XAUTHORITY set, and waits for it, so it must
+  | # never block and must always succeed.
+  | PATH=/usr/local/libexec/t1219:$PATH
+  | command -v setxkbmap >/dev/null 2>&1 || exit 0
+  | case "$(timeout 5 setxkbmap -query 2>/dev/null)" in
+  |   *grp:win_space_toggle*) exit 0 ;;
+  | esac
+  | timeout 5 setxkbmap -option grp:win_space_toggle >/dev/null 2>&1
+  | exit 0
+  greeter up after 2.475 s: pid 5180
+1180:[+0.62s] DEBUG: Launching process 5134: /usr/local/libexec/t1219/greeter-keyboard
+1182:[+0.83s] DEBUG: Seat seat0: Exit status of /usr/local/libexec/t1219/greeter-keyboard: 0
+== gq FAIL-copy 2026-12-19T20:49:45Z boot 2026-12-19 22:47:00; unity-session 49.4+unity9
+  X :0 vt7 greeter=lightdm-gtk-gre: layout: us;  xkb group 0 (locked 0), rc 0
+  mike session none: LockedHint , active VT tty7

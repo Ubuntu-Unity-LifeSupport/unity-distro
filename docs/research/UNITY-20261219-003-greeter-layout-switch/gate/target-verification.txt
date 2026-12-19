@@ -1,0 +1,28 @@
+UNITY-20261219-003: target verification of the published unity-session 49.4+unity9 (snapshot
+unity-resolute-20261219-003, published 2026-12-19T22:24:40Z) on target-desktop-2 (target2).
+
+**Machine.** Restored to Clean-2 and confirmed in the guest (gate/live-01-install.txt: no ~/.dirty, stock unity-session
+49.4, NTP synchronized).
+
+**Install** (live-01).
+- setup.sh from the live archive; update, install and ibus upgrade all returned rc=0.
+- unity-session: the apt candidate and the installed version are both +unity9. dpkg -V is clean, and the downloaded
+  deb's sha256 8c048b13... equals the gated build.
+- unity-session-lock-fallback.service is enabled.
+- The apt-daily timers were disabled for the test boot.
+- The Russian-install keyboard state (ru-install.sh: us,ru + grp:alt_shift_toggle, session sources us+ru) was applied,
+  then a cold boot.
+
+**Check** (live-02):
+- **Lock-fallback smoke:** unity-session-lock-fallback.service is enabled and active.
+- **Unlock greeter** (light-locker, Xorg :1 vt8):
+  - options `grp:win_space_toggle,grp:alt_shift_toggle`;
+  - the hook ran in 0.24 s with exit status 0;
+  - Super+Space switched the xkb group 0→1, and a second press switched it back;
+  - Super+Space and then the password showed 4 dots for the 4-character password (live-shots/g1-4-dots.png) and
+    unlocked (LockedHint no, VT 7).
+- **The session's X :0 after the unlock:** layout us, no options.
+
+**After the check:** target2 restored to Clean-2 and confirmed in the guest (gate/live-03-clean2.txt).
+
+**Result: PASS** for the published package.

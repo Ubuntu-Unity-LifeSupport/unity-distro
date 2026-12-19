@@ -1,0 +1,25 @@
+== ibus sources check 2026-12-19T20:56:58Z
+  xkb:ru:srp:srp - Serbian (Russia)
+  xkb:us::eng - English (US)
+  xkb:ru:udm:udm - Udmurt
+  sources: [('xkb', 'us'), ('ibus', 'xkb:ru::rus')]
+  terminated 67
+== gq ibus-greeter-after-logout 2026-12-19T20:57:04Z boot 2026-12-19 22:47:00; unity-session 49.4+unity9
+  X :1 vt8 greeter=lightdm-gtk-gre: layout: us; options: grp:win_space_toggle;  xkb group 0 (locked 0), rc 0
+  mike session none: LockedHint , active VT tty8
+bash: строка 1: /proc//environ: Нет такого файла или каталога
+login with ibus source: compiz  on 
+== gq ibus-session-after-login 2026-12-19T20:59:51Z boot 2026-12-19 22:47:00; unity-session 49.4+unity9
+  X :1 vt8 greeter=none: layout: gb; options: grp:win_space_toggle;  xkb group 0 (locked 0), rc 0
+  mike session 78: LockedHint no, active VT tty8
+Cannot open display ""
+  session  setxkbmap: 
+15291 /usr/bin/ibus-daemon --daemonize --xim
+гру 19 22:57:35 target2 at-spi-bus-launcher[15396]: dbus-daemon[15396]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=1000 pid=15303 comm="/usr/libexec/ibus-ui-gtk3" label="unconfined")
+гру 19 22:57:35 target2 at-spi-bus-launcher[15396]: dbus-daemon[15396]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=1000 pid=15303 comm="/usr/libexec/ibus-ui-gtk3" label="unconfined")
+гру 19 22:57:39 target2 at-spi-bus-launcher[15396]: dbus-daemon[15396]: Activating service name='org.a11y.atspi.Registry' requested by ':1.1' (uid=1000 pid=15333 comm="/usr/libexec/ibus-extension-gtk3" label="unconfined")
+гру 19 22:57:39 target2 at-spi-bus-launcher[15396]: dbus-daemon[15396]: Activating service name='org.a11y.atspi.Registry' requested by ':1.1' (uid=1000 pid=15333 comm="/usr/libexec/ibus-extension-gtk3" label="unconfined")
+гру 19 22:57:39 target2 at-spi-bus-launcher[15396]: dbus-daemon[15396]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=1000 pid=15303 comm="/usr/libexec/ibus-ui-gtk3" label="unconfined")
+гру 19 22:57:39 target2 at-spi-bus-launcher[15396]: dbus-daemon[15396]: Activating service name='org.a11y.atspi.Registry' requested by ':1.1' (uid=1000 pid=15333 comm="/usr/libexec/ibus-extension-gtk3" label="unconfined")
+гру 19 22:59:51 target2 sudo[18627]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/env DISPLAY=:1 XAUTHORITY=/var/run/lightdm/root/:1 setxkbmap -query
+гру 19 22:59:51 target2 sudo[18632]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/env DISPLAY=:1 XAUTHORITY=/var/run/lightdm/root/:1 python3 /home/mike/p1/xkbgroup.py
