@@ -5,7 +5,7 @@ task_id: UNITY-20261214-010
 package: bamf
 target_series: resolute
 issue: local; after LibreOffice was ended with SIGTERM, the document-recovery dialog of the next start appears in the launcher as an unknown "?" icon instead of under LibreOffice Writer
-status: REPRODUCED
+status: REPRODUCED (task DEFERRED)
 issue_search_result: NOT_FOUND
 source_version: 0.5.6+22.04.20220217-0ubuntu6
 binary_version: 0.5.6+22.04.20220217-0ubuntu6
@@ -82,7 +82,10 @@ two later series, upstream master unchanged in this code; no Ayatana fork; no La
 `StartupWMClass=libreoffice-*` since 2013 and never "soffice"; LibreOffice's generic "soffice" class is a
 known open upstream issue in another form (tdf#170674).
 
-## Outcome: DEFERRED (Design Challenger round 1, dc-round1.md)
+## Outcome: DEFERRED (Design Challenger round 1, dc-round1.md; C, 2026-12-19)
+
+C's reason: fix needs a bamf fork, first publication and a StartupWMClass-filter bypass; cosmetic "?" while
+the recovery dialog is open; corrected design kept in the card for when bamf is forked for another reason.
 
 The Design Challenger found the first design wrong and recommended deferring:
 - The proposed exec-trimming change alone would not fix the dialog. For class "Soffice" the class filter
