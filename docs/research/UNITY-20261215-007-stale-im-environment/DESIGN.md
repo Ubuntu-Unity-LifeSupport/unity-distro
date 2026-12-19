@@ -131,6 +131,10 @@ if [ -n "$im_unset" ]; then
 fi
 ```
 
+*Superseded in the implementation (1129d59, README §5).* An empty value sent to dbus-daemon is forwarded to the manager,
+so the order is: empty in dbus-daemon first, then unset in the manager. A variable that the user's environment.d sets
+takes that value (read from the environment.d generator's output) instead of being emptied.
+
 - It re-runs the Xsession's own import (DC 2). This restores DISPLAY, XAUTHORITY and every value the session has; it
   changes nothing when nothing is stale.
 - It makes one unset-environment call and one dbus call for the missing variables (DC 8).

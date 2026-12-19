@@ -100,3 +100,60 @@ nothing unsets.
 - the dbus forwarding was read on master, not the resolute 1.16.2 source (the code is long-standing);
 - the Launchpad search was not exhaustive;
 - GitHub issues of linuxmint/cinnamon-session and mintlocale were not read.
+
+## 5. Implementation and pre-build matrix (2026-12-19)
+
+DESIGN.md revision 2, after dc-round1.md (APPROVE with conditions).
+
+**Code.** unity-session b/UNITY-20261215-007 is b0f9628 + 1129d59, on +unity8 0df1b02. The version is left open (C):
+no changelog entry yet. In run-systemd-session, after the daemon-reload and before the target start:
+- re-import the Xsession environment (`dbus-update-activation-environment --systemd --all`);
+- for each IM variable the session lacks:
+  - if the user's environment.d sets it, set that value;
+  - otherwise, empty it in dbus-daemon, then `systemctl --user unset-environment` it.
+
+The order matters. In the first version (b0f9628) the unset came before the empty value, and dbus-daemon forwards its
+activation-environment updates to the manager, so the manager ended with empty values. That would have hidden an
+environment.d value; see logs/20, the P1 row below. 1129d59 fixes the order.
+
+**Unit harness** (`fix/harness.sh`, logs/16, logs/16-harness-r2):
+- cases: none, ibus, fcitx5, a value with spaces, a set-but-empty value (it counts as unset), and failing block calls;
+- every case returns rc 0, so the session still starts.
+- The existing first `dbus-update-activation-environment` line of the script has no `|| true` under set -e. This is
+  pre-existing and left as it is.
+
+**Target, pre-build.** The changed run-systemd-session was placed test-only at /usr/libexec/run-systemd-session:
+- P = b0f9628 (sha256 17e2c791…), placed at 21:51:35Z (logs/18);
+- P2 = 1129d59 (c0bd8002…), placed at 21:54:06Z (logs/21);
+- the packaged file (d975263f…) was restored at 22:08:46Z, and dpkg -V is clean again (logs/29).
+
+**Test-only additions:** fcitx5 (from the archive), featherpad (Qt 6; purged afterwards, its Qt 6 libraries were left
+in place, not autoremoved), screensaver idle-delay 0.
+
+| run | file | path | expected | result |
+|---|---|---|---|---|
+| P-Q1 (logs/20) | P | quick relogin ibus-stale → none, no other session | none | manager and compiz have the IM variables **empty**, not unset (the ordering defect, fixed in P2) |
+| P2-Q1 (logs/21) | P2 | the same | none | manager and compiz: none; a D-Bus-activated gnome-screenshot: all empty |
+| P2-envd (logs/22) | P2 | `~/.config/environment.d` with GTK_IM_MODULE=xim, mode none | xim kept | manager, compiz and gnome-screenshot: GTK_IM_MODULE=xim, the others empty or absent |
+| P2-E4 ×5 (logs/23) | P2 | `loginctl terminate-session`, alternating fcitx5 ↔ ibus | each new mode exactly | 5 of 5: the manager, compiz and gnome-screenshot have exactly the new mode's values 30 s after login; stale SDL removed in the ibus runs; DISPLAY :0 = the session's |
+| P2-R2 (logs/25) | P2 | menu logout fcitx5 → none | none | manager and compiz: none; gnome-screenshot: empty |
+| P2-ibus (logs/26) | P2 | menu logout none → ibus | ibus | ibus values everywhere; ibus-daemon --daemonize --xim runs |
+| P2-autologin (logs/27) | P2 | cold boot with autologin, mode ibus | ibus | ibus values; a new manager |
+
+**Typing** (`fix/emptyim.sh`, `fix/qtim.sh`: pluma, xterm and featherpad; the text is read back from saved files):
+- with the IM variables empty, absent, and the session's own values: 3 of 3 in each of modes none (logs/17, 19),
+  fcitx5 (logs/24) and ibus (logs/26);
+- Qt 6 with QT_IM_MODULE empty and absent, in modes none and ibus as C asked, and in fcitx5 as well.
+
+**Time:** the block's commands take 33-37 ms per session start (logs/28).
+
+**Not changed, recorded:**
+- unity-settings-daemon's own process keeps QT_IM_MODULE=ibus and XMODIFIERS=@im=ibus from `set_legacy_ibus_env_vars`
+  (README §3.4) in every mode. It is process-local and did not reach the manager in any run.
+- The forward of the empty values from dbus-daemon to the manager is a no-reply message. If it arrives after the
+  unset, the manager holds empty values instead of none. This is functionally the same: GTK, Qt and XIM type normally
+  with empty values. It was not seen in the P2 runs.
+
+**Still to do with the real build:** a short repeat with the package installed (Q1, envd, E4 once, autologin), then
+the Verifier.
+
