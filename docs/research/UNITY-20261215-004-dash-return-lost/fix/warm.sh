@@ -24,6 +24,7 @@ R() { RT=$(date +%s.%N | cut -c1-14); xdotool key Return; }  # Return, with its 
 closedash() { [ "$(dashv)" = open ] && { xdotool key Escape; sleep 0.5; [ "$(dashv)" = open ] && xdotool key Escape; sleep 1; }; true; }
 run() {  # run NAME PENDING(yes|no) WAIT ACTIONS... ; ACTIONS are shell snippets run after typing
   local name=$1 pend=$2 wait=$3; shift 3
+  [[ "$name" =~ ${CASES:-.} ]] || return 0  # CASES=regex runs only matching cases
   closedash; [ "$pend" = yes ] && stopscope
   local before=$(xterms) t0=$(date +%s.%N | cut -c1-14)
   dbus-monitor --session --monitor "interface='com.canonical.Unity.Scope'" "type='method_return'" > /home/mike/p1/W-$name-dbus.txt 2>&1 &
@@ -57,7 +58,7 @@ run W6-pending-ctrl-tab        yes 8 "$S" "$T" "R" "sleep 0.3" "xdotool key ctrl
 run W7-pending-super-a         yes 8 "$S" "$T" "R" "sleep 0.3" "xdotool key super+a"
 run W8-pending-shift           yes 8 "$S" "$T" "R" "sleep 0.3" "xdotool key Shift_L"
 run W9-pending-close-reopen    yes 8 "$S" "$T" "R" "sleep 0.3" "xdotool key super" "sleep 1" "xdotool key super"
-run W10-pending-click          yes 8 "$S" "$T" "R" "sleep 0.3" "xdotool mousemove 400 103 click 1"
+run W10-pending-click          yes 8 "$S" "$T" "R" "sleep 0.3" "xdotool mousemove 250 103 click 1"
 run W11-pending-wheel          yes 8 "$S" "$T" "R" "sleep 0.3" "xdotool mousemove 640 500 click 5"
 run W20-results-return-again          no  4 "$S" "$T" "sleep 2" "R"
 echo "  W19-super-tap: closed->$(xdotool key super; sleep 1.5; dashv) ->$(xdotool key super; sleep 1.5; dashv)"

@@ -6,7 +6,7 @@ set -u
 N=${1:?N}; TAG=${2:?tag}; Q=${3:?Q}
 C=$(cd "$(dirname "$0")/.." && pwd); L=$C/logs
 for i in $(seq 1 60); do ssh -o ConnectTimeout=5 -o BatchMode=yes target2 true 2>/dev/null && break; sleep 3; done
-ssh target2 "READY=1 bash ~/p1/dashtest.sh $TAG 20 $Q" > $L/$N-$TAG.txt 2>&1
+ssh target2 "READY=1 MON=${MON:-0} bash ~/p1/dashtest.sh $TAG 20 $Q" > $L/$N-$TAG.txt 2>&1
 scp -q target2:p1/$TAG-dbus.txt $L/$N-$TAG-dbus.txt
 R=$(grep -o 'Return [0-9.]*' $L/$N-$TAG.txt | cut -d' ' -f2)
 python3 $C/fix/dbustimeline.py $L/$N-$TAG-dbus.txt $R > $L/$N-$TAG-timeline.txt

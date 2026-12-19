@@ -32,6 +32,8 @@ gnome-screenshot -f /var/tmp/.t1215s/$TAG-pre.png 2>/dev/null &
 d1=$(dashv); tr=$(now); xdotool key Return; sleep 10
 d2=$(dashv); tc=$(now); gnome-screenshot -f /var/tmp/.t1215s/$TAG-post.png 2>/dev/null
 new=$(comm -13 <(echo "$before" | tr ' ' '\n' | sort) <(pgrep -u mike -x xterm | sort) | head -1)
+# MON=N keeps the D-Bus capture N s longer (the deadline run, C6), then counts xterms again.
+[ "${MON:-0}" -gt 0 ] && { sleep $MON; gnome-screenshot -f /var/tmp/.t1215s/$TAG-late.png 2>/dev/null; echo "  late screenshot $(date +%s.%N | cut -c1-14)"; echo "  after $MON s more: new xterm $(comm -13 <(echo \"$before\" | tr ' ' '\n' | sort) <(pgrep -u mike -x xterm | sort) | grep -c .)"; }
 kill $M 2>/dev/null
 echo "  Super $ts, typing $tt-$te, Return $tr, check $tc (epoch s)"
 echo "  dash before Return $d1, after $d2; active '$(xdotool getactivewindow getwindowname 2>/dev/null)'; result: $([ -n "$new" ] && echo "launched xterm $new at $(ps -o lstart= -p $new)" || echo 'NO PROCESS')"

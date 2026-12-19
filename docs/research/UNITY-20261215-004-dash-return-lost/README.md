@@ -183,3 +183,55 @@ the VM.* Runs 57 (+unity23) and 62 (+unity22, control), same order:
 - *Lock from outside Unity.* When light-locker owns the lock (or legacy mode), a lock that Unity does not handle
   does not hide the dash: lid close, `loginctl lock-session`, light-locker's own lock. A pending Return can then
   launch behind the lock within the deadline. It does not get past the lock (dc-round4.md, C-b).
+
+## 6. Final test build and target series (2026-12-19, after the resume)
+
+**Source.** unity `a5c6572d`:
+- revision 4: 10 s deadline, a pending Return dropped on resume;
+- the changelog with a new UTC date.
+
+**Unit tests:** 19/19. Mutation m6 (no cancel on resume) fails exactly `PendingReturnDroppedOnResume`
+(ut/results/10-12).
+
+**Test build** (build-unity23-b):
+- sbuild run 3, PID 729679, sbuild-unshare-Im1324 (removed by sbuild), Status successful;
+- the same tarball 20261218T000000Z, nux +unity3 as extra packages;
+- unity deb sha256 f518a2a460beab79…
+
+**Target**, target2 from Clean-2, the live stack plus the five debs (logs/70-72; dpkg -V clean). Cold boots, `READY=1`,
+Return 0.2 s after typing unless noted:
+
+| run | condition | Unity's Search("xterm"): sent / reply, relative to Return | result |
+|---|---|---|---|
+| d1 (logs/80) | natural | -0.288 / +3.770 | launched, Activate +3.776 |
+| d2 (logs/83) | natural | -0.289 / +6.261 | **launched, Activate +6.267**: 5-10 s, the k1 case (C-c) |
+| d3 (logs/85) | Return 6 s after typing | -5.059 / +2.124 (the search took 7.18 s) | launched, Activate +2.149 |
+| d4 (logs/87) | Applications start +7 s (test-only service file) | -0.313 / +10.531 | nothing: reply after the 10 s deadline |
+| d8 (logs/95) | Applications start +13 s | -0.286 / **+12.538**, with results (shots/95-d8-late.png: XTerm, UXTerm, spinner stopped) | **nothing**, 0 Activate calls, 0 xterm 35 s after Return (C6). The override was in effect: activation took 14.5 s (logs/96) |
+
+**Warm session on this build:**
+- logs/81, W1-W9: all as expected.
+  - Pending W2 (finish) and W8 (Shift) launched.
+  - W3 Escape, W4 Down, W5 Tab, W6 Ctrl+Tab, W7 Super+A and W9 close/reopen cancelled.
+  - Ordinary W1, W12-W18 the same as on +unity22.
+- logs/84: W10 (a click in the search entry) and W11 (a wheel) cancelled. The W1 and W20 sanity cases launched.
+  - The first W10 at (400,103) hit the "Filter results" expander. Its run is marked INVALID from W10 on.
+
+**Lock smoke** (logs/82):
+- light-locker lock: tty7 at 6 s, tty8 at 21 s;
+- Unity's lock with unity-lock-guard active;
+- lock-panel session menu: 1 popup;
+- unlock works.
+
+**INCOMPLETE runs, kept:**
+- d5 (logs/89): the capture was too short to show the reply;
+- d6 (logs/91): no proof that the reply carried results, and an apport dialog was on screen;
+- d7 (logs/93): the reply came after the capture.
+
+**Observations outside this task** (reported to C; no work on them here):
+- indicator-session-service (published +unity2) aborted once, at the poweroff after d5:
+  `users.c:583 my_get_user: assertion failed: (uid == accounts_user_get_uid (au))`. It happened during session
+  teardown, after "X11 I/O error". The assertion is stock code; -003 did not touch it. It was seen 1 time in 3
+  observed poweroffs. Crash file kept in /home/claude/work/b/B-1215-004-crash.
+- Stock light-locker 1.8.0-3ubuntu4 SIGABRT on Clean-2 at login, before our packages were installed. This is the
+  abort our light-locker +unity2 fixes.
