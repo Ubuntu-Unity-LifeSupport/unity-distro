@@ -1,0 +1,282 @@
+series order: per version a block of 12 events alternating P,L,P,L,... (P = sudo systemctl poweroff over ssh, then start_vm and autologin; L = SessionManager.Logout(1), then password login at the greeter). (a) +unity2 first, then (b) +unity1, then +unity2 restored.
+2026-12-19T15:48:40Z U2-P1 poweroff
+== U2-P1 boot 54d0b01b prev 90bc62d7 indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+assert/abort lines: 0
+гру 19 17:33:25.510407 mike-virtualbox systemd[2103]: Reached target shutdown.target - Shutdown.
+гру 19 17:48:41.657632 mike-virtualbox systemd[1]: Stopping accounts-daemon.service - Accounts Service...
+гру 19 17:48:41.892840 mike-virtualbox systemd[1]: accounts-daemon.service: Deactivated successfully.
+гру 19 17:48:41.895308 mike-virtualbox systemd[1]: Stopped accounts-daemon.service - Accounts Service.
+гру 19 17:48:42.215476 mike-virtualbox systemd[1683]: Stopping indicator-session.service - Indicator Session Service...
+гру 19 17:48:42.343505 mike-virtualbox systemd[1683]: Stopped indicator-session.service - Indicator Session Service.
+гру 19 17:48:42.439087 mike-virtualbox systemd[5983]: Reached target shutdown.target - Shutdown.
+гру 19 17:48:43.140014 mike-virtualbox systemd[1683]: Reached target shutdown.target - Shutdown.
+crash files: 0 indicator-session, newest: _usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash
+2026-12-19T15:51:54Z U2-L1 logout
+== U2-L1 boot 54d0b01b indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+marker: 2026-12-19T17:51:54.647099+02:00
+assert/abort lines: 0
+гру 19 17:51:54.793135 mike-virtualbox systemd[1226]: Stopping indicator-session.service - Indicator Session Service...
+гру 19 17:51:55.012860 mike-virtualbox systemd[1226]: Stopped indicator-session.service - Indicator Session Service.
+гру 19 17:52:15.898793 mike-virtualbox systemd[1226]: Started indicator-session.service - Indicator Session Service.
+crash files: 0 indicator-session, newest: _usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash
+sessions: 14:mike:4422 17:mike:7059 2:mike:1226 
+2026-12-19T15:53:21Z U2-P2 poweroff
+== U2-P2 boot 1df58889 prev 54d0b01b indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+assert/abort lines: 0
+гру 19 17:51:54.793135 mike-virtualbox systemd[1226]: Stopping indicator-session.service - Indicator Session Service...
+гру 19 17:51:55.012860 mike-virtualbox systemd[1226]: Stopped indicator-session.service - Indicator Session Service.
+гру 19 17:52:20.432392 mike-virtualbox systemd[4288]: Reached target shutdown.target - Shutdown.
+гру 19 17:53:22.547458 mike-virtualbox systemd[1]: Stopping accounts-daemon.service - Accounts Service...
+гру 19 17:53:22.705295 mike-virtualbox systemd[1]: accounts-daemon.service: Deactivated successfully.
+гру 19 17:53:22.705907 mike-virtualbox systemd[1]: Stopped accounts-daemon.service - Accounts Service.
+гру 19 17:53:22.985372 mike-virtualbox systemd[1226]: Stopping indicator-session.service - Indicator Session Service...
+гру 19 17:53:23.086434 mike-virtualbox systemd[1226]: Stopped indicator-session.service - Indicator Session Service.
+crash files: 0 indicator-session, newest: _usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash
+2026-12-19T15:56:31Z U2-L2 logout
+== U2-L2 boot 1df58889 indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+marker: 2026-12-19T17:56:31.764644+02:00
+assert/abort lines: 0
+гру 19 17:56:31.919988 mike-virtualbox systemd[1227]: Stopping indicator-session.service - Indicator Session Service...
+гру 19 17:56:32.126930 mike-virtualbox systemd[1227]: Stopped indicator-session.service - Indicator Session Service.
+гру 19 17:56:53.977637 mike-virtualbox systemd[4552]: Started indicator-session.service - Indicator Session Service.
+crash files: 0 indicator-session, newest: _usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash
+sessions: 14:mike:4479 15:mike:4552 19:mike:7172 
+2026-12-19T15:58:04Z U2-P3 poweroff
+== U2-P3 boot b8513167 prev 1df58889 indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+assert/abort lines: 0
+гру 19 17:56:31.919988 mike-virtualbox systemd[1227]: Stopping indicator-session.service - Indicator Session Service...
+гру 19 17:56:32.126930 mike-virtualbox systemd[1227]: Stopped indicator-session.service - Indicator Session Service.
+гру 19 17:56:46.222202 mike-virtualbox systemd[1227]: Reached target shutdown.target - Shutdown.
+гру 19 17:56:56.766887 mike-virtualbox systemd[4304]: Reached target shutdown.target - Shutdown.
+гру 19 17:58:05.586186 mike-virtualbox systemd[1]: Stopping accounts-daemon.service - Accounts Service...
+гру 19 17:58:05.702802 mike-virtualbox systemd[1]: accounts-daemon.service: Deactivated successfully.
+гру 19 17:58:05.708100 mike-virtualbox systemd[1]: Stopped accounts-daemon.service - Accounts Service.
+гру 19 17:58:06.085033 mike-virtualbox systemd[4552]: Stopping indicator-session.service - Indicator Session Service...
+crash files: 0 indicator-session, newest: _usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash
+2026-12-19T16:01:11Z U2-L3 logout
+== U2-L3 boot b8513167 indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+marker: 2026-12-19T18:01:12.149422+02:00
+assert/abort lines: 0
+гру 19 18:01:12.310128 mike-virtualbox systemd[1212]: Stopping indicator-session.service - Indicator Session Service...
+гру 19 18:01:12.502940 mike-virtualbox systemd[1212]: Stopped indicator-session.service - Indicator Session Service.
+гру 19 18:01:34.646746 mike-virtualbox systemd[4534]: Started indicator-session.service - Indicator Session Service.
+crash files: 0 indicator-session, newest: _usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash
+sessions: 14:mike:4478 15:mike:4534 19:mike:7168 
+2026-12-19T16:02:42Z U2-P4 poweroff
+== U2-P4 boot e067c992 prev b8513167 indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+assert/abort lines: 0
+гру 19 18:01:12.310128 mike-virtualbox systemd[1212]: Stopping indicator-session.service - Indicator Session Service...
+гру 19 18:01:12.502940 mike-virtualbox systemd[1212]: Stopped indicator-session.service - Indicator Session Service.
+гру 19 18:01:26.642169 mike-virtualbox systemd[1212]: Reached target shutdown.target - Shutdown.
+гру 19 18:01:36.932413 mike-virtualbox systemd[4303]: Reached target shutdown.target - Shutdown.
+гру 19 18:02:43.000665 mike-virtualbox systemd[1]: Stopping accounts-daemon.service - Accounts Service...
+гру 19 18:02:43.103261 mike-virtualbox systemd[1]: accounts-daemon.service: Deactivated successfully.
+гру 19 18:02:43.106134 mike-virtualbox systemd[1]: Stopped accounts-daemon.service - Accounts Service.
+гру 19 18:02:43.397134 mike-virtualbox systemd[4534]: Stopping indicator-session.service - Indicator Session Service...
+crash files: 0 indicator-session, newest: _usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash
+2026-12-19T16:05:56Z U2-L4 logout
+== U2-L4 boot e067c992 indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+marker: 2026-12-19T18:05:57.004994+02:00
+assert/abort lines: 0
+гру 19 18:05:57.249087 mike-virtualbox systemd[1216]: Stopping indicator-session.service - Indicator Session Service...
+гру 19 18:05:57.469784 mike-virtualbox systemd[1216]: Stopped indicator-session.service - Indicator Session Service.
+гру 19 18:06:19.458608 mike-virtualbox systemd[4605]: Started indicator-session.service - Indicator Session Service.
+crash files: 0 indicator-session, newest: _usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash
+sessions: 15:mike:4526 16:mike:4605 20:mike:7223 
+2026-12-19T16:07:27Z U2-P5 poweroff
+== U2-P5 boot 0e763d58 prev e067c992 indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+assert/abort lines: 0
+гру 19 18:05:57.249087 mike-virtualbox systemd[1216]: Stopping indicator-session.service - Indicator Session Service...
+гру 19 18:05:57.469784 mike-virtualbox systemd[1216]: Stopped indicator-session.service - Indicator Session Service.
+гру 19 18:06:11.803250 mike-virtualbox systemd[1216]: Reached target shutdown.target - Shutdown.
+гру 19 18:06:21.779449 mike-virtualbox systemd[4349]: Reached target shutdown.target - Shutdown.
+гру 19 18:07:28.048096 mike-virtualbox systemd[1]: Stopping accounts-daemon.service - Accounts Service...
+гру 19 18:07:28.181140 mike-virtualbox systemd[1]: accounts-daemon.service: Deactivated successfully.
+гру 19 18:07:28.182383 mike-virtualbox systemd[1]: Stopped accounts-daemon.service - Accounts Service.
+гру 19 18:07:28.747984 mike-virtualbox systemd[4605]: Stopping indicator-session.service - Indicator Session Service...
+crash files: 0 indicator-session, newest: _usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash
+2026-12-19T16:10:36Z U2-L5 logout
+== U2-L5 boot 0e763d58 indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+marker: 2026-12-19T18:10:37.445214+02:00
+assert/abort lines: 0
+гру 19 18:10:37.636897 mike-virtualbox systemd[1224]: Stopping indicator-session.service - Indicator Session Service...
+гру 19 18:10:37.805753 mike-virtualbox systemd[1224]: Stopped indicator-session.service - Indicator Session Service.
+гру 19 18:10:59.794321 mike-virtualbox systemd[4570]: Started indicator-session.service - Indicator Session Service.
+crash files: 0 indicator-session, newest: _usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash
+sessions: 14:mike:4499 15:mike:4570 19:mike:7178 
+2026-12-19T16:12:07Z U2-P6 poweroff
+== U2-P6 boot a1fa96ea prev 0e763d58 indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+assert/abort lines: 0
+гру 19 18:10:37.636897 mike-virtualbox systemd[1224]: Stopping indicator-session.service - Indicator Session Service...
+гру 19 18:10:37.805753 mike-virtualbox systemd[1224]: Stopped indicator-session.service - Indicator Session Service.
+гру 19 18:10:52.316548 mike-virtualbox systemd[1224]: Reached target shutdown.target - Shutdown.
+гру 19 18:11:02.863163 mike-virtualbox systemd[4324]: Reached target shutdown.target - Shutdown.
+гру 19 18:12:07.965748 mike-virtualbox systemd[1]: Stopping accounts-daemon.service - Accounts Service...
+гру 19 18:12:08.064504 mike-virtualbox systemd[1]: accounts-daemon.service: Deactivated successfully.
+гру 19 18:12:08.073705 mike-virtualbox systemd[1]: Stopped accounts-daemon.service - Accounts Service.
+гру 19 18:12:08.371096 mike-virtualbox systemd[4570]: Stopping indicator-session.service - Indicator Session Service...
+crash files: 0 indicator-session, newest: _usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash
+2026-12-19T16:15:45Z U2-L6 logout
+== U2-L6 boot a1fa96ea indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+marker: 2026-12-19T18:15:46.004507+02:00
+assert/abort lines: 0
+гру 19 18:15:46.318676 mike-virtualbox systemd[1238]: Stopping indicator-session.service - Indicator Session Service...
+гру 19 18:15:46.529497 mike-virtualbox systemd[1238]: Stopped indicator-session.service - Indicator Session Service.
+гру 19 18:16:10.416384 mike-virtualbox systemd[4500]: Started indicator-session.service - Indicator Session Service.
+crash files: 0 indicator-session, newest: _usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash
+sessions: 16:mike:4435 17:mike:4500 22:mike:7116 
+Распаковывается indicator-session (17.3.20+21.10.20210613.1-0ubuntu5+unity1) на замену (17.3.20+21.10.20210613.1-0ubuntu5+unity2) …
+Настраивается пакет indicator-session (17.3.20+21.10.20210613.1-0ubuntu5+unity1) …
+Обрабатываются триггеры для libglib2.0-0t64:amd64 (2.88.0-1ubuntu0.1) …
+Обрабатываются триггеры для hicolor-icon-theme (0.18-2build1) …
+indicator-session	17.3.20+21.10.20210613.1-0ubuntu5+unity1
+Change of plan after U2 (0/12): the +unity1 passive control series is replaced by deterministic runs (stop accounts-daemon in a session, then logout; then terminate-session). +unity1 installed; fresh session first (U1-L0, not counted).
+2026-12-19T16:18:33Z U1-L0 logout (restart session onto +unity1)
+== U1-L0 boot a1fa96ea indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity1
+marker: 2026-12-19T18:18:34.337335+02:00
+assert/abort lines: 0
+гру 19 18:18:34.509138 mike-virtualbox systemd[4500]: Stopping indicator-session.service - Indicator Session Service...
+гру 19 18:18:34.762007 mike-virtualbox systemd[4500]: Stopped indicator-session.service - Indicator Session Service.
+гру 19 18:18:56.323555 mike-virtualbox systemd[7866]: Started indicator-session.service - Indicator Session Service.
+crash files: 0 indicator-session, newest: _usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash
+sessions: 30:mike:7798 31:mike:7866 34:mike:10441 
+2026-12-19T16:19:58Z U1-D1 stop accounts-daemon + logout
+indicator pid 8791 exe /usr/lib/x86_64-linux-gnu/indicator-session/indicator-session-service; deleted maps: 0
+accounts-daemon: activating
+after 5 s: indicator pid 8791 (was 8791), accounts-daemon active
+()
+logout requested rc=0
+== U1-D1 boot a1fa96ea indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity1
+marker: 2026-12-19T18:19:58.818770+02:00
+assert/abort lines: 0
+гру 19 18:19:58.845497 mike-virtualbox systemd[1]: Stopping accounts-daemon.service - Accounts Service...
+гру 19 18:19:58.865894 mike-virtualbox systemd[1]: Stopped accounts-daemon.service - Accounts Service.
+гру 19 18:20:04.147097 mike-virtualbox systemd[7866]: Stopping indicator-session.service - Indicator Session Service...
+гру 19 18:20:04.411151 mike-virtualbox systemd[7866]: Stopped indicator-session.service - Indicator Session Service.
+гру 19 18:20:40.853896 mike-virtualbox systemd[11028]: Started indicator-session.service - Indicator Session Service.
+crash files: 0 indicator-session, newest: _usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash
+sessions: 41:mike:11028 42:mike:10936 45:mike:13668 
+    PID USER     COMMAND
+2026-12-19T16:21:50Z U1-D2 mask --runtime + stop accounts-daemon + logout
+indicator pid 12033 exe /usr/lib/x86_64-linux-gnu/indicator-session/indicator-session-service; deleted maps: 0
+Created symlink '/run/systemd/system/accounts-daemon.service' → '/dev/null'.
+accounts-daemon: inactive
+after 5 s: indicator pid 12033 (was 12033), accounts-daemon inactive
+()
+logout requested rc=0
+Removed '/run/systemd/system/accounts-daemon.service'.
+after logout: seat0 user session gone after 3s; unmasked; accounts-daemon inactive; indicator pid now: 
+== U1-D2 boot a1fa96ea indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity1
+marker: 2026-12-19T18:21:51.550288+02:00
+assert/abort lines: 0
+гру 19 18:21:53.281171 mike-virtualbox systemd[1]: Stopping accounts-daemon.service...
+гру 19 18:21:53.286192 mike-virtualbox systemd[1]: Stopped accounts-daemon.service.
+гру 19 18:21:58.749220 mike-virtualbox systemd[11028]: Stopping indicator-session.service - Indicator Session Service...
+гру 19 18:21:58.803579 mike-virtualbox systemd[11028]: Stopped indicator-session.service - Indicator Session Service.
+гру 19 18:22:24.848326 mike-virtualbox systemd[11028]: Started indicator-session.service - Indicator Session Service.
+crash files: 0 indicator-session, newest: _usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash
+sessions: 41:mike:11028 57:mike:14305 60:mike:17145 
+Обрабатываются триггеры для libglib2.0-0t64:amd64 (2.88.0-1ubuntu0.1) …
+Обрабатываются триггеры для hicolor-icon-theme (0.18-2build1) …
+indicator-session	17.3.20+21.10.20210613.1-0ubuntu5+unity2
+2026-12-19T16:23:43Z U2-L0 logout (restart session onto +unity2, not counted)
+== U2-L0 boot a1fa96ea indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+marker: 2026-12-19T18:23:43.660598+02:00
+assert/abort lines: 0
+гру 19 18:23:43.828598 mike-virtualbox systemd[11028]: Stopping indicator-session.service - Indicator Session Service...
+гру 19 18:23:44.019188 mike-virtualbox systemd[11028]: Stopped indicator-session.service - Indicator Session Service.
+гру 19 18:24:06.242705 mike-virtualbox systemd[17794]: Started indicator-session.service - Indicator Session Service.
+crash files: 0 indicator-session, newest: _usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash
+sessions: 66:mike:17719 67:mike:17794 70:mike:20357 
+2026-12-19T16:25:07Z U2-D1 mask --runtime + stop accounts-daemon + logout
+indicator pid 18714 exe /usr/lib/x86_64-linux-gnu/indicator-session/indicator-session-service; deleted maps: 0
+Created symlink '/run/systemd/system/accounts-daemon.service' → '/dev/null'.
+accounts-daemon: inactive
+after 5 s: indicator pid 18714 (was 18714), accounts-daemon inactive
+()
+logout requested rc=0
+Removed '/run/systemd/system/accounts-daemon.service'.
+after logout: seat0 user session gone after 3s; unmasked; accounts-daemon inactive; indicator pid now: 
+== U2-D1 boot a1fa96ea indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity2
+marker: 2026-12-19T18:25:07.890602+02:00
+assert/abort lines: 0
+гру 19 18:25:08.385043 mike-virtualbox systemd[1]: Stopping accounts-daemon.service...
+гру 19 18:25:08.392705 mike-virtualbox systemd[1]: Stopped accounts-daemon.service.
+гру 19 18:25:13.708905 mike-virtualbox systemd[17794]: Stopping indicator-session.service - Indicator Session Service...
+гру 19 18:25:13.775580 mike-virtualbox systemd[17794]: Stopped indicator-session.service - Indicator Session Service.
+гру 19 18:26:20.718414 mike-virtualbox systemd[21389]: Started indicator-session.service - Indicator Session Service.
+crash files: 0 indicator-session, newest: _usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash
+sessions: 82:mike:21127 83:mike:21389 86:mike:24011 
+U2-D1 and U1-D2 (stop accounts-daemon, then logout) cannot reach the path: at logout the session manager stops indicator-session before logind removes the seat0 session. Next: D-T runs with loginctl terminate-session (shutdown order).
+2026-12-19T16:27:23Z U2-T1 mask+stop accounts-daemon, terminate-session seat0
+indicator pid 22314 version 17.3.20+21.10.20210613.1-0ubuntu5+unity2 deleted maps: 0; seat0 session 82
+Created symlink '/run/systemd/system/accounts-daemon.service' → '/dev/null'.
+before terminate: indicator pid 22314, accounts-daemon inactive
+10 s after terminate: indicator pid now '24480' (was 22314)
+Removed '/run/systemd/system/accounts-daemon.service'.
+гру 19 18:27:23.237663 mike-virtualbox systemd-logind[889]: Removed session 86.
+гру 19 18:27:23.580423 mike-virtualbox systemd-logind[889]: Removed session 87.
+гру 19 18:27:23.986325 mike-virtualbox systemd-logind[889]: Removed session 88.
+гру 19 18:27:25.280108 mike-virtualbox systemd-logind[889]: Removed session 90.
+гру 19 18:27:28.431378 mike-virtualbox systemd-logind[889]: Removed session 82.
+гру 19 18:27:28.474157 mike-virtualbox indicator-session-service[22314]: **
+гру 19 18:27:28.474157 mike-virtualbox indicator-session-service[22314]: ERROR:./src/backend-dbus/users.c:583:my_get_user: assertion failed: (uid == accounts_user_get_uid (au))
+гру 19 18:27:28.474157 mike-virtualbox indicator-session-service[22314]: Bail out! ERROR:./src/backend-dbus/users.c:583:my_get_user: assertion failed: (uid == accounts_user_get_uid (au))
+crash files: 0 indicator-session
+total 960
+drwxrwsrwt  2 root whoopsie   4096 Dec 19 17:29 .
+drwxr-xr-x 14 root root       4096 Sep 22 16:25 ..
+-rw-r-----  1 mike whoopsie 974551 Dec 19 17:29 _usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash
+total 960
+drwxrwsrwt  2 root whoopsie   4096 Dec 19 17:29 .
+drwxr-xr-x 14 root root       4096 Sep 22 16:25 ..
+-rw-r-----  1 mike whoopsie 974551 Dec 19 17:29 _usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash
+гру 19 18:27:28.474157 mike-virtualbox indicator-session-service[22314]: **
+гру 19 18:27:28.474157 mike-virtualbox indicator-session-service[22314]: ERROR:./src/backend-dbus/users.c:583:my_get_user: assertion failed: (uid == accounts_user_get_uid (au))
+гру 19 18:27:28.474157 mike-virtualbox indicator-session-service[22314]: Bail out! ERROR:./src/backend-dbus/users.c:583:my_get_user: assertion failed: (uid == accounts_user_get_uid (au))
+гру 19 18:27:48.911365 mike-virtualbox systemd[21389]: Stopped update-notifier-crash.path - Path trigger for Apport crash notifications.
+гру 19 18:27:53.332411 mike-virtualbox systemd[21389]: Started update-notifier-crash.path - Path trigger for Apport crash notifications.
+    PID COMMAND
+  25974 update-notifier
+apport for U2-T1: /var/log/apport.log 18:27:29 called for pid 22314 signal 6; 18:27:30 'happens for shutting down session, ignoring' -> no crash file, nothing at next login (update-notifier running, /var/crash unchanged).
+Обрабатываются триггеры для hicolor-icon-theme (0.18-2build1) …
+indicator-session	17.3.20+21.10.20210613.1-0ubuntu5+unity1
+2026-12-19T16:29:10Z U1-L00 logout (restart session onto +unity1, not counted)
+2026-12-19T16:30:34Z U1-T1 mask+stop accounts-daemon, terminate-session seat0
+indicator pid 29057 version 17.3.20+21.10.20210613.1-0ubuntu5+unity1 deleted maps: 0; seat0 session 106
+Created symlink '/run/systemd/system/accounts-daemon.service' → '/dev/null'.
+before terminate: indicator pid 29057, accounts-daemon inactive
+10 s after terminate: indicator pid now '29057' (was 29057)
+Removed '/run/systemd/system/accounts-daemon.service'.
+гру 19 18:30:34.484429 mike-virtualbox systemd-logind[889]: Removed session 111.
+гру 19 18:30:35.933764 mike-virtualbox systemd-logind[889]: Removed session 113.
+гру 19 18:30:38.780420 mike-virtualbox systemd-logind[889]: Removed session 106.
+гру 19 18:30:39.358376 mike-virtualbox systemd-logind[889]: Removed session 114.
+гру 19 18:30:42.820080 mike-virtualbox systemd-logind[889]: Removed session 116.
+гру 19 18:30:46.173270 mike-virtualbox systemd-logind[889]: Removed session 117.
+crash files: 0 indicator-session
+INFO: apport (pid 7765) 2026-12-19 17:29:51,010: wrote report /var/crash/_usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash
+INFO: apport (pid 24381) 2026-12-19 18:27:29,020: called for global pid 22314, signal 6, core limit 0, dump mode 1
+ERROR: apport (pid 24381) 2026-12-19 18:27:30,057: happens for shutting down session, ignoring
+Обрабатываются триггеры для hicolor-icon-theme (0.18-2build1) …
+indicator-session	17.3.20+21.10.20210613.1-0ubuntu5+unity2
+    PID                  STARTED
+  32502 сб гру 19 18:31:03 2026
+2026-12-19T16:32:14Z U2-L00 logout (restart session onto +unity2, not counted)
+2026-12-19T16:33:47Z U2-T2 mask+stop accounts-daemon, terminate-session seat0
+indicator pid 35652 version 17.3.20+21.10.20210613.1-0ubuntu5+unity2 deleted maps: 0; seat0 session 130
+Created symlink '/run/systemd/system/accounts-daemon.service' → '/dev/null'.
+before terminate: indicator pid 35652, accounts-daemon inactive
+10 s after terminate: indicator pid now '37670' (was 35652)
+Removed '/run/systemd/system/accounts-daemon.service'.
+гру 19 18:33:48.760235 mike-virtualbox systemd-logind[889]: Removed session 135.
+гру 19 18:33:51.515552 mike-virtualbox systemd-logind[889]: Removed session 130.
+гру 19 18:33:51.554174 mike-virtualbox indicator-session-service[35652]: **
+гру 19 18:33:51.554174 mike-virtualbox indicator-session-service[35652]: ERROR:./src/backend-dbus/users.c:583:my_get_user: assertion failed: (uid == accounts_user_get_uid (au))
+гру 19 18:33:51.554174 mike-virtualbox indicator-session-service[35652]: Bail out! ERROR:./src/backend-dbus/users.c:583:my_get_user: assertion failed: (uid == accounts_user_get_uid (au))
+гру 19 18:33:52.257229 mike-virtualbox systemd-logind[889]: Removed session 136.
+гру 19 18:33:52.984567 mike-virtualbox systemd[34652]: indicator-session.service: Main process exited, code=dumped, status=6/ABRT
+гру 19 18:33:52.986585 mike-virtualbox systemd[34652]: indicator-session.service: Failed with result 'core-dump'.
+crash files: 0 indicator-session
+INFO: apport (pid 37566) 2026-12-19 18:33:51,932: called for global pid 35652, signal 6, core limit 0, dump mode 1
+ERROR: apport (pid 37566) 2026-12-19 18:33:52,939: happens for shutting down session, ignoring

@@ -1,0 +1,10 @@
+UNITY-20261219-001: peer notice for indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity3, 2026-12-19.
+
+Notice (A to B): users.c only (+71 -9, 90ccb2d) and the changelog (d6acebc), on the published +unity2 b445fca;
+no abort when a user's account data is unavailable; binaries indicator-session and indicator-session-dbgsym
+with unchanged relations and file list; the UNITY-20261214-003 scope tested on target; actions.c and the
+-003 seat and session lookup not touched.
+
+ACK (B): no conflict. B checked that d6acebc and 90ccb2d sit directly on b445fca (the unity/resolute tip,
+B's published +unity2), that 90ccb2d touches only src/backend-dbus/users.c, and that the -003 seat and
+session lookup is unchanged. B has no open work on indicator-session.

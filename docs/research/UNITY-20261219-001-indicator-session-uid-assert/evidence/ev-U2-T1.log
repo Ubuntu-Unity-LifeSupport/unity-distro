@@ -1,0 +1,14 @@
+indicator pid 22314 version 17.3.20+21.10.20210613.1-0ubuntu5+unity2 deleted maps: 0; seat0 session 82
+Created symlink '/run/systemd/system/accounts-daemon.service' → '/dev/null'.
+before terminate: indicator pid 22314, accounts-daemon inactive
+10 s after terminate: indicator pid now '24480' (was 22314)
+Removed '/run/systemd/system/accounts-daemon.service'.
+гру 19 18:27:23.237663 mike-virtualbox systemd-logind[889]: Removed session 86.
+гру 19 18:27:23.580423 mike-virtualbox systemd-logind[889]: Removed session 87.
+гру 19 18:27:23.986325 mike-virtualbox systemd-logind[889]: Removed session 88.
+гру 19 18:27:25.280108 mike-virtualbox systemd-logind[889]: Removed session 90.
+гру 19 18:27:28.431378 mike-virtualbox systemd-logind[889]: Removed session 82.
+гру 19 18:27:28.474157 mike-virtualbox indicator-session-service[22314]: **
+гру 19 18:27:28.474157 mike-virtualbox indicator-session-service[22314]: ERROR:./src/backend-dbus/users.c:583:my_get_user: assertion failed: (uid == accounts_user_get_uid (au))
+гру 19 18:27:28.474157 mike-virtualbox indicator-session-service[22314]: Bail out! ERROR:./src/backend-dbus/users.c:583:my_get_user: assertion failed: (uid == accounts_user_get_uid (au))
+crash files: 0 indicator-session

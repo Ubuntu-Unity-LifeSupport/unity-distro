@@ -1,0 +1,44 @@
+UNITY-20261219-001: target test of indicator-session 17.3.20+21.10.20210613.1-0ubuntu5+unity3, target-desktop, 2026-12-19 17:13-17:58Z.
+
+Tested build:
+- indicator-session_17.3.20+21.10.20210613.1-0ubuntu5+unity3_amd64.deb
+  sha256 4f962fdf63872dbb303611de5eda8e13f710e3048bdb20e4b74d06a333e8bcab
+  (the deb of build-gate/UNITY-20261219-001-indicator-session-build-manifest.json, source d6acebc),
+  installed with dpkg -i over the published +unity2, on the published stack; NTP synchronized.
+- each run used a freshly started indicator-session-service of that version (no "(deleted)" maps).
+- test-only state: a second user t1219u2 "Test Two", removed afterwards with userdel -r.
+
+Results (log: evidence/u3-tests.txt, ev-U3-T1.log, ev-U3-T2.log; state read with evidence/menu-state.sh
+from the service's own org.gtk.Actions / org.gtk.Menus export):
+
+1. Reproduction (evidence/ev-stopad-terminate.sh: accounts-daemon stopped under a runtime mask, then
+   loginctl terminate-session of the user's seat0 session with the user manager up):
+   U3-T1, U3-T2: no assertion, the same service process keeps running (on +unity2: 2/2 abort).
+2. Another user's seat0 session ends while accounts-daemon is down, then the daemon returns (U3-R2):
+   mike's service keeps running; while the daemon is down the switch-to-user state keeps
+   logged-in-users ['t1219u2', 'mike']; after the daemon is back it is ['mike'].
+3. accounts-daemon restart without a mask with two users logged in (U3-R1): both services keep
+   running; both list Mike and Test Two in the menu, logged-in-users ['t1219u2', 'mike'] in both.
+4. Switching (scope of UNITY-20261214-003; Unity's lock screen with fix/lockswitch.sh of that task,
+   xdotool installed for it and removed afterwards):
+   - Unity's lock screen, Switch Account (LS1, LS2): greeter on a new VT in 0.21-0.23 s, Mike selected,
+     0 indicator-session warnings; its "Test Two" item (LS3): greeter with Test Two selected, 0.36 s;
+   - menu item "Test Two" from mike's session: greeter with Test Two selected, login, second session;
+   - menu item "Mike" from Test Two's session: greeter with Mike (logged in, Unlock), session 33 resumed;
+   - "Lock/Switch Account..." (switch-to-greeter) from mike's session: greeter on seat0.
+   Observation: in U3-S3 the switch back to Mike needed the password twice (LightDM's unlock, then
+   light-locker locked again). It followed an unusual history: Test Two's session had just been ended
+   with terminate-session while accounts-daemon was masked (U3-R2), a greeter was left on seat0, and
+   Test Two logged in afresh from it. A fixed sequence (evidence/dp-check.txt: menu switch to Test Two,
+   back to Mike, "Lock/Switch Account..." on Mike, unlock Test Two in the greeter, menu switch to Mike)
+   needed one unlock at every step on the published +unity2 and on +unity3 alike. The U3-S3 history
+   cannot be replayed on +unity2, whose service aborts in U3-R2's step.
+5. Logout of mike (U3-L2): no assertion. A Logout requested over D-Bus in Test Two's background session
+   did nothing within 30 s (U3-L1); that session was ended with terminate-session instead. The session
+   manager handles Logout, not indicator-session; +unity2 was not checked for it.
+6. Poweroff: U3-P2 and the poweroff at 17:54:54Z, each with a +unity3 service started in that boot: no
+   assertion in the previous boot's journal. U3-P1 is not counted: the service stopped there was the
+   +unity2 process still running from before the install, and the count of 6 in its log is the
+   deliberate +unity2 runs U2-T1/U2-T2 earlier in that boot.
+
+Result: PASS.

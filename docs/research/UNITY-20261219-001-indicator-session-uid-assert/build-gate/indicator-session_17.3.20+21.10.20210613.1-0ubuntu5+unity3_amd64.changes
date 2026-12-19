@@ -1,0 +1,35 @@
+Format: 1.8
+Date: Sat, 19 Dec 2026 16:42:22 +0000
+Source: indicator-session
+Binary: indicator-session
+Built-For-Profiles: derivative.ubuntu noudeb
+Architecture: amd64
+Version: 17.3.20+21.10.20210613.1-0ubuntu5+unity3
+Distribution: resolute
+Urgency: medium
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Changed-By: Ubuntu Unity Life Support <mihail.rozshko@gmail.com>
+Description:
+ indicator-session - indicator showing session management, status and user switching
+Changes:
+ indicator-session (17.3.20+21.10.20210613.1-0ubuntu5+unity3) resolute; urgency=medium
+ .
+   * backend-dbus: do not abort when a user's account data is unavailable.
+     While accounts-daemon is off the bus, GLib empties the user proxies'
+     property cache and the uid reads as 0, so a session ending then (at
+     shutdown, or ended with loginctl) failed the assertion in my_get_user.
+     Treat a user without a cached Uid matching its key as unavailable,
+     file no new proxy without one, and rebuild a user when its cache is
+     emptied or refilled.
+Checksums-Sha1:
+ b7c5be9e91523e46ada92e4657a7fe097b5844c4 296766 indicator-session-dbgsym_17.3.20+21.10.20210613.1-0ubuntu5+unity3_amd64.ddeb
+ 51148feef3f222157feaec735e85150c4aa23339 12712 indicator-session_17.3.20+21.10.20210613.1-0ubuntu5+unity3_amd64.buildinfo
+ 56ce41909bd66fd68709a5bbf68f03e7890fa76e 150228 indicator-session_17.3.20+21.10.20210613.1-0ubuntu5+unity3_amd64.deb
+Checksums-Sha256:
+ 273e28e58fe79679fbea33994350248d0c0acca65abe07fbe37315b28ef2a02f 296766 indicator-session-dbgsym_17.3.20+21.10.20210613.1-0ubuntu5+unity3_amd64.ddeb
+ 45ea165d587fa443757b8a253996e4658bed02d81df0d5aa26052887681651f0 12712 indicator-session_17.3.20+21.10.20210613.1-0ubuntu5+unity3_amd64.buildinfo
+ 4f962fdf63872dbb303611de5eda8e13f710e3048bdb20e4b74d06a333e8bcab 150228 indicator-session_17.3.20+21.10.20210613.1-0ubuntu5+unity3_amd64.deb
+Files:
+ 4a9b98a5d75b0da61dbd79c46b4d5df7 296766 debug optional indicator-session-dbgsym_17.3.20+21.10.20210613.1-0ubuntu5+unity3_amd64.ddeb
+ 81de6d2113d0cfba9b570a9931c0238f 12712 gnome optional indicator-session_17.3.20+21.10.20210613.1-0ubuntu5+unity3_amd64.buildinfo
+ 504e36ec17f8909cc1ce308a03a130cb 150228 gnome optional indicator-session_17.3.20+21.10.20210613.1-0ubuntu5+unity3_amd64.deb

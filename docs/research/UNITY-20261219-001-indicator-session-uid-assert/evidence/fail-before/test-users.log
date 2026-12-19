@@ -1,0 +1,22 @@
+Running main() from gmock_main.cc
+[==========] Running 11 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 11 tests from Users
+[ RUN      ] Users.HelloWorld
+[       OK ] Users.HelloWorld (56 ms)
+[ RUN      ] Users.InitialUsers
+[       OK ] Users.InitialUsers (53 ms)
+[ RUN      ] Users.UserAdded
+[       OK ] Users.UserAdded (58 ms)
+[ RUN      ] Users.UserRemoved
+[       OK ] Users.UserRemoved (54 ms)
+[ RUN      ] Users.RealnameChanged
+[       OK ] Users.RealnameChanged (61 ms)
+[ RUN      ] Users.LogInLogOut
+[       OK ] Users.LogInLogOut (69 ms)
+[ RUN      ] Users.LogOutWithoutAccountsService
+**
+ERROR:/src/is1/src/backend-dbus/users.c:583:my_get_user: assertion failed: (uid == accounts_user_get_uid (au))
+Bail out! ERROR:/src/is1/src/backend-dbus/users.c:583:my_get_user: assertion failed: (uid == accounts_user_get_uid (au))
+cleaning up pid 903840
+Aborted (core dumped)

@@ -1,0 +1,7 @@
+UNITY-20261219-001 (c): AccountsUser proxy state read from the core recorded on target2 (sha256 of crash file 9ff7d247..., indicator-session-service build-id 2f75083b..., glib/gio/gobject debuginfo by build-id from debuginfod.ubuntu.com).
+Method: gdb python proxyscan.py on target: search the core's load segments for "/org/freedesktop/Accounts/User", find pointers to each hit, cast hit-32 (offsetof(GDBusProxyPrivate, object_path)) to GDBusProxyPrivate, keep only interface_name == org.freedesktop.Accounts.User; walk the properties GHashTable raw (gint size, mod, mask, nnodes, noccupied, flags, keys, hashes, values).
+Result (proxyscan.txt):
+  proxy priv 0x63f007de20c0 object_path /org/freedesktop/Accounts/User1000 name org.freedesktop.Accounts name_owner NULL
+  properties table 0x63f007de2160: size 8, nnodes 0 (empty cache)
+  (the other hit at 0x63f007df1450 is not a proxy: its "name" field reads org.freedesktop.DBus.Properties / "PropertiesChanged", i.e. a signal-subscription record that happens to point to the same path string)
+Reading: at the abort the user proxy had lost its name owner and its cached properties were cleared, so the codegen getters return defaults: accounts_user_get_uid() = 0, accounts_user_get_system_account() = FALSE. my_get_user() passes the system-account check and asserts uid(1000) == 0. Confirmed by reading the core, not inferred.
