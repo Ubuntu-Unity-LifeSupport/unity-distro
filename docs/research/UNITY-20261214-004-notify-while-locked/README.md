@@ -129,6 +129,15 @@ connection that prints Notify ids and NotificationClosed with times.
 | re-lock with the summary queued behind a critical bubble | first unlock: a1 and b1 get reason 1, and the summary is queued; the re-lock folds it back; after the second unlock, one summary "3 … C, B, A" (shots/50/ll-relock-2.png) | the same |
 | fullscreen window, no lock | discarded, reason 1 right after the Notify reply (an async-safe order) | the same |
 
+**Real volume key** (`fix/volkey.sh`, logs/53, Unity's lock). XF86AudioRaiseVolume was pressed once while unlocked
+and once while locked (LockedHint yes). unity-settings-daemon sent 2 Notify calls, both with
+x-canonical-private-synchronous "volume", and 2 NotificationClosed followed. The unlocked press shows the volume
+bubble (shots/52/vol-unlocked.png). The locked press is not held: nothing appears after unlock
+(shots/52/vol-after-unlock.png).
+
+Brightness keys take the same synchronous path in notify-osd (hint "brightness"). The VM has no backlight, so there is
+no separate brightness run.
+
 **Summary text, on screen:**
 - ru (session locale ru_UA.UTF-8): «3 уведомления, пока экран был заблокирован», «Chat (2), Mail» (shots/50/ll-summary.png);
 - en (notify-osd restarted with LANG=C.UTF-8, logs/52): "3 notifications while the screen was locked", "Chat (2), Mail"
