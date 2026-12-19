@@ -1,0 +1,29 @@
+{
+ "task_id": "UNITY-20261214-004",
+ "package": "notify-osd",
+ "target_series": "resolute",
+ "candidate_version": "0.9.35+20.04.20191129-3+unity1",
+ "source_commit": "8bea43cd6c06ebbd64182191c03e03e4b28cd91e",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/b/UNITY-20261214-004",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261214-004-notify-while-locked/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "patch 0002 at 8bea43c on the archive -3; test-held 16/16 and 21 held.c mutations (Verifier rerun); build-unity1-c manifest/log/deb hashes; independent before/after from the archive -3 .dsc and our +unity1 .dsc in the dev chroot (verifier-pass3/); target logs 50-64 on both lockers cited as the implementer's evidence; DC patch rounds 1-3 and the packaging round; INDEPENDENTLY_REPRODUCED",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261214-004-notify-while-locked/gate/target-test.txt",
+  "debs": {
+   "notify-osd_0.9.35+20.04.20191129-3+unity1_amd64.deb": "1730547da678b6f3f7decc93ee85297bfd158e85f27fd84a4b1760e41fc86ebf"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261214-004-notify-while-locked/README.md",
+  "verification_record": "docs/research/UNITY-20261214-004-notify-while-locked/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}

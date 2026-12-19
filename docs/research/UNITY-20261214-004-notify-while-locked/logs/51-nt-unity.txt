@@ -1,0 +1,96 @@
+== nt unity 2026-12-19T16:25:55Z boot 2026-12-19 18:19:53; notify-osd 0.9.35+20.04.20191129-3+unity1 pid 2216 LANG=LANG=ru_UA.UTF-8; session 3; light-locker none; screensaver owner 2695
+-- case summary
+** Message: 18:26:00.862: Unable to use GNOME Shell's builtin screenshot interface, resorting to fallback X11.
+** Message: 18:26:03.239: Unable to use GNOME Shell's builtin screenshot interface, resorting to fallback X11.
+     0.009 ran 'loginctl lock-session 3' status 0
+     4.121 notify Mail/m1 -> id=17
+     4.176 notify Chat/c1 -> id=18
+     4.232 notify Chat/c2 -> id=19
+     5.966 ran 'gnome-screenshot -f /var/tmp/.t004/unity-summary-locked.png' status 0
+     6.029 ran 'loginctl unlock-session 3' status 0
+     6.105 ran 'sudo chvt 7' status 0
+     6.982 closed id=17 reason=1
+     6.982 closed id=18 reason=1
+     6.982 closed id=19 reason=1
+     8.325 ran 'gnome-screenshot -f /var/tmp/.t004/unity-summary.png' status 0
+   LockedHint no, VT tty7
+-- case single
+** Message: 18:26:25.141: Unable to use GNOME Shell's builtin screenshot interface, resorting to fallback X11.
+     0.013 ran 'loginctl lock-session 3' status 0
+     4.132 notify Mail/only -> id=21
+     5.256 ran 'loginctl unlock-session 3' status 0
+     5.335 ran 'sudo chvt 7' status 0
+     7.974 ran 'gnome-screenshot -f /var/tmp/.t004/unity-single.png' status 0
+    16.514 closed id=21 reason=1
+   LockedHint no, VT tty7
+-- case unlocked
+** Message: 18:26:41.969: Unable to use GNOME Shell's builtin screenshot interface, resorting to fallback X11.
+     0.244 notify Mail/plain -> id=22
+     2.496 ran 'gnome-screenshot -f /var/tmp/.t004/unity-unlocked.png' status 0
+    11.387 closed id=22 reason=1
+   LockedHint no, VT tty7
+-- case critical
+** Message: 18:27:03.445: Unable to use GNOME Shell's builtin screenshot interface, resorting to fallback X11.
+     0.015 ran 'loginctl lock-session 3' status 0
+     4.340 notify Sys/crit -> id=23
+     6.466 ran 'loginctl unlock-session 3' status 0
+     6.543 ran 'sudo chvt 7' status 0
+     8.359 ran 'gnome-screenshot -f /var/tmp/.t004/unity-critical.png' status 0
+   LockedHint no, VT tty7
+-- case sync-osd
+** Message: 18:27:09.485: Unable to use GNOME Shell's builtin screenshot interface, resorting to fallback X11.
+** Message: 18:27:17.591: Unable to use GNOME Shell's builtin screenshot interface, resorting to fallback X11.
+     0.035 notify Vol/vol -> id=0
+     1.776 ran 'gnome-screenshot -f /var/tmp/.t004/unity-sync-unlocked.png' status 0
+     1.837 ran 'loginctl lock-session 3' status 0
+     5.968 notify Vol/vol2 -> id=0
+     7.100 ran 'loginctl unlock-session 3' status 0
+     7.180 ran 'sudo chvt 7' status 0
+     9.882 ran 'gnome-screenshot -f /var/tmp/.t004/unity-sync-after-unlock.png' status 0
+   LockedHint no, VT tty7
+-- case replace
+** Message: 18:27:30.361: Unable to use GNOME Shell's builtin screenshot interface, resorting to fallback X11.
+     0.011 ran 'loginctl lock-session 3' status 0
+     4.125 notify Player/Song1 -> id=24
+     4.179 notify Player/Song2 -> id=24
+     5.313 ran 'loginctl unlock-session 3' status 0
+     5.403 ran 'sudo chvt 7' status 0
+     7.791 ran 'gnome-screenshot -f /var/tmp/.t004/unity-replace.png' status 0
+    17.169 closed id=24 reason=1
+   LockedHint no, VT tty7
+-- case close-held
+     0.010 ran 'loginctl lock-session 3' status 0
+     4.122 notify A/x -> id=25
+     4.735 close-call id=last
+     4.735 closed id=25 reason=3
+     5.354 ran 'loginctl unlock-session 3' status 0
+     5.429 ran 'sudo chvt 7' status 0
+   LockedHint no, VT tty7
+-- case relock-queued
+** Message: 18:28:08.670: Unable to use GNOME Shell's builtin screenshot interface, resorting to fallback X11.
+** Message: 18:28:21.454: Unable to use GNOME Shell's builtin screenshot interface, resorting to fallback X11.
+     0.015 ran 'loginctl lock-session 3' status 0
+     4.373 notify Sys/crit2 -> id=26
+     4.431 notify A/a1 -> id=27
+     4.486 notify B/b1 -> id=28
+     5.622 ran 'loginctl unlock-session 3' status 0
+     5.705 ran 'sudo chvt 7' status 0
+     6.351 ran 'loginctl lock-session 3' status 0
+     6.644 closed id=27 reason=1
+     6.644 closed id=28 reason=1
+    10.469 notify C/c1 -> id=30
+    11.591 ran 'loginctl unlock-session 3' status 0
+    11.681 ran 'sudo chvt 7' status 0
+    12.395 closed id=30 reason=1
+    13.422 ran 'gnome-screenshot -f /var/tmp/.t004/unity-relock-1.png' status 0
+    14.642 closed id=26 reason=1
+    26.196 ran 'gnome-screenshot -f /var/tmp/.t004/unity-relock-2.png' status 0
+   LockedHint no, VT tty7
+-- case fullscreen
+** Message: 18:28:41.726: Unable to use GNOME Shell's builtin screenshot interface, resorting to fallback X11.
+     0.004 ran 'sh -c 'xterm -fullscreen -e sleep 30 >/dev/null 2>&1 &'' status 0
+     3.298 notify Mail/fs -> id=32
+     3.298 closed id=32 reason=1
+     6.055 ran 'gnome-screenshot -f /var/tmp/.t004/unity-fullscreen.png' status 0
+     6.131 ran 'pkill -u mike -x xterm' status 0
+   LockedHint no, VT tty7

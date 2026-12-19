@@ -1,0 +1,16 @@
+UNITY-20261214-004: peer notice for notify-osd 0.9.35+20.04.20191129-3+unity1 (first publication)
+
+2026-12-19, about 17:37Z, B to A (cross-session message):
+- The change: one quilt patch (0002) on the archive's -3. Non-critical notifications that arrive while
+  org.gnome.ScreenSaver reports locked are held. At unlock, one is shown as itself; two or more are shown as one
+  summary. Every held id that is not shown gets NotificationClosed. Critical and synchronous bubbles are unchanged.
+- Build-Depends add autopoint and gettext. The binaries are notify-osd and notify-osd-dbgsym; relations are identical
+  to stock, and the only new file is the ru .mo.
+- Not touched: light-locker, unity-session, unity, the lock units, or the packaging relations of other packages.
+- The snapshot unity-resolute-20261214-004 is built on the live unity-resolute-20261218-001; the diff is only the
+  notify-osd additions.
+
+About 17:40Z, A to B: ACK, no conflict. A's open work, indicator-session (UNITY-20261219-001), touches only users.c.
+A's note, not a conflict: unity-session +unity8's lock fallback locks through LightDM Session.Lock only when no screen
+locker has locked. In that case org.gnome.ScreenSaver reports nothing, so notify-osd does not hold bubbles while the
+fallback's greeter is up. They are shown on the hidden VT and expire, as with stock. Recorded in README section 5.

@@ -1,0 +1,16 @@
+== nt en 2026-12-19T16:28:55Z boot 2026-12-19 18:19:53; notify-osd 0.9.35+20.04.20191129-3+unity1 pid 6055 LANG=LANG=C.UTF-8; session 3; light-locker none; screensaver owner 2695
+-- case summary
+** Message: 18:29:00.981: Unable to use GNOME Shell's builtin screenshot interface, resorting to fallback X11.
+** Message: 18:29:03.370: Unable to use GNOME Shell's builtin screenshot interface, resorting to fallback X11.
+     0.012 ran 'loginctl lock-session 3' status 0
+     4.130 notify Mail/m1 -> id=1
+     4.186 notify Chat/c1 -> id=2
+     4.242 notify Chat/c2 -> id=3
+     6.014 ran 'gnome-screenshot -f /var/tmp/.t004/en-summary-locked.png' status 0
+     6.084 ran 'loginctl unlock-session 3' status 0
+     6.176 ran 'sudo chvt 7' status 0
+     6.881 closed id=1 reason=1
+     6.881 closed id=2 reason=1
+     6.881 closed id=3 reason=1
+     8.370 ran 'gnome-screenshot -f /var/tmp/.t004/en-summary.png' status 0
+   LockedHint no, VT tty7

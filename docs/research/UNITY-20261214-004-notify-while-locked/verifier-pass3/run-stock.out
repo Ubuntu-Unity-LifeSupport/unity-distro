@@ -1,0 +1,77 @@
+binary /verifier/stock/src/notify-osd sha256 7af0cf4835ec99aad142401f4c024610dc2dae3cac51b29bfa225c7a667f441d
+== stock case c1-single-locked  start 17:26:33Z
+dbus-daemon[30]: [session uid=0 pid=30 pidfd=5] Connection :1.0 (uid=0 pid=36 comm="dbus-monitor interface=org.freedesktop.Notificatio" label="unconfined") became a monitor.
+  Notifications owner: (':1.2',)
+    0.002 lock
+    1.265 notify Mail/only -> id=1
+    [probe c1-locked] 17:26:39.380Z
+    [probe c1-locked] window 0x200001 notify-osd map=IsUnMapped geometry=10x10+10+10
+    [probe c1-locked] viewable notify-osd windows: 0
+    2.451 ran '/verifier/probe.sh c1-locked' status 0
+    2.505 unlock
+    [probe c1-unlock+1s] 17:26:40.636Z
+    [probe c1-unlock+1s] window 0x200001 notify-osd map=IsUnMapped geometry=10x10+10+10
+    [probe c1-unlock+1s] viewable notify-osd windows: 0
+    3.730 ran '/verifier/probe.sh c1-unlock+1s' status 0
+    [probe c1-unlock+4s] 17:26:43.862Z
+    [probe c1-unlock+4s] window 0x200001 notify-osd map=IsUnMapped geometry=10x10+10+10
+    [probe c1-unlock+4s] viewable notify-osd windows: 0
+    6.937 ran '/verifier/probe.sh c1-unlock+4s' status 0
+  notify-osd alive at end: yes
+dbus-daemon[30]: [session uid=0 pid=30 pidfd=5] Monitoring connection :1.0 closed.
+  closed signals in dbus-monitor: 0
+== stock case c2-three-locked  start 17:26:54Z
+dbus-daemon[120]: [session uid=0 pid=120 pidfd=5] Connection :1.0 (uid=0 pid=126 comm="dbus-monitor interface=org.freedesktop.Notificatio" label="unconfined") became a monitor.
+  Notifications owner: (':1.2',)
+    0.002 lock
+    1.174 notify Mail/m1 -> id=1
+    1.236 notify Chat/c1 -> id=2
+    1.297 notify Chat/c2 -> id=3
+    [probe c2-locked] 17:26:59.651Z
+    [probe c2-locked] window 0x200001 notify-osd map=IsUnMapped geometry=10x10+10+10
+    [probe c2-locked] viewable notify-osd windows: 0
+    2.499 ran '/verifier/probe.sh c2-locked' status 0
+    2.619 unlock
+    [probe c2-unlock+1s] 17:27:00.980Z
+    [probe c2-unlock+1s] window 0x200001 notify-osd map=IsUnMapped geometry=10x10+10+10
+    [probe c2-unlock+1s] viewable notify-osd windows: 0
+    3.827 ran '/verifier/probe.sh c2-unlock+1s' status 0
+    [probe c2-unlock+4s] 17:27:04.169Z
+    [probe c2-unlock+4s] window 0x200001 notify-osd map=IsUnMapped geometry=10x10+10+10
+    [probe c2-unlock+4s] viewable notify-osd windows: 0
+    7.030 ran '/verifier/probe.sh c2-unlock+4s' status 0
+  notify-osd alive at end: yes
+dbus-daemon[120]: [session uid=0 pid=120 pidfd=5] Monitoring connection :1.0 closed.
+  closed signals in dbus-monitor: 0
+== stock case c3-critical-locked  start 17:27:14Z
+dbus-daemon[210]: [session uid=0 pid=210 pidfd=5] Connection :1.0 (uid=0 pid=216 comm="dbus-monitor interface=org.freedesktop.Notificatio" label="unconfined") became a monitor.
+  Notifications owner: (':1.2',)
+    0.002 lock
+    1.142 notify Sys/crit -> id=1
+    [probe c3-locked+1s] 17:27:19.733Z
+    [probe c3-locked+1s] window 0x200004 notify-osd map=IsViewable geometry=352x63-7+86
+    [probe c3-locked+1s] window 0x200001 notify-osd map=IsUnMapped geometry=10x10+10+10
+    [probe c3-locked+1s] viewable notify-osd windows: 1
+    2.369 ran '/verifier/probe.sh c3-locked+1s' status 0
+    2.426 unlock
+    [probe c3-unlock+1s] 17:27:21.159Z
+    [probe c3-unlock+1s] window 0x200004 notify-osd map=IsViewable geometry=352x63-7+86
+    [probe c3-unlock+1s] window 0x200001 notify-osd map=IsUnMapped geometry=10x10+10+10
+    [probe c3-unlock+1s] viewable notify-osd windows: 1
+    4.015 ran '/verifier/probe.sh c3-unlock+1s' status 0
+  notify-osd alive at end: yes
+dbus-daemon[210]: [session uid=0 pid=210 pidfd=5] Monitoring connection :1.0 closed.
+  closed signals in dbus-monitor: 0
+== stock case c4-unlocked  start 17:27:23Z
+dbus-daemon[297]: [session uid=0 pid=297 pidfd=5] Connection :1.0 (uid=0 pid=303 comm="dbus-monitor interface=org.freedesktop.Notificatio" label="unconfined") became a monitor.
+  Notifications owner: (':1.2',)
+    0.022 notify Mail/plain -> id=1
+    [probe c4-unlocked+1s] 17:27:27.885Z
+    [probe c4-unlocked+1s] window 0x200004 notify-osd map=IsViewable geometry=352x63-7+86
+    [probe c4-unlocked+1s] window 0x200001 notify-osd map=IsUnMapped geometry=10x10+10+10
+    [probe c4-unlocked+1s] viewable notify-osd windows: 1
+    1.253 ran '/verifier/probe.sh c4-unlocked+1s' status 0
+   10.575 closed id=1 reason=1
+  notify-osd alive at end: yes
+dbus-daemon[297]: [session uid=0 pid=297 pidfd=5] Monitoring connection :1.0 closed.
+  closed signals in dbus-monitor: 1

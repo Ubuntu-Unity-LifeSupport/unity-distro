@@ -1,0 +1,70 @@
+== nt2 unity 2026-12-19T16:36:29Z boot 2026-12-19 18:19:53; notify-osd 0.9.35+20.04.20191129-3+unity1 pid 6468; session 3; light-locker none; screensaver owner :1.80 pid 2695 (compiz)
+-- case queued-behind 16:36:30.282
+     0.003 notify A/q1 -> id=1
+     0.057 notify B/q2 -> id=2
+     0.112 notify C/q3 -> id=3
+     0.537 ran 'loginctl lock-session 3' status 0
+    12.654 ran 'loginctl unlock-session 3' status 0
+    12.732 ran 'sudo chvt 7' status 0
+    13.395 closed id=1 reason=1
+    13.395 closed id=2 reason=1
+    13.395 closed id=3 reason=1
+    14.649 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-unity-queued-behind.png' status 0
+   LockedHint no, VT tty7
+-- case fs-at-unlock 16:36:59.094
+     0.004 ran 'sh -c 'xterm -fullscreen -e sleep 40 >/dev/null 2>&1 &'' status 0
+     3.132 ran 'loginctl lock-session 3' status 0
+     7.249 notify A/fa -> id=5
+     7.302 notify B/fb -> id=6
+     8.420 ran 'loginctl unlock-session 3' status 0
+     8.495 ran 'sudo chvt 7' status 0
+     9.232 closed id=5 reason=1
+     9.232 closed id=6 reason=1
+    11.026 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-unity-fs-at-unlock.png' status 0
+    11.102 ran 'pkill -u mike -x xterm' status 0
+   LockedHint no, VT tty7
+-- case spoof-signal 16:37:14.359
+     0.008 ran 'loginctl lock-session 3' status 0
+     4.118 notify A/sp -> id=7
+     5.240 ran 'gdbus emit --session -o /org/gnome/ScreenSaver -s org.gnome.ScreenSaver.ActiveChanged false' status 0
+     8.969 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-unity-spoof-locked.png' status 0
+     9.031 ran 'loginctl unlock-session 3' status 0
+     9.116 ran 'sudo chvt 7' status 0
+    11.360 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-unity-spoof-after-unlock.png' status 0
+    20.893 closed id=7 reason=1
+   LockedHint no, VT tty7
+-- case relock-shots 16:37:39.881
+     0.010 ran 'loginctl lock-session 3' status 0
+     4.313 notify Sys/crit2 -> id=8
+     4.367 notify A/a1 -> id=9
+     4.421 notify B/b1 -> id=10
+     5.547 ran 'loginctl unlock-session 3' status 0
+     5.621 ran 'sudo chvt 7' status 0
+     6.255 ran 'loginctl lock-session 3' status 0
+     6.286 closed id=9 reason=1
+     6.286 closed id=10 reason=1
+    10.366 notify C/c1 -> id=12
+    11.490 ran 'loginctl unlock-session 3' status 0
+    11.574 ran 'sudo chvt 7' status 0
+    12.296 closed id=12 reason=1
+    13.314 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-unity-relock-01.png' status 0
+    15.371 closed id=8 reason=1
+    18.132 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-unity-relock-05.png' status 0
+    22.909 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-unity-relock-09.png' status 0
+    27.726 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-unity-relock-13.png' status 0
+    32.411 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-unity-relock-17.png' status 0
+    37.138 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-unity-relock-21.png' status 0
+   LockedHint no, VT tty7
+-- ScreenSaver signals (sender, member, value):
+   time=1797698189.776357 sender=org.freedesktop.DBus member=NameAcquired    string ":1.163"
+   time=1797698189.776404 sender=org.freedesktop.DBus member=NameLost    string ":1.163"
+   time=1797698203.494030 sender=:1.80 member=ActiveChanged    boolean false
+   time=1797698223.123367 sender=:1.80 member=ActiveChanged    boolean true
+   time=1797698228.133784 sender=:1.80 member=ActiveChanged    boolean false
+   time=1797698235.065885 sender=:1.80 member=ActiveChanged    boolean true
+   time=1797698239.609836 sender=:1.173 member=ActiveChanged    boolean false
+   time=1797698244.123316 sender=:1.80 member=ActiveChanged    boolean false
+   time=1797698260.838688 sender=:1.80 member=ActiveChanged    boolean true
+   time=1797698265.998715 sender=:1.80 member=ActiveChanged    boolean false
+   time=1797698266.619736 sender=:1.80 member=ActiveChanged    boolean true
+   time=1797698272.044594 sender=:1.80 member=ActiveChanged    boolean false

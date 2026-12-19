@@ -1,0 +1,27 @@
+signal time=1797701261.778649 sender=org.freedesktop.DBus -> destination=:1.0 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+   string ":1.0"
+signal time=1797701261.778682 sender=org.freedesktop.DBus -> destination=:1.0 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+   string ":1.0"
+method call time=1797701263.876717 sender=:1.5 -> destination=org.gnome.ScreenSaver serial=3 path=/org/gnome/ScreenSaver; interface=org.gnome.ScreenSaver; member=SetActive
+   boolean true
+signal time=1797701263.877577 sender=:1.1 -> destination=(null destination) serial=3 path=/org/gnome/ScreenSaver; interface=org.gnome.ScreenSaver; member=ActiveChanged
+   boolean true
+method call time=1797701265.062409 sender=:1.5 -> destination=org.freedesktop.Notifications serial=4 path=/org/freedesktop/Notifications; interface=org.freedesktop.Notifications; member=Notify
+   string "Mail"
+   uint32 0
+   string ""
+   string "only"
+   string "body"
+   array [
+   ]
+   array [
+   ]
+   int32 -1
+method call time=1797701265.062911 sender=:1.2 -> destination=org.gnome.ScreenSaver serial=15 path=/org/gnome/ScreenSaver; interface=org.gnome.ScreenSaver; member=GetActive
+method call time=1797701266.373300 sender=:1.5 -> destination=org.gnome.ScreenSaver serial=5 path=/org/gnome/ScreenSaver; interface=org.gnome.ScreenSaver; member=SetActive
+   boolean false
+signal time=1797701266.374512 sender=:1.1 -> destination=(null destination) serial=6 path=/org/gnome/ScreenSaver; interface=org.gnome.ScreenSaver; member=ActiveChanged
+   boolean false
+signal time=1797701276.933831 sender=:1.2 -> destination=:1.5 serial=22 path=/org/freedesktop/Notifications; interface=org.freedesktop.Notifications; member=NotificationClosed
+   uint32 1
+   uint32 1

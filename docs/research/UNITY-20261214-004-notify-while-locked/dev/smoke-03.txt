@@ -1,0 +1,92 @@
+build src rc=0 (warnings in held/stack/display/dnd/dbus/main.c: 0, new held.c: 0)
+== case startup-unlocked (locker active at start: 0)
+  owner of org.freedesktop.Notifications: (true,)
+    0.082 notify Mail/one -> id=1
+   10.218 closed id=1 reason=1
+  notify-osd alive: yes
+  mapped notify-osd windows: 1
+  log: (notify-osd:37): dbind-WARNING **: 16:01:45.599: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+  log: ** (notify-osd:37): WARNING **: 16:01:47.048: dnd_is_idle_inhibited(): got error "The name org.gnome.SessionManager was not provided by any .service files"
+== case lock-three-two-apps (locker active at start: 0)
+  owner of org.freedesktop.Notifications: (true,)
+    0.002 lock
+    0.086 notify Mail/m1 -> id=1
+    0.142 notify Chat/c1 -> id=2
+    0.201 notify Chat/c2 -> id=3
+    1.337 unlock
+    1.348 closed id=1 reason=1
+    1.348 closed id=2 reason=1
+    1.348 closed id=3 reason=1
+  notify-osd alive: yes
+  mapped notify-osd windows: 2
+  log: (notify-osd:73): dbind-WARNING **: 16:02:00.931: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+  log: ** (notify-osd:73): WARNING **: 16:02:03.695: dnd_is_idle_inhibited(): got error "The name org.gnome.SessionManager was not provided by any .service files"
+  log: WARNING: Glycin running without sandbox.
+  log: ** (notify-osd:73): WARNING **: 16:02:03.765: dnd_is_idle_inhibited(): got error "The name org.gnome.SessionManager was not provided by any .service files"
+== case lock-single (locker active at start: 0)
+  owner of org.freedesktop.Notifications: (true,)
+    0.002 lock
+    0.081 notify Mail/only -> id=1
+    1.249 unlock
+   11.296 closed id=1 reason=1
+  notify-osd alive: yes
+  mapped notify-osd windows: 1
+  log: (notify-osd:120): dbind-WARNING **: 16:02:07.547: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+  log: ** (notify-osd:120): WARNING **: 16:02:10.240: dnd_is_idle_inhibited(): got error "The name org.gnome.SessionManager was not provided by any .service files"
+  log: ** (notify-osd:120): WARNING **: 16:02:10.276: dnd_is_idle_inhibited(): got error "The name org.gnome.SessionManager was not provided by any .service files"
+== case critical-while-locked (locker active at start: 0)
+  owner of org.freedesktop.Notifications: (true,)
+    0.002 lock
+    0.120 notify Sys/crit -> id=1
+    2.242 unlock
+  notify-osd alive: yes
+  mapped notify-osd windows: 2
+  log: (notify-osd:156): dbind-WARNING **: 16:02:24.008: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+  log: ** (notify-osd:156): WARNING **: 16:02:25.520: dnd_is_idle_inhibited(): got error "The name org.gnome.SessionManager was not provided by any .service files"
+== case sync-while-locked (locker active at start: 0)
+  owner of org.freedesktop.Notifications: (true,)
+    0.004 lock
+    0.090 notify Vol/vol -> id=0
+    1.286 unlock
+    2.199 closed id=0 reason=1
+  notify-osd alive: yes
+  mapped notify-osd windows: 1
+  log: (notify-osd:192): dbind-WARNING **: 16:02:30.444: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+== case close-held (locker active at start: 0)
+  owner of org.freedesktop.Notifications: (true,)
+    0.002 lock
+    0.066 notify A/x -> id=1
+    0.704 close-call id=1
+    0.704 closed id=1 reason=3
+    1.330 unlock
+  notify-osd alive: yes
+  mapped notify-osd windows: 1
+  log: (notify-osd:228): dbind-WARNING **: 16:02:36.081: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+== case startup-locked (locker active at start: 1)
+  owner of org.freedesktop.Notifications: (true,)
+    0.002 notify Mail/early -> id=1
+    1.178 unlock
+   11.259 closed id=1 reason=1
+  notify-osd alive: yes
+  mapped notify-osd windows: 1
+  log: (notify-osd:264): dbind-WARNING **: 16:02:42.647: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+  log: ** (notify-osd:264): WARNING **: 16:02:45.269: dnd_is_idle_inhibited(): got error "The name org.gnome.SessionManager was not provided by any .service files"
+  log: ** (notify-osd:264): WARNING **: 16:02:45.362: dnd_is_idle_inhibited(): got error "The name org.gnome.SessionManager was not provided by any .service files"
+== case relock-summary-pending (locker active at start: 0)
+  owner of org.freedesktop.Notifications: (true,)
+    0.002 lock
+    0.063 notify A/a1 -> id=1
+    0.154 notify B/b1 -> id=2
+    0.807 unlock
+    0.838 closed id=1 reason=1
+    0.838 closed id=2 reason=1
+    1.230 lock
+    2.381 notify C/c1 -> id=4
+    3.016 unlock
+  notify-osd alive: yes
+  mapped notify-osd windows: 3
+  log: (notify-osd:300): dbind-WARNING **: 16:02:59.015: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+  log: ** (notify-osd:300): WARNING **: 16:03:01.299: dnd_is_idle_inhibited(): got error "The name org.gnome.SessionManager was not provided by any .service files"
+  log: WARNING: Glycin running without sandbox.
+  log: ** (notify-osd:300): WARNING **: 16:03:01.385: dnd_is_idle_inhibited(): got error "The name org.gnome.SessionManager was not provided by any .service files"
+  log: ** (notify-osd:300): WARNING **: 16:03:03.509: dnd_is_idle_inhibited(): got error "The name org.gnome.SessionManager was not provided by any .service files"

@@ -1,0 +1,48 @@
+signal time=1797701215.163807 sender=org.freedesktop.DBus -> destination=:1.0 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+   string ":1.0"
+signal time=1797701215.163842 sender=org.freedesktop.DBus -> destination=:1.0 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+   string ":1.0"
+method call time=1797701217.220439 sender=:1.5 -> destination=org.gnome.ScreenSaver serial=3 path=/org/gnome/ScreenSaver; interface=org.gnome.ScreenSaver; member=SetActive
+   boolean true
+signal time=1797701217.221457 sender=:1.1 -> destination=(null destination) serial=3 path=/org/gnome/ScreenSaver; interface=org.gnome.ScreenSaver; member=ActiveChanged
+   boolean true
+method call time=1797701218.379438 sender=:1.5 -> destination=org.freedesktop.Notifications serial=4 path=/org/freedesktop/Notifications; interface=org.freedesktop.Notifications; member=Notify
+   string "Mail"
+   uint32 0
+   string ""
+   string "m1"
+   string "body"
+   array [
+   ]
+   array [
+   ]
+   int32 -1
+method call time=1797701218.391903 sender=:1.2 -> destination=org.gnome.ScreenSaver serial=15 path=/org/gnome/ScreenSaver; interface=org.gnome.ScreenSaver; member=GetActive
+method call time=1797701218.449790 sender=:1.5 -> destination=org.freedesktop.Notifications serial=5 path=/org/freedesktop/Notifications; interface=org.freedesktop.Notifications; member=Notify
+   string "Chat"
+   uint32 0
+   string ""
+   string "c1"
+   string "body"
+   array [
+   ]
+   array [
+   ]
+   int32 -1
+method call time=1797701218.454344 sender=:1.2 -> destination=org.gnome.ScreenSaver serial=17 path=/org/gnome/ScreenSaver; interface=org.gnome.ScreenSaver; member=GetActive
+method call time=1797701218.509451 sender=:1.5 -> destination=org.freedesktop.Notifications serial=6 path=/org/freedesktop/Notifications; interface=org.freedesktop.Notifications; member=Notify
+   string "Chat"
+   uint32 0
+   string ""
+   string "c2"
+   string "body"
+   array [
+   ]
+   array [
+   ]
+   int32 -1
+method call time=1797701218.514539 sender=:1.2 -> destination=org.gnome.ScreenSaver serial=19 path=/org/gnome/ScreenSaver; interface=org.gnome.ScreenSaver; member=GetActive
+method call time=1797701219.838370 sender=:1.5 -> destination=org.gnome.ScreenSaver serial=7 path=/org/gnome/ScreenSaver; interface=org.gnome.ScreenSaver; member=SetActive
+   boolean false
+signal time=1797701219.838871 sender=:1.1 -> destination=(null destination) serial=8 path=/org/gnome/ScreenSaver; interface=org.gnome.ScreenSaver; member=ActiveChanged
+   boolean false

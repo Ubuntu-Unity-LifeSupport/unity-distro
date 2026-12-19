@@ -1,0 +1,63 @@
+== live check 2026-12-19T19:13:32Z boot 2026-12-19 21:11:28 session 3; notify-osd 0.9.35+20.04.20191129-3+unity1 pid 2232 exe sha e52266676fe4b56f; NTP yes
+warm-up lock done, LockedHint no
+== nt ll 2026-12-19T19:14:04Z boot 2026-12-19 21:11:28; notify-osd 0.9.35+20.04.20191129-3+unity1 pid 2232 LANG=LANG=ru_UA.UTF-8; session 3; light-locker 2791; screensaver owner 2791
+-- case summary
+     0.007 ran 'loginctl lock-session 3' status 0
+     4.140 notify Mail/m1 -> id=1
+     4.201 notify Chat/c1 -> id=2
+     4.267 notify Chat/c2 -> id=3
+     7.174 ran 'gnome-screenshot -f /var/tmp/.t004/ll-summary-locked.png' status 0
+     7.257 ran 'loginctl unlock-session 3' status 0
+     7.356 ran 'sudo chvt 7' status 0
+     7.494 closed id=1 reason=1
+     7.494 closed id=2 reason=1
+     7.494 closed id=3 reason=1
+     9.663 ran 'gnome-screenshot -f /var/tmp/.t004/ll-summary.png' status 0
+   LockedHint no, VT tty7
+-- case single
+     0.010 ran 'loginctl lock-session 3' status 0
+     4.129 notify Mail/only -> id=5
+     5.274 ran 'loginctl unlock-session 3' status 0
+     5.359 ran 'sudo chvt 7' status 0
+     7.712 ran 'gnome-screenshot -f /var/tmp/.t004/ll-single.png' status 0
+    16.199 closed id=5 reason=1
+   LockedHint no, VT tty7
+-- case critical
+     0.008 ran 'loginctl lock-session 3' status 0
+     4.340 notify Sys/crit -> id=6
+     6.475 ran 'loginctl unlock-session 3' status 0
+     6.556 ran 'sudo chvt 7' status 0
+     8.577 ran 'gnome-screenshot -f /var/tmp/.t004/ll-critical.png' status 0
+   LockedHint no, VT tty7
+== nt2 ll 2026-12-19T19:15:15Z boot 2026-12-19 21:11:28; notify-osd 0.9.35+20.04.20191129-3+unity1 pid 2232; session 3; light-locker 2791; screensaver owner :1.78 pid 2791 (light-locker)
+-- case fs-at-unlock 19:15:16.334
+     0.005 ran 'sh -c 'xterm -fullscreen -e sleep 40 >/dev/null 2>&1 &'' status 0
+     3.247 ran 'loginctl lock-session 3' status 0
+     7.366 notify A/fa -> id=7
+     7.429 notify B/fb -> id=8
+     8.588 ran 'loginctl unlock-session 3' status 0
+     8.807 ran 'sh -c 'sudo chvt 7; xdotool mousemove_relative -- 1 1'' status 0
+     9.132 closed id=7 reason=1
+     9.132 closed id=8 reason=1
+    11.597 ran 'gnome-screenshot -f /var/tmp/.t004/nt2-ll-fs-at-unlock.png' status 0
+    11.683 ran 'pkill -u mike -x xterm' status 0
+   LockedHint no, VT tty7
+-- ScreenSaver signals (sender, member, value):
+   time=1797707715.830557 sender=org.freedesktop.DBus member=NameAcquired    string ":1.97"
+   time=1797707715.830596 sender=org.freedesktop.DBus member=NameLost    string ":1.97"
+   time=1797707719.610601 sender=:1.78 member=ActiveChanged    boolean true
+   time=1797707724.948435 sender=:1.78 member=ActiveChanged    boolean false
+== nt unity 2026-12-19T19:15:45Z boot 2026-12-19 21:11:28; notify-osd 0.9.35+20.04.20191129-3+unity1 pid 2232 LANG=LANG=ru_UA.UTF-8; session 3; light-locker none; screensaver owner 2819
+-- case summary
+     0.012 ran 'loginctl lock-session 3' status 0
+     4.221 notify Mail/m1 -> id=9
+     4.328 notify Chat/c1 -> id=10
+     4.405 notify Chat/c2 -> id=11
+     6.437 ran 'gnome-screenshot -f /var/tmp/.t004/unity-summary-locked.png' status 0
+     6.508 ran 'loginctl unlock-session 3' status 0
+     6.627 ran 'sudo chvt 7' status 0
+     7.285 closed id=9 reason=1
+     7.286 closed id=10 reason=1
+     7.286 closed id=11 reason=1
+     9.879 ran 'gnome-screenshot -f /var/tmp/.t004/unity-summary.png' status 0
+   LockedHint no, VT tty7
