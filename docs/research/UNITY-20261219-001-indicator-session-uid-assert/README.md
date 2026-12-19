@@ -64,7 +64,7 @@ owner and an empty cache.
 
 So my_get_user() passes the system-account check and asserts 1000 == 0.
 
-Why +unity2 reaches it: on_login1_manager_session_list_ready() (users.c:394) counts only
+Why +unity2 reaches it: on_login1_manager_session_list_ready() (seat filter at users.c:394 in b445fca) counts only
 sessions on the service's own seat. Before UNITY-20261214-003 the seat id was NULL in the
 systemd user service, no session matched, the login table never changed, and set_logins()
 never emitted "user-changed" for a logout. Since +unity2 the service finds seat0, so the
@@ -128,10 +128,10 @@ Readers of the AccountsUser proxies in users.c and what an empty cache does to e
 Change (indicator-session +unity3, one patch in src/backend-dbus/users.c):
 
 1. Two helpers read the cached "Uid" with g_dbus_proxy_get_cached_property() (the generated
-   getter cannot tell "missing" from 0; Uid is type `t`, read with g_variant_get_uint64):
+   getter cannot tell "missing" from 0; Uid is type `t`, read with g_variant_get_uint64, values above
+   G_MAXUINT rejected):
    `user_has_uid (au, &uid)` returns TRUE when the cached Uid exists, and
-   `user_is_loaded (au, uid)` returns TRUE when it exists and equals `uid` (compared as
-   guint64).
+   `user_is_loaded (au, uid)` returns TRUE when it exists and equals `uid`.
 2. my_get_user(): replace `g_assert (uid == accounts_user_get_uid (au))` with
    user_is_loaded(), checked before the SystemAccount test; when it fails, return NULL.
    service.c's add_user() ignores a NULL user and keeps its last entry.
@@ -176,17 +176,12 @@ Design Challenger: APPROVE, no blocking findings; its recommendations (the refre
 g-properties-changed, the two helper forms with a uint64 read, the daemon-restart and unit
 tests) are part of the design above.
 
-Regression scope (all as published in +unity2): Switch Account from the lock screen and from
-the session menu, the user list with two users, logout and poweroff. Tests:
-- the terminate-session reproduction: no assertion, the service keeps running or exits
-  normally;
-- a restart of accounts-daemon without a mask (it comes back through D-Bus activation) with
-  two users logged in: the Switch section still lists both with the right logged-in marks;
-- two-user Switch section and switching from the lock screen and the menu, logout, poweroff;
-- a unit case in tests/backend-dbus/test-users.cc (run by dh_auto_test): drop the mock
-  Accounts name, remove a session, expect no abort and get_user() returning NULL, then the
-  name back and the user rebuilt;
-- the package's whole test suite in the build.
+Regression scope (all as published in +unity2): Switch Account from Unity's lock screen and from
+the session menu, the user list with two users, logout and poweroff. Tests as run (see "Tests"):
+the unit test in scratch builds with the tests switched on (the package build runs none), the
+terminate-session reproduction, an accounts-daemon restart with two users logged in, another user's
+session ending while the daemon is down, switching from the lock screen and the menus, logout and
+poweroff on target.
 
 ## Implementation
 
@@ -205,4 +200,5 @@ buildinfo). The package build runs no unit tests (Ubuntu switched them off in -0
   scratch build of the fix also ran test-service (21), test-actions (18) and test-guest (5): all passed.
 - Target (gate/target-test.txt): the reproduction 0/2 (2/2 on +unity2), another user's session ending
   while accounts-daemon is down, an accounts-daemon restart with two users logged in, switching from
-  the menus, logout and poweroff: PASS.
+  the menus and from Unity's lock screen, logout and poweroff: PASS. The double password prompt seen
+  once (U3-S3) did not occur in a fixed sequence on either +unity2 or +unity3 (evidence/dp-check.txt).

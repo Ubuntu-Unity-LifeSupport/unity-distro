@@ -151,3 +151,49 @@ crash files: 0 indicator-session, newest: _usr_lib_x86_64-linux-gnu_cinnamon-ses
 0
 indicator pid 2478 (17.3.20+21.10.20210613.1-0ubuntu5+unity3)
 ((true, signature 's', [<{'active-user': <'mike'>, 'logged-in-users': <['mike']>}>]),)
+=== Unity lock screen Switch Account on +unity3 (fix/lockswitch.sh of UNITY-20261214-003; xdotool + libxdo3 installed for it)
+== lockswitch LS1 switch 2026-12-19T17:53:07Z; session 4; light-locker none; org.gnome.ScreenSaver owner pid 2903
+  locked: yes, VT tty7
+  click at 2026-12-19T17:53:14Z; VT tty9 after .234 s
+  15 1001 t1219u2 seat0 4282 user          - no -
+  16 1001 t1219u2 -     4409 manager       - no -
+   2 1000 mike    -     1198 manager       - no -
+   4 1000 mike    seat0 1372 user          - no -
+  42 1000 mike    -     8751 user          - no -
+  43  109 lightdm -     9021 manager-early - no -
+  c5  109 lightdm seat0 9015 greeter       - no -
+  indicator-session warnings since the click: 0
+   active: 4
+   session 15 t1219u2 LockedHint=yes
+   session 4 mike LockedHint=no
+== lockswitch LS2 switch 2026-12-19T17:53:38Z; session 4; light-locker none; org.gnome.ScreenSaver owner pid 2903
+  locked: yes, VT tty7
+  click at 2026-12-19T17:53:45Z; VT tty9 after .207 s
+  15 1001 t1219u2 seat0 4282 user          - no -
+  16 1001 t1219u2 -     4409 manager       - no -
+   2 1000 mike    -     1198 manager       - no -
+   4 1000 mike    seat0 1372 user          - no -
+  44 1000 mike    -     9259 user          - no -
+  45  109 lightdm -     9517 manager-early - no -
+  c6  109 lightdm seat0 9511 greeter       - no -
+  indicator-session warnings since the click: 0
+   active: 4
+   session 15 t1219u2 LockedHint=yes
+   session 4 mike LockedHint=no
+== lockswitch LS3 testtwo 2026-12-19T17:54:05Z; session 4; light-locker none; org.gnome.ScreenSaver owner pid 2903
+  locked: yes, VT tty7
+  click at 2026-12-19T17:54:13Z; VT tty9 after .359 s
+  15 1001 t1219u2 seat0 4282  user          - no -
+  16 1001 t1219u2 -     4409  manager       - no -
+   2 1000 mike    -     1198  manager       - no -
+   4 1000 mike    seat0 1372  user          - no -
+  46 1000 mike    -     9753  user          - no -
+  47  109 lightdm -     10004 manager-early - no -
+  c7  109 lightdm seat0 9997  greeter       - no -
+  indicator-session warnings since the click: 0
+LS1, LS2 (Switch Account) and LS3 (Test Two) from Unity's lock screen: greeter in 0.21-0.36 s (Mike preselected; Test Two for LS3), 0 indicator-session warnings
+indicator-session	17.3.20+21.10.20210613.1-0ubuntu5+unity3
+light-locker running
+0
+0
+no t1219u2
