@@ -195,3 +195,11 @@ The 50-entry cap and the 4 h age limit remain unit-test only.
   binaries are apt's candidate at their own versions.
 - Peer notice: ACK from A (gate/peer-ack.txt).
 - Target test record: gate/target-test.txt.
+
+## 7. Publication (2026-12-19)
+
+- Published at 19:06:52Z (publish record UNITY-20261214-004, snapshot unity-resolute-20261214-004). It is the first
+  publication of notify-osd, approved on the signer console (proposal 97399665b15497fd).
+- Target verification from Clean-2 against the live archive: PASS (gate/target-verification.txt, live-01..03,
+  live-shots/). target2 is back on Clean-2.
+
