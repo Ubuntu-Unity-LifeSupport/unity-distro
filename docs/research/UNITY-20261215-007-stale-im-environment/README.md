@@ -105,7 +105,9 @@ nothing unsets.
 
 DESIGN.md revision 2, after dc-round1.md (APPROVE with conditions).
 
-**Code.** unity-session b/UNITY-20261215-007 is b0f9628 + 1129d59, on +unity8 0df1b02. The version is left open (C):
+**Code.** unity-session b/UNITY-20261215-007 is b0f9628 + 1129d59 + dc69bf7 (the last one after the patch review; it
+leaves the five login-session variables out of the re-import and unquotes environment.d values), on +unity8 0df1b02.
+Patch reviews: dc-patch-round1.md REVISE, dc-patch-round2.md APPROVE. The version is left open (C):
 no changelog entry yet. In run-systemd-session, after the daemon-reload and before the target start:
 - re-import the Xsession environment (`dbus-update-activation-environment --systemd --all`);
 - for each IM variable the session lacks:
