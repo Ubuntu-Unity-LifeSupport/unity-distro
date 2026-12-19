@@ -81,3 +81,61 @@ non-critical bubbles while GetActive is true, then lay them out when it turns fa
 
 Side finding: the dropped notifications get no `NotificationClosed` signal. The freedesktop notification spec expects
 one for every closed notification, so a client waiting for it waits forever. It is low impact and recorded here only.
+
+## 5. Implementation, build and target test (2026-12-19)
+
+**Code.** notify-osd `b/UNITY-20261214-004` (github.com/Ubuntu-Unity-LifeSupport/notify-osd, created for this task)
+at `6b76c9b`: quilt patch `debian/patches/0002-Hold-notifications-that-arrive-while-the-screen-is-l.patch`, plus
+debian/ (Build-Depends autopoint and gettext, test-held in `override_dh_auto_test`, changelog
+0.9.35+20.04.20191129-3+unity1). Design: DESIGN.md revision 3 with DC rounds 1-3. Patch review: dc-patch-round1.md
+(REVISE) and dc-patch-round2.md (APPROVE).
+- Round 1 caught a startup blocker: the ActiveChanged watch registered the bus name before main did, so notify-osd
+  quit. Fixed: `stack_watch_screen_lock` runs after the name is registered.
+- Round 1 also caught a double lock read, GetActive on every Notify, a lost id on an append collapse, and the discard
+  close being sent before the Notify reply. All fixed.
+
+**Builds.**
+- Run 1: no orig tarball next to the tree.
+- Run 2: dnd.c lacked `#include "dnd.h"`.
+- Run 3: OK, source d7b8136, superseded.
+- Run 4 (build-unity1-b), source 6b76c9b:
+  - tarball 20261218T000000Z;
+  - test-held PASS (13 cases);
+  - `ru/LC_MESSAGES/notify-osd.mo` is in the deb;
+  - deb sha256 80841e91c4d41b0a3b6769ad5c2d2b6c5ae42f89bdd21221ab11f41c3c8c9a20.
+
+**Dev-chroot smoke test** (dev/, smoke-03; smoke-01 and smoke-02 are harness failures: missing GSettings schemas).
+Setup: the built src/notify-osd under Xvfb and dbus-run-session, with a test-only `org.gnome.ScreenSaver` stand-in
+(dev/ss-stub.c). 8 cases:
+- the name is owned and the daemon stays alive;
+- a held single and a summary work as designed;
+- critical and synchronous notifications are not held;
+- CloseNotification on a held id gives reason 3;
+- the locker already active at startup works.
+
+**Target.** target2 from Clean-2 (logs/40), with the live stack and the +unity1 deb (logs/41: dpkg -V clean, sha256 as
+built), then a cold boot. Cases come from `fix/nt.sh` with the test client `nclient` (dev/nclient.c): one D-Bus
+connection that prints Notify ids and NotificationClosed with times.
+
+| case | light-locker (logs/50) | Unity's lock (logs/51) |
+|---|---|---|
+| 3 notifications from 2 apps while locked | nothing on the lock screen; at unlock all 3 ids get reason 1 together and one summary is shown (shots/50/ll-summary.png) | the same (shots/51) |
+| a single one while locked | shown at unlock under its own id, reason 1 when it times out | the same |
+| unlocked, ordinary | shown, reason 1 after its timeout | the same |
+| critical while locked | shown at once, not held | the same |
+| volume OSD (synchronous), unlocked and locked | id 0, shown, never held, not in a summary (stock behaviour for synchronous bubbles) | the same |
+| replaces-id while locked, same sender | one entry, the id kept (8); shown at unlock | the same |
+| CloseNotification on a held id | reason 3 at once; nothing at unlock | the same |
+| re-lock with the summary queued behind a critical bubble | first unlock: a1 and b1 get reason 1, and the summary is queued; the re-lock folds it back; after the second unlock, one summary "3 … C, B, A" (shots/50/ll-relock-2.png) | the same |
+| fullscreen window, no lock | discarded, reason 1 right after the Notify reply (an async-safe order) | the same |
+
+**Summary text, on screen:**
+- ru (session locale ru_UA.UTF-8): «3 уведомления, пока экран был заблокирован», «Chat (2), Mail» (shots/50/ll-summary.png);
+- en (notify-osd restarted with LANG=C.UTF-8, logs/52): "3 notifications while the screen was locked", "Chat (2), Mail"
+  (shots/52/en-summary.png).
+
+**Known, recorded:**
+- A bubble already on screen at the lock times out behind it (design).
+- The body of a bubble moved from the live queue into the held list is filtered twice (dc-patch-round1 finding 6).
+- The dnd.h include guard typo is left as found.
+- Unchanged and covered only by the unit test: the 50-entry cap and the 4 h age limit.
