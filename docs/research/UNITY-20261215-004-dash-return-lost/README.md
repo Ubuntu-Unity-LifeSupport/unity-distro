@@ -246,3 +246,17 @@ confirmed the d4/d2 reading. Disclosed after its review:
 - *Cosmetic.* In DashView's constructor the new `resuming_connection_` line sits between the existing "If nux resets
   the focus…" comment and the code that comment describes. It is left as is, because moving it would change the
   tested source.
+
+## 7. Publication and check on the live archive
+
+- Published 2026-12-19T14:48:23Z in snapshot unity-resolute-20261215-004 (gate `gate/release-gate.json`, source
+  `a5c6572d`, signer proposal 76facb24b56de426, approved by policy).
+- Checked on target2 from Clean-2 against the live archive (`gate/target-verification.txt`, `gate/live-0*`):
+  - the apt candidate and the installed version are +unity23, and the debs' sha256 equal the gated build;
+  - the session's first search with Return at 0.2 s launched xterm when the 4.09 s search finished;
+  - warm pending, cancel and ordinary cases behave as in section 6;
+  - lock smoke is unchanged.
+  - Clean-2 was restored and confirmed afterwards (live-04).
+- The unity repository's default branch `unity/resolute` (github.com/Ubuntu-Unity-LifeSupport/unity) was
+  fast-forwarded from `aca5c04d` to the published `a5c6572d`. There were no open PRs. `git ls-remote` shows
+  `a5c6572d7ed39206154d0ae9640c60d1fa984bfc refs/heads/unity/resolute`.
