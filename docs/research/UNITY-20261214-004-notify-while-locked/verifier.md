@@ -65,4 +65,6 @@ These runs are kept but not counted.
 
 Two crash reports on this boot are unrelated to notify-osd:
 - `indicator-session-service` SIGABRT at poweroff (already in the backlog);
-- `light-locker` SIGABRT at session start on the install boot, journal "session_id is not set".
+- `light-locker` SIGABRT at session start, journal "session_id is not set". It happened on the Clean-2 boot
+  before the install, in the stock 1.8.0-3ubuntu4: the crash is dated 18:16:14 local, and dpkg.log has the upgrade
+  to +unity6 at 18:17:18. The executable timestamp in the report is March 2026.

@@ -1,0 +1,93 @@
+# smoke-04 2026-12-19T16:54:16Z: patch-queue tree with held_expire at each hold and two new test-held cases (dev chroot)
+build src rc=0 (warnings in held/stack/display/dnd/dbus/main.c: 0, new held.c: 0)
+== case startup-unlocked (locker active at start: 0)
+  owner of org.freedesktop.Notifications: (true,)
+    0.056 notify Mail/one -> id=1
+   10.246 closed id=1 reason=1
+  notify-osd alive: yes
+  mapped notify-osd windows: 1
+  log: (notify-osd:103): dbind-WARNING **: 16:54:21.446: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+  log: ** (notify-osd:103): WARNING **: 16:54:22.883: dnd_is_idle_inhibited(): got error "The name org.gnome.SessionManager was not provided by any .service files"
+== case lock-three-two-apps (locker active at start: 0)
+  owner of org.freedesktop.Notifications: (true,)
+    0.003 lock
+    0.059 notify Mail/m1 -> id=1
+    0.115 notify Chat/c1 -> id=2
+    0.173 notify Chat/c2 -> id=3
+    1.288 unlock
+    1.299 closed id=1 reason=1
+    1.299 closed id=2 reason=1
+    1.299 closed id=3 reason=1
+  notify-osd alive: yes
+  mapped notify-osd windows: 2
+  log: (notify-osd:139): dbind-WARNING **: 16:54:36.713: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+  log: ** (notify-osd:139): WARNING **: 16:54:39.430: dnd_is_idle_inhibited(): got error "The name org.gnome.SessionManager was not provided by any .service files"
+  log: WARNING: Glycin running without sandbox.
+  log: ** (notify-osd:139): WARNING **: 16:54:39.746: dnd_is_idle_inhibited(): got error "The name org.gnome.SessionManager was not provided by any .service files"
+== case lock-single (locker active at start: 0)
+  owner of org.freedesktop.Notifications: (true,)
+    0.003 lock
+    0.057 notify Mail/only -> id=1
+    1.166 unlock
+   11.462 closed id=1 reason=1
+  notify-osd alive: yes
+  mapped notify-osd windows: 1
+  log: (notify-osd:185): dbind-WARNING **: 16:54:43.180: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+  log: ** (notify-osd:185): WARNING **: 16:54:45.796: dnd_is_idle_inhibited(): got error "The name org.gnome.SessionManager was not provided by any .service files"
+  log: ** (notify-osd:185): WARNING **: 16:54:45.813: dnd_is_idle_inhibited(): got error "The name org.gnome.SessionManager was not provided by any .service files"
+== case critical-while-locked (locker active at start: 0)
+  owner of org.freedesktop.Notifications: (true,)
+    0.003 lock
+    0.108 notify Sys/crit -> id=1
+    2.219 unlock
+  notify-osd alive: yes
+  mapped notify-osd windows: 2
+  log: (notify-osd:221): dbind-WARNING **: 16:54:59.583: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+  log: ** (notify-osd:221): WARNING **: 16:55:01.069: dnd_is_idle_inhibited(): got error "The name org.gnome.SessionManager was not provided by any .service files"
+== case sync-while-locked (locker active at start: 0)
+  owner of org.freedesktop.Notifications: (true,)
+    0.006 lock
+    0.087 notify Vol/vol -> id=0
+    1.196 unlock
+    1.926 closed id=0 reason=1
+  notify-osd alive: yes
+  mapped notify-osd windows: 1
+  log: (notify-osd:257): dbind-WARNING **: 16:55:05.985: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+== case close-held (locker active at start: 0)
+  owner of org.freedesktop.Notifications: (true,)
+    0.002 lock
+    0.066 notify A/x -> id=1
+    0.706 close-call id=1
+    0.706 closed id=1 reason=3
+    1.321 unlock
+  notify-osd alive: yes
+  mapped notify-osd windows: 1
+  log: (notify-osd:293): dbind-WARNING **: 16:55:11.469: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+== case startup-locked (locker active at start: 1)
+  owner of org.freedesktop.Notifications: (true,)
+    0.002 notify Mail/early -> id=1
+    1.127 unlock
+   11.235 closed id=1 reason=1
+  notify-osd alive: yes
+  mapped notify-osd windows: 1
+  log: (notify-osd:329): dbind-WARNING **: 16:55:18.038: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+  log: ** (notify-osd:329): WARNING **: 16:55:20.578: dnd_is_idle_inhibited(): got error "The name org.gnome.SessionManager was not provided by any .service files"
+  log: ** (notify-osd:329): WARNING **: 16:55:20.624: dnd_is_idle_inhibited(): got error "The name org.gnome.SessionManager was not provided by any .service files"
+== case relock-summary-pending (locker active at start: 0)
+  owner of org.freedesktop.Notifications: (true,)
+    0.003 lock
+    0.056 notify A/a1 -> id=1
+    0.112 notify B/b1 -> id=2
+    0.726 unlock
+    0.757 closed id=1 reason=1
+    0.757 closed id=2 reason=1
+    1.136 lock
+    2.255 notify C/c1 -> id=4
+    2.872 unlock
+  notify-osd alive: yes
+  mapped notify-osd windows: 3
+  log: (notify-osd:365): dbind-WARNING **: 16:55:34.348: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+  log: ** (notify-osd:365): WARNING **: 16:55:36.496: dnd_is_idle_inhibited(): got error "The name org.gnome.SessionManager was not provided by any .service files"
+  log: WARNING: Glycin running without sandbox.
+  log: ** (notify-osd:365): WARNING **: 16:55:36.600: dnd_is_idle_inhibited(): got error "The name org.gnome.SessionManager was not provided by any .service files"
+  log: ** (notify-osd:365): WARNING **: 16:55:38.644: dnd_is_idle_inhibited(): got error "The name org.gnome.SessionManager was not provided by any .service files"
