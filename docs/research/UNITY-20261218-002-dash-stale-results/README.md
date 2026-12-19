@@ -113,3 +113,14 @@ the new results are flushed.
 **Gaps.** The lp:unity bzr revisions of #1159775 and MP 257205 were not read. No dash design spec text was found beyond
 LP #620945 and #729699 ("Enter activates the first displayed result").
 
+## 5. Outcome (2026-12-19): DEFERRED
+
+- The mechanism is proven: with a test-only scope restart, the wrong app is launched (w6, w7).
+- The natural trigger is not reachable on a default 26.04 session. applications.scope has `Timeout=-1`, so the
+  Applications scope does not idle-exit, and on a cold boot +unity23's wait applies.
+- DC round 1 prefers recording this as a known limit. The conditions a fix would need (option B, with the
+  same-text-reopen and error-path rules) are in dc-round1.md.
+- No package change.
+- Reopen if a wrong-app launch is reported in normal use, or if a scope crash or restart is seen while the dash shows
+  rows.
+
