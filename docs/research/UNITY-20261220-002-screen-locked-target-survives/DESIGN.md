@@ -174,3 +174,18 @@ Test plan additions:
    stamp path read by the startup decision and decides row 1, so a cache-directory stamp (LP #1600389) can never reach
    row 7. Writes and removals later in the session keep the live call (revision 3, item 1).
 3. **Item 2's text is corrected** in place (above).
+
+## Implementation conditions (dc-round4.md, APPROVE)
+
+1. `AutomaticLogin()` is called before the 1 s deadline starts and outside it. It has its own 2 × 500 ms timeouts and
+   must not use up row 7's budget.
+2. **Unity's display has one source:** `g_getenv("DISPLAY")`, used everywhere.
+   - Empty means unknown.
+   - The compare is exact.
+   - If anything is normalised, only a trailing `.N` screen suffix is stripped, on both sides.
+   - Both raw strings go on the INFO line.
+3. `Display` is read on the object path that `GetSession` returns, not on a path built by hand.
+4. Target test 1 passes only if it logs row 7 with both Display strings. Row 3 or row 5 there means "not fixed", not a
+   pass.
+5. The residual risk is recorded in README §6: GnomeSessionManager chooses its LockedHint session with its own lookup
+   by the same rule, and the two could diverge only through a race at startup with a second display session appearing.

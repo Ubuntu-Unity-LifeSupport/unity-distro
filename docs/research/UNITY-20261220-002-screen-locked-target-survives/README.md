@@ -7,7 +7,7 @@ task: UNITY-20261220-002
 title: after a session locked by Unity's own lockscreen is ended while locked, the next session of the user starts locked
 package: unity 7.7.1+26.04.20260306-0ubuntu3+unity23 (live)
 target_series: resolute
-status: INVESTIGATING (cause proved; NOT_FIXED; DC rounds 1-3 REVISE, DESIGN revision 4)
+status: READY_FOR_FIX (DESIGN revision 4, DC round 4 APPROVE with implementation conditions)
 ```
 
 ## 1. The report
@@ -115,6 +115,11 @@ It must also leave the normal light-locker path alone.
   private file path outside Unity, and it does not cover the stale stamp within one session.
 - **(C) both.** Not proposed: (A) alone covers the cases.
 
-Proposal: (A), with the Design Challenger to weigh it against (B) before any code.
+Proposal: (A), weighed against (B) by the Design Challenger: rounds 1-3 REVISE, round 4 APPROVE
+(dc-round1..4.md, DESIGN.md revision 4 with its implementation conditions).
+
+Residual risk (dc-round4 condition 5): GnomeSessionManager picks the session it writes LockedHint to by its own
+lookup, under the same rule (XDG_SESSION_ID, else User.Display). The stamp's id and that session could diverge only
+through a startup race in which a second display session of the user appears between the two lookups.
 
 target2 was restored to Clean-2 and confirmed in the guest afterwards (logs/08).
