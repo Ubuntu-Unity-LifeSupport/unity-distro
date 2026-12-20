@@ -7,7 +7,7 @@ task: UNITY-20261220-002
 title: after a session locked by Unity's own lockscreen is ended while locked, the next session of the user starts locked
 package: unity 7.7.1+26.04.20260306-0ubuntu3+unity23 (live)
 target_series: resolute
-status: INVESTIGATING (cause proved; existing fix NOT_FOUND / NOT_FIXED; design next)
+status: INVESTIGATING (cause proved; NOT_FIXED; DC round 1 REVISE, DESIGN revision 2)
 ```
 
 ## 1. The report
@@ -106,8 +106,10 @@ It must also leave the normal light-locker path alone.
 
 - **(A) unity: bind the stamp to the session.** Write the logind session id (the user's Display session, which is what
   Unity follows) into the stamp. At startup, prompt only if the stamp names the current session, or under an
-  automatic login, which keeps LP #1600389. This is the layer that owns the stamp, and it also covers the stale stamp
-  that survives a light-locker-unlocked session.
+  automatic login, which keeps LP #1600389. This is the layer that owns the stamp. A stale stamp left by a
+  light-locker-unlocked session is covered *across* sessions (the next session drops it), not within that session.
+  After dc-round1.md, a stamp naming another session is dropped only when that session is proved gone; see
+  DESIGN.md revision 2.
 - **(B) unity-session: remove `$XDG_RUNTIME_DIR/unity/locked.stamp` at session start.** run-systemd-session does this
   before unity7 starts, for non-automatic logins only. It is small and in our session package, but it encodes Unity's
   private file path outside Unity, and it does not cover the stale stamp within one session.
