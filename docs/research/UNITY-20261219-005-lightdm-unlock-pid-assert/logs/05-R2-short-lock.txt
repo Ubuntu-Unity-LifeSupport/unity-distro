@@ -1,0 +1,64 @@
+bash: строка 1: /var/log/lightdm/lightdm.log: Отказано в доступе
+lightdm.log line at lock: 
+locked at 01:14:46Z after 12s: VT tty8, LockedHint yes, greeter c4
+‣ Type=method_call Cookie=2 Timestamp="Sun 2026-12-20 01:14:35.503281 UTC" | Sender=:1.126 Destination=org.freedesktop.login1 Path=/org/freedesktop/login1 Interface=org.freedesktop.login1.Manager Member=LockSession | STRING "3";
+‣ Type=method_call Cookie=34 Timestamp="Sun 2026-12-20 01:14:35.530902 UTC" | Sender=:1.34 Destination=org.freedesktop.login1 Path=/org/freedesktop/login1/session/_33 Interface=org.freedesktop.login1.Session Member=SetLockedHint
+‣ Type=method_call Cookie=35 Timestamp="Sun 2026-12-20 01:14:45.548352 UTC" | Sender=:1.34 Destination=org.freedesktop.DisplayManager Path=/org/freedesktop/DisplayManager/Seat0 Interface=org.freedesktop.DisplayManager.Seat Membe
+‣ Type=method_call Cookie=64 Timestamp="Sun 2026-12-20 01:14:46.915877 UTC" | Sender=:1.19 Destination=org.freedesktop.login1 Path=/org/freedesktop/login1 Interface=org.freedesktop.login1.Manager Member=LockSession | STRING "3";
+‣ Type=method_call Cookie=65 Timestamp="Sun 2026-12-20 01:14:46.922363 UTC" | Sender=:1.19 Destination=org.freedesktop.login1 Path=/org/freedesktop/login1 Interface=org.freedesktop.login1.Manager Member=ActivateSession | STRING 
+‣ Type=method_call Cookie=14 Timestamp="Sun 2026-12-20 01:14:47.817299 UTC" | Sender=:1.148 Destination=org.freedesktop.DisplayManager Path=/org/freedesktop/DisplayManager Interface=org.freedesktop.DBus.Properties Member=Get | S
+‣ Type=method_call Cookie=15 Timestamp="Sun 2026-12-20 01:14:47.819330 UTC" | Sender=:1.148 Destination=org.freedesktop.DisplayManager Path=/org/freedesktop/DisplayManager/Session0 Interface=org.freedesktop.DBus.Properties Membe
+:1.0 860 systemd-logind
+:1.11 1019 python3
+:1.148 5158 lightdm-gtk-gre
+:1.19 1100 lightdm
+:1.2 1 systemd
+:1.34 1419 light-locker
+:1.39 2223 indicator-sessi
+[+947.46s] DEBUG: Seat seat0: Creating display server of type x
+[+947.46s] DEBUG: Using VT 8
+[+947.46s] DEBUG: Seat seat0: Starting local X display on VT 8
+[+947.79s] DEBUG: Seat seat0 changes active session to 
+[+948.14s] DEBUG: Seat seat0: Display server ready, starting session authentication
+[+948.14s] DEBUG: Session pid=5106: Started with service 'lightdm-greeter', username 'lightdm'
+[+948.16s] DEBUG: Session pid=5106: Authentication complete with return value 0: Success
+[+948.16s] DEBUG: Seat seat0: Session authenticated, running command
+[+948.38s] DEBUG: Process 5110 exited with return value 0
+[+948.38s] DEBUG: Session pid=5106: Running command /usr/lib/lightdm/lightdm-greeter-session /usr/sbin/lightdm-gtk-greeter
+[+948.83s] DEBUG: Activating VT 8
+[+948.83s] DEBUG: Locking login1 session 3
+[+948.83s] DEBUG: Activating login1 session c4
+[+948.84s] DEBUG: Seat seat0 changes active session to c4
+[+948.84s] DEBUG: Session c4 is already active
+[+948.84s] DEBUG: Seat seat0 changes active session to c4
+[+948.84s] DEBUG: Session c4 is already active
+[+949.27s] DEBUG: Greeter connected version=1.32.0 api=1 resettable=false
+[+949.76s] DEBUG: Greeter start authentication for mike
+[+949.76s] DEBUG: Session pid=5262: Started with service 'lightdm', username 'mike'
+[+949.87s] DEBUG: Session pid=5262: Got 1 message(s) from PAM
+[+949.87s] DEBUG: Prompt greeter with 1 message(s)
+R2 after first password (~67 s after lock) 01:16:05Z: VT tty7, LockedHint no, Active yes
+[+1017.19s] DEBUG: Continue authentication
+[+1017.29s] DEBUG: Session pid=5262: Authentication complete with return value 0: Success
+[+1017.29s] DEBUG: Authenticate result for user mike: Success
+[+1017.29s] DEBUG: User mike authorized
+[+1017.29s] DEBUG: Greeter sets language ru_UA.utf8
+[+1017.36s] DEBUG: Greeter requests session unity
+[+1017.36s] DEBUG: Seat seat0: Returning to existing user session mike
+[+1017.36s] DEBUG: Unlocking login1 session 3
+[+1017.37s] DEBUG: Activating VT 7
+[+1017.42s] DEBUG: Seat seat0: Stopping greeter
+[+1017.42s] DEBUG: Terminating login1 session c4
+[+1017.45s] DEBUG: Session pid=5106: Sending SIGTERM
+[+1017.45s] DEBUG: Activating login1 session 3
+[+1017.45s] DEBUG: Session pid=5262: Exited with return value 0
+[+1017.45s] DEBUG: Seat seat0: Session stopped
+[+1017.48s] DEBUG: Greeter closed communication channel
+[+1017.48s] DEBUG: Session pid=5106: Exited with return value 0
+[+1017.48s] DEBUG: Seat seat0: Session stopped
+[+1017.48s] DEBUG: Seat seat0: Stopping display server, no sessions require it
+[+1017.69s] DEBUG: Seat seat0 changes active session to 3
+[+1017.69s] DEBUG: Session 3 is already active
+[+1017.69s] DEBUG: Process 5076 exited with return value 0
+[+1017.69s] DEBUG: Releasing VT 8
+[+1017.69s] DEBUG: Seat seat0: Display server stopped
