@@ -7,7 +7,7 @@ task: UNITY-20261220-002
 title: after a session locked by Unity's own lockscreen is ended while locked, the next session of the user starts locked
 package: unity 7.7.1+26.04.20260306-0ubuntu3+unity23 (live)
 target_series: resolute
-status: INVESTIGATING (cause proved; NOT_FIXED; DC round 1 REVISE, DESIGN revision 2)
+status: INVESTIGATING (cause proved; NOT_FIXED; DC rounds 1-2 REVISE, DESIGN revision 3)
 ```
 
 ## 1. The report

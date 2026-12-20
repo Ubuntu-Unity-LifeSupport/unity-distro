@@ -1,4 +1,9 @@
-# UNITY-20261220-002 design, revision 2
+# UNITY-20261220-002 design, revision 3
+
+Revision 3 is revision 2 plus the six conditions of dc-round2.md (REVISE). They are listed in the section "Revision 3
+changes" at the end; where they conflict with the text above, they win.
+
+Revision 2 notes follow.
 
 Revision 2 follows dc-round1.md (REVISE). Changes from revision 1:
 - a stamp naming another session is removed only when that session is proved gone;
@@ -38,8 +43,8 @@ total, and cached:
 - Not `GetSessionByPID(getpid())`: compiz runs in a user service, which logind cannot map to a session
   (docs/DECISIONS.md, "`GetSessionByPID` fails for a process in a user service").
 
-An empty id, the path `/`, an error or a timeout means "unknown". `AutomaticLogin()` is called once at the same point,
-and the result is reused for the stamp location.
+An empty id, the path `/`, an error or a timeout means "unknown". `AutomaticLogin()` is asked at startup for the
+startup decision only. Writing and removing keep the live call in `GetLockStampFile()` (revision 3, item 1).
 
 **Writing.** `SaveLockStamp(true)` writes the cached id as the file's content. If the id is unknown it writes an empty
 stamp, which means a prompt next time, and logs why.
@@ -117,3 +122,33 @@ Target:
    - garbage content (row 4);
    - the id of the live ssh session (row 8);
    - a stamp with mode 000 (row 2).
+
+## Revision 3 changes (dc-round2.md conditions)
+
+1. **AutomaticLogin is not cached for the stamp location.** `GetLockStampFile()` keeps asking AccountsService at
+   every write and removal (lock, unlock, destructor), as today, so LP #1600389 behaves exactly as before. The value
+   read at startup is used only for row 1 of the startup decision.
+2. **Row 7 also needs the current session unlocked.** A stamp naming another session is removed only if that session
+   is NoSuchSession or `closing` **and** the current session's login1 `LockedHint` reads exactly false, within the
+   deadline. True, an error or a timeout means row 8 (prompt). This closes the case where the stamp named a wrong
+   session (another graphical session of the user, or an ssh `XDG_SESSION_ID` after a `compiz --replace` from ssh) and
+   the real session is locked. In R1-R3 the new session's LockedHint was false when Unity started, so the fix keeps
+   working. A gtest case covers it.
+3. **One deadline.** All lookups share one deadline of 1 s, started before the first call:
+   - XDG_SESSION_ID or GetUser + Display + Id;
+   - GetSession(stamped id) + State;
+   - the current LockedHint.
+   If it runs out before row 7's checks finish, the result is row 8. The XDG_SESSION_ID path costs no call.
+4. **Row 0 only for "no such file".** Row 0 applies only for `G_FILE_ERROR_NOENT`. Any other read error (EACCES,
+   EISDIR, ENOTDIR and so on) is row 2 (prompt).
+5. **NoSuchSession by error name.** Row 7 matches the D-Bus error name `org.freedesktop.login1.NoSuchSession`, never
+   the message text. Any other error is row 8.
+6. **The helper uses std types only.** `impl::LockStampDecision` takes std::string and bool inputs and a local enum for
+   the lookup results (unknown / gone / closing / alive / error), and returns a local enum (no-stamp, prompt, remove)
+   plus the row number. There are no glib or compiz types, so `test-unityshell-private` (tests/CMakeLists.txt:291)
+   keeps building as it is.
+
+Test plan additions:
+- a gtest case per new branch: row 7 with LockedHint true → prompt; a deadline-exceeded lookup → prompt; a non-NOENT
+  read error → prompt; NoSuchSession → remove; another error name → prompt;
+- on target, optionally, a stamp naming a `closing` session (the gtest case covers that branch).
