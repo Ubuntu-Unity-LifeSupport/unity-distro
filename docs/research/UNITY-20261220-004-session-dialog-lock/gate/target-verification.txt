@@ -1,0 +1,14 @@
+UNITY-20261220-004: live check of unity 7.7.1+26.04.20260306-0ubuntu3+unity24, target, 2026-12-20 ~05:00Z.
+
+Published 2026-12-20T04:59:39Z (snapshot unity-resolute-20261220-004, write-once record sha256
+8ece5aee1256204cc23c1fab6ade2084a1a557dfbe1af1bc7c0857a972f52091).
+
+- apt-get update on target: resolute InRelease from the repository; apt-cache policy unity: candidate and installed
+  7.7.1+26.04.20260306-0ubuntu3+unity24 from http://192.168.56.10:8080 resolute/main.
+- The repository's SHA256 of the five runtime debs equals the gate's (unity 9468fea1..., libunity-core-6.0-9
+  91e4c46a..., unity-services 7c1c220b..., unity-schemas 3ad7e2b8..., unity-uwidgets 6d309b9e...); the unity deb
+  downloaded from the repository hashes to 9468fea1110ebf9aed0404dc46cd76dcc5e10ad16cb1a25b8f36cb01732cdc6e.
+- The installed packages are these debs (dpkg -V clean); the target tests in target-test.txt ran on them.
+- Unity, the session and light-locker kept running; NTP synchronized.
+
+Result: PASS.

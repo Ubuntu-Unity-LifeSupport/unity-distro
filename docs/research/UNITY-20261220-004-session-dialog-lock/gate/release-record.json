@@ -1,0 +1,33 @@
+{
+ "task_id": "UNITY-20261220-004",
+ "package": "unity",
+ "target_series": "resolute",
+ "candidate_version": "7.7.1+26.04.20260306-0ubuntu3+unity24",
+ "source_commit": "401b99e4a2a48f9309b8ece94d4ef5a1d777aaa4",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/a/UNITY-20261220-004-u24",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261220-004-session-dialog-lock/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "diff a5c6572d..401b99e4 (session controller handler for logind's lock request, unit tests, changelog), unit tests 29/29 + mutations m1-m4 (ut/results), tested sources equal the code commit, binding of the tests to the publication build (401b99e4 rebuilt from the same tree as the tested e68e1091, all debs byte-identical; running library equals the deb's), target tests (dialog then lock with and without an inhibitor, dialog requested while locked x5 incl. after suspend, lock while not active), DC patch rounds 1-3, public wording (verifier.md), REVIEWED",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261220-004-session-dialog-lock/gate/target-test.txt",
+  "debs": {
+   "unity_7.7.1+26.04.20260306-0ubuntu3+unity24_amd64.deb": "9468fea1110ebf9aed0404dc46cd76dcc5e10ad16cb1a25b8f36cb01732cdc6e",
+   "libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity24_amd64.deb": "91e4c46abe7405861ea23945fb7394ad5d935178233e3437e877bcef82bc55dd",
+   "unity-services_7.7.1+26.04.20260306-0ubuntu3+unity24_amd64.deb": "7c1c220b5d4d8bff9359c4017c2578a8b0f56ff78fb7cffdcdd92c1dbcd06596",
+   "unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity24_all.deb": "3ad7e2b805d9d21abeca65f880848316f8440b79cd29c6c5f6167b76c375cfa7",
+   "unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity24_all.deb": "6d309b9ebe119fe6140a17d460a86fe0de3811ed5d20f0906db388ad2919a30f"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261220-004-session-dialog-lock/README.md",
+  "verification_record": "docs/research/UNITY-20261220-004-session-dialog-lock/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}

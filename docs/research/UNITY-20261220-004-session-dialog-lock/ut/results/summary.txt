@@ -1,0 +1,13 @@
+build fix rc=0
+test fix rc=0 [  PASSED  ] 29 tests. 
+build m1-no-visible-check rc=0
+test m1-no-visible-check rc=1 [  FAILED  ] TestSessionController.LockRequestWhileHiddenDoesNothing (0 ms) [  FAILED  ] TestSessionController.LockRequestAfterDestructionDoesNothing (0 ms) [  PASSED  ] 27 tests. [  FAILED  ] 2 tests, listed below: [  FAILED  ] TestSessionController.LockRequestWhileHiddenDoesNothing [  FAILED  ] TestSessionController.LockRequestAfterDestructionDoesNothing 
+build m2-no-forward-check rc=0
+test m2-no-forward-check rc=1 [  FAILED  ] TestSessionController.LockRequestWhileFadingOutDoesNotCancel (106 ms) [  FAILED  ] TestSessionController.TwoLockRequestsCancelOnce (76 ms) [  PASSED  ] 27 tests. [  FAILED  ] 2 tests, listed below: [  FAILED  ] TestSessionController.LockRequestWhileFadingOutDoesNotCancel [  FAILED  ] TestSessionController.TwoLockRequestsCancelOnce 
+build m3-no-handler rc=0
+test m3-no-handler rc=1 [  FAILED  ] TestSessionController.LockRequestCancelsAndHides (65 ms) [  FAILED  ] TestSessionController.TwoLockRequestsCancelOnce (53 ms) [  FAILED  ] TestSessionController.LockRequestWhileFadingInCancels (82 ms) [  PASSED  ] 26 tests. [  FAILED  ] 3 tests, listed below: [  FAILED  ] TestSessionController.LockRequestCancelsAndHides [  FAILED  ] TestSessionController.TwoLockRequestsCancelOnce [  FAILED  ] TestSessionController.LockRequestWhileFadingInCancels 
+build m4-no-input-blocked-check rc=0
+test m4-no-input-blocked-check rc=1 [  FAILED  ] TestSessionController.LockRequestWhileLockedDoesNotCancel (59 ms) [  FAILED  ] TestSessionController.LockRequestWhileInactiveDoesNotCancel (129 ms) [  PASSED  ] 27 tests. [  FAILED  ] 2 tests, listed below: [  FAILED  ] TestSessionController.LockRequestWhileLockedDoesNotCancel [  FAILED  ] TestSessionController.LockRequestWhileInactiveDoesNotCancel 
+build fix-again rc=0
+test fix-again rc=0 [  PASSED  ] 29 tests. 
+DONE
