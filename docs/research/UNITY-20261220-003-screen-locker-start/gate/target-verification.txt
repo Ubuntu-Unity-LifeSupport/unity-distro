@@ -1,0 +1,21 @@
+UNITY-20261220-003: live check of the published unity-session 49.4+unity12, target, 2026-12-20 01:53-01:56Z.
+
+Publication:
+- published 2026-12-20T01:52:03Z, snapshot unity-resolute-20261220-003, made on unity-resolute-20261212-015;
+- record /home/claude/coordinator/publish-records/UNITY-20261220-003.json.
+
+Install:
+- target-desktop with the published stack (unity +unity23, light-locker +unity6, lightdm +unity2), NTP synchronized;
+- apt's candidate for unity-session is 49.4+unity12 from the live archive; it was reinstalled from it, and the
+  downloaded deb has the sha256 of the gate deb (b081c9a4a7d7e72e9f66d362dd1a286aef2162b94417d9ac5d4bcf8d482b2b92);
+  dpkg -V is clean; the service is running.
+
+After a cold boot with autologin:
+- light-locker runs in the session's scope, started with GDK_GL=disable;
+- a lock requested right after the session appeared: light-locker locked the session (logind LockedHint yes); one
+  password unlocked it.
+
+User switching:
+- a switch to the greeter: light-locker locked the session within 2 s; logging in again returned to it.
+
+Result: PASS.
