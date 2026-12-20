@@ -1,0 +1,12 @@
+boot 2026-12-20 02:58:15, session 3, light-locker 1419
+locked at 00:59:56Z after 11s: VT tty8, LockedHint yes, greeter c1 on :1, greeter pid 3816
+at 01:13:10Z: VT tty8, sessions 2:-:manager 3:seat0:user 6:-:manager-early 8:-:user c1:seat0:greeter , greeter pid 3816, lightdm journal since lock:
+гру 20 02:59:55.754059 target2 lightdm[3768]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=109) by (uid=0)
+гру 20 02:59:56.344301 target2 lightdm[3768]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=109) by (uid=0)
+гру 20 02:59:55.754059 target2 lightdm[3768]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=109) by (uid=0)
+гру 20 02:59:55.782103 target2 systemd-logind[860]: New session 'c1' of user 'lightdm' with class 'greeter' and type 'x11'.
+гру 20 02:59:55.979110 target2 (systemd)[3790]: pam_unix(systemd-user:session): session opened for user lightdm(uid=109) by lightdm(uid=0)
+гру 20 02:59:55.983201 target2 systemd-logind[860]: New session '6' of user 'lightdm' with class 'manager-early' and type 'unspecified'.
+гру 20 02:59:56.342209 target2 systemd[1]: Started session-c1.scope - Session c1 of User lightdm.
+гру 20 02:59:56.344301 target2 lightdm[3768]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=109) by (uid=0)
+гру 20 03:05:05.420933 target2 systemd[3790]: launchpadlib-cache-clean.service - Clean up old files in the Launchpadlib cache skipped, unmet condition check ConditionPathExists=/var/lib/lightdm/.la

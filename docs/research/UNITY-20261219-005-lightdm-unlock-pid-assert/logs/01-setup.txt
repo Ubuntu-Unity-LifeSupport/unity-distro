@@ -1,0 +1,13 @@
+clean2: dirty 0, lightdm 1.32.0-6ubuntu4, NTP yes
+  update rc=0
+  install rc=0
+  ibus upgrade rc=0
+  liblightdm-gobject-1-0 1.32.0-6ubuntu4+unity2
+  light-locker 1.8.0-3ubuntu4+unity6
+  lightdm 1.32.0-6ubuntu4+unity2
+  unity-session 49.4+unity11
+Removed '/etc/systemd/system/timers.target.wants/apt-daily-upgrade.timer'.
+light-locker	1.8.0-3ubuntu4+unity6
+lightdm	1.32.0-6ubuntu4+unity2
+lightdm-gtk-greeter	2.0.9-0ubuntu3.1
+unity-session	49.4+unity11
