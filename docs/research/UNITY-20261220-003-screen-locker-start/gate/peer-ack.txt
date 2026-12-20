@@ -1,0 +1,7 @@
+UNITY-20261220-003: peer notice and acknowledgement, 2026-12-20.
+- Notice A -> B (~01:46Z): unity-session 49.4+unity12, d6bcf9c on the published +unity11 526badd; gate deb sha256
+  b081c9a4a7d7e72e9f66d362dd1a286aef2162b94417d9ac5d4bcf8d482b2b92; snapshot unity-resolute-20261220-003 on the
+  live unity-resolute-20261212-015, diff only unity-session +unity12 (source, all); one line in the conffile
+  /etc/X11/Xsession.d/53unity-session_light-locker (light-locker started with GDK_GL=disable) and the changelog.
+- B: ACK, no conflict; run-systemd-session and unity-session-greeter-keyboard untouched. B's own target2 runs will
+  note the unity-session version once target2 takes the live stack.

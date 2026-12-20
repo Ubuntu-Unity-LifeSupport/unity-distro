@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261220-003",
+  "package": "unity-session",
+  "target_series": "resolute",
+  "candidate_version": "49.4+unity12",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/a/unity-distro-1220-003/packages/unity-session",
+  "source_remote_ref": "origin/a/UNITY-20261220-003-u12",
+  "source_commit": "d6bcf9c1ca6cb46131207269e0a2c987545ea0b4",
+  "source_tree_hash": "15893fb25b7a924c7b772a6cec26b5917851aa47",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "diff 526badd..d6bcf9c (Xsession.d launcher line, changelog), the launcher's contract as a sourced Xsession.d script, binding of the tests to the publication build (the tested build is the publication build), target tests (cold boot with autologin and password login, user switching, Ctrl+Alt+L, suspend, the lock window, the process environment, the upgrade from +unity11), public wording (verifier.md)",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261220-003"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261220-003-screen-locker-start/build-gate/UNITY-20261220-003-unity-session-build-manifest.json",
+    "sha256": "c9d9ffebc0423867decae10d06add3e6117b82c81cbc542bcab93e53889e6a47"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261220-003-screen-locker-start/gate/evidence-manifest.json",
+    "sha256": "16c98a8cbc17c30eb5a66d81855089af485979a9e787fe3ee0542d64a423c543"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261220-003-screen-locker-start/gate/target-test.txt",
+        "sha256": "5d590adba99476e48051cf5db49019e24491b5148fee2ad102dbe459d6333e28"
+      },
+      "debs": {
+        "unity-session_49.4+unity12_all.deb": "b081c9a4a7d7e72e9f66d362dd1a286aef2162b94417d9ac5d4bcf8d482b2b92"
+      }
+    }
+  }
+}

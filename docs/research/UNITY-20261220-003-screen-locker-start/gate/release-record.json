@@ -1,0 +1,29 @@
+{
+ "task_id": "UNITY-20261220-003",
+ "package": "unity-session",
+ "target_series": "resolute",
+ "candidate_version": "49.4+unity12",
+ "source_commit": "d6bcf9c1ca6cb46131207269e0a2c987545ea0b4",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/a/UNITY-20261220-003-u12",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261220-003-screen-locker-start/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "diff 526badd..d6bcf9c (Xsession.d launcher line, changelog), the launcher's contract as a sourced Xsession.d script, binding of the tests to the publication build (the tested build is the publication build), target tests (cold boot with autologin and password login, user switching, Ctrl+Alt+L, suspend, the lock window, the process environment, the upgrade from +unity11), public wording (verifier.md)",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261220-003-screen-locker-start/gate/target-test.txt",
+  "debs": {
+   "unity-session_49.4+unity12_all.deb": "b081c9a4a7d7e72e9f66d362dd1a286aef2162b94417d9ac5d4bcf8d482b2b92"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261220-003-screen-locker-start/README.md",
+  "verification_record": "docs/research/UNITY-20261220-003-screen-locker-start/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}
