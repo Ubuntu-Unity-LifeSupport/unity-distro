@@ -1,0 +1,11 @@
+--- a/plugins/unityshell/src/UnityshellPrivate.cpp	2026-12-20 03:59:59.001106551 +0000
++++ b/plugins/unityshell/src/UnityshellPrivate.cpp	2026-12-20 03:59:59.037348645 +0000
+@@ -75,7 +75,7 @@
+   if (a.empty() || b.empty())
+     return false;
+ 
+-  return WithoutScreen(a) == WithoutScreen(b);
++  return true;
+ }
+ 
+ // Rows as in UNITY-20261220-002 DESIGN.md: any doubt prompts; a stamp is dropped only for a session that is gone.

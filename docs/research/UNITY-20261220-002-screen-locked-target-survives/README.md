@@ -7,7 +7,7 @@ task: UNITY-20261220-002
 title: after a session locked by Unity's own lockscreen is ended while locked, the next session of the user starts locked
 package: unity 7.7.1+26.04.20260306-0ubuntu3+unity23 (live)
 target_series: resolute
-status: READY_FOR_FIX (DESIGN revision 4, DC round 4 APPROVE with implementation conditions)
+status: IMPLEMENTING (unit tests and mutations pass; test build and target matrix next)
 ```
 
 ## 1. The report
@@ -123,3 +123,39 @@ lookup, under the same rule (XDG_SESSION_ID, else User.Display). The stamp's id 
 through a startup race in which a second display session of the user appears between the two lookups.
 
 target2 was restored to Clean-2 and confirmed in the guest afterwards (logs/08).
+
+## 7. Implementation (2026-12-20)
+
+unity, branch `b/UNITY-20261220-002` on the published +unity23 a5c6572d. It will be rebased onto +unity24
+(UNITY-20261220-004) before the gate. A's peer ACK: no overlap.
+
+- **7f92d677** `UnityshellPrivate.{h,cpp}`:
+  - `impl::DecideLockStamp()` implements rows 0-8 of DESIGN.md from plain inputs (std types and local enums only);
+  - `impl::IsPlainSessionId()` checks `[A-Za-z0-9]`, 1-64 characters;
+  - `impl::SameXDisplay()` compares exactly, after stripping only a trailing `.N` screen suffix on both sides;
+  - 11 gtest cases in `tests/test_unityshell_private.cpp`, one or more per row.
+- **071c4859** `unityshell.{cpp,h}`. `CheckLockStampAtStartup()` replaces the "file exists → prompt" check:
+  - `AutomaticLogin()` is asked once, before the deadline;
+  - one 1 s login1 deadline covers the whole chain: XDG_SESSION_ID → GetSession, or GetUser → User.Display, then
+    `Display` on the returned object path compared with `g_getenv("DISPLAY")`; the stamped session's GetSession
+    (NoSuchSession by D-Bus error name) and `State`; the current session's `LockedHint`;
+  - the stamp is read with `g_file_get_contents`, and only NOENT counts as no stamp;
+  - one INFO line gives the session lookup and one the decision;
+  - `SaveLockStamp(true)` writes the cached id (empty when unknown, with an INFO line);
+  - writes and removals keep the live `GetLockStampFile()`.
+- **8f38bd05** d/changelog: +unity25.
+
+**Unit tests**, in a dev chroot (`unit/mkchroot.sh`: mmdebstrap resolute plus unity's build-deps, as in
+UNITY-20261220-004; `unit/build.sh` builds `test-unityshell-private` and the unityshell plugin):
+- `test-unityshell-private`: **16 tests from 2 test suites ran, 16 PASSED**, exit 0 (unit/test-fix.log);
+- the unityshell plugin builds, exit 0 (unit/make-plugin-tail.log);
+- **mutations**, each applied for one build and reverted (unit/*.diff, unit/test-*.log):
+
+| mutation | what it breaks | result |
+|---|---|---|
+| m1-display-any | the display check always says "same" | caught: LockStampSameXDisplay fails, exit 1 |
+| m2-alive-gone | a live other session counts as gone | caught: LockStampOtherSessionOtherwisePrompts fails, exit 1 |
+| m3-no-hint | row 7 without the LockedHint condition | caught: LockStampOtherSessionOtherwisePrompts fails, exit 1 |
+| m4-error-gone | a lookup error or unknown counts as gone | caught: LockStampOtherSessionOtherwisePrompts fails, exit 1 |
+
+The package's full test suite runs in the test build (section 8).

@@ -1,0 +1,62 @@
+[==========] Running 16 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 4 tests from DeltaRestrainment
+[ RUN      ] DeltaRestrainment.RestrainOutWidth
+[       OK ] DeltaRestrainment.RestrainOutWidth (0 ms)
+[ RUN      ] DeltaRestrainment.RestrainOutHeight
+[       OK ] DeltaRestrainment.RestrainOutHeight (0 ms)
+[ RUN      ] DeltaRestrainment.RestrainOutX
+[       OK ] DeltaRestrainment.RestrainOutX (0 ms)
+[ RUN      ] DeltaRestrainment.RestrainOutY
+[       OK ] DeltaRestrainment.RestrainOutY (0 ms)
+[----------] 4 tests from DeltaRestrainment (0 ms total)
+
+[----------] 12 tests from TestUnityshellPrivate
+[ RUN      ] TestUnityshellPrivate.TestCreateActionString
+[       OK ] TestUnityshellPrivate.TestCreateActionString (0 ms)
+[ RUN      ] TestUnityshellPrivate.LockStampNoStamp
+[       OK ] TestUnityshellPrivate.LockStampNoStamp (0 ms)
+[ RUN      ] TestUnityshellPrivate.LockStampAutomaticLoginAlwaysPrompts
+[       OK ] TestUnityshellPrivate.LockStampAutomaticLoginAlwaysPrompts (0 ms)
+[ RUN      ] TestUnityshellPrivate.LockStampUnreadablePrompts
+[       OK ] TestUnityshellPrivate.LockStampUnreadablePrompts (0 ms)
+[ RUN      ] TestUnityshellPrivate.LockStampEmptyPrompts
+[       OK ] TestUnityshellPrivate.LockStampEmptyPrompts (0 ms)
+[ RUN      ] TestUnityshellPrivate.LockStampGarbagePrompts
+[       OK ] TestUnityshellPrivate.LockStampGarbagePrompts (0 ms)
+[ RUN      ] TestUnityshellPrivate.LockStampCurrentSessionUnknownPrompts
+[       OK ] TestUnityshellPrivate.LockStampCurrentSessionUnknownPrompts (0 ms)
+[ RUN      ] TestUnityshellPrivate.LockStampSameSessionPrompts
+[       OK ] TestUnityshellPrivate.LockStampSameSessionPrompts (0 ms)
+[ RUN      ] TestUnityshellPrivate.LockStampEndedSessionRemoved
+[       OK ] TestUnityshellPrivate.LockStampEndedSessionRemoved (0 ms)
+[ RUN      ] TestUnityshellPrivate.LockStampOtherSessionOtherwisePrompts
+/src/tests/test_unityshell_private.cpp:126: Failure
+Expected equality of these values:
+  d.action
+    Which is: 4-byte object <02-00 00-00>
+  action
+    Which is: 4-byte object <01-00 00-00>
+
+/src/tests/test_unityshell_private.cpp:127: Failure
+Expected equality of these values:
+  d.row
+    Which is: 7
+  row
+    Which is: 8
+
+[  FAILED  ] TestUnityshellPrivate.LockStampOtherSessionOtherwisePrompts (0 ms)
+[ RUN      ] TestUnityshellPrivate.LockStampSessionIdFormat
+[       OK ] TestUnityshellPrivate.LockStampSessionIdFormat (0 ms)
+[ RUN      ] TestUnityshellPrivate.LockStampSameXDisplay
+[       OK ] TestUnityshellPrivate.LockStampSameXDisplay (0 ms)
+[----------] 12 tests from TestUnityshellPrivate (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 16 tests from 2 test suites ran. (0 ms total)
+[  PASSED  ] 15 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] TestUnityshellPrivate.LockStampOtherSessionOtherwisePrompts
+
+ 1 FAILED TEST
+test exit 1

@@ -1,0 +1,11 @@
+--- a/plugins/unityshell/src/UnityshellPrivate.cpp	2026-12-20 03:59:59.244948083 +0000
++++ b/plugins/unityshell/src/UnityshellPrivate.cpp	2026-12-20 03:59:59.310801345 +0000
+@@ -104,7 +104,7 @@
+   if (stamp_id == current_id)
+     return {LockStampAction::PROMPT, 6};
+ 
+-  if ((stamped_session == LockStampSession::GONE || stamped_session == LockStampSession::CLOSING) &&
++  if ((stamped_session == LockStampSession::GONE || stamped_session == LockStampSession::CLOSING || stamped_session == LockStampSession::ERROR || stamped_session == LockStampSession::UNKNOWN) &&
+       current_locked_hint == LockedHintValue::NO)
+     return {LockStampAction::REMOVE, 7};
+ 
