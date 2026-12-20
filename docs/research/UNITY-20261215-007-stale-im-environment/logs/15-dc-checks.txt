@@ -1,0 +1,55 @@
+== (5) environment.d vs unset-environment 2026-12-19T21:43:57Z
+  after daemon-reload: GTK_IM_MODULE=ibus
+  generator prints: GTK_IM_MODULE=xim
+  after unset-environment: GTK_IM_MODULE=xim
+  after another daemon-reload: GTK_IM_MODULE=xim
+  test file removed, after reload: <unset>
+== (7) dbus session services without SystemdService=
+  com.canonical.AppMenu.Registrar.service: Exec=/usr/libexec/vala-panel/appmenu-registrar --gapplication-service
+  io.snapcraft.Launcher.service: Exec=/usr/bin/snap userd
+  io.snapcraft.Settings.service: Exec=/usr/bin/snap userd
+  nemo.FileManager1.service: Exec=/usr/bin/nemo --no-default-window
+  nemo.service: Exec=/usr/bin/nemo --no-default-window
+  org.fcitx.Fcitx5.service: Exec=/usr/bin/fcitx5
+  org.fedoraproject.Config.Printing.service: Exec=/usr/bin/scp-dbus-service
+  org.freedesktop.IBus.service: Exec=/usr/bin/ibus-daemon --replace --panel disable --xim
+  org.freedesktop.impl.portal.desktop.kwallet.service: Exec=/usr/bin/ksecretd
+  org.freedesktop.impl.portal.Secret.service: Exec=/usr/bin/gnome-keyring-daemon --start --foreground --components=secrets
+  org.freedesktop.portal.IBus.service: Exec=/usr/libexec/ibus-portal
+  org.freedesktop.secrets.service: Exec=/usr/bin/gnome-keyring-daemon --start --foreground --components=secrets
+  org.freedesktop.systemd1.service: Exec=/bin/false
+  org.gnome.ArchiveManager1.service: Exec=/usr/bin/file-roller --service
+  org.gnome.DiskUtility.service: Exec=/usr/bin/gnome-disks --gapplication-service
+  org.gnome.FileRoller.service: Exec=/usr/bin/file-roller --service
+  org.gnome.keyring.PrivatePrompter.service: Exec=/usr/libexec/gcr-prompter
+  org.gnome.keyring.service: Exec=/usr/bin/gnome-keyring-daemon --start --foreground --components=secrets
+  org.gnome.keyring.SystemPrompter.service: Exec=/usr/libexec/gcr-prompter
+  org.gnome.Mahjongg.service: Exec=/usr/games/gnome-mahjongg --gapplication-service
+  org.gnome.Mines.service: Exec=/usr/games/gnome-mines --gapplication-service
+  org.gnome.Rhythmbox3.service: Exec=/usr/bin/rhythmbox
+  org.gnome.Screenshot.service: Exec=/usr/bin/gnome-screenshot --gapplication-service
+  org.gnome.seahorse.Application.service: Exec=/usr/bin/seahorse --gapplication-service
+  org.gnome.Sudoku.service: Exec=/usr/games/gnome-sudoku --gapplication-service
+  org.kde.kded6.service: Exec=/usr/bin/kded6
+  org.kde.kiod6.service: Exec=/usr/lib/x86_64-linux-gnu/libexec/kf6/kiod6
+  org.kde.kioexecd6.service: Exec=/usr/lib/x86_64-linux-gnu/libexec/kf6/kiod6
+  org.kde.kpasswdserver6.service: Exec=/usr/lib/x86_64-linux-gnu/libexec/kf6/kiod6
+  org.kde.kssld6.service: Exec=/usr/lib/x86_64-linux-gnu/libexec/kf6/kiod6
+  org.kde.kwalletd5.service: Exec=/usr/bin/kwalletd6
+  org.kde.kwalletd6.service: Exec=/usr/bin/kwalletd6
+  org.kde.secretservicecompat.service: Exec=/usr/bin/ksecretd
+  org.mate.atril.Daemon.service: Exec=/usr/libexec/atrild
+  org.onboard.Onboard.service: Exec=/usr/bin/onboard
+  org.x.StatusNotifierWatcher.service: Exec=/usr/lib/x86_64-linux-gnu/xapps/xapp-sn-watcher
+  unity-scope-applications.service: Exec=/usr/bin/unity-scope-loader applications/applications.scope applications/scopes.scope
+  unity-scope-files-local.service: Exec=/usr/lib/x86_64-linux-gnu/unity-lens-files/unity-files-daemon
+  unity-scope-home.service: Exec=/usr/lib/x86_64-linux-gnu/unity-scope-home/unity-scope-home
+  unity-tweak-tool.service: Exec=/usr/bin/unity-tweak-tool
+== (3) Setenv refusals in this boot
+== dbus-activated processes now (mode run_im none) 2026-12-19T21:44:14Z
+  nemo-desktop (38161, parent systemd): CLUTTER_IM_MODULE=ibus GTK_IM_MODULE=ibus QT_IM_MODULE=ibus SDL_IM_MODULE=fcitx XMODIFIERS=@im=ibus 
+  manager: CLUTTER_IM_MODULE=ibus QT_IM_MODULE=ibus SDL_IM_MODULE=fcitx XMODIFIERS=@im=ibus 
+bus unix:path=/run/user/1000/bus
+method return time=1797716696.251885 sender=:1.664 -> destination=:1.663 serial=3 reply_serial=2
+40522 /usr/bin/gnome-screenshot --gapplication-service
+  gnome-screenshot service (40522, parent systemd): CLUTTER_IM_MODULE=ibus GTK_IM_MODULE=ibus QT_IM_MODULE=ibus SDL_IM_MODULE=fcitx XMODIFIERS=@im=ibus 

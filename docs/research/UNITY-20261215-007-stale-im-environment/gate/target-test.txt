@@ -1,0 +1,38 @@
+UNITY-20261215-007: target test of unity-session 49.4+unity10 (source 06263f3, sbuild run 1, build-unity10), target2,
+2026-12-19/20. Details are in README.md section 6, logs/41-48 and the fix/ scripts.
+
+**Target.**
+- target-desktop-2 from Clean-2, with the live archive stack (unity-session +unity9), fcitx5 and the Russian-install
+  keyboard state (logs/41).
+- The build-unity10 deb was installed as an upgrade from +unity9 with dpkg -i: dpkg -V clean, run-systemd-session
+  sha256 85e5ecc2… The deb's sha256 is listed at the end of this record.
+- Checks with `fix/u10check.sh`:
+  - envq.sh: the user manager, compiz, unity-settings-daemon and a D-Bus-activated gnome-screenshot;
+  - the five login-session variables in the manager;
+  - DISPLAY against the session;
+  - unity-indicator-appearance.
+- Logins and Super+Space were real keys through VirtualBox.
+
+**Results.**
+- **Autologin, cold boot, mode default (ibus)** (logs/42): ibus values everywhere, no XDG_* in the manager, DISPLAY :0.
+- **Q1, quick relogin ibus → none** (logs/44): none in the manager and compiz; empty in gnome-screenshot.
+- **Greeter Super+Space** (logs/45): xkb group 0 → 1 → 0, the password field stays empty.
+- **envd** (logs/46): `QT_IM_MODULES="wayland;fcitx;ibus"` and `GTK_IM_MODULE=xim` in `~/.config/environment.d`, mode
+  none. The manager and compiz have `QT_IM_MODULES=wayland;fcitx;ibus` and `GTK_IM_MODULE=xim`. The test file was
+  removed afterwards.
+- **E4, `loginctl terminate-session` → fcitx5, the manager kept alive** (logs/47): exactly the fcitx5 values in the
+  manager, compiz and gnome-screenshot.
+- **Second display, the manager kept alive by an ssh session** (logs/48): before the login on :1 the manager had
+  DISPLAY=:0; after it, DISPLAY=:1, as the session. unity-indicator-appearance runs on :1, active, NRestarts 0, no
+  errors.
+- **9 cold boots** (logs/43):
+  - in 1 of 7 with +unity10 (the first boot after install), compiz exited on an XSMP BadLength error from the session
+    manager;
+  - the other 6, including a second first boot from Clean-2, and the +unity9 control first boot were normal.
+  - Not attributed to the change (README §6, verifier.md); backlog UNITY-20261220-001.
+
+**Pre-existing, recorded:** a D-Bus activation of xdg-desktop-portal-gtk 2 s after the login on :1, before the
+session's imports, used the stale DISPLAY=:0 (logs/48).
+
+debs:
+unity-session_49.4+unity10_all.deb 739bb2227079123a919841c8dad7a40203cb441be92c2a8ca110678ee3dd985d

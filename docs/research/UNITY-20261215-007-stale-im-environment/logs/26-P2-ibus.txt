@@ -1,0 +1,17 @@
+== envq P2-ibus-after-none 2026-12-19T22:04:47Z boot 2026-12-19 23:15:07
+  im-config: ~/.xinputrc run_im ibus ; -m: default|ibus|ibus||ibus|
+  user manager pid 6873, since Sat 2026-12-19 23:21:20 EET
+  manager env: CLUTTER_IM_MODULE=ibus GTK_IM_MODULE=ibus QT_IM_MODULE=ibus XMODIFIERS=@im=ibus 
+  compiz (71764): CLUTTER_IM_MODULE=ibus GTK_IM_MODULE=ibus QT_IM_MODULE=ibus XMODIFIERS=@im=ibus 
+  IM daemons: ibus-daemon 70851 fcitx5 
+  manager DISPLAY: DISPLAY=:0 XAUTHORITY=/home/mike/.Xauthority ; session DISPLAY: DISPLAY=:0
+  D-Bus-activated gnome-screenshot (72971): CLUTTER_IM_MODULE=ibus GLFW_IM_MODULE=<empty> GTK_IM_MODULE=ibus QT_IM_MODULE=ibus SDL_IM_MODULE=<empty> XMODIFIERS=@im=ibus 
+  sessions: 16:-:manager 252:seat0:user 253:-:user 
+ibus-daemon: 70851 /usr/bin/ibus-daemon --daemonize --xim
+== emptyim 2026-12-19T22:04:50Z; mode run_im ibus
+  empty: xterm read 'helloempty', pluma saved 'helloempty'
+  absent: xterm read 'helloabsent', pluma saved 'helloabsent'
+  session: xterm read 'hellosession', pluma saved 'hellosession'
+== qtim 2026-12-19T22:05:34Z; mode run_im ibus; featherpad 1.6.3-0ubuntu1; ibus-daemon 70851; session XMODIFIERS=@im=ibus
+  empty: saved 'helloempty'
+  absent: saved 'helloabsent'
