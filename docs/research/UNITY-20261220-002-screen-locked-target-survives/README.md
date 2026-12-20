@@ -1,0 +1,118 @@
+# A session ended while locked by Unity makes the next session start locked (UNITY-20261220-002)
+
+Owner: agent B (target2). Assigned by C on 2026-12-20, from an observation in UNITY-20261212-015.
+
+```yaml
+task: UNITY-20261220-002
+title: after a session locked by Unity's own lockscreen is ended while locked, the next session of the user starts locked
+package: unity 7.7.1+26.04.20260306-0ubuntu3+unity23 (live)
+target_series: resolute
+status: INVESTIGATING (cause proved; existing fix NOT_FOUND / NOT_FIXED; design next)
+```
+
+## 1. The report
+
+- A session locked by Unity's own lockscreen was ended while still locked.
+- The user's systemd manager kept `unity-screen-locked.target` active.
+- The next session of the same user started locked.
+- It fails closed: nothing is exposed, but the user must enter the password twice and sees a lockscreen they did not
+  ask for.
+
+Unity's own lockscreen is in use when light-locker is not running, or when Unity's legacy locker is configured (screen
+reader or on-screen keyboard on, see UNITY-20261017-005).
+
+## 2. Reproduction (2026-12-20, target2)
+
+target2 from Clean-2 with the live archive stack (logs/01): unity +unity23, unity-session 49.4+unity12,
+light-locker +unity6. A cold boot, then for each run (`fix/runx.sh`, state with `fix/lockstate.sh`):
+- an ssh session keeps the user manager alive across the session end, as a second session or lingering does;
+- light-locker is ended (test-only), so Unity owns org.gnome.ScreenSaver;
+- `loginctl lock-session` locks with Unity's lockscreen:
+  - IsLocked true, LockedHint yes;
+  - unity-screen-locked.target active;
+  - unity-lock-guard@N running;
+- `loginctl terminate-session` while locked;
+- the next login is typed at the greeter.
+
+| run | the end | next session | notes |
+|---|---|---|---|
+| R1 (logs/03) | terminated while locked | **locked** about 20 s after login (LockedHint yes, the unlock greeter) | after the end: target active, unity7 and the lockscreen panel service failed, the guard unit gone |
+| R2 (logs/04) | the same, buses recorded | **locked** | session bus: the new Unity calls `org.gnome.ScreenSaver.Lock` on the new light-locker twice (03:33:44.83 and 44.99 UTC), 0.8 s after it requests its D-Bus names; light-locker then locks through LightDM |
+| R3 (logs/05, 07) | the same, uprobes on Unity's lockscreen controller | **locked** | the first entry in the new Unity is `OnLockRequested(prompt=true)` at its start, with no logind Lock and no D-Bus call before it |
+| C3 (logs/06) | the same, then `$XDG_RUNTIME_DIR/unity/locked.stamp` removed before the login (test-only) | **not locked** | no `OnLockRequested` in the new Unity |
+
+`unity-screen-locked.target` stays active after the end, as reported. However, run-systemd-session's stop of leftover
+units stops it at the next session start, before unity7 starts (R2: target stopped 05:33:24, unity7 started 05:33:35).
+It is a leftover, not the cause.
+
+## 3. Cause
+
+`plugins/unityshell/src/unityshell.cpp` (unity +unity23):
+- `OnScreenLocked()` writes a lock stamp: `SaveLockStamp(true)`, line 4134.
+- `OnScreenUnlocked()` removes it (line 4166), and so does `~UnityScreen()` for sessions that are not automatic logins
+  (line 521).
+- At startup, `InitUnityComponents` runs `if (g_file_test(GetLockStampFile()...)) session_->PromptLockScreen();`
+  (line 4308), so that a Unity restarted under a locked session locks again.
+- `GetLockStampFile()` (line 4182) is `$XDG_RUNTIME_DIR/unity/locked.stamp`, or the user's cache directory for an
+  automatic login.
+
+When the session ends while locked:
+- compiz dies with its X server;
+- neither the unlock nor the destructor runs, so the stamp stays;
+- `/run/user/UID` lives as long as the user's manager, so the stamp reaches the next session's Unity.
+
+That Unity prompts a lock at startup (R3). Because light-locker owns org.gnome.ScreenSaver there, Unity forwards the
+lock to it (`ForwardLockOnOther`, then `CallScreenSaver("Lock")`), which accounts for the two Lock calls of R2.
+
+Side effects:
+- A stale stamp also survives a whole later session if that session's lock is forwarded to light-locker and unlocked
+  there: Unity's `OnScreenUnlocked` does not run then. Seen in C3: the stamp from R3 was still present in the next,
+  unlocked session.
+- With an automatic login the stamp is in the cache directory and is not removed by the destructor (line 520), so it
+  also survives a reboot. That is intended upstream (section 5).
+
+## 4. What is not involved
+
+- The old session: it was removed 21 s before the new Unity started.
+- The wrong display session: User.Display pointed to the new session throughout; compiz has no XDG_SESSION_ID.
+- unity-lock-guard: its `--kill-retained` start covers only a session whose LockedHint is not "no".
+- light-locker on its own: it locks only because Unity calls Lock.
+- The leftover `unity-screen-locked.target`: stopped before the new Unity starts.
+
+## 5. Existing fixes (delegated search, 2026-12-20)
+
+- **Origin.** The stamp came in with unity 7.2.0+14.04.20140416-0ubuntu1 (git-ubuntu e6127528), for LP #1308572: a
+  lockscreen crash left the session unlocked, so a restarted Unity must lock again.
+  https://bugs.launchpad.net/unity/+bug/1308572
+- **Autologin.** unity 7.5.0+17.04.20170109-0ubuntu1 (be319827) moved the stamp to the cache directory under an
+  automatic login and kept it on exit, so that the screen stays locked after a reboot (LP #1600389).
+  https://bugs.launchpad.net/ubuntu/+source/unity/+bug/1600389
+- **No later change.** No later commit touches the stamp. This covers all git-ubuntu branches and
+  gitlab.com/ubuntu-unity/unity (HEAD 6f01ccb7, 2026-04-21). The stamp never records which session it belongs to.
+- **Other series.** resolute, stonking and tenacious carry the same 7.7.1+26.04.20260306-0ubuntu3. Debian has no unity
+  package.
+- **Reports.** No Launchpad report matches (searches for "locked.stamp", "starts locked", "locked after login").
+- **Gaps.** The original merge-proposal review was not read, and bug comments were not searched.
+
+Result: issue search NOT_FOUND; existing fix NOT_FIXED.
+
+## 6. What a fix must keep, and the options
+
+A fix must keep both intended behaviours:
+- a Unity that restarts under a locked session locks again (LP #1308572);
+- an automatic-login user stays locked after a reboot (LP #1600389).
+
+It must also leave the normal light-locker path alone.
+
+- **(A) unity: bind the stamp to the session.** Write the logind session id (the user's Display session, which is what
+  Unity follows) into the stamp. At startup, prompt only if the stamp names the current session, or under an
+  automatic login, which keeps LP #1600389. This is the layer that owns the stamp, and it also covers the stale stamp
+  that survives a light-locker-unlocked session.
+- **(B) unity-session: remove `$XDG_RUNTIME_DIR/unity/locked.stamp` at session start.** run-systemd-session does this
+  before unity7 starts, for non-automatic logins only. It is small and in our session package, but it encodes Unity's
+  private file path outside Unity, and it does not cover the stale stamp within one session.
+- **(C) both.** Not proposed: (A) alone covers the cases.
+
+Proposal: (A), with the Design Challenger to weigh it against (B) before any code.
+
+target2 was restored to Clean-2 and confirmed in the guest afterwards (logs/08).

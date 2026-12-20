@@ -1,0 +1,192 @@
+== lockstate before-R2 2026-12-20T03:32:58Z boot 2026-12-20 05:28:56, unity 7.7.1+26.04.20260306-0ubuntu3+unity23, unity-session 49.4+unity12
+  unity-screen-locked.target: ActiveState=inactive SubState=dead ActiveEnterTimestamp=Sun 2026-12-20 05:31:24 EET 
+  session 16: Display=:0 Active=yes State=active LockedHint=no 
+  org.gnome.ScreenSaver owner :1.111 pid 5003 (light-locker), GetActive (false,)
+  Unity IsLocked (false,); compiz 6399  light-locker 5003 
+R2 03:33:01Z: seat0 session 16; ending light-locker 5003
+== lockstate locked-by-unity 2026-12-20T03:33:13Z boot 2026-12-20 05:28:56, unity 7.7.1+26.04.20260306-0ubuntu3+unity23, unity-session 49.4+unity12
+  unity-screen-locked.target: ActiveState=active SubState=active ActiveEnterTimestamp=Sun 2026-12-20 05:33:07 EET 
+  session 16: Display=:0 Active=yes State=active LockedHint=yes 
+  org.gnome.ScreenSaver owner :1.186 pid 6399 (compiz), GetActive (true,)
+  Unity IsLocked (true,); compiz 6399  light-locker 
+  unity-screen-locked.target: ActiveState=active SubState=active ActiveEnterTimestamp=Sun 2026-12-20 05:33:07 EET 
+  unity-panel-service-lockscreen.service: ActiveState=failed SubState=failed ActiveEnterTimestamp=Sun 2026-12-20 05:33:16 EET 
+  unity7.service: ActiveState=failed SubState=failed ActiveEnterTimestamp=Sun 2026-12-20 05:31:55 EET 
+== lockstate next-login 2026-12-20T03:34:12Z boot 2026-12-20 05:28:56, unity 7.7.1+26.04.20260306-0ubuntu3+unity23, unity-session 49.4+unity12
+  user manager pid 1188 since Sun 2026-12-20 05:29:57 EET
+  unity-screen-locked.target: ActiveState=inactive SubState=dead ActiveEnterTimestamp=Sun 2026-12-20 05:33:07 EET 
+  unity-panel-service-lockscreen.service: ActiveState=failed SubState=failed ActiveEnterTimestamp=Sun 2026-12-20 05:33:16 EET 
+  unity7.service: ActiveState=active SubState=running ActiveEnterTimestamp=Sun 2026-12-20 05:33:35 EET 
+  lock guard units: 
+  session 25: Display=:0 Active=no State=online LockedHint=yes 
+  org.gnome.ScreenSaver owner :1.213 pid 8630 (light-locker), GetActive (true,)
+  Unity IsLocked ; compiz 9942  light-locker 8630 
+--- system bus lock calls after the session end:
+03:33:05.511551	Sender=:1.146	Path=/org/freedesktop/login1	Member=LockSession
+03:33:05.735974	Sender=:1.119	Path=/org/freedesktop/login1/session/_316	Member=SetLockedHint
+03:33:44.907275	Sender=:1.167	Path=/org/freedesktop/login1/session/_325	Member=SetLockedHint
+03:33:46.459764	Sender=:1.167	Path=/org/freedesktop/DisplayManager/Session2	Member=Lock
+03:33:46.459783	Sender=:1.167	Path=/org/freedesktop/DisplayManager/Session2	Member=Lock
+03:33:55.459547	Sender=:1.167	Path=/org/freedesktop/DisplayManager/Seat0	Member=SwitchToGreeter
+03:33:56.955932	Sender=:1.18	Path=/org/freedesktop/login1	Member=LockSession
+:1.1 853 systemd-logind
+:1.12 1000 python3
+:1.167 8630 light-locker
+:1.170 9465 indicator-sessi
+:1.176 9471 cinnamon-sessio
+:1.18 1100 lightdm
+:1.180 9552 unity-fallback-
+:1.182 9472 unity-settings-
+:1.187 9942 compiz
+:1.201 11109 lightdm-gtk-gre
+:1.3 1 systemd
+:1.5 847 polkitd
+:1.6 817 accounts-daemon
+‣ Type=method_call Cookie=3 Timestamp="Sun 2026-12-20 03:33:22.981706 UTC" | Sender=:1.213 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=RequestName | STRING "org.gnome.ScreenSaver"; | UINT32 6; | }; | 
+‣ Type=signal Cookie=49 Timestamp="Sun 2026-12-20 03:33:22.981730 UTC" | Sender=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=NameOwnerChanged | STRING "org.gnome.ScreenSaver"; | STRING ""; | STRING ":1.213"; | }; | 
+‣ Type=signal Cookie=3 Timestamp="Sun 2026-12-20 03:33:22.981738 UTC" | Sender=org.freedesktop.DBus Destination=:1.213 Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=NameAcquired | STRING "org.gnome.ScreenSaver"; | }; | 
+‣ Type=method_call Cookie=4 Timestamp="Sun 2026-12-20 03:33:22.983655 UTC" | Sender=:1.213 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=RequestName | STRING "org.freedesktop.ScreenSaver"; | UINT32 4; | }; | 
+‣ Type=signal Cookie=50 Timestamp="Sun 2026-12-20 03:33:22.983845 UTC" | Sender=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=NameOwnerChanged | STRING "org.freedesktop.ScreenSaver"; | STRING ""; | STRING ":1.213"; | }; | 
+‣ Type=signal Cookie=5 Timestamp="Sun 2026-12-20 03:33:22.983858 UTC" | Sender=org.freedesktop.DBus Destination=:1.213 Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=NameAcquired | STRING "org.freedesktop.ScreenSaver"; | }; | 
+‣ Type=method_call Cookie=66 Timestamp="Sun 2026-12-20 03:33:22.983873 UTC" | Sender=:1.139 Destination=:1.213 Path=/org/gnome/ScreenSaver Interface=org.freedesktop.DBus.Properties Member=GetAll | STRING "org.gnome.ScreenSaver"; | }; | 
+‣ Type=signal Cookie=10 Timestamp="Sun 2026-12-20 03:33:24.542694 UTC" | Sender=org.freedesktop.DBus Destination=:1.141 Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=NameLost | STRING "com.canonical.Unity.WindowStack"; | }; | 
+‣ Type=signal Cookie=31 Timestamp="Sun 2026-12-20 03:33:24.542719 UTC" | Sender=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=NameOwnerChanged | STRING "com.canonical.Unity.WindowStack"; | STRING ":1.141"; | STRING ""; | }; | 
+‣ Type=method_call Cookie=43 Timestamp="Sun 2026-12-20 03:33:24.549974 UTC" | Sender=:1.190 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=RemoveMatch | STRING "type='signal',sender='org.freedesktop.DBus',interface='org.freedesktop.DBus',member='N
+‣ Type=method_call Cookie=44 Timestamp="Sun 2026-12-20 03:33:24.549980 UTC" | Sender=:1.190 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=RemoveMatch | STRING "type='signal',sender='com.canonical.Unity.WindowStack',path='/com/canonical/Unity/Wind
+‣ Type=method_call Cookie=45 Timestamp="Sun 2026-12-20 03:33:24.549987 UTC" | Sender=:1.190 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=RemoveMatch | STRING "type='signal',sender='com.canonical.Unity.WindowStack',path='/com/canonical/Unity/Wind
+‣ Type=method_call Cookie=46 Timestamp="Sun 2026-12-20 03:33:24.557002 UTC" | Sender=:1.190 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=RemoveMatch | STRING "type='signal',sender='com.canonical.Unity.WindowStack',path='/com/canonical/Unity/Wind
+‣ Type=method_call Cookie=47 Timestamp="Sun 2026-12-20 03:33:24.557009 UTC" | Sender=:1.190 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=RemoveMatch | STRING "type='signal',sender='org.freedesktop.DBus',interface='org.freedesktop.DBus',member='N
+‣ Type=method_call Cookie=48 Timestamp="Sun 2026-12-20 03:33:24.557016 UTC" | Sender=:1.190 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=RemoveMatch | STRING "type='signal',sender='org.freedesktop.DBus',interface='org.freedesktop.DBus',member='N
+‣ Type=method_call Cookie=116 Timestamp="Sun 2026-12-20 03:33:24.573081 UTC" | Sender=:1.145 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=RemoveMatch | STRING "type='signal',sender='org.cinnamon.ScreenSaver',interface='org.cinnamon.ScreenSaver',
+‣ Type=method_call Cookie=117 Timestamp="Sun 2026-12-20 03:33:24.573110 UTC" | Sender=:1.145 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=RemoveMatch | STRING "type='signal',sender='org.freedesktop.DBus',interface='org.freedesktop.DBus',member='
+‣ Type=method_call Cookie=3 Timestamp="Sun 2026-12-20 03:33:29.591452 UTC" | Sender=:1.236 Destination=org.freedesktop.systemd1 Path=/org/freedesktop/systemd1 Interface=org.freedesktop.systemd1.Manager Member=StartUnit | STRING "unity-session.target"; | STRING "replace"; | }; | 
+‣ Type=method_call Cookie=5 Timestamp="Sun 2026-12-20 03:33:30.674115 UTC" | Sender=:1.240 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=AddMatch | STRING "type='signal',sender='org.freedesktop.DBus',interface='org.freedesktop.DBus',member='NameO
+‣ Type=method_call Cookie=6 Timestamp="Sun 2026-12-20 03:33:30.675138 UTC" | Sender=:1.240 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=GetNameOwner | STRING "org.gnome.ScreenSaver"; | }; | 
+‣ Type=method_call Cookie=7 Timestamp="Sun 2026-12-20 03:33:30.675476 UTC" | Sender=:1.240 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=AddMatch | STRING "type='signal',sender='org.gnome.ScreenSaver',interface='org.freedesktop.DBus.Properties',m
+‣ Type=method_call Cookie=8 Timestamp="Sun 2026-12-20 03:33:30.675784 UTC" | Sender=:1.240 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=AddMatch | STRING "type='signal',sender='org.gnome.ScreenSaver',interface='org.gnome.ScreenSaver',path='/org/
+‣ Type=method_call Cookie=9 Timestamp="Sun 2026-12-20 03:33:30.676447 UTC" | Sender=:1.240 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=StartServiceByName | STRING "org.gnome.ScreenSaver"; | UINT32 0; | }; | 
+‣ Type=method_call Cookie=10 Timestamp="Sun 2026-12-20 03:33:30.677191 UTC" | Sender=:1.240 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=AddMatch | STRING "type='signal',sender='org.freedesktop.DBus',interface='org.freedesktop.DBus',member='Name
+‣ Type=method_call Cookie=11 Timestamp="Sun 2026-12-20 03:33:30.677257 UTC" | Sender=:1.240 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=GetNameOwner | STRING "com.canonical.Unity"; | }; | 
+‣ Type=method_call Cookie=12 Timestamp="Sun 2026-12-20 03:33:30.677525 UTC" | Sender=:1.240 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=AddMatch | STRING "type='signal',sender='com.canonical.Unity',interface='org.freedesktop.DBus.Properties',me
+‣ Type=method_call Cookie=13 Timestamp="Sun 2026-12-20 03:33:30.677586 UTC" | Sender=:1.240 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=AddMatch | STRING "type='signal',sender='com.canonical.Unity',interface='com.canonical.Unity.Session',path='
+‣ Type=method_call Cookie=14 Timestamp="Sun 2026-12-20 03:33:30.678081 UTC" | Sender=:1.240 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=StartServiceByName | STRING "com.canonical.Unity"; | UINT32 0; | }; | 
+‣ Type=method_call Cookie=25 Timestamp="Sun 2026-12-20 03:33:30.681907 UTC" | Sender=:1.240 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=AddMatch | STRING "type='signal',sender='com.canonical.Unity',interface='org.freedesktop.DBus.Properties',me
+‣ Type=method_call Cookie=26 Timestamp="Sun 2026-12-20 03:33:30.682132 UTC" | Sender=:1.240 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=AddMatch | STRING "type='signal',sender='com.canonical.Unity',interface='org.gnome.SessionManager.EndSession
+‣ Type=method_call Cookie=27 Timestamp="Sun 2026-12-20 03:33:30.682364 UTC" | Sender=:1.240 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=GetNameOwner | STRING "com.canonical.Unity"; | }; | 
+‣ Type=method_call Cookie=28 Timestamp="Sun 2026-12-20 03:33:30.693914 UTC" | Sender=:1.240 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=GetNameOwner | STRING "org.gnome.ScreenSaver"; | }; | 
+‣ Type=method_call Cookie=30 Timestamp="Sun 2026-12-20 03:33:30.736722 UTC" | Sender=:1.240 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=GetNameOwner | STRING "com.canonical.Unity"; | }; | 
+‣ Type=method_call Cookie=32 Timestamp="Sun 2026-12-20 03:33:30.737691 UTC" | Sender=:1.240 Destination=:1.213 Path=/org/gnome/ScreenSaver Interface=org.freedesktop.DBus.Properties Member=GetAll | STRING "org.gnome.ScreenSaver"; | }; | 
+‣ Type=method_call Cookie=8 Timestamp="Sun 2026-12-20 03:33:32.753602 UTC" | Sender=:1.252 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=AddMatch | STRING "type='signal',sender='org.freedesktop.DBus',interface='org.freedesktop.DBus',member='NameO
+‣ Type=method_call Cookie=9 Timestamp="Sun 2026-12-20 03:33:32.754044 UTC" | Sender=:1.252 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=GetNameOwner | STRING "org.cinnamon.ScreenSaver"; | }; | 
+‣ Type=method_call Cookie=10 Timestamp="Sun 2026-12-20 03:33:32.754201 UTC" | Sender=:1.252 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=AddMatch | STRING "type='signal',sender='org.cinnamon.ScreenSaver',interface='org.cinnamon.ScreenSaver',path
+‣ Type=method_call Cookie=11 Timestamp="Sun 2026-12-20 03:33:32.754621 UTC" | Sender=:1.252 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=GetNameOwner | STRING "org.cinnamon.ScreenSaver"; | }; | 
+‣ Type=method_call Cookie=20 Timestamp="Sun 2026-12-20 03:33:33.444210 UTC" | Sender=:1.241 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=AddMatch | STRING "type='signal',sender='org.freedesktop.DBus',interface='org.freedesktop.DBus',member='Name
+‣ Type=method_call Cookie=21 Timestamp="Sun 2026-12-20 03:33:33.444497 UTC" | Sender=:1.241 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=GetNameOwner | STRING "com.canonical.Unity"; | }; | 
+--- calls to light-locker (:1.213) and lock/unit calls 03:33:34-03:33:47:
+‣ Type=method_call Cookie=21 Timestamp="Sun 2026-12-20 03:33:34.096078 UTC" | Sender=:1.262 Destination=:1.213 Path=/org/gnome/ScreenSaver Interface=org.gnome.ScreenSaver Member=GetActive | }; | 
+‣ Type=method_call Cookie=91 Timestamp="Sun 2026-12-20 03:33:35.406151 UTC" | Sender=:1.263 Destination=:1.213 Path=/org/gnome/ScreenSaver Interface=org.gnome.ScreenSaver Member=GetActive | }; | 
+‣ Type=method_call Cookie=99 Timestamp="Sun 2026-12-20 03:33:44.145233 UTC" | Sender=:1.263 Destination=:1.284 Path=/com/canonical/Unity/Session Interface=com.canonical.Unity.Session Member=IsLocked | }; | 
+‣ Type=method_call Cookie=823 Timestamp="Sun 2026-12-20 03:33:44.834881 UTC" | Sender=:1.284 Destination=:1.213 Path=/org/gnome/ScreenSaver Interface=org.gnome.ScreenSaver Member=Lock | }; | 
+‣ Type=method_call Cookie=847 Timestamp="Sun 2026-12-20 03:33:44.997998 UTC" | Sender=:1.284 Destination=:1.213 Path=/org/gnome/ScreenSaver Interface=org.gnome.ScreenSaver Member=Lock | }; | 
+--- who:
+:1.262 9496 nemo-desktop
+:1.263 9552 unity-fallback-
+:1.284 9942 compiz
+--- logind lines for sessions 16 and 25:
+гру 20 05:33:14.102746 target2 systemd-logind[853]: Removed session 16.
+--- compiz start and the stale target stop:
+гру 20 05:33:24.317945 target2 systemd[1188]: Stopped target unity-screen-locked.target - A target that, when running, represents the screen being locked.
+гру 20 05:33:35.675800 target2 systemd[1188]: Started unity7.service - Unity Shell v7.
+--- login1 user Display and session 16 now:
+(so) "25" "/org/freedesktop/login1/session/_325"
+Failed to get path for session '16': No session '16' known 
+--- system bus: PropertiesChanged/Display on user _1000 and session _316 03:33:10-03:33:46:
+‣ Type=signal Cookie=747 Timestamp="Sun 2026-12-20 03:33:14.230631 UTC" | Sender=:1.1 Path=/org/freedesktop/login1/user/_1000 Interface=org.freedesktop.DBus.Properties Member=PropertiesChanged | STRING "org.freedesktop.login1.User"; | ARRAY "{sv}" { | DICT_E
+‣ Type=signal Cookie=806 Timestamp="Sun 2026-12-20 03:33:21.811803 UTC" | Sender=:1.1 Path=/org/freedesktop/login1/user/_1000 Interface=org.freedesktop.DBus.Properties Member=PropertiesChanged | STRING "org.freedesktop.login1.User"; | ARRAY "{sv}" { | DICT_E
+‣ Type=signal Cookie=826 Timestamp="Sun 2026-12-20 03:33:27.866155 UTC" | Sender=:1.1 Path=/org/freedesktop/login1/user/_1000 Interface=org.freedesktop.DBus.Properties Member=PropertiesChanged | STRING "org.freedesktop.login1.User"; | ARRAY "{sv}" { | DICT_E
+‣ Type=signal Cookie=831 Timestamp="Sun 2026-12-20 03:33:28.153308 UTC" | Sender=:1.1 Path=/org/freedesktop/login1/user/_1000 Interface=org.freedesktop.DBus.Properties Member=PropertiesChanged | STRING "org.freedesktop.login1.User"; | ARRAY "{sv}" { | DICT_E
+‣ Type=signal Cookie=848 Timestamp="Sun 2026-12-20 03:33:31.691718 UTC" | Sender=:1.1 Path=/org/freedesktop/login1/user/_1000 Interface=org.freedesktop.DBus.Properties Member=PropertiesChanged | STRING "org.freedesktop.login1.User"; | ARRAY "{sv}" { | DICT_E
+‣ Type=method_call Cookie=3 Timestamp="Sun 2026-12-20 03:33:31.927235 UTC" | Sender=:1.175 Destination=org.freedesktop.login1 Path=/org/freedesktop/login1/user/_1000 Interface=org.freedesktop.DBus.Properties Member=Get | STRING "org.freedesktop.login1.User";
+‣ Type=signal Cookie=880 Timestamp="Sun 2026-12-20 03:33:32.325930 UTC" | Sender=:1.1 Path=/org/freedesktop/login1/user/_1000 Interface=org.freedesktop.DBus.Properties Member=PropertiesChanged | STRING "org.freedesktop.login1.User"; | ARRAY "{sv}" { | DICT_E
+‣ Type=method_call Cookie=10 Timestamp="Sun 2026-12-20 03:33:32.633660 UTC" | Sender=:1.176 Destination=org.freedesktop.login1 Path=/org/freedesktop/login1/user/_1000 Interface=org.freedesktop.DBus.Properties Member=Get | STRING "org.freedesktop.login1.User"
+‣ Type=signal Cookie=946 Timestamp="Sun 2026-12-20 03:33:35.780736 UTC" | Sender=:1.1 Path=/org/freedesktop/login1/user/_1000 Interface=org.freedesktop.DBus.Properties Member=PropertiesChanged | STRING "org.freedesktop.login1.User"; | ARRAY "{sv}" { | DICT_E
+‣ Type=signal Cookie=963 Timestamp="Sun 2026-12-20 03:33:36.511622 UTC" | Sender=:1.1 Path=/org/freedesktop/login1/user/_1000 Interface=org.freedesktop.DBus.Properties Member=PropertiesChanged | STRING "org.freedesktop.login1.User"; | ARRAY "{sv}" { | DICT_E
+гру 20 05:33:35.111884 target2 dbus-daemon[1249]: [session uid=1000 pid=1249 pidfd=5] Activating via systemd: service name='org.gtk.vfs.AfcVolumeMonitor' unit='gvfs-afc-volume-monitor.service' requested by ':1.263' (uid=1000 pi
+гру 20 05:33:38.780920 target2 compiz[9942]: /usr/bin/compiz (core) - Info: Loading plugin: session
+гру 20 05:33:38.781460 target2 compiz[9942]: /usr/bin/compiz (core) - Info: Starting plugin: session
+гру 20 05:33:41.180215 target2 compiz[9942]: WARN  2026-12-20 05:33:41 unity.glib.dbus.server GLibDBusServer.cpp:605 Can't register object 'org.gnome.SessionManager.EndSessionDialog' yet as we don't have a connection, waiting f
+гру 20 05:33:42.985878 target2 compiz[9942]: WARN  2026-12-20 05:33:42 unity.glib.dbus.server GLibDBusServer.cpp:605 Can't register object 'com.canonical.Unity.Session' yet as we don't have a connection, waiting for it...
+гру 20 05:33:42.986287 target2 compiz[9942]: WARN  2026-12-20 05:33:42 unity.glib.dbus.server GLibDBusServer.cpp:605 Can't register object 'org.gnome.ScreenSaver' yet as we don't have a connection, waiting for it...
+--- calls to compiz (:1.284) and from compiz, 03:33:42-03:33:45 (no Get/AddMatch):
+‣ Type=method_call Cookie=387 Timestamp="Sun 2026-12-20 03:33:42.000608 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=Remove | ARRAY "y" { | BYTE 47; | BYTE 104; | BYTE 
+‣ Type=method_call Cookie=388 Timestamp="Sun 2026-12-20 03:33:42.005211 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=GetTreeFromDevice | UINT32 0; | UINT32 33; | }; | 
+‣ Type=method_call Cookie=389 Timestamp="Sun 2026-12-20 03:33:42.007263 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=Remove | ARRAY "y" { | BYTE 47; | BYTE 104; | BYTE 
+‣ Type=method_call Cookie=390 Timestamp="Sun 2026-12-20 03:33:42.011202 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=GetTreeFromDevice | UINT32 0; | UINT32 33; | }; | 
+‣ Type=method_call Cookie=391 Timestamp="Sun 2026-12-20 03:33:42.012946 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=Remove | ARRAY "y" { | BYTE 47; | BYTE 104; | BYTE 
+‣ Type=method_call Cookie=392 Timestamp="Sun 2026-12-20 03:33:42.018080 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=GetTreeFromDevice | UINT32 0; | UINT32 33; | }; | 
+‣ Type=method_call Cookie=393 Timestamp="Sun 2026-12-20 03:33:42.019402 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=Remove | ARRAY "y" { | BYTE 47; | BYTE 104; | BYTE 
+‣ Type=method_call Cookie=394 Timestamp="Sun 2026-12-20 03:33:42.024441 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=GetTreeFromDevice | UINT32 0; | UINT32 33; | }; | 
+‣ Type=method_call Cookie=395 Timestamp="Sun 2026-12-20 03:33:42.024914 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=Remove | ARRAY "y" { | BYTE 47; | BYTE 104; | BYTE 
+‣ Type=method_call Cookie=396 Timestamp="Sun 2026-12-20 03:33:42.031950 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=GetTreeFromDevice | UINT32 0; | UINT32 33; | }; | 
+‣ Type=method_call Cookie=397 Timestamp="Sun 2026-12-20 03:33:42.033066 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=Remove | ARRAY "y" { | BYTE 47; | BYTE 104; | BYTE 
+‣ Type=method_call Cookie=398 Timestamp="Sun 2026-12-20 03:33:42.037836 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=GetTreeFromDevice | UINT32 0; | UINT32 33; | }; | 
+‣ Type=method_call Cookie=399 Timestamp="Sun 2026-12-20 03:33:42.038975 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=Remove | ARRAY "y" { | BYTE 47; | BYTE 104; | BYTE 
+‣ Type=method_call Cookie=400 Timestamp="Sun 2026-12-20 03:33:42.049023 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=GetTreeFromDevice | UINT32 0; | UINT32 33; | }; | 
+‣ Type=method_call Cookie=401 Timestamp="Sun 2026-12-20 03:33:42.052038 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=Remove | ARRAY "y" { | BYTE 47; | BYTE 104; | BYTE 
+‣ Type=method_call Cookie=402 Timestamp="Sun 2026-12-20 03:33:42.064123 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=GetTreeFromDevice | UINT32 0; | UINT32 33; | }; | 
+‣ Type=method_call Cookie=403 Timestamp="Sun 2026-12-20 03:33:42.066099 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=Remove | ARRAY "y" { | BYTE 47; | BYTE 104; | BYTE 
+‣ Type=method_call Cookie=404 Timestamp="Sun 2026-12-20 03:33:42.071775 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=GetTreeFromDevice | UINT32 0; | UINT32 33; | }; | 
+‣ Type=method_call Cookie=405 Timestamp="Sun 2026-12-20 03:33:42.074123 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=Remove | ARRAY "y" { | BYTE 47; | BYTE 104; | BYTE 
+‣ Type=method_call Cookie=406 Timestamp="Sun 2026-12-20 03:33:42.078759 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=GetTreeFromDevice | UINT32 0; | UINT32 33; | }; | 
+‣ Type=method_call Cookie=407 Timestamp="Sun 2026-12-20 03:33:42.080896 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=Remove | ARRAY "y" { | BYTE 47; | BYTE 104; | BYTE 
+‣ Type=method_call Cookie=408 Timestamp="Sun 2026-12-20 03:33:42.090562 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=GetTreeFromDevice | UINT32 0; | UINT32 33; | }; | 
+‣ Type=method_call Cookie=409 Timestamp="Sun 2026-12-20 03:33:42.091574 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=Remove | ARRAY "y" { | BYTE 47; | BYTE 104; | BYTE 
+‣ Type=method_call Cookie=410 Timestamp="Sun 2026-12-20 03:33:42.099989 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=GetTreeFromDevice | UINT32 0; | UINT32 33; | }; | 
+‣ Type=method_call Cookie=411 Timestamp="Sun 2026-12-20 03:33:42.103841 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=Remove | ARRAY "y" { | BYTE 47; | BYTE 104; | BYTE 
+‣ Type=method_call Cookie=412 Timestamp="Sun 2026-12-20 03:33:42.109911 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=GetTreeFromDevice | UINT32 0; | UINT32 33; | }; | 
+‣ Type=method_call Cookie=413 Timestamp="Sun 2026-12-20 03:33:42.112182 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=Remove | ARRAY "y" { | BYTE 47; | BYTE 104; | BYTE 
+‣ Type=method_call Cookie=414 Timestamp="Sun 2026-12-20 03:33:42.125716 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=GetTreeFromDevice | UINT32 0; | UINT32 33; | }; | 
+‣ Type=method_call Cookie=415 Timestamp="Sun 2026-12-20 03:33:42.126757 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=Remove | ARRAY "y" { | BYTE 47; | BYTE 104; | BYTE 
+‣ Type=method_call Cookie=416 Timestamp="Sun 2026-12-20 03:33:42.134806 UTC" | Sender=:1.284 Destination=:1.232 Path=/org/gtk/vfs/metadata Interface=org.gtk.vfs.Metadata Member=GetTreeFromDevice | UINT32 0; | UINT32 33; | }; | 
+
+   9552 /usr/lib/unity-settings-daemon/unity-fallback-mount-helper
+‣ Type=method_call Cookie=596 Timestamp="Sun 2026-12-20 03:33:43.976118 UTC" | Sender=:1.284 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=RequestName | STRING "org.gnome.Shell"; | UINT32 0; | }; | 
+‣ Type=signal Cookie=127 Timestamp="Sun 2026-12-20 03:33:43.976820 UTC" | Sender=org.freedesktop.DBus Destination=:1.284 Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=NameAcquired | STRING "org.gnome.Shell"; | }; | 
+‣ Type=method_call Cookie=600 Timestamp="Sun 2026-12-20 03:33:43.979890 UTC" | Sender=:1.284 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=StartServiceByName | STRING "com.canonical.Unity.Panel.Service.Desk
+‣ Type=method_call Cookie=601 Timestamp="Sun 2026-12-20 03:33:43.980305 UTC" | Sender=:1.284 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=RequestName | STRING "org.gnome.Shell"; | UINT32 0; | }; | 
+‣ Type=method_call Cookie=605 Timestamp="Sun 2026-12-20 03:33:43.982075 UTC" | Sender=:1.284 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=StartServiceByName | STRING "org.gnome.SessionManager"; | UINT32 0;
+‣ Type=method_call Cookie=607 Timestamp="Sun 2026-12-20 03:33:43.986007 UTC" | Sender=:1.284 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=RequestName | STRING "com.canonical.Unity.Launcher"; | UINT32 0; | 
+‣ Type=signal Cookie=140 Timestamp="Sun 2026-12-20 03:33:43.986064 UTC" | Sender=org.freedesktop.DBus Destination=:1.284 Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=NameAcquired | STRING "com.canonical.Unity.Launcher"; | }; | 
+‣ Type=method_call Cookie=609 Timestamp="Sun 2026-12-20 03:33:43.987717 UTC" | Sender=:1.284 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=RequestName | STRING "com.canonical.Unity"; | UINT32 0; | }; | 
+‣ Type=signal Cookie=144 Timestamp="Sun 2026-12-20 03:33:43.987746 UTC" | Sender=org.freedesktop.DBus Destination=:1.284 Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=NameAcquired | STRING "com.canonical.Unity"; | }; | 
+‣ Type=method_call Cookie=614 Timestamp="Sun 2026-12-20 03:33:44.007824 UTC" | Sender=:1.284 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=StartServiceByName | STRING "com.canonical.hud"; | UINT32 0; | }; |
+‣ Type=method_call Cookie=615 Timestamp="Sun 2026-12-20 03:33:44.007989 UTC" | Sender=:1.284 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=RequestName | STRING "com.canonical.Unity"; | UINT32 0; | }; | 
+‣ Type=method_call Cookie=616 Timestamp="Sun 2026-12-20 03:33:44.008589 UTC" | Sender=:1.284 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=RequestName | STRING "org.gnome.ScreenSaver"; | UINT32 3; | }; | 
+‣ Type=method_call Cookie=621 Timestamp="Sun 2026-12-20 03:33:44.080982 UTC" | Sender=:1.284 Destination=:1.252 Path=/org/gnome/SessionManager Interface=org.gnome.SessionManager Member=CanShutdown | }; | 
+‣ Type=method_call Cookie=629 Timestamp="Sun 2026-12-20 03:33:44.140845 UTC" | Sender=:1.284 Destination=:1.283 Path=/com/canonical/Unity/Panel/Service Interface=com.canonical.Unity.Panel.Service Member=GetIconPaths | }; | 
+‣ Type=method_call Cookie=630 Timestamp="Sun 2026-12-20 03:33:44.141110 UTC" | Sender=:1.284 Destination=:1.283 Path=/com/canonical/Unity/Panel/Service Interface=com.canonical.Unity.Panel.Service Member=Sync | }; | 
+‣ Type=method_call Cookie=631 Timestamp="Sun 2026-12-20 03:33:44.144272 UTC" | Sender=:1.284 Destination=:1.283 Path=/com/canonical/Unity/Panel/Service Interface=com.canonical.Unity.Panel.Service Member=CloseActiveEntry | }; | 
+‣ Type=method_call Cookie=636 Timestamp="Sun 2026-12-20 03:33:44.145196 UTC" | Sender=:1.284 Destination=org.freedesktop.DBus Path=/org/freedesktop/DBus Interface=org.freedesktop.DBus Member=StartServiceByName | STRING "org.gnome.ScreenSaver"; | UINT32 0; | 
+‣ Type=method_call Cookie=99 Timestamp="Sun 2026-12-20 03:33:44.145233 UTC" | Sender=:1.263 Destination=:1.284 Path=/com/canonical/Unity/Session Interface=com.canonical.Unity.Session Member=IsLocked | }; | 
+‣ Type=method_call Cookie=190 Timestamp="Sun 2026-12-20 03:33:44.151060 UTC" | Sender=:1.259 Destination=:1.284 Path=/org/gnome/Shell Interface=org.gnome.Shell Member=GrabAccelerators | ARRAY "(su)" { | STRUCT "su" { | STRING "XF86TouchpadToggle"; | UINT32 4
+‣ Type=method_call Cookie=655 Timestamp="Sun 2026-12-20 03:33:44.394064 UTC" | Sender=:1.284 Destination=:1.283 Path=/com/canonical/Unity/Panel/Service Interface=com.canonical.Unity.Panel.Service Member=SyncGeometries | STRING "UnityPanel96329912410256_0"; |
+‣ Type=method_call Cookie=672 Timestamp="Sun 2026-12-20 03:33:44.672924 UTC" | Sender=:1.284 Destination=:1.283 Path=/com/canonical/Unity/Panel/Service Interface=com.canonical.Unity.Panel.Service Member=SyncGeometries | STRING "UnityPanel96329912410256_0"; |
+‣ Type=method_call Cookie=823 Timestamp="Sun 2026-12-20 03:33:44.834881 UTC" | Sender=:1.284 Destination=:1.213 Path=/org/gnome/ScreenSaver Interface=org.gnome.ScreenSaver Member=Lock | }; | 
+‣ Type=method_call Cookie=825 Timestamp="Sun 2026-12-20 03:33:44.854591 UTC" | Sender=:1.284 Destination=:1.283 Path=/com/canonical/Unity/Panel/Service Interface=com.canonical.Unity.Panel.Service Member=SyncOne | STRING "libapplication.so"; | }; | 
+‣ Type=method_call Cookie=831 Timestamp="Sun 2026-12-20 03:33:44.888075 UTC" | Sender=:1.284 Destination=:1.283 Path=/com/canonical/Unity/Panel/Service Interface=com.canonical.Unity.Panel.Service Member=SyncGeometries | STRING "UnityPanel96329912410256_0"; |
+compiz 9942: 
+manager: XDG_SESSION_CLASS=user XDG_SESSION_DESKTOP=unity XDG_SESSION_TYPE=x11 
+unity7 unit env: Environment=
+graphical-session-pre.conf
+[Unit]
+After=graphical-session-pre.target
+
+TS="Sun 2026-12-20 03:33:14.230631 UTC" STRING "Display"; | VARIANT "(so)" { | STRUCT "so" { | STRING "23"; | OBJECT_PATH "/org/freedesktop/login1/session/_323"; | }; | }; | }; | }; | ARRAY "s" { | }; | }; |  
+TS="Sun 2026-12-20 03:33:21.811803 UTC" STRING "Display"; | VARIANT "(so)" { | STRUCT "so" { | STRING "25"; | OBJECT_PATH "/org/freedesktop/login1/session/_325"; | }; | }; | }; | }; | ARRAY "s" { | }; | }; |  
+TS="Sun 2026-12-20 03:33:27.866155 UTC" STRING "Display"; | VARIANT "(so)" { | STRUCT "so" { | STRING "25"; | OBJECT_PATH "/org/freedesktop/login1/session/_325"; | }; | }; | }; | }; | ARRAY "s" { | }; | }; |  
+TS="Sun 2026-12-20 03:33:28.153308 UTC" STRING "Display"; | VARIANT "(so)" { | STRUCT "so" { | STRING "25"; | OBJECT_PATH "/org/freedesktop/login1/session/_325"; | }; | }; | }; | }; | ARRAY "s" { | }; | }; |  
+TS="Sun 2026-12-20 03:33:31.691718 UTC" STRING "Display"; | VARIANT "(so)" { | STRUCT "so" { | STRING "25"; | OBJECT_PATH "/org/freedesktop/login1/session/_325"; | }; | }; | }; | }; | ARRAY "s" { | }; | }; |  
+TS="Sun 2026-12-20 03:33:32.325930 UTC" STRING "Display"; | VARIANT "(so)" { | STRUCT "so" { | STRING "25"; | OBJECT_PATH "/org/freedesktop/login1/session/_325"; | }; | }; | }; | }; | ARRAY "s" { | }; | }; |  
+TS="Sun 2026-12-20 03:33:35.780736 UTC" STRING "Display"; | VARIANT "(so)" { | STRUCT "so" { | STRING "25"; | OBJECT_PATH "/org/freedesktop/login1/session/_325"; | }; | }; | }; | }; | ARRAY "s" { | }; | }; |  
+TS="Sun 2026-12-20 03:33:36.511622 UTC" STRING "Display"; | VARIANT "(so)" { | STRUCT "so" { | STRING "25"; | OBJECT_PATH "/org/freedesktop/login1/session/_325"; | }; | }; | }; | }; | ARRAY "s" { | }; | }; |  
+TS="Sun 2026-12-20 03:33:36.677694 UTC" STRING "Display"; | VARIANT "(so)" { | STRUCT "so" { | STRING "25"; | OBJECT_PATH "/org/freedesktop/login1/session/_325"; | }; | }; | }; | }; | ARRAY "s" { | }; | }; |  
