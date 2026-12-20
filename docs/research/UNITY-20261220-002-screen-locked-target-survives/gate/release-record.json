@@ -1,0 +1,35 @@
+{
+ "task_id": "UNITY-20261220-002",
+ "package": "unity",
+ "target_series": "resolute",
+ "candidate_version": "7.7.1+26.04.20260306-0ubuntu3+unity25",
+ "source_commit": "49476adfafbc47b7f0975812a02083a358c0ec5f",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/b/UNITY-20261220-002-u25",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261220-002-screen-locked-target-survives/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "diff 401b99e4..49476adf; rows 0-8 and the DESIGN rev 4 implementation conditions in code; test-unityshell-private re-run (16/16) and mutations m1-m4; manifest, tree, tarball vs git archive; debs vs +unity24 pool (file lists, maintainer scripts, control); libunityshell symbols; target matrix logs/15-20; REVIEWED",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261220-002-screen-locked-target-survives/gate/target-test.txt",
+  "debs": {
+   "libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity25_amd64.deb": "76341c9a949c743bd51a95f01415df276af1d4658eebe1b63a0a56697c6d00a8",
+   "libunity-core-6.0-dev_7.7.1+26.04.20260306-0ubuntu3+unity25_amd64.deb": "e4547457ed3eaaff0901a4ddf1a0fbcb76856a675269f3d420449c5121c94452",
+   "unity-autopilot_7.7.1+26.04.20260306-0ubuntu3+unity25_all.deb": "b54b961f3a0277dcee1d451f7ad90fb16e28976abefb671162a1ac667831d8d9",
+   "unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity25_all.deb": "cf367c77727e037818f9469245cd8dfcbb90f84581b800ea43dbf37911879818",
+   "unity-services_7.7.1+26.04.20260306-0ubuntu3+unity25_amd64.deb": "f054834d48e96eb61b80e083b51cba6ca519fb63dfb0d6779b25011a9f07e873",
+   "unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity25_all.deb": "cabb5f344dd4b848b6ee784804338bb83e452c9131d865290f148268a07dc8fa",
+   "unity_7.7.1+26.04.20260306-0ubuntu3+unity25_amd64.deb": "0d22a5e6d734761802e303296daee58337bc1a7b7561de8513bc245148ef55fa"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261220-002-screen-locked-target-survives/README.md",
+  "verification_record": "docs/research/UNITY-20261220-002-screen-locked-target-survives/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}

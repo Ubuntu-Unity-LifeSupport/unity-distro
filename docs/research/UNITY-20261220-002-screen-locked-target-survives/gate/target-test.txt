@@ -1,0 +1,35 @@
+UNITY-20261220-002: target test of unity 7.7.1+26.04.20260306-0ubuntu3+unity25 on target2 (target-desktop-2),
+2026-12-20. Details are in README.md section 8 and logs/10-21.
+
+**Builds tested.**
+- Test build: +unity25 on +unity23 (build-test-u23). The behaviour matrix ran on it: T1b, T2, T3, T5.
+- Gate build: +unity25 on +unity24 401b99e4, source 49476adf (build-unity25). The short repeat ran on it: T1c, T2
+  SIGSEGV. The five changed source files are byte-identical in both builds.
+
+**Setup.**
+- Clean-2 with the live archive.
+- The debs installed with dpkg -i (dpkg -V clean).
+- A test-only unity7 drop-in sets UNITY_LOG_SEVERITY=unity.shell.compiz=INFO, so that the startup decision's row is
+  logged.
+- An ssh session keeps the user manager alive, as a second session or lingering would.
+
+**Results.**
+- **Session ended while locked by Unity's own lockscreen, then the next login:**
+  - the new Unity logs "row 7: removed, it names an ended session";
+  - the next session is not locked, and the stamp is gone;
+  - test build T1b (logs/15) and gate build T1c (logs/20).
+- **Unity restart under Unity's own lock in the same session:**
+  - SIGSEGV and SIGKILL: "row 6: prompt", back locked (logs/16; gate build SIGSEGV logs/20);
+  - `systemctl --user restart unity7`: back locked; the clean destructor removed the stamp, and LockedHint and the
+    guard re-lock (logs/16).
+- **Hand-placed stamps:** empty → row 3, garbage → row 4, the id of a live ssh session → row 8, mode 000 → row 2. Each
+  prompts and Unity locks (logs/18).
+- **Automatic login:** AccountsService reports AutomaticLogin=false on our LightDM setup, so the cache-directory stamp
+  (LP #1600389) is inactive here, with or without the change. Row 1 is covered by its gtest case (logs/17).
+
+**Not counted:** logs/12 (T1 started before Unity was up; invalid).
+
+After the tests target2 was restored to Clean-2 and confirmed in the guest (logs/21).
+
+debs (gate build):
+unity_7.7.1+26.04.20260306-0ubuntu3+unity25_amd64.deb 0d22a5e6d734761802e303296daee58337bc1a7b7561de8513bc245148ef55fa
