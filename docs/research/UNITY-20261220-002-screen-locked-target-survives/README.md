@@ -7,7 +7,7 @@ task: UNITY-20261220-002
 title: after a session locked by Unity's own lockscreen is ended while locked, the next session of the user starts locked
 package: unity 7.7.1+26.04.20260306-0ubuntu3+unity23 (live)
 target_series: resolute
-status: IMPLEMENTING (unit tests and mutations pass; test build and target matrix next)
+status: IMPLEMENTING (unit tests, target matrix and the gate build pass; Verifier next)
 ```
 
 ## 1. The report
@@ -159,3 +159,36 @@ UNITY-20261220-004; `unit/build.sh` builds `test-unityshell-private` and the uni
 | m4-error-gone | a lookup error or unknown counts as gone | caught: LockStampOtherSessionOtherwisePrompts fails, exit 1 |
 
 The package's full test suite runs in the test build (section 8).
+
+## 8. Builds and target matrix (2026-12-20, target2)
+
+**Builds.**
+- Test build: +unity25 on +unity23 (`build-test-u23/`, 472 s, successful).
+- Gate build: +unity25 on the published +unity24 401b99e4, source b/UNITY-20261220-002-u25 49476adf, built from
+  `packages/unity` (`build-unity25/`, 462 s, successful; unity deb sha256 0d22a5e6...).
+- Both use our nux +unity3 as `--extra-package`, as +unity23 and +unity24 did. The archive's nux-4.0.pc requires
+  libpcre, which resolute does not have; the first test build failed on exactly that
+  (`build-test-u23-failed-no-nux/`).
+- The package build runs with `-DENABLE_UNIT_TESTS=OFF`, as before, so the unit tests are those of section 7.
+- Rebase onto +unity24: the five source files of this change are byte-identical to the tested ones; only the
+  changelog was stacked.
+
+**Target setup.**
+- Clean-2 with the live archive.
+- The test debs, or later the gate debs, installed with `dpkg -i` (dpkg -V clean).
+- A test-only drop-in `~/.config/systemd/user/unity7.service.d/t-log.conf` sets
+  `UNITY_LOG_SEVERITY=unity.shell.compiz=INFO`, so that the startup decision's row is logged.
+- The user manager is kept alive by an ssh session; `fix/runx.sh` waits until Unity owns com.canonical.Unity.
+
+| test | build | result |
+|---|---|---|
+| T1 (logs/12) | test | **invalid**: started before Unity was up (light-locker now starts early from Xsession.d), so it is not counted |
+| T1b, R sequence (logs/15) | test | the new session's Unity logs `row 7: removed, it names an ended session` (stamp '3', session '16', Display ':0' = DISPLAY ':0'); **not locked**; the stamp is deleted |
+| T2, restart under Unity's lock (logs/16) | test | SIGSEGV and SIGKILL: `row 6: prompt`, back **locked**. `systemctl --user restart unity7`: back **locked**; the clean destructor had removed the stamp (row 0), so LockedHint and the guard re-lock it. Invariant 1 holds |
+| T3, automatic login (logs/17) | test | AccountsService reports AutomaticLogin=false on our LightDM setup: it reads lightdm.conf, not 50-autologin.conf, and a test-only /etc/gdm3 configuration made no difference and was removed. So the cache-directory stamp of LP #1600389 is inactive here, with or without this change; row 1 is covered by its gtest case |
+| T5, hand-placed stamps (logs/18) | test | empty → row 3, garbage → row 4, the id of a live ssh session → row 8, mode 000 → row 2; each **prompts** and Unity locks |
+| T1c, R sequence (logs/20) | **gate** | `row 7`, the next session **not locked**, the stamp deleted |
+| T2 SIGSEGV (logs/20) | **gate** | `row 6: prompt`, back **locked** |
+
+A normal lock and unlock with light-locker does not touch the stamp, which only Unity's own lock writes. After
+Unity's own unlock the stamp is gone (T2 and T5 "unlocked" lines).

@@ -15,6 +15,11 @@ sudo nohup timeout 600 busctl monitor --system org.freedesktop.DisplayManager or
 nohup timeout 600 busctl --user monitor > /tmp/x-$TAG-user.txt 2>&1 &
 sleep 2
 S=$(loginctl list-sessions --no-legend | awk '$4=="seat0" && $3=="mike" && $6=="user"{print $1}')
+# Unity must be up first (it owns com.canonical.Unity); light-locker starts much earlier since unity-session +unity11.
+for i in $(seq 1 120); do
+  [ "$(gdbus call --session -d org.freedesktop.DBus -o /org/freedesktop/DBus -m org.freedesktop.DBus.NameHasOwner com.canonical.Unity 2>/dev/null)" = "(true,)" ] && break; sleep 1
+done
+sleep 10
 echo "== runx $TAG locker=$LOCKER end=$END stoptarget=$STOP $(date -u +%T)Z: seat0 session $S (queried)"
 if [ "$LOCKER" = unity ]; then
   echo "  ending light-locker $(pgrep -u mike -x light-locker | tr '\n' ' ')"; pkill -u mike -x light-locker; sleep 4

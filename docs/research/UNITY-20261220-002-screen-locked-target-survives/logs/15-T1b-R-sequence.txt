@@ -1,0 +1,30 @@
+boot 2026-12-20 07:00:24, unity 7.7.1+26.04.20260306-0ubuntu3+unity25
+== runx T1b locker=unity end=locked stoptarget=no 05:02:35Z: seat0 session 3 (queried)
+  ending light-locker 1435 
+== lockstate T1b-locked 2026-12-20T05:02:44Z boot 2026-12-20 07:00:24, unity 7.7.1+26.04.20260306-0ubuntu3+unity25, unity-session 49.4+unity12
+  unity-screen-locked.target: ActiveState=active SubState=active ActiveEnterTimestamp=Sun 2026-12-20 07:02:40 EET 
+  lock guard units: unity-lock-guard-fallback@3.service=inactive/dead unity-lock-guard@3.service=active/running 
+  session 3: Display=:0 Active=yes State=active LockedHint=yes 
+  org.gnome.ScreenSaver owner :1.84 pid 2965 (compiz), GetActive (true,)
+  Unity IsLocked (true,); compiz 2965  light-locker 
+  unity-screen-locked.target: ActiveState=active SubState=active ActiveEnterTimestamp=Sun 2026-12-20 07:02:40 EET 
+  unity-panel-service-lockscreen.service: ActiveState=failed SubState=failed ActiveEnterTimestamp=Sun 2026-12-20 07:02:47 EET 
+  unity7.service: ActiveState=failed SubState=failed ActiveEnterTimestamp=Sun 2026-12-20 07:02:11 EET 
+  lock guard units: 
+  ready for the login at 05:02:50Z
+--- Unity lock-stamp log lines this boot:
+гру 20 07:02:23.268841 target2 compiz[2965]: INFO  2026-12-20 07:02:23 unity.shell.compiz unityshell.cpp:4368 Lock stamp session: '3' (looked up '3', session Display ':0', DISPLAY ':0')
+stamp: 3
+== lockstate T1b-next-login 2026-12-20T05:03:48Z boot 2026-12-20 07:00:24, unity 7.7.1+26.04.20260306-0ubuntu3+unity25, unity-session 49.4+unity12
+  user manager pid 1217 since Sun 2026-12-20 07:01:41 EET
+  unity-screen-locked.target: ActiveState=inactive SubState=dead ActiveEnterTimestamp=Sun 2026-12-20 07:02:40 EET 
+  unity-panel-service-lockscreen.service: ActiveState=failed SubState=failed ActiveEnterTimestamp=Sun 2026-12-20 07:02:47 EET 
+  unity7.service: ActiveState=active SubState=running ActiveEnterTimestamp=Sun 2026-12-20 07:03:05 EET 
+  lock guard units: 
+  session 16: Display=:0 Active=yes State=active LockedHint=no 
+  org.gnome.ScreenSaver owner :1.110 pid 4836 (light-locker), GetActive (false,)
+  Unity IsLocked (false,); compiz 6167  light-locker 4836 
+--- Unity lock-stamp log lines since 07:02:50:
+гру 20 07:03:10.887331 target2 compiz[6167]: INFO  2026-12-20 07:03:10 unity.shell.compiz unityshell.cpp:4368 Lock stamp session: '16' (looked up '16', session Display ':0', DISPLAY ':0')
+гру 20 07:03:10.895034 target2 compiz[6167]: INFO  2026-12-20 07:03:10 unity.shell.compiz unityshell.cpp:4444 Lock stamp at startup: stamp '3', session '16', automatic login 0, row 7: removed, it names an ended session
+stamp now: cat: /run/user/1000/unity/locked.stamp: No such file or directory

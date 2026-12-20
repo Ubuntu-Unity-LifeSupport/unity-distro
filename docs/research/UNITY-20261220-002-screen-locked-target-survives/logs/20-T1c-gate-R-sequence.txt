@@ -1,0 +1,30 @@
+boot 2026-12-20 07:30:12, unity 7.7.1+26.04.20260306-0ubuntu3+unity25
+== runx T1c locker=unity end=locked stoptarget=no 05:32:01Z: seat0 session 4 (queried)
+  ending light-locker 1520 
+== lockstate T1c-locked 2026-12-20T05:32:10Z boot 2026-12-20 07:30:12, unity 7.7.1+26.04.20260306-0ubuntu3+unity25, unity-session 49.4+unity12
+  unity-screen-locked.target: ActiveState=active SubState=active ActiveEnterTimestamp=Sun 2026-12-20 07:32:06 EET 
+  lock guard units: unity-lock-guard-fallback@4.service=inactive/dead unity-lock-guard@4.service=active/running 
+  session 4: Display=:0 Active=yes State=active LockedHint=yes 
+  org.gnome.ScreenSaver owner :1.85 pid 3256 (compiz), GetActive (true,)
+  Unity IsLocked (true,); compiz 3256  light-locker 
+  unity-screen-locked.target: ActiveState=active SubState=active ActiveEnterTimestamp=Sun 2026-12-20 07:32:06 EET 
+  unity-panel-service-lockscreen.service: ActiveState=failed SubState=failed ActiveEnterTimestamp=Sun 2026-12-20 07:32:13 EET 
+  unity7.service: ActiveState=failed SubState=failed ActiveEnterTimestamp=Sun 2026-12-20 07:31:37 EET 
+  lock guard units: 
+  ready for the login at 05:32:15Z
+гру 20 07:31:50.082296 target2 compiz[3256]: INFO  2026-12-20 07:31:50 unity.shell.compiz unityshell.cpp:4368 Lock stamp session: '4' (looked up '4', session Display ':0', DISPLAY ':0')
+== lockstate T1c-next-login 2026-12-20T05:33:13Z boot 2026-12-20 07:30:12, unity 7.7.1+26.04.20260306-0ubuntu3+unity25, unity-session 49.4+unity12
+  session 35: Display=:0 Active=yes State=active LockedHint=no 
+  org.gnome.ScreenSaver owner :1.114 pid 5663 (light-locker), GetActive (false,)
+  Unity IsLocked (false,); compiz 7245  light-locker 5663 
+гру 20 07:32:35.155321 target2 compiz[7245]: INFO  2026-12-20 07:32:35 unity.shell.compiz unityshell.cpp:4368 Lock stamp session: '35' (looked up '35', session Display ':0', DISPLAY ':0')
+гру 20 07:32:35.156109 target2 compiz[7245]: INFO  2026-12-20 07:32:35 unity.shell.compiz unityshell.cpp:4444 Lock stamp at startup: stamp '4', session '35', automatic login 0, row 7: removed, it names an ended session
+stamp now: cat: /run/user/1000/unity/locked.stamp: No such file or directory
+
+== t2 segv 05:33:14Z session 35, compiz 7245
+  before: IsLocked (true,) LockedHint yes stamp '35'
+  segv at 05:33:22Z (old compiz 7245)
+  after: new compiz 9383, IsLocked (true,) LockedHint yes VT tty7 stamp '35' unity7 ActiveState=active NRestarts=1 
+  log: гру 20 07:33:30.538339 target2 compiz[9383]: INFO  2026-12-20 07:33:30 unity.shell.compiz unityshell.cpp:4368 Lock stamp session: '35' (looked up '35', session Display ':0', DISPLAY ':0')
+  log: гру 20 07:33:30.538339 target2 compiz[9383]: INFO  2026-12-20 07:33:30 unity.shell.compiz unityshell.cpp:4444 Lock stamp at startup: stamp '35', session '35', automatic login 0, row 6: prompt
+  unlocked: IsLocked (false,) LockedHint no stamp 'cat: /run/user/1000/unity/locked.stamp: No such file or directory'
