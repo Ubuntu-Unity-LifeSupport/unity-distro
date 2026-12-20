@@ -1,0 +1,29 @@
+{
+ "task_id": "UNITY-20261212-015",
+ "package": "unity-session",
+ "target_series": "resolute",
+ "candidate_version": "49.4+unity11",
+ "source_commit": "526badd91ea4951a51c9185cd1ec0e81d18226c6",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/a/UNITY-20261212-015-u11",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261212-015-lock-early-session/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "diff 06263f3..526badd (Xsession.d launcher, lock fallback), privileges, inputs and accepted signals of the root service, binding of the tests to the tested build and of the publication build to it (changelog date only), target tests with light-locker (and Unity for an ordinary lock request), password login and a cold boot with autologin, suspend, user switching, the dialog case, everyday locking, the transition from +unity10, public wording (verifier.md)",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261212-015-lock-early-session/gate/target-test.txt",
+  "debs": {
+   "unity-session_49.4+unity11_all.deb": "49b4fc89dd700747c9a02b440835080076d26503d5e4968a6fed7530af6e1f2a"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261212-015-lock-early-session/README.md",
+  "verification_record": "docs/research/UNITY-20261212-015-lock-early-session/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}
