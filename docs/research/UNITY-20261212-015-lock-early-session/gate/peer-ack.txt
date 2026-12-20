@@ -1,0 +1,9 @@
+UNITY-20261212-015: peer notice and acknowledgement, 2026-12-20.
+- Notice A -> B (~00:46Z): unity-session 49.4+unity11, 526badd on the published +unity10 06263f3; gate deb sha256
+  49b4fc89dd700747c9a02b440835080076d26503d5e4968a6fed7530af6e1f2a; snapshot unity-resolute-20261212-015 on the
+  live unity-resolute-20261215-007, diff only unity-session +unity11 (source, all); files: new
+  /etc/X11/Xsession.d/53unity-session_light-locker, /usr/libexec/unity-session-lock-fallback,
+  debian/unity-session.install, debian/changelog.
+- B: ACK, no conflict; run-systemd-session, unity-session-greeter-keyboard and 50-unity.conf untouched. Note: the
+  Xsession.d launcher runs before 95dbus and before run-systemd-session's environment re-import, so light-locker
+  started there takes the Xsession environment directly. B's +unity10 live check on target2 does no aptly work.

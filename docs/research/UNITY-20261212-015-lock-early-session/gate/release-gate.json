@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261212-015",
+  "package": "unity-session",
+  "target_series": "resolute",
+  "candidate_version": "49.4+unity11",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/a/unity-distro-1212-015/packages/unity-session",
+  "source_remote_ref": "origin/a/UNITY-20261212-015-u11",
+  "source_commit": "526badd91ea4951a51c9185cd1ec0e81d18226c6",
+  "source_tree_hash": "2b72010bac112b059e8a3ab5d4ed25d9a980c97e",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "diff 06263f3..526badd (Xsession.d launcher, lock fallback), privileges, inputs and accepted signals of the root service, binding of the tests to the tested build and of the publication build to it (changelog date only), target tests with light-locker (and Unity for an ordinary lock request), password login and a cold boot with autologin, suspend, user switching, the dialog case, everyday locking, the transition from +unity10, public wording (verifier.md)",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261212-015"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261212-015-lock-early-session/build-gate/UNITY-20261212-015-unity-session-build-manifest.json",
+    "sha256": "199be1ec3d1373c868bf2f85599acf710d9d64e613447377a5f43660d7a0f182"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261212-015-lock-early-session/gate/evidence-manifest.json",
+    "sha256": "9b0692ff2bd58cc13e24b6305eecae35436386b40c738b7c1b83e29cf12b4033"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261212-015-lock-early-session/gate/target-test.txt",
+        "sha256": "d7631fe34b0cc3eecaf041e3bfe6154f0bb254cd7f972d59d1e1f42980168699"
+      },
+      "debs": {
+        "unity-session_49.4+unity11_all.deb": "49b4fc89dd700747c9a02b440835080076d26503d5e4968a6fed7530af6e1f2a"
+      }
+    }
+  }
+}
