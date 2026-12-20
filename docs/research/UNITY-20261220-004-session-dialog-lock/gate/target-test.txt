@@ -1,0 +1,26 @@
+UNITY-20261220-004: target test of unity 7.7.1+26.04.20260306-0ubuntu3+unity24 (source 401b99e4), target,
+2026-12-20 04:00-04:15Z.
+
+Target: target-desktop with the published stack (unity +unity23 before the test, unity-session +unity12,
+light-locker +unity6, lightdm +unity2), NTP synchronized. The unity deb of this build was installed with dpkg -i,
+then the machine was rebooted. The other four runtime debs of this build are byte-identical to those of an earlier
+test build of the same version, which were already installed; dpkg -V is clean for all five:
+  9468fea1110ebf9aed0404dc46cd76dcc5e10ad16cb1a25b8f36cb01732cdc6e  unity_7.7.1+26.04.20260306-0ubuntu3+unity24_amd64.deb
+  91e4c46abe7405861ea23945fb7394ad5d935178233e3437e877bcef82bc55dd  libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity24_amd64.deb
+  7c1c220b5d4d8bff9359c4017c2578a8b0f56ff78fb7cffdcdd92c1dbcd06596  unity-services_7.7.1+26.04.20260306-0ubuntu3+unity24_amd64.deb
+  3ad7e2b805d9d21abeca65f880848316f8440b79cd29c6c5f6167b76c375cfa7  unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity24_all.deb
+  6d309b9ebe119fe6140a17d460a86fe0de3811ed5d20f0906db388ad2919a30f  unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity24_all.deb
+
+- The running compiz has this build's libunityshell.so loaded (sha256 equal to the file in the deb).
+- Dialog opened through Unity's session interface, then loginctl lock-session: logind LockedHint and the screen
+  saver's GetActive true at 1.1 s; light-locker's lock held; after the unlock the dialog was gone (cancelled).
+- Dialog opened by the session manager with a log-out inhibitor present, then loginctl lock-session: the dialog's
+  Canceled signal 25 ms after the lock request, no log-out, light-locker locked.
+- Dialog requested while the session was locked, then another lock request and the unlock, five times (once after a
+  suspend and resume): one password each time, the session stayed active, the same compiz process ran for 32 s
+  after each unlock, no Canceled signal; the dialog stayed open and closed normally with Esc.
+- Dialog open while the session was not active, then a lock request: after the unlock the dialog stayed open and
+  closed normally with Esc; no Canceled signal before that.
+- No crash reports and no compiz faults in this boot.
+
+Result: PASS.

@@ -1,0 +1,93 @@
+VidMode extensions: 1
+
+(test-session-controller:19): dbind-WARNING **: 03:40:29.402: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+[==========] Running 29 tests from 3 test suites.
+[----------] Global test environment set-up.
+[----------] 17 tests from TestSessionController
+[ RUN      ] TestSessionController.Construct
+[       OK ] TestSessionController.Construct (0 ms)
+[ RUN      ] TestSessionController.DisconnectWMSignalsOnDestruction
+[       OK ] TestSessionController.DisconnectWMSignalsOnDestruction (0 ms)
+[ RUN      ] TestSessionController.Hide
+WARNING: Glycin running without sandbox.
+[       OK ] TestSessionController.Hide (171 ms)
+[ RUN      ] TestSessionController.ShowWhileHidingKeepsTheView
+[       OK ] TestSessionController.ShowWhileHidingKeepsTheView (115 ms)
+[ RUN      ] TestSessionController.CancelRequested
+[       OK ] TestSessionController.CancelRequested (97 ms)
+[ RUN      ] TestSessionController.RequestHide
+[       OK ] TestSessionController.RequestHide (63 ms)
+[ RUN      ] TestSessionController.RequestClose
+[       OK ] TestSessionController.RequestClose (62 ms)
+[ RUN      ] TestSessionController.HidesAndCancelOnClickOutside
+[       OK ] TestSessionController.HidesAndCancelOnClickOutside (71 ms)
+[ RUN      ] TestSessionController.LockRequestCancelsAndHides
+[       OK ] TestSessionController.LockRequestCancelsAndHides (55 ms)
+[ RUN      ] TestSessionController.LockRequestWhileHiddenDoesNothing
+[       OK ] TestSessionController.LockRequestWhileHiddenDoesNothing (0 ms)
+[ RUN      ] TestSessionController.LockRequestAfterTheDialogClosedDoesNothing
+[       OK ] TestSessionController.LockRequestAfterTheDialogClosedDoesNothing (91 ms)
+[ RUN      ] TestSessionController.LockRequestWhileFadingOutDoesNotCancel
+/src/tests/test_session_controller.cpp:265: Failure
+Mock function called more times than expected - returning directly.
+    Function call: CancelAction()
+         Expected: to be never called
+           Actual: called once - over-saturated and active
+
+[  FAILED  ] TestSessionController.LockRequestWhileFadingOutDoesNotCancel (106 ms)
+[ RUN      ] TestSessionController.TwoLockRequestsCancelOnce
+/src/tests/test_session_controller.cpp:277: Failure
+Mock function called more times than expected - returning directly.
+    Function call: CancelAction()
+         Expected: to be called once
+           Actual: called twice - over-saturated and active
+
+[  FAILED  ] TestSessionController.TwoLockRequestsCancelOnce (76 ms)
+[ RUN      ] TestSessionController.LockRequestWhileFadingInCancels
+[       OK ] TestSessionController.LockRequestWhileFadingInCancels (103 ms)
+[ RUN      ] TestSessionController.LockRequestWhileLockedDoesNotCancel
+[       OK ] TestSessionController.LockRequestWhileLockedDoesNotCancel (36 ms)
+[ RUN      ] TestSessionController.LockRequestWhileInactiveDoesNotCancel
+[       OK ] TestSessionController.LockRequestWhileInactiveDoesNotCancel (86 ms)
+[ RUN      ] TestSessionController.LockRequestAfterDestructionDoesNothing
+[       OK ] TestSessionController.LockRequestAfterDestructionDoesNothing (0 ms)
+[----------] 17 tests from TestSessionController (1143 ms total)
+
+[----------] 6 tests from TestSessionController/ShowMode
+[ RUN      ] TestSessionController/ShowMode.Show/0
+[       OK ] TestSessionController/ShowMode.Show/0 (93 ms)
+[ RUN      ] TestSessionController/ShowMode.Show/1
+[       OK ] TestSessionController/ShowMode.Show/1 (121 ms)
+[ RUN      ] TestSessionController/ShowMode.Show/2
+[       OK ] TestSessionController/ShowMode.Show/2 (79 ms)
+[ RUN      ] TestSessionController/ShowMode.RequestsHideOverlay/0
+[       OK ] TestSessionController/ShowMode.RequestsHideOverlay/0 (128 ms)
+[ RUN      ] TestSessionController/ShowMode.RequestsHideOverlay/1
+[       OK ] TestSessionController/ShowMode.RequestsHideOverlay/1 (114 ms)
+[ RUN      ] TestSessionController/ShowMode.RequestsHideOverlay/2
+[       OK ] TestSessionController/ShowMode.RequestsHideOverlay/2 (76 ms)
+[----------] 6 tests from TestSessionController/ShowMode (613 ms total)
+
+[----------] 6 tests from TestSessionController/Inhibited
+[ RUN      ] TestSessionController/Inhibited.RebootRequested/0
+[       OK ] TestSessionController/Inhibited.RebootRequested/0 (167 ms)
+[ RUN      ] TestSessionController/Inhibited.RebootRequested/1
+[       OK ] TestSessionController/Inhibited.RebootRequested/1 (91 ms)
+[ RUN      ] TestSessionController/Inhibited.ShutdownRequested/0
+[       OK ] TestSessionController/Inhibited.ShutdownRequested/0 (58 ms)
+[ RUN      ] TestSessionController/Inhibited.ShutdownRequested/1
+[       OK ] TestSessionController/Inhibited.ShutdownRequested/1 (58 ms)
+[ RUN      ] TestSessionController/Inhibited.LogoutRequested/0
+[       OK ] TestSessionController/Inhibited.LogoutRequested/0 (89 ms)
+[ RUN      ] TestSessionController/Inhibited.LogoutRequested/1
+[       OK ] TestSessionController/Inhibited.LogoutRequested/1 (100 ms)
+[----------] 6 tests from TestSessionController/Inhibited (567 ms total)
+
+[----------] Global test environment tear-down
+[==========] 29 tests from 3 test suites ran. (2325 ms total)
+[  PASSED  ] 27 tests.
+[  FAILED  ] 2 tests, listed below:
+[  FAILED  ] TestSessionController.LockRequestWhileFadingOutDoesNotCancel
+[  FAILED  ] TestSessionController.TwoLockRequestsCancelOnce
+
+ 2 FAILED TESTS

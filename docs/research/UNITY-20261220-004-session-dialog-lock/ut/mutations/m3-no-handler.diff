@@ -1,0 +1,11 @@
+--- a/shutdown/SessionController.cpp	2026-12-20 03:38:43.256407118 +0000
++++ b/shutdown/SessionController.cpp	2026-12-20 03:38:43.320002000 +0000
+@@ -63,7 +63,7 @@
+   // the session is locked or inactive is left alone.
+   manager_->logind_lock_requested.connect(sigc::track_obj([this] {
+     if (Visible() && animation::GetDirection(fade_animator_) == animation::Direction::FORWARD && !InputBlocked())
+-      CancelAndHide();
++      ;
+   }, *this));
+ 
+   // The grabs can be refused while another client holds them, e.g. a locker

@@ -1,0 +1,76 @@
+VidMode extensions: 1
+
+(test-session-controller:17): dbind-WARNING **: 03:40:15.678: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+[==========] Running 29 tests from 3 test suites.
+[----------] Global test environment set-up.
+[----------] 17 tests from TestSessionController
+[ RUN      ] TestSessionController.Construct
+[       OK ] TestSessionController.Construct (0 ms)
+[ RUN      ] TestSessionController.DisconnectWMSignalsOnDestruction
+[       OK ] TestSessionController.DisconnectWMSignalsOnDestruction (0 ms)
+[ RUN      ] TestSessionController.Hide
+WARNING: Glycin running without sandbox.
+[       OK ] TestSessionController.Hide (144 ms)
+[ RUN      ] TestSessionController.ShowWhileHidingKeepsTheView
+[       OK ] TestSessionController.ShowWhileHidingKeepsTheView (95 ms)
+[ RUN      ] TestSessionController.CancelRequested
+[       OK ] TestSessionController.CancelRequested (60 ms)
+[ RUN      ] TestSessionController.RequestHide
+[       OK ] TestSessionController.RequestHide (58 ms)
+[ RUN      ] TestSessionController.RequestClose
+[       OK ] TestSessionController.RequestClose (58 ms)
+[ RUN      ] TestSessionController.HidesAndCancelOnClickOutside
+[       OK ] TestSessionController.HidesAndCancelOnClickOutside (59 ms)
+[ RUN      ] TestSessionController.LockRequestCancelsAndHides
+[       OK ] TestSessionController.LockRequestCancelsAndHides (50 ms)
+[ RUN      ] TestSessionController.LockRequestWhileHiddenDoesNothing
+[       OK ] TestSessionController.LockRequestWhileHiddenDoesNothing (0 ms)
+[ RUN      ] TestSessionController.LockRequestAfterTheDialogClosedDoesNothing
+[       OK ] TestSessionController.LockRequestAfterTheDialogClosedDoesNothing (81 ms)
+[ RUN      ] TestSessionController.LockRequestWhileFadingOutDoesNotCancel
+[       OK ] TestSessionController.LockRequestWhileFadingOutDoesNotCancel (98 ms)
+[ RUN      ] TestSessionController.TwoLockRequestsCancelOnce
+[       OK ] TestSessionController.TwoLockRequestsCancelOnce (61 ms)
+[ RUN      ] TestSessionController.LockRequestWhileFadingInCancels
+[       OK ] TestSessionController.LockRequestWhileFadingInCancels (84 ms)
+[ RUN      ] TestSessionController.LockRequestWhileLockedDoesNotCancel
+[       OK ] TestSessionController.LockRequestWhileLockedDoesNotCancel (44 ms)
+[ RUN      ] TestSessionController.LockRequestWhileInactiveDoesNotCancel
+[       OK ] TestSessionController.LockRequestWhileInactiveDoesNotCancel (107 ms)
+[ RUN      ] TestSessionController.LockRequestAfterDestructionDoesNothing
+[       OK ] TestSessionController.LockRequestAfterDestructionDoesNothing (0 ms)
+[----------] 17 tests from TestSessionController (1008 ms total)
+
+[----------] 6 tests from TestSessionController/ShowMode
+[ RUN      ] TestSessionController/ShowMode.Show/0
+[       OK ] TestSessionController/ShowMode.Show/0 (98 ms)
+[ RUN      ] TestSessionController/ShowMode.Show/1
+[       OK ] TestSessionController/ShowMode.Show/1 (96 ms)
+[ RUN      ] TestSessionController/ShowMode.Show/2
+[       OK ] TestSessionController/ShowMode.Show/2 (66 ms)
+[ RUN      ] TestSessionController/ShowMode.RequestsHideOverlay/0
+[       OK ] TestSessionController/ShowMode.RequestsHideOverlay/0 (94 ms)
+[ RUN      ] TestSessionController/ShowMode.RequestsHideOverlay/1
+[       OK ] TestSessionController/ShowMode.RequestsHideOverlay/1 (99 ms)
+[ RUN      ] TestSessionController/ShowMode.RequestsHideOverlay/2
+[       OK ] TestSessionController/ShowMode.RequestsHideOverlay/2 (68 ms)
+[----------] 6 tests from TestSessionController/ShowMode (525 ms total)
+
+[----------] 6 tests from TestSessionController/Inhibited
+[ RUN      ] TestSessionController/Inhibited.RebootRequested/0
+[       OK ] TestSessionController/Inhibited.RebootRequested/0 (121 ms)
+[ RUN      ] TestSessionController/Inhibited.RebootRequested/1
+[       OK ] TestSessionController/Inhibited.RebootRequested/1 (94 ms)
+[ RUN      ] TestSessionController/Inhibited.ShutdownRequested/0
+[       OK ] TestSessionController/Inhibited.ShutdownRequested/0 (56 ms)
+[ RUN      ] TestSessionController/Inhibited.ShutdownRequested/1
+[       OK ] TestSessionController/Inhibited.ShutdownRequested/1 (52 ms)
+[ RUN      ] TestSessionController/Inhibited.LogoutRequested/0
+[       OK ] TestSessionController/Inhibited.LogoutRequested/0 (89 ms)
+[ RUN      ] TestSessionController/Inhibited.LogoutRequested/1
+[       OK ] TestSessionController/Inhibited.LogoutRequested/1 (91 ms)
+[----------] 6 tests from TestSessionController/Inhibited (508 ms total)
+
+[----------] Global test environment tear-down
+[==========] 29 tests from 3 test suites ran. (2042 ms total)
+[  PASSED  ] 29 tests.
