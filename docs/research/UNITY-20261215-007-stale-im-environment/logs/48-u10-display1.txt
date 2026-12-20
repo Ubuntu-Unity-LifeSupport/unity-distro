@@ -1,0 +1,68 @@
+before: manager pid 5068, DISPLAY=:0, sessions 22:-:manager 65:seat0:user 70:-:user 71:-:user 
+Not running inside a display manager, XDG_SEAT_PATH not defined
+after switch: VT tty7, greeter  on 
+terminated 65; sessions 22:-:manager 70:-:user 71:-:user 72:-:manager-early c4:seat0:greeter ; manager pid 5068
+session 74 on :0, manager pid 5068 DISPLAY=:0
+locked: VT tty7, greeter  on 
+terminated 74; sessions 22:-:manager 70:-:user 78:-:user 79:-:manager-early c5:seat0:greeter ; manager pid 5068 DISPLAY=:0; VT tty7
+retry: session 81 on :0, light-locker 19047
+after 13s: VT tty8, LockedHint yes, greeter c6 :1
+terminated 81; sessions 22:-:manager 70:-:user 85:-:manager-early 86:-:user c6:seat0:greeter ; manager pid 5068 DISPLAY=:0; VT tty8; greeter on :1
+== envq U10-display1 2026-12-19T23:46:18Z boot 2026-12-20 01:36:12
+  im-config: ~/.xinputrc run_im fcitx5 ; -m: default|fcitx5|ibus||ibus|
+  user manager pid 5068, since Sun 2026-12-20 01:39:02 EET
+  manager env: CLUTTER_IM_MODULE=xim GTK_IM_MODULE=fcitx QT_IM_MODULE=fcitx SDL_IM_MODULE=fcitx XMODIFIERS=@im=fcitx 
+  compiz (22273): CLUTTER_IM_MODULE=xim GTK_IM_MODULE=fcitx QT_IM_MODULE=fcitx SDL_IM_MODULE=fcitx XMODIFIERS=@im=fcitx 
+  unity-settings- (21769): CLUTTER_IM_MODULE=xim GTK_IM_MODULE=fcitx QT_IM_MODULE=ibus SDL_IM_MODULE=fcitx XMODIFIERS=@im=ibus 
+  run-systemd-ses (21014): CLUTTER_IM_MODULE=xim GTK_IM_MODULE=fcitx QT_IM_MODULE=fcitx SDL_IM_MODULE=fcitx XMODIFIERS=@im=fcitx 
+  IM daemons: ibus-daemon fcitx5 21010 
+  manager DISPLAY: DISPLAY=:1 XAUTHORITY=/home/mike/.Xauthority ; session DISPLAY: DISPLAY=:1
+  D-Bus-activated gnome-screenshot (23617): CLUTTER_IM_MODULE=xim GLFW_IM_MODULE=<empty> GTK_IM_MODULE=fcitx QT_IM_MODULE=fcitx SDL_IM_MODULE=fcitx XMODIFIERS=@im=fcitx 
+  sessions: 22:-:manager 70:-:user 87:seat0:user 98:-:user 
+  unity-session 49.4+unity10, run-systemd-session 85e5ecc27322
+  manager XDG_*: 
+  session 87: Display :1 VT 8 Active yes
+  indicator-appearance unit: none 
+  pid 21795 python3: DISPLAY=:1
+  pid 22268 ld-linux-x86-64: DISPLAY=:1
+  indicator-appearance journal (3 min): 0 error lines; 
+  21795 нд гру 20 01:45:31 2026 python3 /usr/bin/unity-indicator-appearance
+  22268 нд гру 20 01:45:35 2026 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/python3 /usr/bin/unity
+app-unity\x2dindicator\x2dappearance@autostart.service                                                                           loaded    active     running         Unity Indicator Appearance
+app-zeitgeist\x2ddatahub@autostart.service                                                                                       loaded    failed     failed          Zeitgeist Datahub
+гру 20 01:44:18.276915 target2 systemd[5068]: Started app-unity\x2dindicator\x2dappearance@autostart.service - Unity Indicator Appearance.
+гру 20 01:44:23.140911 target2 unity-indicator-appearance[18817]: libayatana-appindicator is deprecated. Please use libayatana-appindicator-glib in newly written code.
+гру 20 01:44:54.530500 target2 systemd[5068]: app-unity\x2dindicator\x2dappearance@autostart.service: Main process exited, code=exited, status=1/FAILURE
+гру 20 01:44:54.530612 target2 systemd[5068]: app-unity\x2dindicator\x2dappearance@autostart.service: Failed with result 'exit-code'.
+гру 20 01:45:03.156976 target2 xdg-desktop-portal-gtk[21095]: cannot open display: :0
+гру 20 01:45:32.057545 target2 systemd[5068]: Starting app-unity\x2dindicator\x2dappearance@autostart.service - Unity Indicator Appearance...
+гру 20 01:45:32.496823 target2 systemd[5068]: Started app-unity\x2dindicator\x2dappearance@autostart.service - Unity Indicator Appearance.
+гру 20 01:45:35.821975 target2 unity-indicator-appearance[21795]: libayatana-appindicator is deprecated. Please use libayatana-appindicator-glib in newly written code.
+  unit app-unity\x2dindicator\x2dappearance@autostart: ActiveState=active NRestarts=0 ExecMainStartTimestamp=Sun 2026-12-20 01:45:32 EET 
+  session 87 login: Sun 2026-12-20 01:45:01 EET
+bash: строка 1: /proc/0/environ: Нет такого файла или каталога
+  xdg-desktop-portal-gtk: ActiveState=inactive MainPID=0 ExecMainStartTimestamp=  DISPLAY 
+гру 20 01:44:54.134616 target2 systemd[5068]: xdg-desktop-portal-gtk.service: Main process exited, code=exited, status=1/FAILURE
+гру 20 01:44:54.134715 target2 systemd[5068]: xdg-desktop-portal-gtk.service: Failed with result 'exit-code'.
+гру 20 01:45:03.067033 target2 systemd[5068]: Started xdg-permission-store.service - sandboxed app permission store.
+гру 20 01:45:03.102018 target2 systemd[5068]: Started xdg-document-portal.service - flatpak document portal service.
+гру 20 01:45:03.117408 target2 dbus-daemon[5094]: [session uid=1000 pid=5094 pidfd=5] Activating via systemd: service name='org.freedesktop.impl.portal.desktop.gtk' unit='xdg-desktop-port
+гру 20 01:45:03.124967 target2 systemd[5068]: Starting xdg-desktop-portal-gtk.service - Portal service (GTK/GNOME implementation)...
+гру 20 01:45:03.156976 target2 xdg-desktop-portal-gtk[21095]: cannot open display: :0
+гру 20 01:45:03.164546 target2 systemd[5068]: xdg-desktop-portal-gtk.service: Main process exited, code=exited, status=1/FAILURE
+гру 20 01:45:03.164679 target2 systemd[5068]: xdg-desktop-portal-gtk.service: Failed with result 'exit-code'.
+гру 20 01:45:03.165386 target2 systemd[5068]: Failed to start xdg-desktop-portal-gtk.service - Portal service (GTK/GNOME implementation).
+гру 20 01:45:06.646831 target2 systemd[5068]: Started update-notifier-crash.path - Path trigger for Apport crash notifications.
+гру 20 01:45:06.646904 target2 systemd[5068]: Started update-notifier-release.path - Path trigger for new release of Ubuntu notifications.
+bash: строка 1: /proc/0/environ: Нет такого файла или каталога
+  portal-gtk re-activated now: inactive pid 0 
+гру 20 01:45:01.979826 target2 im-config[20851]:   Set environment variables from /etc/X11/Xsession.d/70im-config_launch (all empty strings)
+гру 20 01:45:02.046070 target2 im-config[20863]:   EXIT @xsession IM_CONFIG_ENTRY='xsession' (/etc/X11/Xsession.d/70im-config_launch)
+гру 20 01:45:02.352331 target2 im-config[20935]:   BEGIN for xsession-im-launch * x11 (/etc/X11/Xsession.d/99x11-common_start)
+гру 20 01:45:02.549102 target2 im-config[20998]:   Start daemon from /etc/X11/Xsession.d/99x11-common_start (variables untouched from /etc/X11/Xsession.d/70im-config_launch)
+гру 20 01:45:02.612526 target2 im-config[21011]:   EXIT  for xsession-im-launch-success * x11 (/etc/X11/Xsession.d/99x11-common_start)
+  portal-gtk after a second activation (23:47Z): active pid 23846 DISPLAY=:1; xdg-desktop-portal failed
+гру 20 01:45:02.688747 target2 systemd[5068]: Stopping xdg-desktop-portal.service - Portal service...
+гру 20 01:45:02.761998 target2 systemd[5068]: Stopped xdg-desktop-portal.service - Portal service.
+гру 20 01:45:02.983896 target2 dbus-daemon[5094]: [session uid=1000 pid=5094 pidfd=5] Activating via systemd: service name='org.freedesktop.portal.Desktop' unit='xdg-d
+гру 20 01:45:02.986875 target2 systemd[5068]: Starting xdg-desktop-portal.service - Portal service...

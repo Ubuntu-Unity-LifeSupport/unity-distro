@@ -167,3 +167,42 @@ in place, not autoremoved), screensaver idle-delay 0.
 **Still to do with the real build:** a short repeat with the package installed (Q1, envd, E4 once, autologin), then
 the Verifier.
 
+## 6. Short repeat with the package installed (2026-12-19/20)
+
+unity-session 49.4+unity10, built from 06263f3 on +unity9 (f963412) by sbuild (`build-unity10/`, deb sha256
+739bb222…, run-systemd-session 85e5ecc2…). target2 from Clean-2, the live archive (unity-session +unity9), fcitx5 and
+the ru keyboard state as before (logs/41), then `dpkg -i` of the deb (dpkg -V clean). Checks: `fix/u10check.sh`
+(envq.sh plus the five login-session variables, DISPLAY against the session, unity-indicator-appearance).
+
+| run | path | expected | result |
+|---|---|---|---|
+| autologin (logs/42) | cold boot, autologin, im-config default (ibus) | ibus | manager, compiz and a D-Bus-activated gnome-screenshot have the ibus values; no XDG_* in the manager; DISPLAY :0 |
+| Q1 (logs/44) | quick relogin ibus → none | none | manager and compiz: none; gnome-screenshot: empty |
+| greeter Super+Space (logs/45) | at the greeter before the Q1 login | layout switch, no space | xkb group 0 → 1 → 0, the password field stays empty |
+| envd (logs/46) | `~/.config/environment.d` with `QT_IM_MODULES="wayland;fcitx;ibus"` and `GTK_IM_MODULE=xim`, mode none | values kept, unquoted | manager and compiz: `QT_IM_MODULES=wayland;fcitx;ibus`, `GTK_IM_MODULE=xim` |
+| E4 (logs/47) | `loginctl terminate-session`, → fcitx5, the manager kept alive | fcitx5 | exactly the fcitx5 values in the manager, compiz and gnome-screenshot |
+| second display (logs/48) | the manager kept alive by an ssh session; the session on :0 locked (greeter on :1), ended, then a login at the greeter on :1 | the manager follows :1 | before the login the manager had DISPLAY=:0 (stale); after it DISPLAY=:1 as the session; unity-indicator-appearance runs on :1, active, NRestarts 0, no errors |
+
+**Pre-existing, not changed by this fix (logs/48):** in the second-display run, xdg-desktop-portal-gtk was
+D-Bus-activated 2 s after the login, before the session's imports, while the manager still had DISPLAY=:0. It failed
+("cannot open display: :0"), and xdg-desktop-portal timed out after 90 s. The next activation ran on :1. This window
+lies before run-systemd-session runs, so the re-import cannot close it.
+
+**One compiz exit, not reproduced (logs/43, `fix/bootcheck.sh`).**
+- What happened: on the first cold boot after the setup and `dpkg -i`, unity7.service failed. compiz exited (status 1)
+  1 s after "Starting plugin: ccp", after it received an XSMP error from the session manager: offending minor opcode 0,
+  sequence number 33, BadLength, FatalToProtocol.
+- The session manager side: cinnamon-session (one instance, pid 2505, 12 s older than compiz) stayed up and logged
+  nothing about it. The manager's SESSION_MANAGER pointed to that instance, so the re-import did not hand compiz a
+  different one.
+- The project's records have no BadLength or FatalToProtocol case. The libICE defect of UNITY-20260929-012 (an
+  uninitialised opcode range in IceAcceptConnection) crashed the session manager instead, so it does not match.
+- Repeats, none of which failed:
+  - 5 further cold boots with +unity10 installed;
+  - a first boot after the same setup from Clean-2 with +unity9 only;
+  - a second first boot with +unity10 from Clean-2.
+- Total: 1 of 7 boots with +unity10 (1 of 2 first boots), 0 of 1 with +unity9.
+- Not attributed: the change only touches the user manager's environment, and the failing request is not visible
+  without a capture of the ICE stream. The +unity9 control is a single boot, so 0 of 1 is weak evidence either way.
+- Tracked separately as UNITY-20261220-001. If it recurs, the next step is a capture of the ICE stream.
+
