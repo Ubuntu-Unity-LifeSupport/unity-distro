@@ -1,0 +1,12 @@
+clean2: dirty 0, unity 7.7.1+26.04.20260306-0ubuntu3, NTP yes
+  update rc=0
+  install rc=0
+  ibus upgrade rc=0
+  unity 7.7.1+26.04.20260306-0ubuntu3+unity25
+  unity-session 49.4+unity12
+  Installed: 7.7.1+26.04.20260306-0ubuntu3+unity25
+  Candidate: 7.7.1+26.04.20260306-0ubuntu3+unity25
+dpkg -V rc=0
+0d22a5e6d734761802e303296daee58337bc1a7b7561de8513bc245148ef55fa  /var/cache/apt/archives/unity_7.7.1+26.04.20260306-0ubuntu3+unity25_amd64.deb
+Removed '/etc/systemd/system/timers.target.wants/apt-daily-upgrade.timer'.
+log drop-in (test-only) set
