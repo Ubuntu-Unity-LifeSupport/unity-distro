@@ -1,0 +1,26 @@
+UNITY-20261215-007: target verification of the published unity-session 49.4+unity10 (snapshot
+unity-resolute-20261215-007, published 2026-12-20T00:36:45Z) on target-desktop-2 (target2).
+
+**Machine.** Restored to Clean-2 and confirmed in the guest (gate/live-01-install.txt: no ~/.dirty, stock
+unity-session 49.4, NTP synchronized).
+
+**Install** (live-01).
+- setup.sh from the live archive; update, install and ibus upgrade all returned rc=0.
+- unity-session: the apt candidate and the installed version are both +unity10. dpkg -V is clean.
+- The downloaded deb's sha256 739bb222... equals the gated build, and run-systemd-session is 85e5ecc2...
+- fcitx5 was installed, the apt-daily timers were disabled for the test boots, and the Russian-install keyboard state
+  was applied. Then a cold boot.
+
+**Check** (live-02).
+- **First boot after install, autologin, im-config default (ibus):**
+  - unity7.service active, compiz running, no XSMP error lines;
+  - SESSION_MANAGER in the manager points to the running cinnamon-session;
+  - the manager, compiz and a D-Bus-activated gnome-screenshot have the ibus values;
+  - no XDG_* in the manager; DISPLAY :0.
+- **Q1, quick relogin ibus → none, the user manager surviving the logout (the same pid 1381 before and after):** the
+  manager and compiz have no input-method variables, and gnome-screenshot has them empty. This is the original
+  stale-environment path; it now gives this session's mode.
+
+**After the check:** target2 restored to Clean-2 and confirmed in the guest (gate/live-03-clean2.txt).
+
+**Result: PASS** for the published package.

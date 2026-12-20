@@ -1,0 +1,14 @@
+clean2: dirty 0, unity-session 49.4, NTP yes
+  update rc=0
+  install rc=0
+  ibus upgrade rc=0
+  unity-session 49.4+unity10
+  Installed: 49.4+unity10
+  Candidate: 49.4+unity10
+dpkg -V rc=0
+739bb2227079123a919841c8dad7a40203cb441be92c2a8ca110678ee3dd985d  /var/cache/apt/archives/unity-session_49.4+unity10_all.deb
+85e5ecc27322d336
+fcitx5 rc=0
+Removed '/etc/systemd/system/timers.target.wants/apt-daily-upgrade.timer'.
+  session sources: [('xkb', 'us'), ('xkb', 'ru')]
+  session switch key: ['<Super>space', 'XF86Keyboard']
