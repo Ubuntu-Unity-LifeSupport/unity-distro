@@ -1,4 +1,8 @@
-# UNITY-20261220-002 design, revision 3
+# UNITY-20261220-002 design, revision 4
+
+Revision 4 is revision 3 plus the three conditions of dc-round3.md (REVISE), in the section "Revision 4 changes" at
+the end; where they conflict with the text above, they win.
+
 
 Revision 3 is revision 2 plus the six conditions of dc-round2.md (REVISE). They are listed in the section "Revision 3
 changes" at the end; where they conflict with the text above, they win.
@@ -130,10 +134,11 @@ Target:
    read at startup is used only for row 1 of the startup decision.
 2. **Row 7 also needs the current session unlocked.** A stamp naming another session is removed only if that session
    is NoSuchSession or `closing` **and** the current session's login1 `LockedHint` reads exactly false, within the
-   deadline. True, an error or a timeout means row 8 (prompt). This closes the case where the stamp named a wrong
-   session (another graphical session of the user, or an ssh `XDG_SESSION_ID` after a `compiz --replace` from ssh) and
-   the real session is locked. In R1-R3 the new session's LockedHint was false when Unity started, so the fix keeps
-   working. A gtest case covers it.
+   deadline. True, an error or a timeout means row 8 (prompt). A gtest case covers it.
+   - Corrected by revision 4: this check only helps when some other locker marked the real session locked. It does
+     not guard against a stamp that names the wrong session, because Unity writes its own LockedHint to that same
+     session.
+   - The guard against a wrong session is revision 4, item 1.
 3. **One deadline.** All lookups share one deadline of 1 s, started before the first call:
    - XDG_SESSION_ID or GetUser + Display + Id;
    - GetSession(stamped id) + State;
@@ -152,3 +157,20 @@ Test plan additions:
 - a gtest case per new branch: row 7 with LockedHint true → prompt; a deadline-exceeded lookup → prompt; a non-NOENT
   read error → prompt; NoSuchSession → remove; another error name → prompt;
 - on target, optionally, a stamp naming a `closing` session (the gtest case covers that branch).
+
+## Revision 4 changes (dc-round3.md conditions)
+
+1. **The id is used only if the session really is Unity's display.**
+   - At startup, within the same 1 s deadline, after the id lookup: read login1 `Session(id).Display`. It must equal
+     Unity's `$DISPLAY`, compared as strings, so ":0" with ":0".
+   - Mismatch, an empty value or a failed read: the id is "unknown". The stamp is then written empty (row 3 next time)
+     and the startup decision takes row 5 (prompt).
+   - This closes the ssh `XDG_SESSION_ID` and the xrdp/another-desktop `Display` cases. A stamp can then only name a
+     session whose X display was Unity's, so Unity's own LockedHint also went to the right session.
+   - A gtest case covers the mismatch. On target, the R sequence must show row 7 being reached: logind fills
+     `Session.Display` for LightDM's seat0 sessions (logs/03-06 show `Display=:0`). If it were empty there, the fix
+     would silently become always-prompt, so test 1 checks the logged row.
+2. **One AutomaticLogin call at startup.** `AutomaticLogin()` is called once at startup. That one value chooses the
+   stamp path read by the startup decision and decides row 1, so a cache-directory stamp (LP #1600389) can never reach
+   row 7. Writes and removals later in the session keep the live call (revision 3, item 1).
+3. **Item 2's text is corrected** in place (above).
