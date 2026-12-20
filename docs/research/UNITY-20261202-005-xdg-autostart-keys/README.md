@@ -181,6 +181,13 @@ Accepted costs, measured or stated:
   user's change of `unity.session` counts from the next reload or login;
 - another session file whose `DesktopName` starts with `Unity` but lacks the
   keys would have the units skipped and nothing started; none exists.
+- the generator looks a user copy's `TryExec` up in the user manager's
+  `PATH`, cinnamon-session in the session's: a program only in
+  `~/.local/bin` or `/snap/bin` can make them pick different files;
+- an entry with `Hidden` written as `yes`, `on` or `t` (systemd reads it as
+  hidden, GLib does not) stays with systemd, which makes no unit: not started,
+  as before; `X-systemd-skip=yes` with a qualifying key is started once by
+  cinnamon-session (systemd skips it), which is what its author asks for.
 
 Overlap: unity-session's early light-locker launcher (+unity11) checks
 light-locker's autostart entry itself (`autostart-check`, reading `Hidden` and
