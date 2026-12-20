@@ -7,7 +7,7 @@ task: UNITY-20261220-002
 title: after a session locked by Unity's own lockscreen is ended while locked, the next session of the user starts locked
 package: unity 7.7.1+26.04.20260306-0ubuntu3+unity23 (live)
 target_series: resolute
-status: IMPLEMENTING (unit tests, target matrix and the gate build pass; Verifier next)
+status: REVIEW (Verifier pass 1 PASS, REVIEWED; gate next)
 ```
 
 ## 1. The report
@@ -158,7 +158,9 @@ UNITY-20261220-004; `unit/build.sh` builds `test-unityshell-private` and the uni
 | m3-no-hint | row 7 without the LockedHint condition | caught: LockStampOtherSessionOtherwisePrompts fails, exit 1 |
 | m4-error-gone | a lookup error or unknown counts as gone | caught: LockStampOtherSessionOtherwisePrompts fails, exit 1 |
 
-The package's full test suite runs in the test build (section 8).
+The package build runs with `-DENABLE_UNIT_TESTS=OFF` (debian/rules), so the package's other test suites are not run
+by it. The suite this change touches, `test-unityshell-private`, ran in full in the dev chroot (above), and the
+Verifier re-ran it there: 16 of 16 passed.
 
 ## 8. Builds and target matrix (2026-12-20, target2)
 
@@ -192,3 +194,13 @@ The package's full test suite runs in the test build (section 8).
 
 A normal lock and unlock with light-locker does not touch the stamp, which only Unity's own lock writes. After
 Unity's own unlock the stamp is gone (T2 and T5 "unlocked" lines).
+
+## 9. Verification
+
+`verifier.md` pass 1: **PASS, REVIEWED, PATCH_CORRECT**. Non-blocking notes:
+- The comment above `CheckLockStampAtStartup()` relies on the main loop not running yet. A lock taken earlier would
+  write an empty stamp, which means row 3 next time: it fails closed.
+- `Login1Property` does not check the inner GVariant type; login1's interface fixes it.
+- `g_bus_get_sync` is not bounded by the deadline (the system bus is normally already connected).
+- Not covered on target: a real automatic login (inactive on our LightDM setup), `compiz --replace`, and a stamp naming
+  a `closing` session (its gtest case covers it).
