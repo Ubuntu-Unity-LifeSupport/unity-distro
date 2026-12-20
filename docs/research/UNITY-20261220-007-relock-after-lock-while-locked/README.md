@@ -47,6 +47,9 @@ Two more runs of the sequence in the same boot also needed one password, with no
 
 ## 4. Outcome
 
-**NOT_REPRODUCED** on the live stack. After unity +unity24 is live, one more run of the sequence will be added here.
+**NOT_REPRODUCED** on the live stack.
 
-target2 stays with the live stack for the following work.
+**Rerun on unity +unity24** (live since 2026-12-20 04:59:39Z; logs/08-10): target2 from Clean-2 with the live
+archive, unity 7.7.1+26.04.20260306-0ubuntu3+unity24; the same sequence (R24). One password; no greeter within 40 s
+after the unlock; no lock call on either bus after UnlockSession.
+
