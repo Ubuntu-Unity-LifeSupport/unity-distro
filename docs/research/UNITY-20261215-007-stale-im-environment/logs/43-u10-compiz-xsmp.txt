@@ -1,0 +1,88 @@
+== bootcheck u10-boot1 2026-12-19T23:33:12Z boot 2026-12-20 01:29:39
+  unity-session 49.4+unity10, run-systemd-session 85e5ecc27322
+  unity7: ActiveState=failed SubState=failed Result=exit-code NRestarts=0  compiz 
+  XSMP lines this boot: 1
+    гру 20 01:31:44.104696 target2 compiz[3123]: XSMP error:  Offending minor opcode    = 0 ()
+    гру 20 01:31:44.104696 target2 compiz[3123]:              Offending sequence number = 33
+    гру 20 01:31:44.104696 target2 compiz[3123]:              Error class               = BadLength
+    гру 20 01:31:44.104696 target2 compiz[3123]:              Severity                  = FatalToProtocol
+    гру 20 01:31:44.104696 target2 compiz[3123]: compizconfig - Info: Backend     : gsettings
+  manager SESSION_MANAGER=local/target2:@/tmp/.ICE-unix/2505,unix/target2:/tmp/.ICE-unix/2505; cinnamon-session 2505 
+== bootcheck u10-boot2 2026-12-19T23:35:46Z boot 2026-12-20 01:33:38
+  unity-session 49.4+unity10, run-systemd-session 85e5ecc27322
+  unity7: ActiveState=active SubState=running Result=success NRestarts=0  compiz 2890 
+  XSMP lines this boot: 0
+  manager SESSION_MANAGER=local/target2:@/tmp/.ICE-unix/2372,unix/target2:/tmp/.ICE-unix/2372; cinnamon-session 2372 
+== bootcheck u10-boot3 2026-12-19T23:38:20Z boot 2026-12-20 01:36:12
+  unity-session 49.4+unity10, run-systemd-session 85e5ecc27322
+  unity7: ActiveState=active SubState=running Result=success NRestarts=0  compiz 2866 
+  XSMP lines this boot: 0
+  manager SESSION_MANAGER=local/target2:@/tmp/.ICE-unix/2376,unix/target2:/tmp/.ICE-unix/2376; cinnamon-session 2376 
+== bootcheck u10-boot4 2026-12-19T23:51:25Z boot 2026-12-20 01:48:11
+  unity-session 49.4+unity10, run-systemd-session 85e5ecc27322
+  unity7: ActiveState=active SubState=running Result=success NRestarts=0  compiz 3058 
+  XSMP lines this boot: 0
+  manager SESSION_MANAGER=local/target2:@/tmp/.ICE-unix/2557,unix/target2:/tmp/.ICE-unix/2557; cinnamon-session 2557 
+== bootcheck u10-boot5 2026-12-19T23:55:25Z boot 2026-12-20 01:52:08
+  unity-session 49.4+unity10, run-systemd-session 85e5ecc27322
+  unity7: ActiveState=active SubState=running Result=success NRestarts=0  compiz 3026 
+  XSMP lines this boot: 0
+  manager SESSION_MANAGER=local/target2:@/tmp/.ICE-unix/2524,unix/target2:/tmp/.ICE-unix/2524; cinnamon-session 2524 
+== bootcheck u10-boot6 2026-12-19T23:59:52Z boot 2026-12-20 01:56:19
+  unity-session 49.4+unity10, run-systemd-session 85e5ecc27322
+  unity7: ActiveState=active SubState=running Result=success NRestarts=0  compiz 3206 
+  XSMP lines this boot: 0
+  manager SESSION_MANAGER=local/target2:@/tmp/.ICE-unix/2694,unix/target2:/tmp/.ICE-unix/2694; cinnamon-session 2694 
+
+== failing boot (journal boot -5, 01:30:04-01:33:17 local) - SESSION_MANAGER check (C's question)
+  manager SESSION_MANAGER at 23:33:12Z (u10-boot1 above): .../tmp/.ICE-unix/2505; cinnamon-session pids in that boot: 2505 only
+      5 cinnamon-session[2505]
+гру 20 01:31:28.836023 target2 systemd[1403]: Starting unity7.service - Unity Shell v7...
+гру 20 01:31:31.424569 target2 cinnamon-session[2505]: cinnamon-session-binary[2505]: WARNING: t+0.09850s: logind session 3 taken from User.Display
+гру 20 01:31:40.987199 target2 systemd[1403]: Started unity7.service - Unity Shell v7.
+гру 20 01:31:41.997225 target2 compiz[3123]: GTK-NoCSD: inactive in compiz
+гру 20 01:31:41.997225 target2 compiz[3123]: /usr/bin/compiz (core) - Info: Loading plugin: core
+гру 20 01:31:42.044985 target2 compiz[3123]: /usr/bin/compiz (core) - Info: Starting plugin: core
+гру 20 01:31:42.820951 target2 compiz[3123]: /usr/bin/compiz (core) - Info: Loading plugin: ccp
+гру 20 01:31:43.209848 target2 compiz[3123]: /usr/bin/compiz (core) - Info: Starting plugin: ccp
+гру 20 01:31:44.104696 target2 compiz[3123]: XSMP error:  Offending minor opcode    = 0 ()
+гру 20 01:31:44.104696 target2 compiz[3123]:              Offending sequence number = 33
+гру 20 01:31:44.104696 target2 compiz[3123]:              Error class               = BadLength
+гру 20 01:31:44.104696 target2 compiz[3123]:              Severity                  = FatalToProtocol
+гру 20 01:31:44.104696 target2 compiz[3123]: compizconfig - Info: Backend     : gsettings
+гру 20 01:31:44.104696 target2 compiz[3123]: compizconfig - Info: Integration : true
+гру 20 01:31:44.104696 target2 compiz[3123]: compizconfig - Info: Profile     : unity
+гру 20 01:33:14.339210 target2 cinnamon-session[2505]: cinnamon-session-binary[2505]: WARNING: t+102.93295s: logind session 3 (/org/freedesktop/login1/session/_33) was removed
+
+== control u9-control 00:04:14
+clean2: dirty 0, unity-session 49.4, NTP yes
+  update rc=0
+  install rc=0
+  ibus upgrade rc=0
+  unity-session 49.4+unity9
+fcitx5 rc=0
+Removed '/etc/systemd/system/timers.target.wants/apt-daily-upgrade.timer'.
+  session sources: [('xkb', 'us'), ('xkb', 'ru')]
+  session switch key: ['<Super>space', 'XF86Keyboard']
+== bootcheck u9-control-first-boot 2026-12-20T00:13:37Z boot 2026-12-20 02:10:29
+  unity-session 49.4+unity9, run-systemd-session d975263f9ff7
+  unity7: ActiveState=active SubState=running Result=success NRestarts=0  compiz 3102 
+  XSMP lines this boot: 0
+  manager SESSION_MANAGER=local/target2:@/tmp/.ICE-unix/2615,unix/target2:/tmp/.ICE-unix/2615; cinnamon-session 2615 
+
+== control u10-control 00:16:47
+clean2: dirty 0, unity-session 49.4, NTP yes
+  update rc=0
+  install rc=0
+  ibus upgrade rc=0
+  unity-session 49.4+unity9
+fcitx5 rc=0
+Removed '/etc/systemd/system/timers.target.wants/apt-daily-upgrade.timer'.
+  session sources: [('xkb', 'us'), ('xkb', 'ru')]
+  session switch key: ['<Super>space', 'XF86Keyboard']
+  dpkg -i +unity10 rc=0
+== bootcheck u10-control-first-boot 2026-12-20T00:26:18Z boot 2026-12-20 02:23:15
+  unity-session 49.4+unity10, run-systemd-session 85e5ecc27322
+  unity7: ActiveState=active SubState=running Result=success NRestarts=0  compiz 3126 
+  XSMP lines this boot: 0
+  manager SESSION_MANAGER=local/target2:@/tmp/.ICE-unix/2515,unix/target2:/tmp/.ICE-unix/2515; cinnamon-session 2515 

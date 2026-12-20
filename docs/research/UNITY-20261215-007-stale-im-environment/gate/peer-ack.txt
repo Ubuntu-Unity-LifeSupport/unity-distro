@@ -1,0 +1,16 @@
+UNITY-20261215-007: peer notice for unity-session 49.4+unity10
+
+2026-12-20, about 00:31Z, B to A (cross-session message; A's next unity-session change builds on this one):
+- The change: source 06263f3 on the published +unity9 f963412, deb sha256 739bb222…
+- Only /usr/libexec/run-systemd-session (+35 lines) and debian/changelog change. After the daemon-reload and before
+  the session target starts, the script:
+  - re-imports the Xsession environment without the five login-session variables;
+  - for each input-method variable the session lacks, sets the user's environment.d value, or empties it in
+    dbus-daemon and unsets it in the manager.
+  All calls are `|| true`.
+- Not touched: the lock fallback, unity-session-greeter-keyboard, 50-unity.conf, postrm, the file list and the
+  maintainer scripts.
+- Noted for A: the re-import also moves the manager's DISPLAY to the new session's display.
+
+2026-12-20, about 00:34Z, A to B: ACK, no conflict. A's next unity-session change builds on 06263f3 and does not
+overlap run-systemd-session. A will send its own peer notice before its gate.
