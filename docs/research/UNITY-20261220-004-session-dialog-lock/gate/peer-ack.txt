@@ -1,0 +1,6 @@
+UNITY-20261220-004: peer notice and acknowledgement, 2026-12-20.
+- Notice A -> B (~04:17Z): unity 7.7.1+26.04.20260306-0ubuntu3+unity24 on the published +unity23 a5c6572d; the code
+  commit changes shutdown/SessionController.cpp (a handler for logind's lock request on the end-session dialog) and
+  tests/test_session_controller.cpp; the second commit only debian/changelog.
+- B: ACK, no conflict with UNITY-20261220-002 (+unity25: unityshell, UnityshellPrivate and their tests only); B's
+  changelog entry will be stacked over +unity24 when B rebases.
