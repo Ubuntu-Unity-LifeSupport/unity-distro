@@ -1,0 +1,133 @@
+after password 01:13:31Z: VT tty8, LockedHint yes, Active no, sessions 10:-:user 2:-:manager 3:seat0:user 6:-:manager-early c2:seat0:greeter 
+--- lightdm.log after line 111:
+[+862.28s] DEBUG: Continue authentication
+[+862.36s] DEBUG: Session pid=3931: Authentication complete with return value 0: Success
+[+862.36s] DEBUG: Authenticate result for user mike: Success
+[+862.36s] DEBUG: User mike authorized
+[+862.44s] DEBUG: Greeter sets language ru_UA.utf8
+[+862.70s] DEBUG: Greeter requests session unity
+[+862.70s] DEBUG: Seat seat0: Returning to existing user session mike
+[+862.70s] DEBUG: Unlocking login1 session 3
+[+862.71s] DEBUG: Activating VT 7
+[+862.79s] DEBUG: Seat seat0: Stopping greeter
+[+862.79s] DEBUG: Terminating login1 session c1
+[+862.82s] DEBUG: Session pid=3768: Sending SIGTERM
+[+862.87s] DEBUG: Activating login1 session 3
+[+862.87s] DEBUG: Session pid=3931: Exited with return value 0
+[+862.87s] DEBUG: Seat seat0: Session stopped
+[+862.94s] DEBUG: Greeter closed communication channel
+[+862.94s] DEBUG: Session pid=3768: Exited with return value 0
+[+862.94s] DEBUG: Seat seat0: Session stopped
+[+862.94s] DEBUG: Seat seat0: Stopping display server, no sessions require it
+[+862.94s] DEBUG: Sending signal 15 to process 3737
+[+863.05s] DEBUG: Seat seat0 changes active session to 3
+[+863.05s] DEBUG: Session 3 is already active
+[+863.07s] DEBUG: Process 3737 exited with return value 0
+[+863.07s] DEBUG: XServer 1: X server stopped
+[+863.07s] DEBUG: Releasing VT 8
+[+863.07s] DEBUG: XServer 1: Removing X server authority /var/run/lightdm/root/:1
+[+863.07s] DEBUG: Seat seat0: Display server stopped
+[+863.17s] DEBUG: Seat seat0: Creating greeter session
+[+863.17s] DEBUG: Seat seat0: Creating display server of type x
+[+863.17s] DEBUG: Using VT 8
+[+863.17s] DEBUG: Seat seat0: Starting local X display on VT 8
+[+863.17s] DEBUG: XServer 1: Logging to /var/log/lightdm/x-1.log
+[+863.17s] DEBUG: XServer 1: Writing X server authority to /var/run/lightdm/root/:1
+[+863.17s] DEBUG: XServer 1: Launching X Server
+[+863.17s] DEBUG: Launching process 4209: /usr/bin/X -core :1 -seat seat0 -auth /var/run/lightdm/root/:1 -nolisten tcp vt8 -novtswitch
+[+863.17s] DEBUG: XServer 1: Waiting for ready signal from X server :1
+[+863.54s] DEBUG: Seat seat0 changes active session to 
+[+863.96s] DEBUG: Got signal 10 from process 4209
+[+863.96s] DEBUG: XServer 1: Got signal from X server :1
+[+863.96s] DEBUG: XServer 1: Connecting to XServer :1
+[+864.03s] DEBUG: Seat seat0: Display server ready, starting session authentication
+[+864.03s] DEBUG: Session pid=4233: Started with service 'lightdm-greeter', username 'lightdm'
+[+864.04s] DEBUG: Session pid=4233: Authentication complete with return value 0: Success
+[+864.04s] DEBUG: Seat seat0: Session authenticated, running command
+[+864.04s] DEBUG: Launching process 4237: /usr/libexec/unity-session-greeter-keyboard
+[+864.26s] DEBUG: Process 4237 exited with return value 0
+[+864.26s] DEBUG: Seat seat0: Exit status of /usr/libexec/unity-session-greeter-keyboard: 0
+[+864.26s] DEBUG: Session pid=4233: Running command /usr/lib/lightdm/lightdm-greeter-session /usr/sbin/lightdm-gtk-greeter
+[+864.26s] DEBUG: Creating shared data directory /var/lib/lightdm/data/lightdm
+[+864.26s] DEBUG: Session pid=4233: Logging to /var/log/lightdm/seat0-greeter.log
+[+864.28s] DEBUG: Activating VT 8
+[+864.28s] DEBUG: Locking login1 session 3
+[+864.29s] DEBUG: Activating login1 session c2
+[+864.30s] DEBUG: Seat seat0 changes active session to c2
+[+864.30s] DEBUG: Session c2 is already active
+[+864.46s] DEBUG: Seat seat0 changes active session to c2
+[+864.46s] DEBUG: Session c2 is already active
+[+864.52s] DEBUG: Greeter connected version=1.32.0 api=1 resettable=false
+[+864.94s] DEBUG: Greeter start authentication for mike
+[+864.94s] DEBUG: Session pid=4321: Started with service 'lightdm', username 'mike'
+[+865.02s] DEBUG: Session pid=4321: Got 1 message(s) from PAM
+[+865.02s] DEBUG: Prompt greeter with 1 message(s)
+--- journal lightdm criticals:
+гру 20 03:13:20.430290 target2 lightdm[3931]: gkr-pam: unable to locate daemon control file
+гру 20 03:13:20.430325 target2 lightdm[3931]: gkr-pam: stashed password to try later in open session
+гру 20 03:13:21.017968 target2 lightdm[3768]: pam_unix(lightdm-greeter:session): session closed for user lightdm
+гру 20 03:13:21.018218 target2 lightdm[3768]: pam_unix(lightdm-greeter:session): session closed for user lightdm
+гру 20 03:13:22.350200 target2 lightdm[4233]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=109) by (uid=0)
+гру 20 03:13:22.365026 target2 lightdm[4233]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=109) by (uid=0)
+--- journal 03:13:19-03:13:25 (non-noise):
+гру 20 03:13:20.346993 target2 fwupd[4105]: 01:13:20.345 FuEngine             failed to add device /sys/devices/pci0000:00/0000:00:01.1/ata2/host1/target1:0:0/1:0:0:0/block/sr0: failed to subclass open: failed to open /dev/sr0:
+гру 20 03:13:20.422881 target2 fwupd[4105]: 01:13:20.422 FuEngine             failed to add device /sys/devices/pci0000:00/0000:00:01.1/ata2/host1/target1:0:0/1:0:0:0/block/sr0: failed to subclass open: failed to open /dev/sr0:
+гру 20 03:13:20.430290 target2 lightdm[3931]: gkr-pam: unable to locate daemon control file
+гру 20 03:13:20.430325 target2 lightdm[3931]: gkr-pam: stashed password to try later in open session
+гру 20 03:13:20.990183 target2 systemd[3790]: Reached target sound.target - Sound Card.
+гру 20 03:13:21.030853 target2 systemd-logind[860]: Removed session c1.
+гру 20 03:13:21.134220 target2 unity-settings-daemon[2227]: unable to get EDID for xrandr-Virtual-1: unable to get EDID for output
+гру 20 03:13:21.190880 target2 fwupd[4105]: 01:13:21.190 FuMain               fwupd 2.1.1 ready for requests (locale ru_UA.UTF-8)
+гру 20 03:13:21.238204 target2 systemd[1]: systemd-tmpfiles-clean.service: Deactivated successfully.
+гру 20 03:13:21.238584 target2 systemd[1]: Finished systemd-tmpfiles-clean.service - Cleanup of Temporary Directories.
+гру 20 03:13:21.268788 target2 systemd[1]: fwupd-refresh.service: Deactivated successfully.
+гру 20 03:13:21.269023 target2 systemd[1]: Finished fwupd-refresh.service - Refresh fwupd metadata and update motd.
+гру 20 03:13:21.385584 target2 unity-settings-daemon[2227]: IDLETIME counter not found
+гру 20 03:13:21.392727 target2 unity-settings-daemon[2227]: IDLETIME counter not found
+гру 20 03:13:21.396846 target2 unity-settings-daemon[2227]: IDLETIME counter not found
+гру 20 03:13:21.400348 target2 unity-settings-daemon[2227]: IDLETIME counter not found
+гру 20 03:13:21.403257 target2 unity-settings-daemon[2227]: IDLETIME counter not found
+гру 20 03:13:21.406384 target2 unity-settings-daemon[2227]: IDLETIME counter not found
+гру 20 03:13:21.410209 target2 unity-settings-daemon[2227]: IDLETIME counter not found
+гру 20 03:13:21.650018 target2 hud-service[3676]: void DBusMenuImporter::slotGetLayoutFinished(QDBusPendingCallWatcher*): "Не существует интерфейса “com.canonical.dbusmenu” на объекте по п�
+гру 20 03:13:22.357120 target2 systemd-logind[860]: New session 'c2' of user 'lightdm' with class 'greeter' and type 'x11'.
+--- lock fallback:
+гру 20 02:58:50.960864 target2 systemd[1]: Started unity-session-lock-fallback.service - Lock Unity sessions when no screen locker locked them.
+--- light-locker:
+гру 20 02:59:19.272181 target2 dbus-daemon[1234]: [session uid=1000 pid=1234 pidfd=5] Activating via systemd: service name='org.gtk.vfs.Daemon' unit='gvfs-daemon.service' requested by ':1.7' (uid=1000 pid=1419 comm="light-locke
+гру 20 02:59:20.839893 target2 dbus-daemon[1234]: [session uid=1000 pid=1234 pidfd=5] Activating via systemd: service name='org.a11y.Bus' unit='at-spi-dbus-bus.service' requested by ':1.11' (uid=1000 pid=1419 comm="light-locker
+гру 20 02:59:24.812148 target2 dbus-daemon[1234]: [session uid=1000 pid=1234 pidfd=5] Activating via systemd: service name='ca.desrt.dconf' unit='dconf.service' requested by ':1.7' (uid=1000 pid=1419 comm="light-locker" label="
+гру 20 02:59:37.824863 target2 light-locker[2675]: хранитель экрана GNOME уже запущен в данной сессии
+гру 20 03:13:21.289630 target2 at-spi-bus-launcher[1882]: dbus-daemon[1882]: Rejected send message, 0 matched rules; type="method_return", sender=":1.2" (uid=1000 pid=1419 comm="light-locker" label="unconfined") interface="(uns
+гру 20 03:13:21.289630 target2 at-spi-bus-launcher[1882]: dbus-daemon[1882]: Rejected send message, 0 matched rules; type="method_return", sender=":1.2" (uid=1000 pid=1419 comm="light-locker" label="unconfined") interface="(uns
+after second password 01:14:01Z: VT tty8, LockedHint yes, Active no
+[+894.00s] DEBUG: Continue authentication
+[+894.07s] DEBUG: Session pid=4321: Authentication complete with return value 0: Success
+[+894.07s] DEBUG: Authenticate result for user mike: Success
+[+894.07s] DEBUG: User mike authorized
+[+894.07s] DEBUG: Greeter sets language ru_UA.utf8
+[+894.10s] DEBUG: Greeter requests session unity
+[+894.10s] DEBUG: Seat seat0: Returning to existing user session mike
+[+894.10s] DEBUG: Unlocking login1 session 3
+[+894.10s] DEBUG: Activating VT 7
+[+894.17s] DEBUG: Seat seat0: Stopping greeter
+[+894.17s] DEBUG: Terminating login1 session c2
+[+894.21s] DEBUG: Session pid=4233: Sending SIGTERM
+[+894.21s] DEBUG: Activating login1 session 3
+[+894.21s] DEBUG: Session pid=4233: Exited with return value 0
+[+894.21s] DEBUG: Seat seat0: Session stopped
+[+894.21s] DEBUG: Session pid=4321: Exited with return value 0
+[+894.21s] DEBUG: Seat seat0: Session stopped
+[+894.21s] DEBUG: Seat seat0: Stopping display server, no sessions require it
+[+894.21s] DEBUG: Sending signal 15 to process 4209
+[+894.41s] DEBUG: Seat seat0 changes active session to 3
+[+894.41s] DEBUG: Session 3 is already active
+[+894.42s] DEBUG: Process 4209 exited with return value 0
+[+894.42s] DEBUG: XServer 1: X server stopped
+[+894.42s] DEBUG: Releasing VT 8
+[+894.42s] DEBUG: XServer 1: Removing X server authority /var/run/lightdm/root/:1
+[+894.42s] DEBUG: Seat seat0: Display server stopped
+[+894.68s] DEBUG: Seat seat0: Creating greeter session
+[+894.68s] DEBUG: Seat seat0: Creating display server of type x
+[+894.68s] DEBUG: Using VT 8
+[+894.68s] DEBUG: Seat seat0: Starting local X display on VT 8

@@ -1,0 +1,62 @@
+R3 locked at 01:16:31Z after 13s: VT tty8, LockedHint yes, greeter c5; idle-delay uint32 0
+  light-locker lock-enabled: Ключ «lock-enabled» отсутствует
+  light-locker lock-after-screensaver: uint32 5
+  light-locker late-locking: false
+  light-locker lock-on-suspend: true
+  light-locker lock-on-lid: false
+  light-locker idle-hint: false
+session X :0:
+Screen Saver:
+  prefer blanking:  yes    allow exposures:  yes
+  timeout:  0    cycle:  0
+Colors:
+  default colormap:  0x20    BlackPixel:  0x0    WhitePixel:  0xffffff
+Font Path:
+  /usr/share/fonts/X11/misc,/usr/share/fonts/X11/Type1,built-ins
+DPMS (Display Power Management Signaling):
+DPMS (Display Power Management Signaling):
+  Standby: 0    Suspend: 0    Off: 0
+  DPMS is Enabled
+  Monitor is On
+‣ Type=method_call Cookie=2 Timestamp="Sun 2026-12-20 01:16:18.849150 UTC" | Sender=:1.175 Destination=org.freedesktop.login1 Path=/org/freedesktop/login1 Interface=org.freedesktop.login1.Manager Member=LockSession | STRING "3"; | }; | 
+‣ Type=method_call Cookie=42 Timestamp="Sun 2026-12-20 01:16:18.869883 UTC" | Sender=:1.34 Destination=org.freedesktop.login1 Path=/org/freedesktop/login1/session/_33 Interface=org.freedesktop.login1.Session Member=SetLockedHint | BOOLEAN true; | }; | 
+‣ Type=method_call Cookie=43 Timestamp="Sun 2026-12-20 01:16:29.542890 UTC" | Sender=:1.34 Destination=org.freedesktop.DisplayManager Path=/org/freedesktop/DisplayManager/Seat0 Interface=org.freedesktop.DisplayManager.Seat Member=SwitchToGreeter | }; | 
+‣ Type=method_call Cookie=72 Timestamp="Sun 2026-12-20 01:16:31.010816 UTC" | Sender=:1.19 Destination=org.freedesktop.login1 Path=/org/freedesktop/login1 Interface=org.freedesktop.login1.Manager Member=LockSession | STRING "3"; | }; | 
+‣ Type=method_call Cookie=73 Timestamp="Sun 2026-12-20 01:16:31.012957 UTC" | Sender=:1.19 Destination=org.freedesktop.login1 Path=/org/freedesktop/login1 Interface=org.freedesktop.login1.Manager Member=ActivateSession | STRING "c5"; | }; | 
+R3 after first password 01:30:08Z: VT tty7, LockedHint no, Active yes, sessions 19:-:user 2:-:manager 25:-:user 3:seat0:user 
+--- bus since 01:29:50:
+‣ Type=method_call Cookie=76 Timestamp="Sun 2026-12-20 01:29:55.017274 UTC" | Sender=:1.19 Destination=org.freedesktop.login1 Path=/org/freedesktop/login1 Interface=org.freedesktop.login1.Manager Member=UnlockSession | STRING "3"; | }; | 
+‣ Type=method_call Cookie=77 Timestamp="Sun 2026-12-20 01:29:55.096830 UTC" | Sender=:1.19 Destination=org.freedesktop.login1 Path=/org/freedesktop/login1 Interface=org.freedesktop.login1.Manager Member=TerminateSession | STRING "c5"; | }
+‣ Type=method_call Cookie=78 Timestamp="Sun 2026-12-20 01:29:55.127131 UTC" | Sender=:1.19 Destination=org.freedesktop.login1 Path=/org/freedesktop/login1 Interface=org.freedesktop.login1.Manager Member=ActivateSession | STRING "3"; | }; 
+‣ Type=method_call Cookie=48 Timestamp="Sun 2026-12-20 01:29:55.680897 UTC" | Sender=:1.34 Destination=org.freedesktop.login1 Path=/org/freedesktop/login1/session/_33 Interface=org.freedesktop.login1.Session Member=SetLockedHint | BOOLEAN
+--- lightdm.log tail:
+[+1052.93s] DEBUG: Seat seat0 changes active session to c5
+[+1052.93s] DEBUG: Seat seat0 changes active session to c5
+[+1053.46s] DEBUG: Greeter connected version=1.32.0 api=1 resettable=false
+[+1053.99s] DEBUG: Greeter start authentication for mike
+[+1053.99s] DEBUG: Session pid=5855: Started with service 'lightdm', username 'mike'
+[+1054.08s] DEBUG: Session pid=5855: Got 1 message(s) from PAM
+[+1054.08s] DEBUG: Prompt greeter with 1 message(s)
+[+1856.55s] DEBUG: Continue authentication
+[+1856.67s] DEBUG: Session pid=5855: Authentication complete with return value 0: Success
+[+1856.67s] DEBUG: Authenticate result for user mike: Success
+[+1856.67s] DEBUG: User mike authorized
+[+1856.67s] DEBUG: Greeter sets language ru_UA.utf8
+[+1856.93s] DEBUG: Greeter requests session unity
+[+1856.93s] DEBUG: Seat seat0: Returning to existing user session mike
+[+1856.93s] DEBUG: Unlocking login1 session 3
+[+1856.94s] DEBUG: Activating VT 7
+[+1857.01s] DEBUG: Seat seat0: Stopping greeter
+[+1857.01s] DEBUG: Terminating login1 session c5
+[+1857.04s] DEBUG: Session pid=5654: Sending SIGTERM
+[+1857.04s] DEBUG: Activating login1 session 3
+[+1857.05s] DEBUG: Session pid=5855: Exited with return value 0
+[+1857.05s] DEBUG: Seat seat0: Session stopped
+[+1857.07s] DEBUG: Greeter closed communication channel
+[+1857.07s] DEBUG: Session pid=5654: Exited with return value 0
+[+1857.07s] DEBUG: Seat seat0: Session stopped
+[+1857.07s] DEBUG: Seat seat0: Stopping display server, no sessions require it
+[+1857.33s] DEBUG: Seat seat0 changes active session to 3
+[+1857.37s] DEBUG: Process 5624 exited with return value 0
+[+1857.37s] DEBUG: Releasing VT 8
+[+1857.37s] DEBUG: Seat seat0: Display server stopped

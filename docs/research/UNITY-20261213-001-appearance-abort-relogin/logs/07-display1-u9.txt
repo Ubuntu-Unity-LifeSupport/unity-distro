@@ -1,0 +1,28 @@
+start 03:13:59Z: unity-session 49.4+unity9, session 39 on :0, manager 1229
+locked: greeter c4 on :1
+terminated 39; manager 1229 DISPLAY=:0; greeter on :1
+== appcheck u9-display1 2026-12-20T03:16:28Z boot 2026-12-20 05:00:33, unity-session 49.4+unity9
+  seat0 session 45: Display :1; manager pid 1229 since Sun 2026-12-20 05:01:27 EET
+  manager DISPLAY=:0 XAUTHORITY=/home/mike/.Xauthority 
+  unit: ActiveState=active SubState=running Result=success NRestarts=41 ExecMainStartTimestamp=Sun 2026-12-20 05:16:27 EET ExecMainStatus=0 
+  pid 22262: DISPLAY=:0 XAUTHORITY=/home/mike/.Xauthority 
+  journal (unit and process) abort/X lines: 0
+  /var/crash: _usr_bin_unity-indicator-appearance.1000.crash 
+--- unit journal since login:
+гру 20 05:16:25.250580 target2 systemd[1229]: app-unity\x2dindicator\x2dappearance@autostart.service: Main process exited, code=dumped, status=6/ABRT
+гру 20 05:16:25.250686 target2 systemd[1229]: app-unity\x2dindicator\x2dappearance@autostart.service: Failed with result 'core-dump'.
+гру 20 05:16:26.465335 target2 systemd[1229]: app-unity\x2dindicator\x2dappearance@autostart.service: Scheduled restart job, restart counter is at 41.
+гру 20 05:16:26.467724 target2 systemd[1229]: Starting app-unity\x2dindicator\x2dappearance@autostart.service - Unity Indicator Appearance...
+гру 20 05:16:27.248834 target2 systemd[1229]: Started app-unity\x2dindicator\x2dappearance@autostart.service - Unity Indicator Appearance.
+гру 20 05:16:27.679926 target2 unity-indicator-appearance[22262]: libayatana-appindicator is deprecated. Please use libayatana-appindicator-glib in newly written code.
+гру 20 05:16:27.689261 target2 unity-indicator-appearance[22262]: gtk_icon_theme_get_for_screen: assertion 'GDK_IS_SCREEN (screen)' failed
+гру 20 05:16:27.690872 target2 unity-indicator-appearance[22262]: /usr/bin/unity-indicator-appearance:25: Warning: invalid (NULL) pointer instance
+гру 20 05:16:27.690872 target2 unity-indicator-appearance[22262]:   indicator = appindicator.Indicator.new(APPINDICATOR_ID, 'unity-indicator-appearance', appindicator.IndicatorCategory.SYSTEM_SERVI
+гру 20 05:16:27.690872 target2 unity-indicator-appearance[22262]: /usr/bin/unity-indicator-appearance:25: Warning: g_signal_connect_data: assertion 'G_TYPE_CHECK_INSTANCE (instance)' failed
+гру 20 05:16:27.690872 target2 unity-indicator-appearance[22262]:   indicator = appindicator.Indicator.new(APPINDICATOR_ID, 'unity-indicator-appearance', appindicator.IndicatorCategory.SYSTEM_SERVI
+гру 20 05:16:27.693406 target2 unity-indicator-appearance[22262]: _gtk_css_lookup_resolve: assertion '(((__extension__ ({ GTypeInstance *__inst = (GTypeInstance*) ((provider)); GType __t = ((_gtk_s
+гру 20 05:16:27.693693 target2 unity-indicator-appearance[22262]: /usr/bin/unity-indicator-appearance:42: Warning: g_object_set_data_full: assertion 'G_IS_OBJECT (object)' failed
+гру 20 05:16:27.693693 target2 unity-indicator-appearance[22262]:   menu = gtk.Menu()
+гру 20 05:16:27.693697 target2 unity-indicator-appearance[22262]: Can't create a GtkStyleContext without a display connection
+46
+-rw-r-----  1 mike whoopsie 5688866 Dec 20 05:14 _usr_bin_unity-indicator-appearance.1000.crash
