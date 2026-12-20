@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261212-015",
+  "package": "unity-session",
+  "candidate_version": "49.4+unity11",
+  "target_series": "resolute",
+  "source_repo": "/home/claude/work/a/unity-distro-1212-015/packages/unity-session",
+  "source_commit": "526badd91ea4951a51c9185cd1ec0e81d18226c6",
+  "source_tree_hash": "2b72010bac112b059e8a3ab5d4ed25d9a980c97e",
+  "build_command": [
+    "sbuild",
+    "-d",
+    "resolute",
+    "--no-clean-source",
+    "--verbose",
+    "--dpkg-source-opt=-i",
+    "--dpkg-source-opt=-I",
+    "--chroot-mode=unshare",
+    "--chroot=/home/claude/.cache/sbuild/chroots/resolute-amd64-20261218T000000Z.tar.zst"
+  ],
+  "build_started": "2026-12-20T00:37:38.737256+00:00",
+  "build_finished": "2026-12-20T00:41:05.432773+00:00",
+  "result": "PASS",
+  "log": {
+    "file": "UNITY-20261212-015-unity-session-49.4+unity11-sbuild.log",
+    "sha256": "2cd79aaad8fdc3c9c575bd78302655242e9e17946f591d128ae068860613ca39"
+  },
+  "artifacts": [
+    {
+      "file": "unity-session_49.4+unity11.dsc",
+      "sha256": "4a4460a08359862b7fa96427fef623768f179382123715f95ae339f1392166ac",
+      "size": 599,
+      "kind": "source",
+      "package": "unity-session",
+      "version": "49.4+unity11"
+    },
+    {
+      "file": "unity-session_49.4+unity11_amd64.changes",
+      "sha256": "79a3e60f3f015509ead84390a0abb18e64585ed18659a0dab7db7212bde2ff3b",
+      "size": 1435,
+      "kind": "changes"
+    },
+    {
+      "file": "unity-session_49.4+unity11.tar.xz",
+      "sha256": "029733bacdebc034f6823f633195488826048f6ad3bda2c77bd245f113112d5d",
+      "size": 22900,
+      "kind": "source_file",
+      "package": "unity-session",
+      "version": "49.4+unity11"
+    },
+    {
+      "file": "unity-session_49.4+unity11_all.deb",
+      "sha256": "49b4fc89dd700747c9a02b440835080076d26503d5e4968a6fed7530af6e1f2a",
+      "size": 20644,
+      "kind": "binary",
+      "package": "unity-session",
+      "version": "49.4+unity11",
+      "architecture": "all"
+    },
+    {
+      "file": "unity-session_49.4+unity11_amd64.buildinfo",
+      "sha256": "54f193dc42f325fcdfb8fe62e200e775eccc51728f89c400d1f8da011ab69da7",
+      "size": 5697,
+      "kind": "buildinfo"
+    }
+  ],
+  "chroot": {
+    "tarball": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20261218T000000Z.tar.zst",
+    "sha256": "604510aa5559e856f412cdbafa6e635b5c7bbf62f7b9fdc5c563092e16b925bd",
+    "size": 143348431,
+    "sidecar": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20261218T000000Z.json",
+    "sidecar_sha256": "fd9b2568c9189b1131a9c6d273da3097293ce49189c2de943408ab5492d1a465",
+    "snapshot": "20261218T000000Z",
+    "sources": [
+      "deb https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute-updates main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute-security main universe restricted"
+    ],
+    "inrelease": {
+      "resolute": {
+        "date": "Thu, 23 Apr 2026 17:07:15 UTC",
+        "sha256": "45f95ce276cdba3e41870516a130e03c58b8b7a79e9546b0efe9e526d255740c"
+      },
+      "resolute-updates": {
+        "date": "Thu, 17 Dec 2026 19:04:09 UTC",
+        "sha256": "fe2e42992e2d4efd8a80b451167b8535cdcb378324ebc13f6a4aab21d4231850"
+      },
+      "resolute-security": {
+        "date": "Thu, 17 Dec 2026 23:03:22 UTC",
+        "sha256": "5382ff02814a472276502597a50c69c7c9dc1f92604d61a67b2deb548e48326b"
+      }
+    },
+    "allow_old_chroot": false,
+    "older_than_max_age": false,
+    "log_inrelease": [
+      "Get:1 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute InRelease [136 kB]",
+      "Get:2 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute-updates InRelease [137 kB]",
+      "Get:3 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute-security InRelease [137 kB]"
+    ],
+    "sbuild_config": {
+      "file": "/home/claude/work/a/unity-distro-1212-015/build/sbuild-config.pl",
+      "sha256": "9f65e2d27494d46cd3dc99a5eef7ded8d7efddcfd3af328718bb260b6befbe43"
+    }
+  }
+}

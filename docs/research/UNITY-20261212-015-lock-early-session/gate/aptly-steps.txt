@@ -1,0 +1,10 @@
+UNITY-20261212-015: repository steps, 2026-12-20T00:44:35Z.
+- live snapshot: unity-resolute-20261215-007 (publish record UNITY-20261215-007, published 2026-12-20T00:36:45Z;
+  /srv/aptly/public serves unity-session 49.4+unity10, as that snapshot).
+- db backup: /home/claude/backups/UNITY-20261212-015-20261220T004420Z, 13 files, equal to live,
+  list sha256 e0bdfc1ddf9dcebcd337f8edc506be914ba2a93c99c88c0150bec57b9948c8f7.
+- repo add unity-resolute: the manifest's .dsc (with its .tar.xz) and .deb from build-gate (526badd);
+  pool sha256 equal to the manifest (pool-check.txt).
+- snapshot unity-resolute-20261212-015 from repo unity-resolute; diff against unity-resolute-20261215-007:
+  only unity-session 49.4+unity11 (all) and the +unity11 source added (snapshot-diff.txt).
+- version-check.json / version-safety.json: SAFE.
