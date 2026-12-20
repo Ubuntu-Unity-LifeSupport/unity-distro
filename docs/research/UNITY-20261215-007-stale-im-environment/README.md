@@ -206,3 +206,9 @@ lies before run-systemd-session runs, so the re-import cannot close it.
   without a capture of the ICE stream. The +unity9 control is a single boot, so 0 of 1 is weak evidence either way.
 - Tracked separately as UNITY-20261220-001. If it recurs, the next step is a capture of the ICE stream.
 
+**Limitation (Verifier pass 1):** `INPUT_METHOD` is not in the block's list. A value of it left from an earlier
+session is cleared only when the new session sets it again. Whether im-config 0.62 exports it was not checked; in
+every run of logs/42-48 it was absent from the manager.
+
+**Verification:** `verifier.md` pass 1, PASS, REVIEWED.
+
