@@ -7,7 +7,7 @@ task: UNITY-20261220-002
 title: after a session locked by Unity's own lockscreen is ended while locked, the next session of the user starts locked
 package: unity 7.7.1+26.04.20260306-0ubuntu3+unity23 (live)
 target_series: resolute
-status: REVIEW (Verifier pass 1 PASS, REVIEWED; gate next)
+status: PUBLISHED 2026-12-20T07:11:12Z (snapshot unity-resolute-20261220-002); live check PASS (gate/target-verification.txt)
 ```
 
 ## 1. The report

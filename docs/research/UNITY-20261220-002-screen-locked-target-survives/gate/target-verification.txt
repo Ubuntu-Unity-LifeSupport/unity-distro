@@ -1,0 +1,31 @@
+UNITY-20261220-002: target verification of the published unity 7.7.1+26.04.20260306-0ubuntu3+unity25 (snapshot
+unity-resolute-20261220-002, published 2026-12-20T07:11:12Z) on target-desktop-2 (target2).
+
+**Install (live-01).**
+- Clean-2 confirmed in the guest (no ~/.dirty, stock unity 7.7.1+26.04.20260306-0ubuntu3, NTP synchronized).
+- setup.sh from the live archive: update, install and ibus upgrade rc=0.
+- unity: the apt candidate and the installed version are both +unity25; dpkg -V is clean.
+- The downloaded deb's sha256 0d22a5e6... equals the gated build.
+- A test-only unity7 drop-in sets UNITY_LOG_SEVERITY=unity.shell.compiz=INFO, so that the startup decision's row is
+  logged. It was removed afterwards.
+
+**Check.**
+- **Session ended while locked by Unity's own lockscreen, then the next login (live-02):**
+  - setup: light-locker ended (test-only), Unity's own lock, `loginctl terminate-session`, with the user manager kept
+    alive by an ssh session;
+  - the new session's Unity logged "row 7: removed, it names an ended session" (stamp '4', session '36', Display
+    ':0' = DISPLAY ':0');
+  - the next session is not locked, and the stamp is gone.
+- **SIGSEGV of compiz under Unity's own lock, same session (live-03; after the pause, a cold boot of the same
+  installation, clock synchronized):**
+  - the new compiz logged "row 6: prompt" (stamp '4' = session '4');
+  - Unity came back locked (IsLocked true, LockedHint yes);
+  - after the unlock the stamp is gone.
+
+The live check was interrupted by a pause (May, 2026-12-20 07:16Z) between live-02 and live-03. target2 was shut
+down cleanly with the live installation in place, and live-03 ran on it after the resume.
+
+**After the check:** target2 restored to Clean-2 and confirmed in the guest (live-04). NTP was not yet synchronized
+just after that boot.
+
+**Result: PASS** for the published package.
