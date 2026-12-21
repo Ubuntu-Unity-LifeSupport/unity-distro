@@ -1,0 +1,20 @@
+== t2 segv 05:04:10Z session 16, compiz 6167
+  before: IsLocked (true,) LockedHint yes stamp '16'
+  segv at 05:04:18Z (old compiz 6167)
+  after: new compiz 7761, IsLocked (true,) LockedHint yes VT tty7 stamp '16' unity7 ActiveState=active NRestarts=1 
+  log: гру 20 07:04:28.501022 target2 compiz[7761]: INFO  2026-12-20 07:04:28 unity.shell.compiz unityshell.cpp:4368 Lock stamp session: '16' (looked up '16', session Display ':0', DISPLAY ':0')
+  log: гру 20 07:04:28.501022 target2 compiz[7761]: INFO  2026-12-20 07:04:28 unity.shell.compiz unityshell.cpp:4444 Lock stamp at startup: stamp '16', session '16', automatic login 0, row 6: prompt
+  unlocked: IsLocked (false,) LockedHint no stamp 'cat: /run/user/1000/unity/locked.stamp: No such file or directory'
+== t2 kill 05:04:43Z session 16, compiz 7761
+  before: IsLocked (true,) LockedHint yes stamp '16'
+  kill at 05:04:47Z (old compiz 7761)
+  after: new compiz 8899, IsLocked (true,) LockedHint yes VT tty7 stamp '16' unity7 ActiveState=active NRestarts=2 
+  log: гру 20 07:04:51.250178 target2 compiz[8899]: INFO  2026-12-20 07:04:51 unity.shell.compiz unityshell.cpp:4368 Lock stamp session: '16' (looked up '16', session Display ':0', DISPLAY ':0')
+  log: гру 20 07:04:51.250178 target2 compiz[8899]: INFO  2026-12-20 07:04:51 unity.shell.compiz unityshell.cpp:4444 Lock stamp at startup: stamp '16', session '16', automatic login 0, row 6: prompt
+  unlocked: IsLocked (false,) LockedHint no stamp 'cat: /run/user/1000/unity/locked.stamp: No such file or directory'
+== t2 restart 05:05:07Z session 16, compiz 8899
+  before: IsLocked (true,) LockedHint yes stamp '16'
+  restart at 05:05:12Z (old compiz 8899)
+  after: new compiz 10001, IsLocked (true,) LockedHint yes VT tty7 stamp '16' unity7 ActiveState=active NRestarts=0 
+  log: гру 20 07:05:15.288624 target2 compiz[10001]: INFO  2026-12-20 07:05:15 unity.shell.compiz unityshell.cpp:4368 Lock stamp session: '16' (looked up '16', session Display ':0', DISPLAY ':0')
+  unlocked: IsLocked (false,) LockedHint no stamp 'cat: /run/user/1000/unity/locked.stamp: No such file or directory'

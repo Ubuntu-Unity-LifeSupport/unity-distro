@@ -1,0 +1,13 @@
+UNITY-20261220-002: peer notice for unity 7.7.1+26.04.20260306-0ubuntu3+unity25
+
+2026-12-20, about 03:55Z, B to A (cross-session message; A owns the earlier unity lock work and +unity24):
+- The change: unityshell's lock stamp names its logind session, and the startup check drops a stamp only for an ended
+  session (UnityshellPrivate.{h,cpp}, unityshell.{cpp,h}, tests/test_unityshell_private.cpp, d/changelog).
+- Not touched: shutdown/SessionController (+unity24), lockscreen/*, the forwarding code, unity-lock-guard,
+  GnomeSessionManager, the autologin stamp rule, the removal on unlock and on exit.
+
+2026-12-20, about 04:00Z, A to B: ACK, no conflict. +unity24 touches only shutdown/SessionController and its tests,
+plus the changelog. Rebasing +unity25 onto it needs only the changelog stacked.
+
+The rebase onto the published +unity24 (401b99e4) stacked only the changelog. The five source files are
+byte-identical to the ones in the notice.

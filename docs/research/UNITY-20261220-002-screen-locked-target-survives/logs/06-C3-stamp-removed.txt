@@ -1,0 +1,37 @@
+== lockstate before-C3 2026-12-20T03:40:59Z boot 2026-12-20 05:28:56, unity 7.7.1+26.04.20260306-0ubuntu3+unity23, unity-session 49.4+unity12
+  session 54: Display=:0 Active=yes State=active LockedHint=no 
+  org.gnome.ScreenSaver owner :1.315 pid 13324 (light-locker), GetActive (false,)
+  Unity IsLocked (false,); compiz 14750  light-locker 13324 
+stamp before C3: -rw-rw-r-- 1 mike mike 0 05:38:33 /run/user/1000/unity/locked.stamp
+== runx C3 locker=unity end=locked stoptarget=no 03:41:01Z: seat0 session 54 (queried)
+  ending light-locker 13324 
+== lockstate C3-locked 2026-12-20T03:41:10Z boot 2026-12-20 05:28:56, unity 7.7.1+26.04.20260306-0ubuntu3+unity23, unity-session 49.4+unity12
+  unity-screen-locked.target: ActiveState=active SubState=active ActiveEnterTimestamp=Sun 2026-12-20 05:41:07 EET 
+  lock guard units: unity-lock-guard-fallback@54.service=inactive/dead unity-lock-guard@54.service=active/running 
+  session 54: Display=:0 Active=yes State=active LockedHint=yes 
+  org.gnome.ScreenSaver owner :1.391 pid 14750 (compiz), GetActive (true,)
+  Unity IsLocked (true,); compiz 14750  light-locker 
+  unity-screen-locked.target: ActiveState=active SubState=active ActiveEnterTimestamp=Sun 2026-12-20 05:41:07 EET 
+  unity-panel-service-lockscreen.service: ActiveState=failed SubState=failed ActiveEnterTimestamp=Sun 2026-12-20 05:41:13 EET 
+  unity7.service: ActiveState=failed SubState=failed ActiveEnterTimestamp=Sun 2026-12-20 05:38:59 EET 
+  lock guard units: 
+  ready for the login at 03:41:16Z
+stamp after the session end: -rw-rw-r-- 1 mike mike 0 05:41:06 /run/user/1000/unity/locked.stamp
+stamp removed (test-only): ls: cannot access '/run/user/1000/unity/locked.stamp': No such file or directory
+== lockstate C3-next-login 2026-12-20T03:42:18Z boot 2026-12-20 05:28:56, unity 7.7.1+26.04.20260306-0ubuntu3+unity23, unity-session 49.4+unity12
+  user manager pid 1188 since Sun 2026-12-20 05:29:57 EET
+  unity-screen-locked.target: ActiveState=inactive SubState=dead ActiveEnterTimestamp=Sun 2026-12-20 05:41:07 EET 
+  unity-panel-service-lockscreen.service: ActiveState=failed SubState=failed ActiveEnterTimestamp=Sun 2026-12-20 05:41:13 EET 
+  unity7.service: ActiveState=active SubState=running ActiveEnterTimestamp=Sun 2026-12-20 05:41:33 EET 
+  lock guard units: 
+  session 70: Display=:0 Active=yes State=active LockedHint=no 
+  org.gnome.ScreenSaver owner :1.418 pid 17287 (light-locker), GetActive (false,)
+  Unity IsLocked (false,); compiz 18700  light-locker 17287 
+stamp now: ls: cannot access '/run/user/1000/unity/locked.stamp': No such file or directory
+--- uprobes since 05:41:16:
+Attached 12 probes
+05:41:40.561128 pid=18700 tid=18700 OnNameStateChanged
+05:41:41.264952 pid=18700 tid=18700 OnNameStateChanged
+05:41:41.265115 pid=18700 tid=18700 ForwardLockOnOther
+05:41:42.324138 pid=18700 tid=18700 LockOnTakeover
+05:41:42.324780 pid=18700 tid=18700 ForwardLockOnOther

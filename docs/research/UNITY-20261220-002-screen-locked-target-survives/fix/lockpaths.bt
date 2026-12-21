@@ -1,0 +1,13 @@
+// lockpaths.bt - UNITY-20261220-002, test-only: entries into Unity's lockscreen controller (unity +unity23, libunityshell build-id 34b631d7...; addresses from unity-dbgsym)
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:0x3cca00 { printf("%s pid=%d tid=%d LockOnTakeover\n", strftime("%H:%M:%S.%f", nsecs), pid, tid); }
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:0x3cda00 { printf("%s pid=%d tid=%d OnLogindLockedHintChanged arg=%d\n", strftime("%H:%M:%S.%f", nsecs), pid, tid, arg1 & 0xff); }
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:0x3cdb00 { printf("%s pid=%d tid=%d OnLogindLockRequested\n", strftime("%H:%M:%S.%f", nsecs), pid, tid); }
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:0x3cdb40 { printf("%s pid=%d tid=%d ForwardPendingLock\n", strftime("%H:%M:%S.%f", nsecs), pid, tid); }
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:0x3d0620 { printf("%s pid=%d tid=%d StartLockGuard\n", strftime("%H:%M:%S.%f", nsecs), pid, tid); }
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:0x3d0d60 { printf("%s pid=%d tid=%d CallScreenSaver\n", strftime("%H:%M:%S.%f", nsecs), pid, tid); }
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:0x3d1140 { printf("%s pid=%d tid=%d ForwardLockOnOther\n", strftime("%H:%M:%S.%f", nsecs), pid, tid); }
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:0x3d1280 { printf("%s pid=%d tid=%d OnScreenSaverActivationRequest arg=%d\n", strftime("%H:%M:%S.%f", nsecs), pid, tid, arg1 & 0xff); }
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:0x3d1410 { printf("%s pid=%d tid=%d OnPresenceStatusChanged arg=%d\n", strftime("%H:%M:%S.%f", nsecs), pid, tid, arg1 & 0xff); }
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:0x3d1b70 { printf("%s pid=%d tid=%d OnLockRequested arg=%d\n", strftime("%H:%M:%S.%f", nsecs), pid, tid, arg1 & 0xff); }
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:0x3d1e90 { printf("%s pid=%d tid=%d OnNameStateChanged\n", strftime("%H:%M:%S.%f", nsecs), pid, tid); }
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:0x3d4210 { printf("%s pid=%d tid=%d LockScreen\n", strftime("%H:%M:%S.%f", nsecs), pid, tid); }
