@@ -716,3 +716,9 @@ unity-session 49.4+unity13 (UNITY-20261202-004). Source commit `4be6ea4` on Ubun
 | Package | Patch / change | What it does | Upstream | Where | Status |
 |---|---|---|---|---|---|
 | unity-session | `unity.session`: `X-Unity-AutostartKeepsGnomeKeys=true`; Depends cinnamon-session (>= 6.4.2-1+unity13) (+unity13, `be70a05`, UNITY-20261202-004, UNITY-20261202-005) | Turns on cinnamon-session's handling of the autostart entries with turned-off, delay or condition keys in the Unity session (see cinnamon-session +unity13). | none | [`research/UNITY-20261202-005-xdg-autostart-keys/`](research/UNITY-20261202-005-xdg-autostart-keys/) | published 2026-12-22 (snapshot unity-resolute-20261202-004) |
+
+lightdm 1.32.0-6ubuntu4+unity3 (UNITY-20261222-004). Source commit `9c73141` on Ubuntu-Unity-LifeSupport/lightdm branch `b/UNITY-20261222-004`, on the published +unity2 `f5af23c`.
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| lightdm | `06_change-user-dirs.patch` dropped (+unity3, UNITY-20261222-004) | Security fix, CVE-2026-129246: the data shared between the greeter and the users is again in upstream's `/var/lib/lightdm-data` (root:root), not below `/var/lib/lightdm`, which the `lightdm` user can write to. Takes effect after a reboot. | Debian 1.32.0-6+deb13u1 (DSA-6633-1); upstream never had the patch | [`research/UNITY-20261222-004-lightdm-cve-2026-129246/`](research/UNITY-20261222-004-lightdm-cve-2026-129246/) | published 2026-12-22 (snapshot unity-resolute-20261222-004) |
