@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261221-001",
+  "package": "unity-session",
+  "target_series": "resolute",
+  "candidate_version": "49.4+unity14",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/a/unity-distro-1221-001/packages/unity-session",
+  "source_remote_ref": "origin/a/UNITY-20261221-001-u14",
+  "source_commit": "7b250e7f9eab1c23e544dd593eaa3f72c34866c9",
+  "source_tree_hash": "4daa54a514b2c504605b9da6943568aa65ad00e6",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "PASS WITH NOTES, REVIEWED: source diff 4be6ea4..7b250e7, the unit tests run again, the tested deb is the gated build, target logs of the first series (lightdm +unity2), changelog wording; the later series on lightdm +unity3 was not part of the round",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261221-001"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261221-001-lock-fallback-retry/build-gate/UNITY-20261221-001-unity-session-build-manifest.json",
+    "sha256": "1d1d6e9031dbbbd6e1fd29e2ddbe534c216ac74e23015435e807dbc3750274cc"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261221-001-lock-fallback-retry/gate/evidence-manifest.json",
+    "sha256": "578dc841b3ed058bc21042d2930e17122fa499f0435c8d096a964ef49ac746bf"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261221-001-lock-fallback-retry/gate/target-test.txt",
+        "sha256": "9f07da751f23fdbac0cbee109622c82dd4eee643b8e2edd634e9392cfb49c32a"
+      },
+      "debs": {
+        "unity-session_49.4+unity14_all.deb": "48872413bd8ff5664979e9e3070d01c1af4a59ace37399a9c91dfe7f1de904ec"
+      }
+    }
+  }
+}
