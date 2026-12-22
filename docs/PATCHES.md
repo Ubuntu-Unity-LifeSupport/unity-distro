@@ -722,3 +722,9 @@ lightdm 1.32.0-6ubuntu4+unity3 (UNITY-20261222-004). Source commit `9c73141` on 
 | Package | Patch / change | What it does | Upstream | Where | Status |
 |---|---|---|---|---|---|
 | lightdm | `06_change-user-dirs.patch` dropped (+unity3, UNITY-20261222-004) | Security fix, CVE-2026-129246: the data shared between the greeter and the users is again in upstream's `/var/lib/lightdm-data` (root:root), not below `/var/lib/lightdm`, which the `lightdm` user can write to. Takes effect after a reboot. | Debian 1.32.0-6+deb13u1 (DSA-6633-1); upstream never had the patch | [`research/UNITY-20261222-004-lightdm-cve-2026-129246/`](research/UNITY-20261222-004-lightdm-cve-2026-129246/) | published 2026-12-22 (snapshot unity-resolute-20261222-004) |
+
+unity-session 49.4+unity14 (UNITY-20261221-001). Source commit `7b250e7` on Ubuntu-Unity-LifeSupport/unity-session branch `a/UNITY-20261221-001-u14`, on the published +unity13 `4be6ea4` (native, two commits). Built on chroot snapshot 20261218T000000Z. No new dependency.
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| unity-session | `unity-session-lock-fallback` (helper, systemd-sleep hook) (+unity14, `d98b2c1`, UNITY-20261221-001) | The lock fallback asks again until the session is locked. The hook that runs before a suspend divides its five seconds between its calls, also asks logind for a lock when the display manager does not answer, and reports a lock only after it has seen the session locked or no longer in front. The service asks the display manager again for as long as a lock request is open (before, once for each request). Nothing changes when light-locker takes the lock itself. | none | [`research/UNITY-20261221-001-lock-fallback-retry/`](research/UNITY-20261221-001-lock-fallback-retry/) | proposed |
