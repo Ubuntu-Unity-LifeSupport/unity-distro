@@ -1,0 +1,6 @@
+A5 boot (2026-12-22, after the in-session upgrade), `journalctl --user -b -o short-monotonic`:
+graphical-session.target ActiveEnterTimestampMonotonic 82169632 (82.17 s)
+[   82.551591] systemd[1222]: Starting app-uwidgets\x2drunner@autostart.service - UWidgets Runner...
+[   83.224821] systemd[1222]: app-uwidgets\x2drunner@autostart.service: Skipped due to 'exec-condition'.
+[   92.222745] uwidgets-runner.desktop[2913]: No widgets found.
+uwidgets-runner ran at +10.05 s, started by cinnamon-session (the `.desktop` log identifier), and exited.

@@ -1,0 +1,9 @@
+A3 boot (2026-12-21T23:44Z), the fixtures' processes. The fixture program does `exec sleep 86400`, which replaces its
+command line, so ascap.sh and `a3setup.sh check` (which look for `a5test-run <tag>`) do not see it. Looked up
+afterwards by process name, every `sleep` of the user:
+
+sleep pid 2938: sleep 86400  cg unity-session.service started вт гру 22 01:42:55 2026
+
+One `sleep 86400`, started by cinnamon-session (unity-session.service). Both fixtures run the same program, so one
+process means one of them ran: the xdg-unity entry (its unit was skipped by the drop-in, a3setup.sh check), started
+once; the blacklisted one (zz-a5bl, also skipped by its drop-in) nowhere.
