@@ -1,0 +1,29 @@
+{
+ "task_id": "UNITY-20261221-001",
+ "package": "unity-session",
+ "target_series": "resolute",
+ "candidate_version": "49.4+unity14",
+ "source_commit": "7b250e7f9eab1c23e544dd593eaa3f72c34866c9",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/a/UNITY-20261221-001-u14",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261221-001-lock-fallback-retry/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "PASS WITH NOTES, REVIEWED: source diff 4be6ea4..7b250e7, the unit tests run again, the tested deb is the gated build, target logs of the first series (lightdm +unity2), changelog wording; the later series on lightdm +unity3 was not part of the round",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261221-001-lock-fallback-retry/gate/target-test.txt",
+  "debs": {
+   "unity-session_49.4+unity14_all.deb": "48872413bd8ff5664979e9e3070d01c1af4a59ace37399a9c91dfe7f1de904ec"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261221-001-lock-fallback-retry/README.md",
+  "verification_record": "docs/research/UNITY-20261221-001-lock-fallback-retry/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}

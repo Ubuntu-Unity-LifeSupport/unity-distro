@@ -1,0 +1,12 @@
+UNITY-20261221-001: live check of unity-session 49.4+unity14, target, 2026-12-22, 06:28-06:38 UTC
+
+Published 2026-12-22T06:27:37Z (snapshot unity-resolute-20261221-001, write-once record sha256
+b0e1595b1f1a936b7c89afc66e1a778c12e4dd730ff6f4e8ec44116c2415e489).
+
+- Reinstalled from the repository with apt; the downloaded deb has the gate's sha256 (48872413...);
+  dpkg --verify clean. All 59 installed packages of ours equal the published versions.
+- After a reboot with these packages: unity-session-lock-fallback.service active, no failed units.
+- Ctrl+Alt+L: locked; a wrong password refused, the right one unlocked, and the session stayed unlocked.
+- Suspend: locked before the sleep; one password unlocked the session, and it stayed unlocked.
+
+Result: PASS.
