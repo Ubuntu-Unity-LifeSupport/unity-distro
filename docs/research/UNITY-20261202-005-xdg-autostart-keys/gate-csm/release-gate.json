@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261202-005",
+  "package": "cinnamon-session",
+  "target_series": "resolute",
+  "candidate_version": "6.4.2-1+unity13",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/a/unity-distro-1202-005/packages/cinnamon-session",
+  "source_remote_ref": "origin/a/UNITY-20261202-005-u13",
+  "source_commit": "f7c04b80d0ab2bf6685e8c056729301b58e17834",
+  "source_tree_hash": "7a409572a30b45f4061741e5f611de1f831d9728",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "source f7c04b8 on 4cf58c2 (quilt patch against its applied-tree commit, the series applied and compared), code review against design rev 3 and the session-condition rule (DC rounds 1-3, patch reviews 1-2), build manifest, tree hash and checksums, meson autostart-skip 9/9 in the build, installed files on target against the debs, target captures B1/M1/A2-A5 and the user-copy, toggle, logout, upgrade and downgrade runs, public wording (verifier.md), REVIEWED",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261202-005"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261202-005-xdg-autostart-keys/build-csm/UNITY-20261202-005-cinnamon-session-build-manifest.json",
+    "sha256": "784f179535529acd1237d27198d52792b6479916dec126b9c7e4b12648915922"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261202-005-xdg-autostart-keys/gate-csm/evidence-manifest.json",
+    "sha256": "27469f057decd8afdfc1212faa2dacbda76eaa54894670418e5a92075f4bb892"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261202-005-xdg-autostart-keys/gate-csm/target-test.txt",
+        "sha256": "2b8f8bc9a005a208bffa19114560357bbdbc04d6aa65114848f0add1882082af"
+      },
+      "debs": {
+        "cinnamon-session-common_6.4.2-1+unity13_all.deb": "2f91cd93ff951d9de8ecfa2fb0c8d210c31865802818fa43ddb74b1df390c6b9",
+        "cinnamon-session_6.4.2-1+unity13_amd64.deb": "9a3bd10d1428a17cfd6268a9f04873156dcdad89fdf1221f3a413128b0bef4e5"
+      }
+    }
+  }
+}

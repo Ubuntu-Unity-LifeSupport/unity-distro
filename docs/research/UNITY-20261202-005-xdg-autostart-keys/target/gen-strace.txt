@@ -1,0 +1,18 @@
+rc=0
+sockets: 0
+opened outside autostart/sessions/locale/libs: /etc/xdg /home/mike/.local/share/applications /usr/share/applications /usr/share/applications/mimeinfo.cache /usr/share//mime//mime.cache 
+app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service.d
+app-indicator\x2dapplication@autostart.service.d
+app-libcanberra\x2dlogin\x2dsound@autostart.service.d
+app-nemo\x2dunity\x2dautostart@autostart.service.d
+app-notify\x2dosd@autostart.service.d
+app-onboard\x2dautostart@autostart.service.d
+app-print\x2dapplet@autostart.service.d
+app-ubuntu\x2dadvantage\x2dnotification@autostart.service.d
+app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service.d
+app-unity\x2dindicator\x2dappearance@autostart.service.d
+app-update\x2dnotifier@autostart.service.d
+app-uwidgets\x2drunner@autostart.service.d
+# cinnamon-session-autostart-generator: started by cinnamon-session in Unity
+[Service]
+ExecCondition=/usr/lib/systemd/systemd-xdg-autostart-condition "" "Unity"

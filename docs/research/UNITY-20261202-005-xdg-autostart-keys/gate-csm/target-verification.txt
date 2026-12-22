@@ -1,0 +1,11 @@
+UNITY-20261202-005: live check of cinnamon-session 6.4.2-1+unity13, target, 2026-12-22 ~00:21Z.
+
+Published 2026-12-22T00:19:57Z (snapshot unity-resolute-20261202-005, write-once record sha256
+c1d4a4bdc4b9494f99079265283fef3a893127e0fecba80fdef407a639b860a7).
+
+- apt-get update on target: resolute InRelease and Packages from the repository; apt-cache policy cinnamon-session:
+  candidate and installed 6.4.2-1+unity13.
+- The repository's SHA256 of cinnamon-session (9a3bd10d...) and cinnamon-session-common (2f91cd93...) equal the gate's.
+- The installed packages are these debs (dpkg -V clean); the target tests in target-test.txt ran on them.
+
+Result: PASS.

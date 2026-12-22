@@ -1,0 +1,8 @@
+UNITY-20261202-005 / UNITY-20261202-004: peer notice and acknowledgement, 2026-12-22.
+- Notice A -> B (~00:10Z): cinnamon-session 6.4.2-1+unity13 (f7c04b8 on the published +unity12 4cf58c2; one new quilt
+  patch touching csm-autostart-skip.{c,h}, csm-autostart-app.c, csm-session-fill.c, meson.build and the unit test; a new
+  user generator), snapshot unity-resolute-20261202-005 on the live unity-resolute-20261220-002 with only cinnamon-session
+  +unity13 in the diff; and unity-session 49.4+unity13 (4be6ea4 on +unity12 d6bcf9c: the session key in unity.session
+  and the versioned Depends), published after it. light-locker, the lock fallback and unity are not touched.
+- B: ACK for both, no conflict; B's light-locker work touches none of these files. B will note the changed autostart
+  set on target2 once the packages are live.
