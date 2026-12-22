@@ -318,11 +318,13 @@ A2 against B1:
   cinnamon); their session files carry neither key, so the rule and the
   generator are off for them (S2).
 
-Observed, not from this change: unity-indicator-appearance has a second
-process; when its main process crashes under systemd, the unit stays active
-with `ExitType=cgroup` and its UNITY-20261017-001 restart drop-in does not
-restart it (A3-restart.txt). In the Unity session the entry now runs under
-cinnamon-session, which restarts it itself.
+Observed, unchanged by this change: unity-indicator-appearance runs as a
+wrapper process and the indicator (a python3 child). When the wrapper dies,
+neither launcher starts it again: under systemd the unit stays active,
+because `ExitType=cgroup` waits for the child still in the cgroup, so the
+UNITY-20261017-001 restart drop-in does not fire (A3-restart.txt); under
+cinnamon-session nothing is restarted either (A6-restart-csm.txt). In both
+cases the indicator itself keeps running, reparented to the user manager.
 
 ## Layer
 
