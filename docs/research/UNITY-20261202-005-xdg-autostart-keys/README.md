@@ -272,6 +272,11 @@ to graphical-session.target (`ascap.sh`).
 | A4 password login after a logout | +unity13, +unity13 | as A2 |
 | A5 cold boot after the in-session upgrade | +unity13, +unity13 | identical to A2 |
 
+In the captures, a match in a `session-N.scope` (A3 pid 3083, A4 pid 6571, O1
+pid 3168) is the capture's own ssh command, whose command line contains the
+program names it searches for; the moved programs run in
+`unity-session.service`, the units' in `app-*@autostart.service`.
+
 A2 against B1:
 
 | entry | B1 (systemd) | A2 |
@@ -281,15 +286,16 @@ A2 against B1:
 | a11y-profile-manager-indicator (accessibility menu off) | started +0.7 s | not started |
 | nemo-desktop (Delay 2, desktop icons on) | +0.8 s | cinnamon-session, +10.1 s |
 | unity-indicator-appearance (Delay 2) | +0.9 s | cinnamon-session, +10.1 s |
-| uwidgets-runner (Delay 2) | +0.9 s | cinnamon-session, +10.05 s (runs and exits; journal) |
+| uwidgets-runner (Delay 2) | +0.9 s | cinnamon-session (runs and exits; +10.05 s in A5, A5-uwidgets-journal.txt) |
 | update-notifier (Delay 60) | +0.9 s | cinnamon-session, +68.1 s |
 | ubuntu-advantage-notification (Delay 60) | at once | kept by cinnamon-session (unit skipped); it exits at once without a trace, so its start time is not measured |
 | indicator-application, unity-fallback-mount-helper (`GNOME3 unless-session gnome`) | +0.75 s | unchanged: systemd, +0.76 s and +0.81 s |
 | every other entry | | identical to B1 |
 
 - One launcher: no entry has processes under both its unit and
-  cinnamon-session; each of the 10 drop-ins skips its unit
-  (`ConditionResult=no`), and the condition still passes under KDE,
+  cinnamon-session; 9 of the 10 drop-ins skip their unit
+  (`ConditionResult=no`), the tenth (libcanberra-login-sound) has no unit,
+  as systemd does not read its directory; and the condition still passes under KDE,
   `ubuntu:GNOME` and X-Cinnamon (S1-stacking.txt).
 - XSMP clients: 5 (B1: 4); nemo-desktop is a client again, as before
   UNITY-20261017-001.
@@ -306,9 +312,10 @@ A2 against B1:
   unity-indicator-appearance without its Delay: stays with systemd; a test
   entry overridden in `/etc/xdg/xdg-unity/autostart` with a delay: started
   once by cinnamon-session, its unit skipped; a blacklisted test entry with a
-  delay: started nowhere.
+  delay: started nowhere (A3-fixtures.txt).
 - Logout with onboard, nemo-desktop and update-notifier running (O1): the
-  session ended 1.2 s after the request; none of them left.
+  session ended 1.2 s after the request; none of them left (the one pid the
+  file lists as left is in `session-10.scope`, see below).
 - In-session upgrade from +unity12 (U1): after `daemon-reload` the running
   programs stay, no second instance; nemo-desktop killed in that window is not
   restarted until the next login (the documented cost).
@@ -330,3 +337,8 @@ cases the indicator itself keeps running, reparented to the user manager.
 
 cinnamon-session (rule, generator, session-key handling) and unity-session
 (the key in `unity.session`, the dependency).
+
+The patch header, both changelog entries and the unity-session commit say
+that the session manager starts the entries with `AutostartCondition`; the
+exception for a session condition true for the session (dc-patch2.md) is
+described here and in the code, not there.

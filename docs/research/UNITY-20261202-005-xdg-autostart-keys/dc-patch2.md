@@ -2,7 +2,7 @@
 
 Change after the first cold boot on target (A1): indicator-application and unity-fallback-mount-helper, moved only for
 `AutostartCondition=GNOME3 unless-session gnome`, started at +8.56 s instead of +0.75 s, because cinnamon-session
-reaches its application phase about +8.5 s after graphical-session.target. Coordinator's choice: decide GNOME3
+reaches its application phase about +8.5 s after graphical-session.target. Chosen: decide GNOME3
 if-session/unless-session statically from the session name, identically in cinnamon-session and the generator.
 
 Implementation: the condition parser and its kinds move unchanged from csm-autostart-app.c to csm-autostart-skip.c and
