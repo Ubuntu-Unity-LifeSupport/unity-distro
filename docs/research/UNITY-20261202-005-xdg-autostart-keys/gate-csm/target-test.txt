@@ -1,0 +1,23 @@
+UNITY-20261202-005: target test of cinnamon-session 6.4.2-1+unity13 (source f7c04b8) with unity-session 49.4+unity13
+(source 4be6ea4), target, 2026-12-21 23:13Z - 2026-12-22 00:05Z.
+
+Target: target-desktop with the published stack (cinnamon-session +unity12 and unity-session +unity12 before the test),
+clocks checked (NTPSynchronized, against an HTTPS Date). The debs of these builds were installed with dpkg -i:
+  9a3bd10d1428a17cfd6268a9f04873156dcdad89fdf1221f3a413128b0bef4e5  cinnamon-session_6.4.2-1+unity13_amd64.deb
+  2f91cd93ff951d9de8ecfa2fb0c8d210c31865802818fa43ddb74b1df390c6b9  cinnamon-session-common_6.4.2-1+unity13_all.deb
+  cc5558c661002816...  unity-session_49.4+unity13_all.deb (build of 4be6ea4 under UNITY-20261202-005; the gated
+                       unity-session build is rebuilt from the same commit under UNITY-20261202-004)
+
+Captures and logs: ../target/. Results (README, "Results on target"):
+- cinnamon-session +unity13 alone (unity-session +unity12): the same as the +unity12 baseline (M1 = B1).
+- Both at +unity13, cold boots A2 and A5 and a password login A4: entries turned off or with a false condition are not
+  started (notify-osd, onboard, the accessibility indicator); delays kept (update-notifier +68 s); session conditions
+  true in Unity stay with systemd at the old times; one launcher per entry; every other entry as before.
+- Settings changed during the session start and stop their program; users' copies with enabled=false, enabled=true,
+  Hidden=true, without the delay; a per-session (xdg-unity) override; a blacklisted entry: as designed.
+- Screen locker: one light-locker (the early start); a lock through logind locks with light-locker and unlocks with
+  one password.
+- Logout with the moved programs running: 1.2 s, nothing left. In-session upgrade: no second instance. Downgrade of
+  cinnamon-session alone: apt removes unity-session (the dependency holds).
+
+Result: PASS.
