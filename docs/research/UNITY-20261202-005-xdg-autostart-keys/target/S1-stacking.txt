@@ -1,0 +1,8 @@
+# /run/user/1000/systemd/generator.late/app-update\x2dnotifier@autostart.service
+ExecCondition=/usr/lib/systemd/systemd-xdg-autostart-condition "" "KDE"
+# /run/user/1000/systemd/generator/app-update\x2dnotifier@autostart.service.d/60-cinnamon-session-keeps.conf
+ExecCondition=/usr/lib/systemd/systemd-xdg-autostart-condition "" "Unity"
+Unity:Unity7:ubuntu: drop-in cond rc=1 (skipped), unit own cond rc=0
+KDE: drop-in cond rc=0 (runs), unit own cond rc=1
+ubuntu:GNOME: drop-in cond rc=0 (runs), unit own cond rc=0
+X-Cinnamon: drop-in cond rc=0 (runs), unit own cond rc=0

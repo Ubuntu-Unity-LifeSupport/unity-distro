@@ -1,6 +1,7 @@
 # UNITY-20261202-005 and UNITY-20261202-004: autostart keys the session loses
 
-Draft. Two tasks with one cause, found in UNITY-20261017-001.
+Two tasks with one cause, found in UNITY-20261017-001. Packages:
+cinnamon-session 6.4.2-1+unity13 and unity-session 49.4+unity13.
 
 Since UNITY-20261017-001 (unity-session +unity3, cinnamon-session +unity11) the
 entries in `/etc/xdg/autostart` and `~/.config/autostart` are started in the
@@ -106,7 +107,12 @@ own session file:
    systemd (unchanged); `X-systemd-skip=true` keeps it (unchanged); otherwise
    it is kept when the winning file has
    - any `AutostartCondition` (every form; `X-KDE-autostart-condition` stays
-     with systemd);
+     with systemd), except a `GNOME3 if-session`/`unless-session` condition
+     that is true for the session: it starts the same with or without the
+     condition, so it stays with systemd and starts with the other units
+     (dc-patch2.md). Both sides decide it with cinnamon-session's own
+     condition parser and the session name (cinnamon-session's loaded
+     session, the generator's session file name);
    - `X-GNOME-Autostart-enabled` present and not true (GLib's reading);
    - `X-GNOME-Autostart-Delay` > 0 in the Application phase, both parsed as
      cinnamon-session parses them (`strtol`; an unknown phase, such as fcitx's
@@ -181,6 +187,16 @@ Accepted costs, measured or stated:
   user's change of `unity.session` counts from the next reload or login;
 - another session file whose `DesktopName` starts with `Unity` but lacks the
   keys would have the units skipped and nothing started; none exists.
+- entries kept for a delay start at cinnamon-session's application phase plus
+  their delay: measured on target, cinnamon-session starts about +2.8 s and
+  reaches the application phase about +8.5 s after graphical-session.target,
+  so a 2 s delay gives about +10.6 s (under systemd these started at about
+  +0.9 s with the delay ignored), 60 s about +68 s;
+- a session-conditional entry left to systemd starts unconditionally there
+  only while `gnome-systemd-autostart-condition` is missing (it always has
+  been); two sessions with both keys sharing a first desktop name but not a
+  session name could disagree on an `if-session` entry (only unity.session
+  exists).
 - the generator looks a user copy's `TryExec` up in the user manager's
   `PATH`, cinnamon-session in the session's: a program only in
   `~/.local/bin` or `/snap/bin` can make them pick different files;
@@ -232,6 +248,81 @@ light-locker's autostart entry itself (`autostart-check`, reading `Hidden` and
   `systemctl --user daemon-reload`; nemo-desktop killed afterwards: outcome
   recorded), the first login after it, a downgrade of cinnamon-session alone (what apt
   does with unity-session's dependency recorded).
+
+## Builds
+
+- cinnamon-session 6.4.2-1+unity13 from `f7c04b8` (patch
+  `Keep-the-autostart-entries-whose-keys-systemd-s-generator.patch`):
+  build-csm/, PASS; the package's meson test `autostart-skip` 9/9 in the build.
+- unity-session 49.4+unity13 from `4be6ea4` (`X-Unity-AutostartKeepsGnomeKeys=true`
+  in unity.session, Depends cinnamon-session >= 6.4.2-1+unity13):
+  build-us/, PASS.
+
+## Results on target (target/)
+
+Each capture lists every autostart entry with its unit's state, the
+processes running its program, who started them (cgroup) and when, relative
+to graphical-session.target (`ascap.sh`).
+
+| capture | packages | result |
+|---|---|---|
+| B1 cold boot | +unity12, +unity12 (live) | baseline |
+| M1 cold boot | cinnamon-session +unity13, unity-session +unity12 | same launchers and units as B1, no drop-ins: the new cinnamon-session alone changes nothing |
+| A2 cold boot | +unity13, +unity13 | see the table below |
+| A4 password login after a logout | +unity13, +unity13 | as A2 |
+| A5 cold boot after the in-session upgrade | +unity13, +unity13 | identical to A2 |
+
+A2 against B1:
+
+| entry | B1 (systemd) | A2 |
+|---|---|---|
+| notify-osd (`enabled=false`) | started +0.8 s | not started |
+| onboard (screen keyboard off) | started +0.8 s | not started |
+| a11y-profile-manager-indicator (accessibility menu off) | started +0.7 s | not started |
+| nemo-desktop (Delay 2, desktop icons on) | +0.8 s | cinnamon-session, +10.1 s |
+| unity-indicator-appearance (Delay 2) | +0.9 s | cinnamon-session, +10.1 s |
+| uwidgets-runner (Delay 2) | +0.9 s | cinnamon-session, +10.05 s (runs and exits; journal) |
+| update-notifier (Delay 60) | +0.9 s | cinnamon-session, +68.1 s |
+| ubuntu-advantage-notification (Delay 60) | at once | kept by cinnamon-session (unit skipped); it exits at once without a trace, so its start time is not measured |
+| indicator-application, unity-fallback-mount-helper (`GNOME3 unless-session gnome`) | +0.75 s | unchanged: systemd, +0.76 s and +0.81 s |
+| every other entry | | identical to B1 |
+
+- One launcher: no entry has processes under both its unit and
+  cinnamon-session; each of the 10 drop-ins skips its unit
+  (`ConditionResult=no`), and the condition still passes under KDE,
+  `ubuntu:GNOME` and X-Cinnamon (S1-stacking.txt).
+- XSMP clients: 5 (B1: 4); nemo-desktop is a client again, as before
+  UNITY-20261017-001.
+- Settings changed during the session (T1, T2): screen keyboard, accessibility
+  menu and desktop icons each start and stop their program, one instance each
+  time.
+- The screen locker: one light-locker, the early start from Xsession.d; its
+  autostart copy started by cinnamon-session exits as already running, as on
+  +unity12. A lock through logind locks with light-locker (LockedHint and its
+  GetActive true within 1 s) and unlocks with one password.
+- Users' copies and fixtures (A3): `enabled=false` on update-notifier: not
+  started; `enabled=true` on ubuntu-advantage-notification: started once by
+  systemd; `Hidden=true` on nemo-unity-autostart: started nowhere; a copy of
+  unity-indicator-appearance without its Delay: stays with systemd; a test
+  entry overridden in `/etc/xdg/xdg-unity/autostart` with a delay: started
+  once by cinnamon-session, its unit skipped; a blacklisted test entry with a
+  delay: started nowhere.
+- Logout with onboard, nemo-desktop and update-notifier running (O1): the
+  session ended 1.2 s after the request; none of them left.
+- In-session upgrade from +unity12 (U1): after `daemon-reload` the running
+  programs stay, no second instance; nemo-desktop killed in that window is not
+  restarted until the next login (the documented cost).
+- Downgrade of cinnamon-session alone (D1, simulated): apt removes
+  unity-session and ubuntu-unity-desktop, so the two versions cannot mix.
+- GNOME and Cinnamon sessions: not installed on target (no gnome-shell, no
+  cinnamon); their session files carry neither key, so the rule and the
+  generator are off for them (S2).
+
+Observed, not from this change: unity-indicator-appearance has a second
+process; when its main process crashes under systemd, the unit stays active
+with `ExitType=cgroup` and its UNITY-20261017-001 restart drop-in does not
+restart it (A3-restart.txt). In the Unity session the entry now runs under
+cinnamon-session, which restarts it itself.
 
 ## Layer
 

@@ -1,0 +1,7 @@
+libcanberra-login-sound.desktop:AutostartCondition=GSettings org.gnome.desktop.sound event-sounds
+a11y-profile-manager-indicator-autostart.desktop:AutostartCondition=GSettings org.gnome.desktop.a11y always-show-universal-access-status
+indicator-application.desktop:AutostartCondition=GNOME3 unless-session gnome
+nemo-unity-autostart.desktop:AutostartCondition=GSettings org.nemo.desktop show-desktop-icons
+onboard-autostart.desktop:AutostartCondition=GSettings org.gnome.desktop.a11y.applications screen-keyboard-enabled
+orca-autostart.desktop:AutostartCondition=GSettings org.gnome.desktop.a11y.applications screen-reader-enabled
+unity-fallback-mount-helper.desktop:AutostartCondition=GNOME3 unless-session gnome
