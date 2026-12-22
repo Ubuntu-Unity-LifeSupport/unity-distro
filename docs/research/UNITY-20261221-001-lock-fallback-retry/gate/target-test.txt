@@ -1,4 +1,4 @@
-UNITY-20261221-001: target test of unity-session 49.4+unity14 (source 7b250e7), target, 2026-12-22, 05:54-06:12 UTC
+UNITY-20261221-001: target test of unity-session 49.4+unity14 (source 7b250e7), target, 2026-12-22, 05:54-06:25 UTC
 
 Installed over the published +unity13; the gated build itself:
   48872413bd8ff5664979e9e3070d01c1af4a59ace37399a9c91dfe7f1de904ec  unity-session_49.4+unity14_all.deb
@@ -18,12 +18,13 @@ Password login (no autologin)                                      result
   idle lock (idle-delay 60 s for the test)                         PASS
 Autologin, after a reboot
   Ctrl+Alt+L                                                       PASS
+  lock from the panel menu                                         PASS
   suspend                                                          PASS
   suspend with the log-out dialog open (locked by the hook before
   the sleep; the dialog is still there after the unlock)           PASS
 
 Earlier the same day, 04:18-05:48 UTC, the same deb with unity +unity24 and lightdm +unity2, then +unity3: the same
-cases, the lock from the panel menu, the hook run by itself (1.4 to 1.9 s), and a display manager that answers late or
-not at all.
+cases, and the hook run by itself (1.4 to 1.9 s). A display manager that answers late or not at all was tested in both
+series, also with the published versions above: the session was locked afterwards each time.
 
 Result: PASS.

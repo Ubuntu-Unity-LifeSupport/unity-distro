@@ -32,18 +32,27 @@ display manager.
 On target after a reboot, with the published versions of our other packages
 (unity 7.7.1+26.04.20260306-0ubuntu3+unity25, lightdm
 1.32.0-6ubuntu4+unity3, light-locker 1.8.0-3ubuntu4+unity6): Ctrl+Alt+L,
-the idle lock, a lock request through logind, suspend, and suspend with the
-log-out dialog open; some with autologin, some with a password login.
-Every lock was checked with logind's session state. A wrong password was
-refused, the right one unlocked the session, and it stayed unlocked.
+the lock from the panel menu, the idle lock, a lock request through logind,
+suspend, and suspend with the log-out dialog open; some with autologin, some
+with a password login. Every lock was checked with logind's session state. A
+wrong password was refused, the right one unlocked the session, and it
+stayed unlocked.
 
-The same build ran earlier with unity +unity24: the same cases, the lock
-from the panel menu, and a display manager that answers late or not at
-all. The hook needs about the same time as before (1.4 to 1.9 s).
-Details: gate/target-test.txt.
+A display manager that answers late or not at all was tested too; the
+session was locked afterwards each time. The same build ran the same cases
+earlier with unity +unity24. The hook needs about the same time as before
+(1.4 to 1.9 s). Details: gate/target-test.txt.
 
 ## Publication
 
 - Source: commit 7b250e7 on Ubuntu-Unity-LifeSupport/unity-session
   branch a/UNITY-20261221-001-u14, on the published +unity13 4be6ea4.
-- Build, target test and repository steps: build-gate/ and gate/.
+- Build: build-gate/ (chroot snapshot 20261218T000000Z).
+- Repository: database backup
+  `~/backups/UNITY-20261221-001-20261222T062505Z` (list sha256
+  a6a27077cfc3ba01df08ffe3e7699a23ae8e58442d566236bb561155a535b66c),
+  snapshot `unity-resolute-20261221-001`. Against the live
+  `unity-resolute-20261222-004` it adds unity-session +unity14 and removes
+  nothing (gate/snapshot-diff.txt). The files in the pool have the sha256
+  values of the manifest (gate/pool-check.txt).
+- Version check: SAFE (gate/version-safety.json).
