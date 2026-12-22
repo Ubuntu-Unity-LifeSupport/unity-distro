@@ -1,0 +1,17 @@
+05:17:18Z VT tty7 Active yes LockedHint no greeter 
+--- system bus: lock calls
+05:16:39.346499	Sender=:1.82	Path=/org/freedesktop/login1	Member=LockSession
+05:16:39.392170	Sender=:1.45	Path=/org/freedesktop/login1/session/_33	Member=SetLockedHint
+05:16:49.545213	Sender=:1.45	Path=/org/freedesktop/DisplayManager/Seat0	Member=SwitchToGreeter
+05:16:51.950627	Sender=:1.19	Path=/org/freedesktop/login1	Member=LockSession
+05:16:51.954300	Sender=:1.19	Path=/org/freedesktop/login1	Member=ActivateSession
+05:17:08.521414	Sender=:1.93	Path=/org/freedesktop/login1	Member=LockSession
+05:17:13.665638	Sender=:1.19	Path=/org/freedesktop/login1	Member=UnlockSession
+05:17:13.682464	Sender=:1.45	Path=/org/freedesktop/login1/session/_33	Member=SetLockedHint
+05:17:14.107328	Sender=:1.19	Path=/org/freedesktop/login1	Member=ActivateSession
+--- session bus: Lock / SetActive / logout / end-session calls
+Destination=:1.55	Interface=org.gnome.SessionManager	Member=Logout	Type=signal	05:16:53.118015	Sender=:1.55
+Type=method_call	05:16:55.462974	Sender=:1.107	Destination=com.canonical.Unity	Interface=com.canonical.Unity.Session	Member=RequestLogout
+Destination=:1.85	Interface=org.gnome.SessionManager.EndSessionDialog	Member=Open	Type=signal	05:17:17.344192	Sender=:1.85
+Interface=org.gnome.SessionManager.EndSessionDialog	Member=Canceled	Type=signal	05:17:17.347672	Sender=:1.55	Interface=org.gnome.SessionManager.ClientPrivate
+--- who: 

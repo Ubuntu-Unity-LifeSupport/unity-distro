@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261220-002",
+  "package": "unity",
+  "target_series": "resolute",
+  "candidate_version": "7.7.1+26.04.20260306-0ubuntu3+unity25",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/b/unity-distro-1220-002/packages/unity",
+  "source_remote_ref": "origin/b/UNITY-20261220-002-u25",
+  "source_commit": "49476adfafbc47b7f0975812a02083a358c0ec5f",
+  "source_tree_hash": "c69a91c21476fe7fc13b5c6c186a6cebc227ebcc",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "diff 401b99e4..49476adf; rows 0-8 and the DESIGN rev 4 implementation conditions in code; test-unityshell-private re-run (16/16) and mutations m1-m4; manifest, tree, tarball vs git archive; debs vs +unity24 pool (file lists, maintainer scripts, control); libunityshell symbols; target matrix logs/15-20; REVIEWED",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261220-002"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261220-002-screen-locked-target-survives/build-unity25/UNITY-20261220-002-unity-build-manifest.json",
+    "sha256": "26b036df598132a62fff6dd767ff19cccc5a36dfabc65b719280f8ea434c2dba"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261220-002-screen-locked-target-survives/gate/evidence-manifest.json",
+    "sha256": "29bfed5a8b9eaea9256f4f60b504ed34fe778205d7aca416c1c224120584394f"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261220-002-screen-locked-target-survives/gate/target-test.txt",
+        "sha256": "764ff480978b6357debf0474eed70b3978251c40befff308afea32b859f16154"
+      },
+      "debs": {
+        "libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity25_amd64.deb": "76341c9a949c743bd51a95f01415df276af1d4658eebe1b63a0a56697c6d00a8",
+        "unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity25_all.deb": "cf367c77727e037818f9469245cd8dfcbb90f84581b800ea43dbf37911879818",
+        "unity-services_7.7.1+26.04.20260306-0ubuntu3+unity25_amd64.deb": "f054834d48e96eb61b80e083b51cba6ca519fb63dfb0d6779b25011a9f07e873",
+        "unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity25_all.deb": "cabb5f344dd4b848b6ee784804338bb83e452c9131d865290f148268a07dc8fa",
+        "unity_7.7.1+26.04.20260306-0ubuntu3+unity25_amd64.deb": "0d22a5e6d734761802e303296daee58337bc1a7b7561de8513bc245148ef55fa"
+      }
+    }
+  }
+}

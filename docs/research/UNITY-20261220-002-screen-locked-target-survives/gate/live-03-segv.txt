@@ -1,0 +1,9 @@
+boot 2026-12-22 01:10:31, unity 7.7.1+26.04.20260306-0ubuntu3+unity25 (live archive)
+== t2 segv 23:14:15Z session 4, compiz 4279
+  before: IsLocked (true,) LockedHint yes stamp '4'
+  segv at 23:14:23Z (old compiz 4279)
+  after: new compiz 6450, IsLocked (true,) LockedHint yes VT tty7 stamp '4' unity7 ActiveState=active NRestarts=1 
+  log: гру 22 01:14:40.419372 target2 compiz[6450]: INFO  2026-12-22 01:14:40 unity.shell.compiz unityshell.cpp:4368 Lock stamp session: '4' (looked up '4', session Display ':0', DISPLAY ':0')
+  log: гру 22 01:14:40.419703 target2 compiz[6450]: INFO  2026-12-22 01:14:40 unity.shell.compiz unityshell.cpp:4444 Lock stamp at startup: stamp '4', session '4', automatic login 0, row 6: prompt
+  unlocked: IsLocked (false,) LockedHint no stamp 'cat: /run/user/1000/unity/locked.stamp: No such file or directory'
+log drop-in removed

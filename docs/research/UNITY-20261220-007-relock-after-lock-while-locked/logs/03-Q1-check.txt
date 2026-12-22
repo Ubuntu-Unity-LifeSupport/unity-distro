@@ -1,0 +1,31 @@
+04:07:25Z VT tty7 Active yes LockedHint no greeter 
+--- system bus: lock calls
+04:06:46.887236	Sender=:1.78	Path=/org/freedesktop/login1	Member=LockSession
+04:06:46.934551	Sender=:1.45	Path=/org/freedesktop/login1/session/_33	Member=SetLockedHint
+04:06:57.494404	Sender=:1.45	Path=/org/freedesktop/DisplayManager/Seat0	Member=SwitchToGreeter
+04:06:59.570954	Sender=:1.19	Path=/org/freedesktop/login1	Member=LockSession
+04:06:59.574667	Sender=:1.19	Path=/org/freedesktop/login1	Member=ActivateSession
+04:07:16.138308	Sender=:1.93	Path=/org/freedesktop/login1	Member=LockSession
+04:07:21.774276	Sender=:1.19	Path=/org/freedesktop/login1	Member=UnlockSession
+04:07:21.793715	Sender=:1.45	Path=/org/freedesktop/login1/session/_33	Member=SetLockedHint
+04:07:21.932733	Sender=:1.19	Path=/org/freedesktop/login1	Member=ActivateSession
+--- session bus: Lock / SetActive / logout / end-session calls
+Type=signal	04:06:46.936194	Sender=:1.10	Interface=org.freedesktop.ScreenSaver	Member=ActiveChanged	Type=signal
+04:06:46.936221	Sender=:1.10	Interface=org.freedesktop.ScreenSaver	Member=ActiveChanged	Type=signal	Timestamp="Sun 2026-12-20 04:06:46.936228 UTC"
+Sender=:1.10	Interface=org.gnome.ScreenSaver	Member=ActiveChanged	Type=signal	04:06:55.000473	Sender=:1.44
+Interface=org.ayatana.bamf.view	Member=ActiveChanged	Type=signal	04:06:55.004299	Sender=:1.44	Interface=org.ayatana.bamf.view
+Member=ActiveChanged	Type=signal	04:06:55.004358	Sender=:1.44	Interface=org.ayatana.bamf.view	Member=ActiveChanged
+Type=method_call	04:07:00.644350	Sender=:1.92	Destination=:1.42	Interface=org.gnome.SessionManager	Member=Logout
+Type=signal	04:07:00.648243	Sender=:1.42	Interface=org.gnome.SessionManager.ClientPrivate	Member=QueryEndSession	Type=signal
+04:07:00.648282	Sender=:1.42	Interface=org.gnome.SessionManager.ClientPrivate	Member=QueryEndSession	Type=signal	Timestamp="Sun 2026-12-20 04:07:00.648290 UTC"
+Sender=:1.42	Interface=org.gnome.SessionManager.ClientPrivate	Member=QueryEndSession	Type=signal	04:07:00.648296	Sender=:1.42
+Interface=org.gnome.SessionManager.ClientPrivate	Member=QueryEndSession	Type=method_call	04:07:03.043335	Sender=:1.93	Destination=com.canonical.Unity
+Interface=com.canonical.Unity.Session	Member=RequestLogout	Type=signal	04:07:21.795781	Sender=:1.10	Interface=org.freedesktop.ScreenSaver
+Member=ActiveChanged	Type=signal	04:07:21.795799	Sender=:1.10	Interface=org.freedesktop.ScreenSaver	Member=ActiveChanged
+Type=signal	04:07:21.797694	Sender=:1.10	Interface=org.gnome.ScreenSaver	Member=ActiveChanged	Type=method_call
+04:07:25.185624	Sender=:1.42	Destination=:1.85	Interface=org.gnome.SessionManager.EndSessionDialog	Member=Open	Type=signal
+04:07:25.185824	Sender=:1.85	Interface=org.gnome.SessionManager.EndSessionDialog	Member=Canceled	Type=signal	Timestamp="Sun 2026-12-20 04:07:25.188063 UTC"
+Sender=:1.42	Interface=org.gnome.SessionManager.ClientPrivate	Member=CancelEndSession	Type=signal	04:07:25.188922	Sender=:1.42
+Interface=org.gnome.SessionManager.ClientPrivate	Member=CancelEndSession	Type=signal	04:07:25.189747	Sender=:1.42	Interface=org.gnome.SessionManager.ClientPrivate
+Member=CancelEndSession	Type=signal	04:07:25.190497	Sender=:1.42	Interface=org.gnome.SessionManager.ClientPrivate	Member=CancelEndSession
+--- who: 

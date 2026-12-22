@@ -1,0 +1,23 @@
+boot 2026-12-20 09:14:07, unity 7.7.1+26.04.20260306-0ubuntu3+unity25 (live archive)
+== runx L1 locker=unity end=locked stoptarget=no 07:15:54Z: seat0 session 4 (queried)
+  ending light-locker 1551 
+== lockstate L1-locked 2026-12-20T07:16:03Z boot 2026-12-20 09:14:07, unity 7.7.1+26.04.20260306-0ubuntu3+unity25, unity-session 49.4+unity12
+  unity-screen-locked.target: ActiveState=active SubState=active ActiveEnterTimestamp=Sun 2026-12-20 09:15:59 EET 
+  lock guard units: unity-lock-guard-fallback@4.service=inactive/dead unity-lock-guard@4.service=active/running 
+  session 4: Display=:0 Active=yes State=active LockedHint=yes 
+  org.gnome.ScreenSaver owner :1.84 pid 3247 (compiz), GetActive (true,)
+  Unity IsLocked (true,); compiz 3247  light-locker 
+  unity-screen-locked.target: ActiveState=active SubState=active ActiveEnterTimestamp=Sun 2026-12-20 09:15:59 EET 
+  unity-panel-service-lockscreen.service: ActiveState=failed SubState=failed ActiveEnterTimestamp=Sun 2026-12-20 09:16:05 EET 
+  unity7.service: ActiveState=failed SubState=failed ActiveEnterTimestamp=Sun 2026-12-20 09:15:28 EET 
+  lock guard units: 
+  ready for the login at 07:16:09Z
+== lockstate L1-next-login 2026-12-20T07:16:53Z boot 2026-12-20 09:14:07, unity 7.7.1+26.04.20260306-0ubuntu3+unity25, unity-session 49.4+unity12
+  session 36: Display=:0 Active=yes State=active LockedHint=no 
+  org.gnome.ScreenSaver owner :1.113 pid 5713 (light-locker), GetActive (false,)
+  Unity IsLocked (false,); compiz 7219  light-locker 5713 
+гру 20 09:16:31.440188 target2 compiz[7219]: INFO  2026-12-20 09:16:31 unity.shell.compiz unityshell.cpp:4368 Lock stamp session: '36' (looked up '36', session Display ':0', DISPLAY ':0')
+гру 20 09:16:31.441441 target2 compiz[7219]: INFO  2026-12-20 09:16:31 unity.shell.compiz unityshell.cpp:4444 Lock stamp at startup: stamp '4', session '36', automatic login 0, row 7: removed, it names an ended session
+stamp now: cat: /run/user/1000/unity/locked.stamp: No such file or directory
+log drop-in removed
+VT tty7

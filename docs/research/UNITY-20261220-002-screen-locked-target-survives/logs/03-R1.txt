@@ -1,0 +1,86 @@
+R1 03:31:18Z: seat0 session 3 (queried); ending light-locker 1423 (SIGTERM, test-only)
+  org.gnome.ScreenSaver owner :1.85 pid 2934 (compiz), GetActive (false,)
+  Unity IsLocked (false,); compiz 2934  light-locker 
+== lockstate locked-by-unity 2026-12-20T03:31:31Z boot 2026-12-20 05:28:56, unity 7.7.1+26.04.20260306-0ubuntu3+unity23, unity-session 49.4+unity12
+  user manager pid 1188 since Sun 2026-12-20 05:29:57 EET
+  unity-screen-locked.target: ActiveState=active SubState=active ActiveEnterTimestamp=Sun 2026-12-20 05:31:24 EET 
+  unity-panel-service-lockscreen.service: ActiveState=active SubState=running ActiveEnterTimestamp=Sun 2026-12-20 05:31:24 EET 
+  unity7.service: ActiveState=active SubState=running ActiveEnterTimestamp=Sun 2026-12-20 05:30:25 EET 
+  lock guard units: unity-lock-guard-fallback@3.service=inactive/dead unity-lock-guard@3.service=active/running 
+  session 3: Display=:0 Active=yes State=active LockedHint=yes 
+  org.gnome.ScreenSaver owner :1.85 pid 2934 (compiz), GetActive (true,)
+  Unity IsLocked (true,); compiz 2934  light-locker 
+== lockstate session-ended 2026-12-20T03:31:37Z boot 2026-12-20 05:28:56, unity 7.7.1+26.04.20260306-0ubuntu3+unity23, unity-session 49.4+unity12
+  user manager pid 1188 since Sun 2026-12-20 05:29:57 EET
+  unity-screen-locked.target: ActiveState=active SubState=active ActiveEnterTimestamp=Sun 2026-12-20 05:31:24 EET 
+  unity-panel-service-lockscreen.service: ActiveState=failed SubState=failed ActiveEnterTimestamp=Sun 2026-12-20 05:31:33 EET 
+  unity7.service: ActiveState=failed SubState=failed ActiveEnterTimestamp=Sun 2026-12-20 05:30:25 EET 
+  lock guard units: 
+  org.gnome.ScreenSaver owner none pid ? (), GetActive Ошибка: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.ScreenSaver was not provided by any .service files
+  Unity IsLocked Ошибка: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.Unity was not provided by any .service files; compiz  light-locker 
+== lockstate next-login 2026-12-20T03:32:27Z boot 2026-12-20 05:28:56, unity 7.7.1+26.04.20260306-0ubuntu3+unity23, unity-session 49.4+unity12
+  user manager pid 1188 since Sun 2026-12-20 05:29:57 EET
+  unity-screen-locked.target: ActiveState=inactive SubState=dead ActiveEnterTimestamp=Sun 2026-12-20 05:31:24 EET 
+  unity-panel-service-lockscreen.service: ActiveState=failed SubState=failed ActiveEnterTimestamp=Sun 2026-12-20 05:31:33 EET 
+  unity7.service: ActiveState=active SubState=running ActiveEnterTimestamp=Sun 2026-12-20 05:31:55 EET 
+  lock guard units: 
+  session 16: Display=:0 Active=no State=online LockedHint=yes 
+  org.gnome.ScreenSaver owner :1.111 pid 5003 (light-locker), GetActive (true,)
+  Unity IsLocked ; compiz 6399  light-locker 5003 
+гру 20 05:31:18.970163 target2 compiz[2934]: WARN  2026-12-20 05:31:18 unity.lockscreen.dbus ScreenSaverDBusManager.cpp:129 Unity's lockscreen is the screen locker: it owns org.gnome.ScreenSaver
+гру 20 05:31:24.825726 target2 systemd[1188]: Starting unity-panel-service-lockscreen.service - Backing Service for the Unity Panel in Lockscreen mode...
+гру 20 05:31:24.847102 target2 systemd[1188]: Created slice app-unity\x2dlock\x2dguard.slice - Slice /app/unity-lock-guard.
+гру 20 05:31:24.850467 target2 systemd[1188]: Started unity-lock-guard@3.service - Unity lock guard for session 3.
+гру 20 05:31:24.869578 target2 systemd[1188]: Started unity-panel-service-lockscreen.service - Backing Service for the Unity Panel in Lockscreen mode.
+гру 20 05:31:24.869738 target2 systemd[1188]: Reached target unity-screen-locked.target - A target that, when running, represents the screen being locked.
+гру 20 05:31:32.501048 target2 systemd[1188]: unity-panel-service-lockscreen.service: Main process exited, code=exited, status=1/FAILURE
+гру 20 05:31:32.501142 target2 systemd[1188]: unity-panel-service-lockscreen.service: Failed with result 'exit-code'.
+гру 20 05:31:32.626764 target2 systemd[1188]: unity-panel-service-lockscreen.service: Scheduled restart job, restart counter is at 1.
+гру 20 05:31:32.628177 target2 systemd[1188]: Starting unity-panel-service-lockscreen.service - Backing Service for the Unity Panel in Lockscreen mode...
+гру 20 05:31:32.710792 target2 systemd[1188]: Started unity-panel-service-lockscreen.service - Backing Service for the Unity Panel in Lockscreen mode.
+гру 20 05:31:32.784279 target2 systemd[1188]: unity-panel-service-lockscreen.service: Main process exited, code=exited, status=1/FAILURE
+гру 20 05:31:32.784716 target2 systemd[1188]: unity-panel-service-lockscreen.service: Failed with result 'exit-code'.
+гру 20 05:31:32.970731 target2 systemd[1188]: unity-panel-service-lockscreen.service: Scheduled restart job, restart counter is at 2.
+гру 20 05:31:32.971967 target2 systemd[1188]: Starting unity-panel-service-lockscreen.service - Backing Service for the Unity Panel in Lockscreen mode...
+гру 20 05:31:32.997702 target2 systemd[1188]: Started unity-panel-service-lockscreen.service - Backing Service for the Unity Panel in Lockscreen mode.
+гру 20 05:31:33.364144 target2 systemd[1188]: unity-panel-service-lockscreen.service: Main process exited, code=exited, status=1/FAILURE
+гру 20 05:31:33.364516 target2 systemd[1188]: unity-panel-service-lockscreen.service: Failed with result 'exit-code'.
+гру 20 05:31:33.469613 target2 systemd[1188]: unity-panel-service-lockscreen.service: Scheduled restart job, restart counter is at 3.
+гру 20 05:31:33.471876 target2 systemd[1188]: Starting unity-panel-service-lockscreen.service - Backing Service for the Unity Panel in Lockscreen mode...
+--- lightdm.log since the login:
+54:[+1.90s] DEBUG: Launching process 1174: /usr/bin/X -core :0 -seat seat0 -auth /var/run/lightdm/root/:0 -nolisten tcp vt7 -novtswitch
+86:[+109.49s] DEBUG: Seat seat0: Creating greeter session
+93:[+109.54s] DEBUG: Launching process 4614: /usr/bin/X -core :0 -seat seat0 -auth /var/run/lightdm/root/:0 -nolisten tcp vt7 -novtswitch
+124:[+121.71s] DEBUG: Greeter requests session unity
+143:[+139.24s] DEBUG: Seat seat0: Creating greeter session
+150:[+139.25s] DEBUG: Launching process 7369: /usr/bin/X -core :1 -seat seat0 -auth /var/run/lightdm/root/:1 -nolisten tcp vt8 -novtswitch
+157:[+139.25s] DEBUG: Seat seat0: Creating greeter session
+168:[+148.25s] DEBUG: Seat seat0: Creating greeter session
+175:[+148.25s] DEBUG: Launching process 7387: /usr/bin/X -core :1 -seat seat0 -auth /var/run/lightdm/root/:1 -nolisten tcp vt8 -novtswitch
+192:[+149.80s] DEBUG: Locking login1 session 16
+--- user journal 05:31:50-05:32:30 lock lines:
+гру 20 05:31:45.994703 target2 at-spi-bus-launcher[1992]: dbus-daemon[1992]: Activating service name='org.a11y.atspi.Registry' requested by ':1.24' (uid=1000 pid=5003 comm="light-locker" label="unc
+гру 20 05:31:46.913647 target2 systemd[1188]: Stopped target unity-screen-locked.target - A target that, when running, represents the screen being locked.
+гру 20 05:31:46.914648 target2 systemd[1188]: Stopped target unity-session.target - User systemd services for the Unity graphical session.
+гру 20 05:31:46.916178 target2 systemd[1188]: Stopping app-indicator\x2dapplication@autostart.service - Indicator Application...
+гру 20 05:31:46.917794 target2 systemd[1188]: Stopping at-spi-dbus-bus.service - Accessibility services bus...
+гру 20 05:31:46.923074 target2 systemd[1188]: Stopping gvfs-afc-volume-monitor.service - Virtual filesystem service - Apple File Conduit monitor...
+гру 20 05:31:46.924949 target2 systemd[1188]: Stopping gvfs-daemon.service - Virtual filesystem service...
+гру 20 05:31:46.926142 target2 systemd[1188]: Stopping gvfs-goa-volume-monitor.service - Virtual filesystem service - GNOME Online Accounts monitor...
+гру 20 05:31:46.928835 target2 systemd[1188]: Stopping gvfs-gphoto2-volume-monitor.service - Virtual filesystem service - digital camera monitor...
+гру 20 05:31:46.929694 target2 systemd[1188]: Stopping gvfs-metadata.service - Virtual filesystem metadata service...
+гру 20 05:31:46.929980 target2 systemd[1188]: Stopping gvfs-mtp-volume-monitor.service - Virtual filesystem service - Media Transfer Protocol monitor...
+гру 20 05:31:46.930679 target2 systemd[1188]: Stopping gvfs-udisks2-volume-monitor.service - Virtual filesystem service - disk device monitor...
+гру 20 05:31:46.931778 target2 systemd[1188]: Stopping hud.service - Unity HUD...
+гру 20 05:31:46.936398 target2 systemd[1188]: Stopping indicator-datetime.service - Indicator Date & Time Backend...
+гру 20 05:31:46.936816 target2 systemd[1188]: Stopping indicator-keyboard.service - Indicator Keyboard Backend...
+гру 20 05:31:46.937550 target2 systemd[1188]: Stopping indicator-power.service - Indicator Power...
+гру 20 05:31:46.937796 target2 systemd[1188]: Stopping indicator-session.service - Indicator Session Service...
+гру 20 05:31:46.949985 target2 systemd[1188]: Stopping indicator-sound.service - Indicator Sound Service...
+гру 20 05:31:46.953973 target2 systemd[1188]: Stopping unity-session.service - Unity Session Manager...
+гру 20 05:31:46.957732 target2 systemd[1188]: Stopping window-stack-bridge.service - Window Stack Bridge...
+гру 20 05:31:46.958082 target2 systemd[1188]: Stopping xdg-desktop-portal.service - Portal service...
+гру 20 05:31:46.959234 target2 systemd[1188]: Stopping xdg-document-portal.service - flatpak document portal service...
+гру 20 05:31:46.959682 target2 systemd[1188]: Stopping xdg-permission-store.service - sandboxed app permission store...
+гру 20 05:31:46.959900 target2 systemd[1188]: Stopping zeitgeist-fts.service - Zeitgeist full-text search indexer...
+гру 20 05:31:46.960158 target2 systemd[1188]: Stopping zeitgeist.service - Zeitgeist activity log service...
