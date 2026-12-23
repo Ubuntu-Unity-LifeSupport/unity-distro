@@ -60,3 +60,11 @@ failed, which happens after some logins without this package too.
 - Source: commit 01b7d1e on Ubuntu-Unity-LifeSupport/notify-osd branch
   a/UNITY-20261223-017, on the published +unity1 8bea43c.
 - Build: build/ (chroot snapshot 20261218T000000Z).
+- Repository: database backup
+  `~/backups/UNITY-20261223-017-20261223T183834Z` (list sha256
+  d5ef5dc90b0879e26f51fc243766f085d4f4efd4a70c772f6a7f3160ba5bd8de),
+  snapshot `unity-resolute-20261223-017`. Against the live
+  `unity-resolute-20261222-008` it adds notify-osd +unity2 and removes
+  nothing (gate/snapshot-diff.txt). The files in the pool have the sha256
+  values of the manifest (gate/pool-check.txt).
+- Version check: SAFE (gate/version-safety.json).

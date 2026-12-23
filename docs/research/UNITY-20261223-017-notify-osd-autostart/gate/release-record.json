@@ -1,0 +1,29 @@
+{
+ "task_id": "UNITY-20261223-017",
+ "package": "notify-osd",
+ "target_series": "resolute",
+ "candidate_version": "0.9.35+20.04.20191129-3+unity2",
+ "source_commit": "01b7d1ea7bd1f50225e03ff8c82391672b365985",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/a/UNITY-20261223-017",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261223-017-notify-osd-autostart/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "PASS, REVIEWED: source diff 8bea43c..01b7d1e (packaging only), the built deb against the published +unity1, the tested deb is the gated build (sha256 taken on target), target rows against their captures, conffile behaviour tried again with test packages, public wording",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261223-017-notify-osd-autostart/gate/target-test.txt",
+  "debs": {
+   "notify-osd_0.9.35+20.04.20191129-3+unity2_amd64.deb": "3bdaa5859601c6695f581458643cd6f9bcd561078a964e8dca738141678a9f6c"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261223-017-notify-osd-autostart/README.md",
+  "verification_record": "docs/research/UNITY-20261223-017-notify-osd-autostart/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}
