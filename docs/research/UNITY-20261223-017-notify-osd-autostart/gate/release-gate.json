@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261223-017",
+  "package": "notify-osd",
+  "target_series": "resolute",
+  "candidate_version": "0.9.35+20.04.20191129-3+unity2",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/a/unity-distro-1223-017/packages/notify-osd",
+  "source_remote_ref": "origin/a/UNITY-20261223-017",
+  "source_commit": "01b7d1ea7bd1f50225e03ff8c82391672b365985",
+  "source_tree_hash": "f116880187db76a60464847292239907590a5d1f",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "PASS, REVIEWED: source diff 8bea43c..01b7d1e (packaging only), the built deb against the published +unity1, the tested deb is the gated build (sha256 taken on target), target rows against their captures, conffile behaviour tried again with test packages, public wording",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261223-017"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261223-017-notify-osd-autostart/build/UNITY-20261223-017-notify-osd-build-manifest.json",
+    "sha256": "6a699932896a541c8bbf0c932177ecab3ded07d18e60886c25998aa19676f3ce"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261223-017-notify-osd-autostart/gate/evidence-manifest.json",
+    "sha256": "d1de9b120e75d57ed8bef336e203d8ebaa1e0923583c5ce8d3bd5348580ee29d"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261223-017-notify-osd-autostart/gate/target-test.txt",
+        "sha256": "200512cc1c2e397e2dd8bd3f6cd57a50dfbb207d7a25985a73ae9994a87f0a98"
+      },
+      "debs": {
+        "notify-osd_0.9.35+20.04.20191129-3+unity2_amd64.deb": "3bdaa5859601c6695f581458643cd6f9bcd561078a964e8dca738141678a9f6c"
+      }
+    }
+  }
+}
