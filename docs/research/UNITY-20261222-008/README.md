@@ -32,3 +32,11 @@ Details: gate/target-test.txt.
 - Source: commit 9f62f80 on Ubuntu-Unity-LifeSupport/light-locker branch
   a/UNITY-20261222-008-u7, on the published +unity6 669eb69.
 - Build: build/ (chroot snapshot 20261218T000000Z).
+- Repository: database backup
+  `~/backups/UNITY-20261222-008-20261223T172251Z` (list sha256
+  60679220fc4ceeeb1d8b9d75a96208871ecf8f6fefd17cbe5493784bdbf8444c),
+  snapshot `unity-resolute-20261222-008`. Against the live
+  `unity-resolute-20261221-001` it adds light-locker +unity7 and removes
+  nothing (gate/snapshot-diff.txt). The files in the pool have the sha256
+  values of the manifest (gate/pool-check.txt).
+- Version check: SAFE (gate/version-safety.json).
