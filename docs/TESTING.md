@@ -41,7 +41,7 @@ Every target test of a package of ours includes this comparison. About 90 s
 after a login, before the upgrade and again after it and the next login:
 
 ```bash
-~/coordinator/tools/smoke.sh target > before.txt   # then after.txt
+scripts/smoke.sh target > before.txt   # then after.txt
 diff before.txt after.txt
 ```
 
