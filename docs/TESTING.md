@@ -35,6 +35,24 @@ Autologin and passwordless sudo live in `Clean`, underneath the updates, so
 every snapshot taken further down the chain inherits them. They never need
 re-enabling after a rollback.
 
+## Before and after every upgrade of ours
+
+Every target test of a package of ours includes this comparison. About 90 s
+after a login, before the upgrade and again after it and the next login:
+
+```bash
+~/coordinator/tools/smoke.sh target > before.txt   # then after.txt
+diff before.txt after.txt
+```
+
+It lists who owns the session's bus names (notifications, screen saver,
+session manager, indicators, Unity's own), the autostart units with their
+state, and what the session manager started. A name that turns to "NO OWNER",
+or an entry that turns to "skipped", needs an answer before the test passes:
+who does this for the user now? On 2026-12-22 we published a change that left
+the session without a notification daemon, because "not started" was read as
+the expected result (UNITY-20261223-017).
+
 ## Before installing anything
 
 ```bash
