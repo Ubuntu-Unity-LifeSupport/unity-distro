@@ -1,0 +1,14 @@
+UNITY-20261223-017: live check of notify-osd 0.9.35+20.04.20191129-3+unity2, target, 2026-12-23, 18:41-18:46 UTC
+
+Published 2026-12-23T18:41:05Z (snapshot unity-resolute-20261223-017, write-once record sha256
+1239dfb70af9a8ac4b1df0380cb6a1c5d29efd48f2c1bf950e7a62120688cfce).
+
+- Reinstalled from the repository with apt; the downloaded deb has the gate's sha256 (3bdaa585...);
+  dpkg --verify clean. All 59 installed packages of ours equal the published versions.
+- Next login by password: one notify-osd, started 1.0 s after graphical-session.target by the new unit; it owns
+  org.freedesktop.Notifications. Debian's unit is skipped as before.
+- notify-send shows a bubble on the screen.
+- smoke.sh against the reference list of a healthy session: equal except for app-zeitgeist-datahub, which failed
+  in this login; it fails after some logins without this package too.
+
+Result: PASS.
