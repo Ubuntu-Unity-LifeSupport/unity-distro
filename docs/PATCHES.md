@@ -735,3 +735,9 @@ light-locker 1.8.0-3ubuntu4+unity7 (UNITY-20261222-008). Source commit `9f62f80`
 |---|---|---|---|---|---|
 | light-locker | `0015` (+unity7, `9f62f80`, UNITY-20261222-008) | A locked Unity session that is not visible, or is about to be suspended, is covered by a black window until the lock text can be drawn. Going back to a locked session shows up to about 4 s of black first. Only in a Unity session; locking itself is unchanged. Tests in `make check`. | none | [`research/UNITY-20261222-008/`](research/UNITY-20261222-008/) | published 2026-12-23 (snapshot unity-resolute-20261222-008) |
 | light-locker | `0016` (+unity7, `9f62f80`, UNITY-20261222-008) | The same with a full-screen window in the session. | none | [`research/UNITY-20261222-008/`](research/UNITY-20261222-008/) | published 2026-12-23 (snapshot unity-resolute-20261222-008) |
+
+notify-osd 0.9.35+20.04.20191129-3+unity2 (UNITY-20261223-017). Source commit `01b7d1e` on Ubuntu-Unity-LifeSupport/notify-osd branch `a/UNITY-20261223-017`, on the published +unity1 `8bea43c` (one commit, packaging only). Built on chroot snapshot 20261218T000000Z. No new dependency.
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| notify-osd | `debian/notify-osd-unity.desktop` (+unity2, `01b7d1e`, UNITY-20261223-017) | Starts notify-osd in the Unity session again, through an autostart entry for Unity only. Repairs a regression from cinnamon-session +unity13 and unity-session +unity13: they follow `X-GNOME-Autostart-enabled=false` in Debian's entry, which was ignored before, so the session had no notifications and no volume or brightness bubbles. They are back from the next login. Debian's entry is unchanged. | none (ours) | [`research/UNITY-20261223-017-notify-osd-autostart/`](research/UNITY-20261223-017-notify-osd-autostart/) | built and tested, not published |

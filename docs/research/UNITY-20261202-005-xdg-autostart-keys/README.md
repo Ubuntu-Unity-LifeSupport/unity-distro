@@ -333,6 +333,17 @@ UNITY-20261017-001 restart drop-in does not fire (A3-restart.txt); under
 cinnamon-session nothing is restarted either (A6-restart-csm.txt). In both
 cases the indicator itself keeps running, reparented to the user manager.
 
+## Notes of 2026-12-23 (UNITY-20261223-017)
+
+- "notify-osd: not started" in the A2 table was a loss, not a success:
+  nothing else shows notifications in the Unity session. notify-osd +unity2
+  has an autostart entry of its own for Unity.
+- The delay of 2 s should not be seen as missing desktop icons: nemo-desktop
+  starts about when compiz does, or earlier. +6.1 s against +4.9 s and +5.7 against
+  +4.1 s after a logout and login, +13.0 against +19.9 s after a restart
+  (seconds after graphical-session.target, process starts, not looked at on
+  the screen).
+
 ## Layer
 
 cinnamon-session (rule, generator, session-key handling) and unity-session

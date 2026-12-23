@@ -1,0 +1,47 @@
+UNITY-20261223-017: target test of notify-osd 0.9.35+20.04.20191129-3+unity2 (source 01b7d1e), target, 2026-12-23,
+17:37-18:36 UTC
+
+The gated build itself, sha256 taken on target:
+  3bdaa5859601c6695f581458643cd6f9bcd561078a964e8dca738141678a9f6c  notify-osd_0.9.35+20.04.20191129-3+unity2_amd64.deb
+All other installed packages of ours equal the published versions, except where a row says otherwise. "One daemon" means one
+notify-osd program that owns org.freedesktop.Notifications; GTK-NoCSD's helper process beside it is not counted.
+
+Before (published stack): no notify-osd, no owner; notify-send fails with ServiceUnknown, the volume key shows no bubble.
+
+Upgrade from the published stack               no prompt; no daemon until the next login, as the changelog says       PASS
+Next login by password                         one daemon, started 0.9 s after graphical-session.target by its own
+                                               unit; Debian's unit still skipped                                      PASS
+Upgrade from the stack before 22 December      cinnamon-session +unity12, unity-session +unity12, notify-osd +unity1
+in one apt run                                 with a running daemon: the upgrade ends it, one daemon from the next
+                                               login                                                                  PASS
+Restart with autologin                         one daemon, started after 0.7 s                                        PASS
+notify-send, volume key                        bubble on the screen                                                   PASS
+nm-applet, network off and on                  its messages show, as windows (notify-osd does that for messages with
+                                               buttons)                                                               PASS
+One notification while locked                  shown after the unlock                                                 PASS
+Three notifications while locked               one summary after the unlock                                           PASS
+Logout with bubbles of notify-osd up           session closed after 1.5 s; unity-settings-daemon stopped in 0.09 s    PASS
+First notification after a login               not accepted at 2 s after graphical-session.target, accepted at about
+                                               3 to 4 s; no earlier value to compare with                             -
+User copy of Debian's entry, enabled=true      one daemon; the second one ends by itself, its unit is not failed      PASS
+The same change in /etc                        the same                                                               PASS
+User copy of Debian's entry, Hidden=true       one daemon, as the changelog says                                      PASS
+User copy of the new entry, Hidden=true        no daemon                                                              PASS
+Downgrade to +unity1                           the new entry stays as an obsolete conffile and still works            PASS
+Upgrade again                                  no prompt                                                              PASS
+Removal without purge, then a login            both entries stay, no unit is made, nothing of ours failed             PASS
+Purge                                          no entry left                                                          PASS
+smoke.sh before and after                      differs in the owner of the name and the new unit; zeitgeist-datahub
+                                               failed in the login of the second list, see below                      PASS
+
+Repeated, not counted:
+- Removal and purge were forced with dpkg, because ubuntu-unity-desktop and unity-tweak-tool depend on notify-osd. apt then
+  refused to install the package again ("unmet dependencies"); dpkg -i did (output not kept); later "apt-get check"
+  was clean.
+- The first try of the upgrade from the older stack had no daemon after the login: the new entry had been deleted by hand
+  before, and dpkg does not bring back a conffile that was deleted. Repeated after a purge, as on a system that never had it.
+
+Not tested: brightness bubbles (no backlight in the virtual machine), other desktops.
+app-zeitgeist-datahub fails after some logins, also without this package.
+
+Result: PASS.
