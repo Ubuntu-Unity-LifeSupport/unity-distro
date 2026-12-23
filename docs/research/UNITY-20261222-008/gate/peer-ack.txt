@@ -1,0 +1,8 @@
+UNITY-20261222-008: peer notice for light-locker 1.8.0-3ubuntu4+unity7
+
+2026-12-23, about 17:19Z, A to B (cross-session message): package commit 9f62f801a74fe825121f361434c3a57f0bfdeb08
+on 669eb69 (+unity6), and the repository steps: backup, repo add of the deb, its dbgsym and source, snapshot
+unity-resolute-20261222-008, diff against the live snapshot.
+
+B to A: ACK for that commit and those steps; no conflict, no repository work or build of B's running. B checked the
+commit and its parent, not the deb, the source files, the snapshot or its diff.

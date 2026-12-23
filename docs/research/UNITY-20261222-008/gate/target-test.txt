@@ -1,0 +1,14 @@
+UNITY-20261222-008: target test of light-locker 1.8.0-3ubuntu4+unity7 (source 9f62f80), target, 2026-12-23
+
+The gated build itself:
+  d551f2ccb16b4d25f4adfe86d625de8edb4c7fcfab38924d24dcb3c982d47d19  light-locker_1.8.0-3ubuntu4+unity7_amd64.deb
+All other installed packages of ours equal the published versions. VirtualBox, one screen 1280x800.
+
+At each unlock with a password a wrong one was refused first, except at the first unlock after a cold boot.
+Password login, switch user, logind request, Ctrl+Alt+L, panel menu, idle lock, suspend            PASS
+First unlock after a cold boot (machine powered off), 3 boots                                      PASS
+Full-screen window, full-screen video, scale 2, two logical monitors, low graphics mode            PASS
+
+Not tested: real hardware, a real second screen.
+
+Result: PASS.

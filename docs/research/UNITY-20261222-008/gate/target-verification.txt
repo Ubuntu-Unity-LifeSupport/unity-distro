@@ -1,0 +1,12 @@
+UNITY-20261222-008: live check of light-locker 1.8.0-3ubuntu4+unity7, target, 2026-12-23, 17:28-17:36 UTC
+
+Published 2026-12-23T17:27:27Z (snapshot unity-resolute-20261222-008, write-once record sha256
+a2fc8e1c60786f4b7c65b5d4ff3408d9846145eaa2f2bebcfd3643952e1a7004).
+
+- Reinstalled from the repository with apt; the downloaded deb has the gate's sha256 (d551f2cc...);
+  dpkg --verify clean. All 59 installed packages of ours equal the published versions.
+- After a restart with these packages: no failed units of the session, light-locker running from the package.
+- Switch user, Ctrl+Alt+L, suspend: locked each time, no picture of the session on the return; a wrong password
+  refused, the right one unlocked, the desktop came back complete.
+
+Result: PASS.

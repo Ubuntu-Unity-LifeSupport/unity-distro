@@ -728,3 +728,10 @@ unity-session 49.4+unity14 (UNITY-20261221-001). Source commit `7b250e7` on Ubun
 | Package | Patch / change | What it does | Upstream | Where | Status |
 |---|---|---|---|---|---|
 | unity-session | `unity-session-lock-fallback` (helper, systemd-sleep hook) (+unity14, `d98b2c1`, UNITY-20261221-001) | The lock fallback asks again until the session is locked. The hook that runs before a suspend divides its five seconds between its calls, also asks logind for a lock when the display manager does not answer, and reports a lock only after it has seen the session locked or no longer in front. The service asks the display manager again for as long as a lock request is open (before, once for each request). Nothing changes when light-locker takes the lock itself. | none | [`research/UNITY-20261221-001-lock-fallback-retry/`](research/UNITY-20261221-001-lock-fallback-retry/) | published 2026-12-22 (snapshot unity-resolute-20261221-001) |
+
+light-locker 1.8.0-3ubuntu4+unity7 (UNITY-20261222-008). Source commit `9f62f80` on Ubuntu-Unity-LifeSupport/light-locker branch `a/UNITY-20261222-008-u7`, on the published +unity6 `669eb69` (one commit). New Build-Depends: libxcomposite-dev, libxext-dev, xvfb, xauth.
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| light-locker | `0015` (+unity7, `9f62f80`, UNITY-20261222-008) | A locked Unity session that is not visible, or is about to be suspended, is covered by a black window until the lock text can be drawn. Going back to a locked session shows up to about 4 s of black first. Only in a Unity session; locking itself is unchanged. Tests in `make check`. | none | [`research/UNITY-20261222-008/`](research/UNITY-20261222-008/) | published 2026-12-23 (snapshot unity-resolute-20261222-008) |
+| light-locker | `0016` (+unity7, `9f62f80`, UNITY-20261222-008) | The same with a full-screen window in the session. | none | [`research/UNITY-20261222-008/`](research/UNITY-20261222-008/) | published 2026-12-23 (snapshot unity-resolute-20261222-008) |
