@@ -601,6 +601,15 @@ The build chroot (UNITY-20260929-016, May's decision 2026-09-29).
   `~/.cache/sbuild/chroots/<series>-<arch>-<T>.tar.zst` and a sidecar
   `.json`: the sources, each pocket's InRelease Date, the mmdebstrap argv,
   the package list and the sha256. It never overwrites.
+- **Before a build, look beside the source tree.** dpkg-source uses what
+  lies in the tree's parent directory. A package of ours that is packed as
+  one tarball (source format 1.0 without an orig, for example
+  unity-settings-daemon) is packed as orig plus diff when an
+  `<package>_<version>.orig.tar.*` lies there, and a diff cannot delete
+  files: the log then says "ignoring deletion of file", and the source no
+  longer equals the commit. Check the first lines of the sbuild log
+  ("dpkg-source: info: building ... in ...") against the last published
+  version's files (UNITY-20261223-001: a build was stopped for this).
 - **What `build_sbuild.py` does.**
   - It takes `--chroot-tarball PATH`; the default is the newest tarball
     with a sidecar.
