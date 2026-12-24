@@ -610,6 +610,12 @@ The build chroot (UNITY-20260929-016, May's decision 2026-09-29).
   longer equals the commit. Check the first lines of the sbuild log
   ("dpkg-source: info: building ... in ...") against the last published
   version's files (UNITY-20261223-001: a build was stopped for this).
+- **Before a changelog commit, read its diff.** `git diff --stat -- debian/changelog`
+  must show additions only: the new entry goes on top of the file, and every
+  earlier entry stays. A script that writes the entry must read the old file
+  into a variable before it opens the file for writing (UNITY-20261223-020:
+  a commit replaced 212 lines of history by the new entry, and the first
+  build carried the cut changelog).
 - **What `build_sbuild.py` does.**
   - It takes `--chroot-tarball PATH`; the default is the newest tarball
     with a sidecar.

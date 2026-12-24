@@ -1,0 +1,16 @@
+UNITY-20261223-020: live check of unity-session 49.4+unity15, target, 2026-12-24, 07:49-07:53 UTC
+
+Published 2026-12-24T07:49:34Z (snapshot unity-resolute-20261223-020, write-once record sha256
+55d22bce86b37d20d247b4c5e23c12bfc45ef9e9660a03b2b18e67dd32332ec4).
+
+- Reinstalled from the repository with apt; the downloaded deb has the gate's sha256 (611cb08c...); dpkg --verify
+  clean. All 59 installed packages of ours equal the published versions.
+- Two new logins by password: one datahub in its autostart unit, zeitgeist.service with --no-datahub, no warning, no
+  failed user unit. A new file put into the recent list was logged by the datahub.
+- smoke.sh: equal to the list of the tested build; its new line says "ok" for zeitgeist.service.
+- Logout of an open session: 2.1 s. The logout before the first of the two logins took the measuring script's limit
+  (48.8 s): that session was locked with the greeter in front (LockedHint yes, VT 8, recorded), the known slow case
+  UNITY-20261223-022.
+- No new crash file.
+
+Result: PASS.

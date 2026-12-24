@@ -1,0 +1,11 @@
+UNITY-20261223-020: peer notice for unity-session 49.4+unity15
+
+2026-12-24, about 07:28Z, A to B (cross-session message): package commit a2c6cb5 on 7b250e7 (+unity14) and the
+repository steps: backup, repo add (source and deb), snapshot unity-resolute-20261223-020, diff against the live
+unity-resolute-20261223-001.
+
+B to A, first answer: no ACK, because a2c6cb5 had dropped the changelog's history. After the repair, B to A: ACK for
+commit 8e5a28f and those steps. B checked: three commits on 7b250e7; debian/changelog against 7b250e7 has 19 lines
+added and none removed, 20 entries, the text under the new entry identical; besides it debian/rules and the new
+zeitgeist-no-datahub.conf; the lock fallback untouched; no conflicting branch, no repository work or build of B's.
+B did not check the drop-in's content and effect, the build and its debs, the target rows, the snapshot or its diff.
