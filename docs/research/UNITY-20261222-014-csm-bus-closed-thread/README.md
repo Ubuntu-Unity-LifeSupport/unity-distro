@@ -128,3 +128,13 @@ reproduced.
   changelog.Debian.gz and in the time field of four icon files, which is
   the changelog's date; the session manager's binary is the same file. The
   tested build's manifest and .buildinfo are in build-tested/.
+- Repository: database backup
+  `~/backups/UNITY-20261222-014-20261224T171905Z` (list sha256
+  50365a135f6d31bfc3475eb982290fb27b7eca460dd55bc264beb52f194f1411),
+  snapshot `unity-resolute-20261222-014`. Against the live
+  `unity-resolute-20261223-020` it adds cinnamon-session +unity14 (source
+  and three binary packages: cinnamon-session, cinnamon-session-common and
+  the debug package) and removes nothing (gate/snapshot-diff.txt). The
+  files in the pool have the sha256 values of the manifest
+  (gate/pool-check.txt).
+- Version check: SAFE (gate/version-safety.json).
