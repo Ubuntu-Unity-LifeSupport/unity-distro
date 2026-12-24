@@ -1,0 +1,20 @@
+UNITY-20261222-014: live check of cinnamon-session 6.4.2-1+unity14, target, 2026-12-24, 17:26-17:36 UTC
+
+Published 2026-12-24T17:25:59Z (snapshot unity-resolute-20261222-014, write-once record sha256
+5b44e00ec85e3abfbaba6df8902bb047f112eaba2e4c1d024a148ae28756ec03).
+
+- apt's candidate from the repository is 6.4.2-1+unity14. Both debs downloaded from it have the gate's sha256
+  (3a715a6a..., f9f89904...). Reinstalled from the repository with apt (nothing removed); dpkg --verify and apt-get
+  check clean. All 59 installed packages of ours equal the published versions.
+- Reboot and autologin: the session came up, the session manager's first line 21 s after the autologin, no failed
+  user unit, the new warning 0 times. smoke.sh at 5 min uptime: rc 0, the list equal to the one taken before the
+  gated build was installed.
+- One probed reboot: end_phase() 20 calls, all on the main thread; the "closed" handler not called in this session;
+  no abort line, no warning.
+- No new crash file.
+- Two Ubuntu security updates (libexpat1, libexpat1-dev) are offered on target since this apt update and were not
+  installed.
+
+Raw: raw/live-check.txt, raw/smoke-live.txt, raw/u14e.txt.
+
+Result: PASS.
