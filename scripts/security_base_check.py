@@ -12,12 +12,18 @@ Sources indexes.
   security_base_check.py --index-dir DIR    # Sources files fetched before
   security_base_check.py --debian           # also: newer upstream in Debian
 
-A source whose -updates or -security version is newer than our base is
-printed as MOVED with the places to read: Ubuntu's CVE tracker for the
-source, the Launchpad page of the newer upload and its changelog. A newer
-version in -proposed alone is printed as PROPOSED. The script decides
-nothing and changes nothing; what a newer upload means for us is judged by
-a person (docs/TESTING.md, "Ubuntu's updates of our bases").
+States, one row per source:
+
+  MOVED          the release pocket, -updates or -security has a version
+                 newer than our base. Printed with the places to read:
+                 Ubuntu's CVE tracker for the source, the Launchpad page of
+                 the newer upload and its changelog. Exit status 1.
+  PROPOSED       only -proposed has a newer version.
+  BY-HAND        the comparison would mislead: our version has `+unity`
+                 inside it and not as its suffix, or the epochs of our base
+                 and of the archive's version differ. Compare by hand.
+  NOT-IN-SERIES  the source is in no pocket of the series.
+  OK             none of the above; printed only with --all or with a note.
 
 With --debian it also reads Debian unstable's Sources index and prints, as
 DEBIAN-NEWER, every source whose upstream version there is newer than the
@@ -25,29 +31,47 @@ upstream version of our base. That is a hint to read Debian's changelog and
 security tracker, nothing more; it matters most where we carry upstream
 fixes ahead of Ubuntu (xorg-server) and so depend on upstream's releases.
 
-Not covered: upstream releases that Debian has not packaged, and sources
-that are neither in the target series nor in Debian; the latter are listed
-so that they are looked at by hand.
+The script decides nothing and changes nothing; what a newer upload means
+for us is judged by a person (docs/TESTING.md, "Ubuntu's updates of our
+bases").
 
-Exit status: 0 nothing moved, 1 at least one MOVED, 2 an index could not be
-read (the answer is then incomplete and says so).
+An index fetched from an archive is accepted only if its size and sha256
+are the ones the suite's InRelease file lists, and only if it parses as a
+Sources index. That catches a cut-off or replaced answer, not a forged
+archive: InRelease's signature is not checked here. Files given with
+--index-dir are checked for their form only.
+
+Not covered: upstream releases that Debian has not packaged; notices that
+never lead to an upload.
+
+Exit status: 0 nothing moved, 1 at least one MOVED, 2 the answer is
+incomplete (an index could not be read or was refused, our own index is
+empty, dpkg is missing) and says so.
 """
 
 import argparse
 import gzip
+import hashlib
 import lzma
 import os
 import re
+import shutil
 import subprocess
 import sys
 import urllib.request
 
 DEFAULT_PACKAGES = "/srv/aptly/public/dists/resolute/main/binary-amd64/Packages.gz"
-DEFAULT_ARCHIVE = "http://archive.ubuntu.com/ubuntu"
-DEFAULT_DEBIAN = "http://deb.debian.org/debian"
+DEFAULT_ARCHIVE = "https://archive.ubuntu.com/ubuntu"
+DEFAULT_DEBIAN = "https://deb.debian.org/debian"
 COMPONENTS = ("main", "universe", "restricted", "multiverse")
 POCKETS = ("", "-updates", "-security", "-proposed")
 SUFFIX = re.compile(r"\+unity\d+$")
+VERSION = re.compile(r"^(?:\d+:)?\d[A-Za-z0-9.+~-]*$")
+FIELD = re.compile(r"^[A-Za-z][A-Za-z0-9-]*:")
+
+
+class BadIndex(Exception):
+    pass
 
 
 def newer(a, b):
@@ -96,14 +120,8 @@ def base_version(version):
     return base, base != version
 
 
-def archive_versions(sources_text, names):
-    """{source: [versions]} for the named sources in one Sources index."""
-    found = {}
-    for fields in paragraphs(sources_text):
-        name = fields.get("Package")
-        if name in names and "Version" in fields:
-            found.setdefault(name, []).append(fields["Version"])
-    return found
+def epoch(version):
+    return version.split(":", 1)[0] if ":" in version else "0"
 
 
 def upstream_part(version):
@@ -112,20 +130,22 @@ def upstream_part(version):
     return version.rsplit("-", 1)[0] if "-" in version else version
 
 
-def debian_newer(ours, debian):
-    """Rows for sources whose upstream version in Debian is newer than our base's.
-    debian: {source: version}."""
-    rows = []
-    for source in sorted(ours):
-        if source not in debian:
-            continue
-        base, _ = base_version(ours[source])
-        if newer(upstream_part(debian[source]), upstream_part(base)):
-            rows.append((source, "DEBIAN-NEWER", base, f"unstable has {debian[source]}", [
-                f"https://security-tracker.debian.org/tracker/source-package/{source}",
-                f"https://tracker.debian.org/pkg/{source}",
-            ]))
-    return rows
+def archive_versions(sources_text, names):
+    """{source: [versions]} for the named sources in one Sources index. Raises
+    BadIndex when the text is not a Sources index or a version is malformed."""
+    stripped = sources_text.strip()
+    if stripped and not FIELD.match(stripped.split("\n", 1)[0]):
+        raise BadIndex("not a Sources index (first line: %r)" % stripped.split("\n", 1)[0][:60])
+    found = {}
+    for fields in paragraphs(sources_text):
+        if "Package" not in fields or "Version" not in fields:
+            raise BadIndex("a paragraph without Package or Version")
+        name = fields["Package"]
+        if name in names:
+            if not VERSION.match(fields["Version"]):
+                raise BadIndex(f"{name}: malformed version {fields['Version']!r}")
+            found.setdefault(name, []).append(fields["Version"])
+    return found
 
 
 def pool_prefix(source):
@@ -152,23 +172,31 @@ def judge(ours, pockets):
         if not any(seen.values()):
             rows.append((source, "NOT-IN-SERIES", base, "not in the series' archive; look at its origin by hand", []))
             continue
-        moved = [(pocket, *seen[pocket]) for pocket in ("-updates", "-security")
+        moved = [(pocket, *seen[pocket]) for pocket in ("", "-updates", "-security")
                  if seen[pocket] and newer(seen[pocket][0], base)]
         proposed = seen["-proposed"] if seen["-proposed"] and newer(seen["-proposed"][0], base) else None
+        by_hand = []
+        if not carried and "+unity" in ours[source]:
+            by_hand.append("ours has +unity inside the version, not as its suffix, so no base was derived")
+        other_epochs = sorted({epoch(entry[0]) for entry in seen.values() if entry} - {epoch(base)})
+        if other_epochs:
+            by_hand.append(f"epoch {epoch(base)} in our base, {', '.join(other_epochs)} in the archive")
         notes = []
-        if not carried:
+        if not carried and not by_hand:
             notes.append("ours has no +unity suffix")
-        release = seen[""]
         if not moved and base not in [entry[0] for entry in seen.values() if entry]:
             notes.append("base is in none of the series' pockets"
-                         + (f" (release has {release[0]})" if release else ""))
+                         + (f" (release has {seen[''][0]})" if seen[""] else ""))
         if moved:
             version, component = moved[0][1], moved[0][2]
             for _, other, where in moved[1:]:
                 if newer(other, version):
                     version, component = other, where
             detail = "; ".join(f"{p or 'release'} has {v}" for p, v, _ in moved)
-            rows.append((source, "MOVED", base, detail, links(source, version, component)))
+            rows.append((source, "MOVED", base, "; ".join([detail] + by_hand), links(source, version, component)))
+        elif by_hand:
+            archive = "; ".join(f"{p or 'release'} has {seen[p][0]}" for p in POCKETS if seen[p])
+            rows.append((source, "BY-HAND", base, "; ".join(by_hand + [archive]), []))
         elif proposed:
             rows.append((source, "PROPOSED", base, f"-proposed has {proposed[0]}",
                          links(source, proposed[0], proposed[1])))
@@ -177,38 +205,104 @@ def judge(ours, pockets):
     return rows
 
 
-def read_text(path_or_url):
+def debian_newer(ours, debian):
+    """Rows for sources whose upstream version in Debian is newer than our base's.
+    debian: {source: version}."""
+    rows = []
+    for source in sorted(ours):
+        if source not in debian:
+            continue
+        base, _ = base_version(ours[source])
+        if newer(upstream_part(debian[source]), upstream_part(base)):
+            rows.append((source, "DEBIAN-NEWER", base, f"unstable has {debian[source]}", [
+                f"https://security-tracker.debian.org/tracker/source-package/{source}",
+                f"https://tracker.debian.org/pkg/{source}",
+            ]))
+    return rows
+
+
+def read_bytes(path_or_url):
     if re.match(r"https?://", path_or_url):
         request = urllib.request.Request(path_or_url, headers={"User-Agent": "apt-index-reader"})
-        data = urllib.request.urlopen(request, timeout=120).read()
-    else:
-        with open(path_or_url, "rb") as handle:
-            data = handle.read()
-    if path_or_url.endswith(".gz"):
-        data = gzip.decompress(data)
-    elif path_or_url.endswith(".xz"):
-        data = lzma.decompress(data)
-    return data.decode("utf-8", "replace")
+        with urllib.request.urlopen(request, timeout=60) as answer:
+            return answer.read()
+    with open(path_or_url, "rb") as handle:
+        return handle.read()
+
+
+def decompress(name, data):
+    if name.endswith(".gz"):
+        return gzip.decompress(data)
+    if name.endswith(".xz"):
+        return lzma.decompress(data)
+    return data
+
+
+def read_text(path_or_url):
+    return decompress(path_or_url, read_bytes(path_or_url)).decode("utf-8", "replace")
+
+
+def release_hashes(release_text):
+    """{path: (size, sha256)} from the SHA256 section of a Release or InRelease text."""
+    hashes, inside = {}, False
+    for line in release_text.split("\n"):
+        if line.startswith("SHA256:"):
+            inside = True
+        elif inside and line.startswith(" "):
+            parts = line.split()
+            if len(parts) == 3 and parts[1].isdigit():
+                hashes[parts[2]] = (int(parts[1]), parts[0])
+        elif inside:
+            break
+    return hashes
+
+
+def checked_index(archive, suite, component, hashes):
+    """The text of one Sources.xz of an archive, refused unless InRelease lists its size and sha256."""
+    path = f"{component}/source/Sources.xz"
+    if path not in hashes:
+        raise BadIndex("InRelease does not list " + path)
+    data = read_bytes(f"{archive}/dists/{suite}/{path}")
+    size, digest = hashes[path]
+    if len(data) != size or hashlib.sha256(data).hexdigest() != digest:
+        raise BadIndex(f"{path} is not the file InRelease lists (got {len(data)} bytes, listed {size})")
+    return lzma.decompress(data).decode("utf-8", "replace")
+
+
+def load_suite(names, archive, suite, components, index_dir, prefix):
+    """({source: (newest version, component)}, [errors]) for one suite."""
+    found, errors, hashes = {}, [], None
+    if not index_dir:
+        try:
+            hashes = release_hashes(read_text(f"{archive}/dists/{suite}/InRelease"))
+            if not hashes:
+                raise BadIndex("InRelease has no SHA256 section")
+        except Exception as error:
+            return found, [f"{suite}: {error}"]
+    for component in components:
+        try:
+            if index_dir:
+                text = read_text(os.path.join(index_dir, f"{prefix}{suite}_{component}_Sources.xz"))
+            else:
+                text = checked_index(archive, suite, component, hashes)
+            versions_by_source = archive_versions(text, names)
+        except Exception as error:  # an unread index makes the answer incomplete, never a guess
+            errors.append(f"{suite}/{component}: {error}")
+            continue
+        for source, versions in versions_by_source.items():
+            best = newest(versions)
+            if source not in found or newer(best, found[source][0]):
+                found[source] = (best, component)
+    return found, errors
 
 
 def load_pockets(names, series, archive, index_dir):
     """Returns ({pocket: {source: (version, component)}}, [errors])."""
     pockets, errors = {}, []
     for pocket in POCKETS:
-        for component in COMPONENTS:
-            name = f"{series}{pocket}_{component}_Sources.xz"
-            where = (os.path.join(index_dir, name) if index_dir
-                     else f"{archive}/dists/{series}{pocket}/{component}/source/Sources.xz")
-            try:
-                text = read_text(where)
-            except Exception as error:  # a missing index makes the answer incomplete, never a guess
-                errors.append(f"{series}{pocket}/{component}: {error}")
-                continue
-            for source, versions in archive_versions(text, names).items():
-                best = newest(versions)
-                old = pockets.setdefault(pocket, {}).get(source)
-                if old is None or newer(best, old[0]):
-                    pockets[pocket][source] = (best, component)
+        found, failed = load_suite(names, archive, series + pocket, COMPONENTS, index_dir, "")
+        pockets[pocket] = found
+        errors += failed
     return pockets, errors
 
 
@@ -219,38 +313,44 @@ def main(argv=None):
     parser.add_argument("--series", default="resolute")
     parser.add_argument("--archive", default=DEFAULT_ARCHIVE)
     parser.add_argument("--index-dir",
-                        help="read <series><pocket>_<component>_Sources.xz from this directory instead of the archive")
+                        help="read <series><pocket>_<component>_Sources.xz (and debian_unstable_main_Sources.xz) "
+                             "from this directory instead of the archives; checked for their form only")
     parser.add_argument("--debian", action="store_true",
                         help="also read Debian unstable and print sources with a newer upstream version there")
     parser.add_argument("--debian-archive", default=DEFAULT_DEBIAN)
     parser.add_argument("--all", action="store_true", help="print the OK rows too")
     args = parser.parse_args(argv)
 
+    if not shutil.which("dpkg"):
+        print("security_base_check: dpkg is needed to compare versions", file=sys.stderr)
+        return 2
     try:
         ours = published_sources(read_text(args.packages))
     except Exception as error:
         print(f"security_base_check: cannot read {args.packages}: {error}", file=sys.stderr)
         return 2
+    if not ours:
+        print(f"security_base_check: no package in {args.packages}", file=sys.stderr)
+        return 2
     pockets, errors = load_pockets(set(ours), args.series, args.archive, args.index_dir)
     rows = judge(ours, pockets)
+    extra = []
     if args.debian:
-        where = (os.path.join(args.index_dir, "debian_unstable_main_Sources.xz") if args.index_dir
-                 else f"{args.debian_archive}/dists/unstable/main/source/Sources.xz")
-        try:
-            found = archive_versions(read_text(where), set(ours))
-            rows += debian_newer(ours, {source: newest(versions) for source, versions in found.items()})
-        except Exception as error:
-            errors.append(f"debian unstable/main: {error}")
+        found, failed = load_suite(set(ours), args.debian_archive, "unstable", ("main",), args.index_dir, "debian_")
+        errors += [f"debian {error}" for error in failed]
+        extra = debian_newer(ours, {source: entry[0] for source, entry in found.items()})
     counts = {}
-    for source, state, base, detail, where in rows:
-        counts[state] = counts.get(state, 0) + 1
+    for source, state, base, detail, where in rows + extra:
+        if state != "DEBIAN-NEWER":
+            counts[state] = counts.get(state, 0) + 1
         if state == "OK" and not args.all and not detail:
             continue
         print(f"{state:14s} {source}  base {base}" + (f"  ({detail})" if detail else ""))
         for link in where:
             print(f"               {link}")
     print(f"{len(ours)} published sources against {args.series}: "
-          + ", ".join(f"{counts[state]} {state}" for state in sorted(counts)))
+          + ", ".join(f"{counts[state]} {state}" for state in sorted(counts))
+          + (f"; in Debian unstable {len(extra)} with a newer upstream version" if args.debian else ""))
     for error in errors:
         print(f"INCOMPLETE: index not read: {error}")
     if errors:

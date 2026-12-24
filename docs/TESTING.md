@@ -84,8 +84,8 @@ figure can be computed again from the record.
 Check with: `date -u -d @1798000000.008220 +%T.%3N` (right: `04:26:40.008`).
 
 One time that looks wrong and is not: the `Date:` field of our repository's
-Release and InRelease files is five minutes earlier than the moment the files
-were written and signed. The signer stamps it and sets it back by 300 s on
+Release and InRelease files is about five minutes earlier than the moment the
+files were written and signed. The signer stamps it and sets it back by 300 s on
 purpose (`signer/release-template.json`, `date_backdate_seconds`), because a
 client whose clock runs slow refuses a Release dated in its future.
 `Valid-Until` is counted from that date.
@@ -105,8 +105,11 @@ It reads our served Packages index and the archive's public Sources indexes,
 changes nothing and decides nothing. `MOVED` names a source whose base has
 been overtaken, with the CVE tracker page, the Launchpad page and the
 changelog of the newer upload; exit status 1. `PROPOSED` is a newer version
-in `-proposed` only. Exit status 2 means an index could not be read and the
-answer is incomplete.
+in `-proposed` only. `BY-HAND` is a source it cannot compare honestly (our
+`+unity` is not at the end of the version, or the epochs differ). Exit
+status 2 means the answer is incomplete: an index could not be read, or was
+not the file the archive's InRelease lists. The InRelease signature itself
+is not checked, so this guards against a broken answer, not a forged one.
 
 Run it before each release round and once a week. A `MOVED` line is reported
 to the coordinator the same day; what the newer upload means for us is a

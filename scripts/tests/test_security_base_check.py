@@ -166,3 +166,77 @@ def test_debian_option_reads_its_index_and_does_not_change_the_exit_status(tmp_p
     (indexes / "debian_unstable_main_Sources.xz").unlink()
     assert check.main(["--packages", str(packages), "--index-dir", str(indexes), "--debian"]) == 2
     assert "INCOMPLETE: index not read: debian unstable/main" in capsys.readouterr().out
+
+
+def test_a_newer_version_in_the_release_pocket_is_moved_too(tmp_path):
+    rows = rows_by_source(tmp_path, {("", "main"): sources(("alpha", "1.0-1ubuntu2"))})
+    assert rows["alpha"][1] == "MOVED" and "release has 1.0-1ubuntu2" in rows["alpha"][3]
+
+
+def test_a_source_in_two_components_takes_the_newest(tmp_path):
+    rows = rows_by_source(tmp_path, {("-updates", "main"): sources(("alpha", "1.0-1ubuntu1.5")),
+                                     ("-updates", "universe"): sources(("alpha", "1.0-1ubuntu1.2")),
+                                     ("", "main"): sources(("alpha", "1.0-1ubuntu1"))})
+    assert rows["alpha"][1] == "MOVED" and "-updates has 1.0-1ubuntu1.5" in rows["alpha"][3]
+    assert "/pool/main/" in rows["alpha"][4][2]
+
+
+def test_unity_inside_the_version_is_by_hand():
+    ours = {"eta": "1.0+unity3-1"}
+    rows = check.judge(ours, {"": {"eta": ("1.0-1", "main")}, "-security": {"eta": ("1.0-2", "main")}})
+    assert rows[0][1] == "BY-HAND" and "not as its suffix" in rows[0][3] and "-security has 1.0-2" in rows[0][3]
+
+
+def test_different_epochs_are_by_hand():
+    ours = {"theta": "1:1.0-1+unity1"}
+    rows = check.judge(ours, {"": {"theta": ("1.0-1", "main")}, "-security": {"theta": ("2.0-1", "main")}})
+    assert rows[0][1] == "BY-HAND" and "epoch 1 in our base, 0 in the archive" in rows[0][3]
+    rows = check.judge({"theta": "1.0-1+unity1"}, {"-security": {"theta": ("1:0.5-1", "main")}})
+    assert rows[0][1] == "MOVED" and "epoch 0 in our base, 1 in the archive" in rows[0][3]
+
+
+def test_an_index_that_is_not_a_sources_index_makes_the_answer_incomplete(tmp_path, capsys):
+    packages = tmp_path / "Packages"
+    packages.write_text(PACKAGES)
+    indexes = tmp_path / "idx"
+    indexes.mkdir()
+    write_indexes(indexes, {("", "main"): sources(("alpha", "1.0-1ubuntu1")),
+                            ("-security", "main"): "<html><body>503 Service Unavailable</body></html>\n"})
+    assert check.main(["--packages", str(packages), "--index-dir", str(indexes)]) == 2
+    assert "INCOMPLETE: index not read: resolute-security/main: not a Sources index" in capsys.readouterr().out
+    write_indexes(indexes, {("", "main"): sources(("alpha", "1.0-1ubuntu1")),
+                            ("-security", "main"): sources(("alpha", "_bad"))})
+    assert check.main(["--packages", str(packages), "--index-dir", str(indexes)]) == 2
+    out = capsys.readouterr().out
+    assert "malformed version" in out and "MOVED" not in out
+
+
+def test_an_empty_packages_index_is_not_an_answer(tmp_path, capsys):
+    packages = tmp_path / "Packages"
+    packages.write_text("")
+    indexes = tmp_path / "idx"
+    indexes.mkdir()
+    write_indexes(indexes, {})
+    assert check.main(["--packages", str(packages), "--index-dir", str(indexes)]) == 2
+    assert "no package in" in capsys.readouterr().err
+
+
+def test_an_archive_index_must_be_the_file_its_inrelease_lists(monkeypatch):
+    import hashlib
+    good = lzma.compress(sources(("alpha", "1.0-1ubuntu1.1")).encode())
+    release = ("Origin: Ubuntu\nSHA256:\n %s %d main/source/Sources.xz\n %s 5 main/source/Release\nSHA512:\n x 1 y\n"
+               % (hashlib.sha256(good).hexdigest(), len(good), "0" * 64))
+    hashes = check.release_hashes(release)
+    assert hashes["main/source/Sources.xz"] == (len(good), hashlib.sha256(good).hexdigest()) and "y" not in hashes
+    served = {"data": good}
+    monkeypatch.setattr(check, "read_bytes", lambda url: release.encode() if url.endswith("/InRelease") else served["data"])
+    found, errors = check.load_suite({"alpha"}, "https://example.invalid/ubuntu", "resolute-security", ("main",), None, "")
+    assert errors == [] and found == {"alpha": ("1.0-1ubuntu1.1", "main")}
+    served["data"] = lzma.compress(b"")                      # a well-formed xz file, but not the listed one
+    found, errors = check.load_suite({"alpha"}, "https://example.invalid/ubuntu", "resolute-security", ("main",), None, "")
+    assert found == {} and "is not the file InRelease lists" in errors[0]
+    found, errors = check.load_suite({"alpha"}, "https://example.invalid/ubuntu", "resolute-security", ("universe",), None, "")
+    assert "InRelease does not list universe/source/Sources.xz" in errors[0]
+    monkeypatch.setattr(check, "read_bytes", lambda url: b"<html>error</html>")
+    found, errors = check.load_suite({"alpha"}, "https://example.invalid/ubuntu", "resolute-security", ("main",), None, "")
+    assert found == {} and errors == ["resolute-security: InRelease has no SHA256 section"]
