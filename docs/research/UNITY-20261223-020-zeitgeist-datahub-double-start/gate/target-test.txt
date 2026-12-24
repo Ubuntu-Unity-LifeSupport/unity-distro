@@ -1,0 +1,47 @@
+UNITY-20261223-020: target test of unity-session 49.4+unity15 (source a2c6cb5), target, 2026-12-24, 06:55-07:30 UTC
+
+The gated build itself, sha256 taken on target:
+  b237d64f4d032eb3e8d2409d237c712319d3bedd44d5c6e073bec991d902c405  unity-session_49.4+unity15_all.deb
+All other installed packages of ours equal the published versions.
+
+"One datahub" means: one zeitgeist-datahub process, in its autostart unit, owner of org.gnome.zeitgeist.datahub; the unit
+active, zeitgeist.service active with --no-datahub, no "Unable to get name" warning, no failed user unit.
+"Logged" means: a new file added to the recent-files list has 0 events before and 1 after, inserted by the datahub.
+
+Before (published +unity14), 6 logins         the unit failed in 4 of 6; logging works                               -
+9 logins by password                          one datahub each time                                                  PASS
+2 restarts with autologin                     one datahub each time                                                  PASS
+Logged, fresh session                         yes; the file shows under "recent" in the Dash (looked at)             PASS
+zeitgeist.service restarted in the session    same datahub, new daemon; logged, and again 20 s later                 PASS
+zeitgeist.service stopped                     the datahub's next event starts the daemon again; logged               PASS
+Datahub killed (SIGKILL)                      started again by its unit after 1 s; logged                            PASS
+Datahub ended (SIGTERM)                       not started again, as before the change                                -
+Datahub that loses the name (another one
+started by hand first)                        its unit fails, is not retried (0 restarts)                            PASS
+Daemon running before the datahub starts      one datahub; logged                                                    PASS
+Effective command line                        the packaged ExecStart plus " --no-datahub" (smoke.sh: ok); ExecStartPre
+                                              unchanged                                                              PASS
+Upgrade in a session with the autostart
+datahub, then the daemon restarted            the datahub stays; logged before and after                             PASS
+Upgrade in a session with the daemon's own
+datahub                                       logged after the upgrade; after a reload of the user manager and a
+                                              restart of the daemon: no datahub, nothing logged until the next login (1)
+Removal (forced, in a running session)        both drop-ins gone; a restarted daemon starts its own datahub again     (2)
++unity14 installed again, then +unity15       drop-ins gone, then back; dpkg --verify clean                          PASS
+Logout until the session closes               1.1 to 2.1 s in 10 logouts (+unity14 on 23 and 24 December: 1.1 to
+                                              1.9 s)                                                                 PASS
+smoke.sh before and after                     differs only in the new line for the drop-in                           PASS
+New crash files                               none                                                                   PASS
+
+(1) As the design expected; the changelog and the record say that logging out and in settles it. The package does not
+    reload the user manager; in the test it was reloaded by hand.
+(2) Reloading the user manager after the removal ended the desktop session (unity-session's own units were gone), as it
+    would with any version of the package. target was restarted afterwards. Two logout times taken in that broken
+    state are not counted.
+
+Not counted: the first tries of the event check, where the test's own tool failed (a wrong field, then the wrong
+display); the published stack logged in the first run that worked.
+Not tested: other desktops (not installed); a real application writing the recent-files entry (the test's tool writes
+it under an installed application's name).
+
+Result: PASS.
