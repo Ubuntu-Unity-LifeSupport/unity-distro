@@ -757,7 +757,7 @@ unity-session 49.4+unity15 (UNITY-20261223-020). Source commit `8e5a28f` on Ubun
 |---|---|---|---|---|---|
 | unity-session | drop-in `zeitgeist.service.d/50-unity-session-no-datahub.conf`; zeitgeist-datahub in the restart-on-failure list (+unity15, `9db8d05`, UNITY-20261223-020) | zeitgeist's daemon no longer starts a second datahub beside the autostart one, so the datahub's autostart unit no longer ends as failed after about a third of the logins; a crashed datahub is started again. The drop-in repeats zeitgeist-core's `ExecStart=/usr/bin/zeitgeist-daemon` (1.0.4-5ubuntu6) and adds `--no-datahub`: **compare when Ubuntu changes zeitgeist** (`scripts/smoke.sh` prints the comparison). Applies to every desktop on the machine. | none; the double start is [LP #1463332](https://bugs.launchpad.net/bugs/1463332), unfixed in zeitgeist | [`research/UNITY-20261223-020-zeitgeist-datahub-double-start/`](research/UNITY-20261223-020-zeitgeist-datahub-double-start/) | published 2026-12-24 (snapshot unity-resolute-20261223-020) |
 
-cinnamon-session 6.4.2-1+unity14 (UNITY-20261222-014). Source commit `1136282` on Ubuntu-Unity-LifeSupport/cinnamon-session branch `a/UNITY-20261222-014`, on the published +unity13 `f7c04b8`. Built on chroot snapshot 20261218T000000Z.
+cinnamon-session 6.4.2-1+unity14 (UNITY-20261222-014). Source commit `1ea1bae` on Ubuntu-Unity-LifeSupport/cinnamon-session branch `a/UNITY-20261222-014`, on the published +unity13 `f7c04b8`. Built on chroot snapshot 20261218T000000Z.
 
 | Package | Patch / change | What it does | Upstream | Where | Status |
 |---|---|---|---|---|---|

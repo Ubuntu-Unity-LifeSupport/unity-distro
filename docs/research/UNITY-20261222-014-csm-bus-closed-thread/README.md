@@ -75,6 +75,16 @@ main thread; proxies, subscriptions, name watching and owning, exported
 methods and GSettings "changed" all run on the thread that made them (the
 main one), by the code and by test programs.
 
+The path taken when the signal still arrives off the main thread is one
+that the new order in `main()` makes unreachable. The verifier's remarks on
+it, kept as they are: a call queued after the main loop has ended never
+runs and keeps a reference on the manager; `g_object_ref` from the other
+thread can race the main thread's last unref; GDBus's exit-on-close follows
+in the other thread before the queued call runs; the helper could run
+inline in a thread that owns no context while no main loop runs (not
+reachable for "closed"). As the owner reads it, none of these is worse than what the unpatched
+handler does in that case, which is to do all its work on the other thread.
+
 Unchanged and expected: after the first SIGTERM the manager restores the
 default action, and GDBus's exit-on-close ends it with SIGTERM once the
 "closed" handlers have returned. "Killed by SIGTERM" or a plain exit of the
@@ -106,10 +116,15 @@ reproduced.
 
 ## Publication
 
-- Source: commits d2cd9d0 (the patch), 7ad3d10 (changelog) and 1136282 (the
-  `Assisted-by` line in the patch header) on
+- Source: commits d2cd9d0 (the patch), 7ad3d10 (changelog), 1136282 (the
+  `Assisted-by` line in the patch header) and 1ea1bae (the changelog entry
+  reworded after the verification) on
   Ubuntu-Unity-LifeSupport/cinnamon-session branch a/UNITY-20261222-014, on
-  the published +unity13 f7c04b8. The package was built twice, from 7ad3d10
-  and from 1136282; the debs of the two builds are byte-identical, and the
-  gated files are the second build's.
-- Build: build/ (chroot snapshot 20261218T000000Z).
+  the published +unity13 f7c04b8.
+- Build: build/ (chroot snapshot 20261218T000000Z), from 1ea1bae. The
+  package was built three times: from 7ad3d10 and from 1136282 (debs
+  byte-identical; the reboot series ran on these), and from 1ea1bae, the
+  gated build. Against the tested build the gated debs differ in
+  changelog.Debian.gz and in the time field of four icon files, which is
+  the changelog's date; the session manager's binary is the same file. The
+  tested build's manifest and .buildinfo are in build-tested/.

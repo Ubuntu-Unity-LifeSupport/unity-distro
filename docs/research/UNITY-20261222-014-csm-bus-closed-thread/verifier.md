@@ -31,6 +31,12 @@ Scope:
 
 Nothing was reproduced on a test machine by the verifier.
 
+After the second round the changelog entry was reworded as the verifier's
+remark asked (source 1ea1bae) and the package was built again; the gated
+build is that third one. What the verifier judged is the source up to
+1136282 and the build from it; the third build's comparison with it and
+its rows on target are in gate/target-test.txt.
+
 Left with the record, not blocking:
 - The series on +unity14 is weak evidence by itself (between 3 and 36 in
   100 by chance), and the queued path and the warning never ran in the real
