@@ -237,6 +237,27 @@ def test_an_archive_index_must_be_the_file_its_inrelease_lists(monkeypatch):
     assert found == {} and "is not the file InRelease lists" in errors[0]
     found, errors = check.load_suite({"alpha"}, "https://example.invalid/ubuntu", "resolute-security", ("universe",), None, "")
     assert "InRelease does not list universe/source/Sources.xz" in errors[0]
+    other = bytearray(good)
+    other[-1] ^= 1                                           # the listed size, another content
+    served["data"] = bytes(other)
+    found, errors = check.load_suite({"alpha"}, "https://example.invalid/ubuntu", "resolute-security", ("main",), None, "")
+    assert found == {} and "is not the file InRelease lists" in errors[0]
     monkeypatch.setattr(check, "read_bytes", lambda url: b"<html>error</html>")
     found, errors = check.load_suite({"alpha"}, "https://example.invalid/ubuntu", "resolute-security", ("main",), None, "")
     assert found == {} and errors == ["resolute-security: InRelease has no SHA256 section"]
+
+
+def test_a_paragraph_without_package_or_version_refuses_the_index():
+    import pytest
+    with pytest.raises(check.BadIndex):
+        check.archive_versions("Package: alpha\nVersion: 1.0-1\n\nBinary: x\nDirectory: pool/main/a\n", {"alpha"})
+
+
+def test_by_hand_is_not_a_clean_exit(tmp_path, capsys):
+    packages = tmp_path / "Packages"
+    packages.write_text("Package: theta\nVersion: 1:1.0-1+unity1\n")
+    indexes = tmp_path / "idx"
+    indexes.mkdir()
+    write_indexes(indexes, {("-security", "main"): sources(("theta", "2.0-1"))})
+    assert check.main(["--packages", str(packages), "--index-dir", str(indexes)]) == 1
+    assert "BY-HAND" in capsys.readouterr().out

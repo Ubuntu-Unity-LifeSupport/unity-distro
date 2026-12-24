@@ -22,6 +22,7 @@ States, one row per source:
   BY-HAND        the comparison would mislead: our version has `+unity`
                  inside it and not as its suffix, or the epochs of our base
                  and of the archive's version differ. Compare by hand.
+                 Exit status 1 as well: it needs a person.
   NOT-IN-SERIES  the source is in no pocket of the series.
   OK             none of the above; printed only with --all or with a note.
 
@@ -44,8 +45,8 @@ archive: InRelease's signature is not checked here. Files given with
 Not covered: upstream releases that Debian has not packaged; notices that
 never lead to an upload.
 
-Exit status: 0 nothing moved, 1 at least one MOVED, 2 the answer is
-incomplete (an index could not be read or was refused, our own index is
+Exit status: 0 nothing moved, 1 at least one MOVED or BY-HAND, 2 the answer
+is incomplete (an index could not be read or was refused, our own index is
 empty, dpkg is missing) and says so.
 """
 
@@ -355,7 +356,7 @@ def main(argv=None):
         print(f"INCOMPLETE: index not read: {error}")
     if errors:
         return 2
-    return 1 if counts.get("MOVED") else 0
+    return 1 if counts.get("MOVED") or counts.get("BY-HAND") else 0
 
 
 if __name__ == "__main__":

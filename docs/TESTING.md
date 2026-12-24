@@ -106,7 +106,8 @@ changes nothing and decides nothing. `MOVED` names a source whose base has
 been overtaken, with the CVE tracker page, the Launchpad page and the
 changelog of the newer upload; exit status 1. `PROPOSED` is a newer version
 in `-proposed` only. `BY-HAND` is a source it cannot compare honestly (our
-`+unity` is not at the end of the version, or the epochs differ). Exit
+`+unity` is not at the end of the version, or the epochs differ), also with
+exit status 1. Exit
 status 2 means the answer is incomplete: an index could not be read, or was
 not the file the archive's InRelease lists. The InRelease signature itself
 is not checked, so this guards against a broken answer, not a forged one.
