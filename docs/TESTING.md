@@ -31,6 +31,14 @@ The updated snapshot ages. When it falls behind: roll back to it, catch up on
 updates, take a new one with a new date, and **delete the previous one** - a
 long snapshot chain slows disk I/O.
 
+**No automatic Ubuntu upgrades on the test machines.** `apt-daily.timer` and
+`apt-daily-upgrade.timer` are disabled on target (since 2026-12-24) and on
+target2. Ubuntu updates are installed on purpose, on both machines at the
+same point. On 2026-12-24 unattended-upgrades had installed a glibc update on
+target in the middle of a timed series; those rows were void. A snapshot that
+is restored brings the timers back if it was taken before that date: check
+with `systemctl is-enabled apt-daily.timer apt-daily-upgrade.timer`.
+
 Autologin and passwordless sudo live in `Clean`, underneath the updates, so
 every snapshot taken further down the chain inherits them. They never need
 re-enabling after a rollback.
