@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261222-014",
+  "package": "cinnamon-session",
+  "target_series": "resolute",
+  "candidate_version": "6.4.2-1+unity14",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/a/unity-distro-1222-014/packages/cinnamon-session",
+  "source_remote_ref": "origin/a/UNITY-20261222-014",
+  "source_commit": "1ea1baee31a17aabf60bfe75af729542e92c125f",
+  "source_tree_hash": "2ed0a8fa2a3bb471182d0a0c682659532770e475",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "PASS, REVIEWED, PATCH_CORRECT, three rounds: own recount of all raw probe files (60 sessions on each version), probe addresses and build id, the patch by reading, changelog diff additions only, the third build bound to 1ea1bae and compared by content with the tested build (changelog.Debian.gz and the time field of four icons differ, the session manager's binary is the same file), the rows on the gated build against their raw files; nothing reproduced on a test machine by the verifier",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261222-014"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261222-014-csm-bus-closed-thread/build/UNITY-20261222-014-cinnamon-session-build-manifest.json",
+    "sha256": "45334a1a2d07c549b7387430091cb5b6b0b3f4d33bbbe2aea923b26980b90c61"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261222-014-csm-bus-closed-thread/gate/evidence-manifest.json",
+    "sha256": "3e9b80348eff56de45533b0e34e523135183ea04961a3e23439aad608308cc62"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261222-014-csm-bus-closed-thread/gate/target-test.txt",
+        "sha256": "fb71b37614c5672c3577164c65ba52bdfc26cab91c7b349f0f3c1ce4af31ab90"
+      },
+      "debs": {
+        "cinnamon-session-common_6.4.2-1+unity14_all.deb": "f9f89904320321b85d90949be009d83749585f6fdb4a90ca04912faf25f521df",
+        "cinnamon-session_6.4.2-1+unity14_amd64.deb": "3a715a6aba47702dbebfb9928fb4e00b8c6cd47d9d323da4fec46d4767b09486"
+      }
+    }
+  }
+}
