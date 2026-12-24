@@ -1,0 +1,106 @@
+# UNITY-20261222-014: the session manager aborts while the session ends at a reboot
+
+Package: cinnamon-session 6.4.2-1+unity14 (on the published +unity13).
+
+## Defect
+
+At an ordinary reboot with a Unity session open the session manager
+sometimes aborts: `csm-manager.c:510 phase_num_to_name: code should not be
+reached` (once with `start_phase` first). Seen 3 times in 139 session ends
+on the two test machines before this work.
+
+What a user loses: nothing that works. The session was already ending and
+the reboot goes on. The abort leaves a core dump during shutdown and a crash
+report in /var/crash, for which a "system program problem" dialog is to be
+expected after the next login (apport and update-notifier's setting are on;
+whether the dialog came was not observed).
+
+## Cause
+
+The session manager ends its phases from two threads at the same time.
+
+- `main()` makes a GSettings object before it first asks for the session
+  bus. The dconf backend starts a worker thread, which opens the session bus
+  itself. GDBus's shared session connection then belongs to whichever thread
+  made it first, and its "closed" signal is emitted in that thread.
+- The manager's handler for "closed", `on_bus_connection_closed()`, removes
+  the D-Bus clients and through that can call `end_phase()`.
+- So in a session where dconf's worker made the connection first, the bus
+  going away at a reboot runs `end_phase()` on the worker thread, while the
+  main thread ends the same phases. Nothing is locked. When both pass
+  END_SESSION, the phase counter is incremented twice and goes past EXIT.
+
+This is upstream's code: `main()`'s order, the handler and `end_phase()` are
+the same in linuxmint/cinnamon-session 6.6.4 and 6.8.1. gnome-session takes
+the bus before any GSettings object and is not exposed in this way.
+
+Seen in the real session manager, without provoking anything, by kernel
+uprobes on the two functions during 60 reboots of the published +unity13
+(gate/target-test.txt): the handler was called in 26 sessions, in 4 of them
+on the thread "dconf worker"; in one of the 4 that thread then ran
+`end_phase()` three times, 0.20 s after the main thread's own call. None of
+the 60 sessions aborted.
+
+Not shown: that the worker owned the connection in the three sessions that
+did abort (no journal records it; the one crash file has a cut-off core),
+and what kept one thread in END_SESSION for 13 and 290 ms there.
+
+## Existing fixes
+
+None. linuxmint/cinnamon-session up to 6.8.1 and its master, gnome-session,
+Debian and Ubuntu (6.6.4-2, 6.8.1-1), Debian's bug tracker and Launchpad
+have no report and no commit for this. mate-session-manager uses dbus-glib
+and is not comparable. GNOME's GitLab issues were not searched. The fix is
+ours.
+
+## Change
+
+One patch, `Handle-the-session-bus-closing-in-the-main-thread-only.patch`:
+
+- The work of the "closed" handler runs in the main context
+  (`g_main_context_invoke_full` with a reference on the manager): at once
+  when the signal arrives on the main thread, queued for the main loop
+  otherwise. It returns when the manager is already disposed.
+- `main()` takes the session bus after `require_dbus_session()` and before
+  the first GSettings object, and keeps the reference until it returns, so
+  the shared connection is the main thread's in every session. Without the
+  kept reference the worker makes a new connection of its own.
+- One warning, "The session bus was closed in another thread than the main
+  one; handling it in the main thread", when the signal still arrives off
+  the main thread. After the second point it should never print; it guards
+  the order of statements in `main()`.
+
+"closed" is the only callback of the manager that GDBus delivers off the
+main thread; proxies, subscriptions, name watching and owning, exported
+methods and GSettings "changed" all run on the thread that made them (the
+main one), by the code and by test programs.
+
+Unchanged and expected: after the first SIGTERM the manager restores the
+default action, and GDBus's exit-on-close ends it with SIGTERM once the
+"closed" handlers have returned. "Killed by SIGTERM" or a plain exit of the
+session manager at a reboot is the normal end.
+
+## Tests
+
+- Unit test `main-context` (new, in the package build): the helper called
+  from a thread with its own context runs the body on the main thread, and
+  inline when called on the main thread. It tests the helper, not its
+  wiring in csm-manager.c. With the helper replaced by a direct call it
+  fails.
+- Target: gate/target-test.txt.
+
+What the reboot series can and cannot tell: with an abort rate of 3 in 139,
+60 clean reboots would be seen on the unfixed version 27 times in 100, and
+were (0 aborts in 60 on +unity13). The series therefore does not count
+aborts as its proof. It counts on which thread the handler and `end_phase()`
+run, which the fixed version must show as the main thread every time.
+
+## Publication
+
+- Source: commits d2cd9d0 (the patch), 7ad3d10 (changelog) and 1136282 (the
+  `Assisted-by` line in the patch header) on
+  Ubuntu-Unity-LifeSupport/cinnamon-session branch a/UNITY-20261222-014, on
+  the published +unity13 f7c04b8. The package was built twice, from 7ad3d10
+  and from 1136282; the debs of the two builds are byte-identical, and the
+  gated files are the second build's.
+- Build: build/ (chroot snapshot 20261218T000000Z).
