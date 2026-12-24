@@ -1,0 +1,20 @@
+UNITY-20261222-014: peer notice for cinnamon-session 6.4.2-1+unity14
+
+2026-12-24, about 16:39Z, A to B (cross-session message): package commits d2cd9d0, 7ad3d10 and 1136282 on f7c04b8
+(+unity13), meta commit 75d483f on main fc4b166, and the repository steps: push of both branches, backup, repo add
+(source and two debs), snapshot unity-resolute-20261222-014 on the live unity-resolute-20261223-020, diff, version
+check, gate.
+
+B to A, about 16:45Z: ACK. B checked by reading: the three commits on f7c04b8 with a clean tree; the diff against f7c04b8 has 3 files,
+391 insertions and no deletion; debian/changelog has 13 lines added and none
+removed or changed, version 6.4.2-1+unity14, trailer date 24 Dec 2026 09:24:07 +0000; the series file gets one line at
+the end. The patch touches csm-manager.c, main.c and meson.build and adds csm-main-context.[ch] and
+test-main-context.c; it does not touch csm-presence.c, the idle watch or the inhibitors, on which B's work on
+light-locker and unity leans. The meta branch adds the card's directory and one block at the end of docs/PATCHES.md.
+B has no repository step, snapshot or gate planned on unity-resolute-20261223-020 and no branch of the package in
+flight.
+B did not check the patch's code line by line, the build and its hashes, the reboot series and their recount, or the
+Verifier's record.
+
+B's second test machine stays on +unity13 for a series of B's own that runs across this publication; B upgrades it
+afterwards.

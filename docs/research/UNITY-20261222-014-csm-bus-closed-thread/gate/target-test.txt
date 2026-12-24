@@ -1,0 +1,152 @@
+UNITY-20261222-014: target test of cinnamon-session 6.4.2-1+unity14, target, 2026-12-24, 10:13-17:16 UTC
+
+Two builds were tested. The series and the rows up to 16:35 were run on the build from source 1136282. After the
+verification the changelog entry was reworded (source 1ea1bae: the entry now says that a cause of the abort is
+removed, not that the abort is gone), and the package was built again; that build is the gated one, and the last
+block of rows was run on it. The two builds were compared by content (raw/build2-vs-build3.txt, raw/cmpdeb.sh):
+- cinnamon-session: only changelog.Debian.gz differs; the session manager's binary and every other file are identical
+  (the binary's sha256 on target was 4f9934c1... before and after the reinstall);
+- cinnamon-session-common: changelog.Debian.gz and four icon files differ; in the icons only the PNG time field, which
+  is the changelog's date, differs, the image data is identical (raw/build2-vs-build3-png.txt);
+- the debug package: no file differs;
+- control fields and maintainer scripts: no difference.
+
+The gated build, sha256 taken on target before its install:
+  3a715a6aba47702dbebfb9928fb4e00b8c6cd47d9d323da4fec46d4767b09486  cinnamon-session_6.4.2-1+unity14_amd64.deb
+  f9f89904320321b85d90949be009d83749585f6fdb4a90ca04912faf25f521df  cinnamon-session-common_6.4.2-1+unity14_all.deb
+The earlier build, on which the series ran, sha256 taken on target before its install (its manifest and .buildinfo
+are kept in build-tested/):
+  bfc5c0b338441c82cb7d75ea5069dd4c53c699c25d6c5d4e43bf7d584245d47a  cinnamon-session_6.4.2-1+unity14_amd64.deb
+  acd97ab4578f9b2b53f9a129dc5fb9b3a780467740200427c79fba86bba8a006  cinnamon-session-common_6.4.2-1+unity14_all.deb
+All other installed packages of ours equal the published versions (stackcmp before the first series: 59 installed, 0
+differ; before the second: only the two cinnamon-session packages differ). The running session manager mapped the new
+binary (build id 44fe999b455c9e83fe906074a85953627d684168, the same as in the build's debug package). The outputs of
+those first checks were read in the owner's session and not kept; raw/rows-read-again.txt has stackcmp, the build id,
+the manager's maps and target's apt history read again after the series (16:44).
+
+Method. Nothing is provoked. Before each reboot, kernel uprobe events (tracefs) are set on the session manager's
+functions and a system unit copies the trace to a file until late in the shutdown (raw/probe.sh). The session is the
+autologin Unity session; the reboot is "systemctl reboot" about 30 s after the desktop is up. After the next boot the
+previous boot's journal is searched for the abort line and for the new warning (raw/after.sh, raw/series.sh).
+  "closed" handler   on_bus_connection_closed(), the handler of the bus connection's "closed" signal
+  main-thread part   bus_connection_closed_in_main(), new in +unity14: the handler's work
+  end_phase()        the function whose concurrent calls make the abort
+A call is "on the main thread" when the calling thread's id is the session manager's process id, noted before the
+reboot. The counts below are a recount of all raw probe files by a second script (raw/recount.py), not the sum of the
+per-session lines. The raw files are in raw/u13-probes.tar.gz and raw/u14-probes.tar.gz, their sha256 lists (equal on
+target and on builder) in raw/u13-raw.sha256 and raw/u14-raw.sha256.
+
+Pass rule for +unity14, fixed before its first row: every "closed" handler call, every main-thread part call and every
+end_phase() call in all 60 sessions on the main thread; no abort line; the new warning 0 times. The session manager
+ending by SIGTERM or by a plain exit at a reboot is the normal end. The series script stops at the first session that
+breaks the rule.
+
+Published +unity13, 60 reboots, 10:13-12:55
+Sessions with a probe file                    60
+"closed" handler                              26 calls in 26 sessions; no call in 34 (the manager was gone first)
+  of them off the main thread                 4, all on the thread "dconf worker" (sessions 006, 038, 041, 048)
+end_phase()                                   284 calls
+  of them off the main thread                 3, all in session 041: "dconf worker" ran the handler and then end_phase()
+                                              three times, 0.20 s after the main thread's own end_phase() call
+Abort lines                                   0 in 60
+
++unity14, 60 reboots, 13:10-14:51 (35) and 15:08-16:18 (25)
+Sessions with a probe file                    60
+"closed" handler                              21 calls in 21 sessions, 0 off the main thread; no call in 39
+Main-thread part                              21 calls, 0 off the main thread                                        PASS
+end_phase()                                   369 calls, 0 off the main thread                                       PASS
+Abort lines                                   0 in 60                                                                PASS
+The new warning                               0 in 60                                                                PASS
+
+Other rows on +unity14
+Upgrade from +unity13 (apt, --no-remove)      installs both packages, removes nothing                                PASS
+smoke.sh before, after the install, after
+the reboot, after the series                  rc 0 each time (the exit codes were read in the owner's session; the
+                                              files hold the lists only). Against "before": 1 min after the first
+                                              reboot update-notifier was not yet in the list of what the session
+                                              manager started, and two short-lived helpers of an image loader
+                                              (glycin-image-rs, bwrap) were in it; at 9 min uptime (the uptime of
+                                              "before") update-notifier is there and the helpers are gone. After the
+                                              series the list has one more line, apport-gtk (1)                      PASS
+Logout asked from the session manager
+(Logout, no dialog), probed                   session closed and the greeter shown about 2 s after the request;
+                                              end_phase() 4 calls, all on the main thread; the "closed" handler not
+                                              called; no abort line, no warning; no failed user unit
+                                              (raw/u14c-logout.txt)                                                  PASS
+Shut down and cold start                      once, between the two parts of the series; the session came up (the
+                                              first row of raw/u14b.txt is that session; the start itself has no
+                                              file of its own)                                                       PASS
+Unit test main-context                        in the package build: OK. In a build chroot 200 of 200 runs pass; with
+                                              the helper replaced by a direct call 50 of 50 fail
+                                              (raw/unit-main-context.txt)                                            PASS
+
+The gated build (source 1ea1bae), 17:05-17:16; raw/build3-target.txt
+Installed over the earlier build (apt,
+--reinstall, --no-remove)                     both packages reinstalled, nothing removed; dpkg --verify and apt-get
+                                              check clean; the installed changelog has the reworded entry and 22
+                                              entries, as the earlier build's                                        PASS
+Reboot and autologin                          the session came up; no failed user unit; no warning. This boot was slow
+                                              before the session manager started: 101 s from the autologin to the
+                                              manager's first line, against 21 to 34 s in eight other boots of the
+                                              day; the time passed in the session's start scripts, which run before
+                                              the manager (lines of the input method setup cover about 50 s of it).
+                                              The next boot took 24 s                                                (2)
+smoke.sh before the reinstall and after the
+reboot                                        rc 0; at 5 min uptime the two lists are equal. A first run 3 min after
+                                              the boot, while the desktop was still starting, differed in bus names
+                                              not yet owned and is kept as raw/smoke-after-build3.txt                PASS
+One probed reboot (raw/u14d.txt,
+raw/u14d-001.probe.txt)                       "closed" handler 1 call, main-thread part 1 call, end_phase() 11 calls,
+                                              all on the main thread; no abort line, no warning                      PASS
+
+(1) apport-gtk is the crash dialog for unity-indicator-appearance, whose crash file is from the lost boot below. The
+    file was removed from target before the rows on the gated build.
+
+What the series can and cannot tell
+- It does not prove the absence of the abort by counting aborts: at the rate seen before (3 in 139 session ends) 60
+  clean reboots are expected 27 times in 100 on the unfixed version, and the +unity13 series was such a clean one.
+- It shows the condition of the abort and its absence: on +unity13 the handler ran off the main thread in 4 of the 26
+  sessions where it ran at all, and once that thread went on into end_phase(); on +unity14 none of 21 handler calls
+  and none of 369 end_phase() calls was off the main thread. With 4 of 26 as the rate, 21 calls all on the main
+  thread would happen by chance 3 times in 100; with the rate of the test programs on builder instead (20 of 420
+  runs) it would happen 36 times in 100. So the +unity14 series alone is weak evidence of the effect, between those
+  two figures.
+- On +unity14 the handler never arrived off the main thread, so the patch's second line of defence (the work queued
+  for the main thread, and the warning) never ran in the real session manager; "main-thread part: 0 off the main
+  thread" says only that the first line held. That second path is covered by the unit test and by reading.
+- That the fix ends the abort is therefore an inference: from the mechanism seen on +unity13 (session 041), from
+  reading the code, from the unit test, and from a series in which the mechanism did not appear and nothing broke.
+  The abort itself was never reproduced, before or after.
+- The handler is not called in most sessions (the manager has exited before the bus closes), so most sessions say
+  nothing about it either way.
+
+(2) Not explained. The host was not paused (no lockup line in either kernel log, the clocks right). The slow part
+    ends before the session manager is started, and the manager's binary is the same file as in the earlier build.
+
+Lost and not counted
+- One boot between sessions 35 and 36 of the +unity14 series (about 14:53): the host was paused for some minutes (the
+  kernels of target and of builder both logged a 30 s soft lockup in the same second, and both clocks were 4 min 46 s
+  behind afterwards). On target the pause hit the start of the autologin session: the display manager's log has the
+  session's command run at +15.78 s and "Exited with return value 1" at +69.54 s, then the greeter (the last block
+  of the raw file; the journal has the session opened 14:52:31, closed 14:53:25, the greeter 14:53:29). The session manager
+  was started by the user manager only after that. The series script stopped ("target did not come back in 7 min").
+  Raw lines: raw/u14-036-session-loss.txt. The clocks were set right (chrony restarted), target was shut down and
+  cold-started, and the remaining 25 reboots were run as u14b-001..025 (sessions 36 to 60).
+- Times written by builder's clock between about 14:53 and 15:05 are up to 4 min 46 s slow; no row above depends on
+  them.
+
+Notes on the files
+- In raw/u13.txt the per-session lines of sessions 006 and 011 say "end_phase: ... 1 off the main thread". That was an
+  error of the first version of the line parser (it read an empty column of the trace as another process); the raw
+  files show no such call, and the recount does not use those lines. Session 041's three calls are real.
+- B's builds ran beside the first sessions of the +unity14 series (a light-locker build until 13:13) and beside its
+  second part (a test chroot and make -j1, 15:08-16:01). The series counts thread ids, not times.
+- Two empty crash files (compiz 11:46, unity-panel-service 12:37) appeared on target during the +unity13 series, both
+  2 to 3 s after a reboot was asked. They are not from the session manager and are a task of their own.
+- During the +unity13 series and before +unity14 was installed, five lock-and-unlock rows of another task were run on
+  target with the published stack; they changed no package.
+
+Not tested: a logout through the session's menu with its dialog; a login by password after the logout (target was
+rebooted); other desktops; a session bus that is closed while the session goes on (that would be provoking a failure).
+
+Result: PASS.

@@ -1,0 +1,10 @@
+1:apt rc 0
+2:2.88.0
+3:== with the helper as written
+4:runs passed 200 failed 0
+5:ok 1 /main-context/from-other-thread
+6:ok 2 /main-context/from-main-thread
+7:== helper calls the function directly (mutant)
+10:not ok /main-context/from-other-thread - ERROR:test-main-context.c:83:test_from_other_thread: 'body_thread == main_thread' should be TRUE
+60:runs passed 0 failed 50
+61:not ok /main-context/from-other-thread - ERROR:test-main-context.c:83:test_from_other_thread: 'body_thread == main_thread' should be TRUE

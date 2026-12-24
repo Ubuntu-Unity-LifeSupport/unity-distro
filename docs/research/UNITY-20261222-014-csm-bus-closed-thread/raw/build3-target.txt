@@ -1,0 +1,101 @@
+2026-12-24T17:05:43Z
+== smoke before (build 2 installed)
+smoke rc 0
+/home/mike/.dirty
+3a715a6aba47702dbebfb9928fb4e00b8c6cd47d9d323da4fec46d4767b09486  cinnamon-session_6.4.2-1+unity14_amd64.deb
+f9f89904320321b85d90949be009d83749585f6fdb4a90ca04912faf25f521df  cinnamon-session-common_6.4.2-1+unity14_all.deb
+4f9934c1b1d215bef0ab4eed52946fd01f2f4dac91a6aa300104cac66b71dd84  /usr/lib/x86_64-linux-gnu/cinnamon-session/cinnamon-session-binary
+Inst cinnamon-session [6.4.2-1+unity14] (6.4.2-1+unity14 local-deb [amd64])
+Inst cinnamon-session-common [6.4.2-1+unity14] (6.4.2-1+unity14 local-deb [all])
+Conf cinnamon-session (6.4.2-1+unity14 local-deb [amd64])
+Conf cinnamon-session-common (6.4.2-1+unity14 local-deb [all])
+Настраивается пакет cinnamon-session (6.4.2-1+unity14) …
+Обрабатываются триггеры для libglib2.0-0t64:amd64 (2.88.0-1ubuntu0.1) …
+Обрабатываются триггеры для hicolor-icon-theme (0.18-2build1) …
+Обрабатываются триггеры для man-db (2.13.1-1build1) …
+cinnamon-session	6.4.2-1+unity14
+cinnamon-session-common	6.4.2-1+unity14
+4f9934c1b1d215bef0ab4eed52946fd01f2f4dac91a6aa300104cac66b71dd84  /usr/lib/x86_64-linux-gnu/cinnamon-session/cinnamon-session-binary
+  * Removes a cause of the session manager's occasional abort while the
+    session is ended at a reboot or shutdown ("phase_num_to_name: code
+22
+verify rc 0
+Чтение информации о состоянии…
+Commandline: apt-get install -y --no-remove --reinstall ./cinnamon-session_6.4.2-1+unity14_amd64.deb ./cinnamon-session-common_6.4.2-1+unity14_all.deb
+Requested-By: mike (1000)
+Reinstall: cinnamon-session-common:amd64 (6.4.2-1+unity14), cinnamon-session:amd64 (6.4.2-1+unity14)
+End-Date: 2026-12-24  19:06:26
+== after the reboot into build 3: 2026-12-24T17:11:13Z
+ 19:11:13 up 3 min,  2 users,  load average: 5,72, 3,21, 1,34
+tty7
+ 4 1000 mike seat0 1434 user    - no -
+manager 3302
+2
+0
+smoke rc 0
+== smoke lists, before against after (first and last column)
+5c5
+< org.gnome.Shell compiz
+---
+> org.gnome.Shell OWNER
+10,11c10,11
+< com.canonical.Unity compiz
+< com.canonical.Unity.Launcher compiz
+---
+> com.canonical.Unity OWNER
+> com.canonical.Unity.Launcher OWNER
+13c13
+< com.canonical.hud hud-service
+---
+> com.canonical.hud demand
+71d70
+< /usr/bin/update-notifier /usr/bin/update-notifier
+72a72,73
+> /usr/libexec/glycin-loaders/2+/glycin-image-rs /usr/libexec/glycin-loaders/2+/glycin-image-rs
+> bwrap bwrap
+diff rc 1
+== stackcmp
+target ours installed 59 differ 2
+   cinnamon-session 6.4.2-1+unity14 -> 6.4.2-1+unity13
+   cinnamon-session-common 6.4.2-1+unity14 -> 6.4.2-1+unity13
+   ubuntu: upgradable 0, lists of 2026-12-24, kernel 7.0.0-56-generic, no reboot pending
+boot 0: boot to autologin 85 s, autologin to first manager line 101 s, autologin to unity-session.target 110 s
+boot -1: boot to autologin 53 s, autologin to first manager line 31 s, autologin to unity-session.target 37 s
+boot -2: boot to autologin 49 s, autologin to first manager line 24 s, autologin to unity-session.target 30 s
+boot -3: boot to autologin 73 s, autologin to first manager line 34 s, autologin to unity-session.target 47 s
+boot -4: boot to autologin 48 s, autologin to first manager line 27 s, autologin to unity-session.target 38 s
+boot -5: boot to autologin 50 s, autologin to first manager line 26 s, autologin to unity-session.target 48 s
+boot -6: boot to autologin 87 s, autologin to first manager line 28 s, autologin to unity-session.target 36 s
+boot -30: boot to autologin 57 s, autologin to first manager line 21 s, autologin to unity-session.target 28 s
+boot -31: boot to autologin 59 s, autologin to first manager line 22 s, autologin to unity-session.target 30 s
+      1 19:10:50.062806
+      1 19:10:48.877042
+      1 19:10:48.876794
+      1 19:10:48.873533
+      1 19:10:48.871438
+      1 19:10:48.589852
+      1 19:10:48.588927
+      1 19:10:48.256474
+      1 19:10:48.252482
+      1 19:10:48.247999
+      1 19:10:48.243897
+      1 19:10:48.240571
+19:09:20.524300 mike-virtualbox im-config[1627]: @ IM_CONFIG_ENTRY='profile' XDG_SESSION_TYPE ='x11' UID=1000 PID=1468 PPID=1434
+19:09:47.408069 mike-virtualbox im-config[1984]: Set
+19:09:48.535890 mike-virtualbox im-config[2047]:     is_package_installed(''): No (1), as expected for ''
+19:10:07.523730 mike-virtualbox pulseaudio[1331]: The decibel volume range for element 'LFE' (-4650 dB - -2400 dB) has negative maximum. Disabling the decibel rang
+19:10:10.682743 mike-virtualbox im-config[2418]:   GTK_IM_MODULE='' QT_IM_MODULE='' CLUTTER_IM_MODULE='' SDL_IM_MODULE='' XMODIFIERS=''
+19:10:10.885905 mike-virtualbox im-config[2461]:   @ IM_CONFIG_PHASE='2'
+19:10:30.885938 mike-virtualbox rtkit-daemon[1352]: Successfully made thread 2777 of process 1331 owned by '1000' RT at priority 5.
+19:10:42.511630 mike-virtualbox systemd[1286]: Starting dconf.service - User preferences database...
+19:10:43.436036 mike-virtualbox systemd[1286]: Reload requested from client PID 3136 ('systemctl')...
+19:10:44.239691 mike-virtualbox systemd[1286]: Starting xdg-user-dirs.service - User folders update...
+19:10:44.538748 mike-virtualbox systemd[1286]: Starting app-cinnamon\x2dsettings\x2ddaemon\x2dmedia\x2dkeys@autostart.service - Cinnamon Settings Daemon - media-ke
+19:10:44.623361 mike-virtualbox systemd[1286]: Starting app-indicator\x2dapplication@autostart.service - Indicator Application...
+19:10:44.685524 mike-virtualbox systemd[1286]: Starting app-snap\x2duserd\x2dautostart@autostart.service - Snap user application autostart helper...
+19:10:44.791798 mike-virtualbox systemd[1286]: Started indicator-power.service - Indicator Power.
+19:10:44.972950 mike-virtualbox systemd[1286]: app-cinnamon\x2dsettings\x2ddaemon\x2dautomount@autostart.service: Skipped due to 'exec-condition'.
+19:10:44.990628 mike-virtualbox systemd[1286]: Condition check resulted in app-cinnamon\x2dsettings\x2ddaemon\x2dkeyboard@autostart.service - Cinnamon Settings Dae
+== smoke again at a longer uptime: 2026-12-24T17:12:24Z,  19:12:25 up 5 min,  2 users,  load average: 2,80, 2,87, 1,36
+smoke rc 0
+diff rc 0

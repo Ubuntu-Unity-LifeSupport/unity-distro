@@ -1,0 +1,21 @@
+2026-12-24T16:28:05Z u14c-001 6.4.2-1+unity14 manager pid 2571 boot 2026-12-24 18:26:03
+tty7
+ 3 1000 mike seat0 1415 user    - no -
+== probe
+ cinnamon-sessio-2571    (   2571) [001] DBZff   122.969429: end_phase: (0x63f30d9a22d0)
+ cinnamon-sessio-2571    (   2571) [000] DBZff   122.993083: end_phase: (0x63f30d9a22d0)
+ cinnamon-sessio-2571    (   2571) [000] DBZff   123.000110: end_phase: (0x63f30d9a22d0)
+ cinnamon-sessio-2571    (   2571) [000] DBZff   123.001346: end_phase: (0x63f30d9a22d0)
+== journal of this boot
+0
+0
+18:27:34.300318 mike-virtualbox cinnamon-session[2571]: cinnamon-session-binary[2571]: WARNING: t+0.09164s: logind session 3 taken from User.Display
+18:27:34.301636 mike-virtualbox cinnamon-session-binary[2571]: WARNING: t+0.09164s: logind session 3 taken from User.Display
+18:28:05.421170 mike-virtualbox sudo[4133]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/sh -c echo 0 > /sys/kernel/tracing/events/c14/enable 2>/dev/null; echo > /sys/kernel/tracing/uprobe_events 2>/dev/n
+18:28:05.421170 mike-virtualbox sudo[4133]: mike :  PWD=/home/mike ; USER=root ; COMMAND=/usr/bin/sh -c echo 0 > /sys/kernel/tracing/events/c14/enable 2>/dev/null; echo > /sys/kernel/tracing/uprobe_event
+18:28:06.792280 mike-virtualbox systemd[1301]: Stopped target unity-session.target - User systemd services for the Unity graphical session.
+18:28:07.114764 mike-virtualbox systemd[1301]: Stopped unity7.service - Unity Shell v7.
+18:28:08.339376 mike-virtualbox lightdm[1415]: pam_unix(lightdm-autologin:session): session closed for user mike
+18:28:08.349996 mike-virtualbox systemd-logind[879]: Session 3 logged out. Waiting for processes to exit.
+18:28:08.411477 mike-virtualbox systemd-logind[879]: Removed session 3.
+18:28:09.692750 mike-virtualbox systemd-logind[879]: New session 'c1' of user 'lightdm' with class 'greeter' and type 'x11'.
