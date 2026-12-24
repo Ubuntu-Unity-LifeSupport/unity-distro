@@ -61,6 +61,20 @@ who does this for the user now? On 2026-12-22 we published a change that left
 the session without a notification daemon, because "not started" was read as
 the expected result (UNITY-20261223-017).
 
+## Times in test scripts
+
+Never take a time with `date` and a width before `N` (`%3N`, `%6N`,
+`+%T.%3N`, `+%s.%3N`). The `date` of our machines (uutils coreutils 0.10.0)
+drops the leading zeros of the fraction there: 12:00:00.008 is printed as
+12:00:00.822. One stamp in ten is wrong, by up to 0.9 s, and never looks
+wrong (UNITY-20261224-003). Use plain `%N` (nine digits) or `%s.%N`,
+`/usr/bin/gnudate`, python's `time.time()`, or the journal's own times
+(`journalctl -o short-precise`). Write the raw value (epoch seconds, or the
+monotonic clock) next to every time that is derived from it, so that a
+figure can be computed again from the record.
+
+Check with: `date -u -d @1798000000.008220 +%T.%3N` (right: `04:26:40.008`).
+
 ## Before installing anything
 
 ```bash

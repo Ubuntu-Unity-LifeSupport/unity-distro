@@ -40,6 +40,13 @@ The lock is `loginctl lock-session <session>`.
 | t1 | the same | 19:30:15.994 | 19:30:16.030 | viewable at the first sample after the call, 19:30:16.186 | VT 8 at 19:30:26.390 (+10.4 s) |
 | t2 | the same | 19:30:41.697 | 19:30:41.716 | viewable at 19:30:41.709 (+0.02 s); screens at 19:30:44 show the cover | - |
 
+Erratum, 2026-12-24 (UNITY-20261224-003): the "lock call" times of all rows and the sample times of t1 and t2
+("viewable at", "VT 8 at") were printed by `date +%T.%3N`, which on target drops the leading zeros of the fraction;
+such a time is right or up to 0.9 s later than the true one, and which of them is wrong cannot be told. So the
+"+0.19 s" of t1 may really be +0.02 s, and the differences to the lock call are uncertain by up to 0.9 s. The
+LockedHint times come from dbus-monitor and are not affected. The conclusion of this record does not rest on these
+differences: it rests on the host's screenshots, which are in whole seconds.
+
 - **The 10-12 s.** light-locker shows its own full-screen cover on VT 7 the moment it locks. The cover says
   "Сессия заблокирована. Вы будете перенаправлены на диалог разблокировки автоматически в течение нескольких секунд"
   ("Session locked. You will be redirected to the unlock dialog automatically in a few seconds").
