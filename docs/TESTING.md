@@ -83,6 +83,40 @@ figure can be computed again from the record.
 
 Check with: `date -u -d @1798000000.008220 +%T.%3N` (right: `04:26:40.008`).
 
+One time that looks wrong and is not: the `Date:` field of our repository's
+Release and InRelease files is five minutes earlier than the moment the files
+were written and signed. The signer stamps it and sets it back by 300 s on
+purpose (`signer/release-template.json`, `date_backdate_seconds`), because a
+client whose clock runs slow refuses a Release dated in its future.
+`Valid-Until` is counted from that date.
+
+## Ubuntu's updates of our bases
+
+Each package we carry is based on a version of the Ubuntu archive (ours
+without the `+unityN` suffix). When Ubuntu publishes a newer version of that
+source in `resolute-security` or `resolute-updates`, our package hides it
+from our users until we rebase. To see whether that has happened:
+
+```bash
+scripts/security_base_check.py          # --all prints every source
+```
+
+It reads our served Packages index and the archive's public Sources indexes,
+changes nothing and decides nothing. `MOVED` names a source whose base has
+been overtaken, with the CVE tracker page, the Launchpad page and the
+changelog of the newer upload; exit status 1. `PROPOSED` is a newer version
+in `-proposed` only. Exit status 2 means an index could not be read and the
+answer is incomplete.
+
+Run it before each release round and once a week. A `MOVED` line is reported
+to the coordinator the same day; what the newer upload means for us is a
+task of its own. With `--debian` it also prints, as `DEBIAN-NEWER`, the
+sources whose upstream version in Debian unstable is newer than our base's:
+a hint to read Debian's changelog and security tracker, which matters most
+where we carry upstream fixes ahead of Ubuntu. The script does not see
+upstream releases that Debian has not packaged, and it only lists sources
+that are not in the series.
+
 ## Before installing anything
 
 ```bash
