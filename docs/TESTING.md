@@ -31,6 +31,14 @@ The updated snapshot ages. When it falls behind: roll back to it, catch up on
 updates, take a new one with a new date, and **delete the previous one** - a
 long snapshot chain slows disk I/O.
 
+**After an Ubuntu update that touches zeitgeist**, before anything else:
+compare the `ExecStart=` of its packaged `zeitgeist.service` with the line
+unity-session's drop-in repeats
+(`/usr/lib/systemd/user/zeitgeist.service.d/50-unity-session-no-datahub.conf`).
+A drop-in cannot add an argument, so ours would keep an old command line
+for every user until our next release. `scripts/smoke.sh` prints the
+comparison ("command lines replaced by drop-ins"); it must say `ok`.
+
 **No automatic Ubuntu upgrades on the test machines.** `apt-daily.timer` and
 `apt-daily-upgrade.timer` are disabled on target (since 2026-12-24) and on
 target2. Ubuntu updates are installed on purpose, on both machines at the

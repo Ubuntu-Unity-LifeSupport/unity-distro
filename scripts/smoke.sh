@@ -48,3 +48,12 @@ for p in $(cat "/sys/fs/cgroup$(systemctl --user show unity-session.service -p C
 	cmd "$p" | head -2 | tr '\n' ' '; echo
 done | sed 's/ --.*//; s/ *$//' | sort -u
 echo "# failed units"; systemctl --user --failed --plain --no-legend | awk '{print $1}'; systemctl --failed --plain --no-legend | awk '{print "system: " $1}'
+# A drop-in that replaces a unit's command line repeats the packaged one and
+# goes stale when that changes: ours must be the packaged line plus arguments.
+echo "# command lines replaced by drop-ins"
+for f in /usr/lib/systemd/user/*.service.d/*.conf; do
+	o=$(sed -n 's/^ExecStart=\(..*\)/\1/p' "$f" | tail -1); [ -n "$o" ] || continue
+	u=${f%/*}; u=${u%.d}; p=$(sed -n 's/^ExecStart=\(..*\)/\1/p' "$u" 2>/dev/null | tail -1)
+	case "$o" in "$p"|"$p "*) [ -n "$p" ] && r=ok || r="STALE? no packaged unit";; *) r="STALE: packaged is \"$p\"";; esac
+	printf '%-30s %-50s %s\n' "${u##*/}" "$o" "$r"
+done
