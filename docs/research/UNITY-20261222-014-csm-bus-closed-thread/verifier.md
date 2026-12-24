@@ -1,0 +1,55 @@
+# UNITY-20261222-014: verification
+
+Result: PASS (REVIEWED, PATCH_CORRECT) (independent verifier, 2026-12-24, two
+rounds). The first round was INCOMPLETE for the records only: a probability
+stated more strongly than the evidence allows, two numbers of the lost boot
+without a raw line, and rows of the test record without a kept output. The
+second round judged the corrected records (commit 5863c5b); the package was
+not changed between the rounds.
+
+Scope:
+- an own recount of all raw probe files with the verifier's own script
+  (thread id against the manager's pid; the trace's empty process column
+  not used): +unity13 60 sessions, 26 handler calls, 4 off the main thread
+  (sessions 006, 038, 041, 048, all "dconf worker"), 284 `end_phase()`
+  calls, 3 off the main thread, all in session 041 (0.197 s after the main
+  thread's call); +unity14 60 sessions, 21 handler calls, 21 calls of the
+  main-thread part, 369 `end_phase()` calls, none off the main thread. The
+  tarballs against their sha256 lists, and the lists against target's files;
+- the probe addresses against the debug package, the build id, the
+  installed binary against the deb;
+- the per-session lines for abort lines and the new warning; target's
+  journal and /var/crash read for the same;
+- the patch by reading the patched tree: the phase counter, the handler's
+  work after dispose, the bus reference in `main()` on every path, no other
+  connection callback that could arrive on another thread, what the unit
+  test tests;
+- changelog diff (13 lines added, none removed), manifest, sbuild log, deb
+  hashes;
+- the lost boot against builder's and target's journals;
+- both probability statements.
+
+Nothing was reproduced on a test machine by the verifier.
+
+Left with the record, not blocking:
+- The series on +unity14 is weak evidence by itself (between 3 and 36 in
+  100 by chance), and the queued path and the warning never ran in the real
+  session manager. That the fix ends the abort is an inference; the abort
+  was never reproduced. The changelog's "no longer aborts" rests on that
+  inference.
+- The fallback path (the signal arriving off the main thread), which the
+  new order in `main()` makes unreachable: a call queued after the main
+  loop has ended never runs and keeps a reference on the manager;
+  `g_object_ref` from the other thread can race the main thread's last
+  unref; GDBus's exit-on-close follows in the other thread before the
+  queued call runs; the helper could run inline in a thread that owns no
+  context while no main loop runs (not reachable for "closed").
+- "At 9 min uptime" in the smoke row has no time in the smoke files; the
+  header of raw/rows-read-again.txt says "about 16:50Z" and its own stamp
+  is 16:44:31Z.
+
+Not checked: the count "3 of 139"; the search for existing fixes; the
+mutant runs beyond their output file; that the two builds are
+byte-identical; the build id of the managers during the series (only the
+current one); the display manager's log on target (root-only; its lines are
+in the raw file); the second test machine.
