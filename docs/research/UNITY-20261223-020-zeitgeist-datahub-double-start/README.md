@@ -99,3 +99,12 @@ insert coming from the owner of the datahub's name.
   place of the file; 8e5a28f restores the history under it. The package was
   built from 8e5a28f.
 - Build: build/ (chroot snapshot 20261218T000000Z).
+- Repository: database backup
+  `~/backups/UNITY-20261223-020-20261224T074707Z` (list sha256
+  ad2f90001f2e7f10023e90d79327e89df166f4e03f4515579fd5351368c5d353),
+  snapshot `unity-resolute-20261223-020`. Against the live
+  `unity-resolute-20261223-001` it adds unity-session +unity15 (source and
+  one binary package) and removes nothing (gate/snapshot-diff.txt). The
+  files in the pool have the sha256 values of the manifest
+  (gate/pool-check.txt).
+- Version check: SAFE (gate/version-safety.json).
