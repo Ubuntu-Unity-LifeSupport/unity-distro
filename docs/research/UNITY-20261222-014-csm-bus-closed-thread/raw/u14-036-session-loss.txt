@@ -264,3 +264,54 @@ dbus-update-activation-environment: setting LC_TELEPHONE=uk_UA.UTF-8
 [  403.708627] mike-virtualbox chronyd[947]: NTS-KE session with [2620:2d:4002:1::3123]:4460 (4.ntp.ubuntu.com) timed out
 [  433.446956] mike-virtualbox systemd[1315]: Stopped target unity-session.target - User systemd services for the Unity graphical session.
 [  459.556658] mike-virtualbox dbus-daemon[847]: [system] Failed to activate service 'org.bluez': timed out (service_start_timeout=25000ms)
+
+== lightdm.log of the lost boot (lines 14264-14312 of /var/log/lightdm/lightdm.log, read 2026-12-24 about 16:50Z). The '== lightdm.log' excerpt further up is from an earlier run of lightdm (a greeter login of the morning) and does not belong to this boot.
+[+0.15s] DEBUG: Seat seat0: Loading properties from config section Seat:*
+[+0.15s] DEBUG: Seat seat0 has property CanMultiSession=no
+[+0.15s] DEBUG: Seat seat0: Starting
+[+0.15s] DEBUG: Seat seat0: Creating user session
+[+0.16s] DEBUG: Loading users from org.freedesktop.Accounts
+[+0.16s] DEBUG: User /org/freedesktop/Accounts/User1000 added
+[+2.23s] DEBUG: Seat seat0: Creating display server of type x
+[+2.25s] DEBUG: Seat seat0: Plymouth is running on VT 1, but this is less than the configured minimum of 7 so not replacing it
+[+2.25s] DEBUG: Quitting Plymouth
+[+2.28s] DEBUG: Using VT 7
+[+2.28s] DEBUG: Seat seat0: Starting local X display on VT 7
+[+2.28s] DEBUG: XServer 0: Logging to /var/log/lightdm/x-0.log
+[+2.29s] DEBUG: XServer 0: Writing X server authority to /var/run/lightdm/root/:0
+[+2.29s] DEBUG: XServer 0: Launching X Server
+[+2.29s] DEBUG: Launching process 1301: /usr/bin/X -core :0 -seat seat0 -auth /var/run/lightdm/root/:0 -nolisten tcp vt7 -novtswitch
+[+2.29s] DEBUG: XServer 0: Waiting for ready signal from X server :0
+[+2.29s] DEBUG: Acquired bus name org.freedesktop.DisplayManager
+[+2.29s] DEBUG: Registering seat with bus path /org/freedesktop/DisplayManager/Seat0
+[+15.60s] DEBUG: Got signal 10 from process 1301
+[+15.60s] DEBUG: XServer 0: Got signal from X server :0
+[+15.60s] DEBUG: XServer 0: Connecting to XServer :0
+[+15.67s] DEBUG: Seat seat0: Display server ready, starting session authentication
+[+15.67s] DEBUG: Session pid=1429: Started with service 'lightdm-autologin', username 'mike'
+[+15.78s] DEBUG: Session pid=1429: Authentication complete with return value 0: Success
+[+15.78s] DEBUG: Seat seat0: Session authenticated, running command
+[+15.78s] DEBUG: Registering session with bus path /org/freedesktop/DisplayManager/Session0
+[+15.78s] DEBUG: Session pid=1429: Running command /usr/sbin/lightdm-session /usr/bin/unity-session
+[+15.78s] DEBUG: Creating shared data directory /var/lib/lightdm-data/mike
+[+15.78s] DEBUG: Session pid=1429: Logging to .xsession-errors
+[+15.80s] DEBUG: Activating VT 7
+[+15.80s] DEBUG: Activating login1 session 3
+[+15.80s] DEBUG: Seat seat0 changes active session to 3
+[+15.80s] DEBUG: Session 3 is already active
+[+15.99s] DEBUG: Seat seat0 changes active session to 3
+[+15.99s] DEBUG: Session 3 is already active
+[+69.54s] DEBUG: Session pid=1429: Exited with return value 1
+[+69.54s] DEBUG: Seat seat0: Session stopped
+[+69.54s] DEBUG: Seat seat0: Stopping display server, no sessions require it
+[+69.54s] DEBUG: Sending signal 15 to process 1301
+[+69.75s] DEBUG: Process 1301 exited with return value 0
+[+69.75s] DEBUG: XServer 0: X server stopped
+[+69.75s] DEBUG: Releasing VT 7
+[+69.75s] DEBUG: XServer 0: Removing X server authority /var/run/lightdm/root/:0
+[+69.75s] DEBUG: Seat seat0: Display server stopped
+[+69.75s] DEBUG: Seat seat0: Active display server stopped, starting greeter
+[+69.75s] DEBUG: Seat seat0: Creating greeter session
+[+70.95s] DEBUG: Seat seat0: Creating display server of type x
+[+70.95s] DEBUG: Using VT 7
+[+70.95s] DEBUG: Seat seat0: Starting local X display on VT 7

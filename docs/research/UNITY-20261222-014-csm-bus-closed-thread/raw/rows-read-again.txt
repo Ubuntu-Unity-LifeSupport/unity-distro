@@ -1,0 +1,122 @@
+# rows of gate/target-test.txt read again on 2026-12-24 about 16:50Z (the first outputs were not kept)
+2026-12-24T16:44:31Z
+== stackcmp target
+target ours installed 59 differ 2
+   cinnamon-session 6.4.2-1+unity14 -> 6.4.2-1+unity13
+   cinnamon-session-common 6.4.2-1+unity14 -> 6.4.2-1+unity13
+   ubuntu: upgradable 0, lists of 2026-12-24, kernel 7.0.0-56-generic, no reboot pending
+== apt history of the upgrade on target
+Start-Date: 2026-12-22  08:28:03
+Commandline: apt-get install -y --reinstall unity-session
+Requested-By: mike (1000)
+Reinstall: unity-session:amd64 (49.4+unity14)
+End-Date: 2026-12-22  08:28:29
+
+Start-Date: 2026-12-22  08:44:07
+--
+Start-Date: 2026-12-23  20:12:08
+Commandline: apt-get install -y --allow-downgrades notify-osd=0.9.35+20.04.20191129-3+unity1 cinnamon-session=6.4.2-1+unity12 cinnamon-session-common=6.4.2-1+unity12 unity-session=49.4+unity12
+Requested-By: mike (1000)
+Downgrade: unity-session:amd64 (49.4+unity14, 49.4+unity12), cinnamon-session-common:amd64 (6.4.2-1+unity13, 6.4.2-1+unity12), notify-osd:amd64 (0.9.35+20.04.20191129-3+unity2, 0.9.35+20.04.20191129-3+unity1), cinnamon-session:amd64 (6.4.2-1+unity13, 6.4.2-1+unity12)
+End-Date: 2026-12-23  20:13:05
+
+Start-Date: 2026-12-23  20:15:54
+Commandline: apt-get install -y cinnamon-session cinnamon-session-common unity-session /home/mike/n17/notify-osd_0.9.35+20.04.20191129-3+unity2_amd64.deb
+Requested-By: mike (1000)
+Upgrade: unity-session:amd64 (49.4+unity12, 49.4+unity14), cinnamon-session-common:amd64 (6.4.2-1+unity12, 6.4.2-1+unity13), notify-osd:amd64 (0.9.35+20.04.20191129-3+unity1, 0.9.35+20.04.20191129-3+unity2), cinnamon-session:amd64 (6.4.2-1+unity12, 6.4.2-1+unity13)
+End-Date: 2026-12-23  20:16:02
+
+Start-Date: 2026-12-23  20:17:17
+--
+Start-Date: 2026-12-23  20:23:36
+Commandline: apt-get install -y --allow-downgrades cinnamon-session=6.4.2-1+unity12 cinnamon-session-common=6.4.2-1+unity12 unity-session=49.4+unity12
+Requested-By: mike (1000)
+Downgrade: unity-session:amd64 (49.4+unity14, 49.4+unity12), cinnamon-session-common:amd64 (6.4.2-1+unity13, 6.4.2-1+unity12), cinnamon-session:amd64 (6.4.2-1+unity13, 6.4.2-1+unity12)
+End-Date: 2026-12-23  20:23:49
+
+Start-Date: 2026-12-23  20:24:58
+Commandline: apt-get install -y cinnamon-session cinnamon-session-common unity-session /home/mike/n17/notify-osd_0.9.35+20.04.20191129-3+unity2_amd64.deb
+Requested-By: mike (1000)
+Upgrade: unity-session:amd64 (49.4+unity12, 49.4+unity14), cinnamon-session-common:amd64 (6.4.2-1+unity12, 6.4.2-1+unity13), notify-osd:amd64 (0.9.35+20.04.20191129-3+unity1, 0.9.35+20.04.20191129-3+unity2), cinnamon-session:amd64 (6.4.2-1+unity12, 6.4.2-1+unity13)
+End-Date: 2026-12-23  20:25:03
+
+Start-Date: 2026-12-23  20:41:37
+--
+Start-Date: 2026-12-24  09:01:10
+Commandline: apt-get install -y ./z20/unity-session_49.4+unity15_all.deb
+Requested-By: mike (1000)
+Upgrade: unity-session:amd64 (49.4+unity14, 49.4+unity15)
+End-Date: 2026-12-24  09:01:28
+
+Start-Date: 2026-12-24  09:01:55
+Commandline: apt-get install -y --allow-downgrades --no-remove unity-session=49.4+unity14
+Requested-By: mike (1000)
+Downgrade: unity-session:amd64 (49.4+unity15, 49.4+unity14)
+End-Date: 2026-12-24  09:01:59
+
+Start-Date: 2026-12-24  09:03:20
+Commandline: apt-get install -y ./z20/unity-session_49.4+unity15_all.deb
+Requested-By: mike (1000)
+Upgrade: unity-session:amd64 (49.4+unity14, 49.4+unity15)
+End-Date: 2026-12-24  09:03:22
+
+Start-Date: 2026-12-24  09:19:31
+Commandline: apt-get install -y --allow-downgrades unity-session=49.4+unity14
+Requested-By: mike (1000)
+Install: unity-session:amd64 (49.4+unity14)
+End-Date: 2026-12-24  09:19:35
+
+Start-Date: 2026-12-24  09:21:28
+Commandline: apt-get install -y ./z20/unity-session_49.4+unity15_all.deb
+Requested-By: mike (1000)
+Upgrade: unity-session:amd64 (49.4+unity14, 49.4+unity15)
+End-Date: 2026-12-24  09:21:30
+
+Start-Date: 2026-12-24  09:38:24
+--
+End-Date: 2026-12-24  09:50:06
+
+Start-Date: 2026-12-24  15:07:22
+Commandline: apt-get install -y --no-remove ./cinnamon-session_6.4.2-1+unity14_amd64.deb ./cinnamon-session-common_6.4.2-1+unity14_all.deb
+Requested-By: mike (1000)
+Upgrade: cinnamon-session-common:amd64 (6.4.2-1+unity13, 6.4.2-1+unity14), cinnamon-session:amd64 (6.4.2-1+unity13, 6.4.2-1+unity14)
+End-Date: 2026-12-24  15:07:43
+== running session manager and its binary
+manager 2275
+0
+BuildID[sha1]=44fe999b455c9e83fe906074a85953627d684168
+/home/mike/c14/d14/usr/lib/debug/.build-id/44/fe999b455c9e83fe906074a85953627d684168.debug
+cinnamon-session	6.4.2-1+unity14
+cinnamon-session-common	6.4.2-1+unity14
+ -31 9824ec1e0ef94bce9d4a9a7cc67ebc80 Thu 2026-12-24 16:44:22 EET  Thu 2026-12-24 16:46:10 EET
+ -30 c899d082ef304edeb377a988232c6875 Thu 2026-12-24 16:46:48 EET  Thu 2026-12-24 16:48:39 EET
+ -29 7904aa4119ee42ab9f0491c9b488c632 Thu 2026-12-24 16:49:15 EET  Thu 2026-12-24 16:51:00 EET
+ -28 4d3521f814ce49b8958724aa08845510 Thu 2026-12-24 16:51:35 EET  Thu 2026-12-24 17:05:37 EET
+ -27 99f5c695050c4ad1b64ab4edd8eda286 Thu 2026-12-24 17:06:28 EET  Thu 2026-12-24 17:08:50 EET
+ -26 e2385372eaf442a78acce8762e2350e6 Thu 2026-12-24 17:09:35 EET  Thu 2026-12-24 17:12:33 EET
+ -25 df43db1301ee46a8bfa0faeae93c2237 Thu 2026-12-24 17:15:14 EET  Thu 2026-12-24 17:19:14 EET
+ -24 a08f15ae1b4a4b9aa7cae2c219867914 Thu 2026-12-24 17:20:45 EET  Thu 2026-12-24 17:22:36 EET
+ -23 258d0c80c08543a8964f340e3e8b8a33 Thu 2026-12-24 17:23:29 EET  Thu 2026-12-24 17:25:15 EET
+ -22 b5201959e73e4f92afe5065eccf52011 Thu 2026-12-24 17:25:58 EET  Thu 2026-12-24 17:27:36 EET
+ -21 876fe088156346c2831ad25aaa1de6cc Thu 2026-12-24 17:28:14 EET  Thu 2026-12-24 17:29:54 EET
+ -20 2bc5938008dd4cc58ebe44005ec66bae Thu 2026-12-24 17:30:34 EET  Thu 2026-12-24 17:32:12 EET
+ -19 637a1c8afb9e478da4f1cf62bcca4646 Thu 2026-12-24 17:32:48 EET  Thu 2026-12-24 17:34:23 EET
+ -18 759e851947fc4347a86542ff1e0c7b58 Thu 2026-12-24 17:34:58 EET  Thu 2026-12-24 17:36:37 EET
+ -17 c37df713e8e64ebebc444d7f87721459 Thu 2026-12-24 17:37:15 EET  Thu 2026-12-24 17:38:53 EET
+ -16 b02a36ab3b3941f8ab221df909c8f455 Thu 2026-12-24 17:39:30 EET  Thu 2026-12-24 17:41:06 EET
+ -15 5fc20f1c7e7d4762b3a3b547e94e146b Thu 2026-12-24 17:41:42 EET  Thu 2026-12-24 17:43:21 EET
+ -14 75246f9113a745438e7e9142203d0976 Thu 2026-12-24 17:43:57 EET  Thu 2026-12-24 17:45:32 EET
+ -13 52904f0aad8a46e9972b131aece929da Thu 2026-12-24 17:46:08 EET  Thu 2026-12-24 17:47:54 EET
+ -12 fe718456f5914e1c9d7cffa2e65f0c13 Thu 2026-12-24 17:48:34 EET  Thu 2026-12-24 17:50:14 EET
+ -11 e55ae8d9f8e94e3e9b27309a9ed78c27 Thu 2026-12-24 17:50:54 EET  Thu 2026-12-24 17:52:43 EET
+ -10 41351c1e5e664aa782c6c0b12ea1dd89 Thu 2026-12-24 17:53:28 EET  Thu 2026-12-24 17:55:10 EET
+  -9 be992dae65924ef9adc6f157e6e303d7 Thu 2026-12-24 17:55:52 EET  Thu 2026-12-24 17:57:37 EET
+  -8 5d6aebabb4e04346b9efa3ac21230842 Thu 2026-12-24 17:58:17 EET  Thu 2026-12-24 18:00:08 EET
+  -7 5c6811a66b844e34b544534cc06c44ee Thu 2026-12-24 18:00:46 EET  Thu 2026-12-24 18:02:34 EET
+  -6 146a1a27a3734b9997014070d6dc45a5 Thu 2026-12-24 18:03:20 EET  Thu 2026-12-24 18:05:38 EET
+  -5 4091a1ec281c4170864077953f16ad23 Thu 2026-12-24 18:07:13 EET  Thu 2026-12-24 18:09:41 EET
+  -4 80c0ce6755eb40ef8b8cd244bd54768f Thu 2026-12-24 18:10:41 EET  Thu 2026-12-24 18:12:44 EET
+  -3 f4020c08d3bd4268b2261cc2a3c4c610 Thu 2026-12-24 18:13:23 EET  Thu 2026-12-24 18:15:19 EET
+  -2 e34c64d17adb44dfb359d7b2ed80af47 Thu 2026-12-24 18:16:29 EET  Thu 2026-12-24 18:25:44 EET
+  -1 22438bfed273435886f2463f4ed6761f Thu 2026-12-24 18:26:20 EET  Thu 2026-12-24 18:35:25 EET
+   0 e81f4de8e1c14acda4dc2ddcb349d288 Thu 2026-12-24 18:36:09 EET  Thu 2026-12-24 18:44:39 EET

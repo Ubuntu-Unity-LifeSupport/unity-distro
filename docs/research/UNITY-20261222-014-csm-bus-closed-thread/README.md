@@ -93,7 +93,16 @@ What the reboot series can and cannot tell: with an abort rate of 3 in 139,
 60 clean reboots would be seen on the unfixed version 27 times in 100, and
 were (0 aborts in 60 on +unity13). The series therefore does not count
 aborts as its proof. It counts on which thread the handler and `end_phase()`
-run, which the fixed version must show as the main thread every time.
+run, which the fixed version must show as the main thread every time. It
+did (21 handler calls, 369 `end_phase()` calls). That alone is weak
+evidence: at the rate of the +unity13 series (4 of 26) 21 such calls happen
+by chance 3 times in 100, at the rate of the test programs (20 of 420 runs;
+the output of 120 of them is kept) 36 times in 100. And because the handler
+never arrived off the main thread on +unity14, the queued path and the
+warning never ran in the real session manager. That the fix ends the abort
+is an inference from the mechanism seen on +unity13, the code, the unit
+test and a series in which nothing broke; the abort itself was never
+reproduced.
 
 ## Publication
 

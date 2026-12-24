@@ -5,7 +5,9 @@ The gated build, sha256 taken on target before the install:
   acd97ab4578f9b2b53f9a129dc5fb9b3a780467740200427c79fba86bba8a006  cinnamon-session-common_6.4.2-1+unity14_all.deb
 All other installed packages of ours equal the published versions (stackcmp before the first series: 59 installed, 0
 differ; before the second: only the two cinnamon-session packages differ). The running session manager mapped the new
-binary (build id 44fe999b455c9e83fe906074a85953627d684168, the same as in the build's debug package).
+binary (build id 44fe999b455c9e83fe906074a85953627d684168, the same as in the build's debug package). The outputs of
+those first checks were read in the owner's session and not kept; raw/rows-read-again.txt has stackcmp, the build id,
+the manager's maps and target's apt history read again after the series (16:44).
 
 Method. Nothing is provoked. Before each reboot, kernel uprobe events (tracefs) are set on the session manager's
 functions and a system unit copies the trace to a file until late in the shutdown (raw/probe.sh). The session is the
@@ -44,16 +46,21 @@ The new warning                               0 in 60                           
 Other rows on +unity14
 Upgrade from +unity13 (apt, --no-remove)      installs both packages, removes nothing                                PASS
 smoke.sh before, after the install, after
-the reboot, after the series                  rc 0 each time. Against "before": 1 min after the first reboot
-                                              update-notifier was not yet in the list of what the session manager
-                                              started; at 9 min uptime (the uptime of "before") it is. After the
+the reboot, after the series                  rc 0 each time (the exit codes were read in the owner's session; the
+                                              files hold the lists only). Against "before": 1 min after the first
+                                              reboot update-notifier was not yet in the list of what the session
+                                              manager started, and two short-lived helpers of an image loader
+                                              (glycin-image-rs, bwrap) were in it; at 9 min uptime (the uptime of
+                                              "before") update-notifier is there and the helpers are gone. After the
                                               series the list has one more line, apport-gtk (1)                      PASS
 Logout asked from the session manager
 (Logout, no dialog), probed                   session closed and the greeter shown about 2 s after the request;
                                               end_phase() 4 calls, all on the main thread; the "closed" handler not
                                               called; no abort line, no warning; no failed user unit
                                               (raw/u14c-logout.txt)                                                  PASS
-Shut down and cold start                      once, between the two parts of the series; the session came up         PASS
+Shut down and cold start                      once, between the two parts of the series; the session came up (the
+                                              first row of raw/u14b.txt is that session; the start itself has no
+                                              file of its own)                                                       PASS
 Unit test main-context                        in the package build: OK. In a build chroot 200 of 200 runs pass; with
                                               the helper replaced by a direct call 50 of 50 fail
                                               (raw/unit-main-context.txt)                                            PASS
@@ -66,7 +73,15 @@ What the series can and cannot tell
 - It shows the condition of the abort and its absence: on +unity13 the handler ran off the main thread in 4 of the 26
   sessions where it ran at all, and once that thread went on into end_phase(); on +unity14 none of 21 handler calls
   and none of 369 end_phase() calls was off the main thread. With 4 of 26 as the rate, 21 calls all on the main
-  thread would happen by chance 3 times in 100.
+  thread would happen by chance 3 times in 100; with the rate of the test programs on builder instead (20 of 420
+  runs) it would happen 36 times in 100. So the +unity14 series alone is weak evidence of the effect, between those
+  two figures.
+- On +unity14 the handler never arrived off the main thread, so the patch's second line of defence (the work queued
+  for the main thread, and the warning) never ran in the real session manager; "main-thread part: 0 off the main
+  thread" says only that the first line held. That second path is covered by the unit test and by reading.
+- That the fix ends the abort is therefore an inference: from the mechanism seen on +unity13 (session 041), from
+  reading the code, from the unit test, and from a series in which the mechanism did not appear and nothing broke.
+  The abort itself was never reproduced, before or after.
 - The handler is not called in most sessions (the manager has exited before the bus closes), so most sessions say
   nothing about it either way.
 
@@ -74,7 +89,8 @@ Lost and not counted
 - One boot between sessions 35 and 36 of the +unity14 series (about 14:53): the host was paused for some minutes (the
   kernels of target and of builder both logged a 30 s soft lockup in the same second, and both clocks were 4 min 46 s
   behind afterwards). On target the pause hit the start of the autologin session: the display manager's log has the
-  session started at +15.78 s and "Exited with return value 1" at +69.54 s, then the greeter. The session manager
+  session's command run at +15.78 s and "Exited with return value 1" at +69.54 s, then the greeter (the last block
+  of the raw file; the journal has the session opened 14:52:31, closed 14:53:25, the greeter 14:53:29). The session manager
   was started by the user manager only after that. The series script stopped ("target did not come back in 7 min").
   Raw lines: raw/u14-036-session-loss.txt. The clocks were set right (chrony restarted), target was shut down and
   cold-started, and the remaining 25 reboots were run as u14b-001..025 (sessions 36 to 60).
