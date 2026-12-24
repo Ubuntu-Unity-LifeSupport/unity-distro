@@ -103,3 +103,12 @@ Bluetooth and no wireless mouse or keyboard.
   Ubuntu-Unity-LifeSupport/unity-settings-daemon branch
   a/UNITY-20261223-001, on the published +unity19 09b428f.
 - Build: build/ (chroot snapshot 20261218T000000Z).
+- Repository: database backup
+  `~/backups/UNITY-20261223-001-20261224T053047Z` (list sha256
+  269d08f855a50e3b9c14ffac77072fb4ed7e73b94577f924f00ad07fc7cbb80c),
+  snapshot `unity-resolute-20261223-001`. Against the live
+  `unity-resolute-20261223-017` it adds unity-settings-daemon +unity20 (source
+  and seven binary packages) and removes nothing (gate/snapshot-diff.txt).
+  The files in the pool have the sha256 values of the manifest
+  (gate/pool-check.txt).
+- Version check: SAFE (gate/version-safety.json).
