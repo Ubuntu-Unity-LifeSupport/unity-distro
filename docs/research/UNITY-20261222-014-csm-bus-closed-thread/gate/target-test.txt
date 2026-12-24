@@ -88,8 +88,9 @@ Installed over the earlier build (apt,
 Reboot and autologin                          the session came up; no failed user unit; no warning. This boot was slow
                                               before the session manager started: 101 s from the autologin to the
                                               manager's first line, against 21 to 34 s in eight other boots of the
-                                              day; the time went into the session's start scripts (input method
-                                              setup), which run before the manager. The next boot took 24 s          (2)
+                                              day; the time passed in the session's start scripts, which run before
+                                              the manager (lines of the input method setup cover about 50 s of it).
+                                              The next boot took 24 s                                                (2)
 smoke.sh before the reinstall and after the
 reboot                                        rc 0; at 5 min uptime the two lists are equal. A first run 3 min after
                                               the boot, while the desktop was still starting, differed in bus names
