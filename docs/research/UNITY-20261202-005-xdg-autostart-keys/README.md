@@ -343,6 +343,16 @@ cases the indicator itself keeps running, reparented to the user manager.
   +4.1 s after a logout and login, +13.0 against +19.9 s after a restart
   (seconds after graphical-session.target, process starts, not looked at on
   the screen).
+- A visible change that was not announced: the accessibility icon is no
+  longer in the panel, because its setting is off by default and is followed
+  now. System Settings, Universal Access, tab "Profiles", "Show the
+  accessibility profiles indicator" brings it back within seconds, and takes
+  it away again (clicked on target, 2026-12-23).
+- The other moved entries were looked at again on 2026-12-23 with a trace of
+  program starts across one login: uwidgets-runner, unity-indicator-appearance
+  and nemo-desktop start together, update-notifier and
+  ubuntu-advantage-notification about 62 s after the session. No further loss
+  found.
 
 ## Layer
 

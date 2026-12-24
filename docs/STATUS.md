@@ -315,6 +315,15 @@ not a bug. See DECISIONS.md._
   global menus off in Unity sessions (`51gtk-nocsd` overwrote
   environment.d's `LD_PRELOAD`). The fix is gtk-nocsd +unity3, in aptly; see
   `research/hud/`.
+- **The accessibility icon is not in the panel by default** since
+  cinnamon-session +unity13 (2026-12-22): its autostart entry follows its
+  setting now. To get it back: System Settings, Universal Access, tab
+  "Profiles", "Show the accessibility profiles indicator".
+- _Fixed 2026-12-23 (agent A):_ cinnamon-session +unity13 with unity-session
+  +unity13 (2026-12-22) left the Unity session without a notification daemon:
+  no notifications, no volume or brightness bubbles. The fix is notify-osd
+  +unity2, from the next login; see
+  `research/UNITY-20261223-017-notify-osd-autostart/`.
 - **HUD is empty for LibreOffice on about half of its starts**, in the
   archive hud as in ours. See `research/hud/`.
 

@@ -31,9 +31,35 @@ The updated snapshot ages. When it falls behind: roll back to it, catch up on
 updates, take a new one with a new date, and **delete the previous one** - a
 long snapshot chain slows disk I/O.
 
+**No automatic Ubuntu upgrades on the test machines.** `apt-daily.timer` and
+`apt-daily-upgrade.timer` are disabled on target (since 2026-12-24) and on
+target2. Ubuntu updates are installed on purpose, on both machines at the
+same point. On 2026-12-24 unattended-upgrades had installed a glibc update on
+target in the middle of a timed series; those rows were void. A snapshot that
+is restored brings the timers back if it was taken before that date: check
+with `systemctl is-enabled apt-daily.timer apt-daily-upgrade.timer`.
+
 Autologin and passwordless sudo live in `Clean`, underneath the updates, so
 every snapshot taken further down the chain inherits them. They never need
 re-enabling after a rollback.
+
+## Before and after every upgrade of ours
+
+Every target test of a package of ours includes this comparison. About 90 s
+after a login, before the upgrade and again after it and the next login:
+
+```bash
+scripts/smoke.sh target > before.txt   # then after.txt
+diff before.txt after.txt
+```
+
+It lists who owns the session's bus names (notifications, screen saver,
+session manager, indicators, Unity's own), the autostart units with their
+state, and what the session manager started. A name that turns to "NO OWNER",
+or an entry that turns to "skipped", needs an answer before the test passes:
+who does this for the user now? On 2026-12-22 we published a change that left
+the session without a notification daemon, because "not started" was read as
+the expected result (UNITY-20261223-017).
 
 ## Before installing anything
 

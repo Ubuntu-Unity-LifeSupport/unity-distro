@@ -1,0 +1,67 @@
+UNITY-20261223-001: target test of unity-settings-daemon 15.04.1+21.10.20220802-0ubuntu7+unity20 (source afb76a5),
+target, 2026-12-23, 20:03-20:43 UTC, and 2026-12-24, 05:19-05:28 UTC
+
+The gated build itself, sha256 taken on target:
+  19aee4e875dc28bc6df140d2343c4034282c3c5fb5f8755e54539db8433109f4  unity-settings-daemon_15.04.1+21.10.20220802-0ubuntu7+unity20_amd64.deb
+  f7c1cc7f8962f5f894ad65e045697c26bd6f27636025371a694c1b0dc08178b2  unity-settings-daemon-schemas_15.04.1+21.10.20220802-0ubuntu7+unity20_all.deb
+  7e35cdf499011f0810e092eea3abf32aa69a3c75c17b09400f90b5e139036ac6  libunity-settings-daemon1_15.04.1+21.10.20220802-0ubuntu7+unity20_amd64.deb
+The installed daemon is the file in that deb. All other installed packages of ours equal the published versions.
+
+A regression pass: the same rows on the published +unity19 after a login, and on +unity20 after the upgrade and a restart.
+
+                                              +unity19                    +unity20
+Daemon running, its 20 plugins and the shared
+library loaded, 8 bus names owned             yes                         the same                      PASS
+Warnings in its journal                       2 (no EDID of the VM's      the same 2
+                                              screen)                                                   PASS
+Volume keys (50 % -> up, up -> down)          62 %, 56 %                  62 %, 56 %                    PASS
+Mute key                                      on, off                     on, off                       PASS
+Volume bubble, sound menu in the panel        -                           shown (looked at)             PASS
+Display 1280x800 -> 1920x1080 -> back         daemon stays                daemon stays                  PASS
+Suspend and resume                            -                           same daemon, volume key works PASS
+Logout of an open session                     1.1 s                       1.9 s, 1.3 s, and once about
+                                                                          90 s (3); 1.8 s after the
+                                                                          resume                        PASS
+Logout after a switch to the greeter          47.6 s                      47.4 s, 47.9 s                (2)
+Daemon restarts, new crash files              0, 0                        0, 0                          PASS
+smoke.sh after a login                        -                           differs from +unity19 only in
+                                                                          zeitgeist-datahub (1)         PASS
+
+(1) app-zeitgeist-datahub failed in the +unity19 login and ran in the +unity20 one. It also failed in logins of the same
+    day before this package was installed (UNITY-20261223-020).
+(2) Not a row of this change, found on the way. The session was locked behind LightDM's greeter by a switch to the
+    greeter; the logout then took about 47 s on both versions. In the one run on each version where the session
+    manager's clients were listed before, the client that did not answer within its 30 s was compiz; the settings daemon
+    was not named. A third slow logout (47.4 s, +unity20) has no record of the lock state or of the clients. What
+    takes the rest of the time was not looked for (UNITY-20261223-022).
+(3) The three +unity20 values are from 24 December, with a settings daemon started after the installation, each after
+    the disk was quiet. In the slow run the session's services stopped within 1.2 s, the settings daemon in 0.06 s;
+    zeitgeist.service then did not stop and was killed by systemd after 90 s ("State 'stop-sigterm' timed out"), a
+    known defect (UNITY-20261215-011). The session closed then, about 90 s after the logout; the measuring script
+    had given up at 79.5 s. The +unity19 value is one run of 23 December.
+
+After an Ubuntu update: on 24 December unattended-upgrades installed glibc 2.43-2ubuntu2.9 on target. After a restart
+with it the rows above were run again on +unity20 (daemon, journal, volume and mute keys, display change, smoke.sh):
+the same results.
+
+The new Recommends, in a fresh resolute chroot (target has xinput through the xorg metapackage):
++unity19 installed without xinput; an installation of the +unity20 packages
+with apt's default (recommends on)            xinput is installed, marked automatic                     PASS
+The same with --no-install-recommends         xinput is not installed
+autoremove afterwards (simulated)             xinput is not in the list of removals                     PASS
+Removal of xinput (simulated)                 removes only xinput                                       PASS
+
+Not counted:
+- A first try of the Recommends rows on target. xinput was removed there by force; apt then refused to work with "unmet
+  dependencies" (xorg depends on xinput). xinput was installed again and marked automatic as before.
+- The first +unity19 run of the rows used an earlier version of the script, which looked for the X settings in a wrong
+  place and was corrected before the +unity20 run; that line has no +unity19 value and is not in the table.
+- Between the runs target was put back to +unity19 once, for the logout rows, and then to +unity20 again.
+- Logout times of +unity20 taken while the session's daemon was still the one started before the installation (1.6 s),
+  while the disk was busy after the virtual machines had been paused (2.5 s, 6.6 s), and while the glibc update was
+  being installed (1.5 s, 1.9 s, 1.5 s).
+
+Not tested, no such hardware in the virtual machine: a touchscreen, a Bluetooth headset with PipeWire, a wireless mouse
+or keyboard, a battery. The three defects are shown by the unit tests only.
+
+Result: PASS.

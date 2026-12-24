@@ -1,0 +1,16 @@
+UNITY-20261223-001: live check of unity-settings-daemon 15.04.1+21.10.20220802-0ubuntu7+unity20, target, 2026-12-24,
+05:35-05:38 UTC
+
+Published 2026-12-24T05:34:58Z (snapshot unity-resolute-20261223-001, write-once record sha256
+c4c7a551dad47452bc1f17e74a8437f7e13e8e0ed8367b1b912652cad32d428e).
+
+- Reinstalled from the repository with apt; the three downloaded debs have the gate's sha256 values (19aee4e8...,
+  f7c1cc7f..., 7e35cdf4...); dpkg --verify clean. All 59 installed packages of ours equal the published versions.
+- New login by password: the settings daemon runs with its plugins, no restart, its journal has the same two
+  warnings as before (no EDID of the virtual screen), no new crash file.
+- Volume keys and mute key change the volume as before; the volume bubble shows (looked at); a display change and
+  back leaves the daemon running.
+- smoke.sh against the list of the tested +unity20: equal except for app-zeitgeist-datahub, which failed in this
+  login; it fails after some logins whatever the version of this package (UNITY-20261223-020).
+
+Result: PASS.

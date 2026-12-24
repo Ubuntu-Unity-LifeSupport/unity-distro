@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261223-001",
+  "package": "unity-settings-daemon",
+  "target_series": "resolute",
+  "candidate_version": "15.04.1+21.10.20220802-0ubuntu7+unity20",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/a/unity-distro-1223-001/packages/unity-settings-daemon",
+  "source_remote_ref": "origin/a/UNITY-20261223-001",
+  "source_commit": "afb76a5e8d65d156980c79fa939546af90dc2713",
+  "source_tree_hash": "81076fc2f15ab54bafa15c4581add95d8a067111",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "PASS: source diff 09b428f..afb76a5, build bound to the commit, the unit tests and eight variants run again by the verifier (INDEPENDENTLY_REPRODUCED at that level), target rows and public wording REVIEWED from records; the three defects not shown on hardware",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261223-001"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261223-001-usd-three-fixes/build/UNITY-20261223-001-unity-settings-daemon-build-manifest.json",
+    "sha256": "38825ee8419730386e7dc6efb80901a2c52da22a42299de97f63b96012c93916"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261223-001-usd-three-fixes/gate/evidence-manifest.json",
+    "sha256": "05cfd3604c764616dac189e4202d942ee2c742f920baa241276c05dcd1fc4e87"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261223-001-usd-three-fixes/gate/target-test.txt",
+        "sha256": "611555c42276dd3c259d096d6af0fcf40bfa4726e1994abf05fea19ebeabed7e"
+      },
+      "debs": {
+        "libunity-settings-daemon1_15.04.1+21.10.20220802-0ubuntu7+unity20_amd64.deb": "7e35cdf499011f0810e092eea3abf32aa69a3c75c17b09400f90b5e139036ac6",
+        "unity-settings-daemon-schemas_15.04.1+21.10.20220802-0ubuntu7+unity20_all.deb": "f7c1cc7f8962f5f894ad65e045697c26bd6f27636025371a694c1b0dc08178b2",
+        "unity-settings-daemon_15.04.1+21.10.20220802-0ubuntu7+unity20_amd64.deb": "19aee4e875dc28bc6df140d2343c4034282c3c5fb5f8755e54539db8433109f4"
+      }
+    }
+  }
+}
