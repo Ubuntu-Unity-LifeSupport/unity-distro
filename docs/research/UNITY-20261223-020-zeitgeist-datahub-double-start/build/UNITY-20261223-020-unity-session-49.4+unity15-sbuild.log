@@ -5,7 +5,7 @@ dpkg-source: info: building unity-session in ../unity-session_49.4+unity15.dsc
 sbuild (Debian sbuild) 0.91.2ubuntu3 (11 February 2026) on claude-pc
 
 +==============================================================================+
-| unity-session 49.4+unity15 (amd64)           Thu, 24 Dec 2026 06:48:08 +0000 |
+| unity-session 49.4+unity15 (amd64)           Thu, 24 Dec 2026 07:31:15 +0000 |
 +==============================================================================+
 
 Package: unity-session
@@ -17,29 +17,29 @@ Host Architecture: amd64
 Build Architecture: amd64
 Build Type: binary
 
-I: Unpacking /home/claude/.cache/sbuild/chroots/resolute-amd64-20261218T000000Z.tar.zst to /srv/build/sbuild/sbuild-unshare-y44jfj...
+I: Unpacking /home/claude/.cache/sbuild/chroots/resolute-amd64-20261218T000000Z.tar.zst to /srv/build/sbuild/sbuild-unshare-1LqKoy...
 I: Setting up the chroot...
 I: Creating chroot session...
 I: Setting up log color...
 I: Setting up apt archive...
 
 +------------------------------------------------------------------------------+
-| Update chroot                                Thu, 24 Dec 2026 06:48:20 +0000 |
+| Update chroot                                Thu, 24 Dec 2026 07:31:30 +0000 |
 +------------------------------------------------------------------------------+
 
 Get:1 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute InRelease [136 kB]
 Get:2 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute-updates InRelease [137 kB]
 Get:3 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute-security InRelease [137 kB]
 Get:4 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute/main amd64 Packages [1480 kB]
-Get:5 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute/restricted amd64 Packages [152 kB]
-Get:6 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute/universe amd64 Packages [16.0 MB]
-Get:7 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute-updates/universe amd64 Packages [820 kB]
-Get:8 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute-updates/restricted amd64 Packages [707 kB]
+Get:5 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute/universe amd64 Packages [16.0 MB]
+Get:6 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute/restricted amd64 Packages [152 kB]
+Get:7 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute-updates/restricted amd64 Packages [707 kB]
+Get:8 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute-updates/universe amd64 Packages [820 kB]
 Get:9 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute-updates/main amd64 Packages [1019 kB]
 Get:10 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute-security/restricted amd64 Packages [682 kB]
 Get:11 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute-security/universe amd64 Packages [627 kB]
 Get:12 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute-security/main amd64 Packages [863 kB]
-Fetched 22.7 MB in 20s (1109 kB/s)
+Fetched 22.7 MB in 10s (2218 kB/s)
 Reading package lists...
 Reading package lists...
 Building dependency tree...
@@ -48,7 +48,7 @@ Calculating upgrade...
 0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
 
 +------------------------------------------------------------------------------+
-| Fetch source files                           Thu, 24 Dec 2026 06:48:43 +0000 |
+| Fetch source files                           Thu, 24 Dec 2026 07:31:45 +0000 |
 +------------------------------------------------------------------------------+
 
 
@@ -58,7 +58,7 @@ Local sources
 /home/claude/work/a/unity-distro-1223-020/packages/unity-session_49.4+unity15.dsc exists in /home/claude/work/a/unity-distro-1223-020/packages; copying to chroot
 
 +------------------------------------------------------------------------------+
-| Install package build dependencies           Thu, 24 Dec 2026 06:48:46 +0000 |
+| Install package build dependencies           Thu, 24 Dec 2026 07:31:47 +0000 |
 +------------------------------------------------------------------------------+
 
 
@@ -67,13 +67,13 @@ Setup apt archive
 
 Merged Build-Depends: debhelper-compat (= 13), build-essential
 Filtered Build-Depends: debhelper-compat (= 13), build-essential
-dpkg-deb: building package 'sbuild-build-depends-main-dummy' in '/build/reproducible-path/resolver-OyCPTy/apt_archive/sbuild-build-depends-main-dummy.deb'.
-Ign:1 copy:/build/reproducible-path/resolver-OyCPTy/apt_archive ./ InRelease
-Get:2 copy:/build/reproducible-path/resolver-OyCPTy/apt_archive ./ Release [609 B]
-Ign:3 copy:/build/reproducible-path/resolver-OyCPTy/apt_archive ./ Release.gpg
-Get:4 copy:/build/reproducible-path/resolver-OyCPTy/apt_archive ./ Sources [600 B]
-Get:5 copy:/build/reproducible-path/resolver-OyCPTy/apt_archive ./ Packages [639 B]
-Fetched 1848 B in 0s (124 kB/s)
+dpkg-deb: building package 'sbuild-build-depends-main-dummy' in '/build/reproducible-path/resolver-B7jCd0/apt_archive/sbuild-build-depends-main-dummy.deb'.
+Ign:1 copy:/build/reproducible-path/resolver-B7jCd0/apt_archive ./ InRelease
+Get:2 copy:/build/reproducible-path/resolver-B7jCd0/apt_archive ./ Release [609 B]
+Ign:3 copy:/build/reproducible-path/resolver-B7jCd0/apt_archive ./ Release.gpg
+Get:4 copy:/build/reproducible-path/resolver-B7jCd0/apt_archive ./ Sources [600 B]
+Get:5 copy:/build/reproducible-path/resolver-B7jCd0/apt_archive ./ Packages [639 B]
+Fetched 1848 B in 0s (147 kB/s)
 Reading package lists...
 Reading package lists...
 
@@ -108,7 +108,7 @@ The following NEW packages will be installed:
 0 upgraded, 32 newly installed, 0 to remove and 0 not upgraded.
 Need to get 9260 kB of archives.
 After this operation, 36.0 MB of additional disk space will be used.
-Get:1 copy:/build/reproducible-path/resolver-OyCPTy/apt_archive ./ sbuild-build-depends-main-dummy 0.invalid.0 [652 B]
+Get:1 copy:/build/reproducible-path/resolver-B7jCd0/apt_archive ./ sbuild-build-depends-main-dummy 0.invalid.0 [650 B]
 Get:2 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute/main amd64 sensible-utils all 0.0.26build1 [27.1 kB]
 Get:3 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute/main amd64 libelf1t64 amd64 0.194-4 [57.1 kB]
 Get:4 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute/main amd64 libunistring5 amd64 1.3-2build1 [610 kB]
@@ -141,7 +141,7 @@ Get:30 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute/main amd64 i
 Get:31 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute/main amd64 po-debconf all 1.0.22 [215 kB]
 Get:32 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute/main amd64 debhelper all 13.31ubuntu1 [925 kB]
 Preconfiguring packages ...
-Fetched 9260 kB in 12s (788 kB/s)
+Fetched 9260 kB in 11s (826 kB/s)
 Selecting previously unselected package sensible-utils.
 (Reading database ... 13625 files and directories currently installed.)
 Preparing to unpack .../00-sensible-utils_0.0.26build1_all.deb ...
@@ -276,13 +276,13 @@ Setting up sbuild-build-depends-main-dummy (0.invalid.0) ...
 Processing triggers for libc-bin (2.43-2ubuntu2.8) ...
 
 +------------------------------------------------------------------------------+
-| Check architectures                          Thu, 24 Dec 2026 06:49:32 +0000 |
+| Check architectures                          Thu, 24 Dec 2026 07:32:26 +0000 |
 +------------------------------------------------------------------------------+
 
 Arch check ok (amd64 included in all)
 
 +------------------------------------------------------------------------------+
-| Build environment                            Thu, 24 Dec 2026 06:49:33 +0000 |
+| Build environment                            Thu, 24 Dec 2026 07:32:26 +0000 |
 +------------------------------------------------------------------------------+
 
 Kernel: Linux 7.0.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026 amd64 (x86_64)
@@ -290,7 +290,7 @@ Toolchain package versions: binutils_2.46-3ubuntu2.2 dpkg-dev_1.23.7ubuntu1.1 g+
 Package versions: apt_3.2.2ubuntu0.1 autoconf_2.72-3.1ubuntu2 automake_1:1.18.1-3build1 autopoint_0.23.2-1 autotools-dev_20240727.1build1 base-files_14ubuntu6.3 base-passwd_3.6.8 bash_5.3-2ubuntu1 binutils_2.46-3ubuntu2.2 binutils-common_2.46-3ubuntu2.2 binutils-x86-64-linux-gnu_2.46-3ubuntu2.2 bsdextrautils_2.41.3-3ubuntu2.4 build-essential_12.12ubuntu2.26.04.2 bzip2_1.0.8-6ubuntu0.1 ca-certificates_20261130ubuntu0.26.04.1 coreutils_9.5-1ubuntu2+0.0.0~ubuntu25 coreutils-from-uutils_0.0.0~ubuntu25 cpp_4:15.2.0-5ubuntu1 cpp-15_15.2.0-16ubuntu1 cpp-15-x86-64-linux-gnu_15.2.0-16ubuntu1 cpp-x86-64-linux-gnu_4:15.2.0-5ubuntu1 dash_0.5.12-12ubuntu3 debconf_1.5.92 debhelper_13.31ubuntu1 debianutils_5.23.2build1 debugedit_1:5.3-4 dh-autoreconf_21+nmu1 dh-strip-nondeterminism_1.15.0-1build1 diffutils_1:3.12-1ubuntu0.1 dpkg_1.23.7ubuntu1.1 dpkg-dev_1.23.7ubuntu1.1 dwz_0.16-4 file_1:5.46-5build2 findutils_4.10.0-3build2 g++_4:15.2.0-5ubuntu1 g++-15_15.2.0-16ubuntu1 g++-15-x86-64-linux-gnu_15.2.0-16ubuntu1 g++-x86-64-linux-gnu_4:15.2.0-5ubuntu1 gcc_4:15.2.0-5ubuntu1 gcc-15_15.2.0-16ubuntu1 gcc-15-base_15.2.0-16ubuntu1 gcc-15-x86-64-linux-gnu_15.2.0-16ubuntu1 gcc-16-base_16-20260322-1ubuntu1.1 gcc-x86-64-linux-gnu_4:15.2.0-5ubuntu1 gettext_0.23.2-1 gettext-base_0.23.2-1 gnu-coreutils_9.7-3ubuntu2.1 gpgv_2.4.8-4ubuntu3.2 grep_3.12-1 groff-base_1.23.0-10 gzip_1.14-1~exp2ubuntu1.1 hostname_3.25build1 init-system-helpers_1.69 intltool-debian_0.35.0+20060710.6build1 libacl1_2.3.2-2 libapt-pkg7.0_3.2.2ubuntu0.1 libarchive-zip-perl_1.68-1 libasan8_16-20260322-1ubuntu1.1 libatomic1_16-20260322-1ubuntu1.1 libattr1_1:2.5.2-4ubuntu0.1 libaudit-common_1:4.1.2-1ubuntu0.1 libaudit1_1:4.1.2-1ubuntu0.1 libbinutils_2.46-3ubuntu2.2 libblkid1_2.41.3-3ubuntu2.4 libbz2-1.0_1.0.8-6ubuntu0.1 libc-bin_2.43-2ubuntu2.8 libc-dev-bin_2.43-2ubuntu2.8 libc-gconv-modules-extra_2.43-2ubuntu2.8 libc6_2.43-2ubuntu2.8 libc6-dev_2.43-2ubuntu2.8 libcap-ng0_0.8.5-4build5 libcc1-0_16-20260322-1ubuntu1.1 libcrypt-dev_1:4.5.1-1 libcrypt1_1:4.5.1-1 libctf-nobfd0_2.46-3ubuntu2.2 libctf0_2.46-3ubuntu2.2 libdb5.3t64_5.3.28+dfsg2-10ubuntu1 libdebconfclient0_0.280ubuntu1 libdebhelper-perl_13.31ubuntu1 libdpkg-perl_1.23.7ubuntu1.1 libdw1t64_0.194-4 libelf1t64_0.194-4 libfile-stripnondeterminism-perl_1.15.0-1build1 libgcc-15-dev_15.2.0-16ubuntu1 libgcc-s1_16-20260322-1ubuntu1.1 libgcrypt20_1.12.0-2ubuntu1.1 libgdbm-compat4t64_1.26-1build1 libgdbm6t64_1.26-1build1 libgmp10_2:6.3.0+dfsg-5ubuntu2 libgomp1_16-20260322-1ubuntu1.1 libgpg-error0_1.58-2 libgprofng0_2.46-3ubuntu2.2 libhwasan0_16-20260322-1ubuntu1.1 libisl23_0.27-1build1 libitm1_16-20260322-1ubuntu1.1 libjansson4_2.14-2build4 liblsan0_16-20260322-1ubuntu1.1 liblz4-1_1.10.0-8 liblzma5_5.8.3-1ubuntu0.1 libmagic-mgc_1:5.46-5build2 libmagic1t64_1:5.46-5build2 libmd0_1.1.0-2build4 libmount1_2.41.3-3ubuntu2.4 libmpc3_1.3.1-3 libmpfr6_4.2.2-3 libpam-modules_1.7.0-5ubuntu3.2 libpam-modules-bin_1.7.0-5ubuntu3.2 libpam-runtime_1.7.0-5ubuntu3.2 libpam0g_1.7.0-5ubuntu3.2 libpcre2-8-0_10.46-1ubuntu0.1 libperl5.40_5.40.1-7ubuntu0.6 libpipeline1_1.5.8-2 libquadmath0_16-20260322-1ubuntu1.1 libseccomp2_2.6.0-2ubuntu5 libselinux1_3.9-4build1 libsframe3_2.46-3ubuntu2.2 libsmartcols1_2.41.3-3ubuntu2.4 libssl3t64_3.5.5-1ubuntu3.8 libstdc++-15-dev_15.2.0-16ubuntu1 libstdc++6_16-20260322-1ubuntu1.1 libsystemd0_259.9-0ubuntu0.1 libtinfo6_6.6+20251231-1 libtool_2.5.4-9 libtsan2_16-20260322-1ubuntu1.1 libubsan1_16-20260322-1ubuntu1.1 libuchardet0_0.0.8-2 libudev1_259.9-0ubuntu0.1 libunistring5_1.3-2build1 libuuid1_2.41.3-3ubuntu2.4 libxml2-16_2.15.2+dfsg-0.1ubuntu0.3 libxxhash0_0.8.3-2build1 libzstd1_1.5.7+dfsg-3ubuntu0.1 linux-libc-dev_7.0.0-48.48 lto-disabled-list_79 m4_1.4.21-1 make_4.4.1-3 man-db_2.13.1-1build1 mawk_1.3.4.20260129-1 ncurses-base_6.6+20251231-1 ncurses-bin_6.6+20251231-1 openssl_3.5.5-1ubuntu3.8 openssl-provider-legacy_3.5.5-1ubuntu3.8 patch_2.8-2ubuntu0.26.04.2 perl_5.40.1-7ubuntu0.6 perl-base_5.40.1-7ubuntu0.6 perl-modules-5.40_5.40.1-7ubuntu0.6 po-debconf_1.0.22 rpcsvc-proto_1.4.3-1build1 rust-coreutils_0.10.0-1ubuntu2~26.04.2 sbuild-build-depends-main-dummy_0.invalid.0 sed_4.9-2ubuntu1 sensible-utils_0.0.26build1 sysvinit-utils_3.15-5ubuntu1 tar_1.35+dfsg-4ubuntu0.5 ubuntu-keyring_2023.11.28.1build1 util-linux_2.41.3-3ubuntu2.4 xz-utils_5.8.3-1ubuntu0.1 zlib1g_1:1.3.dfsg+really1.3.1-1ubuntu3.2
 
 +------------------------------------------------------------------------------+
-| Build                                        Thu, 24 Dec 2026 06:49:33 +0000 |
+| Build                                        Thu, 24 Dec 2026 07:32:26 +0000 |
 +------------------------------------------------------------------------------+
 
 
@@ -308,11 +308,11 @@ Build-Depends: debhelper-compat (= 13)
 Package-List:
  unity-session deb gnome optional arch=all
 Checksums-Sha1:
- 5768000277c2c7470fc7449c61d665d9b0b9430d 22608 unity-session_49.4+unity15.tar.xz
+ f06229a35016af5b6a20e3f1c4841adabc2e3696 25156 unity-session_49.4+unity15.tar.xz
 Checksums-Sha256:
- f3259d7abb0434d6b500264fa602c3fe8fb390e319750ee12f595843f642680a 22608 unity-session_49.4+unity15.tar.xz
+ a561b0e280b06d6ed8cc75b441d70d710a2caecc8eb47e0913319c4de22c423d 25156 unity-session_49.4+unity15.tar.xz
 Files:
- edd1884b3d669c76a7d652eff5ddfad9 22608 unity-session_49.4+unity15.tar.xz
+ c00ee58a99deced3a0aea70505dd3f41 25156 unity-session_49.4+unity15.tar.xz
 
 dpkg-source: warning: extracting unsigned source package (unity-session_49.4+unity15.dsc)
 dpkg-source: info: extracting unity-session in /build/reproducible-path/unity-session-49.4+unity15
@@ -403,7 +403,7 @@ dpkg-genchanges: info: binary-only upload (no source code included)
  dpkg-source --after-build .
 dpkg-buildpackage: info: binary-only upload (no source included)
 --------------------------------------------------------------------------------
-Build finished at 2026-12-24T06:49:40Z
+Build finished at 2026-12-24T07:32:35Z
 
 Finished
 --------
@@ -411,7 +411,7 @@ Finished
 I: Built successfully
 
 +------------------------------------------------------------------------------+
-| Changes                                      Thu, 24 Dec 2026 06:49:41 +0000 |
+| Changes                                      Thu, 24 Dec 2026 07:32:36 +0000 |
 +------------------------------------------------------------------------------+
 
 
@@ -450,17 +450,17 @@ Changes:
    * With the autostart entry hidden or disabled by the user, no datahub
      runs at all.
 Checksums-Sha1:
- 79939c2968e2841ce328f3fbf1aefe5fcf0dea9d 19558 unity-session_49.4+unity15_all.deb
- 8e518f864bb1d36f376139ef64fd977c45b485e8 5697 unity-session_49.4+unity15_amd64.buildinfo
+ 5e18f305a80cb4b839f8e55db129151f7eb1e826 23166 unity-session_49.4+unity15_all.deb
+ fde46ae2b7e4afa4f234252e747010e9bb669e66 5697 unity-session_49.4+unity15_amd64.buildinfo
 Checksums-Sha256:
- b237d64f4d032eb3e8d2409d237c712319d3bedd44d5c6e073bec991d902c405 19558 unity-session_49.4+unity15_all.deb
- e9bdfffa11d9200384aa3c6621de1f4ae91e2549b7975f3b54e8be28d076fb28 5697 unity-session_49.4+unity15_amd64.buildinfo
+ 611cb08ccf8ab3d978e1c598d16a917782f50255c45f24956d1426fe049fcd27 23166 unity-session_49.4+unity15_all.deb
+ 79469899bd1c3245e4a091b4e5f89d3c147c711753c71d77c431d308b03091a4 5697 unity-session_49.4+unity15_amd64.buildinfo
 Files:
- ed3d411f457fdc1ec8c17ec98a4d7352 19558 gnome optional unity-session_49.4+unity15_all.deb
- 74a07575161287b8fd57eac978b98d01 5697 gnome optional unity-session_49.4+unity15_amd64.buildinfo
+ 4ea1ffe67eb5d13ced2589972879ce32 23166 gnome optional unity-session_49.4+unity15_all.deb
+ e37e454aea6c485ba9909e7d01c06c6a 5697 gnome optional unity-session_49.4+unity15_amd64.buildinfo
 
 +------------------------------------------------------------------------------+
-| Buildinfo                                    Thu, 24 Dec 2026 06:49:42 +0000 |
+| Buildinfo                                    Thu, 24 Dec 2026 07:32:37 +0000 |
 +------------------------------------------------------------------------------+
 
 Format: 1.0
@@ -469,14 +469,14 @@ Binary: unity-session
 Architecture: all
 Version: 49.4+unity15
 Checksums-Md5:
- ed3d411f457fdc1ec8c17ec98a4d7352 19558 unity-session_49.4+unity15_all.deb
+ 4ea1ffe67eb5d13ced2589972879ce32 23166 unity-session_49.4+unity15_all.deb
 Checksums-Sha1:
- 79939c2968e2841ce328f3fbf1aefe5fcf0dea9d 19558 unity-session_49.4+unity15_all.deb
+ 5e18f305a80cb4b839f8e55db129151f7eb1e826 23166 unity-session_49.4+unity15_all.deb
 Checksums-Sha256:
- b237d64f4d032eb3e8d2409d237c712319d3bedd44d5c6e073bec991d902c405 19558 unity-session_49.4+unity15_all.deb
+ 611cb08ccf8ab3d978e1c598d16a917782f50255c45f24956d1426fe049fcd27 23166 unity-session_49.4+unity15_all.deb
 Build-Origin: Ubuntu
 Build-Architecture: amd64
-Build-Date: Thu, 24 Dec 2026 06:49:40 +0000
+Build-Date: Thu, 24 Dec 2026 07:32:34 +0000
 Build-Path: /build/reproducible-path/unity-session-49.4+unity15
 Installed-Build-Depends:
  autoconf (= 2.72-3.1ubuntu2),
@@ -636,7 +636,7 @@ Environment:
 
 
 +------------------------------------------------------------------------------+
-| Package contents                             Thu, 24 Dec 2026 06:49:42 +0000 |
+| Package contents                             Thu, 24 Dec 2026 07:32:37 +0000 |
 +------------------------------------------------------------------------------+
 
 
@@ -644,7 +644,7 @@ unity-session_49.4+unity15_all.deb
 ----------------------------------
 
  new Debian package, version 2.0.
- size 19558 bytes: control archive=2519 bytes.
+ size 23166 bytes: control archive=2519 bytes.
       97 bytes,     2 lines      conffiles
      883 bytes,    15 lines      control
     2873 bytes,    29 lines      md5sums
@@ -655,7 +655,7 @@ unity-session_49.4+unity15_all.deb
  Version: 49.4+unity15
  Architecture: all
  Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
- Installed-Size: 111
+ Installed-Size: 115
  Depends: dbus-user-session, cinnamon-session (>= 6.4.2-1+unity13), cinnamon-settings-daemon, cinnamon-common, gir1.2-glib-2.0, python3, python3-gi, systemd, unity, unity-settings-daemon (>= 15.04.1+21.10.20220802-0ubuntu7+unity18), x11-xkb-utils, dconf-gsettings-backend | gsettings-backend
  Recommends: libgtk-nocsd0, libunity-gtk4-menu0, rhythmbox-plugin-zeitgeist, zeitgeist-datahub
  Conflicts: gnome-session-bin (<< 49~beta)
@@ -722,7 +722,7 @@ drwxr-xr-x root/root         0 2026-12-24 06:47 ./usr/share/cinnamon-session/ses
 -rw-r--r-- root/root       173 2026-12-24 06:01 ./usr/share/cinnamon-session/sessions/unity.session
 drwxr-xr-x root/root         0 2026-12-24 06:47 ./usr/share/doc/
 drwxr-xr-x root/root         0 2026-12-24 06:47 ./usr/share/doc/unity-session/
--rw-r--r-- root/root       570 2026-12-24 06:47 ./usr/share/doc/unity-session/changelog.gz
+-rw-r--r-- root/root      4135 2026-12-24 06:47 ./usr/share/doc/unity-session/changelog.gz
 -rw-r--r-- root/root       853 2026-12-24 06:01 ./usr/share/doc/unity-session/copyright
 drwxr-xr-x root/root         0 2026-12-24 06:47 ./usr/share/glib-2.0/
 drwxr-xr-x root/root         0 2026-12-24 06:47 ./usr/share/glib-2.0/schemas/
@@ -747,13 +747,13 @@ Setup apt archive
 
 Merged Build-Depends: lintian
 Filtered Build-Depends: lintian
-dpkg-deb: building package 'sbuild-build-depends-lintian-dummy' in '/build/reproducible-path/resolver-OyCPTy/apt_archive/sbuild-build-depends-lintian-dummy.deb'.
-Ign:1 copy:/build/reproducible-path/resolver-OyCPTy/apt_archive ./ InRelease
-Get:2 copy:/build/reproducible-path/resolver-OyCPTy/apt_archive ./ Release [615 B]
-Ign:3 copy:/build/reproducible-path/resolver-OyCPTy/apt_archive ./ Release.gpg
-Get:4 copy:/build/reproducible-path/resolver-OyCPTy/apt_archive ./ Sources [1182 B]
-Get:5 copy:/build/reproducible-path/resolver-OyCPTy/apt_archive ./ Packages [1251 B]
-Fetched 3048 B in 0s (216 kB/s)
+dpkg-deb: building package 'sbuild-build-depends-lintian-dummy' in '/build/reproducible-path/resolver-B7jCd0/apt_archive/sbuild-build-depends-lintian-dummy.deb'.
+Ign:1 copy:/build/reproducible-path/resolver-B7jCd0/apt_archive ./ InRelease
+Get:2 copy:/build/reproducible-path/resolver-B7jCd0/apt_archive ./ Release [615 B]
+Ign:3 copy:/build/reproducible-path/resolver-B7jCd0/apt_archive ./ Release.gpg
+Get:4 copy:/build/reproducible-path/resolver-B7jCd0/apt_archive ./ Sources [1182 B]
+Get:5 copy:/build/reproducible-path/resolver-B7jCd0/apt_archive ./ Packages [1251 B]
+Fetched 3048 B in 0s (181 kB/s)
 Reading package lists...
 Reading package lists...
 
@@ -879,7 +879,7 @@ The following NEW packages will be installed:
 0 upgraded, 174 newly installed, 0 to remove and 0 not upgraded.
 Need to get 20.2 MB of archives.
 After this operation, 78.4 MB of additional disk space will be used.
-Get:1 copy:/build/reproducible-path/resolver-OyCPTy/apt_archive ./ sbuild-build-depends-lintian-dummy 0.invalid.0 [628 B]
+Get:1 copy:/build/reproducible-path/resolver-B7jCd0/apt_archive ./ sbuild-build-depends-lintian-dummy 0.invalid.0 [628 B]
 Get:2 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute/main amd64 libcom-err2 amd64 1.47.2-3ubuntu4 [27.8 kB]
 Get:3 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute/main amd64 libncursesw6 amd64 6.6+20251231-1 [150 kB]
 Get:4 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute/main amd64 libproc2-0 amd64 2:4.0.4-9ubuntu1 [59.4 kB]
@@ -1054,7 +1054,7 @@ Get:172 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute/main amd64 
 Get:173 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute/main amd64 unzip amd64 6.0-29ubuntu1 [180 kB]
 Get:174 https://snapshot.ubuntu.com/ubuntu/20261218T000000Z resolute-updates/main amd64 lintian all 2.129.0ubuntu2.2 [1040 kB]
 Preconfiguring packages ...
-Fetched 20.2 MB in 55s (367 kB/s)
+Fetched 20.2 MB in 31s (649 kB/s)
 Selecting previously unselected package libcom-err2:amd64.
 (Reading database ... 15480 files and directories currently installed.)
 Preparing to unpack .../000-libcom-err2_1.47.2-3ubuntu4_amd64.deb ...
@@ -1779,37 +1779,37 @@ W: unity-session: no-manual-page [usr/bin/unity-session]
 I: Lintian run was successful.
 
 +------------------------------------------------------------------------------+
-| Post Build                                   Thu, 24 Dec 2026 06:51:51 +0000 |
+| Post Build                                   Thu, 24 Dec 2026 07:37:59 +0000 |
 +------------------------------------------------------------------------------+
 
 
 +------------------------------------------------------------------------------+
-| Cleanup                                      Thu, 24 Dec 2026 06:51:51 +0000 |
+| Cleanup                                      Thu, 24 Dec 2026 07:37:59 +0000 |
 +------------------------------------------------------------------------------+
 
 Purging /build/reproducible-path
 Not cleaning session: cloned chroot in use
 
 +------------------------------------------------------------------------------+
-| Summary                                      Thu, 24 Dec 2026 06:51:53 +0000 |
+| Summary                                      Thu, 24 Dec 2026 07:38:01 +0000 |
 +------------------------------------------------------------------------------+
 
 Build Architecture: amd64
 Build Type: binary
-Build-Space: 592
-Build-Time: 4
+Build-Space: 616
+Build-Time: 6
 Distribution: resolute
 Host Architecture: amd64
-Install-Time: 46
+Install-Time: 39
 Job: /home/claude/work/a/unity-distro-1223-020/packages/unity-session_49.4+unity15.dsc
 Lintian: warn
 Machine Architecture: amd64
 Package: unity-session
-Package-Time: 92
+Package-Time: 80
 Source-Version: 49.4+unity15
-Space: 592
+Space: 616
 Status: successful
 Version: 49.4+unity15
 --------------------------------------------------------------------------------
-Finished at 2026-12-24T06:49:40Z
-Build needed 00:01:32, 592k disk space
+Finished at 2026-12-24T07:32:35Z
+Build needed 00:01:20, 616k disk space

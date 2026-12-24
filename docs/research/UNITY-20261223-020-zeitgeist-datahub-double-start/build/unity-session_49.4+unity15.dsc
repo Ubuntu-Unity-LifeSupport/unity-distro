@@ -9,8 +9,8 @@ Build-Depends: debhelper-compat (= 13)
 Package-List:
  unity-session deb gnome optional arch=all
 Checksums-Sha1:
- 5768000277c2c7470fc7449c61d665d9b0b9430d 22608 unity-session_49.4+unity15.tar.xz
+ f06229a35016af5b6a20e3f1c4841adabc2e3696 25156 unity-session_49.4+unity15.tar.xz
 Checksums-Sha256:
- f3259d7abb0434d6b500264fa602c3fe8fb390e319750ee12f595843f642680a 22608 unity-session_49.4+unity15.tar.xz
+ a561b0e280b06d6ed8cc75b441d70d710a2caecc8eb47e0913319c4de22c423d 25156 unity-session_49.4+unity15.tar.xz
 Files:
- edd1884b3d669c76a7d652eff5ddfad9 22608 unity-session_49.4+unity15.tar.xz
+ c00ee58a99deced3a0aea70505dd3f41 25156 unity-session_49.4+unity15.tar.xz

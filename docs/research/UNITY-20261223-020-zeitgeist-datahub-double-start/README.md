@@ -14,8 +14,13 @@ datahub's first call starts zeitgeist's daemon over D-Bus; the daemon, once it
 owns its bus name, starts a second datahub itself. Both ask for the name
 `org.gnome.zeitgeist.datahub`, and the one that comes second exits with
 status 1. When that is the autostart one, its unit is failed; when it is the
-daemon's, only a warning is logged (123 against 75 times on the first
-machine since 19 December; one more case was not identified).
+daemon's, only a warning is logged (123 against 75 warnings on the first
+machine since 19 December). One more warning, of 19 December, came from a
+datahub inside the session manager's unit; most likely from that day's tests
+of UNITY-20261202-005, in which the session manager started autostart
+entries (not from a file). The counts are from the machines' journals, read
+on 24 December before this change was tested; the failures count the whole
+journal since September, the warnings only the time since 19 December.
 
 Known since 2015 (LP #1463332, Debian #912283) and not fixed in zeitgeist
 upstream, Debian or Ubuntu. We do not carry zeitgeist.
@@ -48,10 +53,16 @@ For users:
   its units; then there is no datahub until the next login. Logging out and
   in settles it.
 - Someone who has hidden or disabled the datahub's autostart entry gets no
-  datahub at all; before, the daemon still started its own.
+  datahub at all; before, the daemon still started its own (by the code, not
+  tested).
 - The drop-in applies to every desktop on a machine with unity-session.
-  Desktops that run autostart entries start the datahub that way; other
-  desktops are not installed on the test machines (read, not tested).
+  Desktops that run autostart entries start the datahub that way; a session
+  that runs none would have the daemon without a datahub. Other desktops are
+  not installed on the test machines (read, not tested).
+- An administrator's own `ExecStart` for zeitgeist.service in a drop-in that
+  sorts before `50-unity-session-no-datahub.conf` is replaced by ours; one
+  that sorts after it (systemd's `override.conf`) wins. The `ExecStart` of an
+  administrator's own unit file in /etc is replaced as well.
 - A datahub ended on purpose (SIGTERM) is not started again, as before.
 
 ## The copied command line
@@ -66,7 +77,8 @@ every Ubuntu update that touches zeitgeist.
 
 ## Not changed
 
-- The daemon's hang at logout (UNITY-20261215-011, once in 283 stops).
+- The daemon's hang at logout (UNITY-20261215-011: once in 283 stops in both
+  machines' journals, on 24 December 05:25 UTC, before this change).
 - The lock fallback's 1.5 s wait for another sender's greeter (+unity14) was
   measured on this occasion: the VT changes 0.10 to 0.24 s after a lock
   request on a quiet machine and 0.13 to 0.56 s under disk load. Left as it
@@ -81,7 +93,9 @@ insert coming from the owner of the datahub's name.
 
 ## Publication
 
-- Source: commits 9db8d05 and a2c6cb5 on
+- Source: commits 9db8d05, a2c6cb5 and 8e5a28f on
   Ubuntu-Unity-LifeSupport/unity-session branch a/UNITY-20261223-020, on the
-  published +unity14 7b250e7.
+  published +unity14 7b250e7. a2c6cb5 had written the new changelog entry in
+  place of the file; 8e5a28f restores the history under it. The package was
+  built from 8e5a28f.
 - Build: build/ (chroot snapshot 20261218T000000Z).
