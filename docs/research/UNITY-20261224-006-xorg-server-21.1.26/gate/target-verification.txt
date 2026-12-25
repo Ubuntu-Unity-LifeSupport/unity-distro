@@ -1,0 +1,31 @@
+UNITY-20261224-006: live check of xorg-server 2:21.1.22-1ubuntu1.3+unity3, target, 2026-12-25, 10:55-11:04 UTC
+
+Published 2026-12-25T10:54:36Z (snapshot unity-resolute-20261224-006, write-once record sha256
+7f938ba2bb98b5d401888c958aa315ea01ec2d2e82a7fc15ec931af9bb405ec9).
+
+The first release run, at 10:19Z, was held by the signer: the five debug symbol packages of this build are package
+names our repository did not have, and those need an approval at the signer's console. It was not repeated until that
+approval was given; the second run, with the same gate, published it.
+
+- The three installed binaries downloaded from the repository have the gate's sha256 (22e66117..., 71ad9221...,
+  2cc7bb58...). Installed from the repository with apt, nothing removed; dpkg --verify and apt-get check clean. All
+  59 installed packages of ours equal the published versions.
+- Shut down, cold start, watched over ssh: ssh back after 84 s, the X server up at once, the desktop about 35 s
+  later. Xorg.0.log read first: "xorg-server 2:21.1.22-1ubuntu1.3+unity3"; (EE) lines 2, the same two as before
+  the change (module "vmware" does not exist; modesetting is used); (WW) lines 13; glamor loaded. Session by
+  autologin on VT 7, no failed unit.
+- smoke.sh at 4.5 min uptime: rc 0; against the list taken on +unity2 before the first upgrade it differs only in
+  fwupd-refresh.service, a timer's job that was listed as failed then and is not now.
+- The ordinary-client rows (xkbcomp round trip, four layouts, xinput master and device rows, XTest, xrestop, xrandr
+  queries and a mode change, glxgears, an Xv video sink, the launcher's edge): equal, row by row, to the run of the
+  test on the same build; the server's pid unchanged.
+- Ctrl+Alt+L by a real key locks the session; the password unlocks it.
+- No new crash file.
+- The test machine came to this from a local build of the prepared fallback version (see the card), so the install
+  was a downgrade by version string; simulated first, nothing removed.
+- Removed from the test machine afterwards, by apt's history line: xdotool, libxdo3, xrestop; the test's scripts and
+  outputs; two saved copies of the X log. idle-delay is 300.
+
+Raw: raw/live-check.txt, raw/smoke-live.txt, raw/xrows-live.txt.
+
+Result: PASS.

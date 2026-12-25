@@ -143,7 +143,8 @@ graphics; more than one screen on the Xorg server and Xinerama; the unplugging o
 keyboard stood in for it); touch and gesture devices; indirect GLX; clients of the other byte order; a remote client
 over a forwarded display; Xnest; a 32-bit build; nvidia's modules, built against the old headers and not readable;
 with TigerVNC's module only key input was tried, not a viewer's picture or pointer; Xwayland (not ours).
-On target for the test: xdotool, libxdo3 and xrestop from Ubuntu's archive. They are still installed when this record
-is written and are removed after the live check. idle-delay was 0 during the rows and is reset.
+On target for the test: xdotool, libxdo3 and xrestop from Ubuntu's archive. They were still installed when this record
+was written and were removed after the live check (gate/target-verification.txt). idle-delay was 0 during the rows and
+is reset.
 
 Result: PASS.

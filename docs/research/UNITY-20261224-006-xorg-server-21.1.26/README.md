@@ -194,3 +194,15 @@ release round and weekly. A timer that reports by itself is planned.
 - Version check: SAFE (gate/version-safety.json): newer than resolute's
   2:21.1.22-1ubuntu1 and resolute-updates' 2:21.1.22-1ubuntu1.3, and apt's
   candidate for every binary.
+- Published 2026-12-25T10:54:36Z; live check gate/target-verification.txt.
+  The first release run was held: the build's five debug symbol packages
+  (xserver-xorg-core-dbgsym and four more) were new package names for our
+  repository, which need an approval at the signer's console. While that
+  was awaited, a second build without debug packages was prepared as a
+  fallback (version +unity4: one line in debian/rules and a changelog
+  entry; its code and data sections identical to +unity3's; retested and
+  verified). The approval came, +unity3 was published with its debug
+  packages, and the fallback was not used and is not in the repository or
+  in the package's public branch.
+- For the next xorg-server version: it brings debug packages again, under
+  the same names, which are then no longer new.
