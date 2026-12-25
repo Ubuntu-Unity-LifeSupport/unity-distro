@@ -1,0 +1,407 @@
+[   101.058] 
+X.Org X Server 1.21.1.22
+X Protocol Version 11, Revision 0
+[   101.058] Current Operating System: Linux mike-virtualbox 7.0.0-56-generic #56-Ubuntu SMP PREEMPT_DYNAMIC Mon Dec  7 15:38:14 UTC 2026 x86_64
+[   101.058] Kernel command line: BOOT_IMAGE=/boot/vmlinuz-7.0.0-56-generic root=UUID=71bdb340-2503-41e8-b314-bc59a43f9670 ro quiet splash
+[   101.058] xorg-server 2:21.1.22-1ubuntu1.3+unity2 (For technical support please see http://www.ubuntu.com/support) 
+[   101.058] Current version of pixman: 0.46.4
+[   101.058] 	Before reporting problems, check http://wiki.x.org
+	to make sure that you have the latest version.
+[   101.058] Markers: (--) probed, (**) from config file, (==) default setting,
+	(++) from command line, (!!) notice, (II) informational,
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+[   101.058] (==) Log file: "/var/log/Xorg.0.log", Time: Fri Dec 25 11:13:24 2026
+[   101.419] (==) Using config directory: "/etc/X11/xorg.conf.d"
+[   101.419] (==) Using system config directory "/usr/share/X11/xorg.conf.d"
+[   101.726] (==) No Layout section.  Using the first Screen section.
+[   101.726] (==) No screen section available. Using defaults.
+[   101.726] (**) |-->Screen "Default Screen Section" (0)
+[   101.726] (**) |   |-->Monitor "<default monitor>"
+[   101.726] (==) No monitor specified for screen "Default Screen Section".
+	Using a default monitor configuration.
+[   101.726] (**) Allowing byte-swapped clients
+[   101.726] (==) Automatically adding devices
+[   101.726] (==) Automatically enabling devices
+[   101.726] (==) Automatically adding GPU devices
+[   101.726] (==) Automatically binding GPU devices
+[   101.726] (==) Max clients allowed: 256, resource mask: 0x1fffff
+[   102.351] (WW) The directory "/usr/share/fonts/X11/cyrillic" does not exist.
+[   102.351] 	Entry deleted from font path.
+[   102.351] (WW) The directory "/usr/share/fonts/X11/100dpi/" does not exist.
+[   102.351] 	Entry deleted from font path.
+[   102.351] (WW) The directory "/usr/share/fonts/X11/75dpi/" does not exist.
+[   102.351] 	Entry deleted from font path.
+[   102.422] (WW) The directory "/usr/share/fonts/X11/100dpi" does not exist.
+[   102.422] 	Entry deleted from font path.
+[   102.422] (WW) The directory "/usr/share/fonts/X11/75dpi" does not exist.
+[   102.422] 	Entry deleted from font path.
+[   102.422] (==) FontPath set to:
+	/usr/share/fonts/X11/misc,
+	/usr/share/fonts/X11/Type1,
+	built-ins
+[   102.422] (==) ModulePath set to "/usr/lib/xorg/modules"
+[   102.422] (II) The server relies on udev to provide the list of input devices.
+	If no devices become available, reconfigure udev or disable AutoAddDevices.
+[   102.422] (II) Loader magic: 0x5c256b92b020
+[   102.422] (II) Module ABI versions:
+[   102.422] 	X.Org ANSI C Emulation: 0.4
+[   102.422] 	X.Org Video Driver: 25.2
+[   102.422] 	X.Org XInput driver : 24.4
+[   102.422] 	X.Org Server Extension : 10.0
+[   102.423] (++) using VT number 7
+
+[   102.424] (II) systemd-logind: logind integration requires -keeptty and -keeptty was not provided, disabling logind integration
+[   102.429] (II) xfree86: Adding drm device (/dev/dri/card0)
+[   102.429] (II) Platform probe for /sys/devices/pci0000:00/0000:00:02.0/drm/card0
+[   102.469] (--) PCI:*(0@0:2:0) 15ad:0405:15ad:0405 rev 0, Mem @ 0xe0000000/134217728, 0xf0000000/2097152, I/O @ 0x0000d010/16, BIOS @ 0x????????/131072
+[   102.470] (II) LoadModule: "glx"
+[   102.745] (II) Loading /usr/lib/xorg/modules/extensions/libglx.so
+[   103.131] (II) Module glx: vendor="X.Org Foundation"
+[   103.131] 	compiled for 1.21.1.22, module version = 1.0.0
+[   103.131] 	ABI class: X.Org Server Extension, version 10.0
+[   103.131] (==) Matched vmware as autoconfigured driver 0
+[   103.131] (==) Matched modesetting as autoconfigured driver 1
+[   103.131] (==) Matched fbdev as autoconfigured driver 2
+[   103.131] (==) Matched vesa as autoconfigured driver 3
+[   103.131] (==) Assigned the driver to the xf86ConfigLayout
+[   103.131] (II) LoadModule: "vmware"
+[   103.131] (WW) Warning, couldn't open module vmware
+[   103.131] (EE) Failed to load module "vmware" (module does not exist, 0)
+[   103.131] (II) LoadModule: "modesetting"
+[   103.131] (II) Loading /usr/lib/xorg/modules/drivers/modesetting_drv.so
+[   103.175] (II) Module modesetting: vendor="X.Org Foundation"
+[   103.175] 	compiled for 1.21.1.22, module version = 1.21.1
+[   103.175] 	Module class: X.Org Video Driver
+[   103.175] 	ABI class: X.Org Video Driver, version 25.2
+[   103.175] (II) LoadModule: "fbdev"
+[   103.175] (II) Loading /usr/lib/xorg/modules/drivers/fbdev_drv.so
+[   103.209] (II) Module fbdev: vendor="X.Org Foundation"
+[   103.209] 	compiled for 1.21.1.18, module version = 0.5.0
+[   103.209] 	Module class: X.Org Video Driver
+[   103.209] 	ABI class: X.Org Video Driver, version 25.2
+[   103.209] (II) LoadModule: "vesa"
+[   103.209] (II) Loading /usr/lib/xorg/modules/drivers/vesa_drv.so
+[   103.211] (II) Module vesa: vendor="X.Org Foundation"
+[   103.211] 	compiled for 1.21.1.21, module version = 2.6.0
+[   103.211] 	Module class: X.Org Video Driver
+[   103.211] 	ABI class: X.Org Video Driver, version 25.2
+[   103.211] (==) Matched vmware as autoconfigured driver 0
+[   103.211] (==) Matched modesetting as autoconfigured driver 1
+[   103.211] (==) Matched fbdev as autoconfigured driver 2
+[   103.211] (==) Matched vesa as autoconfigured driver 3
+[   103.211] (==) Assigned the driver to the xf86ConfigLayout
+[   103.211] (II) LoadModule: "vmware"
+[   103.211] (WW) Warning, couldn't open module vmware
+[   103.211] (EE) Failed to load module "vmware" (module does not exist, 0)
+[   103.211] (II) LoadModule: "modesetting"
+[   103.211] (II) Loading /usr/lib/xorg/modules/drivers/modesetting_drv.so
+[   103.211] (II) Module modesetting: vendor="X.Org Foundation"
+[   103.211] 	compiled for 1.21.1.22, module version = 1.21.1
+[   103.211] 	Module class: X.Org Video Driver
+[   103.211] 	ABI class: X.Org Video Driver, version 25.2
+[   103.211] (II) UnloadModule: "modesetting"
+[   103.211] (II) Unloading modesetting
+[   103.211] (II) Failed to load module "modesetting" (already loaded, 0)
+[   103.211] (II) LoadModule: "fbdev"
+[   103.211] (II) Loading /usr/lib/xorg/modules/drivers/fbdev_drv.so
+[   103.211] (II) Module fbdev: vendor="X.Org Foundation"
+[   103.211] 	compiled for 1.21.1.18, module version = 0.5.0
+[   103.211] 	Module class: X.Org Video Driver
+[   103.211] 	ABI class: X.Org Video Driver, version 25.2
+[   103.211] (II) UnloadModule: "fbdev"
+[   103.211] (II) Unloading fbdev
+[   103.211] (II) Failed to load module "fbdev" (already loaded, 0)
+[   103.211] (II) LoadModule: "vesa"
+[   103.211] (II) Loading /usr/lib/xorg/modules/drivers/vesa_drv.so
+[   103.211] (II) Module vesa: vendor="X.Org Foundation"
+[   103.211] 	compiled for 1.21.1.21, module version = 2.6.0
+[   103.211] 	Module class: X.Org Video Driver
+[   103.211] 	ABI class: X.Org Video Driver, version 25.2
+[   103.211] (II) UnloadModule: "vesa"
+[   103.211] (II) Unloading vesa
+[   103.211] (II) Failed to load module "vesa" (already loaded, 0)
+[   103.211] (II) modesetting: Driver for Modesetting Kernel Drivers: kms
+[   103.211] (II) FBDEV: driver for framebuffer: fbdev
+[   103.211] (II) VESA: driver for VESA chipsets: vesa
+[   103.215] (II) modeset(0): using drv /dev/dri/card0
+[   103.215] (WW) Falling back to old probe method for fbdev
+[   103.215] (II) Loading sub module "fbdevhw"
+[   103.215] (II) LoadModule: "fbdevhw"
+[   103.217] (II) Loading /usr/lib/xorg/modules/libfbdevhw.so
+[   103.358] (II) Module fbdevhw: vendor="X.Org Foundation"
+[   103.358] 	compiled for 1.21.1.22, module version = 0.0.2
+[   103.358] 	ABI class: X.Org Video Driver, version 25.2
+[   103.358] (II) modeset(0): Creating default Display subsection in Screen section
+	"Default Screen Section" for depth/fbbpp 24/32
+[   103.359] (==) modeset(0): Depth 24, (==) framebuffer bpp 32
+[   103.359] (==) modeset(0): RGB weight 888
+[   103.359] (==) modeset(0): Default visual is TrueColor
+[   103.359] (II) Loading sub module "glamoregl"
+[   103.359] (II) LoadModule: "glamoregl"
+[   103.359] (II) Loading /usr/lib/xorg/modules/libglamoregl.so
+[   103.778] (II) Module glamoregl: vendor="X.Org Foundation"
+[   103.778] 	compiled for 1.21.1.22, module version = 1.0.1
+[   103.778] 	ABI class: X.Org ANSI C Emulation, version 0.4
+[   116.299] (II) modeset(0): glamor: Using OpenGL 4.1 context.
+[   116.299] (II) modeset(0): glamor X acceleration enabled on SVGA3D; build: RELEASE;  LLVM;
+[   116.299] (II) modeset(0): glamor initialized
+[   116.299] (==) modeset(0): VariableRefresh: disabled
+[   116.299] (==) modeset(0): AsyncFlipSecondaries: disabled
+[   116.300] (II) modeset(0): Output Virtual-1 has no monitor section
+[   116.301] (II) modeset(0): Output Virtual-2 has no monitor section
+[   116.301] (II) modeset(0): Output Virtual-3 has no monitor section
+[   116.301] (II) modeset(0): Output Virtual-4 has no monitor section
+[   116.301] (II) modeset(0): Output Virtual-5 has no monitor section
+[   116.301] (II) modeset(0): Output Virtual-6 has no monitor section
+[   116.301] (II) modeset(0): Output Virtual-7 has no monitor section
+[   116.301] (II) modeset(0): Output Virtual-8 has no monitor section
+[   116.302] (II) modeset(0): EDID for output Virtual-1
+[   116.302] (II) modeset(0): Printing probed modes for output Virtual-1
+[   116.302] (II) modeset(0): Modeline "1280x800"x60.0   81.51  1280 1330 1380 1430  800 850 900 950 -hsync +vsync (57.0 kHz eP)
+[   116.302] (II) modeset(0): Modeline "4096x2160"x60.0  556.74  4096 4104 4136 4176  2160 2208 2216 2222 +hsync -vsync (133.3 kHz e)
+[   116.302] (II) modeset(0): Modeline "4096x2160"x59.9  556.19  4096 4104 4136 4176  2160 2208 2216 2222 +hsync -vsync (133.2 kHz e)
+[   116.302] (II) modeset(0): Modeline "2560x1600"x60.0  348.50  2560 2752 3032 3504  1600 1603 1609 1658 -hsync +vsync (99.5 kHz e)
+[   116.302] (II) modeset(0): Modeline "2560x1600"x60.0  268.50  2560 2608 2640 2720  1600 1603 1609 1646 +hsync -vsync (98.7 kHz e)
+[   116.302] (II) modeset(0): Modeline "1920x1440"x60.0  234.00  1920 2048 2256 2600  1440 1441 1444 1500 -hsync +vsync (90.0 kHz e)
+[   116.302] (II) modeset(0): Modeline "1856x1392"x60.0  218.25  1856 1952 2176 2528  1392 1393 1396 1439 -hsync +vsync (86.3 kHz e)
+[   116.302] (II) modeset(0): Modeline "1792x1344"x60.0  204.75  1792 1920 2120 2448  1344 1345 1348 1394 -hsync +vsync (83.6 kHz e)
+[   116.302] (II) modeset(0): Modeline "2048x1152"x60.0  162.00  2048 2074 2154 2250  1152 1153 1156 1200 +hsync +vsync (72.0 kHz e)
+[   116.302] (II) modeset(0): Modeline "1920x1200"x59.9  193.25  1920 2056 2256 2592  1200 1203 1209 1245 -hsync +vsync (74.6 kHz e)
+[   116.302] (II) modeset(0): Modeline "1920x1200"x60.0  154.00  1920 1968 2000 2080  1200 1203 1209 1235 +hsync -vsync (74.0 kHz e)
+[   116.302] (II) modeset(0): Modeline "1920x1080"x60.0  148.50  1920 2008 2052 2200  1080 1084 1089 1125 -hsync -vsync (67.5 kHz e)
+[   116.302] (II) modeset(0): Modeline "1600x1200"x60.0  162.00  1600 1664 1856 2160  1200 1201 1204 1250 +hsync +vsync (75.0 kHz e)
+[   116.302] (II) modeset(0): Modeline "1680x1050"x60.0  146.25  1680 1784 1960 2240  1050 1053 1059 1089 -hsync +vsync (65.3 kHz e)
+[   116.302] (II) modeset(0): Modeline "1680x1050"x59.9  119.00  1680 1728 1760 1840  1050 1053 1059 1080 +hsync -vsync (64.7 kHz e)
+[   116.302] (II) modeset(0): Modeline "1400x1050"x60.0  121.75  1400 1488 1632 1864  1050 1053 1057 1089 -hsync +vsync (65.3 kHz e)
+[   116.302] (II) modeset(0): Modeline "1400x1050"x59.9  101.00  1400 1448 1480 1560  1050 1053 1057 1080 +hsync -vsync (64.7 kHz e)
+[   116.302] (II) modeset(0): Modeline "1600x900"x60.0  108.00  1600 1624 1704 1800  900 901 904 1000 +hsync +vsync (60.0 kHz e)
+[   116.302] (II) modeset(0): Modeline "1280x1024"x60.0  108.00  1280 1328 1440 1688  1024 1025 1028 1066 +hsync +vsync (64.0 kHz e)
+[   116.302] (II) modeset(0): Modeline "1440x900"x59.9  106.50  1440 1520 1672 1904  900 903 909 934 -hsync +vsync (55.9 kHz e)
+[   116.302] (II) modeset(0): Modeline "1440x900"x59.9   88.75  1440 1488 1520 1600  900 903 909 926 +hsync -vsync (55.5 kHz e)
+[   116.302] (II) modeset(0): Modeline "1280x960"x60.0  108.00  1280 1376 1488 1800  960 961 964 1000 +hsync +vsync (60.0 kHz e)
+[   116.302] (II) modeset(0): Modeline "1366x768"x59.8   85.50  1366 1436 1579 1792  768 771 774 798 +hsync +vsync (47.7 kHz e)
+[   116.302] (II) modeset(0): Modeline "1366x768"x60.0   72.00  1366 1380 1436 1500  768 769 772 800 +hsync +vsync (48.0 kHz e)
+[   116.302] (II) modeset(0): Modeline "1360x768"x60.0   85.50  1360 1424 1536 1792  768 771 777 795 +hsync +vsync (47.7 kHz e)
+[   116.302] (II) modeset(0): Modeline "1280x800"x59.8   83.50  1280 1352 1480 1680  800 803 809 831 -hsync +vsync (49.7 kHz e)
+[   116.302] (II) modeset(0): Modeline "1280x800"x59.9   71.00  1280 1328 1360 1440  800 803 809 823 +hsync -vsync (49.3 kHz e)
+[   116.302] (II) modeset(0): Modeline "1280x768"x59.9   79.50  1280 1344 1472 1664  768 771 778 798 -hsync +vsync (47.8 kHz e)
+[   116.302] (II) modeset(0): Modeline "1280x768"x60.0   68.25  1280 1328 1360 1440  768 771 778 790 +hsync -vsync (47.4 kHz e)
+[   116.302] (II) modeset(0): Modeline "1280x720"x60.0   74.25  1280 1390 1430 1650  720 725 730 750 +hsync +vsync (45.0 kHz e)
+[   116.302] (II) modeset(0): Modeline "1024x768"x60.0   65.00  1024 1048 1184 1344  768 771 777 806 -hsync -vsync (48.4 kHz e)
+[   116.302] (II) modeset(0): Modeline "800x600"x60.3   40.00  800 840 968 1056  600 601 605 628 +hsync +vsync (37.9 kHz e)
+[   116.302] (II) modeset(0): Modeline "800x600"x56.2   36.00  800 824 896 1024  600 601 603 625 +hsync +vsync (35.2 kHz e)
+[   116.302] (II) modeset(0): Modeline "848x480"x60.0   33.75  848 864 976 1088  480 486 494 517 +hsync +vsync (31.0 kHz e)
+[   116.302] (II) modeset(0): Modeline "640x480"x59.9   25.18  640 656 752 800  480 490 492 525 -hsync -vsync (31.5 kHz e)
+[   116.303] (II) modeset(0): EDID for output Virtual-2
+[   116.303] (II) modeset(0): EDID for output Virtual-3
+[   116.303] (II) modeset(0): EDID for output Virtual-4
+[   116.303] (II) modeset(0): EDID for output Virtual-5
+[   116.303] (II) modeset(0): EDID for output Virtual-6
+[   116.303] (II) modeset(0): EDID for output Virtual-7
+[   116.303] (II) modeset(0): EDID for output Virtual-8
+[   116.303] (II) modeset(0): Output Virtual-1 connected
+[   116.303] (II) modeset(0): Output Virtual-2 disconnected
+[   116.303] (II) modeset(0): Output Virtual-3 disconnected
+[   116.303] (II) modeset(0): Output Virtual-4 disconnected
+[   116.303] (II) modeset(0): Output Virtual-5 disconnected
+[   116.303] (II) modeset(0): Output Virtual-6 disconnected
+[   116.303] (II) modeset(0): Output Virtual-7 disconnected
+[   116.303] (II) modeset(0): Output Virtual-8 disconnected
+[   116.303] (II) modeset(0): Using exact sizes for initial modes
+[   116.303] (II) modeset(0): Output Virtual-1 using initial mode 1280x800 +0+0
+[   116.303] (==) modeset(0): Using gamma correction (1.0, 1.0, 1.0)
+[   116.303] (==) modeset(0): DPI set to (96, 96)
+[   116.303] (II) Loading sub module "fb"
+[   116.303] (II) LoadModule: "fb"
+[   116.303] (II) Module "fb" already built-in
+[   116.303] (II) UnloadModule: "fbdev"
+[   116.303] (II) Unloading fbdev
+[   116.303] (II) UnloadSubModule: "fbdevhw"
+[   116.303] (II) Unloading fbdevhw
+[   116.303] (II) UnloadModule: "vesa"
+[   116.303] (II) Unloading vesa
+[   116.413] (==) modeset(0): Backing store enabled
+[   116.413] (==) modeset(0): Silken mouse enabled
+[   116.414] (II) modeset(0): Initializing kms color map for depth 24, 8 bpc.
+[   116.414] (==) modeset(0): DPMS enabled
+[   116.414] (II) modeset(0): [DRI2] Setup complete
+[   116.414] (II) modeset(0): [DRI2]   DRI driver: vmwgfx
+[   116.414] (II) modeset(0): [DRI2]   VDPAU driver: vmwgfx
+[   116.414] (II) Initializing extension Generic Event Extension
+[   116.414] (II) Initializing extension SHAPE
+[   116.414] (II) Initializing extension MIT-SHM
+[   116.414] (II) Initializing extension XInputExtension
+[   116.414] (II) Initializing extension XTEST
+[   116.414] (II) Initializing extension BIG-REQUESTS
+[   116.414] (II) Initializing extension SYNC
+[   116.414] (II) Initializing extension XKEYBOARD
+[   116.414] (II) Initializing extension XC-MISC
+[   116.414] (II) Initializing extension SECURITY
+[   116.415] (II) Initializing extension XFIXES
+[   116.415] (II) Initializing extension RENDER
+[   116.415] (II) Initializing extension RANDR
+[   116.415] (II) Initializing extension COMPOSITE
+[   116.415] (II) Initializing extension DAMAGE
+[   116.415] (II) Initializing extension MIT-SCREEN-SAVER
+[   116.415] (II) Initializing extension DOUBLE-BUFFER
+[   116.415] (II) Initializing extension RECORD
+[   116.415] (II) Initializing extension DPMS
+[   116.415] (II) Initializing extension Present
+[   116.415] (II) Initializing extension DRI3
+[   116.416] (II) Initializing extension X-Resource
+[   116.416] (II) Initializing extension XVideo
+[   116.416] (II) Initializing extension XVideo-MotionCompensation
+[   116.416] (II) Initializing extension SELinux
+[   116.416] (II) SELinux: Disabled on system
+[   116.416] (II) Initializing extension GLX
+[   116.718] (II) AIGLX: Loaded and initialized vmwgfx
+[   116.719] (II) GLX: Initialized DRI2 GL provider for screen 0
+[   116.719] (II) Initializing extension XFree86-VidModeExtension
+[   116.719] (II) Initializing extension XFree86-DGA
+[   116.719] (II) Initializing extension XFree86-DRI
+[   116.719] (II) Initializing extension DRI2
+[   116.719] (II) modeset(0): Damage tracking initialized
+[   116.719] (II) modeset(0): Setting screen physical size to 338 x 211
+[   121.083] (II) config/udev: Adding input device VirtualBox mouse integration (/dev/input/event6)
+[   121.084] (**) VirtualBox mouse integration: Applying InputClass "libinput pointer catchall"
+[   121.084] (II) LoadModule: "libinput"
+[   121.084] (II) Loading /usr/lib/xorg/modules/input/libinput_drv.so
+[   121.697] (II) Module libinput: vendor="X.Org Foundation"
+[   121.697] 	compiled for 1.21.1.18, module version = 1.5.0
+[   121.697] 	Module class: X.Org XInput Driver
+[   121.697] 	ABI class: X.Org XInput driver, version 24.4
+[   121.697] (II) Using input driver 'libinput' for 'VirtualBox mouse integration'
+[   121.697] (**) VirtualBox mouse integration: always reports core events
+[   121.697] (**) Option "Device" "/dev/input/event6"
+[   122.492] (II) event6  - VirtualBox mouse integration: is tagged by udev as: Mouse
+[   122.493] (II) event6  - VirtualBox mouse integration: device is a pointer
+[   122.496] (II) event6  - VirtualBox mouse integration: device removed
+[   122.503] (**) Option "config_info" "udev:/sys/devices/pci0000:00/0000:00:04.0/input/input7/event6"
+[   122.503] (II) XINPUT: Adding extended input device "VirtualBox mouse integration" (type: MOUSE, id 6)
+[   122.503] (**) Option "AccelerationScheme" "none"
+[   122.503] (**) VirtualBox mouse integration: (accel) selected scheme none/0
+[   122.503] (**) VirtualBox mouse integration: (accel) acceleration factor: 2.000
+[   122.503] (**) VirtualBox mouse integration: (accel) acceleration threshold: 4
+[   122.509] (II) event6  - VirtualBox mouse integration: is tagged by udev as: Mouse
+[   122.512] (II) event6  - VirtualBox mouse integration: device is a pointer
+[   122.515] (II) config/udev: Adding input device VirtualBox mouse integration (/dev/input/js1)
+[   122.515] (II) No input driver specified, ignoring this device.
+[   122.515] (II) This device may have been added with another device file.
+[   122.519] (II) config/udev: Adding input device VirtualBox mouse integration (/dev/input/mouse2)
+[   122.519] (II) No input driver specified, ignoring this device.
+[   122.519] (II) This device may have been added with another device file.
+[   122.521] (II) config/udev: Adding input device VirtualBox USB Tablet (/dev/input/event5)
+[   122.521] (**) VirtualBox USB Tablet: Applying InputClass "libinput pointer catchall"
+[   122.521] (II) Using input driver 'libinput' for 'VirtualBox USB Tablet'
+[   122.521] (**) VirtualBox USB Tablet: always reports core events
+[   122.521] (**) Option "Device" "/dev/input/event5"
+[   122.577] (II) event5  - VirtualBox USB Tablet: is tagged by udev as: Mouse
+[   122.579] (II) event5  - VirtualBox USB Tablet: device is a pointer
+[   122.579] (II) event5  - VirtualBox USB Tablet: device removed
+[   122.602] (**) Option "config_info" "udev:/sys/devices/pci0000:00/0000:00:06.0/usb2/2-1/2-1:1.0/0003:80EE:0021.0001/input/input6/event5"
+[   122.602] (II) XINPUT: Adding extended input device "VirtualBox USB Tablet" (type: MOUSE, id 7)
+[   122.602] (**) Option "AccelerationScheme" "none"
+[   122.602] (**) VirtualBox USB Tablet: (accel) selected scheme none/0
+[   122.602] (**) VirtualBox USB Tablet: (accel) acceleration factor: 2.000
+[   122.602] (**) VirtualBox USB Tablet: (accel) acceleration threshold: 4
+[   122.660] (II) event5  - VirtualBox USB Tablet: is tagged by udev as: Mouse
+[   122.660] (II) event5  - VirtualBox USB Tablet: device is a pointer
+[   122.664] (II) config/udev: Adding input device VirtualBox USB Tablet (/dev/input/js0)
+[   122.664] (II) No input driver specified, ignoring this device.
+[   122.664] (II) This device may have been added with another device file.
+[   122.667] (II) config/udev: Adding input device VirtualBox USB Tablet (/dev/input/mouse1)
+[   122.667] (II) No input driver specified, ignoring this device.
+[   122.667] (II) This device may have been added with another device file.
+[   122.669] (II) config/udev: Adding input device Video Bus (/dev/input/event3)
+[   122.669] (**) Video Bus: Applying InputClass "libinput keyboard catchall"
+[   122.669] (**) Video Bus: Applying InputClass "system-keyboard"
+[   122.669] (II) Using input driver 'libinput' for 'Video Bus'
+[   122.669] (**) Video Bus: always reports core events
+[   122.669] (**) Option "Device" "/dev/input/event3"
+[   122.672] (II) event3  - Video Bus: is tagged by udev as: Keyboard
+[   122.673] (II) event3  - Video Bus: device is a keyboard
+[   122.673] (II) event3  - Video Bus: device removed
+[   122.687] (**) Option "config_info" "udev:/sys/devices/pci0000:00/acpi.video_bus.0/input/input4/event3"
+[   122.687] (II) XINPUT: Adding extended input device "Video Bus" (type: KEYBOARD, id 8)
+[   122.687] (**) Option "xkb_model" "pc105"
+[   122.687] (**) Option "xkb_layout" "gb"
+[   122.687] (WW) Option "xkb_variant" requires a string value
+[   122.813] (II) event3  - Video Bus: is tagged by udev as: Keyboard
+[   122.813] (II) event3  - Video Bus: device is a keyboard
+[   122.816] (II) config/udev: Adding input device Power Button (/dev/input/event0)
+[   122.816] (**) Power Button: Applying InputClass "libinput keyboard catchall"
+[   122.816] (**) Power Button: Applying InputClass "system-keyboard"
+[   122.816] (II) Using input driver 'libinput' for 'Power Button'
+[   122.816] (**) Power Button: always reports core events
+[   122.816] (**) Option "Device" "/dev/input/event0"
+[   122.818] (II) event0  - Power Button: is tagged by udev as: Keyboard
+[   122.818] (II) event0  - Power Button: device is a keyboard
+[   122.818] (II) event0  - Power Button: device removed
+[   122.826] (**) Option "config_info" "udev:/sys/devices/platform/LNXPWRBN:00/input/input0/event0"
+[   122.826] (II) XINPUT: Adding extended input device "Power Button" (type: KEYBOARD, id 9)
+[   122.826] (**) Option "xkb_model" "pc105"
+[   122.826] (**) Option "xkb_layout" "gb"
+[   122.826] (WW) Option "xkb_variant" requires a string value
+[   122.828] (II) event0  - Power Button: is tagged by udev as: Keyboard
+[   122.828] (II) event0  - Power Button: device is a keyboard
+[   122.830] (II) config/udev: Adding input device Sleep Button (/dev/input/event1)
+[   122.830] (**) Sleep Button: Applying InputClass "libinput keyboard catchall"
+[   122.830] (**) Sleep Button: Applying InputClass "system-keyboard"
+[   122.830] (II) Using input driver 'libinput' for 'Sleep Button'
+[   122.830] (**) Sleep Button: always reports core events
+[   122.830] (**) Option "Device" "/dev/input/event1"
+[   122.832] (II) event1  - Sleep Button: is tagged by udev as: Keyboard
+[   122.832] (II) event1  - Sleep Button: device is a keyboard
+[   122.832] (II) event1  - Sleep Button: device removed
+[   122.836] (**) Option "config_info" "udev:/sys/devices/platform/LNXSLPBN:00/input/input1/event1"
+[   122.836] (II) XINPUT: Adding extended input device "Sleep Button" (type: KEYBOARD, id 10)
+[   122.836] (**) Option "xkb_model" "pc105"
+[   122.836] (**) Option "xkb_layout" "gb"
+[   122.836] (WW) Option "xkb_variant" requires a string value
+[   122.839] (II) event1  - Sleep Button: is tagged by udev as: Keyboard
+[   122.840] (II) event1  - Sleep Button: device is a keyboard
+[   122.841] (II) config/udev: Adding input device AT Translated Set 2 keyboard (/dev/input/event2)
+[   122.841] (**) AT Translated Set 2 keyboard: Applying InputClass "libinput keyboard catchall"
+[   122.841] (**) AT Translated Set 2 keyboard: Applying InputClass "system-keyboard"
+[   122.841] (II) Using input driver 'libinput' for 'AT Translated Set 2 keyboard'
+[   122.841] (**) AT Translated Set 2 keyboard: always reports core events
+[   122.841] (**) Option "Device" "/dev/input/event2"
+[   122.843] (II) event2  - AT Translated Set 2 keyboard: is tagged by udev as: Keyboard
+[   122.843] (II) event2  - AT Translated Set 2 keyboard: device is a keyboard
+[   122.845] (II) event2  - AT Translated Set 2 keyboard: device removed
+[   122.850] (**) Option "config_info" "udev:/sys/devices/platform/i8042/serio0/input/input2/event2"
+[   122.850] (II) XINPUT: Adding extended input device "AT Translated Set 2 keyboard" (type: KEYBOARD, id 11)
+[   122.850] (**) Option "xkb_model" "pc105"
+[   122.850] (**) Option "xkb_layout" "gb"
+[   122.850] (WW) Option "xkb_variant" requires a string value
+[   122.852] (II) event2  - AT Translated Set 2 keyboard: is tagged by udev as: Keyboard
+[   122.853] (II) event2  - AT Translated Set 2 keyboard: device is a keyboard
+[   122.857] (II) config/udev: Adding input device ImExPS/2 Generic Explorer Mouse (/dev/input/event4)
+[   122.857] (**) ImExPS/2 Generic Explorer Mouse: Applying InputClass "libinput pointer catchall"
+[   122.857] (II) Using input driver 'libinput' for 'ImExPS/2 Generic Explorer Mouse'
+[   122.857] (**) ImExPS/2 Generic Explorer Mouse: always reports core events
+[   122.857] (**) Option "Device" "/dev/input/event4"
+[   122.860] (II) event4  - ImExPS/2 Generic Explorer Mouse: is tagged by udev as: Mouse
+[   122.860] (II) event4  - ImExPS/2 Generic Explorer Mouse: emulating high-resolution scroll wheel events.
+[   122.861] (II) event4  - ImExPS/2 Generic Explorer Mouse: device is a pointer
+[   122.861] (II) event4  - ImExPS/2 Generic Explorer Mouse: device removed
+[   122.878] (II) libinput: ImExPS/2 Generic Explorer Mouse: Step value 0 was provided, libinput Fallback acceleration function is used.
+[   122.878] (II) libinput: ImExPS/2 Generic Explorer Mouse: Step value 0 was provided, libinput Fallback acceleration function is used.
+[   122.878] (II) libinput: ImExPS/2 Generic Explorer Mouse: Step value 0 was provided, libinput Fallback acceleration function is used.
+[   122.878] (**) Option "config_info" "udev:/sys/devices/platform/i8042/serio1/input/input5/event4"
+[   122.878] (II) XINPUT: Adding extended input device "ImExPS/2 Generic Explorer Mouse" (type: MOUSE, id 12)
+[   122.879] (**) Option "AccelerationScheme" "none"
+[   122.879] (**) ImExPS/2 Generic Explorer Mouse: (accel) selected scheme none/0
+[   122.879] (**) ImExPS/2 Generic Explorer Mouse: (accel) acceleration factor: 2.000
+[   122.879] (**) ImExPS/2 Generic Explorer Mouse: (accel) acceleration threshold: 4
+[   122.880] (II) event4  - ImExPS/2 Generic Explorer Mouse: is tagged by udev as: Mouse
+[   122.880] (II) event4  - ImExPS/2 Generic Explorer Mouse: emulating high-resolution scroll wheel events.
+[   122.881] (II) event4  - ImExPS/2 Generic Explorer Mouse: device is a pointer
+[   122.882] (II) config/udev: Adding input device ImExPS/2 Generic Explorer Mouse (/dev/input/mouse0)
+[   122.882] (II) No input driver specified, ignoring this device.
+[   122.882] (II) This device may have been added with another device file.
+[   272.965] (II) event6  - VirtualBox mouse integration: device removed
+[   274.122] (II) event6  - VirtualBox mouse integration: is tagged by udev as: Mouse
+[   274.122] (II) event6  - VirtualBox mouse integration: device is a pointer
+[   278.811] (II) modeset(0): Allocate new frame buffer 4096x2160 stride
+[   282.081] (II) modeset(0): Allocate new frame buffer 1280x800 stride

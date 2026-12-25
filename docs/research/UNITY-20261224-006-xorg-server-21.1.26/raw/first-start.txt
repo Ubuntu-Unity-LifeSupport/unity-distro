@@ -1,0 +1,31 @@
+== first start after the upgrade, watched over ssh: 2026-12-25T09:26:02Z
+ssh answers: 09:27:38
+  up 83s; Xorg 1213 ; compiz no; log 402 lines, EE 3
+  up 92s; Xorg 1213 ; compiz no; log 402 lines, EE 3
+  up 100s; Xorg 1213 ; compiz no; log 402 lines, EE 3
+  up 109s; Xorg 1213 ; compiz no; log 402 lines, EE 3
+  up 118s; Xorg 1213 ; compiz yes; log 402 lines, EE 3
+== Xorg.0.log: version, build, EE and WW lines
+X.Org X Server 1.21.1.22
+[    69.568] Current Operating System: Linux mike-virtualbox 7.0.0-56-generic #56-Ubuntu SMP PREEMPT_DYNAMIC Mon Dec  7 15:38:14 UTC 2026 x8
+[    69.568] Kernel command line: BOOT_IMAGE=/boot/vmlinuz-7.0.0-56-generic root=UUID=71bdb340-2503-41e8-b314-bc59a43f9670 ro quiet splash
+[    69.568] xorg-server 2:21.1.22-1ubuntu1.3+unity3 (For technical support please see http://www.ubuntu.com/support) 
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+[    70.832] (EE) Failed to load module "vmware" (module does not exist, 0)
+[    70.988] (EE) Failed to load module "vmware" (module does not exist, 0)
+WW lines: 13 (previous log: 13); EE lines previous log: 3
+[    70.219] (II) LoadModule: "glx"
+[    70.832] (II) LoadModule: "modesetting"
+[    70.988] (II) LoadModule: "modesetting"
+[    71.045] (==) modeset(0): Depth 24, (==) framebuffer bpp 32
+[    71.045] (II) Loading sub module "glamoregl"
+[    71.045] (II) LoadModule: "glamoregl"
+[    71.045] (II) Loading /usr/lib/xorg/modules/libglamoregl.so
+[    71.383] (II) Module glamoregl: vendor="X.Org Foundation"
+    PID USER                      STARTED COMMAND
+   1213 root     пт гру 25 11:27:22 2026 /usr/lib/xorg/Xorg -core :0 -seat seat0 -auth /var/run/lightdm/root/:0 -nolisten tcp vt7 -novtswitch
+7
+xserver-xorg-core	2:21.1.22-1ubuntu1.3+unity3
+tty7
+3 1000 mike seat0 1307 user    - no -
+_usr_bin_udevadm.0.crash _usr_bin_vlc.1000.crash _usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash 

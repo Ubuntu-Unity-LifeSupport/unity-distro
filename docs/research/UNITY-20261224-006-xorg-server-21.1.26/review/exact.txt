@@ -1,0 +1,21 @@
+carried patches applied on tag xorg-server-21.1.22: 81 (0 without a commit id in their first line)
+difference to tag xorg-server-21.1.26 with the carried patches only:
+ 10 files changed, 133 insertions(+), 10 deletions(-)
+.gitlab-ci.yml config/udev.c configure.ac hw/xfree86/common/xf86platformBus.c hw/xquartz/GL/Makefile.am hw/xquartz/GL/indirect.c hw/xquartz/GL/meson.build hw/xquartz/X11Application.m hw/xquartz/xpr/dri.c meson.build 
+adding the commits of the range that are not carried:
+  added    8570e9fce xserver 21.1.23
+  added    834b40674 xquartz/GL: silence OpenGL deprecation warnings
+  added    b0be3a9e5 xquartz/GL: advertise GLX_ARB_create_context and _profile
+  added    65d790bd2 xserver 21.1.24
+  added    61cc2b45d xquartz: Activate the app via xp_window_activate() in -set_front_process:
+  added    4430eab7d gitlab CI: add workflow rules
+  added    05c4d5775 ci: Prevent duplicate pipelines for MRs
+  added    24688ccd0 xquartz/GL: Log failures on the indirect GLX make-current path
+  added    431125a21 xfree86: set GPU screen FB/DGA defaults on runtime hotplug
+  added    640a96717 config/udev: guard against NULL subsystem in fallback bus id
+  added    0fb16f3da damage: Unlink a damage from the list it was actually inserted on
+  added    edc1b378f xserver 21.1.25
+  added    a10192e7c Revert "damage: Unlink a damage from the list it was actually inserted on"
+  added    7dbd8d0dd xserver 21.1.26
+difference to tag xorg-server-21.1.26 after that:
+RESULT: the tree equals xorg-server-21.1.26

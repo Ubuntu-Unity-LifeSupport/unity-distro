@@ -1,0 +1,70 @@
+# UNITY-20261224-006: the carried patches against their upstream commits
+# Upstream: gitlab.freedesktop.org/xorg/xserver, server-21.1-branch, xorg-server-21.1.24..xorg-server-21.1.26 (60 commits).
+# Each patch file names its commit in its first line. Compared mechanically: git patch-id --stable of the file and of
+# `git show` of the commit (a hash of the diff without line numbers and whitespace), and the added/removed lines per file.
+# Context lines cannot differ: the files are git format-patch output of the commits, not refreshed against our tree.
+# no | commit | subject | CVE | comparison
+0001 | 85661fec2 | modesetting: Check for NULL mode_output before printing warning messag | - | patch-id equal, changed lines equal
+0002 | 368ff1d58 | fb: Don't widen the planemask over padding bits when ROOTLESS_SAFEALPH | - | patch-id equal, changed lines equal
+0003 | 62758ed35 | xorg.conf.man: Fix escape sequence typo | - | patch-id equal, changed lines equal
+0004 | 05ddf2f83 | enhance: popen-fdopen-error-handling | - | patch-id equal, changed lines equal
+0005 | a8aa186db | xkb: Fix -Wcalloc-transposed-args warning in _XkbCopyGeom() | - | patch-id equal, changed lines equal
+0006 | 6710bc2fc | xf86: prevent passing NULL pointer as strcpy destination | - | patch-id equal, changed lines equal
+0007 | 8be31cfe6 | xf86: prevent passing NULL pointer as strcat() destination | - | patch-id equal, changed lines equal
+0008 | 9ac6dd950 | xf86: silence -Wanalyzer-possible-null-dereference warning in parser | - | patch-id equal, changed lines equal
+0009 | 9f933f5e6 | test: silence -Wanalyzer-null-argument warnings in strndup tests | - | patch-id equal, changed lines equal
+0010 | 04a8af363 | exa: silence -Wold-style-declaration warning from gcc 16 | - | patch-id equal, changed lines equal
+0011 | 4a55d1ddb | xf86: handle malloc failure in DoSubstitution() | - | patch-id equal, changed lines equal
+0012 | abe654772 | Handle -Wimplicit-fallthrough warnings from gcc 16.1 | - | patch-id equal, changed lines equal
+0013 | 9b6673ece | meson: only install dri3.h if building dri3 support | - | patch-id equal, changed lines equal
+0014 | 608f870d9 | Xi: byte-swap DeviceChanged valuator and scroll data | - | patch-id equal, changed lines equal
+0015 | 5ca3b07fa | Xi: byte-swap XIQueryDevice ScrollClass flags | - | patch-id equal, changed lines equal
+0016 | d3d92167d | RegionValidate: Fix double free of badreg->data on the error path | - | patch-id equal, changed lines equal
+0017 | 1bef8d9fd | meson: Fix build on FreeBSD/powerpc* | - | patch-id equal, changed lines equal
+0018 | 5981d49e9 | meson: check cpu_family() instead of cpu() | - | patch-id equal, changed lines equal
+0019 | 0cfe06578 | xkb: Guard XkbAdjustGroup() against a keymap with no groups | - | patch-id equal, changed lines equal
+0020 | c1f87673a | xkb: Default to one group whenever a keymap reports none | - | patch-id equal, changed lines equal
+0021 | e43063a23 | xkb: Never recompute a keymap's group count down to zero | - | patch-id equal, changed lines equal
+0022 | be8da1869 | xkb: Keep the group counts of a loaded keymap in range | - | patch-id equal, changed lines equal
+0023 | 1eb172748 | xf86: mark wasset unused in xf86UnblockSIGIO() compatibility wrapper | - | patch-id equal, changed lines equal
+0024 | cd6e05243 | glamor: Set `need_free_region` immediately after pixman region allocat | - | patch-id equal, changed lines equal
+0025 | c724006ee | xkb: NULL text pointer after free in _CheckSetDoodad error path | CVE-2026-88812 | patch-id equal, changed lines equal
+0026 | 5ec0535af | xkb: allocate names->keys to MAP_LENGTH in XkbAllocNames | CVE-2026-93520 | patch-id equal, changed lines equal
+0027 | 558ba8f78 | xkb: widen size_syms, num_syms, size_acts, num_acts to unsigned int | CVE-2026-93518 | patch-id equal, changed lines equal
+0028 | 927ee1282 | xkb: fix CheckKeySyms overwriting request-range symsPerKey entries | CVE-2026-93524 | patch-id equal, changed lines equal
+0029 | 00ce692c7 | randr: fix size and offset in RRChangeProviderProperty PrependMode | CVE-2026-93521 | patch-id equal, changed lines equal
+0030 | aa56160fa | Xi: validate modifier values in ProcXIPassiveUngrabDevice | CVE-2026-93523 | patch-id equal, changed lines equal
+0031 | 3961cdca4 | glx: validate dataBytes against cmdlen in RenderLarge first request | CVE-2026-93517 | patch-id equal, changed lines equal
+0032 | a469f98bc | present: unlink notifies from window list in present_clear_window_noti | CVE-2026-93515 | patch-id equal, changed lines equal
+0033 | 9442a53c1 | dix: remove passive grabs referencing a device on removal | CVE-2026-93516 | patch-id equal, changed lines equal
+0034 | 9c3880d07 | Xi: add bounds check for barrier events in input_constrain_cursor | CVE-2026-93519 | patch-id equal, changed lines equal
+0035 | 4c9c345d2 | Xi: clean up gesture sprite traces in WindowGone | CVE-2026-93536 | patch-id equal, changed lines equal
+0036 | 59d09692e | meson: don't build the int10 helpers for the stub backend | - | patch-id equal, changed lines equal
+0037 | 4a1a50b53 | Xi: avoid memory leak when hitting bounds check for barrier events | CVE-2026-93519 | patch-id equal, changed lines equal
+0038 | 8ffcbd09c | Xi: fix event_id & time delta in generated barrier events | CVE-2026-93519 | patch-id equal, changed lines equal
+0039 | 74314086f | xkb: fix typo in sizeof expression | - | patch-id equal, changed lines equal
+0040 | 0fb6041ca | meson: use the right cpu family name for 32-bit x86 in int10 | - | patch-id equal, changed lines equal
+0041 | d88f0f7fd | xfree86: bound EDID DS_RANGES against hsync/vrefresh array size | CVE-2026-109091 | patch-id equal, changed lines equal
+0042 | 56e4ab6e8 | test: cover EDID DS_RANGES overflow of hsync/vrefresh arrays | CVE-2026-109091 | patch-id equal, changed lines equal
+0043 | a4d7800f0 | Xv: prevent overflow in shared-memory bounds check | CVE-2026-109092 | patch-id equal, changed lines equal
+0044 | 99ce069ae | XTest: validate valuator range before writing | CVE-2026-109093 | patch-id equal, changed lines equal
+0045 | a3899d75e | XRes: prevent overflow in client ID request size | CVE-2026-109904 | patch-id equal, changed lines equal
+0046 | a59678e49 | XRes: prevent overflow in resource bytes swap path | CVE-2026-109094 | patch-id equal, changed lines equal
+0047 | 99e647e91 | glamor: prevent overflow in Xv image size calculation | CVE-2026-109095 | patch-id equal, changed lines equal
+0048 | 1376ac1f0 | Xv: reject negative image size in PutImage | CVE-2026-109096 | patch-id equal, changed lines equal
+0049 | a11d070e4 | Xv: reject negative image size in QueryImageAttributes | CVE-2026-109903 | patch-id equal, changed lines equal
+
+49 patches; 0 differ from their commit; order equals upstream order: yes
+
+Commits of the range not carried (11):
+  61cc2b45d xquartz: Activate the app via xp_window_activate() in -set_front_process:
+  4430eab7d gitlab CI: add workflow rules
+  05c4d5775 ci: Prevent duplicate pipelines for MRs
+  24688ccd0 xquartz/GL: Log failures on the indirect GLX make-current path
+  8d604fa14 Fix use-after-free caused by duplicate glyphs in one glyphset
+  431125a21 xfree86: set GPU screen FB/DGA defaults on runtime hotplug
+  640a96717 config/udev: guard against NULL subsystem in fallback bus id
+  0fb16f3da damage: Unlink a damage from the list it was actually inserted on
+  edc1b378f xserver 21.1.25
+  a10192e7c Revert "damage: Unlink a damage from the list it was actually inserted on"
+  7dbd8d0dd xserver 21.1.26

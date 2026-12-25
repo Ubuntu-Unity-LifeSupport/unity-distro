@@ -1,0 +1,10 @@
+InRelease signature (gpgv, /usr/share/keyrings/debian-archive-keyring.gpg): rc 0; gpgv: Good signature from "Debian Archive Automatic Signing Key (12/bookworm) <ftpmaster@debian.org>" | gpgv: Good signature from "Debian Archive Automatic Signing Key (13/trixie) <ftpmaster@debian.org>"
+Sources.xz against InRelease: sha256 and size equal
+Debian unstable xorg-server 2:21.1.26-1, files: xorg-server_21.1.26-1.dsc, xorg-server_21.1.26.orig.tar.gz, xorg-server_21.1.26.orig.tar.gz.asc, xorg-server_21.1.26-1.diff.gz
+  xorg-server_21.1.26.orig.tar.gz: sha256 equals the Sources entry (023f05307350a364...)
+  xorg-server_21.1.26.orig.tar.gz.asc: sha256 equals the Sources entry (3d82e55f28a83e4c...)
+tarball xorg-server_21.1.26.orig.tar.gz: 1661 files; git tag xorg-server-21.1.26: 1587 files; in both: 1548
+files in both that differ: 0 []
+only in the tarball: 113 (of them source-like and not generated-looking: ['hw/xwin/winprefslex.c', 'hw/xwin/winprefsyacc.c', 'hw/xwin/winprefsyacc.h'])
+only in git: 39 (.c/.h among them: ['damageext/damageext.h', 'hw/xfree86/os-support/bsd/bsd_ev56.c', 'hw/xfree86/os-support/linux/lnx_ev56.c', 'hw/xfree86/os-support/shared/platform_noop.c', 'hw/xquartz/GL/glcontextmodes.c', 'hw/xquartz/GL/glcontextmodes.h', 'hw/xwin/winauth.h'])
+RESULT: every file present in both the Debian orig tarball and our git tag is identical
