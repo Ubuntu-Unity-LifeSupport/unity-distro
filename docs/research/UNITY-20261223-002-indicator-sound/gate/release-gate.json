@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261223-002",
+  "package": "indicator-sound",
+  "target_series": "resolute",
+  "candidate_version": "12.10.2+18.10.20180612-0ubuntu7+unity2",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/a/unity-distro-1223-002/packages/indicator-sound",
+  "source_remote_ref": "origin/a/UNITY-20261223-002",
+  "source_commit": "e1e957d3c34125a212c32e57fc58b9b5f1e18fc2",
+  "source_tree_hash": "e9a4102cb0cefcf03316fd17abf7af0a907d395f",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "PASS, REVIEWED: round 1 INCOMPLETE on records, round 2 PASS. The verifier operated no VM: it checked the diff against the three defects, the changelog (additions only, UTC), the build bound to its commit, the .deb's hash, the binaries of +unity1 and +unity2 (only the service binary and the changelog differ; the three changes show in the disassembly), that no test runs in the build, and every number and before/after cell of the card against its raw file. All rows from the test machine are the implementer's and were not repeated by the verifier.",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261223-002"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261223-002-indicator-sound/build/UNITY-20261223-002-indicator-sound-build-manifest.json",
+    "sha256": "5b54b9c1d3a56607e47cab6a4e5df7c7e89167abee7a490c50477f66496a8968"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261223-002-indicator-sound/gate/evidence-manifest.json",
+    "sha256": "2723ca1f38ef4dc4ddffd992c757a4b77e747df6727b83e255d18c3dcc5a0322"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261223-002-indicator-sound/gate/target-test.txt",
+        "sha256": "77829e2d2f9a482b06d3c0c6593bf158a7ef58811d8961f3b14d19f647aee2c3"
+      },
+      "debs": {
+        "indicator-sound_12.10.2+18.10.20180612-0ubuntu7+unity2_amd64.deb": "8c364726220aad650e9c2125b2956228e315f42e43b0efa6a2c4c65d60e7075c"
+      }
+    }
+  }
+}
