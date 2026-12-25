@@ -11,10 +11,11 @@ mapping). Test machine: VirtualBox, the fully published stack; clock equal to an
 Rows (raw files under ../raw/, pictures under ../pictures/, scripts under ../tests/):
 - 33 lens rows before (+unity27) and after (+unity28), each telling which lens opened: with ru or Greek active every
   key opens its own lens and no letter is typed (before: nothing opened, the letter was typed); French, German and us
-  rows unchanged (lens2-f1-before-unity27-read.txt, lens2-g1-after-unity28-read.txt).
+  rows unchanged (lens2-f1-before-unity27-read.txt, lens2-g2-after-unity28-read.txt; first after run: lens2-g1-...).
 - overlay with Super held: lens letters Latin with us and ru; Super+T and Super+1 with us and ru; Super+F with the
   Dash open; Super+D (no shortcut) types its letter as before (extra-x1-after-unity28.txt, extra-x1-read.txt).
-- lock: Super+L and Ctrl+Alt+L with us and ru; one lock by idleness; unlocked 45 s after the unlock (lock-rows-unity28.txt).
+- lock: Super+L and Ctrl+Alt+L with us and ru (lock-rows-unity28.txt); one lock by idleness, unlocked 45 s after the
+  unlock (idle-lock-i1-unity28.txt).
 - smoke before and on +unity28: equal. Stack comparison on +unity28: the five unity packages differ; after the way
   back to +unity27 from the repository and a new login: 0 of 59 differ.
 Unit test (not on target; ../unit/): TestShortcutForKeycode in a chroot, 17 of 17 pass, three mutants fail.
