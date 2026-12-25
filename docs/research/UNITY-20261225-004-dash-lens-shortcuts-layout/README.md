@@ -113,6 +113,28 @@ The call in `unityshell.cpp` itself is covered by the 33 rows, not by a unit tes
 Which of our packages run tests at build at all was scanned from the committed build logs for docs/TESTING.md:
 `raw/build-tests-scan.txt`.
 
+## Known limit, found by the live check: the first press after a switch sometimes misses (UNITY-20261225-008)
+
+After the release, on the published +unity28 from the repository (`raw/live-install.txt`: the five fetched files have
+the tested build's sha256; new login), the 33 rows were run again: 31 as in the two after runs, and 2 missed
+(`raw/lens2-v1-live-unity28-read.txt`): "us+ru, ru active, key A" and "ru+us, ru active, key A", each the first key
+press after the layout had been changed. The following keys in the same layout opened their lenses.
+
+A series for it (`tests/afterswitch.py`, `raw/afterswitch-s1-live-unity28.txt`, `raw/afterswitch-s1-read.txt`): switch
+to ru, then Super+A after 0.3, 0.6, 1, 2 and 4 s, three times each.
+- Switch with Super+Space: 13 of 15 opened; the misses were at 0.3 s and at 2.0 s, the Cyrillic letter went to the
+  desktop (`pictures/afterswitch-misses.png`). Not bound to the delay.
+- Switch by rewriting the list of sources: 15 of 15.
+- With the rows above: about 4 misses in some 45 first presses after a switch to ru; none on a later press in the
+  same layout. The two after runs before the release had none in 8 such presses.
+- The series' Super+T lines ("1 of 3" in every row) are void: the trash window it opened stayed open.
+
+The cause is not established. Ruled out as the simple explanation: a plain X client that asks Xlib for the key code
+of "a" every 20 ms through twenty switches always gets 38, whether or not it refreshes the mapping
+(`tests/kcwatch.py`, `raw/kcwatch-three-modes.txt`). Whether the launcher's shortcuts and the lens shortcuts in a
+Latin layout miss in the same way after a switch is being measured in UNITY-20261225-008, which takes this on.
+Before +unity28 every such press failed, so nothing is worse than it was.
+
 ## Limits
 
 - The key at the US position is used whenever the active layout lacks the letter, whatever other Latin layout the

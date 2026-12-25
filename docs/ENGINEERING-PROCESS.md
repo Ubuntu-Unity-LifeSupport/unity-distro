@@ -729,6 +729,15 @@ caused it.
      gate script runs from. `create_release_gate.py` refuses otherwise
      ("source repository must be a package checkout under packages/"), and
      `publish_aptly.py` does the same.
+   - The package checkout is a full clone, or at least has the task
+     branch's remote-tracking ref fetched before the gate: a
+     `git clone --depth N -b <branch>` tracks that one branch only, so a
+     pushed task branch has no local `refs/remotes/origin/<task branch>`,
+     and `publish_aptly.py` refuses the release ("source commit is not
+     reachable from the specified fetched remote-tracking ref";
+     UNITY-20261225-004). Check with `git merge-base --is-ancestor <commit>
+     refs/remotes/origin/<task branch>` before the four values go out.
+     **[tool]**
    - A build made in another task's worktree therefore cannot be gated.
      Rebuild in this worktree and tie the rebuild to the tested build with
      `tested_build` (rule B). **[tool]**
