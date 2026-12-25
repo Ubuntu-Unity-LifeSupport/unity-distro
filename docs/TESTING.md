@@ -112,14 +112,52 @@ status 2 means the answer is incomplete: an index could not be read, or was
 not the file the archive's InRelease lists. The InRelease signature itself
 is not checked, so this guards against a broken answer, not a forged one.
 
-Run it before each release round and once a week. A `MOVED` line is reported
-to the coordinator the same day; what the newer upload means for us is a
-task of its own. With `--debian` it also prints, as `DEBIAN-NEWER`, the
+Run it by hand before each release round. A timer runs it once a day as
+well (below). A `MOVED` line is reported to the coordinator the same day;
+what the newer upload means for us is a task of its own. With `--debian` it also prints, as `DEBIAN-NEWER`, the
 sources whose upstream version in Debian unstable is newer than our base's:
 a hint to read Debian's changelog and security tracker, which matters most
 where we carry upstream fixes ahead of Ubuntu. The script does not see
 upstream releases that Debian has not packaged, and it only lists sources
 that are not in the series.
+
+Where we carry upstream's releases beyond our base (xorg-server),
+`docs/apt/carried-upstream.json` says up to which upstream version and for
+which version of ours that holds (`since`). `--debian` compares Debian with
+that version: level is silent, Debian ahead is `DEBIAN-NEWER`. An entry is
+believed only for the base it was written for. If its `since` is newer than
+what we publish, if our base is no longer the base of `since` (after a
+rebase the carried patches are checked again and the entry is written
+anew), or if it names a source we do not publish, it is printed as
+`STALE-CARRIED` and not used.
+
+The daily run. `docs/apt/base-check.service` and `base-check.timer` are
+systemd user units for the builder: once a day (06:00 UTC plus a random
+delay, `Persistent=true`) they run
+
+```bash
+scripts/security_base_check.py --debian --alert
+```
+
+from the base checkout. `--alert` changes nothing either: every `MOVED`,
+`BY-HAND`, `PROPOSED`, `DEBIAN-NEWER` and `STALE-CARRIED` row is raised
+once as a coordinator alert (`scripts/alerts.py`, shown on every `taskctl`
+run until acknowledged), keyed by source, state and the other side's
+newest version, so a row is raised again only when that version changes
+(a newer upload in `-proposed` on a source that is already `MOVED`
+included). Three runs in a row that end with exit status 2, whether the
+answer was incomplete or the script itself failed, raise
+`base-check-failing`; runs by hand with `--alert` count too. An alert says
+where to read; it judges nothing and starts nothing.
+
+Check it: `systemctl --user list-timers base-check.timer`,
+`journalctl --user -u base-check.service`. Disable:
+`systemctl --user disable --now base-check.timer`. Install (once, by the
+coordinator's word): copy the two units to `~/.config/systemd/user/`,
+`systemctl --user daemon-reload`, `systemctl --user enable --now
+base-check.timer`. `xorg-watch` (research/xorg-versioning) stays beside
+it: it asks Launchpad every three hours for xorg-server uploads, pending
+ones included, which the indexes do not show.
 
 ## Before installing anything
 

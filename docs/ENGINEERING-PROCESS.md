@@ -267,6 +267,16 @@ that the release cannot be carried.
 - Preserve the exact source diff and explain every changed line. Update
   `docs/PATCHES.md` for carried patches and append a decision to
   `docs/DECISIONS.md` when choosing among materially different approaches.
+- A release that carries upstream's commits beyond the package's base
+  version (xorg-server: upstream point releases on Ubuntu's version)
+  updates `docs/apt/carried-upstream.json` in the same docs branch:
+  `upstream` is the upstream version carried up to, `since` the version of
+  ours that carries it. A rebase onto a newer base version writes the entry
+  anew, after the carried patches have been checked on the new base; until
+  then the check reports the entry as stale. The daily base check (docs/TESTING.md) compares
+  Debian with that entry; a missing or wrong entry makes it cry about a
+  release we already have, or keep silent about one we lack. The verifier
+  of such a release checks the entry against the patches (section 5).
 
 When the session's safety filter stops an agent. **[process]**
 
@@ -298,6 +308,9 @@ patch. It tries to disprove the result by checking:
 - the original scenario still fails on the unmodified version;
 - the patched version fixes that exact scenario;
 - a nearby counterexample or lifecycle path remains correct;
+- for a release that carries upstream's commits beyond its base version,
+  that `docs/apt/carried-upstream.json` names the upstream version the
+  patches really reach and this release's version as `since`;
 - the patch addresses the proven root cause and preserves the invariant;
 - the diff is no broader than needed;
 - every test result the evidence relies on gives its passed, failed and

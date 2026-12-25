@@ -94,6 +94,33 @@ indicator-keyboard, indicator-sound, libcolumbus, nux, overlay-scrollbar:
 no changelog entry above our bases names a CVE or a security fix
 (advisories.md, "Other sources"). Upstream release notes were not read.
 
+### The three that the daily check will name first (added 2026-12-25)
+
+From the first run of the daily base check on, three sources are reported
+once each because Debian unstable has a newer upstream version than our
+base. Read against Debian's own changelogs on 2026-12-25 (every entry above
+our base; lines naming a CVE or a security fix):
+
+- lightdm, Debian 1.33.1-6 against our base 1.32.0-6ubuntu4: 8 entries
+  (1.32.0-7 to 1.33.1-6). One names a security fix, 1.33.1-5 (urgency
+  high): the patch 06_change-user-dirs disabled, CVE-2026-129246. Ours has
+  that fix since +unity3 (see the table above). No other.
+- cinnamon-session, Debian 6.8.1-1 against our base 6.4.2-1: 4 entries
+  (6.6.3-1 to 6.8.1-1), none names a CVE or a security fix.
+- ayatana-indicator-messages, Debian 24.5.2-3 against our base
+  24.5.1-1build1: 3 entries (24.5.2-1 to 24.5.2-3), none names a CVE or a
+  security fix.
+
+So none of the three hides a known security fix that we lack. The alerts
+are true statements about versions and can be acknowledged with this
+paragraph. xorg-server is not among them: docs/apt/carried-upstream.json
+says we carry upstream up to 21.1.26, which is what Debian has; it will be
+named when Debian packages a newer release.
+
+Xwayland is not built from our xorg-server and not installed by our
+desktop. Ubuntu's xwayland for 26.04 has the same notices open; that is
+Ubuntu's package and outside what we publish.
+
 ## Limits
 
 - nux: Ubuntu's tracker search could not be narrowed to the package (its
@@ -109,9 +136,6 @@ no changelog entry above our bases names a CVE or a security fix
 bases"): read-only, prints the sources whose base Ubuntu has overtaken in
 -security or -updates, and with `--debian` those where Debian unstable
 carries a newer upstream version than our base. Its verification is in
-verifier-base-check.md.
-
-Planned as a change of its own: a timer that runs it and reports, like the
-existing xorg-server watch; and a per-source note of how far upstream's
-releases are already carried, without which `--debian` goes on naming
-xorg-server (our base stays 21.1.22 while we carry up to 21.1.26).
+verifier-base-check.md. Since UNITY-20261225-001 it runs once a day from a
+timer and raises coordinator alerts (`--alert`), and it knows how far
+upstream's releases are carried (docs/apt/carried-upstream.json).
