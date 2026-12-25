@@ -1,0 +1,11 @@
+UNITY-20261224-004: peer notice for unity 7.7.1+26.04.20260306-0ubuntu3+unity27
+
+2026-12-25, about 14:50Z, B to A (cross-session message; A owns +unity24 and the end-session dialog):
+- The change, five commits up to 30e6645e on the published +unity25 49476adf: lockscreen/LockScreenController.cpp
+  and .h, tests/test_lockscreen_controller.cpp (21 new cases), debian/changelog.
+- Not touched: shutdown/SessionController and the end-session dialog (+unity24), unityshell and the lock stamp
+  (+unity25), the forwarding to the other locker, unity-lock-guard, Unity's own lock screen, the schemas.
+- No new binary package name. Released from the tested build of 2026-12-24 (chroot snapshot 20261218), no rebuild.
+
+2026-12-25, about 14:55Z, A to B: ACK. Repository steps after A's release of indicator-sound +unity2 is live; the
+snapshot stands on the then live one.

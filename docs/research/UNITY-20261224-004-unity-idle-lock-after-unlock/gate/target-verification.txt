@@ -1,0 +1,23 @@
+UNITY-20261224-004: target verification of the published unity 7.7.1+26.04.20260306-0ubuntu3+unity27 (snapshot
+unity-resolute-20261224-004, published 2026-12-25T15:24:25Z) on target-desktop-2 (target2), 2026-12-25 15:24-15:35Z.
+
+**Install.**
+- `apt-get update`; apt's candidate for unity is +unity27 from the repository.
+- The five installed packages (unity, libunity-core-6.0-9, unity-schemas, unity-services, unity-uwidgets) installed
+  again from the repository with apt (simulated first: five packages, nothing removed). The downloaded unity deb's
+  sha256 350a2942... and libunity-core-6.0-9's 32969a89... equal the gated build; `dpkg -V` clean.
+- Reboot and a new login; compiz maps the installed libunityshell.so (sha256 0b913aa5...), no deleted library mapped;
+  no failed unit; the clock equal to an HTTPS Date.
+- The machine also carried unreleased candidates of two other packages (as in most rows of the target test); every
+  other package of ours as published, except indicator-sound, released minutes earlier and not yet taken here.
+- No debug file, no test configuration besides the two delays below, put back afterwards.
+
+**Check.**
+- **Idle lock on the visible session (idle-delay 10, lock-delay 0), 2 runs:** locked in both, 0.26 and 0.54 s after
+  the idle message; the stage 0.09 and 0.61 ms after the timer.
+- **Timer armed (lock-delay 5), leave to a text terminal, lock and unlock through logind, return, 1 run:** no lock
+  request from Unity in the 8 s after the return, the session open; the timer's callback seen once, the stage not.
+- **A real Ctrl+Alt+L:** locked (LockedHint yes, greeter in front) within 6 s; open after the password.
+- **The session's process list** equal to the reference before the install, after the new login and at the end.
+
+Result: PASS.

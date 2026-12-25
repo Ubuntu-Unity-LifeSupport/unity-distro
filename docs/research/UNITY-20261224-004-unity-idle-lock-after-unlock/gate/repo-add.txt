@@ -1,0 +1,28 @@
+UNITY-20261224-004: repository steps, 2026-12-25 15:20-15:23Z (B), after A's release of indicator-sound +unity2 was
+live (snapshot unity-resolute-20261223-002).
+
+Database backup: /home/claude/backups/UNITY-20261224-004-20261225T152034Z: 13 files, complete: True, equal to live:
+True, list sha256 9a913cc02743bb433e4830d34562704c375f46037bb63022eb064ad0093e9f13
+
+Files: the gate build of 2026-12-24 (build-gate), each file's sha256 equal to the protected copy's list before the
+add (16 of 16 present files).
+
+aptly repo add unity-resolute <the .dsc, seven .deb, three .ddeb of the build manifest>:
+Loading packages...
+[+] libunity-core-6.0-9-dbgsym_7.7.1+26.04.20260306-0ubuntu3+unity27_amd64 added
+[+] libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity27_amd64 added
+[+] libunity-core-6.0-dev_7.7.1+26.04.20260306-0ubuntu3+unity27_amd64 added
+[+] unity-autopilot_7.7.1+26.04.20260306-0ubuntu3+unity27_all added
+[+] unity-dbgsym_7.7.1+26.04.20260306-0ubuntu3+unity27_amd64 added
+[+] unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity27_all added
+[+] unity-services-dbgsym_7.7.1+26.04.20260306-0ubuntu3+unity27_amd64 added
+[+] unity-services_7.7.1+26.04.20260306-0ubuntu3+unity27_amd64 added
+[+] unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity27_all added
+[+] unity_7.7.1+26.04.20260306-0ubuntu3+unity27_source added
+[+] unity_7.7.1+26.04.20260306-0ubuntu3+unity27_amd64 added
+
+aptly snapshot create unity-resolute-20261224-004 from repo unity-resolute:
+Snapshot unity-resolute-20261224-004 successfully created.
+
+Diff against the live snapshot unity-resolute-20261223-002: snapshot-diff.txt (unity's ten binaries and the source,
+nothing else).
