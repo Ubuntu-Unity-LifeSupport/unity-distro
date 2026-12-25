@@ -34,7 +34,7 @@ Raw output: `raw/`; scripts: `tests/`; pictures that carry a row: `pictures/`. T
 | 5 | LibreOffice Writer: Ctrl+A, C, X, V, Z, S | works | - | +25 | the script's own "DOES NOT" lines there are a fault of its first read; the clipboard values show the keys worked |
 | 6 | Terminal: Ctrl+C (interrupt), Ctrl+Shift+V, Ctrl+Shift+N, Ctrl+Shift+T, Ctrl+D | works | works | +25 | Ctrl+Shift+C not tested (needs a selection made with the mouse) |
 | 7 | Super tap (Dash), Alt tap (HUD), Alt+F2 | works | works | +25, +27 | one Super tap of twelve did nothing right after a layout switch, with us |
-| 8 | **Super+A, Super+F, Super+M (Dash lenses)** | **does not: 0 of 12 on +25, 0 of 9 on +27; the letter is typed into the desktop's search box** | works 12 of 12 on +25, 8 of 9 on +27 | +25, +27 | `raw/matrix-m2-dash.txt`, `matrix-m3-unity27-dash.txt`; by the same code Super+V and Super+C (not run) |
+| 8 | **Super+A, Super+F, Super+M (Dash lenses)** | **does not: 0 of 12 on +25, 0 of 9 on +27; the letter is typed into the desktop's search box** | works 12 of 12 on +25, 8 of 9 on +27 | +25, +27 | `raw/matrix-m2-dash.txt`, `matrix-m3-unity27-dash.txt`, one pair of pictures `pictures/matrix-m2-lenses.png` (us above, ru below); by the same code Super+V and Super+C (not run) |
 | 9 | Super+1, Super+4 (launcher icons), Super held (number overlay) | works 4 of 4 | works | +25 | |
 | 10 | Super+T (trash), Super+W (spread), Ctrl+Super+D (show desktop), Alt+F1 and the quicklist | works | works | +25; Super+W and Ctrl+Super+D also +27 | `pictures/win-w1-a.png`, `pictures/win-w2b-a.png` |
 | 11 | Ctrl+Alt+T, Ctrl+Alt+L, Super+L | works | works | +25, +27 | lock: LockedHint yes, unlock by typing the password |
@@ -49,7 +49,7 @@ Switching (`raw/switch-4.txt`, `switch-5.txt`, on +25):
 |---|---|---|---|---|
 | 15 | Super+Space (default) | yes, 6 of 6 | on press of Space | - |
 | 16 | Ctrl+Shift, either order, either stored form | yes, 6 of 6 | on release of the second key | Ctrl+Shift+N and Ctrl+Shift+V in the terminal still work and do not switch the layout (the known trap is not there) |
-| 17 | Alt+Shift, either order | yes, 6 of 6 | on release | the HUD does not open |
+| 17 | Alt+Shift, either order | yes, 6 of 6 | on release | the HUD does not open (`pictures/switch-after-six.png`) |
 | 18 | Caps Lock | yes, 6 of 6 | on release | Caps Lock no longer turns capitals on (state stays off) |
 | 19 | **Keyboard indicator in the panel** | **shows the same globe icon for us and for ru; no letters** | | `pictures/indicator-us-ru.png` |
 | 20 | **"Allow different sources for each window"** | **no effect: the layout is one for all windows** | | `raw/per-window.txt`, on +27 |
