@@ -114,12 +114,12 @@ After the many-times row the appearance indicator (the brush at the left of the 
 panel, while its process keeps running; it is back after the next login. Once it came back in the same session,
 when both themes were switched to the light ones right after the row (the first gate build's picture set,
 `pictures/panel-appearance-indicator-back-on-theme-switch.png`: dark, then light seconds later; no script output was
-kept for that set); in the other cases it was still missing 45 s and ten minutes later. `pictures/panel-after-many-times-row-unity6.png`
+kept for that set); in the other cases it was still missing 45 s and about five minutes later. `pictures/panel-after-many-times-row-unity6.png`
 shows it on +unity6, and the same row on the published +unity5 does the same
 (`raw/many-y5-unity5-with-panel-pictures.txt`, `pictures/panel-appearance-indicator-many-row-unity5.png`: before, right
 after, 45 s after). One change of the icon theme and back, or twenty changes of the GTK theme alone, do not remove it
 (`raw/appearance-indicator-unity5.txt`, `pictures/panel-appearance-indicator-unity5.png`; its first row is the old
-session, where the brush was still missing ten minutes after the row on +unity6). Which step of the row does it
+session, where the brush was still missing about five minutes after the row on +unity6). Which step of the row does it
 was not narrowed down. It is not caused by this change and is noted for the task on that indicator
 (UNITY-20261222-015). The smoke check does not see it: the process is there.
 
@@ -145,8 +145,7 @@ was not narrowed down. It is not caused by this change and is noted for the task
   because one commit message was reworded after it; binaries
   indicator-keyboard and indicator-keyboard-dbgsym, both names already published. Three earlier builds were made: two
   for the pictures of the colour, and a first gate build before the verifier's finding.
-- Smoke check before the upgrade and on +unity6: equal except two image loader processes (glycin-image-rs, bwrap) in the second, which the other smoke checks of
-  the day sometimes have and sometimes lack
+- Smoke check before the upgrade and on +unity6: equal except two image loader processes (glycin-image-rs, bwrap) in the second
   (`raw/smoke-before.txt`, `raw/smoke-after-unity6.txt`).
 - Stack comparison with +unity6 installed: 59 packages, 1 differs, this one (`raw/stackcmp-on-unity6.txt`). The test
   machine was returned to the published +unity5 afterwards: 0 differ (`raw/back-to-unity5.txt`).
