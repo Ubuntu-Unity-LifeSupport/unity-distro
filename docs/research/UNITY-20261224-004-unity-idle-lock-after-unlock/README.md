@@ -113,3 +113,6 @@ dependency; the tested binaries are that build. No new binary package names.
   (gate/snapshot-diff.txt); pool files equal to the build manifest
   (gate/pool-check.txt); version safety SAFE (gate/version-safety.json).
 - May's word for this release: 2026-12-25, through the coordinator.
+- Published 2026-12-25T15:24:25Z as snapshot `unity-resolute-20261224-004`.
+  Check from the repository on the test machine: gate/target-verification.txt
+  (PASS). It takes effect at the next login.
