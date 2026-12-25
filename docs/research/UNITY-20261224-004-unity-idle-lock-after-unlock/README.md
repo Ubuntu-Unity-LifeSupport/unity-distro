@@ -97,5 +97,6 @@ screen; the process list equal before and after.
 ## Build
 
 Source `30e6645e` on Ubuntu-Unity-LifeSupport/unity branch
-`b/UNITY-20261224-004` (five commits on `49476adf`), native. Built with our
-nux as build dependency. No new binary package names.
+`b/UNITY-20261224-004` (five commits on `49476adf`), native. Built on
+2026-12-24 on chroot snapshot 20261218T000000Z with our nux +unity3 as build
+dependency; the tested binaries are that build. No new binary package names.
