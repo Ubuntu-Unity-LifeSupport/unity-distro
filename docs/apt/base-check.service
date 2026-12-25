@@ -1,0 +1,11 @@
+[Unit]
+Description=base-check: has Ubuntu or Debian moved past the versions our packages are based on (report only)
+Documentation=file:///home/claude/unity-distro/docs/TESTING.md
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /home/claude/unity-distro/scripts/security_base_check.py --debian --alert
+# 1 means "something moved": that is a finding, reported as an alert, not a failure of the run.
+# 2 (incomplete answer) stays a failure and shows in the journal and in systemctl --user --failed.
+SuccessExitStatus=1
