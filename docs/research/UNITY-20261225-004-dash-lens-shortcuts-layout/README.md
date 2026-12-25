@@ -142,6 +142,27 @@ Latin layout miss in the same way after a switch is not known: the lens shortcut
 12, and there is no valid launcher row. UNITY-20261225-008 takes this on.
 Before +unity28 every such press failed, so nothing is worse than it was.
 
+### Correction, 25 December, later: what that limit was (UNITY-20261225-008)
+
+The limit named at the +unity28 release was an old defect seen through one case. It is not bound to a layout switch
+and not to the change of this card: a key pressed shortly after Super sometimes goes to the focused window instead of
+the Dash or the launcher, in any layout.
+
+- Without a layout switch, us layout, 32 presses per row (Super, then A after 0.02, 0.05, 0.15 and 0.3 s, read from
+  screenshots): missed 7 of 32 on +unity25, 10 of 32 on +unity27, and 12 of 32 and 3 of 32 in two sessions on
+  +unity28.
+- Measured by the kernel's event times: with 81 to 84 ms between Super and the key, the lens key A reached unity
+  1 time in 8 and the launcher key T 2 times in 8; with 331 ms and more, 16 of 16.
+- On every press of Super, unity removes all its Super+key bindings and adds them again; a key that arrives while
+  its binding is away is not unity's. Every traced miss had the key inside that window. The functions involved are
+  the same text as in Ubuntu's unity 7.7.1+26.04.20260306-0ubuntu3 and compiz 1:0.9.14.2+25.10.20250930-0ubuntu3.
+- Reported for Unity since 2012: LP #994161 ("Unity Super+[1-9] shortcuts to switch apps don't work consistently
+  when pressed quickly", Confirmed, no patch) and LP #1105249 (2013).
+- The four misses counted above were presses about 0.3 s after Super, where a miss is rare; that all four followed
+  a layout switch is not explained and is not claimed as a link any more.
+
+The work continues in UNITY-20261225-008.
+
 ## Limits
 
 - The key at the US position is used whenever the active layout lacks the letter, whatever other Latin layout the
