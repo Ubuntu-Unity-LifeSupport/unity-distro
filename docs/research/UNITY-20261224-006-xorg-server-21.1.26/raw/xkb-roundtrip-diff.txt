@@ -1,0 +1,14 @@
+round-trip differences identical on both versions
+2c2
+< xkb_keycodes "evdev+aliases(qwerty)" {
+---
+> xkb_keycodes "evdev_aliases(qwerty)" {
+417d416
+<         map[Alt]= Level1;
+514d512
+<         map[Shift]= Level1;
+1213c1211
+< xkb_symbols "pc+gb+us:2+inet(evdev)" {
+---
+> xkb_symbols "pc_gb_us_2_inet(evdev)" {
+first dump identical on both versions

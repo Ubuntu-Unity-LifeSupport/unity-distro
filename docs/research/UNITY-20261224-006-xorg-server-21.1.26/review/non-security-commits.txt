@@ -1,0 +1,64 @@
+# UNITY-20261224-006: the 27 carried commits that name no CVE, read by the owner (diff of each, 2026-12-25)
+# no = patch number in debian/patches/upstream-21.1.26/. "Build system" below means meson files only: this package is
+# built with autotools (debian/rules calls dh_auto_configure with configure flags), so those patches change nothing
+# that is compiled or installed here.
+
+0001 85661fec2 modesetting: a warning at a display hotplug with a bad link state read the connector id through a pointer
+     that can be NULL; now checked, and the message for that case differs. Behaviour: no crash in that case; text of a
+     log line (a missing space in it is fixed too).
+0002 368ff1d58 fb: a new condition on the planemask, compiled only with ROOTLESS_SAFEALPHA (XQuartz). Without that
+     macro the code is the old one. Behaviour here: none.
+0003 62758ed35 xorg.conf man page: one escape sequence. Behaviour: none.
+0004 05ddf2f83 os: Popen() now closes the pipe and frees its record when fdopen() fails, and returns NULL. Error path
+     only.
+0005 a8aa186db xkb: the two arguments of one calloc() swapped into the usual order. Same allocation.
+0006 6710bc2fc xf86 (Xorg -configure): realloc replaced by the variant that aborts when memory is out, instead of
+     writing through NULL. Out-of-memory path only.
+0007 8be31cfe6 xf86 config parser (Files section): the same replacement for two reallocs. Out-of-memory path only.
+0008 9ac6dd950 xf86 config parser: malloc(1) plus a zero byte became calloc(1, 1). Same result, and no write through
+     NULL when memory is out.
+0009 9f933f5e6 test: four lines in the strndup tests for a compiler warning. Tests only.
+0010 04a8af363 exa: "static Bool inline" reordered to "static inline Bool". No change in code.
+0011 4a55d1ddb xf86 config parser: returns NULL when a malloc fails instead of writing through NULL. Out-of-memory
+     path only.
+0012 abe654772 eight files: "fallthrough" comments added where a case runs into the next one on purpose, for a
+     compiler warning; one existing comment reworded. No statement changed (read: 23 added comment lines, one changed).
+0013 9b6673ece build system: dri3.h is installed only when dri3 is built. Not used by our build.
+0014 608f870d9 Xi: the DeviceChanged event sent to a client of the other byte order now has its valuator values and
+     scroll data byte-swapped; a test for it. Behaviour: only for clients whose byte order differs from the server's
+     (none on an amd64 desktop with local clients).
+0015 5ca3b07fa Xi: the same for the scroll flags in the XIQueryDevice reply. As 0014.
+0016 d3d92167d dix: RegionValidate() cleared a stale pointer that was freed a second time on an error path. A double
+     free fixed; error path only. Named in the changelog as a memory error without a CVE id.
+0017 1bef8d9fd build system: FreeBSD on powerpc. Not used by our build (taken because 0018 and 0040 build on it).
+0018 5981d49e9 build system: cpu_family() instead of cpu() in four conditions. Not used by our build.
+0019 0cfe06578 xkb: XkbAdjustGroup() returns the first group when the keymap has no groups, instead of dividing by
+     zero, clamping to -1 or looping forever. Behaviour: only with a keymap that reports no groups.
+0020 c1f87673a xkb: at keyboard initialisation the group count becomes 1 also when the loaded keymap says 0.
+     Behaviour: as 0019.
+0021 e43063a23 xkb: when a client clears every key's symbols, or controls are copied, the recomputed group count no
+     longer drops to 0 but stays 1. Behaviour: as 0019. A client that queried the number of groups after clearing all
+     symbols now reads 1 instead of 0.
+0022 be8da1869 xkb: reading a compiled keymap file, the per-key group count is clamped to the four groups the
+     structures hold, and a symbols section without any group leaves the count at 1. Behaviour: only with a malformed
+     or unusual compiled keymap.
+0023 1eb172748 xf86.h (installed header): an unused parameter of an inline compatibility function is marked unused.
+     No change in code; no layout change.
+0024 cd6e05243 glamor: a flag that says "free this region" is set right after the region is made, so an early exit
+     no longer leaks it. Leak on an error path.
+0036 59d09692e build system: which int10 files are compiled for the stub backend. Not used by our build.
+0039 74314086f xkb: a memset that clears an event structure before it is filled took its size from
+     XkbExtensionDeviceNotify, which is the event's number (a #define, so the size of an int: 4 bytes), instead of the
+     structure xkbExtensionDeviceNotify. So only the first 4 bytes were cleared and the rest of the structure kept
+     whatever the memory held until the fields were set. Now the whole structure is cleared. No CVE id upstream.
+     Whether any byte left uncleared reached a client I did not trace. Behaviour: none visible.
+0040 0fb6041ca build system: the name of 32-bit x86 in one int10 condition. Not used by our build.
+
+Summary: none adds a feature. Visible to a user at most: a different log line (0001), byte order for remote clients of
+the other endianness (0014, 0015), and a group count of 1 instead of 0 in a keymap without groups (0019-0022). Five
+are build-system only and inert for this package (0013, 0017, 0018, 0036, 0040); two are for tests or documentation
+(0003, 0009); 0002 is inert without XQuartz's macro.
+
+A note for the card, not for the changelog: 0039 also corrects the handling of memory (bytes of an event left
+uncleared) without a CVE id; the changelog's list names the larger fixes without a CVE id and does not claim to be
+complete.

@@ -1,0 +1,33 @@
+{
+ "task_id": "UNITY-20261224-006",
+ "package": "xorg-server",
+ "target_series": "resolute",
+ "candidate_version": "2:21.1.22-1ubuntu1.3+unity3",
+ "source_commit": "cd659f3c0ec51f17219ce8115359bb4320457d23",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/a/UNITY-20261224-006",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261224-006-xorg-server-21.1.26/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "PASS, REVIEWED, PATCH_CORRECT: all 49 patch files equal their upstream commits of 21.1.24..21.1.26 (patch-id, order), the 11 commits not carried judged by content, upstream's 21.1.26 checked against Debian's signed orig tarball, the 19 CVE ids against the commit messages, changelog additions only, the build bound to its commit, the header layout recompiled, the target record against its raw files; nothing reproduced before and after; the corrections to the records and the rows added after the verdict were not judged by the verifier",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261224-006-xorg-server-21.1.26/gate/target-test.txt",
+  "debs": {
+   "xserver-common_21.1.22-1ubuntu1.3+unity3_all.deb": "71ad9221e9f0ede80bf346e1e8f19aeb8cc5b5a32380af76c0ffd465c5a35f47",
+   "xserver-xephyr_21.1.22-1ubuntu1.3+unity3_amd64.deb": "7f9c5ec28bef6909aff21bec89a645de135c4b4af5f745b1a85a2df2ece32efc",
+   "xserver-xorg-core_21.1.22-1ubuntu1.3+unity3_amd64.deb": "22e66117f61aa852923856e2a79c770292b313d489687b401fc4f5670f1c1207",
+   "xserver-xorg-legacy_21.1.22-1ubuntu1.3+unity3_amd64.deb": "2cc7bb58a897f296e5f71951ddfb5eca9abdc111d074f7935137f80cda03ef9a",
+   "xvfb_21.1.22-1ubuntu1.3+unity3_amd64.deb": "d2091eb34774304b18c7de3061017b4183c3bbbaa15c216f7f113612c787d046"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261224-006-xorg-server-21.1.26/README.md",
+  "verification_record": "docs/research/UNITY-20261224-006-xorg-server-21.1.26/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}

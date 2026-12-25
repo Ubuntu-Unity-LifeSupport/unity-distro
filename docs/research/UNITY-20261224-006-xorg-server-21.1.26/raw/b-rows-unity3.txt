@@ -1,0 +1,19 @@
+row a, after the real key Ctrl+Alt+L: vt tty8 LockedHint yes Active no Xorg 1221 6113 ; 09:57:32
+unlocked by password: vt tty7 LockedHint no
+11
+after resume: vt tty8 LockedHint yes Xorg 1221 6886 ; 09:58:24
+unlocked after resume: vt tty7 LockedHint no
+input device list before suspend and after resume: identical
+Xorg.0.log lines about devices removed or added since the start: removed 0, added 12
+[   137.508] (II) config/udev: Adding input device Sleep Button (/dev/input/event1)
+[   137.541] (II) config/udev: Adding input device AT Translated Set 2 keyboard (/dev/input/event2)
+[   137.551] (II) config/udev: Adding input device ImExPS/2 Generic Explorer Mouse (/dev/input/event5)
+[   137.592] (II) config/udev: Adding input device ImExPS/2 Generic Explorer Mouse (/dev/input/mouse1)
+row b, real key Ctrl+Alt+L after suspend and resume: vt tty8 LockedHint yes Active no; 09:58:52
+unlocked: vt tty7 LockedHint no
+second keyboard plugged and unplugged: Xorg.0.log lines naming it 0 -> 13; 1 of them about its removal
+[   714.270] (II) event7  - x6 second keyboard: device is a keyboard
+[   718.194] (II) event7  - x6 second keyboard: device removed
+[   718.208] (II) config/udev: removing device x6 second keyboard
+0
+row c, real key Ctrl+Alt+L after a keyboard was unplugged: vt tty8 LockedHint yes; Xorg 1221 7951 ; (EE) lines 2; crash files 3; 09:59:35

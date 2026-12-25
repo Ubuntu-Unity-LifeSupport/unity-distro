@@ -1,0 +1,64 @@
+# Driver table for the xkbstr.h change (CVE-2026-93518, 558ba8f78), 2026-12-25
+# Every source in resolute (release, -updates, -security; main, universe, restricted, multiverse) with a binary that
+# depends on xorg-input-abi-24 or xorg-video-abi-25 (list: abi-dependents.txt, from target's apt lists). Each source
+# was fetched from the archive (sha256 of every file checked against the Sources index), unpacked with dpkg-source
+# (patches applied), and its .c/.h/.cc/.cpp files searched for XkbServerMapRec/Ptr, XkbClientMapRec/Ptr, ->map->,
+# ->server->, the XkbKey*/XkbCMKey*/XkbSMKey* macros and the member names behind the widened counters (drvscan.py).
+
+nvidia-graphics-drivers-580          580.196.07-0ubuntu0.26.04.1 (restricted): proprietary, no source to read
+nvidia-graphics-drivers-580-server   580.196.07-0ubuntu0.26.04.1 (restricted): proprietary, no source to read
+nvidia-graphics-drivers-595          595.112.07-0ubuntu0.26.04.1 (restricted): proprietary, no source to read
+nvidia-graphics-drivers-595-server   595.112.07-0ubuntu0.26.04.1 (restricted): proprietary, no source to read
+nvidia-graphics-drivers-620          620.73.04-0ubuntu0.26.04.1 (restricted): proprietary, no source to read
+nvidia-graphics-drivers-620-server   620.70.06-0ubuntu0.26.04.1 (restricted): proprietary, no source to read
+virtualbox                           7.2.6-dfsg-4 (multiverse): 17742 source files, 236 matching lines
+xf86-input-mtrack                    0.3.1-1.4 (universe): 23 source files, 0 matching lines
+xf86-input-multitouch                1.0~rc3-2.1build1 (universe): 21 source files, 0 matching lines
+xf86-input-wacom                     1:1.2.3-1ubuntu2 (universe): 34 source files, 4 matching lines
+xf86-input-xwiimote                  0.5-1build7 (universe): 1 source files, 0 matching lines
+xorgxrdp                             1:0.10.2-1build1 (universe): 94 source files, 0 matching lines
+xserver-xorg-input-evdev             1:2.11.0-1build1 (universe): 9 source files, 0 matching lines
+xserver-xorg-input-libinput          1.5.0-1build1 (universe): 11 source files, 0 matching lines
+xserver-xorg-input-mouse             1:1.9.3-1build3 (universe): 10 source files, 0 matching lines
+xserver-xorg-input-synaptics         1.9.2-1ubuntu4 (universe): 14 source files, 0 matching lines
+xserver-xorg-video-amdgpu            25.0.0-1 (universe): 26 source files, 0 matching lines
+xserver-xorg-video-ati               1:22.0.0-1build2 (universe): 71 source files, 0 matching lines
+xserver-xorg-video-cirrus            1:1.6.0-1build1 (universe): 19 source files, 0 matching lines
+xserver-xorg-video-dummy             1:0.4.0-1ubuntu1 (universe): 4 source files, 0 matching lines
+xserver-xorg-video-fbdev             1:0.5.0-2build3 (universe): 2 source files, 0 matching lines
+xserver-xorg-video-glide             1.2.2-2build1 (universe): 2 source files, 0 matching lines
+xserver-xorg-video-intel             2:2.99.917+git20210115-1build2 (universe): 270 source files, 0 matching lines
+xserver-xorg-video-mga               1:2.0.0-1build2 (universe): 28 source files, 0 matching lines
+xserver-xorg-video-nouveau           1:1.0.18-1build1 (universe): 58 source files, 0 matching lines
+xserver-xorg-video-openchrome        1:0.6.0-5 (universe): 65 source files, 0 matching lines
+xserver-xorg-video-qxl               0.1.6-1.1build1 (universe): 56 source files, 0 matching lines
+xserver-xorg-video-r128              6.13.0-1build1 (universe): 22 source files, 0 matching lines
+xserver-xorg-video-vesa              1:2.6.0-2build1 (universe): 3 source files, 0 matching lines
+xserver-xorg-video-vmware            1:13.4.0-2build1 (main): 61 source files, 0 matching lines
+
+Matches read by hand:
+- xf86-input-wacom: 4 lines, all in tools/xsetwacom.c, a client program using libX11's XkbDescRec, not the server's structures. The driver module: none.
+- virtualbox: 236 lines, none in src/VBox/Additions/x11 (vboxvideo, vboxmouse; no file there includes xkbstr.h or xkbsrv.h). The matches are num_syms of Linux kernel modules (host driver, debugger) and ->map-> in bundled iPXE network drivers.
+- nvidia-graphics-drivers-* (6 sources, restricted): proprietary, no source; not checked. Nothing is known that makes a video driver read keyboard maps, but that is not shown.
+Result: no readable module of the series reads the two structures.
+
+Added 2026-12-25 after the verification: modules found by where they install, not by what they depend on
+The table above lists sources whose binaries depend on the ABI names. A module can depend on xserver-xorg-core alone.
+So the archive's Contents indexes (resolute, -updates, -security) were read for every binary package with a file under
+usr/lib/xorg/modules (modscan.py, modscan.txt): 28 packages; three sources were not in the table. Searched the same way
+(drvscan-extra.txt):
+- glide (libglide3): no use.
+- xserver-xorg-input-joystick: no use.
+- tigervnc 1.15.0+dfsg-2build1, the Xorg module libvnc.so of tigervnc-xorg-extension
+  (unix/xserver/hw/vnc/vncInputXKB.c): it DOES read the two structures: xkb->map->modmap directly, and through
+  XkbKeyNumGroups, XkbKeyGroupInfo, XkbKeyGroupsWidth, XkbKeyKeyType, XkbKeySymsPtr, XkbKeyHasActions and
+  XkbKeyActionsPtr the members map->key_sym_map, map->syms, server->key_acts and server->acts. It does not read or
+  write any of the four widened counters. (Its other matches are in x0vncserver and vncviewer, which are clients.)
+Layout on amd64, compiled from upstream's header at 21.1.24 and at 21.1.26 (layout-amd64.txt): in both structures only
+size_acts (offset 2 -> 4) and num_syms (18 -> 20) move; acts, behaviors, key_acts, explicit, vmods, vmodmap and types,
+syms, key_sym_map, modmap keep their offsets, and both sizes stay (64 and 48 bytes).
+So every member that TigerVNC's module uses is where it was. Tried on the test machine as well: Ubuntu's
+tigervnc-xorg-extension loads in the new server and translates keys correctly in three layouts
+(gate/target-test.txt, raw/tigervnc-unity3.txt).
+Corrected result: one readable module of the series reads the structures (TigerVNC's), and only members that do not
+move; none reads the counters that changed. The nvidia modules remain unread.

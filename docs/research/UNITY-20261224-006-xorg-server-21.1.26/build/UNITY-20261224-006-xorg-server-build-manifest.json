@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261224-006",
+  "package": "xorg-server",
+  "candidate_version": "2:21.1.22-1ubuntu1.3+unity3",
+  "target_series": "resolute",
+  "source_repo": "/home/claude/work/a/unity-distro-1224-006/packages/xorg-server",
+  "source_commit": "cd659f3c0ec51f17219ce8115359bb4320457d23",
+  "source_tree_hash": "a2171957e32b68b55e9239435b4439e403fa3460",
+  "build_command": [
+    "sbuild",
+    "-d",
+    "resolute",
+    "--no-clean-source",
+    "--verbose",
+    "--dpkg-source-opt=-i",
+    "--dpkg-source-opt=-I",
+    "--chroot-mode=unshare",
+    "--chroot=/home/claude/.cache/sbuild/chroots/resolute-amd64-20261225T000000Z.tar.zst"
+  ],
+  "build_started": "2026-12-25T09:08:27.606645+00:00",
+  "build_finished": "2026-12-25T09:23:03.178636+00:00",
+  "result": "PASS",
+  "log": {
+    "file": "UNITY-20261224-006-xorg-server-2:21.1.22-1ubuntu1.3+unity3-sbuild.log",
+    "sha256": "bf7af9c7d6c64c878deece49325372e578b6319836b79413423d1e6ff1b79d6d"
+  },
+  "artifacts": [
+    {
+      "file": "xorg-server_21.1.22-1ubuntu1.3+unity3.dsc",
+      "sha256": "f7f3360de03d4d0b01071803ced1c5136da82fd42ea5a3440b2ba671a3a93027",
+      "size": 3570,
+      "kind": "source",
+      "package": "xorg-server",
+      "version": "2:21.1.22-1ubuntu1.3+unity3"
+    },
+    {
+      "file": "xorg-server_21.1.22-1ubuntu1.3+unity3_amd64.changes",
+      "sha256": "57015335284c7b56e50cba9d854c3525df0b6a9ba795645906af52cb08416d4d",
+      "size": 7293,
+      "kind": "changes"
+    },
+    {
+      "file": "xorg-server_21.1.22.orig.tar.gz",
+      "sha256": "f8e4f677b313642d9e175b7c69a8aa5453b85636166407232e8b55870c700fa0",
+      "size": 9024745,
+      "kind": "source_file",
+      "package": "xorg-server",
+      "version": "2:21.1.22-1ubuntu1.3+unity3"
+    },
+    {
+      "file": "xorg-server_21.1.22.orig.tar.gz.asc",
+      "sha256": "169ccdded7c810c21945362ce1f6e66cfb4e21f923c6960718e9df107cad915f",
+      "size": 195,
+      "kind": "source_file",
+      "package": "xorg-server",
+      "version": "2:21.1.22-1ubuntu1.3+unity3"
+    },
+    {
+      "file": "xorg-server_21.1.22-1ubuntu1.3+unity3.diff.gz",
+      "sha256": "603e76161d4a347570fd96203cc776f9511b612096e6ac24b6bd14827c968a78",
+      "size": 305918,
+      "kind": "source_file",
+      "package": "xorg-server",
+      "version": "2:21.1.22-1ubuntu1.3+unity3"
+    },
+    {
+      "file": "xnest-dbgsym_21.1.22-1ubuntu1.3+unity3_amd64.ddeb",
+      "sha256": "35668ebd6553fda5df7e3dbcccf69d86c938aae0a75446d3f2c02c00ba17b771",
+      "size": 2756114,
+      "kind": "binary",
+      "package": "xnest-dbgsym",
+      "version": "2:21.1.22-1ubuntu1.3+unity3",
+      "architecture": "amd64"
+    },
+    {
+      "file": "xnest_21.1.22-1ubuntu1.3+unity3_amd64.deb",
+      "sha256": "8b263d7a471c27fddb62c1b85722ce3ab15e898d91d590ca1e644fcd9adb4e3e",
+      "size": 738910,
+      "kind": "binary",
+      "package": "xnest",
+      "version": "2:21.1.22-1ubuntu1.3+unity3",
+      "architecture": "amd64"
+    },
+    {
+      "file": "xorg-server-source_21.1.22-1ubuntu1.3+unity3_all.deb",
+      "sha256": "6d52b50c282384f0ef74f9e3f2c4ee5cc315cb2564703be143f54f511c441bce",
+      "size": 5173566,
+      "kind": "binary",
+      "package": "xorg-server-source",
+      "version": "2:21.1.22-1ubuntu1.3+unity3",
+      "architecture": "all"
+    },
+    {
+      "file": "xorg-server_21.1.22-1ubuntu1.3+unity3_amd64.buildinfo",
+      "sha256": "f64c47c9f80911c2a3881c5ae46f6e8bf35417fe1f52677780f6a74e2aded8e1",
+      "size": 16366,
+      "kind": "buildinfo"
+    },
+    {
+      "file": "xserver-common_21.1.22-1ubuntu1.3+unity3_all.deb",
+      "sha256": "71ad9221e9f0ede80bf346e1e8f19aeb8cc5b5a32380af76c0ffd465c5a35f47",
+      "size": 31094,
+      "kind": "binary",
+      "package": "xserver-common",
+      "version": "2:21.1.22-1ubuntu1.3+unity3",
+      "architecture": "all"
+    },
+    {
+      "file": "xserver-xephyr-dbgsym_21.1.22-1ubuntu1.3+unity3_amd64.ddeb",
+      "sha256": "9f1eb6e096ff982861ac0f6fc4f713b2ef7e6039c25f38576f9b4cc2384583c9",
+      "size": 4080142,
+      "kind": "binary",
+      "package": "xserver-xephyr-dbgsym",
+      "version": "2:21.1.22-1ubuntu1.3+unity3",
+      "architecture": "amd64"
+    },
+    {
+      "file": "xserver-xephyr_21.1.22-1ubuntu1.3+unity3_amd64.deb",
+      "sha256": "7f9c5ec28bef6909aff21bec89a645de135c4b4af5f745b1a85a2df2ece32efc",
+      "size": 1058962,
+      "kind": "binary",
+      "package": "xserver-xephyr",
+      "version": "2:21.1.22-1ubuntu1.3+unity3",
+      "architecture": "amd64"
+    },
+    {
+      "file": "xserver-xorg-core-dbgsym_21.1.22-1ubuntu1.3+unity3_amd64.ddeb",
+      "sha256": "2e0002ba1442dab3db54b8e79d2d592554da540ebad8185e2cd00126492c618c",
+      "size": 5960696,
+      "kind": "binary",
+      "package": "xserver-xorg-core-dbgsym",
+      "version": "2:21.1.22-1ubuntu1.3+unity3",
+      "architecture": "amd64"
+    },
+    {
+      "file": "xserver-xorg-core_21.1.22-1ubuntu1.3+unity3_amd64.deb",
+      "sha256": "22e66117f61aa852923856e2a79c770292b313d489687b401fc4f5670f1c1207",
+      "size": 1526722,
+      "kind": "binary",
+      "package": "xserver-xorg-core",
+      "version": "2:21.1.22-1ubuntu1.3+unity3",
+      "architecture": "amd64"
+    },
+    {
+      "file": "xserver-xorg-dev_21.1.22-1ubuntu1.3+unity3_amd64.deb",
+      "sha256": "b898b58e0b27d7b248d898fc684628bb87cc6c0af39b99600954bd31c7a4d9bc",
+      "size": 207322,
+      "kind": "binary",
+      "package": "xserver-xorg-dev",
+      "version": "2:21.1.22-1ubuntu1.3+unity3",
+      "architecture": "amd64"
+    },
+    {
+      "file": "xserver-xorg-legacy-dbgsym_21.1.22-1ubuntu1.3+unity3_amd64.ddeb",
+      "sha256": "7365e5d13a491cfd298d727943e9b799880bb59f7281c3914cbe0d16aad9b055",
+      "size": 9392,
+      "kind": "binary",
+      "package": "xserver-xorg-legacy-dbgsym",
+      "version": "2:21.1.22-1ubuntu1.3+unity3",
+      "architecture": "amd64"
+    },
+    {
+      "file": "xserver-xorg-legacy_21.1.22-1ubuntu1.3+unity3_amd64.deb",
+      "sha256": "2cc7bb58a897f296e5f71951ddfb5eca9abdc111d074f7935137f80cda03ef9a",
+      "size": 38426,
+      "kind": "binary",
+      "package": "xserver-xorg-legacy",
+      "version": "2:21.1.22-1ubuntu1.3+unity3",
+      "architecture": "amd64"
+    },
+    {
+      "file": "xvfb-dbgsym_21.1.22-1ubuntu1.3+unity3_amd64.ddeb",
+      "sha256": "9957f3924808f79b4dfb7ad29c6c741d2b6c79948bc5fd9c9d68d057f21be728",
+      "size": 3373830,
+      "kind": "binary",
+      "package": "xvfb-dbgsym",
+      "version": "2:21.1.22-1ubuntu1.3+unity3",
+      "architecture": "amd64"
+    },
+    {
+      "file": "xvfb_21.1.22-1ubuntu1.3+unity3_amd64.deb",
+      "sha256": "d2091eb34774304b18c7de3061017b4183c3bbbaa15c216f7f113612c787d046",
+      "size": 899086,
+      "kind": "binary",
+      "package": "xvfb",
+      "version": "2:21.1.22-1ubuntu1.3+unity3",
+      "architecture": "amd64"
+    }
+  ],
+  "chroot": {
+    "tarball": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20261225T000000Z.tar.zst",
+    "sha256": "323b26db769d030acad0c4690bb722d4f29030ccf7f5bd1b8e0031f061f45bf5",
+    "size": 143308027,
+    "sidecar": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20261225T000000Z.json",
+    "sidecar_sha256": "fda87b62728dbc095bf11466cfc589362fdcb5e1dea086b3c6e55f0a63f48b48",
+    "snapshot": "20261225T000000Z",
+    "sources": [
+      "deb https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-updates main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-security main universe restricted"
+    ],
+    "inrelease": {
+      "resolute": {
+        "date": "Thu, 23 Apr 2026 17:07:15 UTC",
+        "sha256": "45f95ce276cdba3e41870516a130e03c58b8b7a79e9546b0efe9e526d255740c"
+      },
+      "resolute-updates": {
+        "date": "Thu, 24 Dec 2026 17:48:48 UTC",
+        "sha256": "2176a01c9ab08759436dd4d251bd8b068e195112077def4d523a3a8cdec02ad8"
+      },
+      "resolute-security": {
+        "date": "Thu, 24 Dec 2026 16:32:41 UTC",
+        "sha256": "85fe0ce114ae99ea5f65039a3eb65d3bd31af36cfb998d0f4bbac2dbb5946beb"
+      }
+    },
+    "allow_old_chroot": false,
+    "older_than_max_age": false,
+    "log_inrelease": [
+      "Get:1 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute InRelease [136 kB]",
+      "Get:2 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-updates InRelease [137 kB]",
+      "Get:3 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-security InRelease [137 kB]"
+    ],
+    "sbuild_config": {
+      "file": "/home/claude/work/a/unity-distro-1224-006/build/sbuild-config.pl",
+      "sha256": "9f65e2d27494d46cd3dc99a5eef7ded8d7efddcfd3af328718bb260b6befbe43"
+    }
+  }
+}

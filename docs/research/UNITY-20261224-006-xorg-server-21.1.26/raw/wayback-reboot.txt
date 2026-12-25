@@ -1,0 +1,19 @@
+== after the way back and a reboot: 2026-12-25T09:44:35Z
+[    75.093] xorg-server 2:21.1.22-1ubuntu1.3+unity2 (For technical support please see htt
+EE lines 3; Xorg 1204 ; vt tty7; compiz running
+== forward again
+Inst xserver-common [2:21.1.22-1ubuntu1.3+unity2] (2:21.1.22-1ubuntu1.3+unity3 local-deb [all])
+Inst xserver-xorg-legacy [2:21.1.22-1ubuntu1.3+unity2] (2:21.1.22-1ubuntu1.3+unity3 local-deb [amd64])
+Inst xserver-xorg-core [2:21.1.22-1ubuntu1.3+unity2] (2:21.1.22-1ubuntu1.3+unity3 local-deb [amd64])
+Обрабатываются триггеры для man-db (2.13.1-1build1) …
+== remove the two test-only packages
+Remv xserver-xephyr [2:21.1.22-1ubuntu1.3+unity2]
+Remv xvfb [2:21.1.22-1ubuntu1.3+unity2]
+Обрабатываются триггеры для man-db (2.13.1-1build1) …
+xserver-common	2:21.1.22-1ubuntu1.3+unity3
+xserver-xorg-core	2:21.1.22-1ubuntu1.3+unity3
+xserver-xorg-legacy	2:21.1.22-1ubuntu1.3+unity3
+dpkg-query: шаблону xvfb не соответствует ни один пакет
+xserver-xephyr	
+verify rc 0
+Чтение информации о состоянии…

@@ -1,0 +1,16 @@
+ROW server:                            pid 1221, 2:21.1.22-1ubuntu1.3+unity2, VT tty7, up since Fri Dec 25 11:13:22 2026
+ROW session state:                     LockedHint no
+ROW extensions:                        XKEYBOARD XInputExtension GLX RANDR XFIXES XVideo XTEST X-Resource Present 
+ROW xkbcomp round trip:                load rc 0; dumps DIFFER (2087 lines)
+ROW setxkbmap four layouts:            set us,de,fr,ru (group names in the dump: 4); back to gb,us; xmodmap before/after identical, with four layouts different as expected
+ROW xinput master add/remove:          create rc 0 (4 devices named x6test), remove rc 0 (0 left)
+ROW xinput disable/enable:             device 6 enabled 0 then 1; device list before/after DIFFER
+ROW XTest pointer (xdotool):           at x:300 y:300, then x:350 y:340
+ROW Unity hotkey after xinput rows:    Super pressed by XTest; active window while the Dash was up 0x3200005; compiz running
+ROW XRes (xrestop):                    rc 0; 28 client lines
+ROW RandR queries:                     verbose 285 lines, providers: Providers: number : 1, EDID property lines 0
+ROW RandR mode change and back:        Virtual-1 1280x800 -> 4096x2160 (rc 0, now 4096x2160) -> 1280x800 (rc 0, now 1280x800)
+ROW GLX client:                        OpenGL renderer string: SVGA3D; build: RELEASE;  LLVM;; glxgears window 0x3400002, resized twice, 1 fps lines
+ROW Xv client (gst xvimagesink):       adaptor:   Adaptor #0: "GLAMOR Textured Video"; 120 frames, rc 0
+ROW pointer at the launcher edge:      moved to x=0: x:0; compiz running
+ROW server after the rows:             pid 1221 (same); (EE) lines in Xorg.0.log: 3; crash files: 3
