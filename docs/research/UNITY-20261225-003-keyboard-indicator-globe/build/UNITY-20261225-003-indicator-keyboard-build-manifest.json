@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261225-003",
+  "package": "indicator-keyboard",
+  "candidate_version": "0.0.0+19.10.20240924-0ubuntu1+unity6",
+  "target_series": "resolute",
+  "source_repo": "/home/claude/work/a/unity-distro-1225-003/packages/indicator-keyboard",
+  "source_commit": "3b44ae1884383a8d6db198e67b80f07215061c49",
+  "source_tree_hash": "ade14c48335b3719d557b635da2d7cb1895bfe0d",
+  "build_command": [
+    "sbuild",
+    "-d",
+    "resolute",
+    "--no-clean-source",
+    "--verbose",
+    "--dpkg-source-opt=-i",
+    "--dpkg-source-opt=-I",
+    "--chroot-mode=unshare",
+    "--chroot=/home/claude/.cache/sbuild/chroots/resolute-amd64-20261225T000000Z.tar.zst"
+  ],
+  "build_started": "2026-12-25T17:07:47.148864+00:00",
+  "build_finished": "2026-12-25T17:15:43.610952+00:00",
+  "result": "PASS",
+  "log": {
+    "file": "UNITY-20261225-003-indicator-keyboard-0.0.0+19.10.20240924-0ubuntu1+unity6-sbuild.log",
+    "sha256": "1790065158c76d5882b718a408d3b83b99faefd01d9a094ed38a44946403a2cf"
+  },
+  "artifacts": [
+    {
+      "file": "indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6.dsc",
+      "sha256": "ee17070bf598f67b21a280a9642f14c0e54af1b2d064c7e12f077abd2e0b452d",
+      "size": 1644,
+      "kind": "source",
+      "package": "indicator-keyboard",
+      "version": "0.0.0+19.10.20240924-0ubuntu1+unity6"
+    },
+    {
+      "file": "indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.changes",
+      "sha256": "6b3da5cf6a3aa98c1c091870ab90d186a8f1b94706d47872dbe7eb68276d8099",
+      "size": 2616,
+      "kind": "changes"
+    },
+    {
+      "file": "indicator-keyboard_0.0.0+19.10.20240924.orig.tar.gz",
+      "sha256": "dbad0ad199665f561975586291b03b773dac7ce6173a8f4983e510577a576d5b",
+      "size": 65979,
+      "kind": "source_file",
+      "package": "indicator-keyboard",
+      "version": "0.0.0+19.10.20240924-0ubuntu1+unity6"
+    },
+    {
+      "file": "indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6.diff.gz",
+      "sha256": "26bc79ab3b19637b7b9c60b1cad369e88b3bfb058131bf99b5ce8531ce4bb693",
+      "size": 11572,
+      "kind": "source_file",
+      "package": "indicator-keyboard",
+      "version": "0.0.0+19.10.20240924-0ubuntu1+unity6"
+    },
+    {
+      "file": "indicator-keyboard-dbgsym_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.ddeb",
+      "sha256": "6f019b87741ce145d01d905d47444ebe6d172370b039c0647da24b24831efcfc",
+      "size": 242218,
+      "kind": "binary",
+      "package": "indicator-keyboard-dbgsym",
+      "version": "0.0.0+19.10.20240924-0ubuntu1+unity6",
+      "architecture": "amd64"
+    },
+    {
+      "file": "indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.buildinfo",
+      "sha256": "8d2f64e8cd98e6eda7bca592eb368438acac710657b8a5318b8af4e98418042c",
+      "size": 20102,
+      "kind": "buildinfo"
+    },
+    {
+      "file": "indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.deb",
+      "sha256": "9590efdf305c3612ee834ce88b804b0edcfafc4557d8957fb4647c135eee5606",
+      "size": 55332,
+      "kind": "binary",
+      "package": "indicator-keyboard",
+      "version": "0.0.0+19.10.20240924-0ubuntu1+unity6",
+      "architecture": "amd64"
+    }
+  ],
+  "chroot": {
+    "tarball": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20261225T000000Z.tar.zst",
+    "sha256": "323b26db769d030acad0c4690bb722d4f29030ccf7f5bd1b8e0031f061f45bf5",
+    "size": 143308027,
+    "sidecar": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20261225T000000Z.json",
+    "sidecar_sha256": "fda87b62728dbc095bf11466cfc589362fdcb5e1dea086b3c6e55f0a63f48b48",
+    "snapshot": "20261225T000000Z",
+    "sources": [
+      "deb https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-updates main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-security main universe restricted"
+    ],
+    "inrelease": {
+      "resolute": {
+        "date": "Thu, 23 Apr 2026 17:07:15 UTC",
+        "sha256": "45f95ce276cdba3e41870516a130e03c58b8b7a79e9546b0efe9e526d255740c"
+      },
+      "resolute-updates": {
+        "date": "Thu, 24 Dec 2026 17:48:48 UTC",
+        "sha256": "2176a01c9ab08759436dd4d251bd8b068e195112077def4d523a3a8cdec02ad8"
+      },
+      "resolute-security": {
+        "date": "Thu, 24 Dec 2026 16:32:41 UTC",
+        "sha256": "85fe0ce114ae99ea5f65039a3eb65d3bd31af36cfb998d0f4bbac2dbb5946beb"
+      }
+    },
+    "allow_old_chroot": false,
+    "older_than_max_age": false,
+    "log_inrelease": [
+      "Get:1 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute InRelease [136 kB]",
+      "Get:2 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-updates InRelease [137 kB]",
+      "Get:3 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-security InRelease [137 kB]"
+    ],
+    "sbuild_config": {
+      "file": "/home/claude/work/a/unity-distro-1225-003/build/sbuild-config.pl",
+      "sha256": "9f65e2d27494d46cd3dc99a5eef7ded8d7efddcfd3af328718bb260b6befbe43"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+ "task_id": "UNITY-20261225-003",
+ "package": "indicator-keyboard",
+ "target_series": "resolute",
+ "candidate_version": "0.0.0+19.10.20240924-0ubuntu1+unity6",
+ "source_commit": "3b44ae1884383a8d6db198e67b80f07215061c49",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/a/UNITY-20261225-003",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261225-003-keyboard-indicator-globe/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "PASS, REVIEWED: round 1 INCOMPLETE with a real gap (no redraw on a GTK theme change; fixed in 12f6bea and rebuilt), round 2 INCOMPLETE on records, round 3 PASS. The verifier operated no VM: it checked the diff, the link rule with a mirror program of its own (relative, absolute, chains, other directory, dangling, loops), the moved handler statement for statement, the changelog (additions only, UTC), the build bound to its commit, the .deb's hash, the binary against the first gate build's, that the build's 12 tests do not reach the changed code, and every number, table cell and picture of the card against its raw file. All rows from the test machine are the implementer's and were not repeated by the verifier. Not checked by it: the Vala-generated C and GTK internals.",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261225-003-keyboard-indicator-globe/gate/target-test.txt",
+  "debs": {
+   "indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.deb": "9590efdf305c3612ee834ce88b804b0edcfafc4557d8957fb4647c135eee5606"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261225-003-keyboard-indicator-globe/README.md",
+  "verification_record": "docs/research/UNITY-20261225-003-keyboard-indicator-globe/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}

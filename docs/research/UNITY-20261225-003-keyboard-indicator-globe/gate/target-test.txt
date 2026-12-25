@@ -1,0 +1,29 @@
+UNITY-20261225-003: target test of indicator-keyboard 0.0.0+19.10.20240924-0ubuntu1+unity6, target, 2026-12-25, 17:15-17:23 UTC
+
+The gated build (package commit 3b44ae1, built 17:07-17:15 UTC), sha256 taken on target before the install:
+9590efdf305c3612ee834ce88b804b0edcfafc4557d8957fb4647c135eee5606  indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.deb
+Installed from the file with apt-get install --no-remove over the published +unity5 (simulation first: "1 upgraded,
+0 to remove", only indicator-keyboard), then a new login. Test machine: VirtualBox, the fully published stack with
+unity +unity27; clock equal to an HTTPS Date since the cold start of 13:31 UTC.
+
+Rows on this build (raw files under ../raw/, pictures under ../pictures/, scripts under ../tests/):
+- the colour follows the theme: nine steps (GTK theme alone both ways, icon theme alone both ways, both, the session's own
+  switch twice): the drawn box is dark on the light panel and white on the dark one at every step
+  (gate2-install-gt-t1.txt, panel-theme-steps-gate2.png).
+- exported panel icon with us, ru, gb under four icon themes: default theme drawn for all three (+unity5: the theme's
+  name, the globe); Adwaita drawn; ubuntu-mono-dark the theme's icons; test theme: real file and letter-to-letter link
+  keep the theme's icon, the link to a generic picture is drawn (control-c1-unity5.txt, after-gate2-n3-c4-y4.txt).
+- many-times row: 60 icon theme changes, 30 edits of the layout list, 20 GTK theme changes, 10 restarts: NRestarts 0,
+  no core dump, no warning line; memory of the indicator, the panel service and compiz in after-gate2-n3-c4-y4.txt.
+- pictures of the panel and the open layout menu under the dark and the light theme, +unity5 and +unity6
+  (panel-before-unity5-after-unity6.png, menu-before-unity5-after-unity6.png).
+- smoke before and on +unity6: equal except two short-lived image loader processes (smoke-before.txt, smoke-after-unity6.txt).
+- stack comparison on +unity6: 1 of 59 differs, this package (stackcmp-on-unity6.txt); way back to +unity5 from the
+  repository, 0 differ (back-to-unity5.txt).
+Rows on the first gate build (commit f5541a2, the same rule, before the redraw on a GTK theme change was added):
+the upgrade in a running session (upgrade-in-session-first-gate-build.txt) and the gap the verifier found
+(gtk-theme-only-first-gate-build.txt).
+Not tested: real hardware; a scaled panel beyond one picture at scale 2 (the drawn icon is soft there); input method
+engines with their own icons; GTK themes other than Yaru-dark and Yaru. The package's build test does not reach the
+changed code.
+Result: PASS. The machine was returned to the published +unity5 afterwards.

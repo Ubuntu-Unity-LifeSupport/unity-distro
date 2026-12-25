@@ -1,0 +1,12 @@
+Setting up indicator-keyboard (0.0.0+19.10.20240924-0ubuntu1+unity6) ...
+locked no; indicator 0.0.0+19.10.20240924-0ubuntu1+unity6 pid 151952
+gtk theme only -> 'Yaru', icon theme 'Yaru-purple-dark'; �ликобритания)' icon: drawn by the indicator, 332 bytes of 
+then icon theme -> 'Yaru-purple'
+gtk theme back to 'Yaru-dark', icon theme still 'Yaru-purple'
+restored: 'Yaru-dark' 'Yaru-purple-dark'
+/usr/bin/unity-indicator-appearance:31:    appearance_settings.connect('changed::gtk-theme', update_menu_status)
+/usr/bin/unity-indicator-appearance:36:    if appearance_settings.get_string('gtk-theme').startswith('Yaru') and appearance_settings.get_string('icon-theme').st
+/usr/bin/unity-indicator-appearance:113:    if appearance_settings.get_string('gtk-theme') == 'Yaru-dark':
+/usr/bin/unity-indicator-appearance:114:        appearance_settings.set_string('gtk-theme', 'Yaru')
+/usr/bin/unity-indicator-appearance:115:        appearance_settings.set_string('color-scheme', 'prefer-light')
+/usr/bin/unity-indicator-appearance:116:        if '-dark' in appearance_settings.get_string('icon-theme'):
