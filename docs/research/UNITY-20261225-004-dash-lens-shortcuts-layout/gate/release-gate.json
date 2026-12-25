@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261225-004",
+  "package": "unity",
+  "target_series": "resolute",
+  "candidate_version": "7.7.1+26.04.20260306-0ubuntu3+unity28",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/a/unity-distro-1225-004/packages/unity",
+  "source_remote_ref": "origin/a/UNITY-20261225-004",
+  "source_commit": "5941f52838632b04a8e8b263cb8ce33c325cd371",
+  "source_tree_hash": "00a22616ab490cadf7d4f0562242a56c0490575a",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "PASS, REVIEWED: round 1 INCOMPLETE on records (no finding against the fix), round 2 PASS. The verifier operated no VM: it read the key press path around the change (when the new step can fire, that a match swallows the event, the keypad branch, the char argument), the changelog (additions only, UTC), the build bound to its commit, the .deb hash prefixes, the helper's symbol in the built plugin and its absence in +unity27, the unit test's run and its three mutants, re-ran the picture reading on the fetched pictures of the 33 before and after rows and got the same reads, and checked the card's table and other rows against their raw files. All rows from the test machine are the implementer's and were not repeated by the verifier.",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261225-004"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261225-004-dash-lens-shortcuts-layout/build/UNITY-20261225-004-unity-build-manifest.json",
+    "sha256": "cb0b7c8e866a6cd6009b6e359ae31cef805befe71f051489e0b2e178627cb450"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261225-004-dash-lens-shortcuts-layout/gate/evidence-manifest.json",
+    "sha256": "634d3a94b58dbfd5235b112d169850abb5b7d4d16ca7433723e4c1105761a68a"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261225-004-dash-lens-shortcuts-layout/gate/target-test.txt",
+        "sha256": "eed2ff1712367acbbfdea9818c9bec1727c1ccb966f705000d825ec7ae2cfa7a"
+      },
+      "debs": {
+        "libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity28_amd64.deb": "c3f3d21ab7b746ec433fed003f327a250225b4e7246ae52e7c32c1147d64bd13",
+        "unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity28_all.deb": "9d056404a61b0814ae00887367c47b452dc71e94292f1009e2cc82543f95d339",
+        "unity-services_7.7.1+26.04.20260306-0ubuntu3+unity28_amd64.deb": "97eb3c127d367997d1d140e221a9ba0cb49a4758a6bc39d203ca291671d8817c",
+        "unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity28_all.deb": "4f3a8ec0ec66c6f42370686ac45c0bbc391701701bb3b695df12144790455453",
+        "unity_7.7.1+26.04.20260306-0ubuntu3+unity28_amd64.deb": "6776c5bfb29057b6bda34951a56fe92abcdc835e4ff926a6111969b9703b99d7"
+      }
+    }
+  }
+}

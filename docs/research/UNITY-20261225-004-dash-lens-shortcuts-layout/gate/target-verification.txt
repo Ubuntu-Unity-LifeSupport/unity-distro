@@ -1,0 +1,24 @@
+UNITY-20261225-004: live check of unity 7.7.1+26.04.20260306-0ubuntu3+unity28 on target, 2026-12-25, from 19:32 UTC
+
+Published 2026-12-25T19:32:13Z, snapshot unity-resolute-20261225-004. A first release run was refused by the publisher
+before any step ("source commit is not reachable from the specified fetched remote-tracking ref": the package checkout
+was a single-branch shallow clone); the task branch was fetched into its remote-tracking ref and the second run published.
+- apt-get update, then apt-get install --no-remove of the five unity packages from the repository: "5 upgraded, 0 to
+  remove", +unity27 -> +unity28. The five fetched files have the sha256 of the tested build (../raw/live-install.txt
+  against ../raw/debs-sha256-builder.txt). New login; compiz maps the new plugin.
+- The 33 lens rows (../raw/lens2-v1-live-unity28.txt, read in lens2-v1-live-unity28-read.txt): 31 as in the two after
+  runs; 2 MISSED: "us+ru, ru active, key A" and "ru+us, ru active, key A", each the first key press after a change of
+  layout; the letter went to the desktop.
+- A series for it (../raw/afterswitch-s1-live-unity28.txt, afterswitch-s1-read.txt): after a switch to ru with
+  Super+Space, Super+A opened the lens 13 of 15 times (misses at 0.3 s and 2.0 s after the switch); after a switch by
+  rewriting the source list 15 of 15. The cause is not established (../raw/kcwatch-three-modes.txt rules out the plain
+  "Xlib answers from an old mapping"); it is UNITY-20261225-008.
+- A second series (../raw/afterswitch2-s2-live-unity28.txt, afterswitch2-s2-read.txt): Super+A 1 s after a switch
+  with Super+Space, twelve times each way: 12 of 12 to ru, 12 of 12 to us. Its Super+T lines (4 of 12 each way, in a
+  fixed every-third pattern) are not a valid row: the pattern points at the script, not at lost presses.
+  All rows together: 4 misses in about 57 first presses after a switch to ru.
+- Stack 0 of 59 differing (../raw/live-stackcmp.txt); smoke equal to the one before the upgrade (../raw/smoke-live.txt).
+- Super+T and Super+1 with us and ru: work. One lock by idleness: locked 21 s after the last key, unlocked, still
+  unlocked 45 s later (../raw/live-extra-and-idle.txt).
+Result: PASS WITH A KNOWN LIMIT: the published package does what the card says except that the first press after a
+switch to a non-Latin layout sometimes misses (4 in about 57 in these rows). Before +unity28 every such press failed.

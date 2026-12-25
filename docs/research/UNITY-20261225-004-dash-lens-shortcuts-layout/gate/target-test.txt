@@ -1,0 +1,31 @@
+UNITY-20261225-004: target test of unity 7.7.1+26.04.20260306-0ubuntu3+unity28, target, 2026-12-25, 18:47-19:03 and 19:11-19:20 UTC
+
+The gated build (package commit 5941f52, built 18:26-18:47 UTC). sha256 of the five installed files, taken with
+sha256sum on the builder; on target before each of the two installations the first 16 digits of each were recorded
+(../raw/install-unity28.txt, install-unity28-second.txt) and are equal to these:
+c3f3d21ab7b746ec433fed003f327a250225b4e7246ae52e7c32c1147d64bd13  libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity28_amd64.deb
+9d056404a61b0814ae00887367c47b452dc71e94292f1009e2cc82543f95d339  unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity28_all.deb
+97eb3c127d367997d1d140e221a9ba0cb49a4758a6bc39d203ca291671d8817c  unity-services_7.7.1+26.04.20260306-0ubuntu3+unity28_amd64.deb
+4f3a8ec0ec66c6f42370686ac45c0bbc391701701bb3b695df12144790455453  unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity28_all.deb
+6776c5bfb29057b6bda34951a56fe92abcdc835e4ff926a6111969b9703b99d7  unity_7.7.1+26.04.20260306-0ubuntu3+unity28_amd64.deb
+Installed from the files with apt-get install --no-remove over the published +unity27 (simulation first: the five
+unity packages, nothing removed), then a new login (compiz maps libunityshell.so of +unity28, no deleted library
+mapping). Test machine: VirtualBox, the fully published stack; clock equal to an HTTPS Date since the cold start of
+13:31 UTC.
+
+Rows (raw files under ../raw/, pictures under ../pictures/, scripts under ../tests/):
+- 33 lens rows before (+unity27) and after (+unity28), each telling which lens opened: with ru or Greek active every
+  key opens its own lens and no letter is typed (before: nothing opened, the letter was typed); French, German and us
+  rows unchanged (lens2-f1-before-unity27-read.txt, lens2-g2-after-unity28-read.txt; first after run: lens2-g1-...).
+- overlay with Super held: lens letters Latin with us and ru; Super+T and Super+1 with us and ru; Super+F with the
+  Dash open; Super+D (no shortcut) types its letter as before (extra-x1-after-unity28.txt, extra-x1-read.txt).
+- lock: Super+L and Ctrl+Alt+L with us and ru (lock-rows-unity28.txt); one lock by idleness, unlocked 45 s after the
+  unlock (idle-lock-i1-unity28.txt).
+- smoke before and on +unity28: equal. Stack comparison on +unity28: the five unity packages differ; after the way
+  back to +unity27 from the repository and a new login: 0 of 59 differ.
+Unit test (not on target; ../unit/): TestShortcutForKeycode in a chroot, 17 of 17 pass, three mutants fail.
+Not tested: real hardware; layouts other than us, ru, fr, de, gr; the keypad; input methods.
+Second installation of the same files, 19:11-19:20 UTC, in a new session: the 33 after rows again with the script's
+full output (lens2-g2-after-unity28.txt; its read equals the first run's in all 33 rows) and the idle lock with its
+own script (idle-lock-i1-unity28.txt: locked 21 s after the last key, unlocked, still unlocked 45 s later).
+Result: PASS. The machine was returned to the published +unity27 afterwards.
