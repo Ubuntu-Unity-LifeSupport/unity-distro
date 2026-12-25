@@ -61,7 +61,10 @@ archive: InRelease's signature is not checked here. Files given with
 --index-dir are checked for their form only.
 
 Not covered: upstream releases that Debian has not packaged; notices that
-never lead to an upload.
+never lead to an upload; a source that Debian has removed or renamed (it is
+simply not compared); and whether a later version of ours on the same base
+still carries what its carried-upstream entry says, which is the release
+verifier's check.
 
 Exit status: 0 nothing moved, 1 at least one MOVED or BY-HAND, 2 the answer
 is incomplete or the script itself failed (an index could not be read or was refused, our own index is
@@ -137,6 +140,8 @@ def published_sources(packages_text):
             if match:
                 source = match.group(1)
                 version = match.group(2) or version
+        if not VERSION.fullmatch(version):
+            raise BadIndex(f"our Packages index: {source} has a malformed version {version!r}")
         found.setdefault(source, set()).add(version)
     return {source: newest(versions) for source, versions in found.items()}
 

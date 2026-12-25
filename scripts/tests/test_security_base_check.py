@@ -450,3 +450,13 @@ def test_a_crash_without_alert_is_exit_2_and_writes_nothing(tmp_path, monkeypatc
     monkeypatch.setenv("ALERTS_FILE", str(tmp_path / "alerts.md"))
     assert check.main(["--packages", str(packages), "--index-dir", str(indexes), "--state-dir", str(tmp_path / "state")]) == 2
     assert not (tmp_path / "alerts.md").exists() and not (tmp_path / "state").exists()
+
+
+def test_a_malformed_version_in_our_own_index_is_not_compared(tmp_path, capsys):
+    packages = tmp_path / "Packages"
+    packages.write_text("Package: alpha\nVersion: abc_bad\n")
+    indexes = tmp_path / "idx"
+    indexes.mkdir()
+    write_indexes(indexes, {("", "main"): sources(("alpha", "1.0-1"))})
+    assert check.main(["--packages", str(packages), "--index-dir", str(indexes)]) == 2
+    assert "malformed version" in capsys.readouterr().err
