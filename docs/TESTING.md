@@ -159,6 +159,29 @@ base-check.timer`. `xorg-watch` (research/xorg-versioning) stays beside
 it: it asks Launchpad every three hours for xorg-server uploads, pending
 ones included, which the indexes do not show.
 
+## Which packages run tests when they are built
+
+Do not write "the build runs the tests" from habit: read it in the build log of that build (`dh_auto_test` and what
+follows it) and say the count. State as of 2026-12-25, from the newest committed build log of each package
+(`docs/research/UNITY-20261225-004-dash-lens-shortcuts-layout/raw/build-tests-scan.txt`):
+
+- **Test results are in the log:** compiz (ctest, 1439), hud (6 programs), nux (4 programs), indicator-datetime
+  (29), libcolumbus (18), gtk-nocsd, cinnamon-session (meson, 2), unity-settings-daemon (8 suites, 12 tests),
+  light-locker (3), notify-osd (1), indicator-keyboard (one program, 12 cases).
+- **No tests run, reason known:**
+  - unity: `debian/rules` sets `-DENABLE_UNIT_TESTS=OFF`; `check-headless` then only prints a message. Unit tests
+    are built and run in a chroot of their own (see the unit test records of UNITY-20261224-004 and
+    UNITY-20261225-004).
+  - indicator-sound: the suite is commented out in `CMakeLists.txt` since 0ubuntu7.
+  - xorg-server: the server's own unit tests are not run (UNITY-20261224-006); the test step checks only that Xvfb starts.
+- **`dh_auto_test` is called but the scan found no result line; what it runs was not established:**
+  indicator-bluetooth, indicator-session, unity-control-center (`dh_auto_test || true`), unity-gtk4-menu,
+  calamares-settings-ubuntu.
+- **No `dh_auto_test` line in the log at all:** lightdm, libindicator, unity-session.
+
+A test that runs at build may still not reach the changed code (indicator-keyboard's 12 cases start the service
+without `--use-gtk`); say which test covers the change, or that none does.
+
 ## Before installing anything
 
 ```bash
