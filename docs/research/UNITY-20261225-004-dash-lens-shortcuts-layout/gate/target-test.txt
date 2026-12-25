@@ -1,0 +1,22 @@
+UNITY-20261225-004: target test of unity 7.7.1+26.04.20260306-0ubuntu3+unity28, target, 2026-12-25, 18:47-19:03 UTC
+
+The gated build (package commit 5941f52, built 18:26-18:47 UTC), sha256 taken on target before the install:
+c3f3d21ab7b746ec...  libunity-core-6.0-9   9d056404a61b0814...  unity-schemas   97eb3c127d367997...  unity-services
+4f3a8ec0ec66c6f4...  unity-uwidgets        6776c5bfb29057b6...  unity           (full values in the release record)
+Installed from the files with apt-get install --no-remove over the published +unity27 (simulation first: the five
+unity packages, nothing removed), then a new login (compiz maps libunityshell.so of +unity28, no deleted library
+mapping). Test machine: VirtualBox, the fully published stack; clock equal to an HTTPS Date since the cold start of
+13:31 UTC.
+
+Rows (raw files under ../raw/, pictures under ../pictures/, scripts under ../tests/):
+- 33 lens rows before (+unity27) and after (+unity28), each telling which lens opened: with ru or Greek active every
+  key opens its own lens and no letter is typed (before: nothing opened, the letter was typed); French, German and us
+  rows unchanged (lens2-f1-before-unity27-read.txt, lens2-g1-after-unity28-read.txt).
+- overlay with Super held: lens letters Latin with us and ru; Super+T and Super+1 with us and ru; Super+F with the
+  Dash open; Super+D (no shortcut) types its letter as before (extra-x1-after-unity28.txt, extra-x1-read.txt).
+- lock: Super+L and Ctrl+Alt+L with us and ru; one lock by idleness; unlocked 45 s after the unlock (lock-rows-unity28.txt).
+- smoke before and on +unity28: equal. Stack comparison on +unity28: the five unity packages differ; after the way
+  back to +unity27 from the repository and a new login: 0 of 59 differ.
+Unit test (not on target; ../unit/): TestShortcutForKeycode in a chroot, 17 of 17 pass, three mutants fail.
+Not tested: real hardware; layouts other than us, ru, fr, de, gr; the keypad; input methods.
+Result: PASS. The machine was returned to the published +unity27 afterwards.
