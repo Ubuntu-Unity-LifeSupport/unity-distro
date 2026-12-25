@@ -111,7 +111,10 @@ kept the indicator), the restart after the upgrade above, and ten restarts in ea
 ## Another indicator disappears in the many-times row, with or without this change
 
 After the many-times row the appearance indicator (the brush at the left of the indicators) is missing from the
-panel, while its process keeps running; it is back after the next login. `pictures/panel-after-many-times-row-unity6.png`
+panel, while its process keeps running; it is back after the next login. Once it came back in the same session,
+when both themes were switched to the light ones right after the row (the first gate build's picture set,
+`pictures/panel-appearance-indicator-back-on-theme-switch.png`: dark, then light seconds later; no script output was
+kept for that set); in the other cases it was still missing 45 s and ten minutes later. `pictures/panel-after-many-times-row-unity6.png`
 shows it on +unity6, and the same row on the published +unity5 does the same
 (`raw/many-y5-unity5-with-panel-pictures.txt`, `pictures/panel-appearance-indicator-many-row-unity5.png`: before, right
 after, 45 s after). One change of the icon theme and back, or twenty changes of the GTK theme alone, do not remove it
