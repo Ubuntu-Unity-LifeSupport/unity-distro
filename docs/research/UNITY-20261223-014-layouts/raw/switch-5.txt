@@ -1,0 +1,11 @@
+== s-altshift: switch-input-source = ['<Alt>Shift_L', 'XF86Keyboard']; layout us, caps off
+  alt then shift:  before us | first key down us | both down us | second released ru | both released ru
+  shift then alt:  before ru | first key down ru | both down ru | second released us | both released us
+  six presses 0.9 s apart: 6 switches; layout us -> us; caps off
+  restored Super+Space; layout us caps off
+* "Рабочий стол"
+== s-caps: switch-input-source = ['Caps_Lock', 'XF86Keyboard']; layout us, caps off
+  capslock then None:  before us | first key down us | both down us | second released us | both released ru
+  six presses 0.9 s apart: 6 switches; layout ru -> ru; caps off
+  restored Super+Space; layout us caps off
+* "Рабочий стол"

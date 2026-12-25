@@ -1,0 +1,23 @@
+Caps Lock:   on
+== s-super: switch-input-source = ['<Super>space', 'XF86Keyboard']; layout us, caps on
+  super then space:  before us | first key down us | both down ru | second released ru | both released ru
+  space then super:  before ru | first key down ru | both down ru | second released ru | both released ru
+  six presses 0.9 s apart: 6 switches; layout ru -> ru; caps off
+  terminal super+space+N with ru: windows 2 -> 2; layout after us
+  terminal super+space+V with us: pasted command ran False; layout after ru
+  the same, modifiers held 0.6 s before N: windows now 2; layout ru -> us
+  terminal super+space+N with ru: windows 2 -> 2; layout after us
+  terminal super+space+V with us: pasted command ran False; layout after ru
+  the same, modifiers held 0.6 s before N: windows now 2; layout ru -> us
+  restored Super+Space; layout us caps off
+== s-ctrlshift: switch-input-source = ['<Primary>Shift_L', 'XF86Keyboard']; layout us, caps off
+  ctrl then shift:  before us | first key down us | both down us | second released ru | both released ru
+  shift then ctrl:  before ru | first key down ru | both down ru | second released us | both released us
+  six presses 0.9 s apart: 6 switches; layout us -> us; caps off
+  terminal ctrl+shift+N with us: windows 2 -> 2; layout after us
+  terminal ctrl+shift+V with us: pasted command ran False; layout after us
+  the same, modifiers held 0.6 s before N: windows now 2; layout us -> us
+  terminal ctrl+shift+N with ru: windows 2 -> 2; layout after ru
+  terminal ctrl+shift+V with ru: pasted command ran False; layout after ru
+  the same, modifiers held 0.6 s before N: windows now 2; layout ru -> ru
+  restored Super+Space; layout us caps off

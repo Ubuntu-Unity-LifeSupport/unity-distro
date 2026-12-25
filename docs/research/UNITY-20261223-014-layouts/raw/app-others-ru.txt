@@ -1,0 +1,38 @@
+== zenity-gtk4, layout ru; zenity 4.2.1-1
+  active window: ['* "p14 gtk4"']
+  typed a,b,c keys with us: field has 'abc'
+  layout now: (0, 'ru', 'ru,us')
+  a,b,c keys with ru typed: field 'фисфис'
+  Ctrl+A, Ctrl+C                     works   (clipboard 'abc')
+  Ctrl+C (selection made with us)    works   (clipboard 'abc')
+  Ctrl+X                             works   (clipboard 'abc', field then 'SENTINEL')
+  Ctrl+V                             works   (field 'xyz')
+  Ctrl+Z                             works   (field 'xyz' -> 'SENTINEL')
+  Ctrl+S                             DOES NOT   (new window none)
+== kdialog-qt6, layout ru; kdialog 4:25.12.3-0ubuntu1
+  active window: ['* "p14 qt"']
+  typed a,b,c keys with us: field has 'abc'
+  layout now: (0, 'ru', 'ru,us')
+  a,b,c keys with ru typed: field 'фисфисфис'
+  Ctrl+A, Ctrl+C                     works   (clipboard 'abc')
+  Ctrl+C (selection made with us)    works   (clipboard 'abc')
+  Ctrl+X                             works   (clipboard 'abc', field then 'SENTINEL')
+  Ctrl+V                             works   (field 'xyz')
+  Ctrl+Z                             works   (field 'xyz' -> 'SENTINEL')
+  Ctrl+S                             DOES NOT   (new window none)
+== writer, layout ru; libreoffice-common 4:26.2.7.3-0ubuntu0.26.04.1
+  active window: ['* "Без имени 1 — LibreOffice Writer"']
+  typed a,b,c keys with us: field has 'SENTINEL'
+  layout now: (0, 'ru', 'ru,us')
+  a,b,c keys with ru typed: field 'фис'
+  Ctrl+A, Ctrl+C                     DOES NOT   (clipboard 'abc')
+  Ctrl+C (selection made with us)    DOES NOT   (clipboard 'abc')
+  Ctrl+X                             DOES NOT   (clipboard 'abc', field then 'SENTINEL')
+  Ctrl+V                             works   (field 'xyz')
+  Ctrl+Z                             works   (field 'xyz' -> 'SENTINEL')
+  Ctrl+S                             works   (new window ['* "Сохранить"', '  "Без имени 1 — LibreOffice Writer"'])
+* "*Несохранённый документ 2 - Pluma"
+  "*Несохранённый документ 1 - Pluma"
+  "Ubuntu"
+  "Ubuntu"
+  "Рабочий стол"
