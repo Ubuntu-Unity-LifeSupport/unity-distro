@@ -125,14 +125,21 @@ to ru, then Super+A after 0.3, 0.6, 1, 2 and 4 s, three times each.
 - Switch with Super+Space: 13 of 15 opened; the misses were at 0.3 s and at 2.0 s, the Cyrillic letter went to the
   desktop (`pictures/afterswitch-misses.png`). Not bound to the delay.
 - Switch by rewriting the list of sources: 15 of 15.
-- With the rows above: about 4 misses in some 45 first presses after a switch to ru; none on a later press in the
-  same layout. The two after runs before the release had none in 8 such presses.
-- The series' Super+T lines ("1 of 3" in every row) are void: the trash window it opened stayed open.
+- A second series (`tests/afterswitch2.py`, `raw/afterswitch2-s2-live-unity28.txt`, `raw/afterswitch2-s2-read.txt`):
+  switch with Super+Space, Super+A 1 s later, twelve times in each direction: 12 of 12 after a switch to ru and
+  12 of 12 after a switch to us. The miss did not show in it.
+- All rows together: 4 misses in about 57 first presses after a switch to ru; none on a later press in the same
+  layout. The two after runs before the release had none in 8 such presses.
+- Super+T after a switch is not measured yet. The first series' lines ("1 of 3" in every row) are void: the trash
+  window it opened stayed open. The second series closed the window each time and counted 4 of 12 in each
+  direction, but in a fixed pattern (opened, not, not, opened, ...) through both directions, which points at the
+  script's handling of the file manager's window and not at lost key presses; these lines say nothing either way.
 
 The cause is not established. Ruled out as the simple explanation: a plain X client that asks Xlib for the key code
 of "a" every 20 ms through twenty switches always gets 38, whether or not it refreshes the mapping
 (`tests/kcwatch.py`, `raw/kcwatch-three-modes.txt`). Whether the launcher's shortcuts and the lens shortcuts in a
-Latin layout miss in the same way after a switch is being measured in UNITY-20261225-008, which takes this on.
+Latin layout miss in the same way after a switch is not known: the lens shortcut after a switch to us opened 12 of
+12, and there is no valid launcher row. UNITY-20261225-008 takes this on.
 Before +unity28 every such press failed, so nothing is worse than it was.
 
 ## Limits

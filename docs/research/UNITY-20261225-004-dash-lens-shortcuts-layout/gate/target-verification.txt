@@ -13,7 +13,12 @@ was a single-branch shallow clone); the task branch was fetched into its remote-
   Super+Space, Super+A opened the lens 13 of 15 times (misses at 0.3 s and 2.0 s after the switch); after a switch by
   rewriting the source list 15 of 15. The cause is not established (../raw/kcwatch-three-modes.txt rules out the plain
   "Xlib answers from an old mapping"); it is UNITY-20261225-008.
+- A second series (../raw/afterswitch2-s2-live-unity28.txt, afterswitch2-s2-read.txt): Super+A 1 s after a switch
+  with Super+Space, twelve times each way: 12 of 12 to ru, 12 of 12 to us. Its Super+T lines (4 of 12 each way, in a
+  fixed every-third pattern) are not a valid row: the pattern points at the script, not at lost presses.
+  All rows together: 4 misses in about 57 first presses after a switch to ru.
+- Stack 0 of 59 differing (../raw/live-stackcmp.txt); smoke equal to the one before the upgrade (../raw/smoke-live.txt).
 - Super+T and Super+1 with us and ru: work. One lock by idleness: locked 21 s after the last key, unlocked, still
   unlocked 45 s later (../raw/live-extra-and-idle.txt).
 Result: PASS WITH A KNOWN LIMIT: the published package does what the card says except that the first press after a
-switch to a non-Latin layout sometimes misses (about 1 in 10 in these rows). Before +unity28 every such press failed.
+switch to a non-Latin layout sometimes misses (4 in about 57 in these rows). Before +unity28 every such press failed.
