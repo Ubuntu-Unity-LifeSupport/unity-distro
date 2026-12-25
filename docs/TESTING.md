@@ -175,8 +175,9 @@ follows it) and say the count. State as of 2026-12-25, from the newest committed
   - indicator-sound: the suite is commented out in `CMakeLists.txt` since 0ubuntu7.
   - xorg-server: the server's own unit tests are not run (UNITY-20261224-006); the test step checks only that Xvfb starts.
 - **`dh_auto_test` is called but the scan found no result line; what it runs was not established:**
-  indicator-bluetooth, indicator-session, unity-control-center (`dh_auto_test || true`), unity-gtk4-menu,
-  calamares-settings-ubuntu.
+  indicator-bluetooth, indicator-session, unity-gtk4-menu, calamares-settings-ubuntu.
+- unity-control-center: `dh_auto_test || true`; in the scanned log `make check` ends with an error and the failure
+  is ignored, so no test result is produced.
 - **No `dh_auto_test` line in the log at all:** lightdm, libindicator, unity-session.
 
 A test that runs at build may still not reach the changed code (indicator-keyboard's 12 cases start the service

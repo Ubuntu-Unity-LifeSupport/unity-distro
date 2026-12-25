@@ -38,10 +38,20 @@ key code, and a function that gives a letter's key code; ASCII letters only, key
 The rule that results: the key of the letter in the active layout; if the active layout has no such letter, the key
 at its US position. One key per letter. Nothing changes for a layout that has the letter.
 
-## Before and after: 33 rows (`raw/lens2-f1-before-unity27-read.txt`, `raw/lens2-g1-after-unity28-read.txt`)
+## Before and after: 33 rows (`raw/lens2-f1-before-unity27-read.txt`, `raw/lens2-g2-after-unity28-read.txt`)
 
-The scripts' own output, with the X layout list of each row: `raw/lens2-f1-before-unity27.txt`,
-`raw/lens2-g1-after-unity28.txt`. The installation on the test machine: `raw/install-unity28.txt`.
+The after rows were run twice on +unity28, in two sessions; the two reads are equal in all 33 rows
+(`raw/lens2-g1-after-unity28-read.txt`, `raw/lens2-g2-after-unity28-read.txt`). The scripts' own output with the X
+layout list of each row: `raw/lens2-f1-before-unity27.txt` and `raw/lens2-g2-after-unity28.txt`; of the first after
+run only the last lines were kept (`raw/lens2-g1-after-unity28.txt`), which is why it was repeated. The installations:
+`raw/install-unity28.txt`, `raw/install-unity28-second.txt`. The pictures themselves (33 and a reference per run)
+are not in the repository; their sha256 values are in `raw/pictures-sha256.txt`.
+
+How the lens is told: each picture's lens bar and search hint region is compared with the five us pictures of the
+same run; the nearest is taken if it is closer than 0.02 (a match is 0.017 or less, another lens 0.067 or more).
+Against the us pictures of the before run the distances are larger, because the Dash's background differs between
+sessions, and the threshold fails; the nearest lens is still the same in every row
+(`raw/lens2-g2-after-unity28-read-against-before-us.txt`).
 
 One press per row with Super held, on a uinput keyboard, by key position; from a screenshot of each: did the Dash
 open, which lens (the lens bar and the search field's hint, compared with the us rows of the same letter), and did
@@ -53,8 +63,10 @@ the desktop's type-ahead box appear (the letter went to the desktop).
 | us+ru (ru) | A F M C V | nothing, letter typed (5 of 5) | applications, files, music, photos, video |
 | ru+us (ru); ru alone | A F M | nothing, letter typed | applications, files, music |
 | us+ru (us) | A M | applications, music | the same |
-| fr; fr+us (fr); fr+ru (fr) | Q (azerty's A), semicolon (azerty's M), F | applications, music, files | the same |
-| fr; fr+us (fr); fr+ru (fr) | A (azerty's Q), M (azerty's comma) | nothing, letter typed | the same: nothing, letter typed |
+| fr | Q (azerty's A), semicolon (azerty's M), F | applications, music, files | the same |
+| fr | A (azerty's Q), M (azerty's comma) | nothing, letter typed | the same: nothing, letter typed |
+| fr+us (fr); fr+ru (fr) | Q (azerty's A) | applications | the same |
+| fr+us (fr); fr+ru (fr) | A (azerty's Q) | nothing, letter typed | the same: nothing, letter typed |
 | fr+ru (ru) | A | nothing, letter typed | applications |
 | fr+ru (ru) | Q | nothing, letter typed | the same (no lens has that key) |
 | de | A M | applications, music | the same |
@@ -66,21 +78,27 @@ only saw "the Dash opened": `raw/lens-e1-unity27.txt`, `raw/lens-e1-unity27-meas
 ## Other rows on +unity28 (`raw/extra-x1-after-unity28.txt`, `raw/extra-x1-read.txt`, `pictures/`)
 
 - The shortcut overlay (Super held) shows the lens letters as Latin letters with us and with ru active
-  (`pictures/overlay-us-ru-unity28.png`). With ru active it names two window shortcuts with Cyrillic letters
-  (Super+Ц for the spread); that text comes from elsewhere and was not looked at before the change.
+  (`pictures/overlay-us-ru-unity28.png`). Seen by the way: with ru active it names two window shortcuts with
+  Cyrillic letters (Super+Ц for the spread). That is the label of the right physical key in the active layout; it
+  only sits oddly beside the lens letters shown as Latin. Not from this change.
 - Super+T opens the trash and Super+1 the first launcher icon, with us and with ru. The script's "Super+4: none"
   lines are a fault of the script: the settings window it opens was already open or came later than the read (it
   is in the following pictures).
-- With the Dash open, Super+F switches to the files lens, with us and with ru (`pictures/extra-x1-sheet.png`, top row).
+- With the Dash open, Super+F switches to the files lens, with us and with ru (`pictures/extra-x1-sheet.png`, top
+  row). The numbers of `raw/extra-x1-read.txt` (made by `tests/extra-read.sh`) show it for us only; for ru the
+  settings window behind the Dash changes the region, and the row rests on the picture.
 - A Super+letter that is no shortcut (Super+D) still types its letter into the focused window, in both layouts
   (same sheet, middle row; with ru the focused window was the settings window left open).
-- Lock: Super+L and Ctrl+Alt+L lock with us and with ru and the password unlocks; one lock by idleness (idle delay
-  20 s for the test) locked after 15 s; after the unlock the session was still unlocked 45 s later
-  (`raw/lock-rows-unity28.txt`; the first password there was typed by the script before the lock screen took it,
-  the second unlocked).
+- Lock: Super+L and Ctrl+Alt+L lock with us and with ru and the password unlocks (`raw/lock-rows-unity28.txt`,
+  made by `tests/win.py`). One lock by idleness with its own script (`tests/idle.sh`, `raw/idle-lock-i1-unity28.txt`):
+  a key at a known moment, idle delay 20 s for the test: locked 21 s after the key (LockedHint first, the switch to
+  the lock screen's VT within 2 s), the password unlocked, and the session was still unlocked 45 s later. A first,
+  hand-made idle row is at the end of `raw/lock-rows-unity28.txt`: there the delay was set some seconds after the
+  last key (hence "after 15 s"), and the first password was typed before the lock screen took it.
 - Smoke check before the upgrade and on +unity28: equal (`raw/smoke-before.txt`, `raw/smoke-after-unity28.txt`).
   Stack comparison on +unity28: the five unity packages differ; after the way back to +unity27 from the repository
-  and a new login: 0 of 59 differ (`raw/stackcmp-on-unity28.txt`, `raw/back-to-unity27.txt`).
+  and a new login: 0 of 59 differ (`raw/stackcmp-on-unity28.txt`; `raw/back-to-unity27.txt` has apt's lines of the
+  second way back).
 
 ## Unit test (`unit/`)
 
@@ -88,7 +106,8 @@ The package build does not build or run unit tests (`debian/rules` sets `-DENABL
 `TestUnityshellPrivate.TestShortcutForKeycode` was built and run in a chroot with the package's build dependencies
 (`unit/run.sh` and the files beside it): 17 of 17 tests of `test-unityshell-private` pass (`unit/unit-test-run.txt`).
 Three one-line faults put into the helper each make the new case fail, and the unchanged helper passes again
-(`unit/mutants.txt`): key code 0 allowed to match; non-ASCII letters looked up; the comparison inverted.
+(`unit/mutants.txt`): key code 0 allowed to match; non-ASCII letters looked up; the comparison inverted. The test
+would not notice a helper that returned the last matching letter instead of the first; lens letters are distinct.
 The call in `unityshell.cpp` itself is covered by the 33 rows, not by a unit test.
 
 Which of our packages run tests at build at all was scanned from the committed build logs for docs/TESTING.md:
