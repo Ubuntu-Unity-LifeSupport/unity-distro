@@ -175,3 +175,22 @@ release round and weekly. A timer that reports by itself is planned.
 
 ## Publication
 
+- Source: commits 05b842c (the 49 patches and the series lines) and cd659f3
+  (changelog) on Ubuntu-Unity-LifeSupport/xorg-server branch
+  a/UNITY-20261224-006, on the published +unity2 2ac6784. This time the
+  source package is in the repository too (the .dsc with Ubuntu's orig
+  tarball and our .diff.gz); for +unity1 and +unity2 only binaries were.
+- Build: build/ (chroot snapshot 20261225T000000Z).
+- Repository: database backup
+  `~/backups/UNITY-20261224-006-20261225T101619Z` (list sha256
+  1f7e45b390e06ce50ff52f88ee747ff763d75feee22e6e64f3c9dbd449567fa8),
+  snapshot `unity-resolute-20261224-006`. Against the live
+  `unity-resolute-20261222-014` it adds xorg-server +unity3: the source,
+  eight binary packages (xserver-xorg-core, xserver-common,
+  xserver-xorg-legacy, xserver-xorg-dev, xvfb, xnest, xserver-xephyr,
+  xorg-server-source) and five debug packages; it removes nothing
+  (gate/snapshot-diff.txt). The files in the pool have the sha256 values of
+  the manifest (gate/pool-check.txt).
+- Version check: SAFE (gate/version-safety.json): newer than resolute's
+  2:21.1.22-1ubuntu1 and resolute-updates' 2:21.1.22-1ubuntu1.3, and apt's
+  candidate for every binary.
