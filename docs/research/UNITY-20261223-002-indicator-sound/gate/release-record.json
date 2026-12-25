@@ -1,0 +1,29 @@
+{
+ "task_id": "UNITY-20261223-002",
+ "package": "indicator-sound",
+ "target_series": "resolute",
+ "candidate_version": "12.10.2+18.10.20180612-0ubuntu7+unity2",
+ "source_commit": "e1e957d3c34125a212c32e57fc58b9b5f1e18fc2",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/a/UNITY-20261223-002",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261223-002-indicator-sound/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "PASS, REVIEWED: round 1 INCOMPLETE on records, round 2 PASS. The verifier operated no VM: it checked the diff against the three defects, the changelog (additions only, UTC), the build bound to its commit, the .deb's hash, the binaries of +unity1 and +unity2 (only the service binary and the changelog differ; the three changes show in the disassembly), that no test runs in the build, and every number and before/after cell of the card against its raw file. All rows from the test machine are the implementer's and were not repeated by the verifier.",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261223-002-indicator-sound/gate/target-test.txt",
+  "debs": {
+   "indicator-sound_12.10.2+18.10.20180612-0ubuntu7+unity2_amd64.deb": "8c364726220aad650e9c2125b2956228e315f42e43b0efa6a2c4c65d60e7075c"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261223-002-indicator-sound/README.md",
+  "verification_record": "docs/research/UNITY-20261223-002-indicator-sound/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}

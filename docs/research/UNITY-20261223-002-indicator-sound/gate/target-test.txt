@@ -1,0 +1,22 @@
+UNITY-20261223-002: target test of indicator-sound 12.10.2+18.10.20180612-0ubuntu7+unity2, target, 2026-12-25, 13:42-14:07 UTC
+
+The gated build (package commit e1e957d, built 13:31-13:40 UTC), sha256 taken on target before the install:
+8c364726220aad650e9c2125b2956228e315f42e43b0efa6a2c4c65d60e7075c  indicator-sound_12.10.2+18.10.20180612-0ubuntu7+unity2_amd64.deb
+Installed from the file with apt-get install --no-remove (simulation first: only indicator-sound changes, nothing removed),
+the indicator restarted, no deleted mapping of its binary or of libnotify. Test machine: VirtualBox, the fully published
+stack (stackcmp: 59 packages, 0 differ), after a cold start; clock equal to an HTTPS Date.
+
+Rows (raw files under ../raw/, scripts under ../tests/):
+- volume bubble icon: app_icon "" at all four steps on +unity1 (icon-before-i3.txt), audio-volume-low, -medium, -high, -muted
+  on +unity2 (icon-after-i4.txt); pictures bubble-before-i3-*.png (thin line) and bubble-after-i4-*.png (icon and bar).
+- playlists: lists in the menu 2,2,2,2 then 0,2,2 on +unity1 (playlists-before-l2.txt); 2,3,4,0 then 0,2,3 twice on +unity2
+  (playlists-after-l3.txt); no journal line of the indicator.
+- assertion: one g_menu_remove line 0.28 s after the second player's start on +unity1 (assert-before-d2.txt); none in three
+  runs on +unity2, same menu dumps (assert-after.txt).
+- logout: unit stopped in 0.07 to 0.44 s in eight rows on +unity2 (rows-after.txt, rows-after-versioned.txt); 0.09 to 0.55 s
+  in thirteen rows on +unity1 (rows-series1.txt, rows-onscreen.txt).
+- smoke on +unity1 before and on +unity2 after: equal (smoke-before.txt, smoke-after-unity2.txt).
+- way back to +unity1 from the repository and forward: back-forward.txt.
+Not tested: real hardware; outputs other than the VM's speakers; the greeter's sound indicator; Rhythmbox changing its
+playlists while running. The package's own tests are not built.
+Result: PASS. The machine was returned to the published +unity1 afterwards.

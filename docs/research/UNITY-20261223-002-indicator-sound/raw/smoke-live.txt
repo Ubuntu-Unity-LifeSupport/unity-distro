@@ -1,0 +1,81 @@
+# 2026-12-25T15:23:20Z installed: indicator-sound 12.10.2+18.10.20180612-0ubuntu7+unity2; session (compiz) age    4745 s
+# bus names
+org.freedesktop.Notifications                  notify-osd
+org.gnome.ScreenSaver                          light-locker
+org.freedesktop.ScreenSaver                    light-locker
+org.gnome.SessionManager                       cinnamon-session-binary
+org.gnome.Shell                                compiz
+org.NemoDesktop                                nemo-desktop
+org.kde.StatusNotifierWatcher                  indicator-application-service
+org.x.StatusNotifierWatcher                    not running, started on demand
+org.gnome.SettingsDaemon                       unity-settings-daemon
+com.canonical.Unity                            compiz
+com.canonical.Unity.Launcher                   compiz
+com.canonical.Unity.Panel.Service.Desktop      unity-panel-service
+com.canonical.hud                              hud-service
+org.ayatana.bamf                               bamfdaemon
+org.a11y.Bus                                   at-spi-bus-launcher
+org.freedesktop.secrets                        gnome-keyring-daemon
+org.freedesktop.portal.Desktop                 xdg-desktop-portal
+org.freedesktop.impl.portal.desktop.gtk        xdg-desktop-portal-gtk
+com.canonical.indicator.application            indicator-application-service
+com.canonical.indicator.bluetooth              indicator-bluetooth-service
+com.canonical.indicator.datetime               indicator-datetime-service
+com.canonical.indicator.keyboard               indicator-keyboard-service
+com.canonical.indicator.power                  indicator-power-service
+com.canonical.indicator.printers               indicator-printers-service
+com.canonical.indicator.session                indicator-session-service
+com.canonical.indicator.sound                  indicator-sound-service
+org.ayatana.indicator.messages                 ayatana-indicator-messages-service
+# autostart units
+a11y-profile-manager-indicator-autostart                 skipped
+ayatana-indicator-messages                               running
+cinnamon-settings-daemon-a11y-settings                   skipped
+cinnamon-settings-daemon-automount                       skipped
+cinnamon-settings-daemon-background                      skipped
+cinnamon-settings-daemon-clipboard                       skipped
+cinnamon-settings-daemon-color                           skipped
+cinnamon-settings-daemon-housekeeping                    skipped
+cinnamon-settings-daemon-keyboard                        skipped
+cinnamon-settings-daemon-media-keys                      skipped
+cinnamon-settings-daemon-power                           skipped
+cinnamon-settings-daemon-print-notifications             skipped
+cinnamon-settings-daemon-screensaver-proxy               skipped
+cinnamon-settings-daemon-settings-remap                  skipped
+cinnamon-settings-daemon-smartcard                       skipped
+cinnamon-settings-daemon-wacom                           skipped
+cinnamon-settings-daemon-xsettings                       skipped
+fcitx-qimpanel-autostart                                 ran and ended
+gnome-keyring-pkcs11                                     ran and ended
+gnome-keyring-secrets                                    ran and ended
+im-launch                                                ran and ended
+indicator-application                                    running
+light-locker                                             skipped
+nemo-unity-autostart                                     skipped
+nm-applet                                                running
+notify-osd                                               skipped
+notify-osd-unity                                         running
+onboard-autostart                                        skipped
+org.gnome.Evolution-alarm-notify                         running
+org.gnome.SettingsDaemon.DiskUtilityNotify               skipped
+polkit-gnome-authentication-agent-1                      running
+print-applet                                             skipped
+pulseaudio                                               ran and ended
+snap-userd-autostart                                     ran and ended
+ubuntu-advantage-notification                            skipped
+unity-fallback-mount-helper                              running
+unity-indicator-appearance                               skipped
+update-notifier                                          skipped
+uwidgets-runner                                          skipped
+xapp-sn-watcher                                          ran and ended
+zeitgeist-datahub                                        running
+# started by the session manager
+/usr/bin/nemo-desktop
+/usr/bin/python3 /usr/bin/unity-indicator-appearance
+/usr/bin/update-notifier
+/usr/lib/x86_64-linux-gnu/cinnamon-session/cinnamon-session-binary
+python3 /usr/bin/unity-indicator-appearance
+# failed units
+# command lines replaced by drop-ins
+zeitgeist.service              /usr/bin/zeitgeist-daemon --no-datahub             ok
+# smoke rc 0

@@ -1,0 +1,18 @@
+indicator-sound.service since 2026-12-01: 370 stops with an end line, 0 without
+  time to stop: min 0.00 s, median 0.29 s, max 9.74 s; over 1 s: 8, over 5 s: 1, over 20 s: 0
+   370  Stopped indicator-sound.service
+  slowest: 9.74 s at epoch 1797958656.586 boot 726e9daf: Stopped indicator-sound.service - Indicator Sound Service.
+  slowest: 2.19 s at epoch 1798113399.967 boot cc8c6874: Stopped indicator-sound.service - Indicator Sound Service.
+  slowest: 1.34 s at epoch 1797919160.909 boot 84856e4f: Stopped indicator-sound.service - Indicator Sound Service.
+  slowest: 1.25 s at epoch 1797914733.055 boot 030ca3bb: Stopped indicator-sound.service - Indicator Sound Service.
+  slowest: 1.25 s at epoch 1797939508.535 boot 819b70c3: Stopped indicator-sound.service - Indicator Sound Service.
+  messages of the unit naming a warning, a critical or an assertion:
+indicator-keyboard.service since 2026-12-20: 103 stops with an end line, 0 without
+  time to stop: min 0.00 s, median 0.19 s, max 0.59 s; over 1 s: 0, over 5 s: 0, over 20 s: 0
+   103  Stopped indicator-keyboard.service
+    369 volume-control-pulse.vala:N: Unable to connect to dbus server at 'unix:path=/run/user/N/pulse/dbus-socket': Не удалось подключиться: Нет такого файла или каталога
+     10 Error while sending AddMatch() message: Подключение прервано
+      5 Error while sending GetNameOwner() message: Подключение прервано
+      4 volume-control-pulse.vala:N: unable to get pulse unix socket: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.PulseAudioN was not provided by 
+      1 volume-control-pulse.vala:N: Unable to connect to dbus server at 'unix:path=/run/user/N/pulse/dbus-socket': Could not connect: No such file or directory
+      1 g_menu_remove: assertion 'N <= position && (guint) position < menu->items->len' failed

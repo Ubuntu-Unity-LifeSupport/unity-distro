@@ -1,0 +1,62 @@
+m1 indicator pid 43265; players key before: ['firefox_firefox.desktop', 'vlc.desktop']
+  1. Rhythmbox runs; its PlaylistCount: (<uint32 4>,); menu:
+       (section)
+       (section)
+         - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+       (section)
+         - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+       (section)
+         - Rhythmbox  [indicator.org.gnome.Rhythmbox3.desktop] com.canonical.unity.media-player
+         - Выбрать список воспроизведения  []
+           (section)
+             - Очередь воспроизведения  [indicator.play-playlist.org.gnome.Rhythmbox3.desktop]
+             - Любимые композиции  [indicator.play-playlist.org.gnome.Rhythmbox3.desktop]
+             - Недавно добавленные  [indicator.play-playlist.org.gnome.Rhythmbox3.desktop]
+             - Недавно прослушанные  [indicator.play-playlist.org.gnome.Rhythmbox3.desktop]
+  2. after Ctrl+N, Enter in Rhythmbox; its PlaylistCount: (<uint32 4>,); menu:
+       (section)
+       (section)
+         - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+       (section)
+         - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+       (section)
+         - Rhythmbox  [indicator.org.gnome.Rhythmbox3.desktop] com.canonical.unity.media-player
+         - Выбрать список воспроизведения  []
+           (section)
+             - Очередь воспроизведения  [indicator.play-playlist.org.gnome.Rhythmbox3.desktop]
+             - Любимые композиции  [indicator.play-playlist.org.gnome.Rhythmbox3.desktop]
+             - Недавно добавленные  [indicator.play-playlist.org.gnome.Rhythmbox3.desktop]
+             - Недавно прослушанные  [indicator.play-playlist.org.gnome.Rhythmbox3.desktop]
+  3. VLC runs as well; menu:
+       (section)
+       (section)
+         - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+       (section)
+         - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+       (section)
+         - Rhythmbox  [indicator.org.gnome.Rhythmbox3.desktop] com.canonical.unity.media-player
+         - Выбрать список воспроизведения  []
+           (section)
+             - Очередь воспроизведения  [indicator.play-playlist.org.gnome.Rhythmbox3.desktop]
+             - Любимые композиции  [indicator.play-playlist.org.gnome.Rhythmbox3.desktop]
+             - Недавно добавленные  [indicator.play-playlist.org.gnome.Rhythmbox3.desktop]
+             - Недавно прослушанные  [indicator.play-playlist.org.gnome.Rhythmbox3.desktop]
+  4. Rhythmbox quit; menu:
+       (section)
+       (section)
+         - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+       (section)
+         - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+       (section)
+         - Rhythmbox  [indicator.org.gnome.Rhythmbox3.desktop] com.canonical.unity.media-player
+  5. VLC stopped; menu:
+       (section)
+       (section)
+         - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+       (section)
+         - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+       (section)
+         - Rhythmbox  [indicator.org.gnome.Rhythmbox3.desktop] com.canonical.unity.media-player
+  indicator's journal lines since the start (since Rhythmbox quit marked *):
+        g_menu_remove: assertion '0 <= position && (guint) position < menu->items->len' failed
+  players key restored: ['firefox_firefox.desktop', 'vlc.desktop']; indicator pid now 43265

@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261223-002",
+  "package": "indicator-sound",
+  "candidate_version": "12.10.2+18.10.20180612-0ubuntu7+unity2",
+  "target_series": "resolute",
+  "source_repo": "/home/claude/work/a/unity-distro-1223-002/packages/indicator-sound",
+  "source_commit": "e1e957d3c34125a212c32e57fc58b9b5f1e18fc2",
+  "source_tree_hash": "e9a4102cb0cefcf03316fd17abf7af0a907d395f",
+  "build_command": [
+    "sbuild",
+    "-d",
+    "resolute",
+    "--no-clean-source",
+    "--verbose",
+    "--dpkg-source-opt=-i",
+    "--dpkg-source-opt=-I",
+    "--chroot-mode=unshare",
+    "--chroot=/home/claude/.cache/sbuild/chroots/resolute-amd64-20261225T000000Z.tar.zst"
+  ],
+  "build_started": "2026-12-25T13:31:43.687272+00:00",
+  "build_finished": "2026-12-25T13:40:45.108363+00:00",
+  "result": "PASS",
+  "log": {
+    "file": "UNITY-20261223-002-indicator-sound-12.10.2+18.10.20180612-0ubuntu7+unity2-sbuild.log",
+    "sha256": "d836c7b6b7f3c7a652dad7d37a5fdc27a3f78d46ef4c329dbe00e8cdbfe704e5"
+  },
+  "artifacts": [
+    {
+      "file": "indicator-sound_12.10.2+18.10.20180612-0ubuntu7+unity2.dsc",
+      "sha256": "0708017238b283684fe4ea60c1c5f13b0554e3de7349f37dc518b31a010156da",
+      "size": 2015,
+      "kind": "source",
+      "package": "indicator-sound",
+      "version": "12.10.2+18.10.20180612-0ubuntu7+unity2"
+    },
+    {
+      "file": "indicator-sound_12.10.2+18.10.20180612-0ubuntu7+unity2_amd64.changes",
+      "sha256": "c55e7010018f454fb0f59281ff249834aef491666f76ad89d796b82ae4643f73",
+      "size": 2583,
+      "kind": "changes"
+    },
+    {
+      "file": "indicator-sound_12.10.2+18.10.20180612.orig.tar.gz",
+      "sha256": "d37f5db1a683be45a6f6e515603745183867edb984ca06905e121c7d3432dfc2",
+      "size": 7489116,
+      "kind": "source_file",
+      "package": "indicator-sound",
+      "version": "12.10.2+18.10.20180612-0ubuntu7+unity2"
+    },
+    {
+      "file": "indicator-sound_12.10.2+18.10.20180612-0ubuntu7+unity2.diff.gz",
+      "sha256": "8bd66a22df29d2de4ef57b58b400d620ad700590d5e502b239b7d296bce79627",
+      "size": 30312,
+      "kind": "source_file",
+      "package": "indicator-sound",
+      "version": "12.10.2+18.10.20180612-0ubuntu7+unity2"
+    },
+    {
+      "file": "indicator-sound-dbgsym_12.10.2+18.10.20180612-0ubuntu7+unity2_amd64.ddeb",
+      "sha256": "f51df7d7434f587f815fc1bfb2a4dacd4001d31e4612f0441ae70be257d3584a",
+      "size": 516346,
+      "kind": "binary",
+      "package": "indicator-sound-dbgsym",
+      "version": "12.10.2+18.10.20180612-0ubuntu7+unity2",
+      "architecture": "amd64"
+    },
+    {
+      "file": "indicator-sound_12.10.2+18.10.20180612-0ubuntu7+unity2_amd64.buildinfo",
+      "sha256": "aeab1712f265275aa2e118def8c90cf5cbe88fda93796e095cfd59715510252f",
+      "size": 23678,
+      "kind": "buildinfo"
+    },
+    {
+      "file": "indicator-sound_12.10.2+18.10.20180612-0ubuntu7+unity2_amd64.deb",
+      "sha256": "8c364726220aad650e9c2125b2956228e315f42e43b0efa6a2c4c65d60e7075c",
+      "size": 99814,
+      "kind": "binary",
+      "package": "indicator-sound",
+      "version": "12.10.2+18.10.20180612-0ubuntu7+unity2",
+      "architecture": "amd64"
+    }
+  ],
+  "chroot": {
+    "tarball": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20261225T000000Z.tar.zst",
+    "sha256": "323b26db769d030acad0c4690bb722d4f29030ccf7f5bd1b8e0031f061f45bf5",
+    "size": 143308027,
+    "sidecar": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20261225T000000Z.json",
+    "sidecar_sha256": "fda87b62728dbc095bf11466cfc589362fdcb5e1dea086b3c6e55f0a63f48b48",
+    "snapshot": "20261225T000000Z",
+    "sources": [
+      "deb https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-updates main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-security main universe restricted"
+    ],
+    "inrelease": {
+      "resolute": {
+        "date": "Thu, 23 Apr 2026 17:07:15 UTC",
+        "sha256": "45f95ce276cdba3e41870516a130e03c58b8b7a79e9546b0efe9e526d255740c"
+      },
+      "resolute-updates": {
+        "date": "Thu, 24 Dec 2026 17:48:48 UTC",
+        "sha256": "2176a01c9ab08759436dd4d251bd8b068e195112077def4d523a3a8cdec02ad8"
+      },
+      "resolute-security": {
+        "date": "Thu, 24 Dec 2026 16:32:41 UTC",
+        "sha256": "85fe0ce114ae99ea5f65039a3eb65d3bd31af36cfb998d0f4bbac2dbb5946beb"
+      }
+    },
+    "allow_old_chroot": false,
+    "older_than_max_age": false,
+    "log_inrelease": [
+      "Get:1 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute InRelease [136 kB]",
+      "Get:2 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-updates InRelease [137 kB]",
+      "Get:3 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-security InRelease [137 kB]"
+    ],
+    "sbuild_config": {
+      "file": "/home/claude/work/a/unity-distro-1223-002/build/sbuild-config.pl",
+      "sha256": "9f65e2d27494d46cd3dc99a5eef7ded8d7efddcfd3af328718bb260b6befbe43"
+    }
+  }
+}

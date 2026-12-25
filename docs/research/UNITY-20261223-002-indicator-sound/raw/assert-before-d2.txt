@@ -1,0 +1,35 @@
+d2 indicator 12.10.2+18.10.20180612-0ubuntu7+unity1; key before: ['firefox_firefox.desktop', 'vlc.desktop']
+  1798201458.536844133 step: VLC starts
+           - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+           - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+           -   [] com.canonical.unity.playback-item
+  1798201465.513408617 step: VLC stopped
+           - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+           - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+           -   [] com.canonical.unity.playback-item
+  1798201561.053625337 step: indicator restarted
+       pid 48628
+           - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+           - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+           -   [] com.canonical.unity.playback-item
+  1798201568.241605328 step: test player starts
+           - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+           - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+           - p1223 test player  [indicator.p1223player.desktop] com.canonical.unity.media-player
+           -   [] com.canonical.unity.playback-item
+           - Выбрать список воспроизведения  []
+  1798201575.329919347 step: test player quits
+           - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+           - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+           - p1223 test player  [indicator.p1223player.desktop] com.canonical.unity.media-player
+           -   [] com.canonical.unity.playback-item
+  1798201581.562607136 step: end
+  steps and the indicator's journal lines in time order:
+    1798201458.536844133 step: VLC starts
+    1798201465.513408617 step: VLC stopped
+    1798201561.053625337 step: indicator restarted
+    1798201568.241605328 step: test player starts
+    1798201568.524896 JOURNAL   g_menu_remove: assertion '0 <= position && (guint) position < menu->items->len' failed
+    1798201575.329919347 step: test player quits
+    1798201581.562607136 step: end
+  key restored: ['firefox_firefox.desktop', 'vlc.desktop']

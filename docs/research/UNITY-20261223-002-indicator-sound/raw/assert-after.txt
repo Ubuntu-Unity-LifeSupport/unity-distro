@@ -1,0 +1,163 @@
+e1 indicator 12.10.2+18.10.20180612-0ubuntu7+unity2 pid 4774; key before: ['firefox_firefox.desktop', 'vlc.desktop']
+  1798206234.329822466 step: test player starts
+         (section)
+         (section)
+           - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+         (section)
+           - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+         (section)
+           - p1223 test player  [indicator.p1223player.desktop] com.canonical.unity.media-player
+           -   [] com.canonical.unity.playback-item
+           - Выбрать список воспроизведения  []
+             (section)
+  1798206241.363872345 step: Rhythmbox starts
+         (section)
+         (section)
+           - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+         (section)
+           - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+         (section)
+           - p1223 test player  [indicator.p1223player.desktop] com.canonical.unity.media-player
+           -   [] com.canonical.unity.playback-item
+           - Выбрать список воспроизведения  []
+             (section)
+         (section)
+           - Rhythmbox  [indicator.org.gnome.Rhythmbox3.desktop] com.canonical.unity.media-player
+           -   [] com.canonical.unity.playback-item
+           - Выбрать список воспроизведения  []
+             (section)
+  1798206260.516988459 step: test player quits
+         (section)
+         (section)
+           - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+         (section)
+           - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+         (section)
+           - p1223 test player  [indicator.p1223player.desktop] com.canonical.unity.media-player
+         (section)
+           - Rhythmbox  [indicator.org.gnome.Rhythmbox3.desktop] com.canonical.unity.media-player
+           -   [] com.canonical.unity.playback-item
+           - Выбрать список воспроизведения  []
+             (section)
+  1798206266.482924564 step: Rhythmbox quits
+         (section)
+         (section)
+           - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+         (section)
+           - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+         (section)
+           - p1223 test player  [indicator.p1223player.desktop] com.canonical.unity.media-player
+         (section)
+           - Rhythmbox  [indicator.org.gnome.Rhythmbox3.desktop] com.canonical.unity.media-player
+           -   [] com.canonical.unity.playback-item
+  1798206272.765287714 step: end
+  steps and the indicator's journal lines in time order:
+    -- JOURNAL   --
+    1798206234.329822466 step: test player starts
+    1798206241.363872345 step: Rhythmbox starts
+    1798206260.516988459 step: test player quits
+    1798206266.482924564 step: Rhythmbox quits
+    1798206272.765287714 step: end
+  key restored: ['firefox_firefox.desktop', 'vlc.desktop']
+e21 indicator 12.10.2+18.10.20180612-0ubuntu7+unity2; key before: ['firefox_firefox.desktop', 'vlc.desktop']
+  1798206274.015974716 step: VLC starts
+           - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+           - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+           -   [] com.canonical.unity.playback-item
+  1798206282.555036389 step: VLC stopped
+           - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+           - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+           -   [] com.canonical.unity.playback-item
+  1798206287.809819221 step: indicator restarted
+       pid 6424
+           - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+           - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+           -   [] com.canonical.unity.playback-item
+  1798206294.853992315 step: test player starts
+           - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+           - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+           - p1223 test player  [indicator.p1223player.desktop] com.canonical.unity.media-player
+           -   [] com.canonical.unity.playback-item
+           - Выбрать список воспроизведения  []
+  1798206301.998006713 step: test player quits
+           - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+           - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+           - p1223 test player  [indicator.p1223player.desktop] com.canonical.unity.media-player
+           -   [] com.canonical.unity.playback-item
+  1798206307.829290860 step: end
+  steps and the indicator's journal lines in time order:
+    1798206274.015974716 step: VLC starts
+    1798206282.555036389 step: VLC stopped
+    1798206287.809819221 step: indicator restarted
+    1798206294.853992315 step: test player starts
+    1798206301.998006713 step: test player quits
+    1798206307.829290860 step: end
+  key restored: ['firefox_firefox.desktop', 'vlc.desktop']
+e22 indicator 12.10.2+18.10.20180612-0ubuntu7+unity2; key before: ['firefox_firefox.desktop', 'vlc.desktop']
+  1798206308.999842836 step: VLC starts
+           - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+           - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+           -   [] com.canonical.unity.playback-item
+  1798206315.554063054 step: VLC stopped
+           - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+           - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+           -   [] com.canonical.unity.playback-item
+  1798206321.066327460 step: indicator restarted
+       pid 6713
+           - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+           - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+           -   [] com.canonical.unity.playback-item
+  1798206327.955456106 step: test player starts
+           - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+           - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+           - p1223 test player  [indicator.p1223player.desktop] com.canonical.unity.media-player
+           -   [] com.canonical.unity.playback-item
+           - Выбрать список воспроизведения  []
+  1798206334.788585208 step: test player quits
+           - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+           - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+           - p1223 test player  [indicator.p1223player.desktop] com.canonical.unity.media-player
+           -   [] com.canonical.unity.playback-item
+  1798206340.712442028 step: end
+  steps and the indicator's journal lines in time order:
+    1798206308.999842836 step: VLC starts
+    1798206315.554063054 step: VLC stopped
+    1798206321.066327460 step: indicator restarted
+    1798206327.955456106 step: test player starts
+    1798206334.788585208 step: test player quits
+    1798206340.712442028 step: end
+  key restored: ['firefox_firefox.desktop', 'vlc.desktop']
+e23 indicator 12.10.2+18.10.20180612-0ubuntu7+unity2; key before: ['firefox_firefox.desktop', 'vlc.desktop']
+  1798206342.036986084 step: VLC starts
+           - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+           - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+           -   [] com.canonical.unity.playback-item
+  1798206348.320707154 step: VLC stopped
+           - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+           - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+           -   [] com.canonical.unity.playback-item
+  1798206353.654800942 step: indicator restarted
+       pid 7006
+           - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+           - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+           -   [] com.canonical.unity.playback-item
+  1798206360.658981535 step: test player starts
+           - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+           - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+           - p1223 test player  [indicator.p1223player.desktop] com.canonical.unity.media-player
+           -   [] com.canonical.unity.playback-item
+           - Выбрать список воспроизведения  []
+  1798206367.615765466 step: test player quits
+           - Firefox  [indicator.firefox_firefox.desktop] com.canonical.unity.media-player
+           - Медиаплеер VLC  [indicator.vlc.desktop] com.canonical.unity.media-player
+           - p1223 test player  [indicator.p1223player.desktop] com.canonical.unity.media-player
+           -   [] com.canonical.unity.playback-item
+  1798206373.591169555 step: end
+  steps and the indicator's journal lines in time order:
+    1798206342.036986084 step: VLC starts
+    1798206348.320707154 step: VLC stopped
+    1798206353.654800942 step: indicator restarted
+    1798206360.658981535 step: test player starts
+    1798206367.615765466 step: test player quits
+    1798206373.591169555 step: end
+  key restored: ['firefox_firefox.desktop', 'vlc.desktop']
