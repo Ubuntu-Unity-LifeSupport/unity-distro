@@ -1,0 +1,19 @@
+UNITY-20261225-003: live check of indicator-keyboard 0.0.0+19.10.20240924-0ubuntu1+unity6 on target, 2026-12-25, 17:38-17:46 UTC
+
+Published 2026-12-25T17:38:23Z, snapshot unity-resolute-20261225-003 (one release run, no hold: no new binary name).
+- apt-get update, then apt-get install --no-remove indicator-keyboard from the repository: simulation "1 upgraded, 0 to
+  remove", +unity5 -> +unity6. The file apt fetched has sha256
+  9590efdf305c3612ee834ce88b804b0edcfafc4557d8957fb4647c135eee5606, the hash of the tested build (../raw/live-check.txt).
+- A new login. The first attempt of my login script did not log in (the password was typed before the login screen
+  took it; the rows of that attempt in live-check.txt ran without a session and are void); the password was typed
+  again and the session came up (../raw/live-check-2.txt).
+- In the new session: the panel shows En with subscript 1, Ru, En with subscript 2 and the layout menu's rows have
+  their own icons, under the dark and the light theme (../pictures/live-panel-and-menu.png, picture set live3).
+- Exported panel icon under four icon themes (set live4): default theme and Adwaita drawn; ubuntu-mono-dark the
+  theme's icons; test theme: the real file and the letter-to-letter link keep the theme's icon, the link to a generic
+  picture is drawn.
+- Stack comparison: 59 of our packages installed, 0 differ from the published ones (../raw/live-stackcmp.txt).
+- Smoke check: equal to the one before the upgrade (../raw/smoke-live.txt against ../raw/smoke-before.txt). A first
+  smoke check showed an apport dialog: one of my helper scripts had crashed while it ran without a session during the
+  failed login (python3 kb.py group, signal 11, 17:40:16 UTC); the dialog was closed and that crash file removed.
+Result: PASS.
