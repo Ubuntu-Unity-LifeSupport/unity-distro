@@ -1,0 +1,30 @@
+#!/usr/bin/bpftrace
+// lens.bt - test machine, root (UNITY-20261225-008): passive view of compiz around a Super+letter press.
+// Prints, for compiz only: every XkbKeycodeToKeysym answer, every call of unity::impl::ShortcutForKeycode with its
+// key code, the XKeysymToKeycode answers inside it, its result, and every Dash shortcut activation check.
+uprobe:/usr/lib/x86_64-linux-gnu/libX11.so.6:XkbKeycodeToKeysym /comm == "compiz" && (arg1 == 38 || arg1 == 65)/ { @kc[tid] = arg1; @grp[tid] = arg2; }
+uretprobe:/usr/lib/x86_64-linux-gnu/libX11.so.6:XkbKeycodeToKeysym /@kc[tid]/
+{ printf("%llu K2S code %d group %d -> 0x%x\n", nsecs, @kc[tid], @grp[tid], retval); delete(@kc[tid]); delete(@grp[tid]); }
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:_ZN5unity4impl18ShortcutForKeycodeERKSt6vectorIcSaIcEEjRKSt8functionIFjcEE
+{ @in[tid] = 1; printf("%llu SFK enter code %d\n", nsecs, arg1); }
+uretprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:_ZN5unity4impl18ShortcutForKeycodeERKSt6vectorIcSaIcEEjRKSt8functionIFjcEE
+{ printf("%llu SFK return %d\n", nsecs, retval & 0xff); delete(@in[tid]); }
+uprobe:/usr/lib/x86_64-linux-gnu/libX11.so.6:XKeysymToKeycode /@in[tid]/ { @ks[tid] = arg1; }
+uretprobe:/usr/lib/x86_64-linux-gnu/libX11.so.6:XKeysymToKeycode /@in[tid]/
+{ printf("%llu S2K sym 0x%x -> code %d\n", nsecs, @ks[tid], retval & 0xff); delete(@ks[tid]); }
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:_ZN5unity4dash10Controller23CheckShortcutActivationEPKc
+{ printf("%llu CSA \"%s\"\n", nsecs, str(arg1)); }
+// key events as unity's plugin receives them from compiz: type 2 press, 3 release; state is the modifier mask (0x40 Super)
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:_ZN5unity11UnityScreen11handleEventEP7_XEvent
+{ $t = *(int32 *)arg1; if ($t == 2 || $t == 3) { printf("%llu EV %s code %d state 0x%x\n", nsecs, $t == 2 ? "press" : "release", *(uint32 *)(arg1 + 84), *(uint32 *)(arg1 + 80)); }
+  if ($t == 34) { printf("%llu EV MappingNotify\n", nsecs); } }
+uprobe:/usr/lib/x86_64-linux-gnu/libcompiz_core.so.0.9.14.2:_ZN15ModifierHandler22updateModifierMappingsEv { printf("%llu compiz updateModifierMappings\n", nsecs); }
+uprobe:/usr/lib/x86_64-linux-gnu/libcompiz_core.so.0.9.14.2:_ZN6compiz14private_screen11GrabManager21updatePassiveKeyGrabsEv { printf("%llu compiz updatePassiveKeyGrabs\n", nsecs); }
+// compiz's own grab requests for key 38 (the letter) and its release of the synchronous keyboard grab
+uprobe:/usr/lib/x86_64-linux-gnu/libX11.so.6:XGrabKey /comm == "compiz" && arg1 == 38/ { printf("%llu XGrabKey 38 mods 0x%x\n", nsecs, arg2); }
+uprobe:/usr/lib/x86_64-linux-gnu/libX11.so.6:XUngrabKey /comm == "compiz" && arg1 == 38/ { printf("%llu XUngrabKey 38 mods 0x%x\n", nsecs, arg2); }
+uprobe:/usr/lib/x86_64-linux-gnu/libX11.so.6:XAllowEvents /comm == "compiz"/ { printf("%llu XAllowEvents mode %d\n", nsecs, arg1); }
+uprobe:/usr/lib/x86_64-linux-gnu/libX11.so.6:XGrabKey /comm == "compiz"/ { @g = count(); }
+uprobe:/usr/lib/x86_64-linux-gnu/libX11.so.6:XUngrabKey /comm == "compiz"/ { @u = count(); }
+// the kernel's key events of every input device (evdev codes: 125 left Super, 30 A, 20 T, 57 Space; value 1 press, 0 release)
+kprobe:input_event /arg1 == 1/ { printf("%llu KEY evdev %d value %d\n", nsecs, arg2, arg3); }

@@ -1,0 +1,24 @@
+UNITY-20261225-008: search for earlier reports (subagent, web search and page fetches only, 2026-12-25 about 20:50Z).
+Not checked by me against the pages yet; statuses as the subagent read them.
+
+Matching reports (no patch or branch on any):
+- LP #994161 https://bugs.launchpad.net/unity/+bug/994161 "Unity Super+[1-9] shortcuts to switch apps don't work consistently
+  when pressed quickly", 2012. unity: Confirmed; Ubuntu unity: Triaged; Precise: Won't Fix (2021). A number pressed too
+  soon after Super is ignored or typed into the application. Duplicate: #1098858 (2013).
+- LP #1105249 https://bugs.launchpad.net/bugs/1105249 "Sometimes at the beginning of a session, the tap key is ignored by
+  unity in Super+* key combinations", 2013, Confirmed. Super+A/M/F: the letter goes to the terminal.
+- LP #1017887 https://bugs.launchpad.net/unity/+bug/1017887 "unity responds non-deterministically on Super-Key & other
+  input", 2012, Confirmed. Fast typing after Super goes to the previous window.
+- LP #801073 (2011): fixed in unity-2d only; the unity task is Invalid.
+
+Where the code came from:
+- https://code.launchpad.net/~didrocks/unity/fix-lens-shortcuts/+merge/74468, lp:unity rev 1520, 2011, for LP #834078:
+  renames EnsureKeybindings to EnsureSuperKeybindings, drops the call in the constructor and calls it from the Super
+  press handler. The author's note there: "still an issue on registering keybinding on first super invocation".
+  That this is where the window opened is the subagent's inference.
+- CreateSuperNewAction appears in the numpad fix for LP #1240806 (rev 3579) only.
+
+Found nothing: a merge proposal or commit that keeps the Super bindings grabbed; EnsureSuperKeybindings in a bug text;
+the compiz tracker for this symptom.
+Could not be checked: GitLab ubuntu-unity merge requests (HTTP 403), the AUR package (bot protection), Gentoo overlays,
+Launchpad's own bug search and lp:unity's revision history (only a web search engine was used).
