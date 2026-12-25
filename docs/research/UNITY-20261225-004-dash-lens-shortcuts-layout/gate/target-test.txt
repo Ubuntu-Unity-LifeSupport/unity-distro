@@ -1,8 +1,13 @@
 UNITY-20261225-004: target test of unity 7.7.1+26.04.20260306-0ubuntu3+unity28, target, 2026-12-25, 18:47-19:03 and 19:11-19:20 UTC
 
-The gated build (package commit 5941f52, built 18:26-18:47 UTC), sha256 taken on target before the install:
-c3f3d21ab7b746ec...  libunity-core-6.0-9   9d056404a61b0814...  unity-schemas   97eb3c127d367997...  unity-services
-4f3a8ec0ec66c6f4...  unity-uwidgets        6776c5bfb29057b6...  unity           (full values in the release record)
+The gated build (package commit 5941f52, built 18:26-18:47 UTC). sha256 of the five installed files, taken with
+sha256sum on the builder; on target before each of the two installations the first 16 digits of each were recorded
+(../raw/install-unity28.txt, install-unity28-second.txt) and are equal to these:
+c3f3d21ab7b746ec433fed003f327a250225b4e7246ae52e7c32c1147d64bd13  libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity28_amd64.deb
+9d056404a61b0814ae00887367c47b452dc71e94292f1009e2cc82543f95d339  unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity28_all.deb
+97eb3c127d367997d1d140e221a9ba0cb49a4758a6bc39d203ca291671d8817c  unity-services_7.7.1+26.04.20260306-0ubuntu3+unity28_amd64.deb
+4f3a8ec0ec66c6f42370686ac45c0bbc391701701bb3b695df12144790455453  unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity28_all.deb
+6776c5bfb29057b6bda34951a56fe92abcdc835e4ff926a6111969b9703b99d7  unity_7.7.1+26.04.20260306-0ubuntu3+unity28_amd64.deb
 Installed from the files with apt-get install --no-remove over the published +unity27 (simulation first: the five
 unity packages, nothing removed), then a new login (compiz maps libunityshell.so of +unity28, no deleted library
 mapping). Test machine: VirtualBox, the fully published stack; clock equal to an HTTPS Date since the cold start of
