@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261225-003",
+  "package": "indicator-keyboard",
+  "target_series": "resolute",
+  "candidate_version": "0.0.0+19.10.20240924-0ubuntu1+unity6",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/a/unity-distro-1225-003/packages/indicator-keyboard",
+  "source_remote_ref": "origin/a/UNITY-20261225-003",
+  "source_commit": "3b44ae1884383a8d6db198e67b80f07215061c49",
+  "source_tree_hash": "ade14c48335b3719d557b635da2d7cb1895bfe0d",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "PASS, REVIEWED: round 1 INCOMPLETE with a real gap (no redraw on a GTK theme change; fixed in 12f6bea and rebuilt), round 2 INCOMPLETE on records, round 3 PASS. The verifier operated no VM: it checked the diff, the link rule with a mirror program of its own (relative, absolute, chains, other directory, dangling, loops), the moved handler statement for statement, the changelog (additions only, UTC), the build bound to its commit, the .deb's hash, the binary against the first gate build's, that the build's 12 tests do not reach the changed code, and every number, table cell and picture of the card against its raw file. All rows from the test machine are the implementer's and were not repeated by the verifier. Not checked by it: the Vala-generated C and GTK internals.",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261225-003"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261225-003-keyboard-indicator-globe/build/UNITY-20261225-003-indicator-keyboard-build-manifest.json",
+    "sha256": "21c209ba7fba75b8a1ef428ea601c4e50b01445c63d59fa2444b15f52994c774"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261225-003-keyboard-indicator-globe/gate/evidence-manifest.json",
+    "sha256": "adf8cc649bb553a2d99856f32978b1491cdf924c2c7fec7f50f88ee3fe131343"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261225-003-keyboard-indicator-globe/gate/target-test.txt",
+        "sha256": "883dfeed193a1753c922ad285e01c5be86b484051d052b313fffa8ebdcc28ab7"
+      },
+      "debs": {
+        "indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.deb": "9590efdf305c3612ee834ce88b804b0edcfafc4557d8957fb4647c135eee5606"
+      }
+    }
+  }
+}
