@@ -1,0 +1,34 @@
+unity 7.7.1+26.04.20260306-0ubuntu3+unity27
+us | super_w        | active * "mike@mike-virtualbox: ~/p14"
+us | super_d        | active * "mike@mike-virtualbox: ~/p14"
+us | ctrl_super_d   | active * "Рабочий стол"
+us | alt_a          | active * "Несохранённый документ 1 - Pluma"
+us | alt_g          | active * "Несохранённый документ 1 - Pluma"
+us | alt_f          | active * "Несохранённый документ 1 - Pluma"
+us | f10            | active * "Несохранённый документ 1 - Pluma"
+ru | super_w        | active * "Несохранённый документ 1 - Pluma"
+ru | super_d        | active * "*Несохранённый документ 1 - Pluma"
+ru | ctrl_super_d   | active * "Рабочий стол"
+ru | alt_a          | active * "*Несохранённый документ 1 - Pluma"
+ru | alt_g          | active * "*Несохранённый документ 1 - Pluma"
+ru | alt_f          | active * "*Несохранённый документ 1 - Pluma"
+ru | f10            | active * "*Несохранённый документ 1 - Pluma"
+us | super_l        | LockedHint yes, VT tty8
+     after typing the password: LockedHint no, VT tty7, layout us
+us | ctrl_alt_l     | LockedHint yes, VT tty8
+     after typing the password: LockedHint no, VT tty7, layout us
+ru | super_l        | LockedHint yes, VT tty8
+     after typing the password: LockedHint no, VT tty7, layout ru
+ru | ctrl_alt_l     | LockedHint yes, VT tty8
+     after typing the password: LockedHint no, VT tty7, layout ru
+== k4: session layout group 0 layout ru of ru,us; sources [('xkb', 'us'), ('xkb', 'ru')]
+  locked: yes, VT tty8
+  lock screen display :1: group 0 of layouts gb options grp:win_space_toggle
+  after Super+Space:  group 0 of layouts gb options grp:win_space_toggle
+  after Ctrl+Shift:   group 0 of layouts gb options grp:win_space_toggle
+  after Alt+Shift:    group 0 of layouts gb options grp:win_space_toggle
+  after both Shifts:  group 0 of layouts gb options grp:win_space_toggle
+  after typing the password: locked no, VT tty7, session layout group 0 layout ru of ru,us
+  76091 light-locker
+  81587 bash -c cd ~/p14; echo "unity $(dpkg-query -W -f "\${Version}" unity)"; timeout 280 python3 win.py w2 2>&1 | gre
+  82787 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/light-locker

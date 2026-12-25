@@ -1,0 +1,15 @@
+  "Hud"
+  "unity-dash"
+  "unity-panel"
+group 0 layout ru of ru,us
+== pluma-gtk3, layout ru; pluma 1.28.0-3build1
+  active window: ['* "Несохранённый документ 2 - Pluma"']
+  typed a,b,c keys with us: field has 'abc'
+  layout now: (0, 'ru', 'ru,us')
+  a,b,c keys with ru typed: field 'фис'
+  Ctrl+A, Ctrl+C                     works   (clipboard 'abc')
+  Ctrl+C (selection made with us)    works   (clipboard 'abc')
+  Ctrl+X                             works   (clipboard 'abc', field then 'SENTINEL')
+  Ctrl+V                             works   (field 'xyz')
+  Ctrl+Z                             works   (field 'xyz' -> 'SENTINEL')
+  Ctrl+S                             works   (new window ['* "Сохранить как…"', '  "*Несохранённый документ 2 - Pluma"'])
