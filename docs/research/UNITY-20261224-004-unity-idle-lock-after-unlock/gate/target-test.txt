@@ -4,6 +4,13 @@ UNITY-20261224-004: target test of unity 7.7.1+26.04.20260306-0ubuntu3+unity27 o
 **Build tested.** The gate build of 2026-12-24 (build-gate, source 30e6645e); every row ran on its files (the five
 installed debs, sha256 in the release record). "Before" rows ran on the published +unity25.
 
+**Debs installed for the test (sha256), all from the gate build:**
+- libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity27_amd64.deb 32969a896c46dcbed7dc7004af16467c13a1144bb7ed077c3301dc577478c756
+- unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity27_all.deb 9f076cfc223f0b0f3908d42cb861cd084caab42c9cb234d2b5f3ac81fb9c8bd8
+- unity-services_7.7.1+26.04.20260306-0ubuntu3+unity27_amd64.deb a0b60097af4fd1ba569c1463e8455b2f32975de688da75d4de8787cdb6079e66
+- unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity27_all.deb 20e86530335510a23702ca8eadf576ff172c046f334ddc948f690b86a5127a05
+- unity_7.7.1+26.04.20260306-0ubuntu3+unity27_amd64.deb 350a294225611b562fc262e1bc75af614848097ebc013729ac21e4a5ff3eb144
+
 **Setup.**
 - target2 with the live archive of the day; the debs installed with apt from files (simulated first, nothing
   removed), a new login after every change of the package; compiz mapped the new libunityshell.so, no deleted
