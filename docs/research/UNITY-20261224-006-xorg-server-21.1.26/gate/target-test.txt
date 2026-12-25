@@ -1,4 +1,4 @@
-UNITY-20261224-006: target test of xorg-server 2:21.1.22-1ubuntu1.3+unity3, target, 2026-12-25, 09:10-09:55 UTC
+UNITY-20261224-006: target test of xorg-server 2:21.1.22-1ubuntu1.3+unity3, target, 2026-12-25, 09:10-10:12 UTC
 
 The gated build (package commit cd659f3), sha256 taken on target before the install:
   22e66117f61aa852923856e2a79c770292b313d489687b401fc4f5670f1c1207  xserver-xorg-core_21.1.22-1ubuntu1.3+unity3_amd64.deb
@@ -41,16 +41,19 @@ xkbcomp: dump, load back, dump                load rc 0; the second dump differs
 setxkbmap: four layouts and back              us,de,fr,ru gives 4 group names in the dump; back to gb,us; xmodmap
                                               -pke identical before and after                                         PASS
 xinput: a second master added and removed     create and remove rc 0, 4 devices appear and go                         PASS
-xinput: a device disabled and enabled         enabled 0, then 1                                                       PASS
-After those two: Unity's Super key (XTest)    the Dash opens; compiz running. (The grabs of a removed device are now
-                                              freed, CVE-2026-93516; Unity's hotkeys are not lost by it)             PASS
+xinput: a device disabled and enabled         enabled 0, then 1; afterwards the device stands at another place in
+                                              the list, on both versions                                             PASS
+After those two: the Super key sent by XTest  compiz running; the active window id read 2 s later is the same as in
+                                              the run on +unity2. The row did not identify that window, so it does
+                                              not show that the Dash opened; see the three rows with real keys below  -
 XTest pointer motion (xdotool)                300,300 then 350,340                                                    PASS
 XRes (xrestop, one batch)                     rc 0, 28 clients                                                        PASS
 RandR: --verbose, --listproviders, --prop     answered; one provider (modesetting); no EDID property on this
                                               virtual output                                                         PASS
 RandR: mode change and back                   1280x800 -> 4096x2160 -> 1280x800, rc 0 each                            PASS
 GLX: glxgears shown, resized twice, closed    runs on SVGA3D; frames counted                                          PASS
-Xv: gst videotestsrc into xvimagesink         adaptor "GLAMOR Textured Video", 120 frames, rc 0                       PASS
+Xv: gst videotestsrc (limited to 120
+buffers) into xvimagesink                     adaptor "GLAMOR Textured Video"; the pipeline ended with rc 0           PASS
 Pointer to the launcher's edge                reaches x=0; compiz running                                             PASS
 After all rows                                the server's pid unchanged, no new (EE) line, no new crash file         PASS
 
@@ -59,9 +62,44 @@ Three logouts and logins by password          each logout 1.4 to 2.1 s; each log
                                               20 to 24 s after the password; (EE) lines 2 each time; no failed unit   PASS
 VT switch away and back, twice                session active again, same X server, compiz running                     PASS
 Lock (Ctrl+Alt+L) and unlock by password      locked, the greeter in front; unlocked on the session's VT              PASS
-Suspend, woken by a key after 30 s
-(raw/suspend-unity3.txt)                      same X server after the wake; the session locked as it should be and
-                                              unlocked by the password; network and clock back                        PASS
+Suspend, woken by a key about half a minute
+later (raw/suspend-unity3.txt)                same X server after the wake (journal: resumed 09:35:35); the session
+                                              locked as it should be and unlocked by the password; network and
+                                              clock back                                                              PASS
+
+Key bindings after input devices come and go (raw/b-rows-unity3.txt). Asked for by the peer review: the server now
+frees the passive grabs that name a device when that device is removed (CVE-2026-93516), and the shell's hotkeys are
+passive grabs. Real keys, sent through the hypervisor's keyboard; "locked" is the session's LockedHint.
+VT switch away and back, then Ctrl+Alt+L      locked; unlocked by the password                                        PASS
+Suspend and resume, unlock, then Ctrl+Alt+L   locked; unlocked by the password. The input device list is the same
+                                              before the suspend and after the resume, and the X log has no removed
+                                              device: in this machine a resume does not remove devices, so this row
+                                              does not reach the changed code                                         PASS
+A second keyboard plugged in and unplugged
+(a uinput device; X log: "config/udev:
+removing device"), then Ctrl+Alt+L            locked. This is the row that goes through the removal of a device       PASS
+
+A module built against the old headers: TigerVNC's Xorg module from Ubuntu (raw/tigervnc-unity3.txt, raw/vncrow.sh,
+raw/vnckeys.py). It reads the two xkb structures of which one fix changes four counters (see the card).
+tigervnc-xorg-extension 1.15.0+dfsg-2build1
+installed, a test-only config, X restarted   X log: LoadModule "vnc", "Module vnc: vendor TigerVNC project",
+                                              "Initializing extension VNC"; no new (EE) line; listens on
+                                              localhost:5900; the session comes up                                    PASS
+Keys typed by a VNC client from builder
+(over an ssh tunnel), recorded on target
+with xinput test-xi2 --root, in three
+layouts with the keymap replaced in between   us,de: z, y, a, Shift, "!" and Alt arrive as keycodes 52, 29, 38, 50,
+                                              10 (with Shift), 64. de,us: z and y arrive as 29 and 52, the other
+                                              way round, as that keymap has them. gb,us: 52 and 29 again. Each time
+                                              the keycodes equal what xmodmap -pke gives for those keysyms            PASS
+A lowercase "a" sent while Shift is held      the module presses Caps Lock (keycode 66) to get it and leaves Caps
+                                              Lock on until its next lowercase key; its own way of doing it, not
+                                              compared with +unity2 (the row did not fail, so no second run)          -
+After the three rounds                        same X server, compiz running, no new (EE) line, no crash file, no
+                                              failed unit                                                             PASS
+Removed afterwards                            the three tigervnc packages purged (as apt's history line lists
+                                              them), the config file deleted, reboot: no vnc line in the X log,
+                                              nothing listens on 5900, Caps Lock off                                  PASS
 
 Xvfb and Xephyr of the same build (raw/xvfb-xephyr-unity3.txt, raw/xvfbrows-unity3.txt)
 Xvfb with two screens                         starts; xdpyinfo, glxinfo (llvmpipe), glxgears, xinput list, xrestop
@@ -86,9 +124,11 @@ The gated build                               runs none of the server's unit tes
                                               dh_auto_test outside the build directory. Only "xvfb-run xdpyinfo"
                                               runs, and passed                                                       -
 A second, test-only build of the same source
-and chroot, then "make check"                 test program "tests": PASS (xkb, xfree86 with the new EDID test,
-                                              input, touch, XTest, XInput 2 protocol tests and others); 2 piglit
-                                              scripts SKIP (piglit not installed); FAIL 0, ERROR 0                    PASS
+and chroot, then "make check"                 one aggregate result: test program "tests" PASS; 2 piglit scripts SKIP
+                                              (piglit not installed); FAIL 0, ERROR 0. The log has no line per test.
+                                              That the program holds the xkb, xfree86 (with the new EDID test),
+                                              input, touch, XTest and XInput 2 protocol tests follows from test/tests.c
+                                              and from the patched test/xfree86.c being compiled into it              PASS
 
 What these rows can and cannot tell
 - They show that the server with the 49 commits starts, runs a Unity session, and answers the ordinary use of the
@@ -98,9 +138,12 @@ What these rows can and cannot tell
   it ran in the test-only build.
 - The xkb rows use well-formed keymaps; the fixes are about malformed requests.
 
-Not tested: any real hardware; other X drivers than modesetting; more than one screen on the Xorg server; touch and
-gesture devices; clients of the other byte order; a remote client over a forwarded display; Xnest; Xwayland (not
-ours). On target for the test and removed at the end: xdotool and xrestop from Ubuntu's archive; idle-delay was 0
-during the rows and is reset.
+Not tested: any real hardware; a real monitor's EDID; other X drivers than modesetting; GPU hotplug and hybrid
+graphics; more than one screen on the Xorg server and Xinerama; the unplugging of a physical input device (a uinput
+keyboard stood in for it); touch and gesture devices; indirect GLX; clients of the other byte order; a remote client
+over a forwarded display; Xnest; a 32-bit build; nvidia's modules, built against the old headers and not readable;
+with TigerVNC's module only key input was tried, not a viewer's picture or pointer; Xwayland (not ours).
+On target for the test: xdotool, libxdo3 and xrestop from Ubuntu's archive. They are still installed when this record
+is written and are removed after the live check. idle-delay was 0 during the rows and is reset.
 
 Result: PASS.

@@ -1,0 +1,79 @@
+2026-12-25T10:02:59Z
+Обрабатываются триггеры для man-db (2.13.1-1build1) …
+tigervnc-common	1.15.0+dfsg-2build1
+tigervnc-tools	1.15.0+dfsg-2build1
+tigervnc-xorg-extension	1.15.0+dfsg-2build1
+/usr/lib/xorg/modules
+/usr/lib/xorg/modules/extensions
+/usr/lib/xorg/modules/extensions/libvnc.so
+Section "Module"
+    Load "vnc"
+EndSection
+
+Section "Screen"
+    Identifier "x6 vnc test"
+    Option "SecurityTypes" "None"
+    Option "localhost" "on"
+EndSection
+Xorg 1226 ; compiz no; vt tty7
+[    61.027] xorg-server 2:21.1.22-1ubuntu1.3+unity3 (For technical support please see http://www.ubuntu.com/support) 
+[    61.485] (**) |-->Screen "x6 vnc test" (0)
+[    61.486] (==) No monitor specified for screen "x6 vnc test".
+[    61.659] (II) LoadModule: "vnc"
+[    61.779] (II) Loading /usr/lib/xorg/modules/extensions/libvnc.so
+[    61.871] (II) Module vnc: vendor="TigerVNC project"
+	"x6 vnc test" for depth/fbbpp 24/32
+[    69.809] (II) Initializing extension VNC
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+[    62.191] (EE) Failed to load module "vmware" (module does not exist, 0)
+[    62.330] (EE) Failed to load module "vmware" (module does not exist, 0)
+LISTEN 0      5          127.0.0.1:5900      0.0.0.0:*    users:(("Xorg",pid=1226,fd=20))                     
+LISTEN 0      5              [::1]:5900         [::]:*    users:(("Xorg",pid=1226,fd=21))                     
+server 2:21.1.22-1ubuntu1.3+unity3, module 1.15.0+dfsg-2build1, Xorg 1226, vt tty7, compiz running, LockedHint no
+== round 1, layout us,de
+layout now: us,de
+   connected: RFB 003.008, 1280x800, desktop name 'root@mike-virtualbox'
+   sent z
+   sent y
+   sent a
+   sent Shift_L+a
+   sent exclam
+   sent Alt_L
+   closed
+keycodes pressed, in order: 52 29 38 50 66 38 50 10 64 
+the keymap's keycodes for z, y, a, Shift_L, exclam, Alt_L: 52 29 38 50 10 64 
+== round 2, layout de,us (the keymap is replaced; y and z change places)
+layout now: de,us
+   connected: RFB 003.008, 1280x800, desktop name 'root@mike-virtualbox'
+   sent z
+   sent y
+   sent a
+   sent Shift_L+a
+   sent exclam
+   sent Alt_L
+   closed
+keycodes pressed, in order: 66 29 52 38 50 66 38 50 10 64 
+the keymap's keycodes for z, y, a, Shift_L, exclam, Alt_L: 29 52 38 50 10 64 
+== round 3, back to gb,us
+layout now: gb,us
+   connected: RFB 003.008, 1280x800, desktop name 'root@mike-virtualbox'
+   sent z
+   sent y
+   sent a
+   sent Shift_L+a
+   sent exclam
+   sent Alt_L
+   closed
+keycodes pressed, in order: 66 52 29 38 50 66 38 50 10 64 
+the keymap's keycodes for z, y, a, Shift_L, exclam, Alt_L: 52 29 38 50 10 64 
+after: Xorg 1226, compiz running, (EE) lines 2, crash files 3, VNC lines in the X log: 7
+== cleanup 2026-12-25T10:07:57Z
+Caps Lock:   on
+Install: tigervnc-common:amd64 (1.15.0+dfsg-2build1, automatic), tigervnc-xorg-extension:amd64 (1.15.0+dfsg-2build1), tigervnc-tools:amd64 (1.15.0+dfsg-2build1, automatic)
+Remv tigervnc-common [1.15.0+dfsg-2build1]
+Remv tigervnc-tools [1.15.0+dfsg-2build1]
+Remv tigervnc-xorg-extension [1.15.0+dfsg-2build1]
+Вычищаются файлы настройки пакета tigervnc-common (1.15.0+dfsg-2build1) …
+00-keyboard.conf
+dpkg-query: шаблону tigervnc* не соответствует ни один пакет
+libglx.so after the cleanup and a reboot: xorg-server 2:21.1.22-1ubuntu1.3+unity3, vnc lines in the X log 0, (EE) lines 2, port 5900 listeners 0, Caps Lock:   off, layout gb,us, compiz running

@@ -41,3 +41,24 @@ Matches read by hand:
 - virtualbox: 236 lines, none in src/VBox/Additions/x11 (vboxvideo, vboxmouse; no file there includes xkbstr.h or xkbsrv.h). The matches are num_syms of Linux kernel modules (host driver, debugger) and ->map-> in bundled iPXE network drivers.
 - nvidia-graphics-drivers-* (6 sources, restricted): proprietary, no source; not checked. Nothing is known that makes a video driver read keyboard maps, but that is not shown.
 Result: no readable module of the series reads the two structures.
+
+Added 2026-12-25 after the verification: modules found by where they install, not by what they depend on
+The table above lists sources whose binaries depend on the ABI names. A module can depend on xserver-xorg-core alone.
+So the archive's Contents indexes (resolute, -updates, -security) were read for every binary package with a file under
+usr/lib/xorg/modules (modscan.py, modscan.txt): 28 packages; three sources were not in the table. Searched the same way
+(drvscan-extra.txt):
+- glide (libglide3): no use.
+- xserver-xorg-input-joystick: no use.
+- tigervnc 1.15.0+dfsg-2build1, the Xorg module libvnc.so of tigervnc-xorg-extension
+  (unix/xserver/hw/vnc/vncInputXKB.c): it DOES read the two structures: xkb->map->modmap directly, and through
+  XkbKeyNumGroups, XkbKeyGroupInfo, XkbKeyGroupsWidth, XkbKeyKeyType, XkbKeySymsPtr, XkbKeyHasActions and
+  XkbKeyActionsPtr the members map->key_sym_map, map->syms, server->key_acts and server->acts. It does not read or
+  write any of the four widened counters. (Its other matches are in x0vncserver and vncviewer, which are clients.)
+Layout on amd64, compiled from upstream's header at 21.1.24 and at 21.1.26 (layout-amd64.txt): in both structures only
+size_acts (offset 2 -> 4) and num_syms (18 -> 20) move; acts, behaviors, key_acts, explicit, vmods, vmodmap and types,
+syms, key_sym_map, modmap keep their offsets, and both sizes stay (64 and 48 bytes).
+So every member that TigerVNC's module uses is where it was. Tried on the test machine as well: Ubuntu's
+tigervnc-xorg-extension loads in the new server and translates keys correctly in three layouts
+(gate/target-test.txt, raw/tigervnc-unity3.txt).
+Corrected result: one readable module of the series reads the structures (TigerVNC's), and only members that do not
+move; none reads the counters that changed. The nvidia modules remain unread.

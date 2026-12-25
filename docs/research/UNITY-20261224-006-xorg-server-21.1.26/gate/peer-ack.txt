@@ -1,0 +1,20 @@
+UNITY-20261224-006: peer notice for xorg-server 2:21.1.22-1ubuntu1.3+unity3
+
+2026-12-25, about 09:55Z, A to B (cross-session message): package commits 05b842c and cd659f3 on 2ac6784 (+unity2),
+meta commit 14eca19 on main 87add29, and the repository steps: push of both branches, backup, repo add (the .dsc and
+all binaries), snapshot unity-resolute-20261224-006 on the live unity-resolute-20261222-014, diff, version check, gate.
+
+B to A, about 09:57Z: ACK, with one request. B checked by reading: the two commits on 2ac6784 with a clean tree; the
+diff has 51 files, 3221 insertions and no deletion; debian/changelog has additions only, version
+2:21.1.22-1ubuntu1.3+unity3, urgency high, trailer 25 Dec 2026 09:01:57 +0000; besides the changelog only
+debian/patches/upstream-21.1.26/ and the series file are touched. B has no repository step, snapshot or gate planned
+on unity-resolute-20261222-014.
+
+B's request, because the new server frees the passive grabs that name a removed device and the shell's hotkeys are
+passive grabs: on target with +unity3, a real key Ctrl+Alt+L after a VT switch and back, and after a suspend and
+resume. Both were run (gate/target-test.txt, raw/b-rows-unity3.txt): the session locks each time. A third row was
+added, a keyboard plugged in and unplugged before the key, because a resume removes no device in the test machine.
+
+B did not check the 49 patches themselves, the build and the unit tests, the target rows, or the Verifier's record.
+
+B's second test machine stays on +unity2 until a series of B's own ends, and is upgraded afterwards.

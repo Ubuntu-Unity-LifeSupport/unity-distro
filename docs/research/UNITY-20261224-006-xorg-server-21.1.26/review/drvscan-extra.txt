@@ -1,0 +1,34 @@
+/home/claude/work/a/1224-006/drvscan2.py:26: SyntaxWarning: "\S" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\S"? A raw string is also an option.
+  files = re.findall(r'^ ([0-9a-f]{64}) (\d+) (\S+)$', para.split('Checksums-Sha256:')[1].split('\n\S')[0], re.M) if 'Checksums-Sha256:' in para else []
+glide                                2002.04.10ds1-24build1 (universe): 919 source files, 0 matching lines
+tigervnc                             1.15.0+dfsg-2build1 (universe): 383 source files, 29 matching lines
+      unix/xserver/hw/vnc/vncInputXKB.c:97: nKeyGroups= XkbKeyNumGroups(xkb,key);
+      unix/xserver/hw/vnc/vncInputXKB.c:104: syms = XkbKeySymsPtr(xkb,key);
+      unix/xserver/hw/vnc/vncInputXKB.c:110: unsigned groupInfo= XkbKeyGroupInfo(xkb,key);
+      unix/xserver/hw/vnc/vncInputXKB.c:125: col= effectiveGroup*XkbKeyGroupsWidth(xkb,key);
+      unix/xserver/hw/vnc/vncInputXKB.c:126: type = XkbKeyKeyType(xkb,key,effectiveGroup);
+      unix/xserver/hw/vnc/vncInputXKB.c:157: if (!XkbKeyHasActions(xkb, key))
+      unix/xserver/hw/vnc/vncInputXKB.c:160: nKeyGroups= XkbKeyNumGroups(xkb,key);
+      unix/xserver/hw/vnc/vncInputXKB.c:164: acts = XkbKeyActionsPtr(xkb,key);
+      unix/xserver/hw/vnc/vncInputXKB.c:170: unsigned groupInfo= XkbKeyGroupInfo(xkb,key);
+      unix/xserver/hw/vnc/vncInputXKB.c:185: col= effectiveGroup*XkbKeyGroupsWidth(xkb,key);
+      unix/xserver/hw/vnc/vncInputXKB.c:186: type = XkbKeyKeyType(xkb,key,effectiveGroup);
+      unix/xserver/hw/vnc/vncInputXKB.c:207: nKeyGroups= XkbKeyNumGroups(xkb,key);
+      unix/xserver/hw/vnc/vncInputXKB.c:213: unsigned groupInfo= XkbKeyGroupInfo(xkb,key);
+      unix/xserver/hw/vnc/vncInputXKB.c:280: return xkb->map->modmap[keycode];
+      unix/xserver/hw/vnc/vncInputXKB.c:309: mask = xkb->map->modmap[key];
+      unix/xserver/hw/vnc/vncInputXKB.c:353: mask = xkb->map->modmap[key];
+      unix/xserver/hw/vnc/vncInputXKB.c:440: key_mask = xkb->map->modmap[key];
+      unix/xserver/hw/vnc/vncInputXKB.c:581: numlock_mask = xkb->map->modmap[keycode];
+      unix/xserver/hw/vnc/vncInputXKB.c:586: type = XkbKeyKeyType(xkb, keycode, group);
+      unix/xserver/hw/vnc/vncInputXKB.c:644: if (XkbKeyNumGroups(xkb, last->keycode) > 0 &&
+      unix/xserver/hw/vnc/vncInputXKB.c:645: XkbKeySymsPtr(xkb, last->keycode)[0] == last->keysym &&
+      unix/xserver/hw/vnc/vncInputXKB.c:671: if (XkbKeyNumGroups(xkb, key) == 0)
+      unix/xserver/hw/vnc/vncInputXKB.c:716: syms = XkbKeySymsPtr(xkb,key);
+      unix/x0vncserver/XDesktop.cxx:444: if (XkbKeyNumGroups(xkb, last.keycode) > 0 &&
+      unix/x0vncserver/XDesktop.cxx:445: XkbKeySymsPtr(xkb, last.keycode)[0] == last.keysym)
+      unix/x0vncserver/XDesktop.cxx:466: if (XkbKeyNumGroups(xkb, key) == 0)
+      unix/x0vncserver/XDesktop.cxx:487: syms = XkbKeySymsPtr(xkb,key);
+      vncviewer/KeyboardX11.cxx:205: act = XkbKeyAction(xkb, keycode, 0);
+      vncviewer/KeyboardX11.cxx:212: mask = xkb->map->modmap[keycode];
+xserver-xorg-input-joystick          1:1.6.4-1build1 (universe): 17 source files, 0 matching lines

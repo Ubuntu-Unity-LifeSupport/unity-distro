@@ -51,7 +51,8 @@ unstable:
 - CVE-2023-5574 (low; Xvfb in a multi-screen setup; deferred by Ubuntu,
   open in Debian).
 
-The twenty of 21.1.25 and 21.1.26 are memory errors in request handling
+The twenty ids of 21.1.25 and 21.1.26 (as counted on 2026-12-24; one of them
+turned out not to apply, see below) are memory errors in request handling
 (XKB, XInput, GLX, RandR, XFIXES, Xv, XTest, XRes, present) that the
 trackers rate medium. All but one need an X client that is already
 connected and authenticated: a program running in the user's session, or

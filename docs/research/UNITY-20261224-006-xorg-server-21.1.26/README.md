@@ -98,12 +98,25 @@ with source were fetched and searched; none reads these structures in a
 server module. The 6 nvidia sources are proprietary and could not be read.
 The module ABI numbers are unchanged upstream.
 
+That table goes by what packages depend on. Going by what they install
+(the archive's Contents indexes: 28 packages with files under
+usr/lib/xorg/modules) adds three sources. Two do not use the structures.
+The third does: TigerVNC's Xorg module (`libvnc.so` in
+tigervnc-xorg-extension) reads `map->modmap`, `map->key_sym_map`,
+`map->syms`, `server->acts` and `server->key_acts`. It reads none of the
+four widened counters, and every member it does read keeps its offset
+(review/layout-amd64.txt: only `size_acts` and `num_syms` move). And it
+was tried: Ubuntu's tigervnc-xorg-extension loads in the new server, and
+keys typed by a VNC client arrive as the right keycodes in three layouts,
+with the keymap replaced in between (gate/target-test.txt).
+
 ### One behaviour change
 
 9442a53c1 (CVE-2026-93516) frees the passive grabs that name a device when
-the device is removed. Tested: after adding and removing a master device
-and disabling and enabling a device, Unity's Super key still opens the
-Dash.
+the device is removed. The shell's hotkeys are passive grabs. Tested with
+real keys: Ctrl+Alt+L still locks the session after a second keyboard was
+plugged in and unplugged, after a VT switch and back, and after a suspend
+and resume (which removes no device in this machine).
 
 ## Build
 
@@ -116,18 +129,22 @@ The package's own build does not run the server's unit tests: Ubuntu's
 `debian/rules` calls `dh_auto_test` outside the build directory, so only an
 Xvfb start with `xdpyinfo` runs. The design had said otherwise. A second,
 test-only build of the same source on the same chroot ran `make check` in
-the build tree afterwards (raw/testbuild-sbuild.log): the test program
-`tests` passed (it holds, among others, the xkb, xfree86 with the new EDID
-test, input, touch, XTest and XInput 2 protocol tests); the two piglit
-scripts were skipped (piglit is not installed); nothing failed.
+the build tree afterwards (raw/testbuild-sbuild.log), once: the test
+program `tests` passed (one aggregate result; by test/tests.c it holds,
+among others, the xkb, xfree86 with the new EDID test, input, touch, XTest
+and XInput 2 protocol tests); the two piglit scripts were skipped (piglit
+is not installed); nothing failed. Stock Ubuntu's build of this package
+runs none of them either.
 
 ## Tests
 
 gate/target-test.txt. Tested in a virtual machine only (VirtualBox, the
 modesetting driver on vmwgfx, glamor). Not tested, because it cannot be
 here: any real hardware at all; real GPU drivers (intel, amdgpu, nouveau,
-nvidia); more than one screen; a real monitor's EDID; touch and gesture
-devices; clients of the other byte order; Xwayland.
+nvidia) and GPU hotplug; more than one screen; a real monitor's EDID; the
+unplugging of a physical input device; touch and gesture devices; clients
+of the other byte order; a 32-bit build; nvidia's modules, built against
+the old headers; Xwayland.
 
 No crafted request was sent to the server. That the fixes fix is taken from
 upstream: the patches are upstream's unchanged, and upstream's tests pass.
