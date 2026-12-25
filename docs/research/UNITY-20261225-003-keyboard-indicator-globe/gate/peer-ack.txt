@@ -1,10 +1,11 @@
 UNITY-20261225-003: peer notice for indicator-keyboard 0.0.0+19.10.20240924-0ubuntu1+unity6
 
-2026-12-25, about 16:50Z, A to B (cross-session message): four package commits up to f5541a2 on 308699d (+unity5),
-lib/source.vala and debian/changelog only; binaries indicator-keyboard and indicator-keyboard-dbgsym, both names live;
+2026-12-25, about 16:50Z, A to B (cross-session message): six package commits up to 3b44ae1 on 308699d (+unity5; named as f5541a2 and then f01e4b4 in the messages, before a fix after the verifier and a reworded commit message),
+lib/source.vala, lib/main.vala and debian/changelog only; binaries indicator-keyboard and indicator-keyboard-dbgsym, both names live;
 repository steps: push of both branches, backup, repo add, snapshot unity-resolute-20261225-003 on the live
 unity-resolute-20261224-004, diff, version check, gate.
 
 B's answer, about 16:52Z: ACK for the release of indicator-keyboard 0.0.0+19.10.20240924-0ubuntu1+unity6
 (UNITY-20261225-003) with those commits and that snapshot; no conflict; B releases nothing today and makes no
 repository step. B's two light-locker sbuilds run first; A's repository steps start after B's word that they are through.
+B, about 17:07Z: the ACK stands for the commits with lib/main.vala added; it touches nothing of B's.

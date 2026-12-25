@@ -16,7 +16,7 @@ dpkg-source: info: building indicator-keyboard in ../indicator-keyboard_0.0.0+19
 sbuild (Debian sbuild) 0.91.2ubuntu3 (11 February 2026) on claude-pc
 
 +=================================================================================================+
-| indicator-keyboard 0.0.0+19.10.20240924-0ubuntu1+unity6 (amd64) Fri, 25 Dec 2026 16:32:38 +0000 |
+| indicator-keyboard 0.0.0+19.10.20240924-0ubuntu1+unity6 (amd64) Fri, 25 Dec 2026 17:07:49 +0000 |
 +=================================================================================================+
 
 Package: indicator-keyboard
@@ -28,29 +28,29 @@ Host Architecture: amd64
 Build Architecture: amd64
 Build Type: binary
 
-I: Unpacking /home/claude/.cache/sbuild/chroots/resolute-amd64-20261225T000000Z.tar.zst to /srv/build/sbuild/sbuild-unshare-ntvtdP...
+I: Unpacking /home/claude/.cache/sbuild/chroots/resolute-amd64-20261225T000000Z.tar.zst to /srv/build/sbuild/sbuild-unshare-7Uc8pr...
 I: Setting up the chroot...
 I: Creating chroot session...
 I: Setting up log color...
 I: Setting up apt archive...
 
 +------------------------------------------------------------------------------+
-| Update chroot                                Fri, 25 Dec 2026 16:32:48 +0000 |
+| Update chroot                                Fri, 25 Dec 2026 17:08:00 +0000 |
 +------------------------------------------------------------------------------+
 
 Get:1 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute InRelease [136 kB]
 Get:2 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-updates InRelease [137 kB]
 Get:3 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-security InRelease [137 kB]
-Get:4 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute/restricted amd64 Packages [152 kB]
-Get:5 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute/main amd64 Packages [1480 kB]
+Get:4 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute/main amd64 Packages [1480 kB]
+Get:5 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute/restricted amd64 Packages [152 kB]
 Get:6 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute/universe amd64 Packages [16.0 MB]
-Get:7 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-updates/universe amd64 Packages [817 kB]
-Get:8 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-updates/main amd64 Packages [1089 kB]
-Get:9 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-updates/restricted amd64 Packages [788 kB]
-Get:10 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-security/restricted amd64 Packages [689 kB]
-Get:11 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-security/universe amd64 Packages [628 kB]
+Get:7 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-updates/restricted amd64 Packages [788 kB]
+Get:8 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-updates/universe amd64 Packages [817 kB]
+Get:9 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-updates/main amd64 Packages [1089 kB]
+Get:10 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-security/universe amd64 Packages [628 kB]
+Get:11 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-security/restricted amd64 Packages [689 kB]
 Get:12 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-security/main amd64 Packages [872 kB]
-Fetched 22.9 MB in 9s (2618 kB/s)
+Fetched 22.9 MB in 9s (2603 kB/s)
 Reading package lists...
 Reading package lists...
 Building dependency tree...
@@ -59,7 +59,7 @@ Calculating upgrade...
 0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
 
 +------------------------------------------------------------------------------+
-| Fetch source files                           Fri, 25 Dec 2026 16:33:00 +0000 |
+| Fetch source files                           Fri, 25 Dec 2026 17:08:12 +0000 |
 +------------------------------------------------------------------------------+
 
 
@@ -69,7 +69,7 @@ Local sources
 /home/claude/work/a/unity-distro-1225-003/packages/indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6.dsc exists in /home/claude/work/a/unity-distro-1225-003/packages; copying to chroot
 
 +------------------------------------------------------------------------------+
-| Install package build dependencies           Fri, 25 Dec 2026 16:33:03 +0000 |
+| Install package build dependencies           Fri, 25 Dec 2026 17:08:15 +0000 |
 +------------------------------------------------------------------------------+
 
 
@@ -78,13 +78,13 @@ Setup apt archive
 
 Merged Build-Depends: debhelper-compat (= 13), dh-sequence-translations, dbus, fcitx-libs-dev (>= 1:4.2.8.3), gir1.2-fcitx-1.0, libaccountsservice-dev, libgee-0.8-dev, libgirepository1.0-dev, libgnome-desktop-3-dev, libgnomekbd-dev, libgtk-3-dev, libibus-1.0-dev (>= 1.5.0), liblightdm-gobject-1-dev, lightdm-vala, valac, xauth, xvfb, systemd-dev, build-essential
 Filtered Build-Depends: debhelper-compat (= 13), dh-sequence-translations, dbus, fcitx-libs-dev (>= 1:4.2.8.3), gir1.2-fcitx-1.0, libaccountsservice-dev, libgee-0.8-dev, libgirepository1.0-dev, libgnome-desktop-3-dev, libgnomekbd-dev, libgtk-3-dev, libibus-1.0-dev (>= 1.5.0), liblightdm-gobject-1-dev, lightdm-vala, valac, xauth, xvfb, systemd-dev, build-essential
-dpkg-deb: building package 'sbuild-build-depends-main-dummy' in '/build/reproducible-path/resolver-Li0RPX/apt_archive/sbuild-build-depends-main-dummy.deb'.
-Ign:1 copy:/build/reproducible-path/resolver-Li0RPX/apt_archive ./ InRelease
-Get:2 copy:/build/reproducible-path/resolver-Li0RPX/apt_archive ./ Release [609 B]
-Ign:3 copy:/build/reproducible-path/resolver-Li0RPX/apt_archive ./ Release.gpg
-Get:4 copy:/build/reproducible-path/resolver-Li0RPX/apt_archive ./ Sources [901 B]
-Get:5 copy:/build/reproducible-path/resolver-Li0RPX/apt_archive ./ Packages [940 B]
-Fetched 2450 B in 0s (175 kB/s)
+dpkg-deb: building package 'sbuild-build-depends-main-dummy' in '/build/reproducible-path/resolver-9nexP4/apt_archive/sbuild-build-depends-main-dummy.deb'.
+Ign:1 copy:/build/reproducible-path/resolver-9nexP4/apt_archive ./ InRelease
+Get:2 copy:/build/reproducible-path/resolver-9nexP4/apt_archive ./ Release [609 B]
+Ign:3 copy:/build/reproducible-path/resolver-9nexP4/apt_archive ./ Release.gpg
+Get:4 copy:/build/reproducible-path/resolver-9nexP4/apt_archive ./ Sources [901 B]
+Get:5 copy:/build/reproducible-path/resolver-9nexP4/apt_archive ./ Packages [940 B]
+Fetched 2450 B in 0s (205 kB/s)
 Reading package lists...
 Reading package lists...
 
@@ -314,7 +314,7 @@ The following NEW packages will be installed:
 0 upgraded, 417 newly installed, 0 to remove and 0 not upgraded.
 Need to get 163 MB of archives.
 After this operation, 689 MB of additional disk space will be used.
-Get:1 copy:/build/reproducible-path/resolver-Li0RPX/apt_archive ./ sbuild-build-depends-main-dummy 0.invalid.0 [808 B]
+Get:1 copy:/build/reproducible-path/resolver-9nexP4/apt_archive ./ sbuild-build-depends-main-dummy 0.invalid.0 [808 B]
 Get:2 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-updates/main amd64 mount amd64 2.41.3-3ubuntu2.4 [136 kB]
 Get:3 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-updates/main amd64 libexpat1 amd64 2.7.4-1ubuntu0.6 [106 kB]
 Get:4 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-updates/main amd64 libpython3.14-minimal amd64 3.14.4-1ubuntu0.2 [916 kB]
@@ -732,7 +732,7 @@ Get:415 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-updates/mai
 Get:416 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-updates/universe amd64 xvfb amd64 2:21.1.22-1ubuntu1.3 [899 kB]
 Get:417 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute/universe amd64 dh-translations all 157ubuntu [9032 B]
 Preconfiguring packages ...
-Fetched 163 MB in 1min 15s (2172 kB/s)
+Fetched 163 MB in 1min 29s (1835 kB/s)
 Selecting previously unselected package mount.
 (Reading database ... 13625 files and directories currently installed.)
 Preparing to unpack .../mount_2.41.3-3ubuntu2.4_amd64.deb ...
@@ -2075,8 +2075,8 @@ Setting up libdw1t64:amd64 (0.194-4) ...
 Setting up tzdata (2026f-0ubuntu0.26.04.1) ...
 
 Current default time zone: 'Etc/UTC'
-Local time is now:      Fri Dec 25 16:36:22 UTC 2026.
-Universal Time is now:  Fri Dec 25 16:36:22 UTC 2026.
+Local time is now:      Fri Dec 25 17:12:23 UTC 2026.
+Universal Time is now:  Fri Dec 25 17:12:23 UTC 2026.
 Run 'dpkg-reconfigure tzdata' if you wish to change it.
 
 Setting up libicu78:amd64 (78.2-2ubuntu1.1) ...
@@ -2439,13 +2439,13 @@ Setting up libgnome-desktop-3-dev:amd64 (44.5-1ubuntu1) ...
 Setting up sbuild-build-depends-main-dummy (0.invalid.0) ...
 
 +------------------------------------------------------------------------------+
-| Check architectures                          Fri, 25 Dec 2026 16:37:15 +0000 |
+| Check architectures                          Fri, 25 Dec 2026 17:13:13 +0000 |
 +------------------------------------------------------------------------------+
 
 Arch check ok (amd64 included in any)
 
 +------------------------------------------------------------------------------+
-| Build environment                            Fri, 25 Dec 2026 16:37:16 +0000 |
+| Build environment                            Fri, 25 Dec 2026 17:13:13 +0000 |
 +------------------------------------------------------------------------------+
 
 Kernel: Linux 7.0.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026 amd64 (x86_64)
@@ -2453,7 +2453,7 @@ Toolchain package versions: binutils_2.46-3ubuntu2.2 dpkg-dev_1.23.7ubuntu1.1 g+
 Package versions: adwaita-icon-theme_50.0-1 apt_3.2.2ubuntu0.1 at-spi2-common_2.60.4-0ubuntu0.1 autoconf_2.72-3.1ubuntu2 automake_1:1.18.1-3build1 autopoint_0.23.2-1 autotools-dev_20240727.1build1 base-files_14ubuntu6.3 base-passwd_3.6.8 bash_5.3-2ubuntu1 binutils_2.46-3ubuntu2.2 binutils-common_2.46-3ubuntu2.2 binutils-x86-64-linux-gnu_2.46-3ubuntu2.2 bsdextrautils_2.41.3-3ubuntu2.4 bubblewrap_0.11.1-1ubuntu0.3 build-essential_12.12ubuntu2.26.04.2 bzip2_1.0.8-6ubuntu0.1 ca-certificates_20261130ubuntu0.26.04.1 coreutils_9.5-1ubuntu2+0.0.0~ubuntu25 coreutils-from-uutils_0.0.0~ubuntu25 cpp_4:15.2.0-5ubuntu1 cpp-15_15.2.0-16ubuntu1 cpp-15-x86-64-linux-gnu_15.2.0-16ubuntu1 cpp-x86-64-linux-gnu_4:15.2.0-5ubuntu1 dash_0.5.12-12ubuntu3 dbus_1.16.2-2ubuntu4.1 dbus-bin_1.16.2-2ubuntu4.1 dbus-daemon_1.16.2-2ubuntu4.1 dbus-session-bus-common_1.16.2-2ubuntu4.1 dbus-system-bus-common_1.16.2-2ubuntu4.1 dbus-user-session_1.16.2-2ubuntu4.1 dconf-gsettings-backend_0.49.0-4 dconf-service_0.49.0-4 debconf_1.5.92 debhelper_13.31ubuntu1 debianutils_5.23.2build1 debugedit_1:5.3-4 dh-autoreconf_21+nmu1 dh-strip-nondeterminism_1.15.0-1build1 dh-translations_157ubuntu diffutils_1:3.12-1ubuntu0.1 dpkg_1.23.7ubuntu1.1 dpkg-dev_1.23.7ubuntu1.1 dwz_0.16-4 fcitx-bin_1:4.2.9.9-2.1 fcitx-libs-dev_1:4.2.9.9-2.1 file_1:5.46-5build2 findutils_4.10.0-3build2 fontconfig_2.17.1-3ubuntu1 fontconfig-config_2.17.1-3ubuntu1 fonts-dejavu-core_2.37-8build1 fonts-dejavu-mono_2.37-8build1 g++_4:15.2.0-5ubuntu1 g++-15_15.2.0-16ubuntu1 g++-15-x86-64-linux-gnu_15.2.0-16ubuntu1 g++-x86-64-linux-gnu_4:15.2.0-5ubuntu1 gcc_4:15.2.0-5ubuntu1 gcc-15_15.2.0-16ubuntu1 gcc-15-base_15.2.0-16ubuntu1 gcc-15-x86-64-linux-gnu_15.2.0-16ubuntu1 gcc-16-base_16-20260322-1ubuntu1.1 gcc-x86-64-linux-gnu_4:15.2.0-5ubuntu1 gettext_0.23.2-1 gettext-base_0.23.2-1 gir1.2-accountsservice-1.0_23.13.9-8ubuntu5.2 gir1.2-atk-1.0_2.60.4-0ubuntu0.1 gir1.2-atspi-2.0_2.60.4-0ubuntu0.1 gir1.2-fcitx-1.0_1:4.2.9.9-2.1 gir1.2-freedesktop_1.86.0-6build1 gir1.2-freedesktop-dev_1.86.0-6build1 gir1.2-gdesktopenums-3.0_50.0-1ubuntu2 gir1.2-gdkpixbuf-2.0_2.44.5+dfsg-4ubuntu1 gir1.2-gee-0.8_0.20.8-2 gir1.2-girepository-2.0_1.86.0-6build1 gir1.2-girepository-2.0-dev_1.86.0-6build1 gir1.2-gkbd-3.0_3.28.1-3build1 gir1.2-glib-2.0_2.88.0-1ubuntu0.1 gir1.2-glib-2.0-dev_2.88.0-1ubuntu0.1 gir1.2-gly-2_2.1.5+ds-0ubuntu0.2 gir1.2-gnomedesktop-3.0_44.5-1ubuntu1 gir1.2-gtk-3.0_3.24.52-0ubuntu1 gir1.2-harfbuzz-0.0_12.3.2-2 gir1.2-ibus-1.0_1.5.34~rc2-1ubuntu0.1 gir1.2-lightdm-1_1.32.0-6ubuntu4 gir1.2-pango-1.0_1.57.0-1ubuntu0.1 gir1.2-polkit-1.0_127-2ubuntu1.1 gir1.2-xkl-1.0_5.4-6build1 girepository-tools_2.88.0-1ubuntu0.1 glycin-loaders_2.1.5+ds-0ubuntu0.2 glycin-thumbnailers_2.1.5+ds-0ubuntu0.2 gnome-desktop3-data_44.5-1ubuntu1 gnu-coreutils_9.7-3ubuntu2.1 gobject-introspection_1.86.0-6build1 gobject-introspection-bin_1.86.0-6build1 gpgv_2.4.8-4ubuntu3.2 grep_3.12-1 groff-base_1.23.0-10 gsettings-desktop-schemas_50.0-1ubuntu2 gsettings-desktop-schemas-dev_50.0-1ubuntu2 gtk-update-icon-cache_4.22.4+ds-0ubuntu0.2 gzip_1.14-1~exp2ubuntu1.1 hicolor-icon-theme_0.18-2build1 hostname_3.25build1 icu-devtools_78.2-2ubuntu1.1 init-system-helpers_1.69 intltool_0.51.0-7 intltool-debian_0.35.0+20060710.6build1 iso-codes_4.20.1-1 jq_1.8.1-4ubuntu2.2 libaccountsservice-dev_23.13.9-8ubuntu5.2 libaccountsservice0_23.13.9-8ubuntu5.2 libacl1_2.3.2-2 libaom3_3.13.1-2ubuntu0.1 libapparmor1_5.0.2-0ubuntu1~26.04.1 libapt-pkg7.0_3.2.2ubuntu0.1 libarchive-zip-perl_1.68-1 libasan8_16-20260322-1ubuntu1.1 libatk-bridge2.0-0t64_2.60.4-0ubuntu0.1 libatk-bridge2.0-dev_2.60.4-0ubuntu0.1 libatk1.0-0t64_2.60.4-0ubuntu0.1 libatk1.0-dev_2.60.4-0ubuntu0.1 libatomic1_16-20260322-1ubuntu1.1 libatspi2.0-0t64_2.60.4-0ubuntu0.1 libatspi2.0-dev_2.60.4-0ubuntu0.1 libattr1_1:2.5.2-4ubuntu0.1 libaudit-common_1:4.1.2-1ubuntu0.1 libaudit1_1:4.1.2-1ubuntu0.1 libavahi-client3_0.8-18ubuntu1.1.26.04.1 libavahi-common-data_0.8-18ubuntu1.1.26.04.1 libavahi-common3_0.8-18ubuntu1.1.26.04.1 libbinutils_2.46-3ubuntu2.2 libblkid-dev_2.41.3-3ubuntu2.4 libblkid1_2.41.3-3ubuntu2.4 libbrotli-dev_1.2.0-3ubuntu0.1 libbrotli1_1.2.0-3ubuntu0.1 libbsd0_0.12.2-2build2 libbz2-1.0_1.0.8-6ubuntu0.1 libbz2-dev_1.0.8-6ubuntu0.1 libc-bin_2.43-2ubuntu2.9 libc-dev-bin_2.43-2ubuntu2.9 libc-gconv-modules-extra_2.43-2ubuntu2.9 libc6_2.43-2ubuntu2.9 libc6-dev_2.43-2ubuntu2.9 libcairo-gobject2_1.18.4-3 libcairo-script-interpreter2_1.18.4-3 libcairo2_1.18.4-3 libcairo2-dev_1.18.4-3 libcap-ng0_0.8.5-4build5 libcap2_1:2.75-10ubuntu2 libcc1-0_16-20260322-1ubuntu1.1 libclone-perl_0.47-1 libcolord2_1.4.8-3 libcom-err2_1.47.2-3ubuntu4 libcrypt-dev_1:4.5.1-1 libcrypt1_1:4.5.1-1 libctf-nobfd0_2.46-3ubuntu2.2 libctf0_2.46-3ubuntu2.2 libcups2t64_2.4.16-1ubuntu1.6 libdatrie-dev_0.2.14-1 libdatrie1_0.2.14-1 libdb5.3t64_5.3.28+dfsg2-10ubuntu1 libdbus-1-3_1.16.2-2ubuntu4.1 libdbus-1-dev_1.16.2-2ubuntu4.1 libdconf1_0.49.0-4 libdebconfclient0_0.280ubuntu1 libdebhelper-perl_13.31ubuntu1 libdpkg-perl_1.23.7ubuntu1.1 libdrm-amdgpu1_2.4.134-3~ubuntu0.26.04.1 libdrm-common_2.4.134-3~ubuntu0.26.04.1 libdrm-intel1_2.4.134-3~ubuntu0.26.04.1 libdrm2_2.4.134-3~ubuntu0.26.04.1 libdw1t64_0.194-4 libedit2_3.1-20251016-1 libegl-dev_1.7.0-3 libegl-mesa0_26.2.4-1ubuntu1~26.04.1 libegl1_1.7.0-3 libegl1-mesa-dev_26.2.4-1ubuntu1~26.04.1 libelf1t64_0.194-4 libencode-locale-perl_1.05-3 libepoxy-dev_1.5.10-2build1 libepoxy0_1.5.10-2build1 libexpat1_2.7.4-1ubuntu0.6 libexpat1-dev_2.7.4-1ubuntu0.6 libfcitx-config4_1:4.2.9.9-2.1 libfcitx-core0_1:4.2.9.9-2.1 libfcitx-gclient1_1:4.2.9.9-2.1 libfcitx-utils0_1:4.2.9.9-2.1 libffi-dev_3.5.2-4 libffi8_3.5.2-4 libfile-listing-perl_6.16-1 libfile-stripnondeterminism-perl_1.15.0-1build1 libfile-which-perl_1.27-2 libfontconfig-dev_2.17.1-3ubuntu1 libfontconfig1_2.17.1-3ubuntu1 libfontenc1_1:1.1.8-1build2 libfreetype-dev_2.14.2+dfsg-1ubuntu0.2 libfreetype6_2.14.2+dfsg-1ubuntu0.2 libfribidi-dev_1.0.16-5 libfribidi0_1.0.16-5 libgbm1_26.2.4-1ubuntu1~26.04.1 libgcc-15-dev_15.2.0-16ubuntu1 libgcc-s1_16-20260322-1ubuntu1.1 libgcrypt20_1.12.0-2ubuntu1.1 libgdbm-compat4t64_1.26-1build1 libgdbm6t64_1.26-1build1 libgdk-pixbuf-2.0-0_2.44.5+dfsg-4ubuntu1 libgdk-pixbuf-2.0-dev_2.44.5+dfsg-4ubuntu1 libgdk-pixbuf2.0-bin_2.44.5+dfsg-4ubuntu1 libgdk-pixbuf2.0-common_2.44.5+dfsg-4ubuntu1 libgee-0.8-2_0.20.8-2 libgee-0.8-dev_0.20.8-2 libgettextpo0_0.23.2-1 libgio-2.0-dev_2.88.0-1ubuntu0.1 libgio-2.0-dev-bin_2.88.0-1ubuntu0.1 libgirepository-1.0-1_1.86.0-6build1 libgirepository-1.0-dev_1.86.0-6build1 libgirepository-2.0-0_2.88.0-1ubuntu0.1 libgirepository1.0-dev_1.86.0-6build1 libgl-dev_1.7.0-3 libgl1_1.7.0-3 libgl1-mesa-dri_26.2.4-1ubuntu1~26.04.1 libgles-dev_1.7.0-3 libgles1_1.7.0-3 libgles2_1.7.0-3 libglib2.0-0t64_2.88.0-1ubuntu0.1 libglib2.0-bin_2.88.0-1ubuntu0.1 libglib2.0-data_2.88.0-1ubuntu0.1 libglib2.0-dev_2.88.0-1ubuntu0.1 libglib2.0-dev-bin_2.88.0-1ubuntu0.1 libglvnd-core-dev_1.7.0-3 libglvnd-dev_1.7.0-3 libglvnd0_1.7.0-3 libglx-dev_1.7.0-3 libglx-mesa0_26.2.4-1ubuntu1~26.04.1 libglx0_1.7.0-3 libglycin-2-0_2.1.5+ds-0ubuntu0.2 libglycin-2-dev_2.1.5+ds-0ubuntu0.2 libgmp10_2:6.3.0+dfsg-5ubuntu2 libgnome-desktop-3-20t64_44.5-1ubuntu1 libgnome-desktop-3-dev_44.5-1ubuntu1 libgnomekbd-common_3.28.1-3build1 libgnomekbd-dev_3.28.1-3build1 libgnomekbd8_3.28.1-3build1 libgnutls30t64_3.8.12-2ubuntu1.1 libgomp1_16-20260322-1ubuntu1.1 libgpg-error0_1.58-2 libgprofng0_2.46-3ubuntu2.2 libgraphite2-3_1.3.14-11ubuntu1.1 libgraphite2-dev_1.3.14-11ubuntu1.1 libgssapi-krb5-2_1.22.1-2ubuntu4.4 libgtk-3-0t64_3.24.52-0ubuntu1 libgtk-3-common_3.24.52-0ubuntu1 libgtk-3-dev_3.24.52-0ubuntu1 libharfbuzz-cairo0_12.3.2-2 libharfbuzz-dev_12.3.2-2 libharfbuzz-gobject0_12.3.2-2 libharfbuzz-icu0_12.3.2-2 libharfbuzz-subset0_12.3.2-2 libharfbuzz0b_12.3.2-2 libheif-plugin-aomdec_1.21.2-3ubuntu0.8 libheif1_1.21.2-3ubuntu0.8 libhogweed6t64_3.10.2-1 libhtml-parser-perl_3.83-1ubuntu0.1 libhtml-tagset-perl_3.24-1 libhtml-tree-perl_5.07-3 libhttp-cookies-perl_6.11-1 libhttp-date-perl_6.06-1ubuntu0.26.04.1 libhttp-message-perl_7.01-1ubuntu1 libhttp-negotiate-perl_6.01-2 libhwasan0_16-20260322-1ubuntu1.1 libhwy1t64_1.3.0-2 libibus-1.0-5_1.5.34~rc2-1ubuntu0.1 libibus-1.0-dev_1.5.34~rc2-1ubuntu0.1 libice-dev_2:1.1.1-1build1 libice6_2:1.1.1-1build1 libicu-dev_78.2-2ubuntu1.1 libicu78_78.2-2ubuntu1.1 libidn2-0_2.3.8-4build1 libio-html-perl_1.004-3 libio-socket-ssl-perl_2.098-1 libisl23_0.27-1build1 libitm1_16-20260322-1ubuntu1.1 libjansson4_2.14-2build4 libjq1_1.8.1-4ubuntu2.2 libjxl0.11_0.11.1-6ubuntu4.4 libk5crypto3_1.22.1-2ubuntu4.4 libkeyutils1_1.6.3-6ubuntu3 libkrb5-3_1.22.1-2ubuntu4.4 libkrb5support0_1.22.1-2ubuntu4.4 liblcms2-2_2.17-1ubuntu0.2 liblcms2-dev_2.17-1ubuntu0.2 liblightdm-gobject-1-0_1.32.0-6ubuntu4 liblightdm-gobject-dev_1.32.0-6ubuntu4 libllvm22_1:22.1.2-1ubuntu1 liblsan0_16-20260322-1ubuntu1.1 liblwp-mediatypes-perl_6.04-2 liblwp-protocol-https-perl_6.14-1 liblz4-1_1.10.0-8 liblzma-dev_5.8.3-1ubuntu0.1 liblzma5_5.8.3-1ubuntu0.1 liblzo2-2_2.10-3build2 libmagic-mgc_1:5.46-5build2 libmagic1t64_1:5.46-5build2 libmd0_1.1.0-2build4 libmount-dev_2.41.3-3ubuntu2.4 libmount1_2.41.3-3ubuntu2.4 libmpc3_1.3.1-3 libmpfr6_4.2.2-3 libncursesw6_6.6+20251231-1 libnet-http-perl_6.24-1build1 libnet-ssleay-perl_1.94-3 libnettle8t64_3.10.2-1 libonig5_6.9.10-1build1 libopengl-dev_1.7.0-3 libopengl0_1.7.0-3 libp11-kit0_0.26.2-2 libpam-modules_1.7.0-5ubuntu3.2 libpam-modules-bin_1.7.0-5ubuntu3.2 libpam-runtime_1.7.0-5ubuntu3.2 libpam-systemd_259.9-0ubuntu0.1 libpam0g_1.7.0-5ubuntu3.2 libpango-1.0-0_1.57.0-1ubuntu0.1 libpango1.0-dev_1.57.0-1ubuntu0.1 libpangocairo-1.0-0_1.57.0-1ubuntu0.1 libpangoft2-1.0-0_1.57.0-1ubuntu0.1 libpangoxft-1.0-0_1.57.0-1ubuntu0.1 libpciaccess0_0.18.1-1ubuntu4.1 libpcre2-16-0_10.46-1ubuntu0.1 libpcre2-32-0_10.46-1ubuntu0.1 libpcre2-8-0_10.46-1ubuntu0.1 libpcre2-dev_10.46-1ubuntu0.1 libpcre2-posix3_10.46-1ubuntu0.1 libperl5.40_5.40.1-7ubuntu0.7 libpipeline1_1.5.8-2 libpixman-1-0_0.46.4-1 libpixman-1-dev_0.46.4-1 libpkgconf7_2.5.1-4 libpng-dev_1.6.57-1ubuntu0.1 libpng16-16t64_1.6.57-1ubuntu0.1 libpolkit-agent-1-0_127-2ubuntu1.1 libpolkit-gobject-1-0_127-2ubuntu1.1 libpolkit-gobject-1-dev_127-2ubuntu1.1 libproc2-0_2:4.0.4-9ubuntu1 libpython3-stdlib_3.14.3-0ubuntu2 libpython3.14-minimal_3.14.4-1ubuntu0.2 libpython3.14-stdlib_3.14.4-1ubuntu0.2 libquadmath0_16-20260322-1ubuntu1.1 libreadline8t64_8.3-4 librsvg2-2_2.61.3+dfsg-3ubuntu0.1 libseccomp-dev_2.6.0-2ubuntu5 libseccomp2_2.6.0-2ubuntu5 libselinux-dev_3.9-4build1 libselinux1_3.9-4build1 libsensors-config_1:3.6.2-2build1 libsensors5_1:3.6.2-2build1 libsepol-dev_3.9-2 libsepol2_3.9-2 libsframe3_2.46-3ubuntu2.2 libsharpyuv0_1.5.0-0.1build1 libsm-dev_2:1.2.6-1build1 libsm6_2:1.2.6-1build1 libsmartcols1_2.41.3-3ubuntu2.4 libsqlite3-0_3.46.1-9ubuntu0.5 libssl3t64_3.5.5-1ubuntu3.8 libstdc++-15-dev_15.2.0-16ubuntu1 libstdc++6_16-20260322-1ubuntu1.1 libsysprof-capture-4-dev_50.0-1 libsystemd-dev_259.9-0ubuntu0.1 libsystemd-shared_259.9-0ubuntu0.1 libsystemd0_259.9-0ubuntu0.1 libtasn1-6_4.21.0-2 libthai-data_0.1.30-1 libthai-dev_0.1.30-1 libthai0_0.1.30-1 libtimedate-perl_2.3300-2 libtinfo6_6.6+20251231-1 libtool_2.5.4-9 libtry-tiny-perl_0.32-1 libtsan2_16-20260322-1ubuntu1.1 libubsan1_16-20260322-1ubuntu1.1 libuchardet0_0.0.8-2 libudev-dev_259.9-0ubuntu0.1 libudev1_259.9-0ubuntu0.1 libunistring5_1.3-2build1 libunwind8_1.8.3-0ubuntu1 liburi-perl_5.34-2build1 libuuid1_2.41.3-3ubuntu2.4 libvala-0.56-0_0.56.18-7 libvalacodegen-0.56-0_0.56.18-7 libvulkan1_1.4.341.0-1 libwayland-bin_1.24.0-2 libwayland-client0_1.24.0-2 libwayland-cursor0_1.24.0-2 libwayland-dev_1.24.0-2 libwayland-egl1_1.24.0-2 libwayland-server0_1.24.0-2 libwww-perl_6.81-1ubuntu0.1 libwww-robotrules-perl_6.02-1build1 libx11-6_2:1.8.13-1ubuntu0.1 libx11-data_2:1.8.13-1ubuntu0.1 libx11-dev_2:1.8.13-1ubuntu0.1 libx11-xcb1_2:1.8.13-1ubuntu0.1 libxau-dev_1:1.0.11-1build2 libxau6_1:1.0.11-1build2 libxaw7_2:1.0.16-1build1 libxcb-dri3-0_1.17.0-2ubuntu1 libxcb-glx0_1.17.0-2ubuntu1 libxcb-present0_1.17.0-2ubuntu1 libxcb-randr0_1.17.0-2ubuntu1 libxcb-render0_1.17.0-2ubuntu1 libxcb-render0-dev_1.17.0-2ubuntu1 libxcb-shm0_1.17.0-2ubuntu1 libxcb-shm0-dev_1.17.0-2ubuntu1 libxcb-sync1_1.17.0-2ubuntu1 libxcb-xfixes0_1.17.0-2ubuntu1 libxcb1_1.17.0-2ubuntu1 libxcb1-dev_1.17.0-2ubuntu1 libxcomposite-dev_1:0.4.6-1build1 libxcomposite1_1:0.4.6-1build1 libxcursor-dev_1:1.2.3-1build1 libxcursor1_1:1.2.3-1build1 libxdamage-dev_1:1.1.7-1 libxdamage1_1:1.1.7-1 libxdmcp-dev_1:1.1.5-2 libxdmcp6_1:1.1.5-2 libxext-dev_2:1.3.4-1build3 libxext6_2:1.3.4-1build3 libxfixes-dev_1:6.0.0-2build2 libxfixes3_1:6.0.0-2build2 libxfont2_1:2.0.6-2ubuntu0.2 libxft-dev_2.3.6-1build2 libxft2_2.3.6-1build2 libxi-dev_2:1.8.2-2ubuntu0.26.04.2 libxi6_2:1.8.2-2ubuntu0.26.04.2 libxinerama-dev_2:1.1.4-3build2 libxinerama1_2:1.1.4-3build2 libxkbcommon-dev_1.13.1-1 libxkbcommon0_1.13.1-1 libxkbfile1_1:1.1.0-1build5 libxkbregistry-dev_1.13.1-1 libxkbregistry0_1.13.1-1 libxklavier-dev_5.4-6build1 libxklavier16_5.4-6build1 libxml-parser-perl_2.47-1ubuntu1 libxml2-16_2.15.2+dfsg-0.1ubuntu0.3 libxml2-dev_2.15.2+dfsg-0.1ubuntu0.3 libxmu6_2:1.1.3-4 libxmuu1_2:1.1.3-4 libxpm4_1:3.5.17-1ubuntu0.26.04.2 libxrandr-dev_2:1.5.4-1build1 libxrandr2_2:1.5.4-1build1 libxrender-dev_1:0.9.12-1ubuntu0.26.04.1 libxrender1_1:0.9.12-1ubuntu0.26.04.1 libxres-dev_2:1.2.1-1build2 libxres1_2:1.2.1-1build2 libxshmfence1_1.3.3-1build1 libxt6t64_1:1.2.1-1.3build1 libxtst-dev_2:1.2.5-1ubuntu0.1 libxtst6_2:1.2.5-1ubuntu0.1 libxxf86vm1_1:1.1.4-2 libxxhash0_0.8.3-2build1 libz3-4_4.13.3-1build1 libzstd1_1.5.7+dfsg-3ubuntu0.1 lightdm-vala_1.32.0-6ubuntu4 linux-libc-dev_7.0.0-56.56 lto-disabled-list_79 m4_1.4.21-1 make_4.4.1-3 man-db_2.13.1-1build1 mawk_1.3.4.20260129-1 media-types_14.0.0build1 mesa-libgallium_26.2.4-1ubuntu1~26.04.1 mount_2.41.3-3ubuntu2.4 native-architecture_0.2.6build1 ncurses-base_6.6+20251231-1 ncurses-bin_6.6+20251231-1 netbase_6.5build1 openssl_3.5.5-1ubuntu3.8 openssl-provider-legacy_3.5.5-1ubuntu3.8 pango1.0-tools_1.57.0-1ubuntu0.1 patch_2.8-2ubuntu0.26.04.2 perl_5.40.1-7ubuntu0.7 perl-base_5.40.1-7ubuntu0.7 perl-modules-5.40_5.40.1-7ubuntu0.7 perl-openssl-defaults_7build4 pkgconf_2.5.1-4 pkgconf-bin_2.5.1-4 po-debconf_1.0.22 procps_2:4.0.4-9ubuntu1 python3_3.14.3-0ubuntu2 python3-autocommand_2.2.2-4 python3-inflect_7.5.0-1build1 python3-jaraco.context_6.0.1-2 python3-jaraco.functools_4.1.0-1build1 python3-jaraco.text_4.0.0-1build1 python3-mako_1.3.10-3ubuntu0.1 python3-markdown_3.10.2-1 python3-markupsafe_3.0.3-1build1 python3-minimal_3.14.3-0ubuntu2 python3-more-itertools_10.8.0-1build1 python3-packaging_26.0-1 python3-pkg-resources_78.1.1-0.1ubuntu0.26.04.1 python3-setuptools_78.1.1-0.1ubuntu0.26.04.1 python3-typeguard_4.4.4-2 python3-typing-extensions_4.15.0-2 python3-zipp_3.23.0-1build1 python3.14_3.14.4-1ubuntu0.2 python3.14-minimal_3.14.4-1ubuntu0.2 readline-common_8.3-4 rpcsvc-proto_1.4.3-1build1 rust-coreutils_0.10.0-1ubuntu2~26.04.2 sbuild-build-depends-main-dummy_0.invalid.0 sed_4.9-2ubuntu1 sensible-utils_0.0.26build1 sgml-base_1.31+nmu1build1 shared-mime-info_2.4-5build3 systemd_259.9-0ubuntu0.1 systemd-dev_259.9-0ubuntu0.1 systemd-sysv_259.9-0ubuntu0.1 sysvinit-utils_3.15-5ubuntu1 tar_1.35+dfsg-4ubuntu0.5 tzdata_2026f-0ubuntu0.26.04.1 ubuntu-keyring_2023.11.28.1build1 user-session-migration_0.5.1 util-linux_2.41.3-3ubuntu2.4 uuid-dev_2.41.3-3ubuntu2.4 valac_0.56.18-7 valac-0.56-vapi_0.56.18-7 valac-bin_0.56.18-7 wayland-protocols_1.47-1 x11-common_1:7.7+26ubuntu1 x11-xkb-utils_7.7+9build1 x11proto-dev_2025.1-1 xauth_1:1.1.2-1.1build1 xkb-data_2.46-2 xml-core_0.19build1 xorg-sgml-doctools_1:1.11-1.1build1 xserver-common_2:21.1.22-1ubuntu1.3 xtrans-dev_1.6.0-1build1 xvfb_2:21.1.22-1ubuntu1.3 xz-utils_5.8.3-1ubuntu0.1 zlib1g_1:1.3.dfsg+really1.3.1-1ubuntu3.2 zlib1g-dev_1:1.3.dfsg+really1.3.1-1ubuntu3.2
 
 +------------------------------------------------------------------------------+
-| Build                                        Fri, 25 Dec 2026 16:37:16 +0000 |
+| Build                                        Fri, 25 Dec 2026 17:13:13 +0000 |
 +------------------------------------------------------------------------------+
 
 
@@ -2475,13 +2475,13 @@ Package-List:
  indicator-keyboard deb gnome optional arch=any
 Checksums-Sha1:
  a93693b78bb1b5e590022658ce4e738341642b9d 65979 indicator-keyboard_0.0.0+19.10.20240924.orig.tar.gz
- e3de865df3e2c2e6391de5bf418f1353b2149bb9 11133 indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6.diff.gz
+ f8c7eadb7959bc4403ec8898ed506d02caeb38ae 11572 indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6.diff.gz
 Checksums-Sha256:
  dbad0ad199665f561975586291b03b773dac7ce6173a8f4983e510577a576d5b 65979 indicator-keyboard_0.0.0+19.10.20240924.orig.tar.gz
- 4a71e6bf5476fdfccbd533e97e255ad0a9e8bf69ec42d7665fd2ce9672694e65 11133 indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6.diff.gz
+ 26bc79ab3b19637b7b9c60b1cad369e88b3bfb058131bf99b5ce8531ce4bb693 11572 indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6.diff.gz
 Files:
  1f4cfc3d7f5bb71f2852b6069ce25b66 65979 indicator-keyboard_0.0.0+19.10.20240924.orig.tar.gz
- f5f864cd440a99d338e5585a5f950124 11133 indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6.diff.gz
+ bdf5cf7b69f1ce5305f3ba91048705b0 11572 indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6.diff.gz
 Original-Maintainer: William Hua <william.hua@canonical.com>
 
 dpkg-source: warning: extracting unsigned source package (indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6.dsc)
@@ -3021,8 +3021,8 @@ unity-greeter.vala:22.2-22.40: warning: DBus methods are recommended to throw at
 unity-greeter.vala:23.2-23.38: warning: DBus methods are recommended to throw at least `GLib.Error' or `GLib.DBusError, GLib.IOError'
    23 | 	public abstract void set_active_entry (string entry_name) throws IOError;
       | 	^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                                    
-main.vala:496.19-496.49: warning: `IBus.Bus.list_active_engines' has been deprecated since 1.5.3
-  496 | 				var engines = get_ibus ().list_active_engines ();
+main.vala:506.19-506.49: warning: `IBus.Bus.list_active_engines' has been deprecated since 1.5.3
+  506 | 				var engines = get_ibus ().list_active_engines ();
       | 				              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~    
 Compilation succeeded - 9 warning(s)
 mv -f indicator_keyboard_service_vala.stamp-t indicator_keyboard_service_vala.stamp
@@ -3072,8 +3072,8 @@ main.vala:148.43-148.65: warning: `PangoFc.FontMap.create_context' has been depr
       | 	                                         ^~~~~~~~~~~~~~~~~~~~~~~     
 Compilation succeeded - 2 warning(s)
 mv -f indicator_keyboard_icon_generator_vala.stamp-t indicator_keyboard_icon_generator_vala.stamp
-gcc -DPACKAGE_NAME=\"indicator-keyboard\" -DPACKAGE_TARNAME=\"indicator-keyboard\" -DPACKAGE_VERSION=\"0.0.0\" -DPACKAGE_STRING=\"indicator-keyboard\ 0.0.0\" -DPACKAGE_BUGREPORT=\"\" -DPACKAGE_URL=\"\" -DPACKAGE=\"indicator-keyboard\" -DVERSION=\"0.0.0\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -DGETTEXT_PACKAGE=\"indicator-keyboard\" -DHAVE_LOCALE_H=1 -DHAVE_LC_MESSAGES=1 -DHAVE_BIND_TEXTDOMAIN_CODESET=1 -DHAVE_GETTEXT=1 -DHAVE_DCGETTEXT=1 -DENABLE_NLS=1 -I.   -Wdate-time -D_FORTIFY_SOURCE=3 -w -DGNOME_DESKTOP_USE_UNSTABLE_API -I/usr/include/gee-0.8 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/sysprof-6 -pthread -I/usr/include/pango-1.0 -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/fribidi -I/usr/include/cairo -I/usr/include/pixman-1 -I/usr/include/harfbuzz -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/sysprof-6 -pthread -I/usr/include/gtk-3.0 -I/usr/include/pango-1.0 -I/usr/include/cairo -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/glycin-2 -I/usr/include/at-spi2-atk/2.0 -I/usr/include/at-spi-2.0 -I/usr/include/atk-1.0 -I/usr/include/dbus-1.0 -I/usr/lib/x86_64-linux-gnu/dbus-1.0/include -I/usr/include/fribidi -I/usr/include/pixman-1 -I/usr/include/harfbuzz -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/gio-unix-2.0 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -pthread -I/usr/include/gnome-desktop-3.0 -I/usr/include/gtk-3.0 -I/usr/include/pango-1.0 -I/usr/include/cairo -I/usr/include/at-spi2-atk/2.0 -I/usr/include/at-spi-2.0 -I/usr/include/atk-1.0 -I/usr/include/dbus-1.0 -I/usr/lib/x86_64-linux-gnu/dbus-1.0/include -I/usr/include/fribidi -I/usr/include/pixman-1 -I/usr/include/harfbuzz -I/usr/include/gsettings-desktop-schemas -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/glycin-2 -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/gio-unix-2.0 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -pthread -I/usr/include/libxml2 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/sysprof-6 -pthread -I/usr/include/libxml2  -g -O2 -Werror=implicit-function-declaration -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -fdebug-prefix-map=/build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924=/usr/src/indicator-keyboard-0.0.0+19.10.20240924-0ubuntu1+unity6 -c -o indicator_keyboard_icon_generator-main.o `test -f 'main.c' || echo './'`main.c
 gcc -DPACKAGE_NAME=\"indicator-keyboard\" -DPACKAGE_TARNAME=\"indicator-keyboard\" -DPACKAGE_VERSION=\"0.0.0\" -DPACKAGE_STRING=\"indicator-keyboard\ 0.0.0\" -DPACKAGE_BUGREPORT=\"\" -DPACKAGE_URL=\"\" -DPACKAGE=\"indicator-keyboard\" -DVERSION=\"0.0.0\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -DGETTEXT_PACKAGE=\"indicator-keyboard\" -DHAVE_LOCALE_H=1 -DHAVE_LC_MESSAGES=1 -DHAVE_BIND_TEXTDOMAIN_CODESET=1 -DHAVE_GETTEXT=1 -DHAVE_DCGETTEXT=1 -DENABLE_NLS=1 -I.   -Wdate-time -D_FORTIFY_SOURCE=3 -w -DGNOME_DESKTOP_USE_UNSTABLE_API -I/usr/include/gee-0.8 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/sysprof-6 -pthread -I/usr/include/pango-1.0 -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/fribidi -I/usr/include/cairo -I/usr/include/pixman-1 -I/usr/include/harfbuzz -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/sysprof-6 -pthread -I/usr/include/gtk-3.0 -I/usr/include/pango-1.0 -I/usr/include/cairo -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/glycin-2 -I/usr/include/at-spi2-atk/2.0 -I/usr/include/at-spi-2.0 -I/usr/include/atk-1.0 -I/usr/include/dbus-1.0 -I/usr/lib/x86_64-linux-gnu/dbus-1.0/include -I/usr/include/fribidi -I/usr/include/pixman-1 -I/usr/include/harfbuzz -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/gio-unix-2.0 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -pthread -I/usr/include/gnome-desktop-3.0 -I/usr/include/gtk-3.0 -I/usr/include/pango-1.0 -I/usr/include/cairo -I/usr/include/at-spi2-atk/2.0 -I/usr/include/at-spi-2.0 -I/usr/include/atk-1.0 -I/usr/include/dbus-1.0 -I/usr/lib/x86_64-linux-gnu/dbus-1.0/include -I/usr/include/fribidi -I/usr/include/pixman-1 -I/usr/include/harfbuzz -I/usr/include/gsettings-desktop-schemas -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/glycin-2 -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/gio-unix-2.0 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -pthread -I/usr/include/libxml2 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/sysprof-6 -pthread -I/usr/include/libxml2  -g -O2 -Werror=implicit-function-declaration -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -fdebug-prefix-map=/build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924=/usr/src/indicator-keyboard-0.0.0+19.10.20240924-0ubuntu1+unity6 -c -o indicator_keyboard_icon_generator-common.o `test -f '../lib/common.c' || echo './'`../lib/common.c
+gcc -DPACKAGE_NAME=\"indicator-keyboard\" -DPACKAGE_TARNAME=\"indicator-keyboard\" -DPACKAGE_VERSION=\"0.0.0\" -DPACKAGE_STRING=\"indicator-keyboard\ 0.0.0\" -DPACKAGE_BUGREPORT=\"\" -DPACKAGE_URL=\"\" -DPACKAGE=\"indicator-keyboard\" -DVERSION=\"0.0.0\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -DGETTEXT_PACKAGE=\"indicator-keyboard\" -DHAVE_LOCALE_H=1 -DHAVE_LC_MESSAGES=1 -DHAVE_BIND_TEXTDOMAIN_CODESET=1 -DHAVE_GETTEXT=1 -DHAVE_DCGETTEXT=1 -DENABLE_NLS=1 -I.   -Wdate-time -D_FORTIFY_SOURCE=3 -w -DGNOME_DESKTOP_USE_UNSTABLE_API -I/usr/include/gee-0.8 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/sysprof-6 -pthread -I/usr/include/pango-1.0 -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/fribidi -I/usr/include/cairo -I/usr/include/pixman-1 -I/usr/include/harfbuzz -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/sysprof-6 -pthread -I/usr/include/gtk-3.0 -I/usr/include/pango-1.0 -I/usr/include/cairo -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/glycin-2 -I/usr/include/at-spi2-atk/2.0 -I/usr/include/at-spi-2.0 -I/usr/include/atk-1.0 -I/usr/include/dbus-1.0 -I/usr/lib/x86_64-linux-gnu/dbus-1.0/include -I/usr/include/fribidi -I/usr/include/pixman-1 -I/usr/include/harfbuzz -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/gio-unix-2.0 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -pthread -I/usr/include/gnome-desktop-3.0 -I/usr/include/gtk-3.0 -I/usr/include/pango-1.0 -I/usr/include/cairo -I/usr/include/at-spi2-atk/2.0 -I/usr/include/at-spi-2.0 -I/usr/include/atk-1.0 -I/usr/include/dbus-1.0 -I/usr/lib/x86_64-linux-gnu/dbus-1.0/include -I/usr/include/fribidi -I/usr/include/pixman-1 -I/usr/include/harfbuzz -I/usr/include/gsettings-desktop-schemas -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/glycin-2 -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/gio-unix-2.0 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -pthread -I/usr/include/libxml2 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/sysprof-6 -pthread -I/usr/include/libxml2  -g -O2 -Werror=implicit-function-declaration -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -fdebug-prefix-map=/build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924=/usr/src/indicator-keyboard-0.0.0+19.10.20240924-0ubuntu1+unity6 -c -o indicator_keyboard_icon_generator-main.o `test -f 'main.c' || echo './'`main.c
 /bin/bash ../libtool  --tag=CC   --mode=link gcc -w -DGNOME_DESKTOP_USE_UNSTABLE_API -I/usr/include/gee-0.8 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/sysprof-6 -pthread -I/usr/include/pango-1.0 -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/fribidi -I/usr/include/cairo -I/usr/include/pixman-1 -I/usr/include/harfbuzz -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/sysprof-6 -pthread -I/usr/include/gtk-3.0 -I/usr/include/pango-1.0 -I/usr/include/cairo -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/glycin-2 -I/usr/include/at-spi2-atk/2.0 -I/usr/include/at-spi-2.0 -I/usr/include/atk-1.0 -I/usr/include/dbus-1.0 -I/usr/lib/x86_64-linux-gnu/dbus-1.0/include -I/usr/include/fribidi -I/usr/include/pixman-1 -I/usr/include/harfbuzz -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/gio-unix-2.0 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -pthread -I/usr/include/gnome-desktop-3.0 -I/usr/include/gtk-3.0 -I/usr/include/pango-1.0 -I/usr/include/cairo -I/usr/include/at-spi2-atk/2.0 -I/usr/include/at-spi-2.0 -I/usr/include/atk-1.0 -I/usr/include/dbus-1.0 -I/usr/lib/x86_64-linux-gnu/dbus-1.0/include -I/usr/include/fribidi -I/usr/include/pixman-1 -I/usr/include/harfbuzz -I/usr/include/gsettings-desktop-schemas -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/glycin-2 -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/gio-unix-2.0 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -pthread -I/usr/include/libxml2 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/sysprof-6 -pthread -I/usr/include/libxml2  -g -O2 -Werror=implicit-function-declaration -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -fdebug-prefix-map=/build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924=/usr/src/indicator-keyboard-0.0.0+19.10.20240924-0ubuntu1+unity6 -lm -lgee-0.8 -lgobject-2.0 -lglib-2.0 -lpangoft2-1.0 -lpango-1.0 -lfontconfig -lharfbuzz -lfreetype -lgobject-2.0 -lglib-2.0 -lgtk-3 -lgdk-3 -lpangocairo-1.0 -lcairo-gobject -lgdk_pixbuf-2.0 -latk-1.0 -lpango-1.0 -lcairo -lharfbuzz -lgio-2.0 -lgobject-2.0 -lglib-2.0 -lz -lgnome-desktop-3 -lgtk-3 -lgdk-3 -lpangocairo-1.0 -lcairo-gobject -latk-1.0 -lpango-1.0 -lcairo -lharfbuzz -lgdk_pixbuf-2.0 -lgio-2.0 -lgobject-2.0 -lglib-2.0 -lz -lxklavier  -Wl,-Bsymbolic-functions -Wl,--package-metadata=%7B%22type%22:%22deb%22%2C%22os%22:%22ubuntu%22%2C%22name%22:%22indicator-keyboard%22%2C%22version%22:%220.0.0+19.10.20240924-0ubuntu1+unity6%22%2C%22architecture%22:%22amd64%22%7D -Wl,-z,relro -o indicator-keyboard-icon-generator indicator_keyboard_icon_generator-main.o indicator_keyboard_icon_generator-common.o  
 libtool: link: gcc -w -DGNOME_DESKTOP_USE_UNSTABLE_API -I/usr/include/gee-0.8 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/sysprof-6 -I/usr/include/pango-1.0 -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/fribidi -I/usr/include/cairo -I/usr/include/pixman-1 -I/usr/include/harfbuzz -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/sysprof-6 -I/usr/include/gtk-3.0 -I/usr/include/pango-1.0 -I/usr/include/cairo -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/glycin-2 -I/usr/include/at-spi2-atk/2.0 -I/usr/include/at-spi-2.0 -I/usr/include/atk-1.0 -I/usr/include/dbus-1.0 -I/usr/lib/x86_64-linux-gnu/dbus-1.0/include -I/usr/include/fribidi -I/usr/include/pixman-1 -I/usr/include/harfbuzz -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/gio-unix-2.0 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -I/usr/include/gnome-desktop-3.0 -I/usr/include/gtk-3.0 -I/usr/include/pango-1.0 -I/usr/include/cairo -I/usr/include/at-spi2-atk/2.0 -I/usr/include/at-spi-2.0 -I/usr/include/atk-1.0 -I/usr/include/dbus-1.0 -I/usr/lib/x86_64-linux-gnu/dbus-1.0/include -I/usr/include/fribidi -I/usr/include/pixman-1 -I/usr/include/harfbuzz -I/usr/include/gsettings-desktop-schemas -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/glycin-2 -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/gio-unix-2.0 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -I/usr/include/libxml2 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/sysprof-6 -I/usr/include/libxml2 -g -O2 -Werror=implicit-function-declaration -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -fdebug-prefix-map=/build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924=/usr/src/indicator-keyboard-0.0.0+19.10.20240924-0ubuntu1+unity6 -Wl,-Bsymbolic-functions -Wl,--package-metadata=%7B%22type%22:%22deb%22%2C%22os%22:%22ubuntu%22%2C%22name%22:%22indicator-keyboard%22%2C%22version%22:%220.0.0+19.10.20240924-0ubuntu1+unity6%22%2C%22architecture%22:%22amd64%22%7D -Wl,-z -Wl,relro -o indicator-keyboard-icon-generator indicator_keyboard_icon_generator-main.o indicator_keyboard_icon_generator-common.o  -lm -lgee-0.8 -lpangoft2-1.0 -lfontconfig -lfreetype -lgnome-desktop-3 -lgtk-3 -lgdk-3 -lpangocairo-1.0 -lcairo-gobject -latk-1.0 -lpango-1.0 -lcairo -lharfbuzz -lgdk_pixbuf-2.0 -lgio-2.0 -lgobject-2.0 -lglib-2.0 -lz -lxklavier -pthread
 make[2]: Leaving directory '/build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924/data'
@@ -3133,29 +3133,29 @@ main.vala:36.2-36.20: warning: DBus methods are recommended to throw at least `G
 Compilation succeeded - 1 warning(s)
 mv -f indicator_keyboard_tests_vala.stamp-t indicator_keyboard_tests_vala.stamp
 gcc -DPACKAGE_NAME=\"indicator-keyboard\" -DPACKAGE_TARNAME=\"indicator-keyboard\" -DPACKAGE_VERSION=\"0.0.0\" -DPACKAGE_STRING=\"indicator-keyboard\ 0.0.0\" -DPACKAGE_BUGREPORT=\"\" -DPACKAGE_URL=\"\" -DPACKAGE=\"indicator-keyboard\" -DVERSION=\"0.0.0\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -DGETTEXT_PACKAGE=\"indicator-keyboard\" -DHAVE_LOCALE_H=1 -DHAVE_LC_MESSAGES=1 -DHAVE_BIND_TEXTDOMAIN_CODESET=1 -DHAVE_GETTEXT=1 -DHAVE_DCGETTEXT=1 -DENABLE_NLS=1 -I.   -Wdate-time -D_FORTIFY_SOURCE=3 -w -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -pthread -g -O2 -Werror=implicit-function-declaration -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -fdebug-prefix-map=/build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924=/usr/src/indicator-keyboard-0.0.0+19.10.20240924-0ubuntu1+unity6 -c -o indicator_keyboard_tests-main.o `test -f 'main.c' || echo './'`main.c
-gcc -DPACKAGE_NAME=\"indicator-keyboard\" -DPACKAGE_TARNAME=\"indicator-keyboard\" -DPACKAGE_VERSION=\"0.0.0\" -DPACKAGE_STRING=\"indicator-keyboard\ 0.0.0\" -DPACKAGE_BUGREPORT=\"\" -DPACKAGE_URL=\"\" -DPACKAGE=\"indicator-keyboard\" -DVERSION=\"0.0.0\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -DGETTEXT_PACKAGE=\"indicator-keyboard\" -DHAVE_LOCALE_H=1 -DHAVE_LC_MESSAGES=1 -DHAVE_BIND_TEXTDOMAIN_CODESET=1 -DHAVE_GETTEXT=1 -DHAVE_DCGETTEXT=1 -DENABLE_NLS=1 -I.   -Wdate-time -D_FORTIFY_SOURCE=3 -w -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -pthread -g -O2 -Werror=implicit-function-declaration -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -fdebug-prefix-map=/build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924=/usr/src/indicator-keyboard-0.0.0+19.10.20240924-0ubuntu1+unity6 -c -o indicator_keyboard_tests-input-sources.o `test -f '../lib/input-sources.c' || echo './'`../lib/input-sources.c
 gcc -DPACKAGE_NAME=\"indicator-keyboard\" -DPACKAGE_TARNAME=\"indicator-keyboard\" -DPACKAGE_VERSION=\"0.0.0\" -DPACKAGE_STRING=\"indicator-keyboard\ 0.0.0\" -DPACKAGE_BUGREPORT=\"\" -DPACKAGE_URL=\"\" -DPACKAGE=\"indicator-keyboard\" -DVERSION=\"0.0.0\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -DGETTEXT_PACKAGE=\"indicator-keyboard\" -DHAVE_LOCALE_H=1 -DHAVE_LC_MESSAGES=1 -DHAVE_BIND_TEXTDOMAIN_CODESET=1 -DHAVE_GETTEXT=1 -DHAVE_DCGETTEXT=1 -DENABLE_NLS=1 -I.   -Wdate-time -D_FORTIFY_SOURCE=3 -w -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -pthread -g -O2 -Werror=implicit-function-declaration -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -fdebug-prefix-map=/build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924=/usr/src/indicator-keyboard-0.0.0+19.10.20240924-0ubuntu1+unity6 -c -o indicator_keyboard_tests-fixture.o `test -f 'fixture.c' || echo './'`fixture.c
 gcc -DPACKAGE_NAME=\"indicator-keyboard\" -DPACKAGE_TARNAME=\"indicator-keyboard\" -DPACKAGE_VERSION=\"0.0.0\" -DPACKAGE_STRING=\"indicator-keyboard\ 0.0.0\" -DPACKAGE_BUGREPORT=\"\" -DPACKAGE_URL=\"\" -DPACKAGE=\"indicator-keyboard\" -DVERSION=\"0.0.0\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -DGETTEXT_PACKAGE=\"indicator-keyboard\" -DHAVE_LOCALE_H=1 -DHAVE_LC_MESSAGES=1 -DHAVE_BIND_TEXTDOMAIN_CODESET=1 -DHAVE_GETTEXT=1 -DHAVE_DCGETTEXT=1 -DENABLE_NLS=1 -I.   -Wdate-time -D_FORTIFY_SOURCE=3 -w -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -pthread -g -O2 -Werror=implicit-function-declaration -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -fdebug-prefix-map=/build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924=/usr/src/indicator-keyboard-0.0.0+19.10.20240924-0ubuntu1+unity6 -c -o indicator_keyboard_tests-config.o `test -f 'config.c' || echo './'`config.c
+gcc -DPACKAGE_NAME=\"indicator-keyboard\" -DPACKAGE_TARNAME=\"indicator-keyboard\" -DPACKAGE_VERSION=\"0.0.0\" -DPACKAGE_STRING=\"indicator-keyboard\ 0.0.0\" -DPACKAGE_BUGREPORT=\"\" -DPACKAGE_URL=\"\" -DPACKAGE=\"indicator-keyboard\" -DVERSION=\"0.0.0\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -DGETTEXT_PACKAGE=\"indicator-keyboard\" -DHAVE_LOCALE_H=1 -DHAVE_LC_MESSAGES=1 -DHAVE_BIND_TEXTDOMAIN_CODESET=1 -DHAVE_GETTEXT=1 -DHAVE_DCGETTEXT=1 -DENABLE_NLS=1 -I.   -Wdate-time -D_FORTIFY_SOURCE=3 -w -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -pthread -g -O2 -Werror=implicit-function-declaration -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -fdebug-prefix-map=/build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924=/usr/src/indicator-keyboard-0.0.0+19.10.20240924-0ubuntu1+unity6 -c -o indicator_keyboard_tests-input-sources.o `test -f '../lib/input-sources.c' || echo './'`../lib/input-sources.c
 /bin/bash ../libtool  --tag=CC   --mode=link gcc -w -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -pthread -g -O2 -Werror=implicit-function-declaration -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -fdebug-prefix-map=/build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924=/usr/src/indicator-keyboard-0.0.0+19.10.20240924-0ubuntu1+unity6 -lm -lgio-2.0 -lgobject-2.0 -lglib-2.0 -Wl,-Bsymbolic-functions -Wl,--package-metadata=%7B%22type%22:%22deb%22%2C%22os%22:%22ubuntu%22%2C%22name%22:%22indicator-keyboard%22%2C%22version%22:%220.0.0+19.10.20240924-0ubuntu1+unity6%22%2C%22architecture%22:%22amd64%22%7D -Wl,-z,relro -o indicator-keyboard-tests indicator_keyboard_tests-main.o indicator_keyboard_tests-fixture.o indicator_keyboard_tests-config.o indicator_keyboard_tests-input-sources.o  
 libtool: link: gcc -w -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -g -O2 -Werror=implicit-function-declaration -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -fdebug-prefix-map=/build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924=/usr/src/indicator-keyboard-0.0.0+19.10.20240924-0ubuntu1+unity6 -Wl,-Bsymbolic-functions -Wl,--package-metadata=%7B%22type%22:%22deb%22%2C%22os%22:%22ubuntu%22%2C%22name%22:%22indicator-keyboard%22%2C%22version%22:%220.0.0+19.10.20240924-0ubuntu1+unity6%22%2C%22architecture%22:%22amd64%22%7D -Wl,-z -Wl,relro -o indicator-keyboard-tests indicator_keyboard_tests-main.o indicator_keyboard_tests-fixture.o indicator_keyboard_tests-config.o indicator_keyboard_tests-input-sources.o  -lm -lgio-2.0 -lgobject-2.0 -lglib-2.0 -pthread
 make[5]: Leaving directory '/build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924/tests'
 make  check-TESTS
 make[5]: Entering directory '/build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924/tests'
 TAP version 14
-# random seed: R02S7d6afe11deec367883db8dd7310e5e51
+# random seed: R02S8df222a2360fd06c1b3007504efa8d98
 1..12
 # Start of indicator-keyboard-service tests
 dbus-daemon[4613]: [session uid=999 pid=4613 pidfd=5] Activating service name='ca.desrt.dconf' requested by ':1.1' (uid=999 pid=4619 comm="gsettings set org.gnome.desktop.input-sources curr" label="sbuild (enforce)")
 dbus-daemon[4613]: [session uid=999 pid=4613 pidfd=5] Successfully activated service 'ca.desrt.dconf'
 dbus-daemon[4613]: [session uid=999 pid=4613 pidfd=5] Activating service name='com.canonical.indicator.keyboard' requested by ':1.0' (uid=999 pid=4612 comm="./indicator-keyboard-tests" label="sbuild (enforce)")
 
-(indicator-keyboard-service:4635): IBUS-CRITICAL **: 16:37:56.866: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+(indicator-keyboard-service:4635): IBUS-CRITICAL **: 17:13:54.107: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
 
-(indicator-keyboard-service:4635): IBUS-CRITICAL **: 16:37:56.893: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+(indicator-keyboard-service:4635): IBUS-CRITICAL **: 17:13:54.141: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
 
-(indicator-keyboard-service:4635): IBUS-CRITICAL **: 16:37:56.894: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+(indicator-keyboard-service:4635): IBUS-CRITICAL **: 17:13:54.142: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
 
-(indicator-keyboard-service:4635): IBUS-CRITICAL **: 16:37:56.894: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+(indicator-keyboard-service:4635): IBUS-CRITICAL **: 17:13:54.142: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
 dbus-daemon[4613]: [session uid=999 pid=4613 pidfd=5] Successfully activated service 'com.canonical.indicator.keyboard'
 current = 2
 output = "uint32 2
@@ -3167,7 +3167,7 @@ output = "uint32 2
 # GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
 # GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
 ok 1 /indicator-keyboard-service/activate-input-source
-# slow test /indicator-keyboard-service/activate-input-source executed in 1.29 secs
+# slow test /indicator-keyboard-service/activate-input-source executed in 1.22 secs
 # GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
 # GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
 # GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
@@ -3178,14 +3178,14 @@ ok 1 /indicator-keyboard-service/activate-input-source
 # GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
 # GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
 # GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
-dbus-daemon[4647]: [session uid=999 pid=4647 pidfd=4] Activating service name='com.canonical.indicator.keyboard' requested by ':1.0' (uid=999 pid=4612 comm="./indicator-keyboard-tests" label="sbuild (enforce)")
+dbus-daemon[4648]: [session uid=999 pid=4648 pidfd=4] Activating service name='com.canonical.indicator.keyboard' requested by ':1.0' (uid=999 pid=4612 comm="./indicator-keyboard-tests" label="sbuild (enforce)")
 
-(indicator-keyboard-service:4649): IBUS-CRITICAL **: 16:37:58.059: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+(indicator-keyboard-service:4650): IBUS-CRITICAL **: 17:13:55.275: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
 
-(indicator-keyboard-service:4649): IBUS-CRITICAL **: 16:37:58.060: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+(indicator-keyboard-service:4650): IBUS-CRITICAL **: 17:13:55.276: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
 
-(indicator-keyboard-service:4649): IBUS-CRITICAL **: 16:37:58.060: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
-dbus-daemon[4647]: [session uid=999 pid=4647 pidfd=4] Successfully activated service 'com.canonical.indicator.keyboard'
+(indicator-keyboard-service:4650): IBUS-CRITICAL **: 17:13:55.276: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+dbus-daemon[4648]: [session uid=999 pid=4648 pidfd=4] Successfully activated service 'com.canonical.indicator.keyboard'
 _service.command = "'gucharmap '"
 ()
 # GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
@@ -3205,18 +3205,17 @@ ok 2 /indicator-keyboard-service/activate-character-map
 # GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
 # GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
 # GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
-dbus-daemon[4667]: [session uid=999 pid=4667 pidfd=4] Activating service name='ca.desrt.dconf' requested by ':1.1' (uid=999 pid=4668 comm="gsettings set org.gnome.desktop.input-sources curr" label="sbuild (enforce)")
-dbus-daemon[4667]: [session uid=999 pid=4667 pidfd=4] Successfully activated service 'ca.desrt.dconf'
-dbus-daemon[4667]: [session uid=999 pid=4667 pidfd=4] Activating service name='com.canonical.indicator.keyboard' requested by ':1.0' (uid=999 pid=4612 comm="./indicator-keyboard-tests" label="sbuild (enforce)")
+dbus-daemon[4668]: [session uid=999 pid=4668 pidfd=4] Activating service name='ca.desrt.dconf' requested by ':1.1' (uid=999 pid=4669 comm="gsettings set org.gnome.desktop.input-sources curr" label="sbuild (enforce)")
+dbus-daemon[4668]: [session uid=999 pid=4668 pidfd=4] Successfully activated service 'ca.desrt.dconf'
+dbus-daemon[4668]: [session uid=999 pid=4668 pidfd=4] Activating service name='com.canonical.indicator.keyboard' requested by ':1.0' (uid=999 pid=4612 comm="./indicator-keyboard-tests" label="sbuild (enforce)")
 
-(indicator-keyboard-service:4686): IBUS-CRITICAL **: 16:37:58.599: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+(indicator-keyboard-service:4687): IBUS-CRITICAL **: 17:13:55.544: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
 
-(indicator-keyboard-service:4686): IBUS-CRITICAL **: 16:37:58.600: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+(indicator-keyboard-service:4687): IBUS-CRITICAL **: 17:13:55.545: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
 
-(indicator-keyboard-service:4686): IBUS-CRITICAL **: 16:37:58.600: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
-dbus-daemon[4667]: [session uid=999 pid=4667 pidfd=4] Successfully activated service 'com.canonical.indicator.keyboard'
+(indicator-keyboard-service:4687): IBUS-CRITICAL **: 17:13:55.545: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+dbus-daemon[4668]: [session uid=999 pid=4668 pidfd=4] Successfully activated service 'com.canonical.indicator.keyboard'
 _service.command = "'gkbd-keyboard-display -l ca	eng'"
-()
 # GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
 # GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
 # GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
@@ -3224,10 +3223,10 @@ _service.command = "'gkbd-keyboard-display -l ca	eng'"
 # GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
 # GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
 ok 3 /indicator-keyboard-service/activate-keyboard-layout-chart
-# slow test /indicator-keyboard-service/activate-keyboard-layout-chart executed in 0.54 secs
 # GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
 # GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
 # GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
+()
 # GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
 # GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
 # GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
@@ -3235,14 +3234,14 @@ ok 3 /indicator-keyboard-service/activate-keyboard-layout-chart
 # GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
 # GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
 # GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
-dbus-daemon[4702]: [session uid=999 pid=4702 pidfd=4] Activating service name='com.canonical.indicator.keyboard' requested by ':1.0' (uid=999 pid=4612 comm="./indicator-keyboard-tests" label="sbuild (enforce)")
+dbus-daemon[4703]: [session uid=999 pid=4703 pidfd=4] Activating service name='com.canonical.indicator.keyboard' requested by ':1.0' (uid=999 pid=4612 comm="./indicator-keyboard-tests" label="sbuild (enforce)")
 
-(indicator-keyboard-service:4704): IBUS-CRITICAL **: 16:37:58.810: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+(indicator-keyboard-service:4705): IBUS-CRITICAL **: 17:13:55.718: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
 
-(indicator-keyboard-service:4704): IBUS-CRITICAL **: 16:37:58.811: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+(indicator-keyboard-service:4705): IBUS-CRITICAL **: 17:13:55.719: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
 
-(indicator-keyboard-service:4704): IBUS-CRITICAL **: 16:37:58.811: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
-dbus-daemon[4702]: [session uid=999 pid=4702 pidfd=4] Successfully activated service 'com.canonical.indicator.keyboard'
+(indicator-keyboard-service:4705): IBUS-CRITICAL **: 17:13:55.719: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+dbus-daemon[4703]: [session uid=999 pid=4703 pidfd=4] Successfully activated service 'com.canonical.indicator.keyboard'
 _service.command = "'unity-control-center region layouts'"
 ()
 # GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
@@ -3262,12 +3261,12 @@ ok 4 /indicator-keyboard-service/activate-text-entry-settings
 # GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
 # GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
 # GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
-dbus-daemon[4722]: [session uid=999 pid=4722 pidfd=4] Activating service name='ca.desrt.dconf' requested by ':1.1' (uid=999 pid=4723 comm="gsettings set com.canonical.indicator.keyboard mig" label="sbuild (enforce)")
-dbus-daemon[4722]: [session uid=999 pid=4722 pidfd=4] Successfully activated service 'ca.desrt.dconf'
-dbus-daemon[4722]: [session uid=999 pid=4722 pidfd=4] Activating service name='com.canonical.indicator.keyboard' requested by ':1.0' (uid=999 pid=4612 comm="./indicator-keyboard-tests" label="sbuild (enforce)")
+dbus-daemon[4723]: [session uid=999 pid=4723 pidfd=4] Activating service name='ca.desrt.dconf' requested by ':1.1' (uid=999 pid=4724 comm="gsettings set com.canonical.indicator.keyboard mig" label="sbuild (enforce)")
+dbus-daemon[4723]: [session uid=999 pid=4723 pidfd=4] Successfully activated service 'ca.desrt.dconf'
+dbus-daemon[4723]: [session uid=999 pid=4723 pidfd=4] Activating service name='com.canonical.indicator.keyboard' requested by ':1.0' (uid=999 pid=4612 comm="./indicator-keyboard-tests" label="sbuild (enforce)")
 
-(indicator-keyboard-service:4746): IBUS-CRITICAL **: 16:37:59.164: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
-dbus-daemon[4722]: [session uid=999 pid=4722 pidfd=4] Successfully activated service 'com.canonical.indicator.keyboard'
+(indicator-keyboard-service:4747): IBUS-CRITICAL **: 17:13:56.286: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+dbus-daemon[4723]: [session uid=999 pid=4723 pidfd=4] Successfully activated service 'com.canonical.indicator.keyboard'
 sources = "[('xkb', 'us'), ('xkb', 'ca+eng'), ('xkb', 'epo')]
 "
 # GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
@@ -3277,7 +3276,7 @@ sources = "[('xkb', 'us'), ('xkb', 'ca+eng'), ('xkb', 'epo')]
 # GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
 # GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
 ok 5 /indicator-keyboard-service/migration
-# slow test /indicator-keyboard-service/migration executed in 2.04 secs
+# slow test /indicator-keyboard-service/migration executed in 2.33 secs
 # GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
 # GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
 # GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
@@ -3288,10 +3287,10 @@ ok 5 /indicator-keyboard-service/migration
 # GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
 # GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
 # GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
-dbus-daemon[4758]: [session uid=999 pid=4758 pidfd=4] Activating service name='ca.desrt.dconf' requested by ':1.1' (uid=999 pid=4759 comm="gsettings set com.canonical.indicator.keyboard mig" label="sbuild (enforce)")
-dbus-daemon[4758]: [session uid=999 pid=4758 pidfd=4] Successfully activated service 'ca.desrt.dconf'
-dbus-daemon[4758]: [session uid=999 pid=4758 pidfd=4] Activating service name='com.canonical.indicator.keyboard' requested by ':1.0' (uid=999 pid=4612 comm="./indicator-keyboard-tests" label="sbuild (enforce)")
-dbus-daemon[4758]: [session uid=999 pid=4758 pidfd=4] Successfully activated service 'com.canonical.indicator.keyboard'
+dbus-daemon[4759]: [session uid=999 pid=4759 pidfd=4] Activating service name='ca.desrt.dconf' requested by ':1.1' (uid=999 pid=4760 comm="gsettings set com.canonical.indicator.keyboard mig" label="sbuild (enforce)")
+dbus-daemon[4759]: [session uid=999 pid=4759 pidfd=4] Successfully activated service 'ca.desrt.dconf'
+dbus-daemon[4759]: [session uid=999 pid=4759 pidfd=4] Activating service name='com.canonical.indicator.keyboard' requested by ':1.0' (uid=999 pid=4612 comm="./indicator-keyboard-tests" label="sbuild (enforce)")
+dbus-daemon[4759]: [session uid=999 pid=4759 pidfd=4] Successfully activated service 'com.canonical.indicator.keyboard'
 sources = "[('xkb', 'us')]
 "
 # GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
@@ -3340,11 +3339,11 @@ dbus-daemon[4829]: [session uid=999 pid=4829 pidfd=4] Activating service name='c
 dbus-daemon[4829]: [session uid=999 pid=4829 pidfd=4] Successfully activated service 'ca.desrt.dconf'
 dbus-daemon[4829]: [session uid=999 pid=4829 pidfd=4] Activating service name='com.canonical.indicator.keyboard' requested by ':1.0' (uid=999 pid=4612 comm="./indicator-keyboard-tests" label="sbuild (enforce)")
 
-(indicator-keyboard-service:4849): IBUS-CRITICAL **: 16:38:03.637: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+(indicator-keyboard-service:4849): IBUS-CRITICAL **: 17:14:00.688: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
 
-(indicator-keyboard-service:4849): IBUS-CRITICAL **: 16:38:03.637: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+(indicator-keyboard-service:4849): IBUS-CRITICAL **: 17:14:00.689: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
 
-(indicator-keyboard-service:4849): IBUS-CRITICAL **: 16:38:03.637: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+(indicator-keyboard-service:4849): IBUS-CRITICAL **: 17:14:00.689: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
 dbus-daemon[4829]: [session uid=999 pid=4829 pidfd=4] Successfully activated service 'com.canonical.indicator.keyboard'
 current = 1
 output = "uint32 1
@@ -3359,7 +3358,7 @@ output = "uint32 0
 # GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
 # GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
 ok 8 /indicator-keyboard-service/update-input-source
-# slow test /indicator-keyboard-service/update-input-source executed in 1.72 secs
+# slow test /indicator-keyboard-service/update-input-source executed in 1.73 secs
 # GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
 # GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
 # GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
@@ -3377,11 +3376,11 @@ dbus-daemon[4875]: [session uid=999 pid=4875 pidfd=4] Successfully activated ser
 section.get_n_items () = 1
 label = "English (US)"
 
-(indicator-keyboard-service:4894): IBUS-CRITICAL **: 16:38:07.224: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+(indicator-keyboard-service:4894): IBUS-CRITICAL **: 17:14:04.194: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
 
-(indicator-keyboard-service:4894): IBUS-CRITICAL **: 16:38:07.225: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+(indicator-keyboard-service:4894): IBUS-CRITICAL **: 17:14:04.195: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
 
-(indicator-keyboard-service:4894): IBUS-CRITICAL **: 16:38:07.225: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
+(indicator-keyboard-service:4894): IBUS-CRITICAL **: 17:14:04.195: ibus_bus_call_sync: assertion 'ibus_bus_is_connected (bus)' failed
 section.get_n_items () = 4
 label = "English (US)"
 label = "English (Canada)"
@@ -3394,7 +3393,7 @@ label = "pinyin"
 # GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
 # GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
 ok 9 /indicator-keyboard-service/update-input-sources
-# slow test /indicator-keyboard-service/update-input-sources executed in 2.26 secs
+# slow test /indicator-keyboard-service/update-input-sources executed in 2.04 secs
 ok 10 /indicator-keyboard-service/xkb-input-sources
 ok 11 /indicator-keyboard-service/greeter-sources-known
 ok 12 /indicator-keyboard-service/greeter-current
@@ -3522,7 +3521,7 @@ dh_langpack: processing files to add translation domain 'indicator-keyboard'..
    dh_missing
    dh_dwz -a
    dh_strip -a
-8ab8315076a9c7d0ef4be76b7cb0b293b6277a5f
+bff1c9d84edceba81eb24f76f67439a7c834b4ee
    dh_makeshlibs -a
    dh_shlibdeps -a
    dh_installdeb
@@ -3538,7 +3537,7 @@ dpkg-genchanges: info: binary-only upload (no source code included)
  dpkg-source --after-build .
 dpkg-buildpackage: info: binary-only upload (no source included)
 --------------------------------------------------------------------------------
-Build finished at 2026-12-25T16:38:12Z
+Build finished at 2026-12-25T17:14:10Z
 
 Finished
 --------
@@ -3546,7 +3545,7 @@ Finished
 I: Built successfully
 
 +------------------------------------------------------------------------------+
-| Changes                                      Fri, 25 Dec 2026 16:38:13 +0000 |
+| Changes                                      Fri, 25 Dec 2026 17:14:11 +0000 |
 +------------------------------------------------------------------------------+
 
 
@@ -3554,7 +3553,7 @@ indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.changes:
 ----------------------------------------------------------------------
 
 Format: 1.8
-Date: Fri, 25 Dec 2026 16:31:37 +0000
+Date: Fri, 25 Dec 2026 16:55:06 +0000
 Source: indicator-keyboard
 Binary: indicator-keyboard
 Built-For-Profiles: derivative.ubuntu noudeb
@@ -3574,26 +3573,28 @@ Changes:
      the panel and the indicator's menu showed the same icon for every
      layout. An icon that is only such a link now counts as missing and the
      indicator draws the layout's short name, as it does for a theme without
-     these icons. Themes with real layout icons keep them.
+     these icons. A theme icon that is a regular file, or a link to another
+     indicator-keyboard-* file, is used as before. After the upgrade the
+     globe stays until the indicator's service restarts or the next login.
    * Draw the layout's name in the colour of the panel's text instead of a
      fixed mid grey, which was dim on a dark panel and hard to read on a
-     light one.
+     light one, and draw it again when the GTK theme changes.
 Checksums-Sha1:
- a6028ed5cdfcf92aaf0c6b0f9eb492c01a409ae1 241596 indicator-keyboard-dbgsym_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.ddeb
- b1e7ecd7b5824e0be29b5c1d7679e41006f79804 20102 indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.buildinfo
- f77aad00cd57f78f2eb482f80a238bcb052921f8 55130 indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.deb
+ be6c46ba3bc2c21362d8518713e092e0bf527dde 242218 indicator-keyboard-dbgsym_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.ddeb
+ b0e246094faffe35a81c43fc178569db319122bf 20102 indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.buildinfo
+ 18cc66ff764422e7d1db56ec2b6559049104b3b1 55332 indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.deb
 Checksums-Sha256:
- 77aed86bd0f359fe653d8aa2f24b02536d9e183b861784804e5ac9a4214686d7 241596 indicator-keyboard-dbgsym_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.ddeb
- 3121435cbc20a963b2fa8ebe8b97ec02a0770ef28c004c9687674eafa3854819 20102 indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.buildinfo
- 4eb2024210a29693eeaf1bba1b75e9d1e52075fbc44974501204b8af920570e2 55130 indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.deb
+ 6f019b87741ce145d01d905d47444ebe6d172370b039c0647da24b24831efcfc 242218 indicator-keyboard-dbgsym_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.ddeb
+ 8d2f64e8cd98e6eda7bca592eb368438acac710657b8a5318b8af4e98418042c 20102 indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.buildinfo
+ 9590efdf305c3612ee834ce88b804b0edcfafc4557d8957fb4647c135eee5606 55332 indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.deb
 Files:
- b43924500533e13375007418e7bc2ff6 241596 debug optional indicator-keyboard-dbgsym_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.ddeb
- 30afc3ac0421ccd31495356e9c5dd0de 20102 gnome optional indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.buildinfo
- 8bef0635e1fdaa4138313bdffdc0d54a 55130 gnome optional indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.deb
+ 926de9da47da9334fb266eda1d223687 242218 debug optional indicator-keyboard-dbgsym_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.ddeb
+ 5661dcba5a78b79064221bd687d7b221 20102 gnome optional indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.buildinfo
+ 5c626c41ce7436a6619a7682c1f25bd4 55332 gnome optional indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.deb
 Original-Maintainer: William Hua <william.hua@canonical.com>
 
 +------------------------------------------------------------------------------+
-| Buildinfo                                    Fri, 25 Dec 2026 16:38:14 +0000 |
+| Buildinfo                                    Fri, 25 Dec 2026 17:14:12 +0000 |
 +------------------------------------------------------------------------------+
 
 Format: 1.0
@@ -3602,17 +3603,17 @@ Binary: indicator-keyboard indicator-keyboard-dbgsym
 Architecture: amd64
 Version: 0.0.0+19.10.20240924-0ubuntu1+unity6
 Checksums-Md5:
- b43924500533e13375007418e7bc2ff6 241596 indicator-keyboard-dbgsym_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.ddeb
- 8bef0635e1fdaa4138313bdffdc0d54a 55130 indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.deb
+ 926de9da47da9334fb266eda1d223687 242218 indicator-keyboard-dbgsym_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.ddeb
+ 5c626c41ce7436a6619a7682c1f25bd4 55332 indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.deb
 Checksums-Sha1:
- a6028ed5cdfcf92aaf0c6b0f9eb492c01a409ae1 241596 indicator-keyboard-dbgsym_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.ddeb
- f77aad00cd57f78f2eb482f80a238bcb052921f8 55130 indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.deb
+ be6c46ba3bc2c21362d8518713e092e0bf527dde 242218 indicator-keyboard-dbgsym_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.ddeb
+ 18cc66ff764422e7d1db56ec2b6559049104b3b1 55332 indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.deb
 Checksums-Sha256:
- 77aed86bd0f359fe653d8aa2f24b02536d9e183b861784804e5ac9a4214686d7 241596 indicator-keyboard-dbgsym_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.ddeb
- 4eb2024210a29693eeaf1bba1b75e9d1e52075fbc44974501204b8af920570e2 55130 indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.deb
+ 6f019b87741ce145d01d905d47444ebe6d172370b039c0647da24b24831efcfc 242218 indicator-keyboard-dbgsym_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.ddeb
+ 9590efdf305c3612ee834ce88b804b0edcfafc4557d8957fb4647c135eee5606 55332 indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.deb
 Build-Origin: Ubuntu
 Build-Architecture: amd64
-Build-Date: Fri, 25 Dec 2026 16:38:11 +0000
+Build-Date: Fri, 25 Dec 2026 17:14:09 +0000
 Build-Path: /build/reproducible-path/indicator-keyboard-0.0.0+19.10.20240924
 Installed-Build-Depends:
  adwaita-icon-theme (= 50.0-1),
@@ -4155,11 +4156,11 @@ Environment:
  LANG="C.UTF-8"
  LC_COLLATE="C.UTF-8"
  LC_CTYPE="C.UTF-8"
- SOURCE_DATE_EPOCH="1798216297"
+ SOURCE_DATE_EPOCH="1798217706"
 
 
 +------------------------------------------------------------------------------+
-| Package contents                             Fri, 25 Dec 2026 16:38:14 +0000 |
+| Package contents                             Fri, 25 Dec 2026 17:14:12 +0000 |
 +------------------------------------------------------------------------------+
 
 
@@ -4167,7 +4168,7 @@ indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.deb
 -----------------------------------------------------------------
 
  new Debian package, version 2.0.
- size 55130 bytes: control archive=1401 bytes.
+ size 55332 bytes: control archive=1397 bytes.
     1110 bytes,    16 lines      control
     1048 bytes,    11 lines      md5sums
      226 bytes,     5 lines   *  postinst             #!/bin/sh
@@ -4178,7 +4179,7 @@ indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.deb
  Version: 0.0.0+19.10.20240924-0ubuntu1+unity6
  Architecture: amd64
  Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
- Installed-Size: 194
+ Installed-Size: 195
  Depends: dconf-gsettings-backend | gsettings-backend, libaccountsservice0 (>= 0.6.40), libc6 (>= 2.34), libcairo2 (>= 1.2.4), libfcitx-gclient1 (>= 1:4.2.9.5), libgee-0.8-2 (>= 0.8.3), libglib2.0-0t64 (>= 2.80.0), libgnome-desktop-3-20t64 (>= 3.17.92), libgtk-3-0t64 (>= 3.1.6), libibus-1.0-5 (>= 1.5.1), liblightdm-gobject-1-0 (>= 1.2.2), libpango-1.0-0 (>= 1.18.0), libpangocairo-1.0-0 (>= 1.14.0), libxklavier16 (>= 5.1), libgnomekbd-common, indicator-common
  Breaks: ibus (<< 1.5.5-1ubuntu3)
  Section: gnome
@@ -4191,39 +4192,39 @@ indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6_amd64.deb
   currently in use.
  Original-Maintainer: William Hua <william.hua@canonical.com>
 
-drwxr-xr-x root/root         0 2026-12-25 16:31 ./
-drwxr-xr-x root/root         0 2026-12-25 16:31 ./usr/
-drwxr-xr-x root/root         0 2026-12-25 16:31 ./usr/lib/
-drwxr-xr-x root/root         0 2026-12-25 16:31 ./usr/lib/python3.14/
-drwxr-xr-x root/root         0 2026-12-25 16:31 ./usr/lib/python3.14/site-packages/
-drwxr-xr-x root/root         0 2026-12-25 16:31 ./usr/lib/python3.14/site-packages/indicator_keyboard/
--rw-r--r-- root/root       210 2026-12-25 16:31 ./usr/lib/python3.14/site-packages/indicator_keyboard/__init__.py
-drwxr-xr-x root/root         0 2026-12-25 16:31 ./usr/lib/python3.14/site-packages/indicator_keyboard/tests/
--rw-r--r-- root/root         0 2026-12-25 16:31 ./usr/lib/python3.14/site-packages/indicator_keyboard/tests/__init__.py
--rw-r--r-- root/root      2049 2026-12-25 16:31 ./usr/lib/python3.14/site-packages/indicator_keyboard/tests/test_indicator_keyboard.py
-drwxr-xr-x root/root         0 2026-12-25 16:31 ./usr/lib/systemd/
-drwxr-xr-x root/root         0 2026-12-25 16:31 ./usr/lib/systemd/user/
--rw-r--r-- root/root       215 2026-12-25 16:31 ./usr/lib/systemd/user/indicator-keyboard.service
-drwxr-xr-x root/root         0 2026-12-25 16:31 ./usr/libexec/
-drwxr-xr-x root/root         0 2026-12-25 16:31 ./usr/libexec/indicator-keyboard/
--rwxr-xr-x root/root    158000 2026-12-25 16:31 ./usr/libexec/indicator-keyboard/indicator-keyboard-service
-drwxr-xr-x root/root         0 2026-12-25 16:31 ./usr/share/
-drwxr-xr-x root/root         0 2026-12-25 16:31 ./usr/share/doc/
-drwxr-xr-x root/root         0 2026-12-25 16:31 ./usr/share/doc/indicator-keyboard/
--rw-r--r-- root/root      2024 2026-12-25 16:31 ./usr/share/doc/indicator-keyboard/changelog.Debian.gz
--rw-r--r-- root/root      1010 2026-12-25 16:31 ./usr/share/doc/indicator-keyboard/copyright
-drwxr-xr-x root/root         0 2026-12-25 16:31 ./usr/share/glib-2.0/
-drwxr-xr-x root/root         0 2026-12-25 16:31 ./usr/share/glib-2.0/schemas/
--rw-r--r-- root/root       608 2026-12-25 16:31 ./usr/share/glib-2.0/schemas/com.canonical.indicator.keyboard.gschema.xml
-drwxr-xr-x root/root         0 2026-12-25 16:31 ./usr/share/unity/
-drwxr-xr-x root/root         0 2026-12-25 16:31 ./usr/share/unity/indicators/
--rw-r--r-- root/root       396 2026-12-25 16:31 ./usr/share/unity/indicators/com.canonical.indicator.keyboard
-drwxr-xr-x root/root         0 2026-12-25 16:31 ./usr/share/upstart/
-drwxr-xr-x root/root         0 2026-12-25 16:31 ./usr/share/upstart/sessions/
--rw-r--r-- root/root       230 2026-12-25 16:31 ./usr/share/upstart/sessions/indicator-keyboard.conf
-drwxr-xr-x root/root         0 2026-12-25 16:31 ./usr/share/upstart/systemd-session/
-drwxr-xr-x root/root         0 2026-12-25 16:31 ./usr/share/upstart/systemd-session/upstart/
--rw-r--r-- root/root         7 2026-12-25 16:31 ./usr/share/upstart/systemd-session/upstart/indicator-keyboard.override
+drwxr-xr-x root/root         0 2026-12-25 16:55 ./
+drwxr-xr-x root/root         0 2026-12-25 16:55 ./usr/
+drwxr-xr-x root/root         0 2026-12-25 16:55 ./usr/lib/
+drwxr-xr-x root/root         0 2026-12-25 16:55 ./usr/lib/python3.14/
+drwxr-xr-x root/root         0 2026-12-25 16:55 ./usr/lib/python3.14/site-packages/
+drwxr-xr-x root/root         0 2026-12-25 16:55 ./usr/lib/python3.14/site-packages/indicator_keyboard/
+-rw-r--r-- root/root       210 2026-12-25 16:55 ./usr/lib/python3.14/site-packages/indicator_keyboard/__init__.py
+drwxr-xr-x root/root         0 2026-12-25 16:55 ./usr/lib/python3.14/site-packages/indicator_keyboard/tests/
+-rw-r--r-- root/root         0 2026-12-25 16:55 ./usr/lib/python3.14/site-packages/indicator_keyboard/tests/__init__.py
+-rw-r--r-- root/root      2049 2026-12-25 16:55 ./usr/lib/python3.14/site-packages/indicator_keyboard/tests/test_indicator_keyboard.py
+drwxr-xr-x root/root         0 2026-12-25 16:55 ./usr/lib/systemd/
+drwxr-xr-x root/root         0 2026-12-25 16:55 ./usr/lib/systemd/user/
+-rw-r--r-- root/root       215 2026-12-25 16:55 ./usr/lib/systemd/user/indicator-keyboard.service
+drwxr-xr-x root/root         0 2026-12-25 16:55 ./usr/libexec/
+drwxr-xr-x root/root         0 2026-12-25 16:55 ./usr/libexec/indicator-keyboard/
+-rwxr-xr-x root/root    158000 2026-12-25 16:55 ./usr/libexec/indicator-keyboard/indicator-keyboard-service
+drwxr-xr-x root/root         0 2026-12-25 16:55 ./usr/share/
+drwxr-xr-x root/root         0 2026-12-25 16:55 ./usr/share/doc/
+drwxr-xr-x root/root         0 2026-12-25 16:55 ./usr/share/doc/indicator-keyboard/
+-rw-r--r-- root/root      2099 2026-12-25 16:55 ./usr/share/doc/indicator-keyboard/changelog.Debian.gz
+-rw-r--r-- root/root      1010 2026-12-25 16:55 ./usr/share/doc/indicator-keyboard/copyright
+drwxr-xr-x root/root         0 2026-12-25 16:55 ./usr/share/glib-2.0/
+drwxr-xr-x root/root         0 2026-12-25 16:55 ./usr/share/glib-2.0/schemas/
+-rw-r--r-- root/root       608 2026-12-25 16:55 ./usr/share/glib-2.0/schemas/com.canonical.indicator.keyboard.gschema.xml
+drwxr-xr-x root/root         0 2026-12-25 16:55 ./usr/share/unity/
+drwxr-xr-x root/root         0 2026-12-25 16:55 ./usr/share/unity/indicators/
+-rw-r--r-- root/root       396 2026-12-25 16:55 ./usr/share/unity/indicators/com.canonical.indicator.keyboard
+drwxr-xr-x root/root         0 2026-12-25 16:55 ./usr/share/upstart/
+drwxr-xr-x root/root         0 2026-12-25 16:55 ./usr/share/upstart/sessions/
+-rw-r--r-- root/root       230 2026-12-25 16:55 ./usr/share/upstart/sessions/indicator-keyboard.conf
+drwxr-xr-x root/root         0 2026-12-25 16:55 ./usr/share/upstart/systemd-session/
+drwxr-xr-x root/root         0 2026-12-25 16:55 ./usr/share/upstart/systemd-session/upstart/
+-rw-r--r-- root/root         7 2026-12-25 16:55 ./usr/share/upstart/systemd-session/upstart/indicator-keyboard.override
 
 
 lintian
@@ -4235,13 +4236,13 @@ Setup apt archive
 
 Merged Build-Depends: lintian
 Filtered Build-Depends: lintian
-dpkg-deb: building package 'sbuild-build-depends-lintian-dummy' in '/build/reproducible-path/resolver-Li0RPX/apt_archive/sbuild-build-depends-lintian-dummy.deb'.
-Ign:1 copy:/build/reproducible-path/resolver-Li0RPX/apt_archive ./ InRelease
-Get:2 copy:/build/reproducible-path/resolver-Li0RPX/apt_archive ./ Release [615 B]
-Ign:3 copy:/build/reproducible-path/resolver-Li0RPX/apt_archive ./ Release.gpg
-Get:4 copy:/build/reproducible-path/resolver-Li0RPX/apt_archive ./ Sources [1483 B]
-Get:5 copy:/build/reproducible-path/resolver-Li0RPX/apt_archive ./ Packages [1552 B]
-Fetched 3650 B in 0s (229 kB/s)
+dpkg-deb: building package 'sbuild-build-depends-lintian-dummy' in '/build/reproducible-path/resolver-9nexP4/apt_archive/sbuild-build-depends-lintian-dummy.deb'.
+Ign:1 copy:/build/reproducible-path/resolver-9nexP4/apt_archive ./ InRelease
+Get:2 copy:/build/reproducible-path/resolver-9nexP4/apt_archive ./ Release [615 B]
+Ign:3 copy:/build/reproducible-path/resolver-9nexP4/apt_archive ./ Release.gpg
+Get:4 copy:/build/reproducible-path/resolver-9nexP4/apt_archive ./ Sources [1483 B]
+Get:5 copy:/build/reproducible-path/resolver-9nexP4/apt_archive ./ Packages [1552 B]
+Fetched 3650 B in 0s (190 kB/s)
 Reading package lists...
 Reading package lists...
 
@@ -4342,7 +4343,7 @@ The following NEW packages will be installed:
 0 upgraded, 127 newly installed, 0 to remove and 0 not upgraded.
 Need to get 8085 kB of archives.
 After this operation, 28.2 MB of additional disk space will be used.
-Get:1 copy:/build/reproducible-path/resolver-Li0RPX/apt_archive ./ sbuild-build-depends-lintian-dummy 0.invalid.0 [630 B]
+Get:1 copy:/build/reproducible-path/resolver-9nexP4/apt_archive ./ sbuild-build-depends-lintian-dummy 0.invalid.0 [628 B]
 Get:2 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-updates/main amd64 distro-info-data all 2026.10.12-0ubuntu0.26.04.1 [6382 B]
 Get:3 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute/main amd64 libtext-charwidth-perl amd64 0.04-11build4 [9530 B]
 Get:4 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute/main amd64 libtext-wrapi18n-perl all 0.06-10 [7694 B]
@@ -4470,7 +4471,7 @@ Get:125 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute/main amd64 
 Get:126 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute/main amd64 unzip amd64 6.0-29ubuntu1 [180 kB]
 Get:127 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-updates/main amd64 lintian all 2.129.0ubuntu2.2 [1040 kB]
 Preconfiguring packages ...
-Fetched 8085 kB in 17s (463 kB/s)
+Fetched 8085 kB in 19s (419 kB/s)
 Selecting previously unselected package distro-info-data.
 (Reading database ... 30674 files and directories currently installed.)
 Preparing to unpack .../000-distro-info-data_2026.10.12-0ubuntu0.26.04.1_all.deb ...
@@ -5003,37 +5004,37 @@ W: indicator-keyboard: python-module-in-wrong-location usr/lib/python3.14/site-p
 E: Lintian run failed (policy violation)
 
 +------------------------------------------------------------------------------+
-| Post Build                                   Fri, 25 Dec 2026 16:39:30 +0000 |
+| Post Build                                   Fri, 25 Dec 2026 17:15:41 +0000 |
 +------------------------------------------------------------------------------+
 
 
 +------------------------------------------------------------------------------+
-| Cleanup                                      Fri, 25 Dec 2026 16:39:30 +0000 |
+| Cleanup                                      Fri, 25 Dec 2026 17:15:41 +0000 |
 +------------------------------------------------------------------------------+
 
 Purging /build/reproducible-path
 Not cleaning session: cloned chroot in use
 
 +------------------------------------------------------------------------------+
-| Summary                                      Fri, 25 Dec 2026 16:39:33 +0000 |
+| Summary                                      Fri, 25 Dec 2026 17:15:43 +0000 |
 +------------------------------------------------------------------------------+
 
 Build Architecture: amd64
 Build Type: binary
-Build-Space: 12404
-Build-Time: 53
+Build-Space: 12412
+Build-Time: 54
 Distribution: resolute
 Host Architecture: amd64
-Install-Time: 252
+Install-Time: 298
 Job: /home/claude/work/a/unity-distro-1225-003/packages/indicator-keyboard_0.0.0+19.10.20240924-0ubuntu1+unity6.dsc
 Lintian: fail
 Machine Architecture: amd64
 Package: indicator-keyboard
-Package-Time: 334
+Package-Time: 381
 Source-Version: 0.0.0+19.10.20240924-0ubuntu1+unity6
-Space: 12404
+Space: 12412
 Status: successful
 Version: 0.0.0+19.10.20240924-0ubuntu1+unity6
 --------------------------------------------------------------------------------
-Finished at 2026-12-25T16:38:12Z
-Build needed 00:05:34, 12404k disk space
+Finished at 2026-12-25T17:14:10Z
+Build needed 00:06:21, 12412k disk space

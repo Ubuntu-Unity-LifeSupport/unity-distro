@@ -21,7 +21,8 @@ The panel's keyboard indicator and every row of its layout menu showed the same 
   picture.
 - Shown on the published version: with the session's icon theme switched to one without these names (Adwaita) the
   same running indicator exported its own drawing, and under ubuntu-mono-dark, whose 571 icons are real files, the
-  theme's icon (`raw/control-c1-unity5.txt`, `pictures/panel-yaru-vs-adwaita.png`).
+  theme's icon (`raw/control-c1-unity5.txt`, `pictures/panel-yaru-vs-adwaita.png`; first looks at the same:
+  `raw/theme-facts.txt`, `raw/theme-switch-t1.txt`, `raw/exported-icons-three-themes.txt`).
 - Stock Ubuntu Unity 26.04 has the same theme package and the same indicator code in this place (our +unity1 to
   +unity5 did not touch it), so it should show the globe too. That is inferred from the packages; no stock machine was run.
 
@@ -36,14 +37,22 @@ change for it. GitLab's ubuntu-unity issue tracker was not reached; Debian and o
    the file the theme lookup returns; if it is a symbolic link, it is resolved fully; it counts as missing only if
    the final file's name does not begin with `indicator-keyboard-`. No file name, a link that cannot be resolved, or
    a regular file: the theme's icon is used as before. The indicator then draws the short name as it always did for
-   a theme without these icons. If the drawing is not possible, the theme's icon is still used.
+   a theme without these icons. If the drawing is not possible, the theme's icon is still used. A theme that links a
+   layout's name to a real letter picture under another file name would be drawn over as well; no installed theme does.
 2. **The drawing takes the colour of the panel's text from the GTK theme** (commit 6809e8d), with the style path and
-   classes Unity's panel uses for its items, instead of a fixed mid grey that was dim on the dark panel and hard to
-   read on a light one (`pictures/panel-grey-vs-theme-colour.png`, `menu-grey-vs-theme-colour.png`: grey left).
+   the three classes Unity's panel uses for its items (read in our unity source at +unity12), instead of a fixed mid
+   grey that was dim on the dark panel and hard to read on a light one
+   (`pictures/panel-grey-vs-theme-colour.png`, `pictures/menu-grey-vs-theme-colour.png`: grey left; made with two
+   earlier test builds, for which no script output was kept).
+3. **The icons are drawn again when the GTK theme changes** (commit 12f6bea). Found by the verifier: the drawing was
+   repeated only when the icon theme changed, so with change 2 a switch of the GTK theme alone left the old colour.
+   Shown on the first gate build: the box stayed white on the light panel until the icon theme changed too
+   (`raw/gtk-theme-only-first-gate-build.txt`, `pictures/panel-gtk-theme-only-first-gate-build.png`, second row).
+   The session's own dark/light switch changes the GTK theme first and the icon theme second, which hid it.
 
 If Yaru ever ships real layout icons, they are used; if it drops the links, the indicator draws as it does now.
 
-## Before and after (`raw/control-c1-unity5.txt`, `raw/after-c3-y3-gate-build.txt`)
+## Before and after (`raw/control-c1-unity5.txt`, `raw/after-gate2-n3-c4-y4.txt`)
 
 What the indicator exports as its panel icon, read from the session bus, with the layouts us, ru, gb:
 
@@ -56,39 +65,58 @@ What the indicator exports as its panel icon, read from the session bus, with th
 | test theme: En-2 a link to the En-1 file | theme name | theme name |
 | test theme: Ru a link to a generic picture | theme name | drawn |
 
-Pictures in a fresh session, dark and light theme: the panel shows En with subscript 1, Ru, En with subscript 2, and
-each row of the layout menu has its own icon (`pictures/panel-before-unity5-after-unity6.png`,
-`menu-before-unity5-after-unity6.png`, right halves).
+Pictures, dark and light theme: the panel shows En with subscript 1, Ru, En with subscript 2, and each row of the
+layout menu has its own icon (`pictures/panel-before-unity5-after-unity6.png`, `menu-before-unity5-after-unity6.png`).
+Left halves: +unity5, the session whose lines open `raw/restarts-rp-unity5.txt` (indicator PID 128426). Right halves:
++unity6, the picture set n3 of `raw/after-gate2-n3-c4-y4.txt` (PID 155343), in the session opened by the new login
+recorded in `raw/gate2-install-gt-t1.txt`.
+
+## The colour follows the theme (`raw/gate2-install-gt-t1.txt`, `pictures/panel-theme-steps-gate2.png`)
+
+On the final build, one panel picture per step, top to bottom: start (dark); GTK theme alone to light; icon theme to
+light as well; GTK theme alone back to dark; icon theme back; icon theme alone to light; and back; the session's own
+switch (the appearance indicator's "Switch theme", by keys); the same switch again. The drawn box is dark on the
+light panel and white on the dark one at every step, also where the theme's own icons do not fit the panel because
+only one of the two themes was changed. The exported image changes with the GTK theme (332 and 353 bytes) and not
+with the icon theme alone.
 
 ## The drawing path, many times
 
 A patch in the Gentoo overlay says the indicator's drawing code crashes there. Not seen here, on either version, with
 an icon theme that makes the indicator draw: 60 icon theme changes, 30 edits of the layout list, 20 GTK theme
-changes and 10 restarts of the service; same process until the restarts, systemd counted no restart, no core dump,
-no warning line; the indicator's memory 39.7 to 42.8 MB throughout, the panel service 48.3 and 48.5 MB and compiz 177.3
-and 177.5 MB before and after on +unity6 (`raw/many-y2-unpatched.txt`, `raw/after-c3-y3-gate-build.txt`). A first
-row, `raw/many-y1-unpatched.txt`, changed only the current layout 100 times, which does not draw again (the icon is
-kept per layout); it shows only that switching is harmless.
+changes and 10 restarts of the service; the same process until the restarts, systemd counted no restart, no core
+dump, no warning line.
+- +unity5 (`raw/many-y2-unpatched.txt`): the indicator's memory 42.2 to 43.2 MB, 39.8 MB after the restarts. The
+  script's two last reads of the exported icon are empty there (taken right after a restart; a read by hand a
+  moment later was normal).
+- +unity6 (`raw/after-gate2-n3-c4-y4.txt`): the indicator 44.4 to 45.0 MB, 39.8 MB after the restarts and 41.4 MB at
+  the end; the panel service 48.0 MB before and 49.2 MB after; compiz 176.8 and 177.5 MB. The panel after the row:
+  `pictures/panel-after-many-times-row-unity6.png`.
+A first row, `raw/many-y1-unpatched.txt`, changed only the current layout 100 times, which does not draw again (the
+icon is kept per layout); it shows only that switching is harmless.
 
 ## Upgrade in a running session
 
-After the package is installed the running indicator keeps the globe; after a restart of its service the panel shows
-the drawn name, without a new login (`raw/upgrade-in-session.txt`, `pictures/panel-upgrade-in-session.png`). A new
-login shows it as well (`pictures/panel-after-new-login-unity6.png`).
+Shown with the first gate build, which has the same rule: after the package is installed the running indicator
+keeps the globe; after a restart of its service the panel shows the drawn name, without a new login
+(`raw/upgrade-in-session-first-gate-build.txt`, `pictures/panel-upgrade-in-session-first-gate-build.png`). The final
+build was installed and followed by a new login (`raw/gate2-install-gt-t1.txt`).
 
 Once, with the first test build, the indicator was missing from the panel after its service had been restarted,
 until the next login. It did not happen again: twelve restarts in a row on +unity5 (`raw/restarts-rp-unity5.txt`,
-`pictures/panel-restarts-unity5.png`), the restart after the upgrade above, and ten restarts in the many-times row,
-after which the pictures show the indicator. Not explained.
+`pictures/panel-restarts-unity5.png`; the panel service logged "Could not activate service" at each of them and
+kept the indicator), the restart after the upgrade above, and ten restarts in each many-times row. Not explained.
 
 ## Limits
 
 - **Scaled panel.** The drawing is a fixed image of 22 pixels. At Unity's interface scale 2 it is stretched: readable,
-  but softer than the theme icons beside it (`pictures/scale2-theme-colour-host-screenshot.png`).
+  but softer than the theme icons beside it (`pictures/scale2-theme-colour-host-screenshot.png`, taken with the second
+  test build; no script output was kept for it).
 - The drawn icon is a filled box, heavier than the outline icons beside it (the letter icons of ubuntu-mono are
   filled boxes too).
 - The same drawing is used on the panel and in the menu rows; a theme whose panel and menus have opposite text
   colours would get the panel's colour in the menu. Not the case under Yaru-dark or Yaru.
+- A GTK theme without rules for Unity's panel would give GTK's default text colour; not tested.
 - The package's build test (`indicator-keyboard-test`, 12 cases, passes) starts the service without `--use-gtk` and
   does not reach the icon choice or the drawing. The evidence is the rows on the test machine.
 - Not tested: real hardware; input method engines with their own icons; the greeter (it does not use this indicator
@@ -96,9 +124,10 @@ after which the pictures show the indicator. Not explained.
 
 ## The build and the test machine
 
-- Built from f5541a2 (commits a8f7b8b, 9824e77, 6809e8d, f5541a2 on 308699d); binaries indicator-keyboard and
-  indicator-keyboard-dbgsym, both names already published. Two earlier test builds were made for the pictures.
-- Smoke check before the upgrade and on +unity6 in a fresh session: equal except two short-lived image loader
-  processes in the second (`raw/smoke-before.txt`, `raw/smoke-after-unity6.txt`).
-- The test machine was returned to the published +unity5 afterwards (`raw/back-to-unity5.txt`; stack comparison 59
-  packages, 0 differ).
+- Built from 3b44ae1 (commits a8f7b8b, 9824e77, 6809e8d, f5541a2, 12f6bea, 3b44ae1 on 308699d); binaries
+  indicator-keyboard and indicator-keyboard-dbgsym, both names already published. Three earlier builds were made: two
+  for the pictures of the colour, and a first gate build before the verifier's finding.
+- Smoke check before the upgrade and on +unity6: equal except two short-lived image loader processes in the second
+  (`raw/smoke-before.txt`, `raw/smoke-after-unity6.txt`).
+- Stack comparison with +unity6 installed: 59 packages, 1 differs, this one (`raw/stackcmp-on-unity6.txt`). The test
+  machine was returned to the published +unity5 afterwards: 0 differ (`raw/back-to-unity5.txt`).
