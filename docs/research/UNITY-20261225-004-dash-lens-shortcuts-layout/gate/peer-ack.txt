@@ -1,0 +1,11 @@
+UNITY-20261225-004: peer notice for unity 7.7.1+26.04.20260306-0ubuntu3+unity28
+
+2026-12-25, between 19:03Z and 19:11Z, A to B (cross-session message): two package commits up to 5941f52 on 30e6645e
+(+unity27): plugins/unityshell/src/unityshell.cpp, UnityshellPrivate.cpp/.h, tests/test_unityshell_private.cpp,
+debian/changelog; nothing in lockscreen/, UnityCore or shutdown/; ten binary names, none new; repository steps: push of
+both branches, backup, repo add, snapshot unity-resolute-20261225-004 on the live unity-resolute-20261225-003, diff,
+version check, gate.
+
+B's answer, between 19:12Z and 19:17Z: ACK for the release of unity 7.7.1+26.04.20260306-0ubuntu3+unity28
+(UNITY-20261225-004) with those commits and that snapshot; no conflict with B's UNITY-20261225-007, which merges
+5941f52 before its gate build; no sbuild of B's running or planned in the next hour; B makes no repository step.

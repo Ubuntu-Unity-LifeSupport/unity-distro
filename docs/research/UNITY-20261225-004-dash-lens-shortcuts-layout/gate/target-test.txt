@@ -1,4 +1,4 @@
-UNITY-20261225-004: target test of unity 7.7.1+26.04.20260306-0ubuntu3+unity28, target, 2026-12-25, 18:47-19:03 UTC
+UNITY-20261225-004: target test of unity 7.7.1+26.04.20260306-0ubuntu3+unity28, target, 2026-12-25, 18:47-19:03 and 19:11-19:20 UTC
 
 The gated build (package commit 5941f52, built 18:26-18:47 UTC), sha256 taken on target before the install:
 c3f3d21ab7b746ec...  libunity-core-6.0-9   9d056404a61b0814...  unity-schemas   97eb3c127d367997...  unity-services
@@ -19,4 +19,7 @@ Rows (raw files under ../raw/, pictures under ../pictures/, scripts under ../tes
   back to +unity27 from the repository and a new login: 0 of 59 differ.
 Unit test (not on target; ../unit/): TestShortcutForKeycode in a chroot, 17 of 17 pass, three mutants fail.
 Not tested: real hardware; layouts other than us, ru, fr, de, gr; the keypad; input methods.
+Second installation of the same files, 19:11-19:20 UTC, in a new session: the 33 after rows again with the script's
+full output (lens2-g2-after-unity28.txt; its read equals the first run's in all 33 rows) and the idle lock with its
+own script (idle-lock-i1-unity28.txt: locked 21 s after the last key, unlocked, still unlocked 45 s later).
 Result: PASS. The machine was returned to the published +unity27 afterwards.
