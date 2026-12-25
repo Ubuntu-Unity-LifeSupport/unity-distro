@@ -100,3 +100,16 @@ Source `30e6645e` on Ubuntu-Unity-LifeSupport/unity branch
 `b/UNITY-20261224-004` (five commits on `49476adf`), native. Built on
 2026-12-24 on chroot snapshot 20261218T000000Z with our nux +unity3 as build
 dependency; the tested binaries are that build. No new binary package names.
+
+## Publication
+
+- Source: `30e6645e` pushed as Ubuntu-Unity-LifeSupport/unity branch
+  `b/UNITY-20261224-004`.
+- Repository: database backup
+  `~/backups/UNITY-20261224-004-20261225T152034Z` (list sha256
+  9a913cc02743bb433e4830d34562704c375f46037bb63022eb064ad0093e9f13); snapshot
+  `unity-resolute-20261224-004` on the live `unity-resolute-20261223-002`;
+  the diff shows unity's ten binaries and the source and nothing else
+  (gate/snapshot-diff.txt); pool files equal to the build manifest
+  (gate/pool-check.txt); version safety SAFE (gate/version-safety.json).
+- May's word for this release: 2026-12-25, through the coordinator.

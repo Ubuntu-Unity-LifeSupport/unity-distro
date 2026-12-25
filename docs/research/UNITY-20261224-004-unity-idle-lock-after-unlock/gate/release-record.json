@@ -1,0 +1,33 @@
+{
+ "task_id": "UNITY-20261224-004",
+ "package": "unity",
+ "target_series": "resolute",
+ "candidate_version": "7.7.1+26.04.20260306-0ubuntu3+unity27",
+ "source_commit": "30e6645eccd6624de6922d0baa99271138888081",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/b/UNITY-20261224-004",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261224-004-unity-idle-lock-after-unlock/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "diff 49476adf..30e6645e against the approved design; the build bound to its commit; unit tests (61 of 61, 9 new tests red on the +unity25 code) and mutants; every figure of the target rows recomputed from the raw bus, probe and journal files; the reading of the probes by the code; the wording of the limits; four rounds; REVIEWED",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261224-004-unity-idle-lock-after-unlock/gate/target-test.txt",
+  "debs": {
+   "libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity27_amd64.deb": "32969a896c46dcbed7dc7004af16467c13a1144bb7ed077c3301dc577478c756",
+   "unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity27_all.deb": "9f076cfc223f0b0f3908d42cb861cd084caab42c9cb234d2b5f3ac81fb9c8bd8",
+   "unity-services_7.7.1+26.04.20260306-0ubuntu3+unity27_amd64.deb": "a0b60097af4fd1ba569c1463e8455b2f32975de688da75d4de8787cdb6079e66",
+   "unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity27_all.deb": "20e86530335510a23702ca8eadf576ff172c046f334ddc948f690b86a5127a05",
+   "unity_7.7.1+26.04.20260306-0ubuntu3+unity27_amd64.deb": "350a294225611b562fc262e1bc75af614848097ebc013729ac21e4a5ff3eb144"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261224-004-unity-idle-lock-after-unlock/README.md",
+  "verification_record": "docs/research/UNITY-20261224-004-unity-idle-lock-after-unlock/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}
