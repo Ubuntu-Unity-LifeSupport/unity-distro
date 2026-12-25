@@ -124,9 +124,12 @@ that are not in the series.
 Where we carry upstream's releases beyond our base (xorg-server),
 `docs/apt/carried-upstream.json` says up to which upstream version and for
 which version of ours that holds (`since`). `--debian` compares Debian with
-that version: level is silent, Debian ahead is `DEBIAN-NEWER`. An entry
-whose `since` is newer than what we publish, or that names a source we do
-not publish, is not believed and is printed as `STALE-CARRIED`.
+that version: level is silent, Debian ahead is `DEBIAN-NEWER`. An entry is
+believed only for the base it was written for. If its `since` is newer than
+what we publish, if our base is no longer the base of `since` (after a
+rebase the carried patches are checked again and the entry is written
+anew), or if it names a source we do not publish, it is printed as
+`STALE-CARRIED` and not used.
 
 The daily run. `docs/apt/base-check.service` and `base-check.timer` are
 systemd user units for the builder: once a day (06:00 UTC plus a random
@@ -140,9 +143,12 @@ from the base checkout. `--alert` changes nothing either: every `MOVED`,
 `BY-HAND`, `PROPOSED`, `DEBIAN-NEWER` and `STALE-CARRIED` row is raised
 once as a coordinator alert (`scripts/alerts.py`, shown on every `taskctl`
 run until acknowledged), keyed by source, state and the other side's
-version, so a row is raised again only when that version changes. Three
-incomplete answers in a row raise `base-check-failing`. An alert says where
-to read; it judges nothing and starts nothing.
+newest version, so a row is raised again only when that version changes
+(a newer upload in `-proposed` on a source that is already `MOVED`
+included). Three runs in a row that end with exit status 2, whether the
+answer was incomplete or the script itself failed, raise
+`base-check-failing`; runs by hand with `--alert` count too. An alert says
+where to read; it judges nothing and starts nothing.
 
 Check it: `systemctl --user list-timers base-check.timer`,
 `journalctl --user -u base-check.service`. Disable:

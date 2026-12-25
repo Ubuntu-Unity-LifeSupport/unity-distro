@@ -36,16 +36,19 @@ fixes ahead of Ubuntu (xorg-server) and so depend on upstream's releases.
 Where we carry upstream's releases beyond our base, docs/apt/
 carried-upstream.json says up to which upstream version, and for which
 version of ours that was written. Debian is then compared with that
-version: level is silent, Debian ahead is DEBIAN-NEWER. An entry whose
-`since` is newer than what we publish, or whose source we do not publish,
-is not believed: it is printed as STALE-CARRIED and the comparison falls
-back to the base.
+version: level is silent, Debian ahead is DEBIAN-NEWER. An entry is
+believed only for the base it was written for: if its `since` is newer than
+what we publish, if our base version is no longer the base of `since` (a
+rebase: the carried patches have to be checked again and the entry written
+anew), or if we do not publish the source, it is printed as STALE-CARRIED
+and the comparison falls back to the base.
 
 With --alert every MOVED, BY-HAND, PROPOSED, DEBIAN-NEWER and STALE-CARRIED
 row is also raised as a coordinator alert (scripts/alerts.py), keyed by
 source, state and the other side's version, so that each is raised once and
-again only when that version changes. An incomplete answer raises
-"base-check-failing" after three such runs in a row. Nothing else is done.
+again only when that version changes. A run that ends with exit status 2,
+for whatever reason, counts as failed; three failed runs in a row raise
+"base-check-failing". Nothing else is done.
 
 The script decides nothing and changes nothing; what a newer upload means
 for us is judged by a person (docs/TESTING.md, "Ubuntu's updates of our
@@ -61,12 +64,13 @@ Not covered: upstream releases that Debian has not packaged; notices that
 never lead to an upload.
 
 Exit status: 0 nothing moved, 1 at least one MOVED or BY-HAND, 2 the answer
-is incomplete (an index could not be read or was refused, our own index is
+is incomplete or the script itself failed (an index could not be read or was refused, our own index is
 empty, dpkg is missing) and says so.
 """
 
 import argparse
 import datetime
+import fcntl
 import gzip
 import hashlib
 import json
@@ -76,6 +80,7 @@ import re
 import shutil
 import subprocess
 import sys
+import traceback
 import urllib.request
 
 DEFAULT_PACKAGES = "/srv/aptly/public/dists/resolute/main/binary-amd64/Packages.gz"
@@ -215,6 +220,8 @@ def judge(ours, pockets):
                 if newer(other, version):
                     version, component = other, where
             detail = "; ".join(f"{p or 'release'} has {v}" for p, v, _ in moved)
+            if proposed and newer(proposed[0], version):
+                detail += f"; -proposed has {proposed[0]}"
             rows.append((source, "MOVED", base, "; ".join([detail] + by_hand), links(source, version, component)))
         elif by_hand:
             archive = "; ".join(f"{p or 'release'} has {seen[p][0]}" for p in POCKETS if seen[p])
@@ -233,10 +240,15 @@ def load_carried(path):
         return {}
     with open(path, encoding="utf-8") as handle:
         data = json.load(handle)
+    if not isinstance(data, dict):
+        raise ValueError(f"{path}: not an object of sources")
     for source, entry in data.items():
-        if not isinstance(entry, dict) or not VERSION.match(str(entry.get("since", ""))) \
-                or not re.match(r"^\d[A-Za-z0-9.+~]*$", str(entry.get("upstream", ""))):
-            raise ValueError(f"{path}: entry for {source} needs \"upstream\" and \"since\" versions")
+        if not re.fullmatch(r"[a-z0-9][a-z0-9+.-]+", source):
+            raise ValueError(f"{path}: {source!r} is not a source package name")
+        if not isinstance(entry, dict) or not isinstance(entry.get("since"), str) \
+                or not isinstance(entry.get("upstream"), str) or not VERSION.fullmatch(entry["since"]) \
+                or not re.fullmatch(r"\d[A-Za-z0-9.+~]*", entry["upstream"]):
+            raise ValueError(f"{path}: entry for {source} needs \"upstream\" and \"since\" version strings")
     return data
 
 
@@ -252,7 +264,7 @@ def debian_newer(ours, debian, carried=None):
         have, note = upstream_part(base), ""
         entry = carried.get(source)
         if entry:
-            if newer(entry["since"], ours[source]):
+            if newer(entry["since"], ours[source]) or base_version(entry["since"])[0] != base:
                 rows.append((source, "STALE-CARRIED", base,
                              f"carried-upstream was written for {entry['since']}, we publish {ours[source]}; "
                              "the entry is not used", []))
@@ -268,8 +280,9 @@ def debian_newer(ours, debian, carried=None):
 
 def alert_key(source, state, detail):
     """One key per source, state and the other side's version(s), without whitespace."""
-    versions = re.findall(r"has (\S+?)[;,)]?(?:\s|$)", detail) or re.findall(r"written for (\S+?),", detail)
-    return "base-check:%s:%s:%s" % (source, state, "+".join(versions) or "-")
+    versions = [v for v in re.findall(r"has ((?:\d+:)?\d\S*?)[;,)]?(?:\s|$)", detail) if VERSION.fullmatch(v)] \
+        or [v for v in re.findall(r"written for (\S+?),", detail) if VERSION.fullmatch(v)]
+    return "base-check:%s:%s:%s" % (source, state, newest(versions) or "-")
 
 
 def raise_alert(key, message):
@@ -284,6 +297,8 @@ def failure_streak(state_dir, failed, reason):
     """Counts incomplete runs in a row; returns the alert to raise, or None. A complete run resets it."""
     os.makedirs(state_dir, exist_ok=True)
     count_path, since_path = os.path.join(state_dir, "failures"), os.path.join(state_dir, "failures.since")
+    lock = open(os.path.join(state_dir, "lock"), "w")
+    fcntl.flock(lock, fcntl.LOCK_EX)          # released when the process ends
     if not failed:
         for path in (count_path, since_path):
             if os.path.exists(path):
@@ -393,6 +408,29 @@ def load_pockets(names, series, archive, index_dir):
 
 
 def main(argv=None):
+    """Runs the check. With --alert a run that ends in exit status 2, a crash included, counts toward the
+    failure streak."""
+    args = parse_args(argv)
+    reason = []
+    try:
+        code = run(args, reason)
+    except Exception as error:  # a crash must not look like "something moved" (exit 1) to the timer
+        traceback.print_exc()
+        reason.append(f"the script failed: {type(error).__name__}: {error}")
+        code = 2
+    if args.alert:
+        try:
+            streak = failure_streak(args.state_dir, code == 2, reason[0] if reason else "exit status 2")
+            if streak and not raise_alert(*streak):
+                print("ALERT NOT RAISED for the failure streak: the alert tool failed", file=sys.stderr)
+                code = 2
+        except OSError as error:
+            print(f"security_base_check: cannot count failed runs in {args.state_dir}: {error}", file=sys.stderr)
+            code = 2
+    return code
+
+
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--packages", default=DEFAULT_PACKAGES,
                         help="our served binary Packages index, a file or a URL (default: the live repository)")
@@ -411,18 +449,24 @@ def main(argv=None):
     parser.add_argument("--state-dir", default=os.path.expanduser("~/.local/state/base-check"),
                         help="where --alert counts incomplete runs in a row")
     parser.add_argument("--all", action="store_true", help="print the OK rows too")
-    args = parser.parse_args(argv)
+    return parser.parse_args(argv)
 
+
+def run(args, reason):
+    """The check itself; returns the exit status and appends why to reason when it is 2."""
     if not shutil.which("dpkg"):
         print("security_base_check: dpkg is needed to compare versions", file=sys.stderr)
+        reason.append("dpkg is missing")
         return 2
     try:
         ours = published_sources(read_text(args.packages))
     except Exception as error:
         print(f"security_base_check: cannot read {args.packages}: {error}", file=sys.stderr)
+        reason.append(f"cannot read our Packages index: {error}")
         return 2
     if not ours:
         print(f"security_base_check: no package in {args.packages}", file=sys.stderr)
+        reason.append("our Packages index is empty")
         return 2
     pockets, errors = load_pockets(set(ours), args.series, args.archive, args.index_dir)
     rows = judge(ours, pockets)
@@ -432,9 +476,9 @@ def main(argv=None):
         errors += [f"debian {error}" for error in failed]
         try:
             carried = load_carried(args.carried)
-        except (OSError, ValueError) as error:
+        except Exception as error:  # a broken file makes the answer incomplete, whatever is wrong with it
             carried = {}
-            errors.append(f"carried-upstream file: {error}")
+            errors.append(f"carried-upstream file: {type(error).__name__}: {error}")
         extra = debian_newer(ours, {source: entry[0] for source, entry in found.items()}, carried)
     counts = {}
     for source, state, base, detail, where in rows + extra:
@@ -460,13 +504,12 @@ def main(argv=None):
                 message = f"{state} {source}, base {base}: {detail}" + (f"; read {where[0]}" if where else "")
                 if not raise_alert(alert_key(source, state, detail), message):
                     unraised += 1
-        streak = failure_streak(args.state_dir, bool(errors), errors[0] if errors else "")
-        if streak and not raise_alert(*streak):
-            unraised += 1
         if unraised:
             print(f"ALERT NOT RAISED for {unraised} row(s): the alert tool failed", file=sys.stderr)
+            reason.append(f"the alert tool failed for {unraised} row(s)")
             return 2
     if errors:
+        reason.append(errors[0])
         return 2
     return 1 if counts.get("MOVED") or counts.get("BY-HAND") else 0
 

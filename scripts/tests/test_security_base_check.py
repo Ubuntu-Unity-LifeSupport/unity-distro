@@ -289,8 +289,11 @@ def test_a_stale_carried_entry_is_not_believed():
     rows = check.debian_newer({"alpha": "1.0-1ubuntu1+unity2"}, {"alpha": "1.2-4"}, carried)   # we publish an older one
     assert [r[1] for r in rows] == ["STALE-CARRIED", "DEBIAN-NEWER"]
     assert "written for 1.0-1ubuntu1+unity3, we publish 1.0-1ubuntu1+unity2" in rows[0][3]
-    rows = check.debian_newer({"alpha": "1.0-1ubuntu1.1+unity1"}, {"alpha": "1.2-4"}, carried)  # a rebase: newer, believed
-    assert rows == []
+    # a rebase onto another base: the patches have to be checked again, so the entry is not believed
+    rows = check.debian_newer({"alpha": "1.0-1ubuntu1.1+unity1"}, {"alpha": "1.2-4"}, carried)
+    assert [r[1] for r in rows] == ["STALE-CARRIED", "DEBIAN-NEWER"]
+    # a later version of ours on the same base: believed
+    assert check.debian_newer({"alpha": "1.0-1ubuntu1+unity4"}, {"alpha": "1.2-4"}, carried) == []
     rows = check.debian_newer({"beta": "2.0-1+unity1"}, {}, carried)                          # a source we do not publish
     assert [(r[0], r[1]) for r in rows] == [("alpha", "STALE-CARRIED")]
 
@@ -311,8 +314,15 @@ def test_load_carried_refuses_a_malformed_file(tmp_path):
 
 
 def test_alert_keys_follow_the_other_sides_version():
+    # the newest version of the other side, once: a copy from -security to -updates is the same finding
     assert check.alert_key("alpha", "MOVED", "-security has 1.0-1ubuntu1.1; -updates has 1.0-1ubuntu1.2") == \
-        "base-check:alpha:MOVED:1.0-1ubuntu1.1+1.0-1ubuntu1.2"
+        "base-check:alpha:MOVED:1.0-1ubuntu1.2"
+    assert check.alert_key("alpha", "MOVED", "-updates has 1.0-1ubuntu1.2; -security has 1.0-1ubuntu1.2") == \
+        "base-check:alpha:MOVED:1.0-1ubuntu1.2"
+    assert check.alert_key("alpha", "MOVED", "-security has 1.0-1ubuntu1.2; -proposed has 1.0-1ubuntu1.3") == \
+        "base-check:alpha:MOVED:1.0-1ubuntu1.3"
+    assert check.alert_key("eta", "BY-HAND", "ours has +unity inside the version, not as its suffix, so no base "
+                           "was derived; release has 1.0-1; -security has 1.0-2") == "base-check:eta:BY-HAND:1.0-2"
     assert check.alert_key("alpha", "DEBIAN-NEWER", "unstable has 1.3-1; we carry upstream up to 1.2") == \
         "base-check:alpha:DEBIAN-NEWER:1.3-1"
     assert check.alert_key("alpha", "STALE-CARRIED", "carried-upstream was written for 1.0-1+unity3, we publish 1.0-1+unity2; x") == \
@@ -380,3 +390,63 @@ def test_incomplete_runs_alert_after_three_in_a_row_and_a_good_run_resets(tmp_pa
 def test_the_repositorys_carried_file_is_well_formed():
     carried = check.load_carried(check.DEFAULT_CARRIED)
     assert "xorg-server" in carried and carried["xorg-server"]["upstream"] == "21.1.26"
+
+
+def test_a_moved_row_names_a_newer_proposed_upload(tmp_path):
+    rows = rows_by_source(tmp_path, {("", "main"): sources(("alpha", "1.0-1ubuntu1")),
+                                     ("-security", "main"): sources(("alpha", "1.0-1ubuntu1.1")),
+                                     ("-proposed", "main"): sources(("alpha", "1.0-1ubuntu1.2"))})
+    assert rows["alpha"][1] == "MOVED" and "-proposed has 1.0-1ubuntu1.2" in rows["alpha"][3]
+    assert check.alert_key("alpha", "MOVED", rows["alpha"][3]).endswith(":1.0-1ubuntu1.2")
+
+
+def test_load_carried_is_strict_about_names_and_versions(tmp_path):
+    import pytest
+    for bad in ([], {"foo bar": {"upstream": "1.2", "since": "1.0-1"}}, {"alpha": {"upstream": 21, "since": "1.0-1"}},
+                {"alpha": {"upstream": "1.2", "since": "1.0-1\n"}}, {"alpha": "1.2"}):
+        with pytest.raises(ValueError):
+            check.load_carried(write_carried(tmp_path, bad))
+
+
+def test_a_broken_carried_file_is_an_incomplete_answer_not_a_crash(tmp_path, monkeypatch, capsys):
+    content = {("", "main"): sources(("alpha", "1.0-1ubuntu1"))}
+    for bad in ([], {"alpha": {"upstream": 21, "since": "1.0-1"}}):
+        lines = alert_run(tmp_path, monkeypatch, content, debian=sources(("alpha", "1.0-2")),
+                          carried=write_carried(tmp_path, bad), expect=2)
+        assert "carried-upstream file" in capsys.readouterr().out and lines == []
+
+
+def test_a_crash_is_exit_2_and_counts_as_a_failed_run(tmp_path, monkeypatch, capsys):
+    def boom(*_):
+        raise RuntimeError("boom")
+    monkeypatch.setattr(check, "judge", boom)
+    content = {("", "main"): sources(("alpha", "1.0-1ubuntu1"))}
+    for expected in (0, 0, 1):
+        lines = alert_run(tmp_path, monkeypatch, content, debian=sources(("alpha", "1.0-2")), expect=2)
+        assert len(lines) == expected
+    assert "RAISE base-check-failing:" in lines[0] and "the script failed: RuntimeError: boom" in lines[0]
+    assert "Traceback" in capsys.readouterr().err
+
+
+def test_the_early_exits_count_as_failed_runs_too(tmp_path, monkeypatch):
+    monkeypatch.setenv("ALERTS_FILE", str(tmp_path / "alerts.md"))
+    args = ["--packages", str(tmp_path / "missing"), "--index-dir", str(tmp_path), "--debian", "--alert",
+            "--state-dir", str(tmp_path / "state")]
+    for _ in range(3):
+        assert check.main(args) == 2
+    lines = (tmp_path / "alerts.md").read_text().splitlines()
+    assert len(lines) == 1 and "base-check-failing:" in lines[0] and "cannot read our Packages index" in lines[0]
+
+
+def test_a_crash_without_alert_is_exit_2_and_writes_nothing(tmp_path, monkeypatch, capsys):
+    def boom(*_):
+        raise RuntimeError("boom")
+    monkeypatch.setattr(check, "judge", boom)
+    packages = tmp_path / "Packages"
+    packages.write_text(PACKAGES)
+    indexes = tmp_path / "idx"
+    indexes.mkdir()
+    write_indexes(indexes, {})
+    monkeypatch.setenv("ALERTS_FILE", str(tmp_path / "alerts.md"))
+    assert check.main(["--packages", str(packages), "--index-dir", str(indexes), "--state-dir", str(tmp_path / "state")]) == 2
+    assert not (tmp_path / "alerts.md").exists() and not (tmp_path / "state").exists()

@@ -271,7 +271,9 @@ that the release cannot be carried.
   version (xorg-server: upstream point releases on Ubuntu's version)
   updates `docs/apt/carried-upstream.json` in the same docs branch:
   `upstream` is the upstream version carried up to, `since` the version of
-  ours that carries it. The daily base check (docs/TESTING.md) compares
+  ours that carries it. A rebase onto a newer base version writes the entry
+  anew, after the carried patches have been checked on the new base; until
+  then the check reports the entry as stale. The daily base check (docs/TESTING.md) compares
   Debian with that entry; a missing or wrong entry makes it cry about a
   release we already have, or keep silent about one we lack. The verifier
   of such a release checks the entry against the patches (section 5).
