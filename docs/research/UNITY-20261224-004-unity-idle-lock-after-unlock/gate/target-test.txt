@@ -1,0 +1,36 @@
+UNITY-20261224-004: target test of unity 7.7.1+26.04.20260306-0ubuntu3+unity27 on target2 (target-desktop-2),
+2026-12-24 and 2026-12-25. The rows and their counts are in README.md, section Tests.
+
+**Build tested.** The gate build of 2026-12-24 (build-gate, source 30e6645e); every row ran on its files (the five
+installed debs, sha256 in the release record). "Before" rows ran on the published +unity25.
+
+**Setup.**
+- target2 with the live archive of the day; the debs installed with apt from files (simulated first, nothing
+  removed), a new login after every change of the package; compiz mapped the new libunityshell.so, no deleted
+  library mapped.
+- org.gnome.desktop.session idle-delay 10 and org.gnome.desktop.screensaver lock-delay 0 or 5, written once per
+  series and put back to 300 and 0 at the end; for the rows with debug lines a test-only environment.d file set
+  UNITY_LOG_SEVERITY=unity.lockscreen=DEBUG, removed afterwards.
+- Passive observation only: dbus-monitor on both buses, kernel uprobe events on the lock-delay timer's callback and
+  on the second stage; the verdicts use the monitors' own time stamps.
+- Most rows ran while the machine also carried unreleased candidates of two other packages; the last round ran with
+  every other package as published and only unity replaced.
+
+**Results.**
+- **Timer armed, leave to a text terminal within the lock delay, lock and unlock through logind, return:**
+  +unity25: Unity asked for a lock 0.60 to 0.76 s after the return, 4 of 4 valid tries; +unity27: no lock request,
+  12 of 12 (10 with "Idle lock dropped: unlock" in the journal), the timer's callback seen once and the stage never.
+- **Idle, suspend 2 s later, resume, password (lock-delay 5):** +unity25: a lock request from Unity at the resume, 5
+  of 5; +unity27: none, 10 of 10.
+- **Idle lock on a visible session:** came in every run, also under disk load and with windows that redraw all the
+  time (see README, Limits, for the paint wait).
+- **Lock, more than the idle delay behind the greeter, password:** open with one password, no second lock.
+- **An unlock that reaches an idle, visible, unlocked session without input:** armed again after 5.00 s and locked
+  after the lock delay, 3 of 3; with a key in between not armed, 3 of 3.
+- **Unity's own lock screen (no other locker):** locks, blanks, opens with the password.
+- **Round with every other package as published (2026-12-25):** idle lock 3 of 3; lock and password 5 of 5; a real
+  Ctrl+Alt+L; suspend 3 of 3; the text-terminal row 3 of 3 valid; Unity's own lock screen; the process list of
+  the session equal to the reference before and after.
+
+**Not counted:** runs that started on a session already locked by the idle lock, and one "before" try in which the
+script left on an earlier idle message (named in the private test record; they do not enter the counts above).
