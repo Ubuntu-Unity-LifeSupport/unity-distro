@@ -207,3 +207,12 @@ a session open for days. "No count creeps" rests on one icon in one session.
 - UNITY-20261225-011: a finding in compiz from the reading, in its own task.
 - UNITY-20261226-001: compiz ended with an abort and was restarted by the session once during these rows on each
   build (on the published +unity28 as well); in its own task.
+
+## The build and the repository steps
+
+Built from 8786fe5a (3c877dac and the changelog on 5941f528, the published +unity28), with our published nux +unity3
+as extra packages, on 2026-12-25 21:33 to 21:53 UTC (`build/`). Ten binary packages, all names already published.
+Database backup before the repository steps: `~/backups/UNITY-20261225-008-20261226T013625Z`, list sha256
+`640fbda06c286e8075c034f320894560fe3f61f9b8bc03a4d404a1fe6c717842`. Snapshot `unity-resolute-20261225-008` on the
+live `unity-resolute-20261225-004`: eleven records added, nothing removed or changed (`gate/snapshot-diff.txt`,
+`gate/pool-check.txt`).
