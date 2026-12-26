@@ -1,0 +1,31 @@
+UNITY-20261225-008: live check of unity 7.7.1+26.04.20260306-0ubuntu3+unity29 on target, 2026-12-26, from 01:44 UTC
+
+Published 2026-12-26T01:44:01Z, snapshot unity-resolute-20261225-008; the release run ended without a hold.
+- apt-get update, simulation, then apt-get install --no-remove of the five unity packages from the repository:
+  +unity28 -> +unity29, nothing removed. The five fetched files have the sha256 of the tested build
+  (../raw/live-install.txt against ../raw/debs-sha256-builder.txt). New login; compiz maps the new plugin; no deleted
+  library mapping (the deleted mappings are shared-memory fences).
+- Stack 0 of 59 differing (../raw/live-stackcmp.txt). Smoke before and after (../raw/live-smoke-before.txt,
+  live-smoke-after.txt): the same except the list of running programs: update-notifier, which the session starts 60 s
+  after a login, was not yet running at the second reading (it ran later), and an image loader was running then.
+- First Super press of the session, key at 83 ms: received and acted on (../raw/live-first-read.txt).
+- Main row, a key 0.02 / 0.05 / 0.15 / 0.3 s after Super, 8 presses per cell: lens key A 8, 8, 8, 8 of 8; launcher
+  key 4 8, 8, 8, 8 of 8; 0 to 4 XUngrabKey / XGrabKey calls per Super press; one activation per press in all 64
+  (../raw/live-row1-read.txt).
+Rows of the design that were still owed, on the published build (../raw/live-owed-read.txt, live-afteridle-read.txt,
+live-afterreplace-read.txt, live-memory.txt):
+- Super, T at 0.3 s: received and handled 3 of 3; the trash window opened.
+- With ru active: Super then Shift+4, keypad 4, Shift+keypad 4 at 0.05 s: received and handled 9 of 9.
+- An application that was never in the launcher added after the last numbered icon: the first Super press with its
+  number (0.3 s) started it, and two presses at 0.05 s were handled. Its key was already bound at that moment (the
+  trash window's icon had that number before), so this run does not show the grab of a new key. After the icon was
+  taken out of the favourites the running application kept the number, so the release of the key was not shown either.
+- After a lock by idleness and the unlock: main row with 4 presses per cell, 32 of 32 received and acted on.
+- compiz memory before and after five blocks of 40 presses (no tracer): resident 182204, 182208, 182256, 182260,
+  182268, 182312 kB; data 141772 to 141776 kB.
+- compiz --replace started from the session, then the main row with 2 presses per cell: 16 of 16. A new login
+  afterwards put compiz back under its service; stack 0 of 59 differing.
+No compiz abort in the journal during the live check and these rows (01:45 to 02:07 UTC).
+Result: PASS: the published package does what the card says.
+Still not run: Super with 2, 3, 6, 7; a real keyboard; a stock Ubuntu system; two monitors; a session open for days;
+a show_launcher binding changed at run time.

@@ -1,6 +1,6 @@
 # UNITY-20261225-008: a key pressed right after Super was sometimes typed into the window
 
-Package: unity 7.7.1+26.04.20260306-0ubuntu3+unity29 (on the published +unity28). Found by the live check of
+Package: unity 7.7.1+26.04.20260306-0ubuntu3+unity29 (on the published +unity28), published 2026-12-26T01:44:01Z; live check: `gate/target-verification.txt`. Found by the live check of
 UNITY-20261225-004. Test machine: VirtualBox, the fully published stack, 2026-12-25. Raw output: `raw/`; scripts:
 `tests/`; picture sheets: `pictures/`. Keys are pressed on a uinput keyboard; the traces are passive (bpftrace
 uprobes in compiz and a kernel probe on the input events).
@@ -160,27 +160,28 @@ packages); the second, with them, is the gated one.
 ## Run and owed
 
 Against the rows of the approved design (the design text is not in this repository; the numbers are its own).
+Rows said to be "on the published build" are in `gate/target-verification.txt`.
 
 | Design row | State |
 |---|---|
 | 1. Main row, A and a launcher number, four gaps | run, before and after |
 | 2. Grab and ungrab calls per Super press | run, before and after |
-| 3. Set changes: an icon removed and put back; us, fr, us; the 33 layout rows | run; the 33 rows after only, against the +unity28 read of UNITY-20261225-004. Owed: an icon that was never in the launcher added |
-| 4. Shortcuts once with us and ru | run: the tap, Super+A/F/M/C/V, Super+4, Super+S/W/D, Super+Tab, the overlay and Escape, Tab held, the Alt tap, Alt+Tab (us and ru); Shift+4, keypad 4, Shift+keypad 4, Super+5 (us only, traced). Super+Space, Super+1, Super with 8 and 9 (no icon) and Alt+F2 in the rows below the table. Super+L in the lock row. Super+T: before only (UNITY-20261225-009), its after owed. Owed: Super with 2, 3, 6, 7; the Shift and keypad variants with ru |
-| 5. Lock and unlock, then the main row | run for Super+L (five presses around the lock, not the whole main row); the lock by idleness run on both. Owed: presses after the unlock from the lock by idleness |
-| 6. 200 presses; counts do not grow | run after (the before is the main row). compiz's memory read once, not as a series: owed |
+| 3. Set changes: an icon removed and put back; us, fr, us; the 33 layout rows | run; the 33 rows after only, against the +unity28 read of UNITY-20261225-004. An icon that was never in the launcher: added on the published build, its number worked at the first press; the grab of a new key was not shown by that run (the key was already bound) |
+| 4. Shortcuts once with us and ru | run: the tap, Super+A/F/M/C/V, Super+4, Super+S/W/D, Super+Tab, the overlay and Escape, Tab held, the Alt tap, Alt+Tab (us and ru); Shift+4, keypad 4, Shift+keypad 4, Super+5 (us only, traced). Super+Space, Super+1, Super with 8 and 9 (no icon) and Alt+F2 in the rows below the table. Super+L in the lock row. Super+T after and the Shift and keypad variants with ru: on the published build (3 of 3, 9 of 9). Owed: Super with 2, 3, 6, 7 |
+| 5. Lock and unlock, then the main row | run for Super+L (five presses around the lock, not the whole main row); the lock by idleness run on both; after it, on the published build, the main row with 4 presses per cell: 32 of 32 |
+| 6. 200 presses; counts do not grow | run after (the before is the main row). compiz's memory on the published build over 200 presses: resident 182204 to 182312 kB in six readings |
 | 7. smoke and stack comparison | run |
 | 8. Unit test | none possible without moving code; not done by decision |
 | 9. First Super press of a session | run, before and after, one press each |
 | 10. Counts for the lens key and the launcher key | run, before and after |
 | 11. After the 200 presses an icon removed: its key released | run after |
-| 12. One activation per press | each press in the reads shows one activation or none; not counted separately: owed as a count |
+| 12. One activation per press | counted on the published build: one activation per press in 64 of 64 |
 | 13. fr and us in the trace | run, before and after |
 | 14. NumLock on, CapsLock on | run, before (twice; the quiet one is used) and after |
 | 15. While locked, and the first press after the unlock | run, before and after |
 | 16. One icon removed: the tap and the digit | run, 6 each before and after; the plain tap 180 more times each, and 12 under the tracer, with the full launcher (no icon removed) |
 | 17. Super held while an icon comes back | run, before and after |
-| 18. compiz restarted in the session | run after only, by restarting the session's unity7 service; `compiz --replace` itself owed |
+| 18. compiz restarted in the session | run after only, by restarting the session's unity7 service; `compiz --replace` itself on the published build: 16 of 16 |
 
 Three rows of design row 4 run after the first list (`tests/owed3.py`, traced; `raw/b28-owed3-read.txt`,
 `a29-owed3-read.txt`, 2026-12-26):
