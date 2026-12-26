@@ -164,6 +164,11 @@ time while one of our rows was pressing keys on the test machine (a picture loop
 it passed three times, once with the measuring row running and twice with the test machine quiet or nearly so
 (the build logs carry no time per line, so the overlap is known to a minute or two only).
 
+Database backup before the repository steps: `~/backups/UNITY-20261226-001-20261226T052159Z`, list sha256
+`d10b44ea8c9eeb3c42e9be870f91ed9f82990d8d4e9f6b3773f3026a6e387262`. Snapshot `unity-resolute-20261226-001` on the
+live `unity-resolute-20261225-008`: 25 records added, nothing removed or changed (`gate/snapshot-diff.txt`,
+`gate/pool-check.txt`).
+
 ## Seen by the way (not changed here)
 
 - UNITY-20261226-002: findings in Unity's plugin and in compiz from the reading done for this task, in their own
