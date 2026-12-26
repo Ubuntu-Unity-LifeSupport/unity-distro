@@ -67,8 +67,8 @@ after.
 - On +unity4 the six failed questions fell into four of the ten runs; three came beside the load build and three
   in runs after it had ended. Each time the function returned at once (0.7 to 5.4 ms later, same process). The next
   time it was entered it ran through with both questions answered in three cases; in the other three the next
-  window was already gone when its attributes were read, as about half of all entries are in every run, and a
-  later entry in the same run ran through. The server had been released each time. compiz's process was the same from the first run to the last.
+  entry returned early without reaching the questions (the trace does not say by which way out), as about half of
+  all entries do in every run, and a later entry in the same run ran through. The server had been released each time. compiz's process was the same from the first run to the last.
 - After each of the ten runs: another program got its answer from the X server in 0.02 to 0.04 s (the server is
   not held); the active window was the live settings window; the window list had no window of the screenshot
   program; the launcher had its four icons and no extra one (pictures looked at); a Super tap opened the Dash and

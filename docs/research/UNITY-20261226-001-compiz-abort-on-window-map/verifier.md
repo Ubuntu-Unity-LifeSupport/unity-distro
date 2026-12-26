@@ -1,7 +1,8 @@
 # Verifier: UNITY-20261226-001
 
-Result: PASS WITH CONDITIONS on the first reading (2026-12-26); the conditions were about the card's wording and are
-taken in the commit that adds this file. Nothing against the fix or the before and after counts. Review status
+Result: PASS WITH CONDITIONS on the first reading (2026-12-26), then PASS on the corrected card. The four conditions
+were about the card's wording: three are taken in the commit that adds this file, the fourth (how much the card
+says about the measuring row) is the coordinator's decision. Nothing against the fix or the before and after counts. Review status
 REVIEWED: the verifier operated no VM; all rows from the test machine are the implementer's.
 
 Recounted by the verifier from the task's records:
@@ -29,7 +30,7 @@ Recounted by the verifier from the task's records:
 - Lock rows: both records support "locks, unlocks with the password, stays unlocked".
 
 Conditions, taken: the sentence about the next entry of the function after a failure (true for three of six, the
-other three met a window already gone); "the same line by line" for the second regression script; the stack
+other three returned early without reaching the questions; the trace does not say by which way out); "the same line by line" for the second regression script; the stack
 comparison record on the test build (only its last lines kept); what the regression row did not run; two logins,
 not one per row; the wording of when the timer test failed; the loops not listed; the key into the active window
 after a survived failure and the readings before the first series named as owed or not kept.
