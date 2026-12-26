@@ -1,0 +1,31 @@
+UNITY-20261225-007: repository steps, 2026-12-26 05:55-05:58Z (B), after A's release of compiz +unity4 was live
+(snapshot unity-resolute-20261226-001).
+
+Database backup: /home/claude/backups/UNITY-20261225-007-20261226T055555Z: 15 files, complete: True, equal to live:
+True, list sha256 efbb875739cc6cbcf93a8b1d4f446864d0e527cedf702c8479b140477893c733
+
+Files: the gate build of 2026-12-26 01:16-01:35Z (build-gate), each file's sha256 equal to the protected copy's list
+before the add (16 of 16 files).
+
+aptly repo add unity-resolute <the .dsc, seven .deb, three .ddeb of the build manifest>:
+Loading packages...
+[+] libunity-core-6.0-9-dbgsym_7.7.1+26.04.20260306-0ubuntu3+unity30_amd64 added
+[+] libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity30_amd64 added
+[+] libunity-core-6.0-dev_7.7.1+26.04.20260306-0ubuntu3+unity30_amd64 added
+[+] unity-autopilot_7.7.1+26.04.20260306-0ubuntu3+unity30_all added
+[+] unity-dbgsym_7.7.1+26.04.20260306-0ubuntu3+unity30_amd64 added
+[+] unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity30_all added
+[+] unity-services-dbgsym_7.7.1+26.04.20260306-0ubuntu3+unity30_amd64 added
+[+] unity-services_7.7.1+26.04.20260306-0ubuntu3+unity30_amd64 added
+[+] unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity30_all added
+[+] unity_7.7.1+26.04.20260306-0ubuntu3+unity30_source added
+[+] unity_7.7.1+26.04.20260306-0ubuntu3+unity30_amd64 added
+
+aptly snapshot create unity-resolute-20261225-007 from repo unity-resolute:
+Snapshot unity-resolute-20261225-007 successfully created.
+
+Diff against the live snapshot unity-resolute-20261226-001: snapshot-diff.txt (unity's ten binaries and the source,
+nothing else).
+
+Pool check: pool-check.txt (12 files of the manifest, each once in the pool with the manifest's sha256: PASS).
+Version check: version-check.json, version-safety.json: SAFE.

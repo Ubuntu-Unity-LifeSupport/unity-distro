@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261225-007",
+  "package": "unity",
+  "target_series": "resolute",
+  "candidate_version": "7.7.1+26.04.20260306-0ubuntu3+unity30",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/b/unity-distro-1225-007/packages/unity",
+  "source_remote_ref": "origin/b/UNITY-20261225-007",
+  "source_commit": "fbfc7bc7f1495b8f592aaf04427e728476dcd071",
+  "source_tree_hash": "058fc44969db2953d41d1fd0db76c18aeba2a658",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "diff 8786fe5a..fbfc7bc7 against the approved design; unit tests (94 of 94 and 69 of 69, also on the merged tree), 21 mutants and the sanitizer run; every figure of the target rows recomputed from the raw bus logs and journal lines; the costs and limits against the code; three rounds; REVIEWED",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261225-007"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261225-007-unity-old-idle-message/build-gate/UNITY-20261225-007-unity-build-manifest.json",
+    "sha256": "1a5fe957dffae3aafa9140760986c32cfc1e90f2e91cd491f08c9f17ae6645dc"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261225-007-unity-old-idle-message/gate/evidence-manifest.json",
+    "sha256": "de89719eb17b5b768833b9025ec3356d0488e46245562fed4f2cf0e926271c62"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261225-007-unity-old-idle-message/gate/target-test.txt",
+        "sha256": "5a25c80e1d07c4b054e000568cac691b7b14a9a3beab8101abb1087f4799201b"
+      },
+      "debs": {
+        "libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity30_amd64.deb": "75f72f40e5b1419535a54232a6458a35e9ebc90e672567a4cc33f533ad193382",
+        "unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity30_all.deb": "101e7e336637eabe25cb8378636a130c6d8e4c433b2ef106df70fe99d3555a9a",
+        "unity-services_7.7.1+26.04.20260306-0ubuntu3+unity30_amd64.deb": "4251fea34c8980ac53a3eedddc57b5add7382e2b6535bc090a9e535008cbf171",
+        "unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity30_all.deb": "43be458a7ad62cdf6cb596808fc4f60bf485cf1a11c11f286caf82206178ea4c",
+        "unity_7.7.1+26.04.20260306-0ubuntu3+unity30_amd64.deb": "766d273845f9bd220fe9aed4cd75174aabe919ae12afcb7a09677418099d4e66"
+      }
+    }
+  }
+}

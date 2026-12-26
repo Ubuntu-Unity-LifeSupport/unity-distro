@@ -1,0 +1,30 @@
+UNITY-20261225-007: live check of unity 7.7.1+26.04.20260306-0ubuntu3+unity30 on target2 (target-desktop-2), from
+the repository, 2026-12-26 06:01-06:12Z (B).
+
+Published 2026-12-26T05:59:54Z (snapshot unity-resolute-20261225-007). The coordinator's check of the served
+repository: 10 debs, none bad, InRelease the signer's, good signature.
+
+**Packages.** After apt-get update the candidate of unity was +unity30. The five installed packages downloaded from
+the repository (apt-get download) have the sha256 of the gate build:
+- libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity30_amd64.deb 75f72f40e5b1419535a54232a6458a35e9ebc90e672567a4cc33f533ad193382
+- unity_7.7.1+26.04.20260306-0ubuntu3+unity30_amd64.deb 766d273845f9bd220fe9aed4cd75174aabe919ae12afcb7a09677418099d4e66
+- unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity30_all.deb 101e7e336637eabe25cb8378636a130c6d8e4c433b2ef106df70fe99d3555a9a
+- unity-services_7.7.1+26.04.20260306-0ubuntu3+unity30_amd64.deb 4251fea34c8980ac53a3eedddc57b5add7382e2b6535bc090a9e535008cbf171
+- unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity30_all.deb 43be458a7ad62cdf6cb596808fc4f60bf485cf1a11c11f286caf82206178ea4c
+They were installed again from the repository (simulated first: five reinstalls, nothing removed), then a reboot.
+The installed packages of ours equal the published ones (58 packages, none differs); compiz mapped
+libunityshell.so 1f68da68d596f5e4..., no deleted library; no debug setting; no failed unit; clock equal to an HTTPS
+Date. Other packages as published: light-locker +unity7, lightdm +unity3, compiz +unity4.
+
+**Rows** (pass and fail as in the test rows; passive observation):
+- Lock (ScreenSaver.Lock), 16 s at the login screen with the session manager idle behind it, the password: open
+  with one password, not locked again 1, 2 and 5 s later: 1 of 1.
+- The idle delay ends while the session is not shown; lock and unlock through logind; return (idle-delay 10,
+  lock-delay 0): no blank and no lock request of unity in the 9 s after the return: 3 of 3.
+- Ordinary idle lock on the visible session (lock-delay 0): locked 3 of 3; idle message to blank 0.004 to 0.023 s,
+  to the lock request 0.075 to 0.742 s.
+- Blank, a key 5 s later, 60 s watched (lock-delay 30): one un-blank, no second blank, no lock request: 1 of 1.
+- compiz did not abort. The stack check (processes, units, bus names) after the rows equals the reference.
+- A build of another package ran on the build host beside the rows; none of them has a timing criterion.
+
+Result: PASS. Settings put back: idle-delay 300, lock-delay 0.
