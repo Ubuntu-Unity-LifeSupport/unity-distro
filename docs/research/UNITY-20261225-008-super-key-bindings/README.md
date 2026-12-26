@@ -51,7 +51,7 @@ Read in the code, then traced.
 ## The change
 
 `EnsureSuperKeybindings()` now creates the new actions first and removes the old ones afterwards
-(`plugins/unityshell/src/unityshell.cpp`, commit `3c877dac`, +6 -3 lines). compiz counts its key grabs: adding an
+(`plugins/unityshell/src/unityshell.cpp`, commit `3c877dac`, +7 -4 lines by `git diff --numstat`). compiz counts its key grabs: adding an
 action for a key and modifier mask it already holds only raises the count, and removing one only lowers it while it
 stays above zero. So a key that is bound before and after the press is never ungrabbed and costs no request; a key
 that is no longer bound is released as before, after the new ones are in place. No change to compiz, no new state.
@@ -97,7 +97,8 @@ Files: `raw/after-row1-read.txt`, `after-first-read.txt`, `after-many-read.txt`,
 on the builder, `raw/before-caps-read.txt` and `before-num-read.txt`; the table uses the repeat on a quiet builder.)
 
 The variants rows: `raw/b28-variants-read.txt`, `a29-variants-read.txt` (`tests/variants.py`; the digit 5 with Super,
-also in those rows, was received by unity 6 of 6 on both). The lens rows: `raw/lens2-h1-after-unity29-read.txt`
+also in those rows, was received by unity 6 of 6 on both; the keypad key arrives as key code 83, so the reads'
+"key 84" column says nothing about it). The lens rows: `raw/lens2-h1-after-unity29-read.txt`
 against `raw/lens2-g2-after-unity28-read.txt`. The lock by idleness was run with the idle time set to 20 s for the
 row and put back afterwards.
 
@@ -106,8 +107,10 @@ a tracer 29+26 and 28+25 of 30 before, 30+29 and 26+27 after; the first pair of 
 the second on a quiet builder. unity takes a release as a tap when Super was held less than 250 ms. With a kernel
 probe on the key events only (`tests/keyonly.bt`, `raw/b28-tapk-read.txt`, `a29-tapk-read.txt`), every tap that did
 not open the Dash had Super held 250 ms or more as the kernel saw it (252 to 458 ms: the uinput helper released
-late), on both builds, and no tap held shorter failed. So these misses are holds made by the test keyboard, not
-taps that unity lost.
+late), on both builds, and no tap held shorter failed. So the 7 probed misses are holds made by the test keyboard,
+not taps that unity lost; for the 20 misses of the rows without the probe there is no hold time, and the same
+cause is inferred, not measured. The 1 against 6 long holds is not a difference between the builds: the +unity29
+row began right after a login with the test machine busier.
 
 Twenty shortcuts and taps (not every one: see "Run and owed" below), with us and with ru, one picture each (`tests/shortcuts.py`,
 `pictures/before-sc-*.png`, `after-sc-*.png`): the five lenses, Super+4, Super+S, Super+W, Super+D, Super+Tab, the
@@ -163,7 +166,7 @@ Against the rows of the approved design (the design text is not in this reposito
 | 1. Main row, A and a launcher number, four gaps | run, before and after |
 | 2. Grab and ungrab calls per Super press | run, before and after |
 | 3. Set changes: an icon removed and put back; us, fr, us; the 33 layout rows | run; the 33 rows after only, against the +unity28 read of UNITY-20261225-004. Owed: an icon that was never in the launcher added |
-| 4. Shortcuts once with us and ru | run: the tap, Super+A/F/M/C/V, Super+4, Super+S/W/D, Super+Tab, the overlay and Escape, Tab held, the Alt tap, Alt+Tab (us and ru); Shift+4, keypad 4, Shift+keypad 4, Super+5 (us only, traced). Super+L in the lock row. Super+T: before only (UNITY-20261225-009). Owed: Super with 1, 2, 3, 6, 7, 8, 9; Super+Space; Alt+F2; the Shift and keypad variants with ru |
+| 4. Shortcuts once with us and ru | run: the tap, Super+A/F/M/C/V, Super+4, Super+S/W/D, Super+Tab, the overlay and Escape, Tab held, the Alt tap, Alt+Tab (us and ru); Shift+4, keypad 4, Shift+keypad 4, Super+5 (us only, traced). Super+L in the lock row. Super+T: before only (UNITY-20261225-009), its after owed. Owed: Super with 1, 2, 3, 6, 7, 8, 9; Super+Space; Alt+F2; the Shift and keypad variants with ru |
 | 5. Lock and unlock, then the main row | run for Super+L (five presses around the lock, not the whole main row); the lock by idleness run on both. Owed: presses after the unlock from the lock by idleness |
 | 6. 200 presses; counts do not grow | run after (the before is the main row). compiz's memory read once, not as a series: owed |
 | 7. smoke and stack comparison | run |
@@ -175,11 +178,12 @@ Against the rows of the approved design (the design text is not in this reposito
 | 13. fr and us in the trace | run, before and after |
 | 14. NumLock on, CapsLock on | run, before (twice; the quiet one is used) and after |
 | 15. While locked, and the first press after the unlock | run, before and after |
-| 16. One icon removed: the tap and the digit | run, 6 each before and after; the plain tap 180 more times each, and 12 under the tracer |
+| 16. One icon removed: the tap and the digit | run, 6 each before and after; the plain tap 180 more times each, and 12 under the tracer, with the full launcher (no icon removed) |
 | 17. Super held while an icon comes back | run, before and after |
 | 18. compiz restarted in the session | run after only, by restarting the session's unity7 service; `compiz --replace` itself owed |
 
-Also not run: a real keyboard, a stock Ubuntu system, a `show_launcher` binding changed at run time.
+Also not run: a real keyboard, a stock Ubuntu system, a `show_launcher` binding changed at run time, two monitors,
+a session open for days. "No count creeps" rests on one icon in one session.
 
 ## Seen by the way (not changed here)
 
@@ -187,5 +191,4 @@ Also not run: a real keyboard, a stock Ubuntu system, a `show_launcher` binding 
   waiting).
 - UNITY-20261225-010: the launcher switcher's Super+Up and Super+Down actions are added on every Super+Tab session
   and never really removed, so their grab counts grow (read, not measured).
-- UNITY-20261225-011: compiz's `removePassiveKeyGrab` steps past the end of its list when it erases the last entry
-  (read).
+- UNITY-20261225-011: a finding in compiz from the reading, in its own task.
