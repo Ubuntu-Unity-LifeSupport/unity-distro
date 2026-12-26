@@ -1,0 +1,164 @@
+# UNITY-20261226-001: compiz ended with an abort and restarted when a window disappeared while it was being shown
+
+Package: compiz 1:0.9.14.2+25.10.20250930-0ubuntu3+unity4 (on the published +unity3). Found on 2026-12-26 by rows of
+UNITY-20261225-008. Test machine: VirtualBox, the fully published stack. Build records: `build/`; gate files:
+`gate/`; pictures: `pictures/`. The traces and the detailed records of this task are kept outside this repository
+for now.
+
+## What the user saw
+
+Now and then the whole screen froze for several seconds, then the panel and the launcher disappeared and came
+back; a crash dialog for compiz followed. Windows and their programs stayed. On the test machine it happened when
+the screenshot program's short-lived window disappeared at the moment compiz was taking it under management, on a
+busy machine. From the journal of the two first events: 6 to 7 seconds between compiz's abort and the end of its
+process (the display is held all that time), then about 2 seconds more until the desktop is back.
+
+The same crash has been reported for Unity and compiz on Launchpad before, with the stack `XFree` <-
+`PrivateWindow::reparent()` <- `PrivateWindow::processMap()`: #758680 (2011), #1217385 and #1225517 (2013),
+#1553326 and #1553751 (2016). None has a patch; the last four are marked duplicates of reports that cannot be
+read. (Pages read on 2026-12-26.) Upstream's present tree and Ubuntu's newest series have the same code, and
+Debian ships another code line, so there is no newer version to take the fix from.
+
+## Cause, at the level of the change
+
+When compiz takes a window under management (`PrivateWindow::reparent()` in `src/window.cpp`) it holds the X
+server and asks it two questions about the window tree. It did not look whether the questions had been answered.
+When the window had just disappeared the first question failed, compiz went on with values nobody had set, and
+the C library ended the process. Because compiz held the server at that moment, every program's display stood
+still until the process was gone.
+
+## The change
+
+Two commits in `src/window.cpp`, 23 lines added and 4 removed, nothing else touched:
+
+- `d9da6ad` "window: use XQueryTree's results in reparent() only when the call succeeded": the values are given a
+  defined start, and when either question fails compiz leaves the function the way it already does when the
+  window's attributes cannot be read: it releases the server and reports that the window was not taken. Both ways
+  out come before anything has been changed for the window.
+- `3978659` "window: release the server grab when reparent() meets an override-redirect window": the same function
+  had one way out that did not release the server (a window that has become override-redirect in the meantime).
+  It releases it there too. This one is read from the code, not seen happening and not exercised by any row.
+
+Nothing changes on the paths where both questions are answered.
+
+What compiz does with such a window afterwards is what it already did when the window disappeared a moment
+earlier: it marks it managed, its further requests for the window fail harmlessly, and the destroy notification
+that follows removes it. A window that is managed without a frame also exists normally (a window that starts
+minimized).
+
+## Measured
+
+The measuring row: 15 key presses, each followed by a picture taken with the screenshot program, with our passive
+tracer attached to compiz (one line for each of the two questions' results and for each entry and return of the
+function), beside a package build that loads the builder. The same script, tracer and press count before and
+after.
+
+| | Published +unity3 | +unity4 (gated build) |
+|---|---|---|
+| Runs | 3 | 10 |
+| Times the first question failed inside the function | 6 | 6 |
+| ... of which compiz ended with an abort | 6 | 0 |
+| ... of which compiz went on (same process) | 0 | 6 |
+| Abort lines in the journal | 6 | 0 |
+
+- On +unity3 every failed question was followed by an abort (6 of 6), two per run; compiz's process changed each
+  time. The per-run figure of the before includes the aftermath of each abort (the restarted compiz takes every
+  open window through the function again) and is not compared with the after's.
+- On +unity4 the six failed questions fell into four of the ten runs; three came beside the load build and three
+  in runs after it had ended. Each time the function returned at once, and the next time it was entered it worked
+  (the server had been released). compiz's process was the same from the first run to the last.
+- After each of the ten runs: another program got its answer from the X server in 0.02 to 0.04 s (the server is
+  not held); the active window was the live settings window; the window list had no window of the screenshot
+  program; the launcher had its four icons and no extra one (pictures looked at); a Super tap opened the Dash and
+  typed text arrived in it; bamfdaemon, the panel service and the settings daemon were the same processes.
+- Without the tracer the published +unity3 did not abort in any of our rows: 200 pictures with the screenshot
+  program and 200 presses of the PrintScreen key on a quiet builder, and the same beside a load build: 0 aborts in
+  800. The tracer adds delay at the very place where the window can disappear, so it makes the event more likely;
+  that is why the measuring row has it, and why a user will meet the abort far less often than the row does.
+
+## Other rows on +unity4 (ordinary programs, no tracer)
+
+The same scripts were run on +unity4 and, after the way back, on the published +unity3 (`raw/regress-*.txt`,
+`raw/regress2-*.txt`, picture sheets `pictures/regress-unity4-1.png`, `-2.png`). The scripts themselves are kept
+with the task's other records.
+
+- Windows opened and closed: xterm, the terminal, a file manager window, a dialog; Writer opened, restored,
+  minimized, brought back with Alt+Tab, maximised; a fullscreen terminal with a dialog mapped over it; a terminal
+  started minimized; ten message windows that close themselves after one second; a notification bubble; then
+  compiz restarted with these open and everything closed. 26 steps: the active window is the same in every step on
+  both builds; in ten steps the window lists differ by one entry, the screenshot program's own short-lived window
+  caught or not caught in the list. compiz's process changed only at the restart the row makes. 0 aborts on both.
+- A shaded window (compiz's own key, Control+Alt+S as bound) and a window started minimized, then compiz
+  restarted: both keep their state; a command typed into a new terminal afterwards ran. Two workspaces for the row
+  (the setting put back afterwards): a window moved to the other workspace and back with the standard keys. An
+  editor's Replace dialog closed and opened again: the same window mapped twice. The records of both builds are
+  the same line by line (except the settings window's title, which depends on the language of the reading shell).
+- Popup windows mapped right after their creation, read with xwininfo while they are up (`raw/regress3-re-unity3.txt`):
+  the notification bubble and an editor's context menu (Shift+F10) are override-redirect windows. Run on +unity3;
+  on +unity4 owed for the live check on the published build.
+- Pictures without a tracer on +unity4 (`raw/plain-loops.txt`): 200 with the screenshot program and 200 presses of
+  the PrintScreen key on a quiet builder, and the same beside a load build: 800 pictures, 0 aborts, one compiz
+  process throughout. (The same four loops on +unity3: 0 aborts as well; see above.)
+- Lock with Super+L and lock by idleness, once each on +unity4: locks, unlocks with the password, stays unlocked.
+- smoke before the installation, after it and after all rows: equal (`raw/smoke-*.txt`). Installation from the
+  gated build's files with hashes equal on both sides, nothing removed (`raw/install-after.txt`,
+  `raw/debs-sha256-*.txt`); stack comparison showed exactly the six installed compiz packages differing, and 0 of
+  59 after the way back to +unity3 from the repository (`raw/way-back.txt`).
+
+## Run and owed
+
+Against the test rows of the approved design and the Design Challenger's conditions (the design is kept with the
+task's other records; the numbers are its own).
+
+| Row | State |
+|---|---|
+| 1. Before: the measuring row on +unity3 until 5 aborts | run: 6 aborts in 3 runs, with the final tracer |
+| 2. After: the same row; failed questions seen and survived | run: 10 runs, 6 failed, 6 survived, 0 aborts |
+| 3. After a survived failure the window is gone and the desktop whole | run, after each of the 10 runs (not at the moment of each failure) |
+| 4. Pictures without the tracer, quiet and beside a load, before and after | run: 4 x 200 before, 4 x 200 after, 0 aborts |
+| 5. Ordinary window life, before and after | run. Not run: tooltips; a window on a second monitor |
+| 6. Session start and compiz restart with windows open | run (restart with open, minimized and shaded windows; every row starts from a new login) |
+| 7. Lock and unlock, Super+L and by idleness | run on +unity4, once each |
+| 8. smoke, stack comparison, the package build's own tests | run; 1439 tests in the build |
+| 9. Unit test | none possible without moving code; not done |
+| C1. Tracer: one flag per thread, window id, both results, same script before and after, a fresh before | done |
+| C2. Text corrections of the design | done |
+| C3. Named as read, not run: the second question's failure, the lack-of-memory cases, the override-redirect way out | named in "Limits" |
+| C4. After each survived failure: active window live and keys arrive, the server not held, no leftover icon | run per run; plus the Dash, bamfdaemon and the panel service |
+| C5. A window that withdraws and maps itself again; an override-redirect window mapped right after creation; compiz restart with a minimized and a shaded window; the picture loop under load without the tracer | run; the override-redirect popups on +unity3 only so far, on +unity4 owed for the live check |
+| C6. Stack comparison, clock and idle lock before each series | done |
+| C7. The branch starts from the source of the published +unity3 | done (`4d7ead5`) |
+
+Of three things that were not read in the code, the rows showed: bamfdaemon - shown (same process, no leftover
+icon); whether the toolkit replaces compiz's X error handler - shown indirectly only (the failing requests on the
+dead window did not end compiz in 6 of 6); other compiz plugins with a window that has no frame - shown only for
+the plugins of the Unity profile in these sessions, by survival, not read.
+
+## Limits
+
+- The second commit (the server released on the override-redirect way out) and the failure of the second question
+  (about the root window) are read from the code; no ordinary program makes them happen, so neither was run.
+- If the X library itself cannot answer for lack of memory while the window is still alive, the window stays
+  managed without a frame until it is mapped again; from two of the function's four callers nothing maps it again.
+  Before the change the same situation used values nobody had set. Read, not run.
+- Measured in a virtual machine; no real hardware.
+- No unit test: the function calls the X library directly and compiz's unit tests have no stand-in for those
+  calls; the integration tests that run against a real X server are not built in the package build.
+
+## The build
+
+Built from `b7ad8f8` (the two commits and the changelog on `4d7ead5`, the source of the published +unity3), on
+2026-12-26. 24 binary packages, all names already published. The package build runs 1439 unit tests. The first
+gated build failed on one of them, `CompTimerTestCallback.TimerOrder`, a wall-clock test of the timer library
+that the change does not touch; the second, same source, passed all 1439 and is the gated build. That test failed
+three times in six builds made that night, once on this source and twice on the unchanged +unity3 source, each
+time while a measuring row was running on the test machine; it passed three times, twice with the test machine
+quiet and once not.
+
+## Seen by the way (not changed here)
+
+- UNITY-20261226-002: findings in Unity's plugin and in compiz from the reading done for this task, in their own
+  task.
+- With the PrintScreen key pressed every 1.5 s on a loaded machine, 2 of 200 presses made no picture: the
+  screenshot program was still running from the press before and its second instance refused to start (two lines
+  in the session journal). Not compiz.
