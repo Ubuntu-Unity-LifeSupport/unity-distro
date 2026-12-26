@@ -1,0 +1,10 @@
+== B1: system keyboard: XKBLAYOUT="us,ru" XKBVARIANT="" XKBOPTIONS="grp:alt_shift_toggle" ; user's sources [('xkb', 'us'), ('xkb', 'ru')]; accounts service InputSources: aa{ss} 2 1 "xkb" "us" 1 "xkb" "ru"
+  session before: group 0 layout us of us
+  greeter on display :0 (VT tty7): group 0 of layouts us,ru options grp:win_space_toggle,grp:alt_shift_toggle
+  greeter processes:       1 lightdm:/bin/sh;      1 lightdm:/usr/sbin/lightdm-gtk-greeter;
+  after Super+Space:  group 1 of layouts us,ru options grp:win_space_toggle,grp:alt_shift_toggle
+  after Super+Space:  group 0 of layouts us,ru options grp:win_space_toggle,grp:alt_shift_toggle
+  after Alt+Shift:    group 1 of layouts us,ru options grp:win_space_toggle,grp:alt_shift_toggle
+  after Alt+Shift:    group 0 of layouts us,ru options grp:win_space_toggle,grp:alt_shift_toggle
+  group when the password is typed: group 0 of layouts us,ru options grp:win_space_toggle,grp:alt_shift_toggle
+  after typing the password: session 1452; session layout group 0 layout us of us; sources [('xkb', 'us'), ('xkb', 'ru')] current uint32 0
