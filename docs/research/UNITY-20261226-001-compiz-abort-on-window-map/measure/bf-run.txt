@@ -1,0 +1,12 @@
+load reached 2.79 at 03:01:04
+bf start 03:01:05; unity 7.7.1+26.04.20260306-0ubuntu3+unity29 compiz 1:0.9.14.2+25.10.20250930-0ubuntu3+unity3 compiz pid 436535
+run 1 03:03:39: builder load 2.89; compiz pid before 436535; after: aborts 2 dumps 2 pid 454848 load 1.17; presses with a picture 15; reparent() entered 32; XQueryTree failed 2 (inside reparent() 2); aborts so far 2
+    run 1 failed call: 48582641994456 XQueryTree returned 0 window 0x3800009 in-reparent 1 pid 436535
+    run 1 failed call: 48630477776762 XQueryTree returned 0 window 0x3800009 in-reparent 1 pid 453469
+run 2 03:06:02: builder load 4.23; compiz pid before 454848; after: aborts 2 dumps 2 pid 458151 load 1.00; presses with a picture 15; reparent() entered 34; XQueryTree failed 2 (inside reparent() 2); aborts so far 4
+    run 2 failed call: 48748068058186 XQueryTree returned 0 window 0x3800009 in-reparent 1 pid 454848
+    run 2 failed call: 48797915372225 XQueryTree returned 0 window 0x3800009 in-reparent 1 pid 456849
+run 3 03:08:23: builder load 4.29; compiz pid before 458151; after: aborts 2 dumps 2 pid 460822 load 0.85; presses with a picture 15; reparent() entered 32; XQueryTree failed 2 (inside reparent() 2); aborts so far 6
+    run 3 failed call: 48865586387178 XQueryTree returned 0 window 0x3800009 in-reparent 1 pid 458151
+    run 3 failed call: 48891033777993 XQueryTree returned 0 window 0x3800009 in-reparent 1 pid 459769
+bf done 03:08:23: runs 3, aborts 6
