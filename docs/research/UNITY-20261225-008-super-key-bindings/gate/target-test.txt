@@ -1,0 +1,55 @@
+UNITY-20261225-008: target test of unity 7.7.1+26.04.20260306-0ubuntu3+unity29, target, 2026-12-25, 21:58-22:35 UTC; more rows 2026-12-25 22:37 to 2026-12-26 01:34 UTC
+
+The gated build (package commit 8786fe5a, built 21:33-21:53 UTC). sha256 of the five installed files, taken with
+sha256sum on the builder and on target after the copy (../raw/debs-sha256-builder.txt, debs-sha256-target.txt: equal):
+1b50ba296736118a2b4bb71c030a8b1f32d0b94210ec6ab05a094dcd528d0588  libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity29_amd64.deb
+5502a381c86815e15ed3d4374fbde844892e98e93f919b748dd37508e5985eeb  unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity29_all.deb
+a51451a9eddbb9ed6180f4bc24bb2d0e401dda12a574728e9224d5136c13e3c2  unity-services_7.7.1+26.04.20260306-0ubuntu3+unity29_amd64.deb
+ff59bbbbb9487d7d333e0691e3deaaf7e535c5608675b51702432774d4e6e1d2  unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity29_all.deb
+f5c11b41972078fc925c15257e3e0acbb8b02d1c254a52a4ee8afca671e09fc1  unity_7.7.1+26.04.20260306-0ubuntu3+unity29_amd64.deb
+Installed from the files with apt-get install --no-remove over the published +unity28 (simulation first: the five
+unity packages, nothing removed), then a new login (compiz maps libunityshell.so, no deleted library mapping).
+Test machine: VirtualBox, the fully published stack; NTP synchronized, clock equal to the builder's.
+
+Rows (raw files under ../raw/, picture sheets under ../pictures/, scripts under ../tests/; the before rows on the
+published +unity28 with the same scripts and trace):
+- main row, a key 0.02 / 0.05 / 0.15 / 0.3 s after Super, 8 presses per cell: the lens key A acted on 8, 8, 8, 8 of 8
+  (before 8, 6, 3, 8); the launcher key 4 8, 8, 8, 8 of 8 (before 7, 1, 7, 8) (after-row1-read.txt, before-row1-read.txt).
+- XUngrabKey / XGrabKey calls per Super press: 0 to 4 each, all for Escape (before 96 to 100 each).
+- 200 presses with the key 0.05 s after Super: 200 of 200 received and acted on (after-many-read.txt); then an icon
+  removed: its number's key ungrabbed at the next Super press (after-icon-read.txt).
+- first Super press of a session: received, no ungrab for the key (after-first-read.txt; the same before).
+- fr and us: the key of "a" released and grabbed at the first press after the change, and back (after-layout-read.txt).
+- CapsLock on and NumLock on: 32 of 32 each (before, quiet builder: 25 and 24 of 32) (after-caps-read.txt,
+  after-num-read.txt, beforeq-caps-read.txt, beforeq-num-read.txt).
+- lock with Super+L and unlock: nothing in the session while locked; first press after the unlock received
+  (after-lock-read.txt).
+- compiz restarted in the session: 16 of 16 (after-restart-read.txt).
+- launcher switcher, Tab tapped 1, 2, 4 times and Tab held; Super held while an icon comes back: as before
+  (after-switcher-read.txt, before-switcher-read.txt).
+- twenty shortcuts and taps (the list and what was not pressed: README, "Run and owed") with us and with ru, one picture each: as before except where the before shows
+  the defect (pictures/before-sc-*.png, after-sc-*.png).
+- with one icon removed, six quick "Super, 4" presses and six Super taps: Dash opened 5 and 4 of 6 (before 4 and 5 of
+  6), the digit typed into the window each time on both (pictures/before-tap.png, after-tap.png).
+- Super, then Shift+4, keypad 4, Shift+keypad 4, at 0.05 and 0.3 s, 3 each, traced: 18 of 18 received and handled
+  (before 16 of 18: keypad 4 at 0.05 s 1 of 3) (a29-variants-read.txt, b28-variants-read.txt).
+- the 33 lens rows of UNITY-20261225-004 with us, ru, gr and the other layout sets: 33 read, none differs from the
+  +unity28 read (lens2-h1-after-unity29-read.txt, lens2-g2-after-unity28-read.txt).
+- lock by idleness (idle time 20 s for the row, put back afterwards), three runs: locked, unlocked with the password,
+  still unlocked 45 s later; the same in three runs on +unity28.
+- plain Super tap, desktop focused, 30 taps asked at 0.08 s and 30 at 0.15 s per row (tap-rows.txt): without a tracer
+  the Dash opened 112 of 120 (before 108 of 120). With a kernel probe on the key events only, 60 taps on each build:
+  every tap held under 250 ms opened the Dash (54 of 54; before 59 of 59); the taps that did not open it were held
+  250 ms or more by the test keyboard (6; before 1), which unity does not take as a tap (a29-tapk-read.txt,
+  b28-tapk-read.txt).
+- Super+Space with us and ru, then Super and A at 0.05 s: 6 of 6 switches, lens key received 6 of 6 (before 5 of 6
+  and 5 of 6: the switch right after compiz's restart did not take). Super with 1 at 0.05 s: handled 3 of 3 (before
+  0 of 3 received). Super with 8 and 9 (no icon): received, no launcher action, as before. Alt+F2: the command lens
+  opens and Escape closes it, 3 of 3, from a repeat without the tracer (b28-owed3-read.txt, a29-owed3-read.txt,
+  pictures/before-alt-f2.png, after-alt-f2.png). compiz ended with an abort and was restarted by the session once
+  during these rows on each build, on the published +unity28 as well (UNITY-20261226-001).
+- smoke before and on +unity29: equal. Stack comparison on +unity29: the five unity packages differ; after each way
+  back to +unity28 from the repository and a new login: 0 of 59 differ (way-back.txt).
+The whole after run in one file: ../raw/install-after-run.txt.
+Not tested: a real keyboard; a stock system; unity's own lock screen (not used with our locker); traced rows with layouts
+other than us and fr (ru, gr and the other sets by pictures only); no unit test exists for the order of the two loops.

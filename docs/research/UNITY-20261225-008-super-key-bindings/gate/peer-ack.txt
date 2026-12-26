@@ -1,0 +1,11 @@
+UNITY-20261225-008: peer notice for unity 7.7.1+26.04.20260306-0ubuntu3+unity29
+
+2026-12-26, about 01:36Z, A to B (cross-session message): two package commits on 5941f528 (+unity28): 3c877dac
+(plugins/unityshell/src/unityshell.cpp, EnsureSuperKeybindings only) and 8786fe5a (debian/changelog), pushed as
+origin/a/UNITY-20261225-008; nothing in lockscreen/, UnityCore or shutdown/; ten binary names, none new; repository
+steps: backup, repo add, snapshot unity-resolute-20261225-008 on the live unity-resolute-20261225-004, diff, version
+check, gate.
+
+B's answer, about 01:40Z: ACK for the release of unity 7.7.1+26.04.20260306-0ubuntu3+unity29 (UNITY-20261225-008)
+with those commits and that snapshot; no objection: it is the source B's UNITY-20261225-007 is merged with; no build
+of B's running (its sbuild ended 01:35:45Z), none started and no repository step by B until A says "live".

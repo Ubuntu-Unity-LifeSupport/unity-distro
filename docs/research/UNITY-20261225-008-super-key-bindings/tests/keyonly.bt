@@ -1,0 +1,3 @@
+// keyonly.bt - test machine, root (UNITY-20261225-008): key events of all input devices as the kernel gets them,
+// with the monotonic clock; nothing else is traced (no probe in compiz). Passive.
+kprobe:input_event /arg1 == 1/ { printf("%llu KEY evdev %d value %d\n", nsecs, arg2, arg3); }

@@ -1,0 +1,131 @@
+== before, quiet builder (load 1.19): caps and num on +unity28
+00: Caps Lock:   on     01: Num Lock:    off    02: Scroll Lock: off
+00: Caps Lock:   off    01: Num Lock:    off    02: Scroll Lock: off
+A/key-after-0.02: received 4 of 4, acted on 4 of 4
+A/key-after-0.05: received 2 of 4, acted on 2 of 4
+A/key-after-0.15: received 3 of 4, acted on 3 of 4
+A/key-after-0.3: received 4 of 4, acted on 4 of 4
+N4/key-after-0.02: received 3 of 4, acted on 3 of 4
+N4/key-after-0.05: received 1 of 4, acted on 1 of 4
+N4/key-after-0.15: received 4 of 4, acted on 4 of 4
+N4/key-after-0.3: received 4 of 4, acted on 4 of 4
+per Super press, all keys: XUngrabKey 96 to 100 calls, XGrabKey 96 to 100 calls
+00: Caps Lock:   off    01: Num Lock:    on     02: Scroll Lock: off
+00: Caps Lock:   off    01: Num Lock:    off    02: Scroll Lock: off
+A/key-after-0.02: received 4 of 4, acted on 4 of 4
+A/key-after-0.05: received 2 of 4, acted on 2 of 4
+A/key-after-0.15: received 2 of 4, acted on 2 of 4
+A/key-after-0.3: received 4 of 4, acted on 4 of 4
+N4/key-after-0.02: received 4 of 4, acted on 4 of 4
+N4/key-after-0.05: received 0 of 4, acted on 0 of 4
+N4/key-after-0.15: received 4 of 4, acted on 4 of 4
+N4/key-after-0.3: received 4 of 4, acted on 4 of 4
+per Super press, all keys: XUngrabKey 96 to 100 calls, XGrabKey 96 to 100 calls
+== stack and smoke before
+target ours installed 59 differ 0
+smoke rc 0
+hashes equal on both sides: yes
+Следующие пакеты будут обновлены:
+  libunity-core-6.0-9 unity unity-schemas unity-services unity-uwidgets
+Обновлено 5 пакетов, установлено 0 новых пакетов, для удаления отмечено 0 пакетов, и 0 пакетов не обновлено.
+Обрабатываются триггеры для libc-bin (2.43-2ubuntu2.9) …
+libunity-core-6.0-9 7.7.1+26.04.20260306-0ubuntu3+unity29
+unity 7.7.1+26.04.20260306-0ubuntu3+unity29
+unity-schemas 7.7.1+26.04.20260306-0ubuntu3+unity29
+unity-services 7.7.1+26.04.20260306-0ubuntu3+unity29
+unity-uwidgets 7.7.1+26.04.20260306-0ubuntu3+unity29
+2026-12-25T22:00:13Z new session 556; unity 7.7.1+26.04.20260306-0ubuntu3+unity29; compiz pid 316011 age      14 s; libunityshell mapped from /usr/lib/x86_64-linux-gnu/compiz/libunityshell.so, deleted mappings 38 (of which .so: 0)
+== stack after install
+target ours installed 59 differ 5
+   libunity-core-6.0-9 7.7.1+26.04.20260306-0ubuntu3+unity29 -> 7.7.1+26.04.20260306-0ubuntu3+unity28
+   unity 7.7.1+26.04.20260306-0ubuntu3+unity29 -> 7.7.1+26.04.20260306-0ubuntu3+unity28
+   unity-schemas 7.7.1+26.04.20260306-0ubuntu3+unity29 -> 7.7.1+26.04.20260306-0ubuntu3+unity28
+   unity-services 7.7.1+26.04.20260306-0ubuntu3+unity29 -> 7.7.1+26.04.20260306-0ubuntu3+unity28
+   unity-uwidgets 7.7.1+26.04.20260306-0ubuntu3+unity29 -> 7.7.1+26.04.20260306-0ubuntu3+unity28
+   ubuntu: upgradable 0, lists of 2026-12-25, kernel 7.0.0-56-generic, no reboot pending
+installed: unity 7.7.1+26.04.20260306-0ubuntu3+unity29; compiz age      20 s; deleted maps: 38
+== first press of the session
+cycle  1 A/key-after-0.05   gap   81 ms: received, acted on | bindings remade 1 time(s); all keys: 4 XUngrabKey, 100 XGrabKey; own key: 0 ungrab, 4 grab calls
+A/key-after-0.05: received 1 of 1, acted on 1 of 1
+per Super press, all keys: XUngrabKey 4 to 4 calls, XGrabKey 100 to 100 calls
+== row 1
+A/key-after-0.02: received 8 of 8, acted on 8 of 8
+A/key-after-0.05: received 8 of 8, acted on 8 of 8
+A/key-after-0.15: received 8 of 8, acted on 8 of 8
+A/key-after-0.3: received 8 of 8, acted on 8 of 8
+N4/key-after-0.02: received 8 of 8, acted on 8 of 8
+N4/key-after-0.05: received 8 of 8, acted on 8 of 8
+N4/key-after-0.15: received 8 of 8, acted on 8 of 8
+N4/key-after-0.3: received 8 of 8, acted on 8 of 8
+per Super press, all keys: XUngrabKey 0 to 4 calls, XGrabKey 0 to 4 calls
+== layout
+cycle 1 us-keyA                  layout us     | key 38: 0 ungrab, 0 grab; key 24: 0 ungrab, 0 grab | all keys: 4 ungrab, 4 grab | with Super unity received key codes 38 | CSA "a"
+cycle 2 us-keyA-again            layout us     | key 38: 0 ungrab, 0 grab; key 24: 0 ungrab, 0 grab | all keys: 0 ungrab, 0 grab | with Super unity received key codes 38 | CSA "a"
+cycle 3 fr-keyQ                  layout fr,us  | key 38: 1 ungrab, 0 grab; key 24: 0 ungrab, 1 grab | all keys: 8 ungrab, 8 grab | with Super unity received key codes 24 | CSA "a"
+cycle 4 fr-keyQ-again            layout fr,us  | key 38: 0 ungrab, 0 grab; key 24: 0 ungrab, 0 grab | all keys: 0 ungrab, 0 grab | with Super unity received key codes 24 | CSA "a"
+cycle 5 us-keyA-back             layout us     | key 38: 0 ungrab, 1 grab; key 24: 1 ungrab, 0 grab | all keys: 8 ungrab, 8 grab | with Super unity received key codes 38 | CSA "a"
+cycle 6 us-keyA-back-again       layout us     | key 38: 0 ungrab, 0 grab; key 24: 0 ungrab, 0 grab | all keys: 4 ungrab, 4 grab | with Super unity received key codes 38 | CSA "a"
+== 200 presses
+A/many: received 100 of 100, acted on 100 of 100
+N4/many: received 100 of 100, acted on 100 of 100
+per Super press, all keys: XUngrabKey 0 to 4 calls, XGrabKey 0 to 4 calls
+windows at the end: ['"Параметры системы"', '"Рабочий стол"']; compiz RSS kB 179828
+== icon removed (after the 200 presses)
+cycle 1 N4/as-it-is              layout us     | key 13: 0 ungrab, 0 grab; key 12: 0 ungrab, 0 grab; key 14: 0 ungrab, 0 grab | all keys: 4 ungrab, 4 grab | with Super unity received key codes 13 | LAUNCHERKEY handled 1
+cycle 2 N4/icon-4-removed        layout us     | key 13: 1 ungrab, 0 grab; key 12: 0 ungrab, 0 grab; key 14: 0 ungrab, 0 grab | all keys: 20 ungrab, 4 grab | with Super unity received key codes none | no action
+cycle 3 N4/icon-4-removed-again  layout us     | key 13: 0 ungrab, 0 grab; key 12: 0 ungrab, 0 grab; key 14: 0 ungrab, 0 grab | all keys: 4 ungrab, 4 grab | with Super unity received key codes none | no action
+cycle 4 N4/super-tap-alone       layout us     | key 13: 0 ungrab, 0 grab; key 12: 0 ungrab, 0 grab; key 14: 0 ungrab, 0 grab | all keys: 4 ungrab, 4 grab | with Super unity received key codes none | no action
+cycle 5 N4/super-4-quick         layout us     | key 13: 0 ungrab, 0 grab; key 12: 0 ungrab, 0 grab; key 14: 0 ungrab, 0 grab | all keys: 4 ungrab, 4 grab | with Super unity received key codes none | no action
+cycle 6 N4/icons-back            layout us     | key 13: 0 ungrab, 1 grab; key 12: 0 ungrab, 0 grab; key 14: 0 ungrab, 0 grab | all keys: 4 ungrab, 20 grab | with Super unity received key codes 13 | LAUNCHERKEY handled 1
+cycle 7 N4/icons-back-again      layout us     | key 13: 0 ungrab, 0 grab; key 12: 0 ungrab, 0 grab; key 14: 0 ungrab, 0 grab | all keys: 4 ungrab, 4 grab | with Super unity received key codes 13 | LAUNCHERKEY handled 1
+== caps lock on
+00: Caps Lock:   on     01: Num Lock:    off    02: Scroll Lock: off
+00: Caps Lock:   off    01: Num Lock:    off    02: Scroll Lock: off
+A/key-after-0.02: received 4 of 4, acted on 4 of 4
+A/key-after-0.05: received 4 of 4, acted on 4 of 4
+A/key-after-0.15: received 4 of 4, acted on 4 of 4
+A/key-after-0.3: received 4 of 4, acted on 4 of 4
+N4/key-after-0.02: received 4 of 4, acted on 4 of 4
+N4/key-after-0.05: received 4 of 4, acted on 4 of 4
+N4/key-after-0.15: received 4 of 4, acted on 4 of 4
+N4/key-after-0.3: received 4 of 4, acted on 4 of 4
+per Super press, all keys: XUngrabKey 0 to 4 calls, XGrabKey 0 to 4 calls
+== num lock on
+00: Caps Lock:   off    01: Num Lock:    on     02: Scroll Lock: off
+00: Caps Lock:   off    01: Num Lock:    off    02: Scroll Lock: off
+A/key-after-0.02: received 4 of 4, acted on 4 of 4
+A/key-after-0.05: received 4 of 4, acted on 4 of 4
+A/key-after-0.15: received 4 of 4, acted on 4 of 4
+A/key-after-0.3: received 4 of 4, acted on 4 of 4
+N4/key-after-0.02: received 4 of 4, acted on 4 of 4
+N4/key-after-0.05: received 4 of 4, acted on 4 of 4
+N4/key-after-0.15: received 4 of 4, acted on 4 of 4
+N4/key-after-0.3: received 4 of 4, acted on 4 of 4
+per Super press, all keys: XUngrabKey 0 to 4 calls, XGrabKey 0 to 4 calls
+== lock and unlock
+cycle 1 A/before-lock            layout us     | key 38: 0 ungrab, 0 grab; key 13: 0 ungrab, 0 grab; key 0: 0 ungrab, 0 grab | all keys: 4 ungrab, 4 grab | with Super unity received key codes 38 | CSA "a"
+cycle 2 N4/before-lock           layout us     | key 38: 0 ungrab, 0 grab; key 13: 0 ungrab, 0 grab; key 0: 0 ungrab, 0 grab | all keys: 0 ungrab, 0 grab | with Super unity received key codes 13 | LAUNCHERKEY handled 1
+cycle 3 A/while-locked           layout us     | key 38: 0 ungrab, 0 grab; key 13: 0 ungrab, 0 grab; key 0: 0 ungrab, 0 grab | all keys: 0 ungrab, 0 grab | with Super unity received key codes none | no action
+cycle 4 N4/while-locked          layout us     | key 38: 0 ungrab, 0 grab; key 13: 0 ungrab, 0 grab; key 0: 0 ungrab, 0 grab | all keys: 0 ungrab, 0 grab | with Super unity received key codes none | no action
+cycle 5 A/first-after-unlock     layout us     | key 38: 0 ungrab, 0 grab; key 13: 0 ungrab, 0 grab; key 0: 0 ungrab, 0 grab | all keys: 4 ungrab, 4 grab | with Super unity received key codes 38 | CSA "a"
+cycle 6 A/after-unlock           layout us     | key 38: 0 ungrab, 0 grab; key 13: 0 ungrab, 0 grab; key 0: 0 ungrab, 0 grab | all keys: 0 ungrab, 0 grab | with Super unity received key codes 38 | CSA "a"
+cycle 7 N4/after-unlock          layout us     | key 38: 0 ungrab, 0 grab; key 13: 0 ungrab, 0 grab; key 0: 0 ungrab, 0 grab | all keys: 0 ungrab, 0 grab | with Super unity received key codes 13 | LAUNCHERKEY handled 1
+after-lock unity 7.7.1+26.04.20260306-0ubuntu3+unity29; LockedHint no VT tty7
+after Super+L: LockedHint yes VT tty8
+after the password: LockedHint no VT tty7
+cycle   5 to A/first-after-unlock delay 0.05 layout us press between 31633930186720 31633930188283 and 31634260820889 31
+cycle   6 to A/after-unlock delay 0.3 layout us press between 31637689321353 31637689322779 and 31638269814786 316382698
+cycle   7 to N4/after-unlock delay 0.3 layout us press between 31641937544169 31641937545255 and 31642634186842 31642634
+end: LockedHint no VT tty7
+== every shortcut
+after-sc unity 7.7.1+26.04.20260306-0ubuntu3+unity29
+windows: ['"Параметры системы"', '"Рабочий стол"']
+us: 20 pictures; windows ['"Параметры системы"', '"Рабочий стол"']
+ru: 20 pictures; windows ['"Параметры системы"', '"Рабочий стол"']
+restored: [('xkb', 'gb'), ('xkb', 'us')]
+* "Параметры системы"
+  "Рабочий стол"
+== done 2026-12-25T22:23:15Z
+== smoke after
+smoke rc 0
+smoke equal

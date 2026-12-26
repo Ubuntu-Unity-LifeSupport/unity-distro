@@ -1,0 +1,14 @@
+#!/usr/bin/bpftrace
+// count.bt - test machine, root (UNITY-20261225-008): passive view of compiz around Super presses.
+// Kernel key events; the key events unity's plugin receives; unity's remaking of its Super bindings; every XGrabKey and
+// XUngrabKey of compiz (key code and modifier mask); the Dash's activation check and the launcher's key handler result.
+kprobe:input_event /arg1 == 1/ { printf("%llu KEY evdev %d value %d\n", nsecs, arg2, arg3); }
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:_ZN5unity11UnityScreen11handleEventEP7_XEvent
+{ $t = *(int32 *)arg1; if ($t == 2 || $t == 3) { printf("%llu EV %s code %d state 0x%x\n", nsecs, $t == 2 ? "press" : "release", *(uint32 *)(arg1 + 84), *(uint32 *)(arg1 + 80)); }
+  if ($t == 34) { printf("%llu EV MappingNotify\n", nsecs); } }
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:_ZN5unity11UnityScreen22EnsureSuperKeybindingsEv { printf("%llu ENSURE enter\n", nsecs); }
+uretprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:_ZN5unity11UnityScreen22EnsureSuperKeybindingsEv { printf("%llu ENSURE return\n", nsecs); }
+uprobe:/usr/lib/x86_64-linux-gnu/libX11.so.6:XGrabKey /comm == "compiz"/ { printf("%llu XGrabKey %d mods 0x%x\n", nsecs, arg1, arg2); }
+uprobe:/usr/lib/x86_64-linux-gnu/libX11.so.6:XUngrabKey /comm == "compiz"/ { printf("%llu XUngrabKey %d mods 0x%x\n", nsecs, arg1, arg2); }
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:_ZN5unity4dash10Controller23CheckShortcutActivationEPKc { printf("%llu CSA \"%s\"\n", nsecs, str(arg1)); }
+uretprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:_ZN5unity8launcher10Controller22HandleLauncherKeyEventEmjm { printf("%llu LAUNCHERKEY handled %d\n", nsecs, retval & 0xff); }
