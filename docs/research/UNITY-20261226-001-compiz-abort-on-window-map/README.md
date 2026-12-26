@@ -1,9 +1,13 @@
 # UNITY-20261226-001: compiz ended with an abort and restarted when a window disappeared while it was being shown
 
-Package: compiz 1:0.9.14.2+25.10.20250930-0ubuntu3+unity4 (on the published +unity3). Found on 2026-12-26 by rows of
+Package: compiz 1:0.9.14.2+25.10.20250930-0ubuntu3+unity4 (on the published +unity3), published
+2026-12-26T05:27:52Z; live check: `gate/target-verification.txt`. Found on 2026-12-26 by rows of
 UNITY-20261225-008. Test machine: VirtualBox, the fully published stack. Build records: `build/`; gate files:
-`gate/`; pictures: `pictures/`. The traces and the detailed records of this task are kept outside this repository
-for now.
+`gate/`; pictures: `pictures/`; the measuring row with its scripts, tracer, traces and run files: `measure/`; the
+design, the Design Challenger's record, the reading of the core and the searches: `records/`. The detailed records
+of this task were put into this repository on 2026-12-26 with the project owner's word, after the fix was
+published. The scripts in `measure/` are as they ran, with their paths, except that one word was taken out of
+their header comments. The core file itself is not here.
 
 ## What the user saw
 
@@ -19,13 +23,19 @@ The same crash has been reported for Unity and compiz on Launchpad before, with 
 read. (Pages read on 2026-12-26.) Upstream's present tree and Ubuntu's newest series have the same code, and
 Debian ships another code line, so there is no newer version to take the fix from.
 
-## Cause, at the level of the change
+## Cause
 
 When compiz takes a window under management (`PrivateWindow::reparent()` in `src/window.cpp`) it holds the X
 server and asks it two questions about the window tree. It did not look whether the questions had been answered.
 When the window had just disappeared the first question failed, compiz went on with values nobody had set, and
 the C library ended the process. Because compiz held the server at that moment, every program's display stood
 still until the process was gone.
+
+In detail (`records/core-reading.md`, `records/design.md`): the abort is glibc's "free(): invalid pointer" from
+`XFree (children)` at `src/window.cpp:6982`, right after an unchecked `XQueryTree`; in the core all four outputs
+of that call still hold leftover stack contents, and the tracer shows the call returning 0. Why the window can
+disappear although compiz holds the server at that moment is read in the X server's source and not traced: a
+client that exits is closed down, and its windows destroyed, also under another client's grab.
 
 ## The change
 
@@ -49,8 +59,11 @@ minimized).
 ## Measured
 
 The measuring row: 15 key presses, each followed by a picture taken with the screenshot program, with our passive
-tracer attached to compiz, beside a package build that loads the builder. The same script, tracer and press
-count before and after.
+tracer attached to compiz (`measure/q.bt`: one line for each of the two questions' results, with the window, and
+for each entry and return of the function), beside a package build that loads the builder (`measure/row.sh`,
+`measure/owed3.py`). The same script, tracer and press count before and after. Run files: `measure/bf-run.txt`
+(before), `af-run.txt`, `ag-run.txt` (after), `after-failed-calls.txt`; the journal lines of every abort:
+`measure/journal-abort-lines.txt`.
 
 | | Published +unity3 | +unity4 (gated build) |
 |---|---|---|
@@ -68,20 +81,23 @@ count before and after.
   time it was entered it ran through with both questions answered in three cases; in the other three the next
   entry returned early without reaching the questions (the trace does not say by which way out), as about half of
   all entries do in every run, and a later entry in the same run ran through. The server had been released each time. compiz's process was the same from the first run to the last.
+- In the live check on the published build, beside a load build (`measure/lv-run.txt`): 2 more runs, 3 failed
+  questions, 3 survived, 0 aborts, one compiz process. With them: 9 survived of 9 on +unity4.
 - After each of the ten runs: another program got its answer from the X server in 0.02 to 0.04 s (the server is
   not held); the active window was the live settings window; the window list had no window of the screenshot
   program; the launcher had its four icons and no extra one (pictures looked at); a Super tap opened the Dash and
   typed text arrived in it; bamfdaemon, the panel service and the settings daemon were the same processes.
 - Without the tracer the published +unity3 did not abort in any of our rows: 200 pictures with the screenshot
   program and 200 presses of the PrintScreen key on a quiet builder, and the same beside a load build: 0 aborts in
-  800. The tracer slows compiz down, which makes the event more likely;
+  800. The tracer adds delay inside the function, between the reading of the window's attributes and the first
+  question, which is where the window can disappear, so it makes the event more likely;
   that is why the measuring row has it, and why a user will meet the abort far less often than the row does.
 
 ## Other rows on +unity4 (ordinary programs, no tracer)
 
 The same scripts were run on +unity4 and, after the way back, on the published +unity3 (`raw/regress-*.txt`,
-`raw/regress2-*.txt`, picture sheets `pictures/regress-unity4-1.png`, `-2.png`). The scripts themselves are kept
-with the task's other records.
+`raw/regress2-*.txt`, picture sheets `pictures/regress-unity4-1.png`, `-2.png`; scripts `measure/regress.py`,
+`regress2.py`, `regress3.py`).
 
 - Windows opened and closed: xterm, the terminal, a file manager window, a dialog; Writer opened, restored,
   minimized, brought back with Alt+Tab, maximised; a fullscreen terminal with a dialog mapped over it; a terminal
@@ -98,8 +114,8 @@ with the task's other records.
   shell) and the screenshot program's short-lived entry (caught 3 times on +unity4, 6 times on +unity3) are set
   aside.
 - Popup windows mapped right after their creation, read with xwininfo while they are up (`raw/regress3-re-unity3.txt`):
-  the notification bubble and an editor's context menu (Shift+F10) are override-redirect windows. Run on +unity3;
-  on +unity4 owed for the live check on the published build.
+  the notification bubble and an editor's context menu (Shift+F10) are override-redirect windows, on +unity3 and, in the live check, on the published +unity4
+  (`raw/regress3-rf-live-unity4.txt`, `pictures/live-bubble.png`, `live-context-menu.png`).
 - Pictures without a tracer on +unity4 (`raw/plain-loops.txt`): 200 with the screenshot program and 200 presses of
   the PrintScreen key on a quiet builder, and the same beside a load build: 800 pictures, 0 aborts, one compiz
   process throughout. (The same four loops on +unity3: 0 aborts as well; see above.) "Quiet" and "beside a load
@@ -115,8 +131,8 @@ with the task's other records.
 
 ## Run and owed
 
-Against the test rows of the approved design and the Design Challenger's conditions (the design is kept with the
-task's other records; the numbers are its own).
+Against the test rows of the approved design and the Design Challenger's conditions (`records/design.md`,
+`records/design-challenger.md`; the numbers are theirs).
 
 | Row | State |
 |---|---|
@@ -132,8 +148,8 @@ task's other records; the numbers are its own).
 | C1. Tracer as the Design Challenger asked, the same script before and after, a fresh before | done |
 | C2. Text corrections of the design | done |
 | C3. Named as read, not run: the second question's failure, the lack-of-memory cases, the override-redirect way out | named in "Limits" |
-| C4. After each survived failure: active window live and keys arrive, the server not held, no leftover icon | run per run; plus the Dash, bamfdaemon and the panel service. The typed text went into the Dash, not into the active window: a key into the active window after a survived failure is owed (a key into a focused terminal was typed after the compiz restart of the regression row) |
-| C5. A window that withdraws and maps itself again; an override-redirect window mapped right after creation; compiz restart with a minimized and a shaded window; the picture loop under load without the tracer | run; the override-redirect popups on +unity3 only so far, on +unity4 owed for the live check |
+| C4. After each survived failure: active window live and keys arrive, the server not held, no leftover icon | run per run; plus the Dash, bamfdaemon and the panel service. The typed text went into the Dash, not into the active window; a command typed into the active terminal after runs with survived failures: in the live check on the published build (3 survived failures in 2 runs, the command ran both times) |
+| C5. A window that withdraws and maps itself again; an override-redirect window mapped right after creation; compiz restart with a minimized and a shaded window; the picture loop under load without the tracer | run; the override-redirect popups on +unity3 and, in the live check, on +unity4 |
 | C6. Stack comparison, clock and idle lock before each series | done before the first series and around the installations; the readings before the first series were not kept as files |
 | C7. The branch starts from the source of the published +unity3 | done (`4d7ead5`) |
 
@@ -172,7 +188,7 @@ live `unity-resolute-20261225-008`: 25 records added, nothing removed or changed
 ## Seen by the way (not changed here)
 
 - UNITY-20261226-002: findings in Unity's plugin and in compiz from the reading done for this task, in their own
-  task.
+  task; they are not listed here.
 - With the PrintScreen key pressed every 1.5 s on a loaded machine, 2 of 200 presses made no picture (one of the
   three uncounted loops above): the
   screenshot program was still running from the press before and its second instance refused to start (two lines
