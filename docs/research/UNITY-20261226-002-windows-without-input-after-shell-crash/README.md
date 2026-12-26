@@ -1,6 +1,7 @@
 # UNITY-20261226-002: windows without input after the desktop shell crashed
 
-Package: unity 7.7.1+26.04.20260306-0ubuntu3+unity31 (on the published +unity30). Found while reading the crash of
+Package: unity 7.7.1+26.04.20260306-0ubuntu3+unity31 (on the published +unity30), published
+2026-12-26T11:02:22Z; live check: `gate/target-verification.txt`. Found while reading the crash of
 UNITY-20261226-001. Test machine: VirtualBox, the fully published stack, 2026-12-26. Raw output: `raw/`; scripts:
 `measure/`; design, review and search: `records/`; the unit test's run: `unit-test/`.
 
