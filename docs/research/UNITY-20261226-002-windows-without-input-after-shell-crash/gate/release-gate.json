@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261226-002",
+  "package": "unity",
+  "target_series": "resolute",
+  "candidate_version": "7.7.1+26.04.20260306-0ubuntu3+unity31",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/a/unity-distro-1226-002/packages/unity",
+  "source_remote_ref": "origin/a/UNITY-20261226-002",
+  "source_commit": "b6c25e8ca767bde52c24afc5238dc39bfffd36a9",
+  "source_tree_hash": "5d4a32ba4033b213699989bdcced679bf501dbd7",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "PASS, REVIEWED: round 1 PASS WITH CONDITIONS (records, wording and a missing pointer row; no defect in the patch), round 2 on the corrected card, see verifier.md. The verifier operated no VM: it read the patch and the code around it, recounted the rows from the raw files, compared the mutants, the .deb hashes and the manifest. All rows from the test machine are the implementer's and were not repeated by the verifier.",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261226-002"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261226-002-windows-without-input-after-shell-crash/build/UNITY-20261226-002-unity-build-manifest.json",
+    "sha256": "27da0fd3f800f89ba3b0179c619c16ffeb633eec272ec968cad040bcdd07b4dc"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261226-002-windows-without-input-after-shell-crash/gate/evidence-manifest.json",
+    "sha256": "2d2a5f5566a92144cc025c330b8582ae130b21d440f3bab9e6304a898a6afc08"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261226-002-windows-without-input-after-shell-crash/gate/target-test.txt",
+        "sha256": "fdfa981acc19067ef7306270b63bc6a02ca1bd9acd4571ae02d4c9defe389590"
+      },
+      "debs": {
+        "libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity31_amd64.deb": "44666735a19e391a819a416c4a7c329ef28cf6294f1c23b3c175bbba87b1ec62",
+        "unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity31_all.deb": "8a9d92830ca1a4cee32924038fd1dc5c3539472ad0df7ae09de24c04f1359dfa",
+        "unity-services_7.7.1+26.04.20260306-0ubuntu3+unity31_amd64.deb": "dd3b4bcbd6f7922d5afc5f383ab9c6dba6f2b75112741a85ce6f2c1acbf972d8",
+        "unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity31_all.deb": "b65bbd7a41067e38d7e238860cee8fb0c3fe61fdea174a999997e2b7bcd41cdc",
+        "unity_7.7.1+26.04.20260306-0ubuntu3+unity31_amd64.deb": "4dc4e6ca49f08bfe0090808f6c2b22015d0c966aaddd3cd53f8a5959973351c8"
+      }
+    }
+  }
+}
