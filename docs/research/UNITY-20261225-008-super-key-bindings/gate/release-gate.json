@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261225-008",
+  "package": "unity",
+  "target_series": "resolute",
+  "candidate_version": "7.7.1+26.04.20260306-0ubuntu3+unity29",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/a/unity-distro-1225-008/packages/unity",
+  "source_remote_ref": "origin/a/UNITY-20261225-008",
+  "source_commit": "8786fe5aa9e58a8cc7d1dee536446c5a825fe9ad",
+  "source_tree_hash": "c6863baa5ab4f0a920398fcb6b51ef195e695391",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "PASS, REVIEWED: round 1 INCOMPLETE (records and missing rows; no finding against the fix), round 2 PASS. The verifier operated no VM: it read the patch and the code around it, recounted the grab and ungrab calls and the received presses from the raw traces, paired the Super press and release times of the tap rows from the kernel traces independently of the implementer's reader, re-ran the picture readings of the tap and lens rows, compared .deb hashes with the manifest, and checked the card's tables and its run-and-owed list against the raw files and the design's 18 rows. All rows from the test machine are the implementer's and were not repeated by the verifier.",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261225-008"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261225-008-super-key-bindings/build/UNITY-20261225-008-unity-build-manifest.json",
+    "sha256": "0c2d2aefcf89198bacd83f426968f2bc358e78a003fc18e1b8d247aa4498073a"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261225-008-super-key-bindings/gate/evidence-manifest.json",
+    "sha256": "8a35c74334e86b1811d8d1c0905cf1e8039eee30268e8bb9d0965a5d3b6a848b"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261225-008-super-key-bindings/gate/target-test.txt",
+        "sha256": "96a09d1aefecfffa193309e9d998a46d4cbfc6ff594ebbaff1f3406f30bd2d81"
+      },
+      "debs": {
+        "libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity29_amd64.deb": "1b50ba296736118a2b4bb71c030a8b1f32d0b94210ec6ab05a094dcd528d0588",
+        "unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity29_all.deb": "5502a381c86815e15ed3d4374fbde844892e98e93f919b748dd37508e5985eeb",
+        "unity-services_7.7.1+26.04.20260306-0ubuntu3+unity29_amd64.deb": "a51451a9eddbb9ed6180f4bc24bb2d0e401dda12a574728e9224d5136c13e3c2",
+        "unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity29_all.deb": "ff59bbbbb9487d7d333e0691e3deaaf7e535c5608675b51702432774d4e6e1d2",
+        "unity_7.7.1+26.04.20260306-0ubuntu3+unity29_amd64.deb": "f5c11b41972078fc925c15257e3e0acbb8b02d1c254a52a4ee8afca671e09fc1"
+      }
+    }
+  }
+}
