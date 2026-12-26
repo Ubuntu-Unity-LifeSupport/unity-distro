@@ -1,0 +1,24 @@
+-- step state 11:18:17
+lightdm-gtk-greeter	2.0.9-0ubuntu3.1
+86f2add0a0668d34103c7a495ca0b07551e2781e72a005580e73db61fede53e1  /usr/sbin/lightdm-gtk-greeter
+c4e927dd11f1795a25e0924913993e56fc0c5f0dd2f4e98cd4c0c2b9aaa886ab  /etc/default/keyboard
+6b487b1e30a0b4cd00d78969377fe402b033f72ac4fa6d2520655d3b6b784a38  /etc/X11/xorg.conf.d/00-keyboard.conf
+c54826310c7942eb00bf5a82d8ae3f78764173b79c58de8e8368ea3bbb6e32a3  /etc/lightdm/lightdm-gtk-greeter.conf
+c4e927dd11f1795a25e0924913993e56fc0c5f0dd2f4e98cd4c0c2b9aaa886ab  /root/keyboard.before-1225-005
+6b487b1e30a0b4cd00d78969377fe402b033f72ac4fa6d2520655d3b6b784a38  /root/00-keyboard.conf.before-1225-005
+ls: cannot access '/etc/lightdm/lightdm-gtk-greeter.conf.d': No such file or directory
+-- step install 11:18:18
+ac750a69e81a223eb0dc4c64df9f2a0cce9b8a00ac1cd04576d9673570fdf29a
+ac750a69e81a223eb0dc4c64df9f2a0cce9b8a00ac1cd04576d9673570fdf29a
+Inst lightdm-gtk-greeter [2.0.9-0ubuntu3.1] (2.0.9-0ubuntu3.1+unity1~test1 local-deb [amd64])
+rc=0
+lightdm-gtk-greeter	2.0.9-0ubuntu3.1+unity1~test1
+13
+Value: /usr/share/xgreeters/lightdm-gtk-greeter.desktop
+-- step config 11:18:36
+[greeter]
+indicators=~host;~spacer;~session;~layout;~language;~a11y;~clock;~power
+        Option "XkbLayout" "us,ru"
+        Option "XkbVariant" ","
+        Option "XkbOptions" "grp:alt_shift_toggle"
+XKBMODEL="pc105" XKBLAYOUT="us,ru" XKBVARIANT="" XKBOPTIONS="grp:alt_shift_toggle" -- step login-usru 11:18:36

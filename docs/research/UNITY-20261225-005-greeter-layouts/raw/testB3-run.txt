@@ -1,0 +1,51 @@
+-- step config 11:21:23
+[greeter]
+indicators=~host;~spacer;~session;~layout;~language;~a11y;~clock;~power
+        Option "XkbLayout" "us,ru"
+        Option "XkbVariant" ","
+        Option "XkbOptions" "grp:alt_shift_toggle"
+XKBMODEL="pc105" XKBLAYOUT="us,ru" XKBVARIANT="" XKBOPTIONS="grp:alt_shift_toggle" -- step login-usru 11:21:24
+== B1: system keyboard: XKBLAYOUT="us,ru" XKBVARIANT="" XKBOPTIONS="grp:alt_shift_toggle" ; user's sources [('xkb', 'us'), ('xkb', 'ru')]; accounts service InputSources: aa{ss} 2 1 "xkb" "us" 1 "xkb" "ru"
+  session before: group 0 layout us of us
+  greeter on display :0 (VT tty7): group 0 of layouts us,ru options grp:win_space_toggle,grp:alt_shift_toggle
+  greeter processes:       1 lightdm:/bin/sh;      1 lightdm:/usr/sbin/lightdm-gtk-greeter;
+  after Super+Space:  group 1 of layouts us,ru options grp:win_space_toggle,grp:alt_shift_toggle
+  after Super+Space:  group 0 of layouts us,ru options grp:win_space_toggle,grp:alt_shift_toggle
+  after Alt+Shift:    group 1 of layouts us,ru options grp:win_space_toggle,grp:alt_shift_toggle
+  after Alt+Shift:    group 0 of layouts us,ru options grp:win_space_toggle,grp:alt_shift_toggle
+  group when the password is typed: group 0 of layouts us,ru options grp:win_space_toggle,grp:alt_shift_toggle
+  after typing the password: session 1452; session layout group 0 layout us of us; sources [('xkb', 'us'), ('xkb', 'ru')] current uint32 0
+-- step lock-usru 11:22:10
+== B2: session layout group 0 layout us of us; sources [('xkb', 'us'), ('xkb', 'ru')]
+  locked: yes, VT tty8
+  lock screen display :1: group 0 of layouts us,ru options grp:win_space_toggle,grp:alt_shift_toggle
+  greeter processes:       1 lightdm:/bin/sh;      1 lightdm:/usr/sbin/lightdm-gtk-greeter;      1 mike:/lib64/ld-linux-x86-64.so.2;      1 mike:/usr/lib/x86_64-linux-gnu/indicator-application/indicator-application-service;      1 mike:/usr/lib/x86_64-linux-gn
+  after Super+Space:  group 1 of layouts us,ru options grp:win_space_toggle,grp:alt_shift_toggle
+  after Super+Space:  group 0 of layouts us,ru options grp:win_space_toggle,grp:alt_shift_toggle
+  after Alt+Shift:    group 1 of layouts us,ru options grp:win_space_toggle,grp:alt_shift_toggle
+  after Alt+Shift:    group 0 of layouts us,ru options grp:win_space_toggle,grp:alt_shift_toggle
+  after typing the password: locked no, VT tty7, session layout group 0 layout us of us
+-- step system-gb 11:22:32
+XKBLAYOUT="gb"
+-- step login-gb 11:22:33
+== B3: system keyboard: XKBLAYOUT="gb" XKBVARIANT="" XKBOPTIONS="" ; user's sources [('xkb', 'us'), ('xkb', 'ru')]; accounts service InputSources: aa{ss} 2 1 "xkb" "us" 1 "xkb" "ru"
+  session before: group 0 layout us of us
+  greeter on display :0 (VT tty7): group 0 of layouts gb options grp:win_space_toggle
+  greeter processes:       1 lightdm:/bin/sh;      1 lightdm:/usr/sbin/lightdm-gtk-greeter;
+  after Super+Space:  group 0 of layouts gb options grp:win_space_toggle
+  after Super+Space:  group 0 of layouts gb options grp:win_space_toggle
+  after Alt+Shift:    group 0 of layouts gb options grp:win_space_toggle
+  after Alt+Shift:    group 0 of layouts gb options grp:win_space_toggle
+  group when the password is typed: group 0 of layouts gb options grp:win_space_toggle
+  after typing the password: session 1458; session layout group 0 layout us of us; sources [('xkb', 'us'), ('xkb', 'ru')] current uint32 0
+-- step lock-gb 11:23:16
+== B4: session layout group 0 layout us of us; sources [('xkb', 'us'), ('xkb', 'ru')]
+  locked: yes, VT tty8
+  lock screen display :1: group 0 of layouts gb options grp:win_space_toggle
+  greeter processes:       1 lightdm:/bin/sh;      1 lightdm:/usr/sbin/lightdm-gtk-greeter;      1 mike:/lib64/ld-linux-x86-64.so.2;      1 mike:/usr/lib/x86_64-linux-gnu/indicator-application/indicator-application-service;      1 mike:/usr/lib/x86_64-linux-gn
+  after Super+Space:  group 0 of layouts gb options grp:win_space_toggle
+  after Super+Space:  group 0 of layouts gb options grp:win_space_toggle
+  after Alt+Shift:    group 0 of layouts gb options grp:win_space_toggle
+  after Alt+Shift:    group 0 of layouts gb options grp:win_space_toggle
+  after typing the password: locked no, VT tty7, session layout group 0 layout us of us
+rows done 11:23:37

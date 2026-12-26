@@ -1,0 +1,15 @@
+#!/bin/bash
+# backB.sh - builder (UNITY-20261225-005): Ubuntu's greeter back; the us,ru rows with "~layout" on it (login, lock); then the
+# configuration back byte for byte, one login and one lock and unlock, the user's settings back, comparison.
+cd /home/claude/work/a/1225-005 || exit 1
+chk() { echo "-- step $1 $(date -u +%T)"; }
+chk package; ssh target 'sudo apt-get install -s --no-remove --allow-downgrades lightdm-gtk-greeter=2.0.9-0ubuntu3.1 2>&1 | LC_ALL=C grep "^Inst\|^Remv\|^E:"; sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-remove --allow-downgrades lightdm-gtk-greeter=2.0.9-0ubuntu3.1 > /tmp/tb.log 2>&1; echo rc=$?; dpkg-query -W lightdm-gtk-greeter; sha256sum /usr/sbin/lightdm-gtk-greeter; sudo sed -i "s/^XKBLAYOUT=.*/XKBLAYOUT=\"us,ru\"/; s/^XKBOPTIONS=.*/XKBOPTIONS=\"grp:alt_shift_toggle\"/" /etc/default/keyboard; sudo sed -i "s/\"XkbLayout\" \"gb\"/\"XkbLayout\" \"us,ru\"/; s/\"XkbVariant\" \"\"/\"XkbVariant\" \",\"\n        Option \"XkbOptions\" \"grp:alt_shift_toggle\"/" /etc/X11/xorg.conf.d/00-keyboard.conf; ls /etc/lightdm/lightdm-gtk-greeter.conf.d'
+chk ubuntu-login; timeout 200 ssh target 'bash ~/p4/greetrow6.sh U1' > rows/testB-ubuntu-login.txt 2>&1; cut -c1-200 rows/testB-ubuntu-login.txt
+chk ubuntu-lock; timeout 200 ssh target 'bash ~/p4/lockrow6.sh U2 us' > rows/testB-ubuntu-lock.txt 2>&1; cut -c1-200 rows/testB-ubuntu-lock.txt
+timeout 60 scp -q "target:p4/U[12]-*.xwd" pics/
+chk config-back; ssh target 'sudo rm -f /etc/lightdm/lightdm-gtk-greeter.conf.d/99-test-1225-005.conf; sudo rmdir /etc/lightdm/lightdm-gtk-greeter.conf.d; sudo cp -a /root/keyboard.before-1225-005 /etc/default/keyboard; sudo cp -a /root/00-keyboard.conf.before-1225-005 /etc/X11/xorg.conf.d/00-keyboard.conf; export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus; gsettings set org.gnome.desktop.input-sources sources "[(\"xkb\", \"gb\"), (\"xkb\", \"us\")]"; gsettings set org.gnome.desktop.input-sources current 0; gsettings reset org.gnome.desktop.input-sources xkb-options'
+chk final-login; timeout 200 ssh target 'bash ~/p4/greetrow6.sh Z1' > rows/testB-final-login.txt 2>&1; grep "greeter on\|after typing" rows/testB-final-login.txt | cut -c1-200
+chk final-lock; timeout 200 ssh target 'bash ~/p4/lockrow6.sh Z2 gb' > rows/testB-final-lock.txt 2>&1; grep "locked" rows/testB-final-lock.txt | cut -c1-200
+chk state; ssh target 'export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus; gsettings reset org.gnome.desktop.session idle-delay; gsettings get org.gnome.desktop.session idle-delay; gsettings get org.gnome.desktop.input-sources sources; gsettings get org.gnome.desktop.input-sources xkb-options; dpkg-query -W lightdm-gtk-greeter; sha256sum /usr/sbin/lightdm-gtk-greeter /etc/default/keyboard /etc/X11/xorg.conf.d/00-keyboard.conf /etc/lightdm/lightdm-gtk-greeter.conf; ls -d /etc/lightdm/lightdm-gtk-greeter.conf.d 2>&1; dpkg --verify lightdm-gtk-greeter; rm -f ~/p4/*test1*.deb ~/p4/[BUZ][0-9]-*.xwd' | tee rows/testB-state-after.txt
+(cd /home/claude/unity-distro && python3 /home/claude/coordinator/tools/stackcmp.py target | tail -2)
+echo "done $(date -u +%T)"

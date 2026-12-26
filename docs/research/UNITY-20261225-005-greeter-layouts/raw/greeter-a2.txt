@@ -1,0 +1,11 @@
+== a2: system keyboard: XKBLAYOUT="gb" XKBVARIANT="" XKBOPTIONS="" ; user's sources [('xkb', 'us'), ('xkb', 'ru')]; accounts service InputSources: aa{ss} 2 1 "xkb" "us" 1 "xkb" "ru"
+  session before: group 0 layout us of us
+  greeter on display :0 (VT tty7): group 0 of layouts gb options grp:win_space_toggle
+  greeter processes:       1 lightdm:/bin/sh;      1 lightdm:/usr/lib/x86_64-linux-gnu/indicator-datetime/indicator-datetime-service;      1 lightdm:/usr/lib/x86_64-linux-gnu/indicator-power/indicator-power-service;      1 lightdm:/usr/lib/x86_64-linux-gnu/indicator-session/indicator-session-service;      1 lightdm:/usr/lib/x86_64-linux-gnu/indicator-sound/indicator-sound-service;      1 lightdm:/usr/libexec/indicator
+  after Super+Space:  group 0 of layouts gb options grp:win_space_toggle
+  after Super+Space:  group 0 of layouts gb options grp:win_space_toggle
+  after Ctrl+Shift:   group 0 of layouts gb options grp:win_space_toggle
+  after Alt+Shift:    group 0 of layouts gb options grp:win_space_toggle
+  after Caps Lock:    group 0 of layouts gb options grp:win_space_toggle
+  group when the password is typed: group 0 of layouts gb options grp:win_space_toggle
+  after typing the password: session 1268; session layout group 0 layout us of us; sources [('xkb', 'us'), ('xkb', 'ru')] current uint32 0

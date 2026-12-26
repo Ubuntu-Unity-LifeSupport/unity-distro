@@ -1,0 +1,47 @@
+-- step package 11:24:21
+Inst lightdm-gtk-greeter [2.0.9-0ubuntu3.1+unity1~test1] (2.0.9-0ubuntu3.1 Ubuntu:26.04/resolute [amd64])
+rc=0
+lightdm-gtk-greeter	2.0.9-0ubuntu3.1
+86f2add0a0668d34103c7a495ca0b07551e2781e72a005580e73db61fede53e1  /usr/sbin/lightdm-gtk-greeter
+99-test-1225-005.conf
+-- step ubuntu-login 11:24:35
+== U1: system keyboard: XKBLAYOUT="us,ru" XKBVARIANT="" XKBOPTIONS="grp:alt_shift_toggle" ; user's sources [('xkb', 'us'), ('xkb', 'ru')]; accounts service InputSources: aa{ss} 2 1 "xkb" "us" 1 "xkb" 
+  session before: group 0 layout us of us
+  greeter on display :0 (VT tty7): group 0 of layouts us options grp:win_space_toggle,grp:alt_shift_toggle
+  greeter processes:       1 lightdm:/bin/sh;      1 lightdm:/usr/sbin/lightdm-gtk-greeter;
+  after Super+Space:  group 0 of layouts us options grp:win_space_toggle,grp:alt_shift_toggle
+  after Super+Space:  group 0 of layouts us options grp:win_space_toggle,grp:alt_shift_toggle
+  after Alt+Shift:    group 0 of layouts us options grp:win_space_toggle,grp:alt_shift_toggle
+  after Alt+Shift:    group 0 of layouts us options grp:win_space_toggle,grp:alt_shift_toggle
+  group when the password is typed: group 0 of layouts us options grp:win_space_toggle,grp:alt_shift_toggle
+  after typing the password: session 1465; session layout group 0 layout us of us; sources [('xkb', 'us'), ('xkb', 'ru')] current uint32 0
+-- step ubuntu-lock 11:25:16
+== U2: session layout group 0 layout us of us; sources [('xkb', 'us'), ('xkb', 'ru')]
+  locked: yes, VT tty8
+  lock screen display :1: group 0 of layouts us options grp:win_space_toggle,grp:alt_shift_toggle
+  greeter processes:       1 lightdm:/bin/sh;      1 lightdm:/usr/sbin/lightdm-gtk-greeter;      1 mike:/lib64/ld-linux-x86-64.so.2;      1 mike:/usr/lib/x86_64-linux-gnu/indicator-application/indicat
+  after Super+Space:  group 0 of layouts us options grp:win_space_toggle,grp:alt_shift_toggle
+  after Super+Space:  group 0 of layouts us options grp:win_space_toggle,grp:alt_shift_toggle
+  after Alt+Shift:    group 0 of layouts us options grp:win_space_toggle,grp:alt_shift_toggle
+  after Alt+Shift:    group 0 of layouts us options grp:win_space_toggle,grp:alt_shift_toggle
+  after typing the password: locked no, VT tty7, session layout group 0 layout us of us
+-- step config-back 11:25:37
+-- step final-login 11:25:38
+  greeter on display :0 (VT tty7): group 0 of layouts gb options grp:win_space_toggle
+  after typing the password: session 1471; session layout group 0 layout gb of gb,us; sources [('xkb', 'gb'), ('xkb', 'us')] current uint32 0
+-- step final-lock 11:26:17
+  locked: yes, VT tty8
+  after typing the password: locked no, VT tty7, session layout group 0 layout gb of gb,us
+-- step state 11:26:38
+uint32 300
+[('xkb', 'gb'), ('xkb', 'us')]
+@as []
+lightdm-gtk-greeter	2.0.9-0ubuntu3.1
+86f2add0a0668d34103c7a495ca0b07551e2781e72a005580e73db61fede53e1  /usr/sbin/lightdm-gtk-greeter
+c4e927dd11f1795a25e0924913993e56fc0c5f0dd2f4e98cd4c0c2b9aaa886ab  /etc/default/keyboard
+6b487b1e30a0b4cd00d78969377fe402b033f72ac4fa6d2520655d3b6b784a38  /etc/X11/xorg.conf.d/00-keyboard.conf
+c54826310c7942eb00bf5a82d8ae3f78764173b79c58de8e8368ea3bbb6e32a3  /etc/lightdm/lightdm-gtk-greeter.conf
+ls: cannot access '/etc/lightdm/lightdm-gtk-greeter.conf.d': No such file or directory
+target ours installed 59 differ 0
+   ubuntu: upgradable 0, lists of 2026-12-26, kernel 7.0.0-56-generic, no reboot pending
+done 11:26:44
