@@ -40,7 +40,7 @@ Read in the code, then traced.
   The per-key grab repeats that; the per-key ungrab at the next Super press takes away the only grab the server has
   for that key, until the per-key grab puts it back. A key that arrives in between goes to the focused window.
 - Traced (`raw/before-row1-read.txt`): per Super press 96 to 100 `XUngrabKey` and 96 to 100 `XGrabKey` calls; for
-  the key's own code four of each (one per ignored-modifier combination). Every traced miss has the key inside the
+  the key's own code four of each for A (one per ignored-modifier combination) and eight for the digit 4 (the plain and the Shift binding share its key). Every traced miss has the key inside the
   time between its ungrab and its re-grab; the hits at the same gap had that time elsewhere (`raw/t8-l1-gaps.txt`).
 - On the first Super press of a session nothing is removed yet: 0 ungrab calls for the key, and the key at 81 ms was
   received (`raw/before-first-read.txt`, one press).
@@ -80,9 +80,14 @@ where before they had been removed first. No path there throws, as far as read.
 | CapsLock on, quiet builder, A / 4 | 4, 2, 3, 4 / 3, 1, 4, 4 of 4 | 4, 4, 4, 4 / 4, 4, 4, 4 of 4 |
 | NumLock on, quiet builder, A / 4 | 4, 2, 2, 4 / 4, 0, 4, 4 of 4 | 4, 4, 4, 4 / 4, 4, 4, 4 of 4 |
 | fr and us: the key of "a" | 38 released and 24 grabbed at the first press after the change, and back; the lens opens with the right key | the same, with 8 calls instead of 96 |
-| Lock (Super+L) and unlock | no grab calls and no keys while locked; shortcuts work after | the same; first press after the unlock received |
+| Lock (Super+L) and unlock | no grab calls and no keys while locked; after the unlock the quick first press was received, and of the four presses at 0.3 s around the lock three were not (a build was running) | no grab calls and no keys while locked; all five presses around the lock received |
 | compiz restarted in the session | not run | 16 of 16 received and acted on |
 | Launcher switcher: Tab tapped 1, 2, 4 times with Super held | first icon, Writer, Impress selected; Escape cancels | the same |
+| Super, then Shift+4 / keypad 4 / Shift+keypad 4, at 0.05 and 0.3 s, 3 each, traced | received 6, 4, 6 of 6 (keypad 4 at 0.05 s: 1 of 3); 96-100 calls per press | 6, 6, 6 of 6; 0-4 calls per press |
+| The 33 lens rows of UNITY-20261225-004 (us, ru, gr and the other layout sets) | the read of +unity28 from that task | 33 rows read, none differs |
+| Lock by idleness, then the password | locks, unlocks, stays unlocked (three runs) | the same (three runs) |
+| Plain Super tap, desktop focused, Dash opened, of 120 without a tracer | 108 | 112 |
+| The same with the key probe, of 60: taps held under 250 ms / held 250 ms or more | 59 of 59 opened / 0 of 1 | 54 of 54 opened / 0 of 6 |
 
 Files: `raw/after-row1-read.txt`, `after-first-read.txt`, `after-many-read.txt`, `beforeq-caps-read.txt`,
 `beforeq-num-read.txt`, `after-caps-read.txt`, `after-num-read.txt`, `before-layout-read.txt`,
@@ -91,12 +96,28 @@ Files: `raw/after-row1-read.txt`, `after-first-read.txt`, `after-many-read.txt`,
 `raw/install-after-run.txt`. (The first CapsLock, NumLock and lock rows of the before were taken while a build ran
 on the builder, `raw/before-caps-read.txt` and `before-num-read.txt`; the table uses the repeat on a quiet builder.)
 
-Every Super shortcut and the taps, with us and with ru, one picture each (`tests/shortcuts.py`,
+The variants rows: `raw/b28-variants-read.txt`, `a29-variants-read.txt` (`tests/variants.py`; the digit 5 with Super,
+also in those rows, was received by unity 6 of 6 on both). The lens rows: `raw/lens2-h1-after-unity29-read.txt`
+against `raw/lens2-g2-after-unity28-read.txt`. The lock by idleness was run with the idle time set to 20 s for the
+row and put back afterwards.
+
+The plain Super tap (`raw/tap-rows.txt`, `tests/tap.py`; 30 taps asked at 0.08 s and 30 at 0.15 s per row): without
+a tracer 29+26 and 28+25 of 30 before, 30+29 and 26+27 after; the first pair of each ran beside a one-core build,
+the second on a quiet builder. unity takes a release as a tap when Super was held less than 250 ms. With a kernel
+probe on the key events only (`tests/keyonly.bt`, `raw/b28-tapk-read.txt`, `a29-tapk-read.txt`), every tap that did
+not open the Dash had Super held 250 ms or more as the kernel saw it (252 to 458 ms: the uinput helper released
+late), on both builds, and no tap held shorter failed. So these misses are holds made by the test keyboard, not
+taps that unity lost.
+
+Twenty shortcuts and taps (not every one: see "Run and owed" below), with us and with ru, one picture each (`tests/shortcuts.py`,
 `pictures/before-sc-*.png`, `after-sc-*.png`): the five lenses, Super+4, Super+S, Super+W, Super+D, Super+Tab, the
 overlay on a long hold and Escape closing it, the quick Super+A and Super+4, the Alt tap and Alt+Tab look the same
 before and after, except where the before shows the defect (Super+M in us typed "m" into the window; in the after
 the music lens opens). Super+D types its letter in both (known from UNITY-20261225-004). Tab held with Super (key
-repeat) ends on a different icon from run to run in both, by the number of repeats (16 to 23 in 1.2 s).
+repeat) ends on a different icon from run to run in both, by the number of repeats (15 to 25 in 1.2 s); in the ru
+sheets it started LibreOffice Impress in the before run and left the Dash open in the after run, so the last two
+pictures of those sheets (Alt+Tab) differ for that reason. In the ru before sheet Super+F also shows the defect (the
+letter typed into the window); in the after sheet the files lens opens.
 
 No count creeps: after the 200 presses an icon was taken out of the launcher, and at the next Super press its
 number's key got its `XUngrabKey` and no `XGrabKey` (`raw/after-icon-read.txt`); the key then types into the window.
@@ -107,6 +128,14 @@ on, and 0 of 59 after the way back to +unity28 (`raw/way-back.txt`).
 
 Unit tests: the package build runs none (`-DENABLE_UNIT_TESTS=OFF`), and the order of two loops in `UnityScreen`
 cannot be built by the unit harness without moving code; the proof is the rows above.
+
+What "acted on" means in the traced rows: for the lens key, that the Dash's shortcut activation was entered with
+the lens's letter; for the launcher key, that the launcher's key handler returned "handled". The traced rows have no
+picture per press; the pictures are in the shortcut sheets.
+
+The before main row ran in the session opened at 20:53 UTC on +unity28 from the repository (`raw/vrow-run1.txt`);
+its own record has no login line. The first build of +unity29 failed at configure (the command lacked our nux
+packages); the second, with them, is the gated one.
 
 ## Limits
 
@@ -119,11 +148,38 @@ cannot be built by the unit harness without moving code; the proof is the rows a
 - A number whose icon was removed is released at the next Super press, as before, and Super with it then types the
   digit into the window. With one icon removed, six quick "Super, 4" presses opened the Dash 4 of 6 times before
   and 5 of 6 after (the digit does not cancel the tap; it is typed every time); a plain Super tap opened the Dash 5
-  of 6 before and 4 of 6 after (`pictures/before-tap.png`, `after-tap.png`). The tap not always opening the Dash is
-  there on both versions and is not looked into here.
+  of 6 before and 4 of 6 after (`pictures/before-tap.png`, `after-tap.png`); those twelve had no key probe. The
+  larger tap rows above explain such misses by the length of the hold.
 - Measured in a virtual machine with a uinput keyboard; no real keyboard was used. The Launchpad reports describe
   the same on real ones.
 - unity's own lock screen code (`OnScreenLocked`) does not run with our locker; not exercised.
+
+## Run and owed
+
+Against the rows of the approved design (the design text is not in this repository; the numbers are its own).
+
+| Design row | State |
+|---|---|
+| 1. Main row, A and a launcher number, four gaps | run, before and after |
+| 2. Grab and ungrab calls per Super press | run, before and after |
+| 3. Set changes: an icon removed and put back; us, fr, us; the 33 layout rows | run; the 33 rows after only, against the +unity28 read of UNITY-20261225-004. Owed: an icon that was never in the launcher added |
+| 4. Shortcuts once with us and ru | run: the tap, Super+A/F/M/C/V, Super+4, Super+S/W/D, Super+Tab, the overlay and Escape, Tab held, the Alt tap, Alt+Tab (us and ru); Shift+4, keypad 4, Shift+keypad 4, Super+5 (us only, traced). Super+L in the lock row. Super+T: before only (UNITY-20261225-009). Owed: Super with 1, 2, 3, 6, 7, 8, 9; Super+Space; Alt+F2; the Shift and keypad variants with ru |
+| 5. Lock and unlock, then the main row | run for Super+L (five presses around the lock, not the whole main row); the lock by idleness run on both. Owed: presses after the unlock from the lock by idleness |
+| 6. 200 presses; counts do not grow | run after (the before is the main row). compiz's memory read once, not as a series: owed |
+| 7. smoke and stack comparison | run |
+| 8. Unit test | none possible without moving code; not done by decision |
+| 9. First Super press of a session | run, before and after, one press each |
+| 10. Counts for the lens key and the launcher key | run, before and after |
+| 11. After the 200 presses an icon removed: its key released | run after |
+| 12. One activation per press | each press in the reads shows one activation or none; not counted separately: owed as a count |
+| 13. fr and us in the trace | run, before and after |
+| 14. NumLock on, CapsLock on | run, before (twice; the quiet one is used) and after |
+| 15. While locked, and the first press after the unlock | run, before and after |
+| 16. One icon removed: the tap and the digit | run, 6 each before and after; the plain tap 180 more times each, and 12 under the tracer |
+| 17. Super held while an icon comes back | run, before and after |
+| 18. compiz restarted in the session | run after only, by restarting the session's unity7 service; `compiz --replace` itself owed |
+
+Also not run: a real keyboard, a stock Ubuntu system, a `show_launcher` binding changed at run time.
 
 ## Seen by the way (not changed here)
 

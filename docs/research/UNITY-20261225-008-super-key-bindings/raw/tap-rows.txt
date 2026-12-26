@@ -1,0 +1,36 @@
+Plain Super tap, Dash opened (picture against the reference, tests/tapcount.sh); 2026-12-25/26 UTC
+first rows (B's one-core build ran beside them), tests/taprow.sh:
+builder load 0.56 22:37:51
+b28-tap unity 7.7.1+26.04.20260306-0ubuntu3+unity28; tracer no; windows ['"Рабочий стол"']; load 0.49
+b28-tap: tap 0.08 s: Dash opened 29 of 30; not opened at tap number: 19
+b28-tap: tap 0.15 s: Dash opened 26 of 30; not opened at tap number: 14 19 24 30
+b28-taptr unity 7.7.1+26.04.20260306-0ubuntu3+unity28; tracer 350058; windows ['"Рабочий стол"']; load 1.07
+b28-taptr: tap 0.08 s: Dash opened 12 of 12; not opened at tap number: none
+builder load 1.37 22:46:54
+a29-tap unity 7.7.1+26.04.20260306-0ubuntu3+unity29; tracer no; windows ['"Рабочий стол"']; load 3.82
+a29-tap: tap 0.08 s: Dash opened 30 of 30; not opened at tap number: none
+a29-tap: tap 0.15 s: Dash opened 29 of 30; not opened at tap number: 6
+a29-taptr unity 7.7.1+26.04.20260306-0ubuntu3+unity29; tracer 358475; windows ['"Рабочий стол"']; load 0.61
+a29-taptr: tap 0.08 s: Dash opened 11 of 12; not opened at tap number: 9
+quiet builder, tests/batch2.sh:
+== plain tap, a29q, builder load 0.19 00:38:50; unit-chroot processes of B: 0
+a29q-tap unity 7.7.1+26.04.20260306-0ubuntu3+unity29; tracer no; windows ['"Рабочий стол"']; load 0.59
+a29q-tap: tap 0.08 s: Dash opened 26 of 30; not opened at tap number: 13 24 27 30
+a29q-tap: tap 0.15 s: Dash opened 27 of 30; not opened at tap number: 13 22 29
+== plain tap, b28q, builder load 0.18 00:46:15; unit-chroot processes of B: 0
+b28q-tap unity 7.7.1+26.04.20260306-0ubuntu3+unity28; tracer no; windows ['"Рабочий стол"']; load 2.03
+b28q-tap: tap 0.08 s: Dash opened 28 of 30; not opened at tap number: 11 26
+b28q-tap: tap 0.15 s: Dash opened 25 of 30; not opened at tap number: 10 11 12 21 27
+with the key-only kernel probe, quiet builder, tests/tapk-both.sh:
+== tap with the key probe, b28-tapk, builder load 0.07 00:52:57
+b28-tapk unity 7.7.1+26.04.20260306-0ubuntu3+unity28; tracer 382872; windows ['"Рабочий стол"']; load 0.67
+b28-tapk: tap 0.08 s: Dash opened 30 of 30; not opened at tap number: none
+b28-tapk: tap 0.15 s: Dash opened 29 of 30; not opened at tap number: 30
+b28-tapk: asked 0.08 s: held 110 to 113 ms (median 111); opened 30 of 30; not opened with a hold under 250 ms: none; not opened with 250 ms or more: none; opened with 250 ms or more: none
+b28-tapk: asked 0.15 s: held 181 to 458 ms (median 184); opened 29 of 30; not opened with a hold under 250 ms: none; not opened with 250 ms or more: [(30, 458)]; opened with 250 ms or more: none
+== tap with the key probe, a29-tapk, builder load 0.25 01:00:26
+a29-tapk unity 7.7.1+26.04.20260306-0ubuntu3+unity29; tracer 390073; windows ['"Рабочий стол"']; load 2.05
+a29-tapk: tap 0.08 s: Dash opened 28 of 30; not opened at tap number: 24 6
+a29-tapk: tap 0.15 s: Dash opened 26 of 30; not opened at tap number: 1 17 22 7
+a29-tapk: asked 0.08 s: held 111 to 364 ms (median 115); opened 28 of 30; not opened with a hold under 250 ms: none; not opened with 250 ms or more: [(6, 364), (24, 311)]; opened with 250 ms or more: none
+a29-tapk: asked 0.15 s: held 182 to 431 ms (median 202); opened 26 of 30; not opened with a hold under 250 ms: none; not opened with 250 ms or more: [(1, 256), (7, 252), (17, 303), (22, 431)]; opened with 250 ms or more: none
