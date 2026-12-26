@@ -65,8 +65,10 @@ after.
   time. The per-run figure of the before includes the aftermath of each abort (the restarted compiz takes every
   open window through the function again) and is not compared with the after's.
 - On +unity4 the six failed questions fell into four of the ten runs; three came beside the load build and three
-  in runs after it had ended. Each time the function returned at once, and the next time it was entered it worked
-  (the server had been released). compiz's process was the same from the first run to the last.
+  in runs after it had ended. Each time the function returned at once (0.7 to 5.4 ms later, same process). The next
+  time it was entered it ran through with both questions answered in three cases; in the other three the next
+  window was already gone when its attributes were read, as about half of all entries are in every run, and a
+  later entry in the same run ran through. The server had been released each time. compiz's process was the same from the first run to the last.
 - After each of the ten runs: another program got its answer from the X server in 0.02 to 0.04 s (the server is
   not held); the active window was the live settings window; the window list had no window of the screenshot
   program; the launcher had its four icons and no extra one (pictures looked at); a Super tap opened the Dash and
@@ -86,23 +88,30 @@ with the task's other records.
   minimized, brought back with Alt+Tab, maximised; a fullscreen terminal with a dialog mapped over it; a terminal
   started minimized; ten message windows that close themselves after one second; a notification bubble; then
   compiz restarted with these open and everything closed. 26 steps: the active window is the same in every step on
-  both builds; in ten steps the window lists differ by one entry, the screenshot program's own short-lived window
-  caught or not caught in the list. compiz's process changed only at the restart the row makes. 0 aborts on both.
+  both builds; in ten steps the window lists differ by one entry without a title, which we take to be the
+  screenshot program's own short-lived window caught or not caught in the list (the records show only the empty
+  title). compiz's process changed only at the restart the row makes. 0 aborts on both.
 - A shaded window (compiz's own key, Control+Alt+S as bound) and a window started minimized, then compiz
   restarted: both keep their state; a command typed into a new terminal afterwards ran. Two workspaces for the row
   (the setting put back afterwards): a window moved to the other workspace and back with the standard keys. An
-  editor's Replace dialog closed and opened again: the same window mapped twice. The records of both builds are
-  the same line by line (except the settings window's title, which depends on the language of the reading shell).
+  editor's Replace dialog closed and opened again: the same window mapped twice. The records of both builds say
+  the same once window ids, process ids, the settings window's title (it depends on the language of the reading
+  shell) and the screenshot program's short-lived entry (caught 3 times on +unity4, 6 times on +unity3) are set
+  aside.
 - Popup windows mapped right after their creation, read with xwininfo while they are up (`raw/regress3-re-unity3.txt`):
   the notification bubble and an editor's context menu (Shift+F10) are override-redirect windows. Run on +unity3;
   on +unity4 owed for the live check on the published build.
 - Pictures without a tracer on +unity4 (`raw/plain-loops.txt`): 200 with the screenshot program and 200 presses of
   the PrintScreen key on a quiet builder, and the same beside a load build: 800 pictures, 0 aborts, one compiz
-  process throughout. (The same four loops on +unity3: 0 aborts as well; see above.)
+  process throughout. (The same four loops on +unity3: 0 aborts as well; see above.) "Quiet" and "beside a load
+  build" are not exact at the edges: the quiet PrintScreen loop on +unity4 overlapped the start of a build, and the
+  loaded one ran its last minutes after its build had ended. Three more loops on +unity3 that ran mostly or partly
+  without the intended load are not counted: 200 and 200 pictures and 198 of 200, 0 aborts in all three.
 - Lock with Super+L and lock by idleness, once each on +unity4: locks, unlocks with the password, stays unlocked.
 - smoke before the installation, after it and after all rows: equal (`raw/smoke-*.txt`). Installation from the
   gated build's files with hashes equal on both sides, nothing removed (`raw/install-after.txt`,
-  `raw/debs-sha256-*.txt`); stack comparison showed exactly the six installed compiz packages differing, and 0 of
+  `raw/debs-sha256-*.txt`; apt upgraded exactly the six installed compiz packages; of the stack comparison on the
+  test build only the last lines were kept, which show two of them); 0 of
   59 after the way back to +unity3 from the repository (`raw/way-back.txt`).
 
 ## Run and owed
@@ -116,17 +125,17 @@ task's other records; the numbers are its own).
 | 2. After: the same row; failed questions seen and survived | run: 10 runs, 6 failed, 6 survived, 0 aborts |
 | 3. After a survived failure the window is gone and the desktop whole | run, after each of the 10 runs (not at the moment of each failure) |
 | 4. Pictures without the tracer, quiet and beside a load, before and after | run: 4 x 200 before, 4 x 200 after, 0 aborts |
-| 5. Ordinary window life, before and after | run. Not run: tooltips; a window on a second monitor |
-| 6. Session start and compiz restart with windows open | run (restart with open, minimized and shaded windows; every row starts from a new login) |
+| 5. Ordinary window life, before and after | run. Not run: tooltips; Calc; opening the settings window (it was open throughout); a window on a second monitor |
+| 6. Session start and compiz restart with windows open | run (restart with open, minimized and shaded windows; two logins in all, one per installed build) |
 | 7. Lock and unlock, Super+L and by idleness | run on +unity4, once each |
 | 8. smoke, stack comparison, the package build's own tests | run; 1439 tests in the build |
 | 9. Unit test | none possible without moving code; not done |
 | C1. Tracer: one flag per thread, window id, both results, same script before and after, a fresh before | done |
 | C2. Text corrections of the design | done |
 | C3. Named as read, not run: the second question's failure, the lack-of-memory cases, the override-redirect way out | named in "Limits" |
-| C4. After each survived failure: active window live and keys arrive, the server not held, no leftover icon | run per run; plus the Dash, bamfdaemon and the panel service |
+| C4. After each survived failure: active window live and keys arrive, the server not held, no leftover icon | run per run; plus the Dash, bamfdaemon and the panel service. The typed text went into the Dash, not into the active window: a key into the active window after a survived failure is owed (a key into a focused terminal was typed after the compiz restart of the regression row) |
 | C5. A window that withdraws and maps itself again; an override-redirect window mapped right after creation; compiz restart with a minimized and a shaded window; the picture loop under load without the tracer | run; the override-redirect popups on +unity3 only so far, on +unity4 owed for the live check |
-| C6. Stack comparison, clock and idle lock before each series | done |
+| C6. Stack comparison, clock and idle lock before each series | done before the first series and around the installations; the readings before the first series were not kept as files |
 | C7. The branch starts from the source of the published +unity3 | done (`4d7ead5`) |
 
 Of three things that were not read in the code, the rows showed: bamfdaemon - shown (same process, no leftover
@@ -152,13 +161,15 @@ Built from `b7ad8f8` (the two commits and the changelog on `4d7ead5`, the source
 gated build failed on one of them, `CompTimerTestCallback.TimerOrder`, a wall-clock test of the timer library
 that the change does not touch; the second, same source, passed all 1439 and is the gated build. That test failed
 three times in six builds made that night, once on this source and twice on the unchanged +unity3 source, each
-time while a measuring row was running on the test machine; it passed three times, twice with the test machine
-quiet and once not.
+time while one of our rows was pressing keys on the test machine (a picture loop twice, the measuring row once);
+it passed three times, once with the measuring row running and twice with the test machine quiet or nearly so
+(the build logs carry no time per line, so the overlap is known to a minute or two only).
 
 ## Seen by the way (not changed here)
 
 - UNITY-20261226-002: findings in Unity's plugin and in compiz from the reading done for this task, in their own
   task.
-- With the PrintScreen key pressed every 1.5 s on a loaded machine, 2 of 200 presses made no picture: the
+- With the PrintScreen key pressed every 1.5 s on a loaded machine, 2 of 200 presses made no picture (one of the
+  three uncounted loops above): the
   screenshot program was still running from the press before and its second instance refused to start (two lines
   in the session journal). Not compiz.

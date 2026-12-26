@@ -3,12 +3,12 @@ UNITY-20261226-001: target test of compiz 1:0.9.14.2+25.10.20250930-0ubuntu3+uni
 The gated build (package commit b7ad8f8, built 03:32-03:50 UTC, 1439 of 1439 unit tests). sha256 of the six installed
 files, taken with sha256sum on the builder and on target after the copy (../raw/debs-sha256-builder.txt,
 debs-sha256-target.txt: equal). Installed from the files with apt-get install --no-remove over the published +unity3
-(simulation first: six upgrades, nothing removed), then a new login (compiz maps no deleted library). Stack comparison:
-exactly the six installed compiz packages differ. Test machine: VirtualBox, the fully published stack with unity
+(simulation first: six upgrades, nothing removed), then a new login (compiz maps no deleted library). Of the stack
+comparison on the test build only the last lines were kept (two of the six packages shown). Test machine: VirtualBox, the fully published stack with unity
 +unity29; NTP synchronized, clock equal to the builder's; idle lock held off for the series (test value).
 
 Rows (before rows on the published +unity3 with the same scripts):
-- measuring row (15 presses with a picture each, passive tracer, beside a load build): 10 runs; the first question to
+- measuring row (15 presses with a picture each, passive tracer; 8 runs beside a load build, 2 after it had ended): 10 runs; the first question to
   the server failed inside the function 6 times, compiz went on 6 times, 0 aborts, one compiz process throughout
   (before: 3 runs, 6 failed, 6 aborts). After every run: the X server answers another program in 0.02-0.04 s, the
   active window is a live one, no window of the screenshot program left in the list, no leftover launcher icon, a
