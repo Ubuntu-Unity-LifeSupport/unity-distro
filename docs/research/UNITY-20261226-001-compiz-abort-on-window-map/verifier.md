@@ -1,8 +1,8 @@
 # Verifier: UNITY-20261226-001
 
 Result: PASS WITH CONDITIONS on the first reading (2026-12-26), then PASS on the corrected card. The four conditions
-were about the card's wording: three are taken in the commit that adds this file, the fourth (how much the card
-says about the measuring row) is the coordinator's decision. Nothing against the fix or the before and after counts. Review status
+were about the card's wording; all four are taken (the fourth, a shorter description of the measuring row, by the
+coordinator's decision). Nothing against the fix or the before and after counts. Review status
 REVIEWED: the verifier operated no VM; all rows from the test machine are the implementer's.
 
 Recounted by the verifier from the task's records:
