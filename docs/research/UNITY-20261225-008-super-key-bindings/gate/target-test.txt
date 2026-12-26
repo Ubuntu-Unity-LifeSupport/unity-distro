@@ -1,4 +1,4 @@
-UNITY-20261225-008: target test of unity 7.7.1+26.04.20260306-0ubuntu3+unity29, target, 2026-12-25, 21:58-22:35 UTC; more rows 2026-12-25 22:37 to 2026-12-26 01:15 UTC
+UNITY-20261225-008: target test of unity 7.7.1+26.04.20260306-0ubuntu3+unity29, target, 2026-12-25, 21:58-22:35 UTC; more rows 2026-12-25 22:37 to 2026-12-26 01:34 UTC
 
 The gated build (package commit 8786fe5a, built 21:33-21:53 UTC). sha256 of the five installed files, taken with
 sha256sum on the builder and on target after the copy (../raw/debs-sha256-builder.txt, debs-sha256-target.txt: equal):
@@ -42,6 +42,12 @@ published +unity28 with the same scripts and trace):
   every tap held under 250 ms opened the Dash (54 of 54; before 59 of 59); the taps that did not open it were held
   250 ms or more by the test keyboard (6; before 1), which unity does not take as a tap (a29-tapk-read.txt,
   b28-tapk-read.txt).
+- Super+Space with us and ru, then Super and A at 0.05 s: 6 of 6 switches, lens key received 6 of 6 (before 5 of 6
+  and 5 of 6: the switch right after compiz's restart did not take). Super with 1 at 0.05 s: handled 3 of 3 (before
+  0 of 3 received). Super with 8 and 9 (no icon): received, no launcher action, as before. Alt+F2: the command lens
+  opens and Escape closes it, 3 of 3, from a repeat without the tracer (b28-owed3-read.txt, a29-owed3-read.txt,
+  pictures/before-alt-f2.png, after-alt-f2.png). compiz ended with an abort and was restarted by the session once
+  during these rows on each build, on the published +unity28 as well (UNITY-20261226-001).
 - smoke before and on +unity29: equal. Stack comparison on +unity29: the five unity packages differ; after each way
   back to +unity28 from the repository and a new login: 0 of 59 differ (way-back.txt).
 The whole after run in one file: ../raw/install-after-run.txt.

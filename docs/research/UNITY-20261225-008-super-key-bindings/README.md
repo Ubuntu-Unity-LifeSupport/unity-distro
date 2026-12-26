@@ -166,7 +166,7 @@ Against the rows of the approved design (the design text is not in this reposito
 | 1. Main row, A and a launcher number, four gaps | run, before and after |
 | 2. Grab and ungrab calls per Super press | run, before and after |
 | 3. Set changes: an icon removed and put back; us, fr, us; the 33 layout rows | run; the 33 rows after only, against the +unity28 read of UNITY-20261225-004. Owed: an icon that was never in the launcher added |
-| 4. Shortcuts once with us and ru | run: the tap, Super+A/F/M/C/V, Super+4, Super+S/W/D, Super+Tab, the overlay and Escape, Tab held, the Alt tap, Alt+Tab (us and ru); Shift+4, keypad 4, Shift+keypad 4, Super+5 (us only, traced). Super+L in the lock row. Super+T: before only (UNITY-20261225-009), its after owed. Owed: Super with 1, 2, 3, 6, 7, 8, 9; Super+Space; Alt+F2; the Shift and keypad variants with ru |
+| 4. Shortcuts once with us and ru | run: the tap, Super+A/F/M/C/V, Super+4, Super+S/W/D, Super+Tab, the overlay and Escape, Tab held, the Alt tap, Alt+Tab (us and ru); Shift+4, keypad 4, Shift+keypad 4, Super+5 (us only, traced). Super+Space, Super+1, Super with 8 and 9 (no icon) and Alt+F2 in the rows below the table. Super+L in the lock row. Super+T: before only (UNITY-20261225-009), its after owed. Owed: Super with 2, 3, 6, 7; the Shift and keypad variants with ru |
 | 5. Lock and unlock, then the main row | run for Super+L (five presses around the lock, not the whole main row); the lock by idleness run on both. Owed: presses after the unlock from the lock by idleness |
 | 6. 200 presses; counts do not grow | run after (the before is the main row). compiz's memory read once, not as a series: owed |
 | 7. smoke and stack comparison | run |
@@ -182,6 +182,19 @@ Against the rows of the approved design (the design text is not in this reposito
 | 17. Super held while an icon comes back | run, before and after |
 | 18. compiz restarted in the session | run after only, by restarting the session's unity7 service; `compiz --replace` itself owed |
 
+Three rows of design row 4 run after the first list (`tests/owed3.py`, traced; `raw/b28-owed3-read.txt`,
+`a29-owed3-read.txt`, 2026-12-26):
+
+- Super+Space with the sources us and ru, the current source read after each press, then Super and A at 0.05 s.
+  +unity29: 6 of 6 switches, the lens key received 6 of 6 (3 with ru active, 3 with us). +unity28: 5 of 6 switches
+  (the switch right after compiz's restart did not take), the lens key received 5 of 6.
+- Super with 1 at 0.05 s, 3 presses: +unity29 handled 3 of 3 (the first starts the application); +unity28 0 of 3
+  received. The launcher of the test machine has four numbered icons, so 4 is its last number. Super with 8 and
+  with 9, which have no icon: unity receives the key and the launcher does nothing, 3 of 3 each on both.
+- Alt+F2: the command lens opens and Escape closes it. +unity28: `pictures/before-alt-f2.png`. +unity29:
+  `pictures/after-alt-f2.png`, three times, from a repeat without the tracer (the picture of the traced row was
+  taken while compiz was restarting, see "Seen by the way").
+
 Also not run: a real keyboard, a stock Ubuntu system, a `show_launcher` binding changed at run time, two monitors,
 a session open for days. "No count creeps" rests on one icon in one session.
 
@@ -192,3 +205,5 @@ a session open for days. "No count creeps" rests on one icon in one session.
 - UNITY-20261225-010: the launcher switcher's Super+Up and Super+Down actions are added on every Super+Tab session
   and never really removed, so their grab counts grow (read, not measured).
 - UNITY-20261225-011: a finding in compiz from the reading, in its own task.
+- UNITY-20261226-001: compiz ended with an abort and was restarted by the session once during these rows on each
+  build (on the published +unity28 as well); in its own task.
