@@ -109,7 +109,7 @@ probe on the key events only (`tests/keyonly.bt`, `raw/b28-tapk-read.txt`, `a29-
 not open the Dash had Super held 250 ms or more as the kernel saw it (252 to 458 ms: the uinput helper released
 late), on both builds, and no tap held shorter failed. So the 7 probed misses are holds made by the test keyboard,
 not taps that unity lost; for the 20 misses of the rows without the probe there is no hold time, and the same
-cause is inferred, not measured. The 1 against 6 long holds is not a difference between the builds: the +unity29
+cause is inferred, not measured. The one miss under the full tracer (12 taps per build) was a hold of 567 ms. The 1 against 6 long holds is not shown to be a difference between the builds: the +unity29
 row began right after a login with the test machine busier.
 
 Twenty shortcuts and taps (not every one: see "Run and owed" below), with us and with ru, one picture each (`tests/shortcuts.py`,
