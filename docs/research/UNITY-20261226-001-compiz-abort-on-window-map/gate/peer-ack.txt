@@ -1,0 +1,12 @@
+UNITY-20261226-001: peer notice for compiz 1:0.9.14.2+25.10.20250930-0ubuntu3+unity4
+
+2026-12-26, 05:22Z, A to B (cross-session message): three package commits on 4d7ead5 (the source of the published
++unity3): d9da6ad and 3978659 (src/window.cpp, PrivateWindow::reparent() only) and b7ad8f8 (debian/changelog); nothing
+in compizconfig, the plugins or unity; 24 binary names, none new; repository steps: backup, repo add, snapshot
+unity-resolute-20261226-001 on the live unity-resolute-20261225-008, diff, version check, gate; the publication only
+after B's quiet rows on the builder have ended.
+
+B's answer, read at 05:24Z: ACK for the release of compiz 1:0.9.14.2+25.10.20250930-0ubuntu3+unity4
+(UNITY-20261226-001) with those commits and that snapshot; no objection; B has not read the code, the ACK is that the
+release does not cross B's work. B's rows of UNITY-20261225-007 ran on compiz +unity3 and B adds a short check on
++unity4 once it is live; B's snapshot for unity +unity30 will stand on unity-resolute-20261226-001.

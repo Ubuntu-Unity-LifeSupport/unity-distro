@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261226-001",
+  "package": "compiz",
+  "target_series": "resolute",
+  "candidate_version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity4",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/a/unity-distro-1226-001/packages/compiz",
+  "source_remote_ref": "origin/a/UNITY-20261226-001",
+  "source_commit": "b7ad8f80cddcbab05199367af421a8b9ba00b51d",
+  "source_tree_hash": "8f960cb70fe259397ff9cc0ba9a9940e5d24fdfa",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "PASS, REVIEWED: first reading PASS WITH CONDITIONS on the card's wording (nothing against the fix or the counts), all conditions taken, then PASS. The verifier operated no VM: it read the patch and the whole function after the change, recounted the failed calls, the aborts and compiz's process ids from the before and after traces, checked the tracer's attribution against its script, compared the .deb hashes with the manifest, compared the regression records of both builds, recounted the plain loops and the six build logs, looked at pictures, and checked the card, the target test record and the PATCHES rows against the records and for wording. All rows from the test machine are the implementer's and were not repeated by the verifier.",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261226-001"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261226-001-compiz-abort-on-window-map/build/UNITY-20261226-001-compiz-build-manifest.json",
+    "sha256": "9af7873d30f7bf466bd8d3603bcb991bcb771c7d91c7920af762568d7f33aee2"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261226-001-compiz-abort-on-window-map/gate/evidence-manifest.json",
+    "sha256": "53d65eaf53ca753816bba4b613e50415867be9c5fd17f51c9f670d850fd44c41"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261226-001-compiz-abort-on-window-map/gate/target-test.txt",
+        "sha256": "dbf5816f1f1d7c4493dff2c523439d16f2bbea9ee7bd85e31ad932bcbbf1baf4"
+      },
+      "debs": {
+        "compiz-core_0.9.14.2+25.10.20250930-0ubuntu3+unity4_amd64.deb": "8e55b42f0f6c6c2cdded7b19bc0f4ebce633dc7f93bf3c7e7ccf1dc044a5a6d9",
+        "compiz-gnome_0.9.14.2+25.10.20250930-0ubuntu3+unity4_amd64.deb": "4459c78d5d267fb9ead398fda268602ecc6afb5eec8a1cf1b0a6d6e2c50901d2",
+        "compiz-plugins-default_0.9.14.2+25.10.20250930-0ubuntu3+unity4_amd64.deb": "a8c91a8749e01bc522bd64008a621ba7bd3ab8cc8b2811cca0ea7247c7f2dc3f",
+        "compiz_0.9.14.2+25.10.20250930-0ubuntu3+unity4_all.deb": "870485a27032c0d8f6be150693c5321a86b59412165a2fd4eb5cb72076af31ea",
+        "libcompizconfig0_0.9.14.2+25.10.20250930-0ubuntu3+unity4_amd64.deb": "d52e40fcff1f17f0e1a3035e61efb69b67314bc79cea6ffea2d3b8de2a3c91cb",
+        "libdecoration0t64_0.9.14.2+25.10.20250930-0ubuntu3+unity4_amd64.deb": "93f3f01f59cebe3d7f49642229e391c2999c90cd4956a667d368967d74f29660"
+      }
+    }
+  }
+}

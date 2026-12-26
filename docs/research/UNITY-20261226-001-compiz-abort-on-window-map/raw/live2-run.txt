@@ -1,0 +1,35 @@
+-- step smoke-before 05:27:55
+smoke rc 0
+-- step install 05:27:58
+Чтение списков пакетов…
+  Установлен: 1:0.9.14.2+25.10.20250930-0ubuntu3+unity3
+  Кандидат:   1:0.9.14.2+25.10.20250930-0ubuntu3+unity4
+Inst libcompizconfig0 [1:0.9.14.2+25.10.20250930-0ubuntu3+unity3] (1:0.9.14.2+25.10.20250930-0ubuntu3+unity4 . resolute:resolute [amd64]) []
+Inst compiz-gnome [1:0.9.14.2+25.10.20250930-0ubuntu3+unity3] (1:0.9.14.2+25.10.20250930-0ubuntu3+unity4 . resolute:resolute [amd64]) []
+Inst compiz-plugins-default [1:0.9.14.2+25.10.20250930-0ubuntu3+unity3] (1:0.9.14.2+25.10.20250930-0ubuntu3+unity4 . resolute:resolute [amd64]) []
+Inst libdecoration0t64 [1:0.9.14.2+25.10.20250930-0ubuntu3+unity3] (1:0.9.14.2+25.10.20250930-0ubuntu3+unity4 . resolute:resolute [amd64]) []
+Inst compiz-core [1:0.9.14.2+25.10.20250930-0ubuntu3+unity3] (1:0.9.14.2+25.10.20250930-0ubuntu3+unity4 . resolute:resolute [amd64])
+Inst compiz [1:0.9.14.2+25.10.20250930-0ubuntu3+unity3] (1:0.9.14.2+25.10.20250930-0ubuntu3+unity4 . resolute:resolute [all])
+870485a27032c0d8f6be150693c5321a86b59412165a2fd4eb5cb72076af31ea  compiz_1%3a0.9.14.2+25.10.20250930-0ubuntu3+unity4_all.deb
+8e55b42f0f6c6c2cdded7b19bc0f4ebce633dc7f93bf3c7e7ccf1dc044a5a6d9  compiz-core_1%3a0.9.14.2+25.10.20250930-0ubuntu3+unity4_amd64.deb
+4459c78d5d267fb9ead398fda268602ecc6afb5eec8a1cf1b0a6d6e2c50901d2  compiz-gnome_1%3a0.9.14.2+25.10.20250930-0ubuntu3+unity4_amd64.deb
+a8c91a8749e01bc522bd64008a621ba7bd3ab8cc8b2811cca0ea7247c7f2dc3f  compiz-plugins-default_1%3a0.9.14.2+25.10.20250930-0ubuntu3+unity4_amd64.deb
+d52e40fcff1f17f0e1a3035e61efb69b67314bc79cea6ffea2d3b8de2a3c91cb  libcompizconfig0_1%3a0.9.14.2+25.10.20250930-0ubuntu3+unity4_amd64.deb
+93f3f01f59cebe3d7f49642229e391c2999c90cd4956a667d368967d74f29660  libdecoration0t64_1%3a0.9.14.2+25.10.20250930-0ubuntu3+unity4_amd64.deb
+fetched files equal to the tested build: NO
+-- step login 05:28:26
+2026-12-26T05:29:04Z new session 1085; unity 7.7.1+26.04.20260306-0ubuntu3+unity29; compiz pid 568459 age     
+compiz-core 1:0.9.14.2+25.10.20250930-0ubuntu3+unity4; compiz age      14 s; deleted library maps: 0
+target ours installed 59 differ 0
+   ubuntu: upgradable 0, lists of 2026-12-26, kernel 7.0.0-56-generic, no reboot pending
+-- step smoke-after 05:29:12
+smoke rc 0
+smoke diff lines: 0
+-- step popups 05:30:19
+rf unity 7.7.1+26.04.20260306-0ubuntu3+unity29 compiz 1:0.9.14.2+25.10.20250930-0ubuntu3+unity4; start 05:30:24; compiz pid 568459
+   bubble new top-level window 0x2000003 "notify-osd": ("notify-osd" "Notify-osd") 372x83+911+106: override-redirect yes, IsViewable
+   context menu new top-level window 0x3800194 "Pluma": ("pluma" "Pluma") 141x165+633+185: override-redirect yes, IsViewable
+   context menu new top-level window 0x3800190 "Pluma": () 10x10+-100+-100: override-redirect yes, IsViewable
+rf end 05:30:47; compiz pid 568459; abort lines in the journal: 0
+done 05:30:47
+Correction to the line above 'fetched files equal to the tested build: NO': the comparison in live2.sh did not strip the epoch (1%3a) that apt puts into the cached file name; compared again by hand at 05:30:55Z with the epoch removed: the six hashes and names are equal to rows/debs-sha256-builder.txt.
