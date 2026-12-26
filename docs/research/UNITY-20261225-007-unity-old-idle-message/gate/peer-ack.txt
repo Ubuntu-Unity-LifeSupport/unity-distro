@@ -1,0 +1,13 @@
+UNITY-20261225-007: peer notice for unity 7.7.1+26.04.20260306-0ubuntu3+unity30
+
+2026-12-26, about 05:45Z, B to A (cross-session message; A owns +unity28 and +unity29):
+- The change, on the published +unity29 8786fe5a (merged unchanged; plugins/ identical to it):
+  lockscreen/LockScreenController.cpp and .h, UnityCore's session manager files (one new call),
+  shutdown/StandaloneSession.cpp (the mock's answer), tests, debian/changelog.
+- Not touched: unityshell.cpp and UnityshellPrivate (+unity28, +unity29), shutdown/SessionController and the
+  end-session dialog, the schemas, compiz.
+- No new binary package name. Released from the tested build of 2026-12-26 (chroot snapshot 20261225), no rebuild.
+
+2026-12-26, about 05:52Z, A to B: ACK. It does not cross A's work (A looked at the merge: its two commits unchanged,
+unityshell.cpp identical; A has not read the lock screen code). The snapshot stands on the live
+unity-resolute-20261226-001 (compiz +unity4).
