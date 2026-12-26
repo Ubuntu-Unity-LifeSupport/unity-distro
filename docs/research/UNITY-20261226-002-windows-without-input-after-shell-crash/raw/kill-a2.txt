@@ -1,0 +1,56 @@
+a2 unity 7.7.1+26.04.20260306-0ubuntu3+unity31 compiz 1:0.9.14.2+25.10.20250930-0ubuntu3+unity4; start 09:56:11; compiz pid 712484; display :0
+  C run 1: window 0x3400020
+    open                               IsViewable | input whole window | state [FOCUSED] | WM_STATE Normal | saved absent | active window this one
+    shell killed: compiz 712484 -> 713498 (new pid seen after 0.9 s)
+    after the new shell started        IsViewable | input whole window | state [FOCUSED] | WM_STATE Normal | saved absent | active window this one
+    as left:                           command typed on the keyboard ran in the terminal: NO
+    repair 1, show desktop twice       IsViewable | input whole window | state [FOCUSED] | WM_STATE Normal | saved absent | active window this one
+    repair 2, Alt+Tab                  IsViewable | input whole window | state [FOCUSED] | WM_STATE Normal | saved absent | active window this one
+    after Alt+Tab:                     command typed on the keyboard ran in the terminal: yes
+  C run 2: window 0x3400020
+    open                               IsViewable | input whole window | state [FOCUSED] | WM_STATE Normal | saved absent | active window this one
+    shell killed: compiz 713498 -> 714442 (new pid seen after 1.1 s)
+    after the new shell started        IsViewable | input whole window | state [FOCUSED] | WM_STATE Normal | saved absent | active window this one
+    as left:                           command typed on the keyboard ran in the terminal: yes
+  M run 1: window 0x3400020
+    open                               IsViewable | input whole window | state [FOCUSED] | WM_STATE Normal | saved absent | active window this one
+    minimized                          IsViewable | input EMPTY (no input at all) | state [HIDDEN] | WM_STATE Iconic | saved 2, 0, 3 | active window 0x2800028
+    shell killed: compiz 714442 -> 715325 (new pid seen after 0.9 s)
+    after the new shell started        IsViewable | input whole window | state [] | WM_STATE Normal | saved absent | active window 0x2800028
+    as left:                           command typed on the keyboard ran in the terminal: NO
+    repair 1, show desktop twice       IsViewable | input whole window | state [FOCUSED] | WM_STATE Normal | saved absent | active window this one
+    repair 2, Alt+Tab                  IsViewable | input whole window | state [FOCUSED] | WM_STATE Normal | saved absent | active window this one
+    after Alt+Tab:                     command typed on the keyboard ran in the terminal: yes
+  M run 2: window 0x3400020
+    open                               IsViewable | input whole window | state [FOCUSED] | WM_STATE Normal | saved absent | active window this one
+    minimized                          IsViewable | input EMPTY (no input at all) | state [HIDDEN] | WM_STATE Iconic | saved 2, 0, 3 | active window 0x2800028
+    shell killed: compiz 715325 -> 716282 (new pid seen after 0.9 s)
+    after the new shell started        IsViewable | input whole window | state [] | WM_STATE Normal | saved absent | active window 0x2800028
+    as left:                           command typed on the keyboard ran in the terminal: NO
+    repair 1, show desktop twice       IsViewable | input whole window | state [FOCUSED] | WM_STATE Normal | saved absent | active window this one
+    repair 2, Alt+Tab                  IsViewable | input whole window | state [FOCUSED] | WM_STATE Normal | saved absent | active window this one
+    after Alt+Tab:                     command typed on the keyboard ran in the terminal: yes
+  S run 1: window 0x3400020
+    open                               IsViewable | input whole window | state [FOCUSED] | WM_STATE Normal | saved absent | active window this one
+    desktop shown                      IsViewable | input EMPTY (no input at all) | state [HIDDEN] | WM_STATE Normal | saved 2, 0, 3 | active window 0x2800028
+    shell killed: compiz 716282 -> 717244 (new pid seen after 1.2 s)
+    after the new shell started        IsViewable | input whole window | state [] | WM_STATE Normal | saved absent | active window 0x2800028
+    as left:                           command typed on the keyboard ran in the terminal: NO
+    repair 1, show desktop twice       IsViewable | input whole window | state [FOCUSED] | WM_STATE Normal | saved absent | active window this one
+    repair 2, Alt+Tab                  IsViewable | input whole window | state [FOCUSED] | WM_STATE Normal | saved absent | active window this one
+    after Alt+Tab:                     command typed on the keyboard ran in the terminal: yes
+  S run 2: window 0x3400020
+    open                               IsViewable | input whole window | state [FOCUSED] | WM_STATE Normal | saved absent | active window this one
+    desktop shown                      IsViewable | input EMPTY (no input at all) | state [HIDDEN] | WM_STATE Normal | saved 2, 0, 3 | active window 0x2800028
+    shell killed: compiz 717244 -> 718200 (new pid seen after 1.0 s)
+    after the new shell started        IsViewable | input whole window | state [] | WM_STATE Normal | saved absent | active window 0x2800028
+    as left:                           command typed on the keyboard ran in the terminal: NO
+    repair 1, show desktop twice       IsViewable | input whole window | state [FOCUSED] | WM_STATE Normal | saved absent | active window this one
+    repair 2, Alt+Tab                  IsViewable | input whole window | state [FOCUSED] | WM_STATE Normal | saved absent | active window this one
+    after Alt+Tab:                     command typed on the keyboard ran in the terminal: yes
+a2 row C: left with a whole input shape 2 of 2; key reached the terminal as left 1 of 2; details [{'after-showdesktop-twice': 'whole window', 'after-alt-tab': 'whole window', 'key2': True}]
+a2 row M: left with a whole input shape 2 of 2; key reached the terminal as left 0 of 2; details [{'after-showdesktop-twice': 'whole window', 'after-alt-tab': 'whole window', 'key2': True}, {'after-showdesktop-twice': 'whole window', 'after-alt-tab': 'whole window', 'key2': True}]
+a2 row S: left with a whole input shape 2 of 2; key reached the terminal as left 0 of 2; details [{'after-showdesktop-twice': 'whole window', 'after-alt-tab': 'whole window', 'key2': True}, {'after-showdesktop-twice': 'whole window', 'after-alt-tab': 'whole window', 'key2': True}]
+a2 end 09:59:36; compiz pid 718200; journal lines about processes that ended, since the start:
+6 systemd: unity7.service: Failed with result 'signal'.
+      6 systemd: unity7.service: Main process exited, code=killed, status=9/KILL

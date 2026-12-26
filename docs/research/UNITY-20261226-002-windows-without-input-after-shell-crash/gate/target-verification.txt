@@ -1,0 +1,19 @@
+UNITY-20261226-002: live check of unity 7.7.1+26.04.20260306-0ubuntu3+unity31 on target, 2026-12-26, 11:02-11:07 UTC
+
+Published 2026-12-26T11:02:22Z, snapshot unity-resolute-20261226-002; the release run ended without a hold.
+- apt-get update, simulation, then apt-get install --no-remove of the five installed unity packages from the repository:
+  +unity30 -> +unity31, nothing removed. The five fetched files have the sha256 of the tested build
+  (../raw/live-install.txt against ../raw/debs-sha256-builder.txt). New login.
+- Stack 0 of 59 differing (../raw/live-stackcmp.txt).
+- Smoke: right after the login three differing lines (update-notifier not running yet, its autostart delay is 60 s; an
+  image loader of the moment); repeated three minutes later: no differing line
+  (../raw/live-smoke-after2.txt).
+- Desktop shown, orderly restart of the shell: the terminal is back, whole input shape, no hidden mark; reached by Alt+Tab,
+  a typed command ran (1 of 1; ../raw/live-c3.txt).
+- Shell killed with the desktop shown and with a minimized window (1 run each; ../raw/live-click.txt): the window and its
+  frame have the input shapes they were opened with; a click activates the window, a typed command runs, the frame's
+  close button closes it.
+- Stays hidden (../raw/live-keephid.txt): the same states as on the test build.
+- No abort or core dump in the journal since the update.
+Result: PASS: the published package does what the card says.
+Not run in the live check: the other rows of the card's table (run on the same files before the publication).

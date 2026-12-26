@@ -1,0 +1,49 @@
+-- step smoke-before 11:02:25
+smoke rc 0
+-- step install 11:02:28
+Чтение списков пакетов…
+  Установлен: 7.7.1+26.04.20260306-0ubuntu3+unity30
+  Кандидат:   7.7.1+26.04.20260306-0ubuntu3+unity31
+Для их удаления используйте «sudo apt autoremove».
+Inst unity [7.7.1+26.04.20260306-0ubuntu3+unity30] (7.7.1+26.04.20260306-0ubuntu3+unity31 . resolute:resolute [amd64]) []
+Inst libunity-core-6.0-9 [7.7.1+26.04.20260306-0ubuntu3+unity30] (7.7.1+26.04.20260306-0ubuntu3+unity31 . resolute:resolute [amd64]) []
+Inst unity-schemas [7.7.1+26.04.20260306-0ubuntu3+unity30] (7.7.1+26.04.20260306-0ubuntu3+unity31 . resolute:resolute [all]) []
+Inst unity-services [7.7.1+26.04.20260306-0ubuntu3+unity30] (7.7.1+26.04.20260306-0ubuntu3+unity31 . resolute:resolute [amd64])
+Inst unity-uwidgets [7.7.1+26.04.20260306-0ubuntu3+unity30] (7.7.1+26.04.20260306-0ubuntu3+unity31 . resolute:resolute [all])
+4dc4e6ca49f08bfe0090808f6c2b22015d0c966aaddd3cd53f8a5959973351c8  unity_7.7.1+26.04.20260306-0ubuntu3+unity31_amd64.deb
+dd3b4bcbd6f7922d5afc5f383ab9c6dba6f2b75112741a85ce6f2c1acbf972d8  unity-services_7.7.1+26.04.20260306-0ubuntu3+unity31_amd64.deb
+8a9d92830ca1a4cee32924038fd1dc5c3539472ad0df7ae09de24c04f1359dfa  unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity31_all.deb
+44666735a19e391a819a416c4a7c329ef28cf6294f1c23b3c175bbba87b1ec62  libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity31_amd64.deb
+b65bbd7a41067e38d7e238860cee8fb0c3fe61fdea174a999997e2b7bcd41cdc  unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity31_all.deb
+fetched files equal to the tested build: yes
+-- step login 11:02:54
+2026-12-26T11:03:32Z new session 1411; unity 7.7.1+26.04.20260306-0ubuntu3+unity31; compiz pid 82962
+installed: unity 7.7.1+26.04.20260306-0ubuntu3+unity31; compiz age      14 s; deleted maps: 38; plugin mapped: 5
+target ours installed 59 differ 0
+-- step smoke-after 11:03:38
+smoke rc 0
+74d73
+< /usr/bin/update-notifier
+75a75,76
+> /usr/libexec/glycin-loaders/2+/glycin-image-rs
+> bwrap
+smoke diff lines: 3
+-- step kill-rows 11:03:40
+live31 unity 7.7.1+26.04.20260306-0ubuntu3+unity31 library d4f2f37a718deab5 11:03:40
+    after   term      484x316 IsViewable input: whole window; bounding rects 1; state []; saved-shape property: absent | Normal | OK
+    reached term      with 2 switcher press(es); typed command ran: True
+-- step click 11:04:08
+live31 library d4f2f37a718deab5 11:04:09
+ case S: open: 0x3600020 input [(0, 0, 484, 316)] <- 0x26001c4 input [(0, 0, 484, 316)] <- 0x26001c3 input [(0, 0, 504, 368)]
+   after the kill: 0x3600020 input [(0, 0, 484, 316)] <- 0x2600017 input [(0, 0, 484, 316)] <- 0x2600016 input [(0, 0, 504, 368)]; active False; at 65,94 484x316
+   after a click at 307,252: active True; typed command ran: True
+   after a click on the close button at 84,78: window closed
+ case M: open: 0x3600020 input [(0, 0, 484, 316)] <- 0x26001cb input [(0, 0, 484, 316)] <- 0x26001ca input [(0, 0, 504, 368)]
+   after the kill: 0x3600020 input [(0, 0, 484, 316)] <- 0x2600116 input [(0, 0, 484, 316)] <- 0x2600115 input [(0, 0, 504, 368)]; active False; at 65,94 484x316
+   after a click at 307,252: active True; typed command ran: True
+   after a click on the close button at 84,78: window closed
+-- step keephid 11:05:12
+stays-hidden row equal to the test build: True
+0
+834401
+done 11:06:05
