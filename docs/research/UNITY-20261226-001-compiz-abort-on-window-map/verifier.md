@@ -16,8 +16,8 @@ Recounted by the verifier from the task's records:
   the other six; each followed by the function's return in the same process 0.7 to 5.4 ms later; one compiz process
   in every line of all ten traces; 0 aborts and 0 dumps in all ten runs. Three of the six beside a load build,
   three after it had ended.
-- The tracer's attribution: a flag per thread set at the function's entry and cleared at its return; in the before
-  the six printed failures match the six aborts, so none was missed.
+- The tracer's attribution was checked against its script: in the before the six printed failures match the six
+  aborts, so none was missed.
 - Installed build = gated build: the six hashes equal on the builder, on the test machine and in the manifest.
 - Regression rows: 26 steps with the same active window in 26 of 26; ten steps differ by one untitled entry. The
   second script's records are equal once ids, the settings title and the transient entry are set aside. Pictures

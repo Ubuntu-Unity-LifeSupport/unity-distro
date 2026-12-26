@@ -49,9 +49,8 @@ minimized).
 ## Measured
 
 The measuring row: 15 key presses, each followed by a picture taken with the screenshot program, with our passive
-tracer attached to compiz (one line for each of the two questions' results and for each entry and return of the
-function), beside a package build that loads the builder. The same script, tracer and press count before and
-after.
+tracer attached to compiz, beside a package build that loads the builder. The same script, tracer and press
+count before and after.
 
 | | Published +unity3 | +unity4 (gated build) |
 |---|---|---|
@@ -75,7 +74,7 @@ after.
   typed text arrived in it; bamfdaemon, the panel service and the settings daemon were the same processes.
 - Without the tracer the published +unity3 did not abort in any of our rows: 200 pictures with the screenshot
   program and 200 presses of the PrintScreen key on a quiet builder, and the same beside a load build: 0 aborts in
-  800. The tracer adds delay at the very place where the window can disappear, so it makes the event more likely;
+  800. The tracer slows compiz down, which makes the event more likely;
   that is why the measuring row has it, and why a user will meet the abort far less often than the row does.
 
 ## Other rows on +unity4 (ordinary programs, no tracer)
