@@ -1,0 +1,43 @@
+--- inputremover.cpp (b6c25e8c)
++++ mutant1-inverted-test
+@@ -424,7 +424,7 @@
+                          &actualFmt,
+                          &nItems,
+                          &nLeft,
+-                         &propData) != Success)
++                         &propData) == Success)
+   {
+     return false;
+   }
+--- inputremover.cpp (b6c25e8c)
++++ mutant2-length-not-checked
+@@ -446,7 +446,7 @@
+ 
+     if (data[0] == propVersion &&
+         count <= maxRects &&
+-        nItems == headerLength + count * 4)
++        true)
+     {
+       XRectangle *rects = reinterpret_cast<XRectangle *>(calloc(count ? count : 1, sizeof(XRectangle)));
+ 
+--- inputremover.cpp (b6c25e8c)
++++ mutant3-no-selection-mask
+@@ -121,7 +121,6 @@
+           /* Tell the shape restore engine that we've got a removed
+            * input shape here */
+           mRemoved = true;
+-          mShapeMask = XShapeInputSelected (mDpy, mShapeWindow);
+           if (restoreInput())
+             rectangles_restored = true;
+         }
+--- inputremover.cpp (b6c25e8c)
++++ mutant4-no-whole-window-fallback
+@@ -133,7 +133,7 @@
+       free (rects);
+     }
+   }
+-  else if (hasProperty())
++  else if (false)
+   {
+     /* A saved shape that cannot be used: make the whole window take
+      * input again */

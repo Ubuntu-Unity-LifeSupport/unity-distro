@@ -1,0 +1,10 @@
+UNITY-20261226-002: peer notice for unity 7.7.1+26.04.20260306-0ubuntu3+unity31
+
+2026-12-26, about 10:44Z, A to B (cross-session message): three commits on fbfc7bc7 (+unity30), pushed as
+origin/a/UNITY-20261226-002: 72378db9 (plugins/unityshell/src/inputremover.cpp and .h, UnityWindow's constructor in
+unityshell.cpp, a unit test and its CMake lines), 3784d451 (inputremover.cpp, sendShapeNotify), b6c25e8c
+(debian/changelog); nothing in lockscreen/, UnityCore or shutdown/; no new binary names; repository steps planned after
+the Verifier: backup, repo add, snapshot unity-resolute-20261226-002 on the live snapshot, diff, version check, gate.
+
+B's answer, before 11:00Z: ACK for unity +unity31 (UNITY-20261226-002), no objection; B has no unity build, no branch on
+unity in work and no repository step planned. B has not read the code of the three commits, only the notice.

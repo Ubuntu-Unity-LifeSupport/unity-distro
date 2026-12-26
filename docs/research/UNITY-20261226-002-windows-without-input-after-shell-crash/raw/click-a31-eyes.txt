@@ -1,0 +1,13 @@
+cl31y library d4f2f37a718deab5 10:52:05
+ case YN: open: 0x360000a input [(0, 0, 300, 200)] <- 0x600181 input [(0, 0, 300, 200)] <- 0x600180 input [(0, 0, 320, 220)]
+   active before the kill: False
+   after the kill: 0x360000a input [(0, 0, 300, 200)] <- 0x600181 input [(0, 0, 300, 200)] <- 0x600180 input [(0, 0, 320, 220)]; active False; at 500,300 300x200
+   after a click at 575,400: active False
+   after a click on the close button at 519,284: window still there
+xprop 1.2.7
+WM_HINTS(WM_HINTS):
+		Client accepts input or input focus: False
+		Initial state is Normal State.
+		bitmap id # to use for icon: 0x3400001
+		bitmap id # of mask for icon: 0x3400003
+WM_PROTOCOLS(ATOM): protocols  WM_DELETE_WINDOW

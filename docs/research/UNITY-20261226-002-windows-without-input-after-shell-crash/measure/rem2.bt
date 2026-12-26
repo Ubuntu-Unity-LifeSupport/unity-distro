@@ -1,0 +1,25 @@
+#!/usr/bin/bpftrace
+// rem.bt - test machine, root (UNITY-20261226-002): passive view of Unity's window input remover and of the minimize
+// and show-desktop handlers in compiz, with the X requests that change a window's input shape or map state.
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:_ZN6compiz18WindowInputRemoverC1EP9_XDisplaymm { printf("%llu %d REMOVER new shape-window 0x%x prop-window 0x%x\n", nsecs, pid, arg2, arg3); }
+uretprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:_ZN6compiz18WindowInputRemover13queryPropertyEPP10XRectanglePiS4_ { printf("%llu %d REMOVER queryProperty returned %d\n", nsecs, pid, retval & 0xff); }
+uretprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:_ZN6compiz18WindowInputRemover9saveInputEv { printf("%llu %d REMOVER saveInput returned %d\n", nsecs, pid, retval & 0xff); }
+uretprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:_ZN6compiz18WindowInputRemover11removeInputEv { printf("%llu %d REMOVER removeInput returned %d\n", nsecs, pid, retval & 0xff); }
+uretprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:_ZN6compiz18WindowInputRemover12restoreInputEv { printf("%llu %d REMOVER restoreInput returned %d\n", nsecs, pid, retval & 0xff); }
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:_ZN6compiz18WindowInputRemover13clearPropertyEv { printf("%llu %d REMOVER clearProperty (destructor)\n", nsecs, pid); }
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:_ZN5unity11UnityWindowC1EP10CompWindow { printf("%llu %d UNITYWINDOW constructor enter this 0x%lx CompWindow 0x%lx\n", nsecs, pid, arg0, arg1); }
+uretprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:_ZN5unity11UnityWindowC1EP10CompWindow { printf("%llu %d UNITYWINDOW constructor return\n", nsecs, pid); }
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:_ZN5unity11UnityWindow8minimizeEv { printf("%llu %d UNITYWINDOW minimize this 0x%lx\n", nsecs, pid, arg0); }
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:_ZN5unity11UnityWindow10unminimizeEv { printf("%llu %d UNITYWINDOW unminimize this 0x%lx\n", nsecs, pid, arg0); }
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:_ZN6compiz22MinimizedWindowHandler8minimizeEv { printf("%llu %d HANDLER minimize\n", nsecs, pid); }
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:_ZN6compiz22MinimizedWindowHandler10unminimizeEv { printf("%llu %d HANDLER unminimize\n", nsecs, pid); }
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:_ZN6compiz22MinimizedWindowHandler13setVisibilityEbm { printf("%llu %d HANDLER setVisibility %d window 0x%x\n", nsecs, pid, arg1 & 0xff, arg2); }
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:_ZN5unity18ShowdesktopHandler7FadeOutEv { printf("%llu %d SHOWDESKTOP FadeOut\n", nsecs, pid); }
+uprobe:/usr/lib/x86_64-linux-gnu/compiz/libunityshell.so:_ZN5unity18ShowdesktopHandler6FadeInEv { printf("%llu %d SHOWDESKTOP FadeIn\n", nsecs, pid); }
+uprobe:/usr/lib/x86_64-linux-gnu/libcompiz_core.so.ABI-20180221:_ZN10CompWindow8minimizeEv /comm == "compiz"/ { printf("%llu %d CORE CompWindow::minimize this 0x%lx\n", nsecs, pid, arg0); }
+uprobe:/usr/lib/x86_64-linux-gnu/libcompiz_core.so.ABI-20180221:_ZN10CompWindow10unminimizeEv /comm == "compiz"/ { printf("%llu %d CORE CompWindow::unminimize this 0x%lx\n", nsecs, pid, arg0); }
+uprobe:/usr/lib/x86_64-linux-gnu/libXext.so.6:XShapeCombineRectangles /comm == "compiz"/ { printf("%llu %d X XShapeCombineRectangles window 0x%x kind %d rectangles-pointer 0x%lx (0 = an empty shape)\n", nsecs, pid, arg1, arg2, arg5); }
+uprobe:/usr/lib/x86_64-linux-gnu/libXext.so.6:XShapeCombineMask /comm == "compiz"/ { printf("%llu %d X XShapeCombineMask window 0x%x kind %d mask 0x%x\n", nsecs, pid, arg1, arg2, arg5); }
+uprobe:/usr/lib/x86_64-linux-gnu/libX11.so.6:XMapWindow /comm == "compiz"/ { printf("%llu %d X XMapWindow 0x%x\n", nsecs, pid, arg1); }
+uprobe:/usr/lib/x86_64-linux-gnu/libX11.so.6:XUnmapWindow /comm == "compiz"/ { printf("%llu %d X XUnmapWindow 0x%x\n", nsecs, pid, arg1); }
+uprobe:/usr/lib/x86_64-linux-gnu/libX11.so.6:XDeleteProperty /comm == "compiz"/ { printf("%llu %d X XDeleteProperty window 0x%x atom %d\n", nsecs, pid, arg1, arg2); }

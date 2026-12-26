@@ -1,0 +1,56 @@
+diff --git a/debian/control b/debian/control
+index 8e282c16..50f42a02 100644
+--- a/debian/control
++++ b/debian/control
+@@ -62,6 +62,8 @@ Build-Depends: cmake (>= 3.17.0),
+                quilt,
+                systemd,
+                xorg,
++               xvfb,
++               xauth,
+                xserver-xorg-video-dummy,
+                xsltproc,
+                yaru-theme-icon
+diff --git a/debian/rules b/debian/rules
+index 5fa15b5d..6ec35acf 100755
+--- a/debian/rules
++++ b/debian/rules
+@@ -30,11 +30,15 @@ ifeq ($(DEB_HOST_ARCH),$(findstring $(DEB_HOST_ARCH), $(ignore_warnings_archs)))
+   cmake_options += -DDISABLE_MAINTAINER_CXXFLAGS=ON
+ endif
+ 
+-cmake_options += -DENABLE_UNIT_TESTS=OFF
++cmake_options += -DENABLE_UNIT_TESTS=ON
+ 
+ override_dh_auto_configure:
+ 	dh_auto_configure -- $(cmake_options)
+ 
++override_dh_auto_build:
++	bash utest/run.sh obj-$(DEB_HOST_GNU_TYPE)
++	override_stop_here_on_purpose_scratch_build
++
+ override_dh_install:
+ 	# install autopilot tests
+ 	cd tests/autopilot; python3 setup.py install --root=$(CURDIR)/debian/tmp --install-layout=deb;
+diff --git a/utest/run.sh b/utest/run.sh
+new file mode 100644
+index 00000000..506694ba
+--- /dev/null
++++ b/utest/run.sh
+@@ -0,0 +1,16 @@
++#!/bin/bash
++# scratch: test-input-remover-recovery with unit tests enabled: the project's target, then the original source and mutants
++O=$PWD/$1; T=$PWD/tests/test-input-remover/test-input-remover-recovery.cpp; I=plugins/unityshell/src
++make -C $O -j4 test-input-remover-recovery > utest/make.log 2>&1; echo "UTEST build of the target rc=$?"; tail -4 utest/make.log; grep -n "warning.*inputremover\|inputremover.*warning\|recovery.cpp.*warning" utest/make.log | head
++make -C $O check-input-remover-recovery-headless 2>&1 | sed 's/^/UTEST headless| /'; echo "UTEST headless make rc=${PIPESTATUS[0]}"
++B=$O/tests/test-input-remover/test-input-remover-recovery
++for k in 1 2 3; do xvfb-run -a $B > utest/x.out 2>&1; echo "UTEST xvfb run $k rc=$?: $(tail -1 utest/x.out)"; done
++sed 's/^/UTEST xvfb| /' utest/x.out
++for m in original mutant1-inverted-test mutant2-length-not-checked mutant3-no-selection-mask mutant4-no-whole-window-fallback; do
++  mkdir -p utest/$m; cp utest/$m.cpp utest/$m/inputremover.cpp
++  if [ $m = original ]; then cp utest/original.h utest/$m/inputremover.h; else cp $I/inputremover.h utest/$m/; fi
++  g++ -std=c++17 -g -fsanitize=address -Iutest/$m $T utest/$m/inputremover.cpp $(pkg-config --cflags --libs x11 xext) -o utest/$m/t; echo "UTEST $m built rc=$?"
++  ASAN_OPTIONS=detect_leaks=0 xvfb-run -a utest/$m/t > utest/$m/out 2>&1; echo "UTEST $m run rc=$?"; grep "FAILED\|failed\|ERROR" utest/$m/out | head -12 | sed "s/^/UTEST $m| /"
++done
++g++ -std=c++17 -g -fsanitize=address -I$I $T $I/inputremover.cpp $(pkg-config --cflags --libs x11 xext) -o utest/asan && xvfb-run -a utest/asan > utest/asan.out 2>&1; echo "UTEST fixed source with address and leak sanitizer rc=$?"; tail -25 utest/asan.out | sed 's/^/UTEST asan| /'
++echo "UTEST END"

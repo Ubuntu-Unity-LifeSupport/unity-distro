@@ -1,0 +1,29 @@
+UNITY-20261226-002: target test of unity 7.7.1+26.04.20260306-0ubuntu3+unity31, target, 2026-12-26, 09:50-10:42 and 10:49-10:54 UTC
+
+The gated build (package commit b6c25e8c, built 09:29-09:47 UTC; it runs no unit tests). sha256 of the five installed files, taken with
+sha256sum on the builder and on target after the copy (../raw/debs-sha256-builder.txt, debs-sha256-target.txt: equal, and
+equal to the manifest):
+44666735a19e391a819a416c4a7c329ef28cf6294f1c23b3c175bbba87b1ec62  libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity31_amd64.deb
+8a9d92830ca1a4cee32924038fd1dc5c3539472ad0df7ae09de24c04f1359dfa  unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity31_all.deb
+dd3b4bcbd6f7922d5afc5f383ab9c6dba6f2b75112741a85ce6f2c1acbf972d8  unity-services_7.7.1+26.04.20260306-0ubuntu3+unity31_amd64.deb
+b65bbd7a41067e38d7e238860cee8fb0c3fe61fdea174a999997e2b7bcd41cdc  unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity31_all.deb
+4dc4e6ca49f08bfe0090808f6c2b22015d0c966aaddd3cd53f8a5959973351c8  unity_7.7.1+26.04.20260306-0ubuntu3+unity31_amd64.deb
+Installed from the files with apt-get install --no-remove over the published +unity30 (simulation first: the five unity
+packages, nothing removed), then a new login (compiz maps no deleted library). Stack comparison: these five packages
+differ, no other. Test machine: VirtualBox; idle lock held off for the series (test value).
+
+Rows: the table in ../README.md, "Results"; raw files under ../raw/, scripts under ../measure/.
+- shell killed: desktop shown 5 of 5, minimized 5 of 5 windows back and usable (published +unity30: 0 of 5 each);
+  control 5 of 5 unchanged; the typed command counted 4 of 5: in one run the terminal took it with one character
+  doubled (../raw/kill-a2-history.txt); in its own series 52 of 52.
+- a real click (uinput pointer) on the content and on the close button of a recovered window: works in both cases
+  (before: the content did not react / no window). The frame's input shape equals the opened window's.
+- option show_minimized_windows off: the same as on +unity30.
+- orderly restart with the desktop shown 3 of 3 (before 0 of 3).
+- compiz --replace, shell killed twice, dialog with its parent, maximized, fullscreen, shaped window, second workspace,
+  one minimized and one hidden: one run each (one minimized and one hidden: two), all windows back.
+- stays hidden: 3 of 3 runs with the same states as on +unity30.
+- a recovered window minimized, hidden and brought back again, traced: every step ok.
+- ordinary cycles 20, 6 and 5: no difference; Super+key 32 of 32; lock and unlock; return from a text console; smoke equal.
+The unit test ran in a separate chroot build (../unit-test/): 0 failed; the original source fails 5 checks.
+Not tested: see "Run and owed" in ../README.md.

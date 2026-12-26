@@ -1,0 +1,78 @@
+UTEST build of the target rc=0
+UTEST headless| [  0%] Built target unity-core-6.0_pch
+UTEST headless| [100%] Built target unity-core-6.0
+UTEST headless| [100%] Built target test-input-remover-recovery
+UTEST headless| a: input removed before the recovery: ok
+UTEST headless| a: whole window after the recovery: ok
+UTEST headless| a: property gone: ok
+UTEST headless| b: two rectangles after the recovery: ok
+UTEST headless| b: property gone: ok
+UTEST headless| c: whole window after a property of the wrong version: ok
+UTEST headless| c: property gone: ok
+UTEST headless| d: whole window after a property that is too short: ok
+UTEST headless| d: property gone: ok
+UTEST headless| e: whole window after an impossible count: ok
+UTEST headless| e: property gone: ok
+UTEST headless| f: a window without the property is not touched: ok
+UTEST headless| g: shape events still selected after the recovery: ok
+UTEST headless| 0 failed
+UTEST headless| [100%] Built target check-input-remover-recovery-headless
+UTEST headless make rc=0
+UTEST xvfb run 1 rc=0: 0 failed
+UTEST xvfb run 2 rc=0: 0 failed
+UTEST xvfb run 3 rc=0: 0 failed
+UTEST xvfb| a: input removed before the recovery: ok
+UTEST xvfb| a: whole window after the recovery: ok
+UTEST xvfb| a: property gone: ok
+UTEST xvfb| b: two rectangles after the recovery: ok
+UTEST xvfb| b: property gone: ok
+UTEST xvfb| c: whole window after a property of the wrong version: ok
+UTEST xvfb| c: property gone: ok
+UTEST xvfb| d: whole window after a property that is too short: ok
+UTEST xvfb| d: property gone: ok
+UTEST xvfb| e: whole window after an impossible count: ok
+UTEST xvfb| e: property gone: ok
+UTEST xvfb| f: a window without the property is not touched: ok
+UTEST xvfb| g: shape events still selected after the recovery: ok
+UTEST xvfb| 0 failed
+UTEST original built rc=0
+UTEST original run rc=5
+UTEST original| a: whole window after the recovery: FAILED
+UTEST original| b: two rectangles after the recovery: FAILED
+UTEST original| c: whole window after a property of the wrong version: FAILED
+UTEST original| d: whole window after a property that is too short: FAILED
+UTEST original| e: whole window after an impossible count: FAILED
+UTEST original| 5 failed
+UTEST mutant1-inverted-test built rc=0
+UTEST mutant1-inverted-test run rc=1
+UTEST mutant1-inverted-test| b: two rectangles after the recovery: FAILED
+UTEST mutant1-inverted-test| 1 failed
+UTEST mutant2-length-not-checked built rc=0
+UTEST mutant2-length-not-checked run rc=1
+UTEST mutant2-length-not-checked| ==2447==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7625731e0178 at pc 0x58bbeab49ad6 bp 0x7ffd9b8ddd60 sp 0x7ffd9b8ddd50
+UTEST mutant3-no-selection-mask built rc=0
+UTEST mutant3-no-selection-mask run rc=1
+UTEST mutant3-no-selection-mask| g: shape events still selected after the recovery: FAILED
+UTEST mutant3-no-selection-mask| 1 failed
+UTEST mutant4-no-whole-window-fallback built rc=0
+UTEST mutant4-no-whole-window-fallback run rc=3
+UTEST mutant4-no-whole-window-fallback| c: whole window after a property of the wrong version: FAILED
+UTEST mutant4-no-whole-window-fallback| d: whole window after a property that is too short: FAILED
+UTEST mutant4-no-whole-window-fallback| e: whole window after an impossible count: FAILED
+UTEST mutant4-no-whole-window-fallback| 3 failed
+UTEST fixed source with address and leak sanitizer rc=0
+UTEST asan| a: input removed before the recovery: ok
+UTEST asan| a: whole window after the recovery: ok
+UTEST asan| a: property gone: ok
+UTEST asan| b: two rectangles after the recovery: ok
+UTEST asan| b: property gone: ok
+UTEST asan| c: whole window after a property of the wrong version: ok
+UTEST asan| c: property gone: ok
+UTEST asan| d: whole window after a property that is too short: ok
+UTEST asan| d: property gone: ok
+UTEST asan| e: whole window after an impossible count: ok
+UTEST asan| e: property gone: ok
+UTEST asan| f: a window without the property is not touched: ok
+UTEST asan| g: shape events still selected after the recovery: ok
+UTEST asan| 0 failed
+UTEST END
