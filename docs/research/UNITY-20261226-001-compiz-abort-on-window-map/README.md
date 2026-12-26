@@ -129,7 +129,7 @@ task's other records; the numbers are its own).
 | 7. Lock and unlock, Super+L and by idleness | run on +unity4, once each |
 | 8. smoke, stack comparison, the package build's own tests | run; 1439 tests in the build |
 | 9. Unit test | none possible without moving code; not done |
-| C1. Tracer: one flag per thread, window id, both results, same script before and after, a fresh before | done |
+| C1. Tracer as the Design Challenger asked, the same script before and after, a fresh before | done |
 | C2. Text corrections of the design | done |
 | C3. Named as read, not run: the second question's failure, the lack-of-memory cases, the override-redirect way out | named in "Limits" |
 | C4. After each survived failure: active window live and keys arrive, the server not held, no leftover icon | run per run; plus the Dash, bamfdaemon and the panel service. The typed text went into the Dash, not into the active window: a key into the active window after a survived failure is owed (a key into a focused terminal was typed after the compiz restart of the regression row) |
