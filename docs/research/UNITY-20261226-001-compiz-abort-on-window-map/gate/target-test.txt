@@ -2,7 +2,14 @@ UNITY-20261226-001: target test of compiz 1:0.9.14.2+25.10.20250930-0ubuntu3+uni
 
 The gated build (package commit b7ad8f8, built 03:32-03:50 UTC, 1439 of 1439 unit tests). sha256 of the six installed
 files, taken with sha256sum on the builder and on target after the copy (../raw/debs-sha256-builder.txt,
-debs-sha256-target.txt: equal). Installed from the files with apt-get install --no-remove over the published +unity3
+debs-sha256-target.txt: equal):
+870485a27032c0d8f6be150693c5321a86b59412165a2fd4eb5cb72076af31ea  compiz_0.9.14.2+25.10.20250930-0ubuntu3+unity4_all.deb
+8e55b42f0f6c6c2cdded7b19bc0f4ebce633dc7f93bf3c7e7ccf1dc044a5a6d9  compiz-core_0.9.14.2+25.10.20250930-0ubuntu3+unity4_amd64.deb
+4459c78d5d267fb9ead398fda268602ecc6afb5eec8a1cf1b0a6d6e2c50901d2  compiz-gnome_0.9.14.2+25.10.20250930-0ubuntu3+unity4_amd64.deb
+a8c91a8749e01bc522bd64008a621ba7bd3ab8cc8b2811cca0ea7247c7f2dc3f  compiz-plugins-default_0.9.14.2+25.10.20250930-0ubuntu3+unity4_amd64.deb
+d52e40fcff1f17f0e1a3035e61efb69b67314bc79cea6ffea2d3b8de2a3c91cb  libcompizconfig0_0.9.14.2+25.10.20250930-0ubuntu3+unity4_amd64.deb
+93f3f01f59cebe3d7f49642229e391c2999c90cd4956a667d368967d74f29660  libdecoration0t64_0.9.14.2+25.10.20250930-0ubuntu3+unity4_amd64.deb
+ Installed from the files with apt-get install --no-remove over the published +unity3
 (simulation first: six upgrades, nothing removed), then a new login (compiz maps no deleted library). Of the stack
 comparison on the test build only the last lines were kept (two of the six packages shown). Test machine: VirtualBox, the fully published stack with unity
 +unity29; NTP synchronized, clock equal to the builder's; idle lock held off for the series (test value).
