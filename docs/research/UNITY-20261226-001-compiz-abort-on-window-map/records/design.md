@@ -105,7 +105,8 @@ one-line ungrab along (it would make the rule "every exit of reparent() releases
 
 ### What it does not solve (named)
 
-- Other places in compiz and in Unity's plugin that were noticed while reading for this task: UNITY-20261226-002.
+- Other places in compiz that were noticed while reading for this task: other-unchecked-calls.md. The findings in
+  Unity's plugin: UNITY-20261226-002.
 - The server side (a client closed down under another client's grab) is not touched.
 - unreparent() (7217) has the same unchecked call but initialises children and frees nothing unset.
 

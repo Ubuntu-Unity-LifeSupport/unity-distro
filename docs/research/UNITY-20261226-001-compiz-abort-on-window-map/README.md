@@ -187,8 +187,9 @@ live `unity-resolute-20261225-008`: 25 records added, nothing removed or changed
 
 ## Seen by the way (not changed here)
 
-- UNITY-20261226-002: findings in Unity's plugin and in compiz from the reading done for this task, in their own
-  task; they are not listed here.
+- Other unchecked X library calls in compiz noticed while reading for this task: `records/other-unchecked-calls.md`
+  (read, not run; none fixed here except the two marked there). The findings in Unity's plugin are
+  UNITY-20261226-002's.
 - With the PrintScreen key pressed every 1.5 s on a loaded machine, 2 of 200 presses made no picture (one of the
   three uncounted loops above): the
   screenshot program was still running from the press before and its second instance refused to start (two lines
