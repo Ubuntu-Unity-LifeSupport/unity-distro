@@ -51,7 +51,7 @@ On a test machine (VirtualBox), light-locker +unity9 with lightdm +unity4 unless
 
 | Row | Result |
 |---|---|
-| Idle while a text console is in front | locked there: within 1 s of the idle state with lock delay 0, after 4.9 s with lock delay 5 |
+| Idle while a text console is in front | locked there: within 1 s of the idle state with lock delay 0, after 4.9 to 5.6 s with lock delay 5 |
 | The same on the published +unity7 | not locked there; locked 10.4 s after the return (1 run) |
 | Idle held off by a program; lock switched off in the settings; lock switched off by the administrator; return during the lock delay | no lock, as it should be (1 run each) |
 | Return after such a lock, login screen, password | one password, stays open: 20 of 20 |
@@ -68,8 +68,9 @@ Details: gate/target-test.txt.
 
 ## Known limits
 
-Each of these ends with one lock or one password too many, never one too few. light-locker +unity10 is written, not
-released; it shortens the first to a few seconds and ends the second and third.
+The first costs time only; the next four end with one lock or one password too many, not too few; the last means that
+the lock comes that late. light-locker +unity10 is written, not released; it shortens the first to a few seconds and ends
+the second and third.
 
 - **The wait at the return.** After a lock, the login screen comes 11.0 to 13.2 s (301 counted returns) after the return to the session. A
   version with a short wait was built for this release and taken out: together with a leftover idle timer of Unity it
@@ -89,14 +90,18 @@ released; it shortens the first to a few seconds and ends the second and third.
 - Outside Unity a lock made good at the return takes as long as light-locker's old wait, 8 to 13 s on the test machine.
 
 Not tested: real hardware, the laptop lid, two screens, guest sessions, a suspend while a text console is in front (the
-test machine's X server does not survive it), the restart and shut-down forms of the dialog (the same code), lock
-delays other than 0 and 5 s. All figures are from one virtual machine.
+test machine's X server does not survive it), the restart and shut-down forms of the dialog (the same code), a
+lock at the end of a lock delay other than 0 and 5 s. All figures are from one virtual machine.
 
 An independent review is in [verifier.md](verifier.md).
 
 ## Cards of the other tasks in this release
 
-@CARD-HASHES@
+| Task | Change | Card | sha256 of the card |
+|---|---|---|---|
+| UNITY-20261220-008 | patch 0014 | [README](../UNITY-20261220-008-light-locker-bounded-grab/README.md) | `83b796aaefba9ef573b12d6cb77b3e1657e6acb3fcd2d571c43287b8f25c3c12` |
+| UNITY-20261222-013 | patch 0017 | [README](../UNITY-20261222-013-lock-with-dialog-open/README.md) | `143f7839d5f10607b72f85f06d4d7efe4f75c7d5fab4ff73b62d33cdc7eb613b` |
+| UNITY-20261223-019 | patch 0019 | [README](../UNITY-20261223-019-lock-while-away/README.md) | `00ef33d334a169b6572beccb8b5ced45a2cee0376fd3417a658e3824e358c79a` |
 
 ## Publication
 

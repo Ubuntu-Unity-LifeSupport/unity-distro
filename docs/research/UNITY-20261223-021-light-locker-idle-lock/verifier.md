@@ -24,8 +24,14 @@ The changes that the changelog lists under +unity8 (0014, 0017, 0018, 0019) had 
 rounds: round 1 asked for corrected times (a fault of the test scripts' clock format) and a corrected record; round 2,
 2026-12-24, on commit 39514aa: PASS (REVIEWED, PATCH_CORRECT).
 
-Not read by the verifier: the suspend count of 2026-12-25 on the newer X server, the later runs with unity +unity30, and
-the short round before the release.
+Read later by other independent verifiers, 2026-12-27, from the raw logs:
+- the series with unity +unity30: 301 unlocks, all open after one password, no second lock, no session change answered later
+  than 1.1 s, 1204 console switches complete (counted again with the verifier's own script);
+- the short round on the present stack: every row meets the criterion written before the runs. Resting on the tester's word:
+  the hashes of the installed files on the test machine, that apt refuses this version without lightdm +unity4, that no new
+  crash file appeared, and the setting of the lock delay (it follows from the measured 5.6 s).
+
+Of the 20 suspends of 2026-12-25 with the dialog open 15 were read by a verifier of another task; 5 were not.
 
 ## From the second report, unchanged: the 12 runs with a lock delay of 5 s, recomputed by the reviewer
 

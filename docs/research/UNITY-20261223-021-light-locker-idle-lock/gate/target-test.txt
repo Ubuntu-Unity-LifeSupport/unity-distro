@@ -31,11 +31,12 @@ Rows on 2026-12-24 (unity +unity25), one run each unless said                   
   login screen 11.0 to 13.2 s after the return.  Two further blocks do not count: one stopped by
   hand, one in which the host machine stood still for 31 s                                               PASS
 2026-12-27, everything else as published (unity +unity31, compiz +unity4, X server 1ubuntu1.3+unity3), one run each unless said
-  idle lock in front; idle while a text console is in front (3); the same with lock delay 5 s            PASS
+  idle lock in front; idle while a text console is in front (3)                                          PASS
   lock request with the log-out dialog open, also asked for from a text console                          PASS
   suspend with the dialog open (3): locked in the session before the sleep each time; plain suspend      PASS
   two lock requests in a row; second lock over a login screen; key back to the session's console         PASS
   second user and back; logout and login                                                                 PASS
   upgrade from the published lightdm +unity3 and light-locker +unity7 in one apt command: nothing
-  removed; a lock before the reboot with the old programs still running; lock and idle after it          PASS
+  removed; a lock before the reboot with the old programs still running; after it a lock, and idle
+  while a text console is in front with lock delay 5 s (locked 5.6 s after the idle state)               PASS
   every unlock with one password; no critical message in lightdm.log, no failed unit, no new crash file
