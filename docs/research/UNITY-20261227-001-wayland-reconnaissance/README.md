@@ -34,7 +34,7 @@ Kept = as it is; adapted = the same code with changes; new = written anew; elsew
 | Panel | Nux + unity-panel-service, 6,000 + 5,000 | new drawing, service adapted | the service loads the indicators and has little X11; the panel needs layer-shell |
 | Dash, lenses | Nux, 23,000; scopes over D-Bus | new drawing; scopes kept | UnityCore (15,000) has neither Nux nor X11: it talks to the scopes |
 | HUD | Nux view 2,700, hud service | new view; service adapted | it needs the active window and its menu from the compositor |
-| Indicators | separate services, menus over D-Bus | kept | indicator-session and indicator-keyboard contain no X11 code; the keyboard switch itself is new |
+| Indicators | separate services, menus over D-Bus | kept | indicator-session has no X11 code; indicator-keyboard takes layout names from libxklavier and GDK (X11): that part has to change, and the switch itself is new |
 | Global menu, GTK3 | appmenu-gtk-module | kept | the module has a Wayland path and hands the menu's address to the compositor (`gtk_surface1.set_dbus_properties`), on by default |
 | Global menu, GTK4 | our unity-gtk4-menu | probably kept | it sets the application's menu bar; GTK 4.22 hands that address over in the same way. Header-bar menus: to be tried |
 | Global menu, Qt | KDE appmenu protocol | elsewhere | Qt programs need a platform theme that speaks it (plasma-integration); which one without KDE: open |
