@@ -21,8 +21,8 @@ which have short cards of their own, and patch 0018 of UNITY-20261222-008.
 
 - A session left for longer than the idle time is locked when one comes back from a text console, also after work
   there: the graphical session got no input in that time.
-- After such a lock the screen stays black for up to about 11 s at the return before the login screen comes, and keys
-  do nothing in that time. This is an existing wait of light-locker for a session that was locked while hidden; it is
+- After such a lock the screen stays black for about 12 s at the return before the login screen comes, and keys do
+  nothing in that time. (The changelog says 11 s: that is when light-locker asks for it.) This is an existing wait of light-locker for a session that was locked while hidden; it is
   now met more often. See "Known limits".
 - The new version runs from the next login. lightdm +unity4, which it needs, takes effect after a reboot, so reboot
   after installing.
@@ -62,7 +62,7 @@ On a test machine (VirtualBox), light-locker +unity9 with lightdm +unity4 unless
 | Two lock requests in a row; second lock over a login screen; suspend twice; lock just before a suspend | one login screen, one password (1 run each) |
 | Lock delay 5 s, four forms, 3 runs each (6 on +unity9, 3 on +unity8, 3 on the published +unity7) | no lock right after the unlock, 12 of 12 |
 | Xfce (the +unity8 builds): lock, suspend, lock while another console is in front | locked; the last one at the return |
-| Lock, return, password, counted with a recorder on the system bus (unity +unity30) | @R6-ROW@ |
+| Lock, return, password, counted with a recorder on the system bus (unity +unity30) | 301 of 301 open after one password; no stall of light-locker or the console, no second lock |
 
 Details: gate/target-test.txt.
 
@@ -71,7 +71,7 @@ Details: gate/target-test.txt.
 Each of these ends with one lock or one password too many, never one too few. light-locker +unity10 is written and
 ends the first three; it is not released.
 
-- **The wait at the return.** After a lock, the login screen comes @R6-TIMES@ after the return to the session. A
+- **The wait at the return.** After a lock, the login screen comes 11.0 to 13.2 s (301 counted returns) after the return to the session. A
   version with a short wait was built for this release and taken out: together with a leftover idle timer of Unity it
   locked the session again right after the password in 2 of 30 runs (0 of 20 without it). That timer is repaired in
   unity +unity27 (UNITY-20261224-004).
@@ -85,7 +85,7 @@ ends the first three; it is not released.
   host.
 - **A stall of light-locker.** Once, with a test build that is not released, light-locker did nothing for 21 s; the
   login screen then came up once more after the unlock and asked for the password again. The cause is not known.
-  @R6-STALL@
+  Not seen in the 301 counted unlocks of this version.
 - Outside Unity a lock made good at the return takes as long as light-locker's old wait, 8 to 13 s on the test machine.
 
 Not tested: real hardware, the laptop lid, two screens, guest sessions, a suspend while a text console is in front (the
