@@ -26,31 +26,32 @@ carry it ourselves.
 ## 3. Part by part
 
 Kept = as it is; adapted = the same code with changes; new = written anew; elsewhere = somebody else has it. Sizes are lines of code in our trees.
+"Our recent work" is what we repaired or wrote since September 2026 in that part; "-" = we did nothing there. An estimate, not a count of patches.
 
-| Part | Today | On Wayland | Why (read unless said) |
-|---|---|---|---|
-| Window manager, effects | compiz, unityshell plugin | elsewhere | the compositor is the window manager; compiz is X11 only |
-| Launcher | Nux/OpenGL inside compiz, 26,000 | new | Nux draws inside compiz; look, rules and icons can be taken over, the drawing not |
-| Panel | Nux + unity-panel-service, 6,000 + 5,000 | new drawing, service adapted | the service loads the indicators and has little X11; the panel needs layer-shell |
-| Dash, lenses | Nux, 23,000; scopes over D-Bus | new drawing; scopes kept | UnityCore (15,000) has neither Nux nor X11: it talks to the scopes |
-| HUD | Nux view 2,700, hud service | new view; service adapted | it needs the active window and its menu from the compositor |
-| Indicators | separate services, menus over D-Bus | kept | indicator-session has no X11 code; indicator-keyboard takes layout names from libxklavier and GDK (X11): that part has to change, and the switch itself is new |
-| Global menu, GTK3 | appmenu-gtk-module | kept | the module has a Wayland path and hands the menu's address to the compositor (`gtk_surface1.set_dbus_properties`), on by default |
-| Global menu, GTK4 | our unity-gtk4-menu | probably kept | it sets the application's menu bar; GTK 4.22 hands that address over in the same way. Header-bar menus: to be tried |
-| Global menu, Qt | KDE appmenu protocol | elsewhere | Qt programs need a platform theme that speaks it (plasma-integration); which one without KDE: open |
-| Global menu, panel side | indicator-appmenu + BAMF | adapted | "which window is active, where is its menu" comes from the compositor and no longer from X11 |
-| Notifications | notify-osd (X11 window) | adapted or elsewhere | a window on layer-shell; others exist |
-| Lock screen | Unity's own, light-locker + LightDM | elsewhere or new | ext-session-lock: the compositor keeps the screen locked even if the locker ends. swaylock and gtklock are in the archive, wf-shell 0.11 has one. The whole class of faults we repaired this month (VT switches, grabs) does not arise |
-| Login screen | LightDM, unity-greeter | kept | LightDM can start a Wayland session; the login screen may stay on X11 |
-| Settings daemon | unity-settings-daemon, 39 of 143 files with X11 | adapted, some parts new | power, sound, colour, sharing carry over; keyboard, mouse, xrandr, clipboard, media keys belong to the compositor |
-| Control center | unity-control-center | adapted | display, keyboard, mouse, tablet panels need a new back end (wlr-output-management and the compositor's settings); the rest is GTK3 |
-| Session start | cinnamon-session, systemd units | adapted | the compositor replaces unity7.service; restart rules change: if the compositor ends, the programs end |
-| Screenshots | gnome-screenshot | elsewhere | grim and slurp; or the portal |
-| Screen sharing | X11: every program sees all | elsewhere | xdg-desktop-portal-wlr and PipeWire |
-| Input methods | ibus over X11 and GTK modules | open | Wayfire has input-method v1; v2 is an option, off (helper's reading) |
-| Keyboard layouts | X11 groups, indicator-keyboard | new switch | the compositor owns the layout; the indicator asks it |
-| Accessibility | at-spi, Orca, on-screen keyboard | open | at-spi stays; global keys, magnifier and synthetic input depend on the compositor |
-| HiDPI, several monitors | X11: one scale | better | a scale for each monitor is the compositor's work |
+| Part | Today | On Wayland | Our recent work carries over | Why (read unless said) |
+|---|---|---|---|---|
+| Window manager, effects | compiz, unityshell plugin | elsewhere | no | the compositor is the window manager; compiz is X11 only |
+| Launcher | Nux/OpenGL inside compiz, 26,000 | new | no | Nux draws inside compiz; look, rules and icons can be taken over, the drawing not |
+| Panel | Nux + unity-panel-service, 6,000 + 5,000 | new drawing, service adapted | in part | the service loads the indicators and has little X11; the panel needs layer-shell |
+| Dash, lenses | Nux, 23,000; scopes over D-Bus | new drawing; scopes kept | in part | UnityCore (15,000) has neither Nux nor X11: it talks to the scopes |
+| HUD | Nux view 2,700, hud service | new view; service adapted | in part | it needs the active window and its menu from the compositor |
+| Indicators | separate services, menus over D-Bus | kept | yes | indicator-session has no X11 code; indicator-keyboard takes layout names from libxklavier and GDK (X11): that part has to change, and the switch itself is new |
+| Global menu, GTK3 | appmenu-gtk-module | kept | yes | the module has a Wayland path and hands the menu's address to the compositor (`gtk_surface1.set_dbus_properties`), on by default |
+| Global menu, GTK4 | our unity-gtk4-menu | probably kept | yes, if it holds | it sets the application's menu bar; GTK 4.22 hands that address over in the same way. Header-bar menus: to be tried |
+| Global menu, Qt | KDE appmenu protocol | elsewhere | - | Qt programs need a platform theme that speaks it (plasma-integration); which one without KDE: open |
+| Global menu, panel side | indicator-appmenu + BAMF | adapted | in part | "which window is active, where is its menu" comes from the compositor and no longer from X11 |
+| Notifications | notify-osd (X11 window) | adapted or elsewhere | in part | a window on layer-shell; others exist |
+| Lock screen | Unity's own, light-locker + LightDM | elsewhere or new | no | ext-session-lock: the compositor keeps the screen locked even if the locker ends. swaylock and gtklock are in the archive, wf-shell 0.11 has one. The whole class of faults we repaired this month (VT switches, grabs) does not arise |
+| Login screen | LightDM, unity-greeter | kept | yes | LightDM can start a Wayland session; the login screen may stay on X11 |
+| Settings daemon | unity-settings-daemon, 39 of 143 files with X11 | adapted, some parts new | in part | power, sound, colour, sharing carry over; keyboard, mouse, xrandr, clipboard, media keys belong to the compositor |
+| Control center | unity-control-center | adapted | in part | display, keyboard, mouse, tablet panels need a new back end (wlr-output-management and the compositor's settings); the rest is GTK3 |
+| Session start | cinnamon-session, systemd units | adapted | in part | the compositor replaces unity7.service; restart rules change: if the compositor ends, the programs end |
+| Screenshots | gnome-screenshot | elsewhere | - | grim and slurp; or the portal |
+| Screen sharing | X11: every program sees all | elsewhere | - | xdg-desktop-portal-wlr and PipeWire |
+| Input methods | ibus over X11 and GTK modules | open | - | Wayfire has input-method v1; v2 is an option, off (helper's reading) |
+| Keyboard layouts | X11 groups, indicator-keyboard | new switch | in part | the compositor owns the layout; the indicator asks it |
+| Accessibility | at-spi, Orca, on-screen keyboard | open | - | at-spi stays; global keys, magnifier and synthetic input depend on the compositor |
+| HiDPI, several monitors | X11: one scale | better | no | a scale for each monitor is the compositor's work |
 
 ## 4. Who else, and which base
 
