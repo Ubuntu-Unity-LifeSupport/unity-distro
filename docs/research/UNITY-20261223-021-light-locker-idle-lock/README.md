@@ -62,14 +62,14 @@ On a test machine (VirtualBox), light-locker +unity9 with lightdm +unity4 unless
 | Two lock requests in a row; second lock over a login screen; suspend twice; lock just before a suspend | one login screen, one password (1 run each) |
 | Lock delay 5 s, four forms, 3 runs each (6 on +unity9, 3 on +unity8, 3 on the published +unity7) | no lock right after the unlock, 12 of 12 |
 | Xfce (the +unity8 builds): lock, suspend, lock while another console is in front | locked; the last one at the return |
-| Lock, return, password, counted with a recorder on the system bus (unity +unity30) | 301 of 301 open after one password; no stall of light-locker or the console, no second lock |
+| Lock, return, password, counted with a recorder on the system bus (unity +unity30) | 301 of 301 open after one password, no second lock; light-locker answered every session change, the slowest after 1.1 s; every console switch completed |
 
 Details: gate/target-test.txt.
 
 ## Known limits
 
-Each of these ends with one lock or one password too many, never one too few. light-locker +unity10 is written and
-ends the first three; it is not released.
+Each of these ends with one lock or one password too many, never one too few. light-locker +unity10 is written, not
+released; it shortens the first to a few seconds and ends the second and third.
 
 - **The wait at the return.** After a lock, the login screen comes 11.0 to 13.2 s (301 counted returns) after the return to the session. A
   version with a short wait was built for this release and taken out: together with a leftover idle timer of Unity it
@@ -85,7 +85,7 @@ ends the first three; it is not released.
   host.
 - **A stall of light-locker.** Once, with a test build that is not released, light-locker did nothing for 21 s; the
   login screen then came up once more after the unlock and asked for the password again. The cause is not known.
-  Not seen in the 301 counted unlocks of this version.
+  In the 301 counted unlocks of this version it never took longer than 1.1 s.
 - Outside Unity a lock made good at the return takes as long as light-locker's old wait, 8 to 13 s on the test machine.
 
 Not tested: real hardware, the laptop lid, two screens, guest sessions, a suspend while a text console is in front (the
