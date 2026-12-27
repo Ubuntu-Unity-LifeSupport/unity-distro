@@ -14,8 +14,7 @@ To be written after the machine half.
 Upstream is at Wayfire 0.11.0 (July 2026), which needs wlroots 0.20; its build file can bring wlroots along.
 
 **Packaging of Wayfire.** Orphaned in Debian, somebody has announced to adopt it, not in Debian testing
-([tracker](https://tracker.debian.org/pkg/wayfire)); not in Ubuntu 26.10 and 27.04 (read by a helper on Launchpad, not checked again). We would have to
-carry it ourselves.
+([tracker](https://tracker.debian.org/pkg/wayfire)); not in Ubuntu 26.10 (checked in the archive index). We would have to carry it ourselves.
 
 (To follow: a session on the test machine, Xwayland, graphics.)
 
@@ -55,7 +54,7 @@ Kept = as it is; adapted = the same code with changes; new = written anew; elsew
 
 ## 4. Who else, and which base
 
-Read by a helper and checked in part; the full table with links: [others.md](others.md) (to be added).
+Read by a helper and checked in part; the table: [others.md](others.md).
 
 **Checked by reading the source:** Wayfire 0.11 stores a window's menu address from the KDE protocol and from GTK's, and hands it out over its IPC
 (`plugins/protocols/kde-appmenu.cpp`, 114 lines; `gtk-shell.cpp`, 413 lines; `window-rules/get-view-property`). GTK's half is switched off by default
@@ -69,7 +68,7 @@ Read by a helper and checked in part; the full table with links: [others.md](oth
 
 **To watch: Polo**, MATE's compositor on libweston ([changelog](https://github.com/KeremSoke/polo/blob/main/CHANGELOG.md)): first release in November 2026,
 global menus since 1.2.0 through a protocol of its own (`mate_appmenu_manager_v1`, in mate-desktop 1.29.4), scale, expo, cube. MATE intends it to
-replace its Wayfire session. Six weeks old; one author by what the helper saw.
+replace its Wayfire session. Six weeks old; one author by what the helper saw. It brings libweston 16 along and its README has build steps for Ubuntu 26.04 (to be tried).
 
 **A Unity shell on Wayland:** one demonstration, by Muqtxdir, May 2026, Wayfire with gtk4-layer-shell and libadwaita; no repository
 ([OMG! Ubuntu](https://www.omgubuntu.co.uk/2026/05/ubuntu-unity-desktop-wayfire-recreation)).
