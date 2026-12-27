@@ -1,5 +1,8 @@
 # UNITY-20261223-021: verification
 
+This is the package maintainers' summary of two private reports of an independent reviewer. It is not the reviewer's own
+text, except for the table at the end, which is copied unchanged from the second report.
+
 Result: PASS (REVIEWED, PATCH_CORRECT) (independent verifier, 2026-12-24, two rounds). Nothing was run again by the
 verifier: the code, the build records and the logs of the tester's runs were read and recomputed.
 
@@ -23,3 +26,23 @@ rounds: round 1 asked for corrected times (a fault of the test scripts' clock fo
 
 Not read by the verifier: the suspend count of 2026-12-25 on the newer X server, the later runs with unity +unity30, and
 the short round before the release.
+
+## From the second report, unchanged: the 12 runs with a lock delay of 5 s, recomputed by the reviewer
+
+A: idle while a text console is in front, +unity9. D: the same with the log-out dialog open, +unity9. E: the same as D on
+the +unity8 build. S: idle on the visible session, then a suspend, on the published +unity7.
+
+| run | logind Unlock | Unity lock request within 2 s | at the return: order | hidden after chvt 7 | other |
+|---|---|---|---|---|---|
+| A1 | 13:59:14.805 | none (none in the run) | "available" first by 0.077 s | 11.32 s | IDLE -> light-locker's lock 5.110 s |
+| A2 | 14:02:00.483 | none (none in the run) | "available" first by 0.129 s | 11.62 s | 5.286 s |
+| A3 | 14:03:14.118 | none (none in the run) | SetActive first by 0.132 s | 12.15 s | 5.376 s |
+| D1 | 14:04:17.787 | none (none in the run) | SetActive first by 0.186 s | 2.70 s | ask to logind +0.39 s, DM lock +1.95 s |
+| D2 | 14:05:27.097 | none (none in the run) | SetActive first by 0.125 s | 2.42 s | |
+| D3 | 14:06:36.697 | none (none in the run) | SetActive first by 0.179 s | 2.81 s | |
+| E1 | 14:19:24.515 | none | SetActive first by 0.004 s | 16.83 s | new IDLE +10.24 s; IDLE -> Unity's request 5.290 s |
+| E2 | 14:20:44.958 | none | "available" first by 0.143 s | 17.00 s | 5.466 s |
+| E3 | 14:22:06.066 | none | SetActive first by 0.142 s | 16.41 s | **4.887 s** (stated 5.3-5.5) |
+| S1 | 14:31:40.162 | none | (resume) request 0.078 s after "available" | - | IDLE -> PrepareForSleep 2.29 s |
+| S2 | 14:33:19.441 | none | request 0.030 s after "available" | - | 2.21 s |
+| S3 | 14:34:56.576 | none | request 0.128 s after "available" | - | 2.19 s |
