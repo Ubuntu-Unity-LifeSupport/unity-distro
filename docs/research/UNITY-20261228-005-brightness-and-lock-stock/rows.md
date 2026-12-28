@@ -201,3 +201,11 @@ Locked by time by 75 s and by 71 s (2 runs, panel at 60 s), one password. `Sessi
 |---|---|---|
 | panel at 60 s, no input for 132 s | 1 | never idle, not locked, monitor on |
 | Super+L, no input for 60 s (issue 215) | 1 | locked; the monitor stays on at 5, 12, 18, 25, 40 and 60 s; one password |
+| suspend: delay set to 120 s for the row | 1 | no suspend in 270 s |
+
+## The pair with `gnome.is_vm=0`, installed on the restored unmodified state, boot 478a6a11, 14:26Z
+
+| Row | Runs | Result |
+|---|---|---|
+| panel at 60 s, no input for 131 s | 1 | idle at 62 s, locked by Unity by 74 s, monitor on to the end |
+| Super+L, no input for 60 s (issue 215) | 1 | locked; the monitor stays on to 60 s |
