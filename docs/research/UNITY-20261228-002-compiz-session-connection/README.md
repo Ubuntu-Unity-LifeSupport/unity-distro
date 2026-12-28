@@ -27,6 +27,10 @@ suspected that the connection is closed twice.
 Three lines in `iceProcessMessages()`: before the connection is closed there, compiz notes that it has none any more. `CompSession::close()` then does nothing. The session's own identifier is not freed in this case; that is a
 few bytes at the end of the process.
 
+## Build
+
+`db5c11a`, built on 2026-12-28, 11:12:58Z to 11:32:14Z: 1439 of 1439 tests passed (`build/`). The 24 binary packages have the same names as those of +unity4; none is new. The errors lintian names are the same as for +unity4.
+
 ## Measured
 
 Rows 1 to 4 ran in a test root on the build machine, compiz with its core plugin alone, the same library built before and after the change. The session manager there is a stand-in of ours (`measure/sm.c`): it registers
