@@ -174,6 +174,8 @@ unity-settings-daemon 0ubuntu7~testonly4 and cinnamon-session ~testonly2 (idle v
 | Run | Idle at | Locked by | Monitor at the end (132 s) | Afterwards |
 |---|---|---|---|---|
 | 1, 13:32:50Z | 61 s | 70 s | on | one password |
-| 2, 13:35:21Z | 62 s | 71 s | on; the lock screen is shown bright (screenshot 13:36:56Z) | in the raw file |
+| 2, 13:35:21Z | 62 s | 71 s | on; the lock screen is shown bright (screenshot 13:36:56Z) | one password |
 
 So the pair brings the lock by time back. It does not switch the screen off.
+
+The same boot: Super+L and no input for 60 s: locked, the monitor stays on (1 run). Super+L, Ctrl+Alt+L, menu, `loginctl lock-session`: locked by Unity, one password, 3 runs each.
