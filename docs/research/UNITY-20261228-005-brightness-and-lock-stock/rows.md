@@ -166,3 +166,14 @@ Ubuntu's packages only (unity-settings-daemon 0ubuntu6, cinnamon-session 6.4.2-1
 | menu | 3 | the same |
 | `loginctl lock-session` | 3 | the same |
 | light-locker | 1 boot | not running, a crash file is there (written by an earlier boot) |
+
+## The pair on unmodified Ubuntu, boot 53152f3b, 2026-12-28 13:32Z
+
+unity-settings-daemon 0ubuntu7~testonly4 and cinnamon-session ~testonly2 (idle value only); everything else Ubuntu's. Panel at 60 s, no input. `org.cinnamon.Muffin.IdleMonitor` has an owner; `SessionIsActive` does not exist.
+
+| Run | Idle at | Locked by | Monitor at the end (132 s) | Afterwards |
+|---|---|---|---|---|
+| 1, 13:32:50Z | 61 s | 70 s | on | one password |
+| 2, 13:35:21Z | 62 s | 71 s | on; the lock screen is shown bright (screenshot 13:36:56Z) | in the raw file |
+
+So the pair brings the lock by time back. It does not switch the screen off.
