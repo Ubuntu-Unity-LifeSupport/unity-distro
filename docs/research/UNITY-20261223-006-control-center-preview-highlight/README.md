@@ -63,3 +63,9 @@ Known: a picture that cannot be read at the first draw and can be read later sta
 The git author of both commits is NeiroNext; c4pp4 is named as the author of the patches in the commit messages and the changelog.
 
 Source of the patches, fixed revisions of c4pp4/gentoo-unity7: `5bd9d87cfa74` (preview, 2026-11-17) and `dce8cd61165a` (highlight, 2026-10-26). The hunks are unchanged; both originals carry a Signed-off-by of c4pp4 without an address.
+
+## Publication
+
+- Database backup: `/home/claude/backups/UNITY-20261223-006-20261228T171800Z`, 16 files, complete, equal to live; list sha256 `5ed96ee62e8c2552ddcb814ef2c45197ef4ddd1f4a7b53f9e99e26662fd3c5dd`.
+- Snapshot `unity-resolute-20261223-006`: the live `unity-resolute-20261223-005` plus the source, four .deb and two .ddeb of +unity6, nothing removed or changed (gate/snapshot-diff.txt); pool files equal the manifest (gate/pool-check.txt).
+- New binary names against the live publication: none.
