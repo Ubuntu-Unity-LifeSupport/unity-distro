@@ -1,6 +1,6 @@
 # UNITY-20261228-002: compiz crashed at logout when the session manager had gone first
 
-Package: compiz 1:0.9.14.2+25.10.20250930-0ubuntu3+unity5, on the published +unity4 (`b7ad8f8`). Status: built and tested, not published yet.
+Package: compiz 1:0.9.14.2+25.10.20250930-0ubuntu3+unity5, on the published +unity4 (`b7ad8f8`). Published 2026-12-28T13:36:30Z (snapshot `unity-resolute-20261228-002`); live check: `gate/target-verification.txt`.
 Commits: `1960507` (the change), `db5c11a` (changelog).
 
 ## What the user saw
