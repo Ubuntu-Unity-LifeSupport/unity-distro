@@ -1,0 +1,61 @@
+UNITY-20261223-006: live check of unity-control-center +unity6 on target2, 2026-12-28, 17:48 to 17:54 UTC
+
+Machine: our published stack of 2026-12-28 with +unity5, brought up by apt from our repository (published 17:24:18Z, snapshot
+unity-resolute-20261223-006). Nothing else of ours differed: stackcmp afterwards 58 installed, 0 differ, nothing left to upgrade.
+
+apt                     two packages upgraded, nothing installed or removed, rc 0                              PASS
+Files served            the two .deb have the sums of the gated build (aa60e45a, 7416434e)                     PASS
+dpkg -V, dpkg --audit   clean                                                                                  PASS
+Overview                pointer and keyboard selection highlighted in Yaru-dark (pictures/live.png)            PASS
+Appearance              opens, another wallpaper is chosen; no critical message, no new crash file             PASS
+
+Not counted: the first run of the block, 16 s after the upgrade: the overview had not opened yet when the script looked for it.
+Failed units: none of the user; one of the system, fwupd-refresh.service, at 17:48:33, before the package was installed.
+Not repeated here: the figures with the large wallpaper (target-test.txt, same build), a new login after the live upgrade.
+
+--- upgrade
+== 2026-12-28 17:48:23
+libunity-control-center1	15.04.0+23.04.20230220-0ubuntu13+unity5
+unity-control-center	15.04.0+23.04.20230220-0ubuntu13+unity5
+unity-control-center:
+  Installed: 15.04.0+23.04.20230220-0ubuntu13+unity5
+  Candidate: 15.04.0+23.04.20230220-0ubuntu13+unity6
+  Version table:
+     15.04.0+23.04.20230220-0ubuntu13+unity6 500
+        500 http://192.168.56.10:8080 resolute/main amd64 Packages
+-- simulated
+Inst libunity-control-center1 [15.04.0+23.04.20230220-0ubuntu13+unity5] (15.04.0+23.04.20230220-0ubuntu13+unity6 . resolute:resolute [amd64])
+Inst unity-control-center [15.04.0+23.04.20230220-0ubuntu13+unity5] (15.04.0+23.04.20230220-0ubuntu13+unity6 . resolute:resolute [amd64])
+The following packages will be upgraded:
+2 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+Get:1 http://192.168.56.10:8080 resolute/main amd64 libunity-control-center1 amd64 15.04.0+23.04.20230220-0ubuntu13+unity6 [17.7 kB]
+Get:2 http://192.168.56.10:8080 resolute/main amd64 unity-control-center amd64 15.04.0+23.04.20230220-0ubuntu13+unity6 [1961 kB]
+Setting up libunity-control-center1 (15.04.0+23.04.20230220-0ubuntu13+unity6) ...
+Setting up unity-control-center (15.04.0+23.04.20230220-0ubuntu13+unity6) ...
+rc 0
+aa60e45a268aabad9bfaa54c92102aa75e8dcc3ea5b45178904fc71e95faf3c7  libunity-control-center1_15.04.0+23.04.20230220-0ubuntu13+unity6_amd64.deb
+7416434e00344e0a4a33c380bc244f672e1a3c88243ef0cb2b442cfdd4062dc8  unity-control-center_15.04.0+23.04.20230220-0ubuntu13+unity6_amd64.deb
+dpkg -V:
+dpkg --audit:
+libunity-control-center1	15.04.0+23.04.20230220-0ubuntu13+unity6
+unity-control-center	15.04.0+23.04.20230220-0ubuntu13+unity6
+== end 17:52:43
+
+--- session
+== 2026-12-28 17:53:42
+51a36db7
+sha256sum: '/home/mike/p1/ucr/*.deb': No such file or directory
+libunity-control-center1	15.04.0+23.04.20230220-0ubuntu13+unity6
+unity-control-center	15.04.0+23.04.20230220-0ubuntu13+unity6
+dpkg -V:
+dpkg --audit:
+window 189 115 968 656
+'file:///usr/share/backgrounds/endycal-Flying_Boxes_Light.png'
+'zoom'
+'#023c88'
+'solid'
+critical messages: 0
+failed units, user: 0, system: 1
+-rw-r-----  1 mike whoopsie 1746221 2026-12-22 01:19 _usr_bin_light-locker.1000.crash
+tty7
+== end 17:54:17

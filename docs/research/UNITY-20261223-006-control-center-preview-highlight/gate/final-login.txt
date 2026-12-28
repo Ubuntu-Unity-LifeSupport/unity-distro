@@ -1,0 +1,30 @@
+== 2026-12-28 17:10:41
+bca00c11
+aa60e45a268aabad9bfaa54c92102aa75e8dcc3ea5b45178904fc71e95faf3c7  /home/mike/p1/ucr/libunity-control-center1_15.04.0+23.04.20230220-0ubuntu13+unity6_amd64.deb
+7416434e00344e0a4a33c380bc244f672e1a3c88243ef0cb2b442cfdd4062dc8  /home/mike/p1/ucr/unity-control-center_15.04.0+23.04.20230220-0ubuntu13+unity6_amd64.deb
+libunity-control-center1	15.04.0+23.04.20230220-0ubuntu13+unity6
+unity-control-center	15.04.0+23.04.20230220-0ubuntu13+unity6
+dpkg -V:
+dpkg --audit:
+window 189 115 968 656
+'file:///usr/share/backgrounds/endycal-Flying_Boxes_Light.png'
+'zoom'
+'#023c88'
+'solid'
+critical messages: 0
+failed units, user: 0, system: 0
+-rw-r-----  1 mike whoopsie 1746221 2026-12-22 01:19 _usr_bin_light-locker.1000.crash
+tty7
+unity-control-center	15.04.0+23.04.20230220-0ubuntu13+unity6
+run 1: cpu 2160 ms in 25 s, last busy second 7, rss 72012 kB
+run 2: cpu 2220 ms in 25 s, last busy second 7, rss 72780 kB
+run 3: cpu 2360 ms in 25 s, last busy second 7, rss 72464 kB
+opens in 28 s under strace: 43
+DONE
+== end 17:13:09
+CHAIN-END
+== stackcmp
+target2 ours installed 58 differ 2
+   libunity-control-center1 15.04.0+23.04.20230220-0ubuntu13+unity6 -> 15.04.0+23.04.20230220-0ubuntu13+unity5
+   unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity6 -> 15.04.0+23.04.20230220-0ubuntu13+unity5
+   ubuntu: upgradable 0, lists of 2026-12-28, kernel 7.0.0-56-generic, no reboot pending

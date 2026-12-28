@@ -1,0 +1,30 @@
+{
+ "task_id": "UNITY-20261223-006",
+ "package": "unity-control-center",
+ "target_series": "resolute",
+ "candidate_version": "15.04.0+23.04.20230220-0ubuntu13+unity6",
+ "source_commit": "28111462ab489fff7b972e9af9c592c9304b0690",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/b/UNITY-20261223-006",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261223-006-control-center-preview-highlight/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "PASS, REVIEWED: both diffs, the settings-daemon code the preview goes through, the release build against the tested build and its manifest, and the implementer's raw output and pictures from target2; nothing was independently reproduced on a machine, and slideshows, adding or removing a picture, swapped colours and real hardware were not tested",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261223-006-control-center-preview-highlight/gate/target-test.txt",
+  "debs": {
+   "libunity-control-center1_15.04.0+23.04.20230220-0ubuntu13+unity6_amd64.deb": "aa60e45a268aabad9bfaa54c92102aa75e8dcc3ea5b45178904fc71e95faf3c7",
+   "unity-control-center_15.04.0+23.04.20230220-0ubuntu13+unity6_amd64.deb": "7416434e00344e0a4a33c380bc244f672e1a3c88243ef0cb2b442cfdd4062dc8"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261223-006-control-center-preview-highlight/README.md",
+  "verification_record": "docs/research/UNITY-20261223-006-control-center-preview-highlight/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}
