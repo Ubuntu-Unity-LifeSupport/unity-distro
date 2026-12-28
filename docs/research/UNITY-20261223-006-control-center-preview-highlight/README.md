@@ -35,3 +35,5 @@ repeated on a quiet host, before and after.
 - also for B: no highlight left behind after "All Settings"; a window without focus; readable text on hovered and selected items in each theme; search results and the list of wallpapers unchanged; no CSS messages on stderr
 
 Known: a picture that cannot be read at the first draw and can be read later stays a plain colour until the next change.
+
+Source of the patches, fixed revisions of c4pp4/gentoo-unity7: `5bd9d87cfa74` (preview, 2026-11-17) and `dce8cd61165a` (highlight, 2026-10-26). The hunks are unchanged; both originals carry a Signed-off-by of c4pp4 without an address.
