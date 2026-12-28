@@ -7,7 +7,7 @@ Scope: the Verifier reviewed the source at cf91d44, both builds, the card, the P
 first-build rows; it reproduced nothing on a machine, and the rows on the release build were not confirmed from raw output.
 
 After that review the block on the release build was run again and its full output kept (gate/final-install.txt,
-gate/final-login.txt); the Verifier has not read it.
+gate/final-login.txt). It was read by the coordinator, not by the Verifier.
 
 Notes of round 2 and what became of them:
 - no raw output for the rows on the release build: run again, output in gate/;

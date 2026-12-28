@@ -1,6 +1,6 @@
 # UNITY-20261223-005: folders open in the wrong application
 
-Package: unity-session 49.4+unity16 (on the published +unity15). Machine: target-desktop-2, 2026-12-28. State: rows done with the built package; not published.
+Package: unity-session 49.4+unity16 (on the published +unity15). Machine: target-desktop-2, 2026-12-28. State: published 2026-12-28 15:59:19Z.
 Reports: [LP #2175445](https://bugs.launchpad.net/bugs/2175445) (ulf-zibis, 2026-11-20: the same remedy; part of the cause named there, a fallback to GNOME's list, does not apply, since GLib does not read that list for our session),
 [ubuntu-unity issue 126](https://gitlab.com/ubuntu-unity/issue-tracker/-/work_items/126) (2021).
 
@@ -45,3 +45,4 @@ effect in the Dash, on files neither; the row was run with the keyboard.
 - Database backup: `/home/claude/backups/UNITY-20261223-005-20261228T155513Z`, 14 files, complete, equal to live; list sha256 `9eab3bb03f03cb29e842e0ec04e38cf46e8ca1be362280f5ffddd71ce39477e4`.
 - Snapshot `unity-resolute-20261223-005`: the live `unity-resolute-20261228-002` plus the source and the one .deb of +unity16, nothing removed or changed (gate/snapshot-diff.txt); pool files equal the manifest (gate/pool-check.txt).
 - New binary names against the live publication: none.
+- Published 2026-12-28 15:59:19Z; checked on the test machine from our repository: gate/target-verification.txt.
