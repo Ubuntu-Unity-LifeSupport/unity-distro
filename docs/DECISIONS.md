@@ -2504,3 +2504,28 @@ crashes, GTK-NoCSD's crash handler re-executes it in parallel with unity7.servic
   with the same loss for the children.
 
 **Status.** The design goes to the Design Challenger before any code.
+
+
+## 2026-12-28 - Order of the next stages: present Unity, then upstream, then Unity on Wayland (May, 2026-12-27; agent C)
+
+**May's word, 2026-12-27.**
+- The fixes gathered so far are handed to their upstream projects before work on layer C (Unity on Wayland,
+  docs/ARCHITECTURE.md) begins, so that layer C starts with less to carry.
+- One day of reconnaissance for layer C is allowed now, without product code (UNITY-20261227-001).
+
+**Decision.** The order is:
+1. finish the present Unity on X11;
+2. the features taken over from the survey of outside proposals;
+3. hand the fixes upstream;
+4. layer C.
+
+**How stage 3 is prepared.**
+- First an inventory, package by package: is the change still needed there, who takes it, has somebody else offered a fix
+  already, what are the project's rules on AI-assisted work. An inventory sends nothing.
+- Every contact outside is May's own: May decides on each one and sends it.
+- Before a change is offered, its fault is shown in the addressee's own environment, or the text says that it was only
+  read in the source.
+- AI help is named where a project asks for it, and not hidden elsewhere.
+- Changes by other people are not sent as ours.
+
+**What it does not decide.** The base for layer C (which compositor) is open.

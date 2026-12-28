@@ -1,0 +1,9 @@
+UNITY-20261228-002: live check of compiz 1:0.9.14.2+25.10.20250930-0ubuntu3+unity5 on target, 2026-12-28, 13:40-13:42 UTC
+
+Published 2026-12-28T13:36:30Z, snapshot unity-resolute-20261228-002; the release run ended without a hold. The coordinator compared the served files with the release record: 24 of 24 equal, signature good.
+- apt-get update: the candidate is +unity5 from our repository. The tested files were installed already, so the six packages were fetched again (sha256 equal to the tested build) and installed again from the repository
+  with --no-remove, rc 0 (../raw/live-install.txt).
+- New login: compiz runs +unity5, no deleted library mapped; 0 of 59 of our packages differ from the published ones (../raw/live-stackcmp.txt).
+- Smoke against the one before the release (../raw/live-smoke.txt, live-smoke2.txt): the first showed two failed units of my own rows (cleared, not of the system). Both lack one entry, the image loader glycin-image-rs with its
+  sandbox: it is started on demand and ends by itself; it was seen running in this same session a few seconds before the second smoke. Nothing else differs.
+- 20 more ordinary logouts of a test user ran on this build between 13:30Z and 13:41Z for another purpose, and 1 before them: no crash report of compiz. This is no rate: before the change it was 2 in 571.

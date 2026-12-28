@@ -1,0 +1,21 @@
+old1: rc=139 SEGV; manager: sm: client registered;sm: ends;
+old2: rc=139 SEGV; manager: sm: client registered;sm: ends;
+stayold: cpu ticks in 60 s: 0; client list: _NET_CLIENT_LIST(WINDOW): window id # 0x400024; WM_STATE of the new window: WM_STATE(WM_STATE): 		window state: Normal 		icon window: 0x0 
+stayold: rc=139 SEGV; manager: sm: client registered;sm: ends;
+new1: rc=0 ; manager: sm: client registered;sm: ends;
+new2: rc=0 ; manager: sm: client registered;sm: ends;
+new3: rc=0 ; manager: sm: client registered;sm: ends;
+new4: rc=0 ; manager: sm: client registered;sm: ends;
+new5: rc=0 ; manager: sm: client registered;sm: ends;
+new6: rc=0 ; manager: sm: client registered;sm: ends;
+staynew: cpu ticks in 60 s: 0; client list: _NET_CLIENT_LIST(WINDOW): window id # 0x400024; WM_STATE of the new window: WM_STATE(WM_STATE): 		window state: Normal 		icon window: 0x0 
+staynew: rc=0 ; manager: sm: client registered;sm: ends;
+ordold2: rc=0 ; manager: sm: client registered;sm: RestartStyleHint = 2;sm: RestartStyleHint = 0;sm: client closed the connection;ICE default IO error handler doing an exit(), pid = 16, errno = 0;
+ordnew2: rc=0 ; manager: sm: client registered;sm: RestartStyleHint = 2;sm: RestartStyleHint = 0;sm: client closed the connection;ICE default IO error handler doing an exit(), pid = 16, errno = 0;
+vgold: rc=0 ; manager: sm: client registered;sm: ends;
+vgold: valgrind blocks with session.cpp or CompSession: 588, invalid accesses: 107
+vgnew: rc=0 ; manager: sm: client registered;sm: ends;
+vgnew: valgrind blocks with session.cpp or CompSession: 0, invalid accesses: 1
+# first pair of row 2, before the stand-in wrote down the restart style:
+ordold: rc=0 ; manager: sm: client registered;sm: client closed the connection;ICE default IO error handler doing an exit(), pid = 16, errno = 0;
+ordnew: rc=0 ; manager: sm: client registered;sm: client closed the connection;ICE default IO error handler doing an exit(), pid = 16, errno = 0;
