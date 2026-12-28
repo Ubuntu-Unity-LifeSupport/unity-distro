@@ -186,3 +186,11 @@ The code's own switch, the kernel parameter `gnome.is_vm=0`, turns the detection
 ## The pair with SessionIsActive on top, boot 0e043245, 13:51Z, without the parameter
 
 Locked by time by 75 s and by 71 s (2 runs, panel at 60 s), one password. `SessionIsActive` true. Key, menu and loginctl rows: 1 run each, locked by Unity, one password.
+
+## The same packages with `gnome.is_vm=0`, boot 05e92ffd, 14:03Z
+
+| Row | Runs | Result |
+|---|---|---|
+| panel at 60 s, no input | 1 | idle at 60 s, monitor off by 74 s, locked by Unity by 79 s; a key switches the monitor on, one password opens |
+| Super+L, no input for 60 s (issue 215) | 1 | locked; monitor off 21 s after the lock signal; a key switches it on |
+| suspend: `sleep-inactive-ac-timeout` set to 120 s for the row (Ubuntu's default is 1200 s) | 1 | the computer suspends by itself 119 s after the last input; woken by a key after 35 s, still locked |
