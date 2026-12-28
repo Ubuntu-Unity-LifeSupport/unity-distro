@@ -43,6 +43,14 @@ We repaired this in October: unity-settings-daemon +unity16 serves the name (UNI
 **A warning about (b).** unity-settings-daemon does no idle handling at all while `SessionIsActive` is missing. With the property its idle handling starts, and Ubuntu's default there is to suspend after 1200 s on mains power
 (`com.canonical.unity.settings-daemon.plugins.power sleep-inactive-ac-timeout`, read on the machine). We changed that default before we shipped the property (UNITY-20261002-003). By reading, not run.
 
+## Earlier work by others
+
+Aleksandr Gusarov (sanchox) reported the missing `SessionIsActive` to the team in November 2026: [issue 215](https://gitlab.com/ubuntu-unity/issue-tracker/-/issues/215), "Screen does not turn off when the screen locks
+(cinnamon-session has no SessionIsActive)", with a repair for unity-settings-daemon that asks logind when the session manager has no such property (merge request 3 there). The author closed both on 12 and 13 November,
+because proposals belong on Launchpad, and names the suspend after 20 minutes as well. We know the description from the public pages, not the code.
+
+So that cause is not our finding. It is a different fault from the one here: issue 215 is a screen that stays on after a lock; LP #2192368 is a session that neither darkens nor locks by time, and (b) alone does not change that.
+
 ## The reporter's remark on gdm3
 
 Not explained. In the code of Unity, unity-settings-daemon and cinnamon-session read for this I found nothing in the idle path that depends on the login manager. On those computers Unity was added to regular Ubuntu, so
@@ -51,6 +59,7 @@ the session started by gdm3 may have been GNOME's; that is a guess. Worth asking
 ## Owed
 
 - The pair of point 1 and 2 on top of unmodified Ubuntu: does the lock by time come back, and is `SessionIsActive` needed as well?
+- The screen after a lock by key (issue 215): unmodified, with the pair, with (b) on top.
 - (a): the lock by time.
 - (b): whether the computer suspends after 1200 s.
 - Suspend and "lock when suspending".
