@@ -6,11 +6,11 @@ Versions: unity 7.7.1+26.04.20260306-0ubuntu3, unity-session 49.4, cinnamon-sess
 
 ## Answer
 
-- **The lock by time does not work, and light-locker is not the cause.** The session does not lock, whatever the panel says.
+- **The lock by time does not work.** The session does not lock, whatever the panel says. light-locker is not running there (it aborts at the login). Whether a repaired light-locker alone would lock by time is NOT MEASURED: earlier versions of this card said that it is not the cause, which rested on reading only (corrected 2026-12-28).
 - **The lock by key, menu and `loginctl` works.** Unity's own lock screen does it, and the password opens. light-locker aborts and takes no part.
 - **Two changes together bring the lock by time back:** unity-settings-daemon offers its idle monitor under Muffin's name, and cinnamon-session takes the panel's value ("the pair" below).
 - **The dark screen needs `SessionIsActive` as well** (issue 215, not our finding), and with it the computer also suspends by itself.
-- **light-locker's two patches alone should not be offered for this.** They do not bring the lock by time back, and they put a second locker beside Unity's.
+- **light-locker's two patches alone should not be offered for this.** They put a second locker beside Unity's. That they do not bring the lock by time back is by reading, NOT MEASURED: the row was void and is owed.
 
 ## Unmodified Ubuntu
 
@@ -103,7 +103,7 @@ the session started by gdm3 may have been GNOME's; that is a guess. Worth asking
 
 ## Owed
 
-- (a): the lock by time.
+- **First: light-locker alone, by time.** Unmodified Ubuntu with only light-locker replaced by 1.8.0-3ubuntu4+unity2 (patches 0003 and 0004): is it alive after the login, its settings, `xset q` at the start and later, the owner of org.gnome.ScreenSaver; the panel at 60 s and 150 s without input; the defaults for 1000 s or more; the X screen saver set by hand to 60 s. Locked or not, and by whom.
 - "Lock when suspending" on unmodified Ubuntu.
 - Real hardware: everything here is one virtual machine.
 
