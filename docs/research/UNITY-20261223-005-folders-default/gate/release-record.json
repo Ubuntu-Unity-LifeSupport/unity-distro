@@ -1,0 +1,29 @@
+{
+ "task_id": "UNITY-20261223-005",
+ "package": "unity-session",
+ "target_series": "resolute",
+ "candidate_version": "49.4+unity16",
+ "source_commit": "cf91d44fa65469dc37407216afb6fe321c45d72f",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/b/UNITY-20261223-005",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261223-005-folders-default/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "PASS WITH NOTES, REVIEWED: the source at cf91d44, both builds, the card, the PATCHES entry and the raw output of the first-build rows; nothing reproduced on a machine; the release build's rows were run again with full output after the review and not read by the Verifier",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261223-005-folders-default/gate/target-test.txt",
+  "debs": {
+   "unity-session_49.4+unity16_all.deb": "38dca7dccf14ca9d98f66b6f88656f6ef794923f02379973607ee3a7bd14c712"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261223-005-folders-default/README.md",
+  "verification_record": "docs/research/UNITY-20261223-005-folders-default/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}

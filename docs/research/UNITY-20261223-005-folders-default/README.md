@@ -39,3 +39,9 @@ a program for folders (`ubuntu-mimeapps.list` of gnome-session-common has no suc
 
 **Not covered.** VS Code; a removal of unity-session (it takes the session with it; going back to +unity15 removes the file). A mouse click on a folder in the Dash could not be tested: the test tool's clicks had no
 effect in the Dash, on files neither; the row was run with the keyboard.
+
+## Publication
+
+- Database backup: `/home/claude/backups/UNITY-20261223-005-20261228T155513Z`, 14 files, complete, equal to live; list sha256 `9eab3bb03f03cb29e842e0ec04e38cf46e8ca1be362280f5ffddd71ce39477e4`.
+- Snapshot `unity-resolute-20261223-005`: the live `unity-resolute-20261228-002` plus the source and the one .deb of +unity16, nothing removed or changed (gate/snapshot-diff.txt); pool files equal the manifest (gate/pool-check.txt).
+- New binary names against the live publication: none.
