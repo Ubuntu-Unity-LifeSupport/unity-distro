@@ -1,0 +1,65 @@
+# UNITY-20261228-005: "Brightness & Lock" on unmodified Ubuntu 26.04
+
+Facts for [LP #2192368](https://bugs.launchpad.net/bugs/2192368) and the Ubuntu Unity team's [issue 211](https://gitlab.com/ubuntu-unity/issue-tracker/-/work_items/211). Documentation only.
+Machine: target-desktop-2, 2026-12-28, from the snapshot Clean-2, updated from Ubuntu's archive only (441 packages), cold start, our archive not added.
+Versions: unity 7.7.1+26.04.20260306-0ubuntu3, unity-session 49.4, cinnamon-session 6.4.2-1, unity-settings-daemon 15.04.1+21.10.20220802-0ubuntu6, light-locker 1.8.0-3ubuntu4, lightdm 1.32.0-6ubuntu4.
+
+## Answer
+
+- **The lock by time does not work, and light-locker is not the cause.** The screen neither goes dark nor locks, whatever the panel says.
+- **The lock by key, menu and `loginctl` works.** Unity's own lock screen does it, and the password opens. light-locker aborts and takes no part.
+- **No single one of the two changes we tried repairs the lock by time.** By our records it takes two others, in unity-settings-daemon and cinnamon-session (below). On unmodified Ubuntu that pair is not measured yet.
+- **light-locker's two patches alone should not be offered for this.** They do not bring the lock by time back, and they put a second locker beside Unity's.
+
+## Unmodified Ubuntu
+
+| Row | Result | Runs |
+|---|---|---|
+| light-locker after the login | aborts: "session_id is not set, is /proc mounted with hidepid>0?" | 3 of 3 boots |
+| Super+L, Ctrl+Alt+L, the menu's lock, `loginctl lock-session` | Unity's lock screen each time; one password opens | 1 each |
+| panel's value 60 s (`org.gnome.desktop.session idle-delay`), Cinnamon's 900 s | 150 s: screen on, not locked | 1 |
+| both at their defaults, 300 s and 900 s | 1002 s: screen on, not locked | 1 |
+| Cinnamon's value 60 s (`org.cinnamon.desktop.session idle-delay`), the panel's 300 s | 122 s: screen on, not locked | 1 |
+
+"Lock" was on and the lock delay 0 in all three; the session manager's presence stayed "available" (0) to the end. The settings were written with gsettings, to the keys the panel writes (panels/screen/cc-screen-panel.c).
+
+## One change at a time
+
+| Change on top of unmodified Ubuntu | Lock by key, menu, `loginctl` | Lock by time |
+|---|---|---|
+| (b) cinnamon-session 6.4.2-1 with only the patch that adds `SessionIsActive` (test build) | as before, 1 run each | **no**: 101 s with either value at 60 s |
+| (a) light-locker with only patches 0003 and 0004 (our old 1.8.0-3ubuntu4+unity2) | light-locker stays alive. Super+L and the menu: Unity's lock screen. Ctrl+Alt+L and `loginctl`: LightDM's login screen. One password each, 1 run each | not measured (the row was void) |
+
+(a) leaves two lockers, and which one comes depends on the key. A second password was not seen.
+
+## Why, by reading and from our records
+
+1. The panel writes `org.gnome.desktop.session idle-delay`; Ubuntu's cinnamon-session reads `org.cinnamon.desktop.session idle-delay`.
+2. cinnamon-session watches the idle time through `org.cinnamon.Muffin.IdleMonitor`. In a Unity session nobody owns that name, so the session never counts as idle; that is why the third row above fails too.
+3. Unity locks, and unity-settings-daemon darkens the screen, only after the session counts as idle.
+
+We repaired this in October: unity-settings-daemon +unity16 serves the name (UNITY-20261008-023), cinnamon-session +unity7 takes the panel's value (UNITY-20261013-016). Published and in use; measured then on our own stack.
+
+**A warning about (b).** unity-settings-daemon does no idle handling at all while `SessionIsActive` is missing. With the property its idle handling starts, and Ubuntu's default there is to suspend after 1200 s on mains power
+(`com.canonical.unity.settings-daemon.plugins.power sleep-inactive-ac-timeout`, read on the machine). We changed that default before we shipped the property (UNITY-20261002-003). By reading, not run.
+
+## The reporter's remark on gdm3
+
+Not explained. In the code of Unity, unity-settings-daemon and cinnamon-session read for this I found nothing in the idle path that depends on the login manager. On those computers Unity was added to regular Ubuntu, so
+the session started by gdm3 may have been GNOME's; that is a guess. Worth asking for: the output of `echo $XDG_CURRENT_DESKTOP` in the session where it works.
+
+## Owed
+
+- The pair of point 1 and 2 on top of unmodified Ubuntu: does the lock by time come back, and is `SessionIsActive` needed as well?
+- (a): the lock by time.
+- (b): whether the computer suspends after 1200 s.
+- Suspend and "lock when suspending".
+- Two more runs of the key, menu and `loginctl` rows; three were asked for.
+
+## Void
+
+- (b), first start: the session was still the old one. Not counted.
+- (a), first block: the keys came before Unity was ready. Repeated in the same session; the table has the repetition.
+- (a), lock by time: the login screen of the row before was still up.
+
+Rows and logs: [rows.md](rows.md). The builder went down at 11:01Z; the long rows were driven by a script on the test machine itself and their logs end with DONE.
