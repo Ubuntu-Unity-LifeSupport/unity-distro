@@ -1,6 +1,6 @@
 # UNITY-20261223-006: control center, wallpaper preview and highlight under the mouse
 
-Package: unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity5. Machine: target-desktop-2, 2026-12-28. State: both faults seen, changes taken, test package built (+unity6~testonly1). Verifier, paper part: pass with notes, 2026-12-28.
+Package: unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity6 (on the published +unity5). Machine: target-desktop-2, 2026-12-28. State: rows done with a test build of the same code; not published.
 Origin: two items of the survey of outside patches, by c4pp4
 ([gentoo-unity7](https://github.com/c4pp4/gentoo-unity7/tree/master/unity-base/unity-control-center/files)). The third one there, the hotspot button, needs Wi-Fi hardware and is not part of this.
 
@@ -16,8 +16,13 @@ Origin: two items of the survey of outside patches, by c4pp4
 had moved over it. The panel does not listen to that setting, so the patch loses nothing there. One difference by reading: a picture file overwritten in place under the same name shows up at the next draw today, and
 only at the next change or opening with the patch.
 
-**Not shown:** a gain in seconds. A first timing (CPU use until the panel is quiet) gave 7.7 to 8.0 s with a small wallpaper and 6.8 s with the big one, while builds were running on the same host: no use. To be
-repeated on a quiet host, before and after.
+**Measured**, wallpaper 7680 x 4320, session unlocked, three runs of 25 s each:
+
+| | +unity5 | with the patch |
+|---|---|---|
+| processor time of the panel | 3.9, 4.8, 5.0 s | 2.3, 2.1, 2.1 s |
+| the panel is busy | to the end of the 25 s, each time | until second 6 or 7 |
+| opens of the wallpaper's file in 28 s (strace, 1 run) | 167 | 43 |
 
 ## B. No highlight under the mouse
 
@@ -27,12 +32,31 @@ repeated on a quiet host, before and after.
 
 **Change.** The patch as it is: a style rule makes only items transparent that are neither selected nor under the mouse.
 
-## Rows planned with the built package
+## Rows
 
-- A: number of times the file is opened, before and after (by reading, one per draw instead of about five), and the processor time; time until the panel is quiet, three runs each; the preview follows a change of picture, of placement and of colour, and a slideshow.
-- B: a picture of an item under the mouse and of a selected one, in the default theme, Ambiance, Yaru-dark and HighContrast; keyboard focus without the mouse; the change of theme while the window is open.
-- also for A: swapped colours and gradient; a picture added and removed; a slide changing while the panel is open; memory over repeated opening
-- also for B: no highlight left behind after "All Settings"; a window without focus; readable text on hovered and selected items in each theme; search results and the list of wallpapers unchanged; no CSS messages on stderr
+Full record: [gate/target-test.txt](gate/target-test.txt).
+
+| The preview after | +unity5 | with the patch |
+|---|---|---|
+| another wallpaper chosen in the panel | not run | follows |
+| another placement; vertical, then horizontal gradient | not run | follows |
+| a change from outside while the panel is open | old picture | old picture |
+| the file replaced under the same name, panel open | new picture | **old picture until the next change or opening** |
+| the panel opened again after either | right | right |
+
+| The overview | +unity5 | with the patch |
+|---|---|---|
+| pointer on an item, Yaru-dark (our default) | nothing | highlighted |
+| item chosen with the keyboard, Yaru-dark | a thin frame | filled, readable |
+| pointer / keyboard in Adwaita | nothing / not run | highlighted / filled |
+| pointer / keyboard in Ambiance | not run | nothing (the theme has no such style) / filled |
+| pointer / keyboard in HighContrast | not run | hardly visible / filled |
+| theme changed while open; back from a panel | not run | follows; no highlight left behind |
+
+The window cannot be resized. Closing it 0.6 to 3 s after the start leaves no process and no message, in both versions. All 18 panels open, no critical message, in both. Memory grows by about 4 MB each time Appearance is
+opened again in the same window, in both versions alike (75 to 95 or 99 MB over six to eight openings); not our change, not looked into.
+
+**Not covered:** a slideshow (rendered at every draw as before, by reading), a picture added and removed, swapped colours.
 
 Known: a picture that cannot be read at the first draw and can be read later stays a plain colour until the next change.
 
