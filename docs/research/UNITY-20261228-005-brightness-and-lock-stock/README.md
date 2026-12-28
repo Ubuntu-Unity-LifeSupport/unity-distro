@@ -35,7 +35,7 @@ Panel at 60 s; number of runs in brackets. All screen and suspend cells with the
 | unmodified Ubuntu | yes (4 each) | no: 150 s, 132 s | no, 60 s (1) | no, 132 s (1) | no, 270 s (1) |
 | the pair | yes (3 each) | yes: seen by 70, 71, 74 s | no, 60 s (1) | no, 131 s (1) | no, 270 s (1) |
 | the pair and `SessionIsActive` | yes (1 each) | yes: seen by 71, 75, 79 s | yes, 22 s after the lock (1) | yes, by 74 s (1) | yes (1) |
-| control: as the pair, without the idle monitor commits | Super+L (1) | no: 132 s | no, 60 s (1) | no, 132 s (1) | not run |
+| control: as the pair, without the idle monitor commits | Super+L (1) | no: 132 s, 156 s | no, 60 s (1) | no, 132 and 156 s (2) | not run |
 
 The state was looked at every 3 s, so the times are upper bounds.
 
@@ -103,6 +103,7 @@ the session started by gdm3 may have been GNOME's; that is a guess. Worth asking
 
 ## Owed
 
+- Second runs with `SessionIsActive` on top: dark and locked by time; monitor off after a lock by key (broken off before the start by a pause, 2026-12-28 14:42Z).
 - (a): the lock by time.
 - "Lock when suspending" on unmodified Ubuntu.
 - Real hardware: everything here is one virtual machine.

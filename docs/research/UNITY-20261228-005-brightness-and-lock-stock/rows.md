@@ -218,3 +218,5 @@ unity-settings-daemon 0ubuntu7~testonly1b, without the idle monitor commits; cin
 | Row | Runs | Result |
 |---|---|---|
 | panel at 60 s, no input for 132 s | 1 | never idle, not locked |
+| the same, 156 s | 1 | never idle, not locked |
+| Super+L, no input for 60 s | 1 | locked; the monitor stays on |
