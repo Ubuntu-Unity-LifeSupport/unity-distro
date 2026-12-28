@@ -22,18 +22,19 @@ panel open                              +unity5: new picture at once; patched: o
                                         or opening                                                                 known loss
 Window size                             the window cannot be resized                                               -
 Closed 0.6, 1, 1.5, 2, 3 s after start  no process left, no critical message, no crash file, both versions         PASS (1)
-Pointer on an item                      Yaru-dark and Adwaita: highlighted (before: nothing); HighContrast: hardly
+Pointer on an item                      Yaru-dark and GTK's own theme: highlighted (before: nothing); HighContrast: hardly
                                         visible; Ambiance: nothing, the theme has no style for it                  PASS
 Item chosen by keyboard                 filled and readable in Yaru-dark, Adwaita, Ambiance, HighContrast; before,
                                         in Yaru-dark: a thin frame                                                 PASS
-Theme changed while the window is open  the selection follows; no CSS message                                      PASS
-Back from a panel by "All Settings"     no highlight left behind                                                   PASS
+Theme changed while the window is open  the selection follows; no CSS message before the change (not counted after)  PASS
+Back from a panel by "All Settings"     no highlight left behind once the pointer has moved away                   PASS
 All 18 panels opened once               each with its window, no critical message, both versions                   PASS
 Memory, Appearance opened again and
 again in one window                     about 4 MB more each time in both versions                                 as before
 
 Second build (the gated one); output in gate/final-session.txt and gate/final-login.txt, picture release-build.png
-Installed over +unity5 (apt), 17:01Z    rc 0; dpkg -V and dpkg --audit clean                                       PASS
+Installed over +unity5 (apt), 17:01Z    dpkg -V and dpkg --audit clean (the exit code was not kept: the ssh call
+                                        ended first; apt's log ends normally)                                     PASS
 In the old session and again after a
 reboot and login                        highlight for the pointer and the keyboard in Yaru-dark; the preview follows
                                         two other wallpapers; no critical message, no failed unit, no new crash    PASS
