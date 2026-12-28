@@ -153,3 +153,16 @@ DONE
 ```
 
 b-g60: the monitor column is empty (the script started before the desktop was ready); `xset q` by hand at 66 s and 90 s: "Monitor is On". a2: only the looks 15 s after each step are listed.
+
+## Baseline once more on unmodified Ubuntu, boot 144920c4, 2026-12-28 13:19Z
+
+Ubuntu's packages only (unity-settings-daemon 0ubuntu6, cinnamon-session 6.4.2-1, light-locker 1.8.0-3ubuntu4), kernel 7.0.0-56, idle-delay 0 for these rows.
+
+| Row | Runs | Result |
+|---|---|---|
+| Super+L, then no input for 60 s (issue 215) | 1 | locked by Unity; the monitor is on at 5, 12, 18, 25, 40 and 60 s |
+| Super+L | 3 | locked by Unity, one password |
+| Ctrl+Alt+L | 3 | the same |
+| menu | 3 | the same |
+| `loginctl lock-session` | 3 | the same |
+| light-locker | 1 boot | not running, a crash file is there (written by an earlier boot) |
