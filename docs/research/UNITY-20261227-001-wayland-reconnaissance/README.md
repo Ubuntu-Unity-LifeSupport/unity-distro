@@ -1,11 +1,16 @@
 # UNITY-20261227-001: Unity on Wayland, one day of reconnaissance
 
-DRAFT, paper half (2026-12-27). The machine half (questions 1, 2 and 5) follows; what is only read is marked (read).
-Nothing here is a plan or a product. Date of all versions: 2026-12-27.
+27 and 28 December 2026: an evening of reading and half an hour of trials on a test machine (VirtualBox), after the packages were there. Nothing here is a plan or a product. "Seen" = done on the
+machine; "read" = from source or pages. Versions are of 2026-12-28. Details of the trial: [trial.md](trial.md), its small programs: [trial-tools](trial-tools).
 
 ## Answer in short
 
-To be written after the machine half.
+- **The point the whole idea depends on, the global menu, works.** On Wayfire the menus of GTK3, GTK4 and Qt programs reached the compositor and could be
+  read from outside, the way our panel would read them (seen). GTK4 programs with their menu in the header bar work through our own unity-gtk4-menu, unchanged.
+- **Of the three compositors we tried only Wayfire takes the menus of all three toolkits.** KWin and Polo handed over Qt's menus and none from GTK (seen).
+- **Its price is packaging.** Nobody maintains it in Debian and it is gone from Ubuntu 26.10. We would carry it.
+- **The part that is ours stays the biggest work:** launcher, panel, Dash and HUD are drawn inside compiz and have to be drawn anew.
+- **First visible piece: the panel with the global menu and the indicators**, as guessed. The trial supports it.
 
 ## 1. Does it run?
 
@@ -16,11 +21,55 @@ Upstream is at Wayfire 0.11.0 (July 2026), which needs wlroots 0.20; its build f
 **Packaging of Wayfire.** Orphaned in Debian, somebody has announced to adopt it, not in Debian testing
 ([tracker](https://tracker.debian.org/pkg/wayfire)); not in Ubuntu 26.10 (checked in the archive index). We would have to carry it ourselves.
 
-(To follow: a session on the test machine, Xwayland, graphics.)
+**On the machine (seen).** All three start as a session from LightDM.
+
+| | Wayfire 0.10.0 | KWin 6.6.7, without Plasma | Polo 1.2.1, built by us |
+|---|---|---|---|
+| How it got there | archive, 34 packages with the test programs | archive, 60 packages more | its source, 5 minutes on two cores |
+| Memory of the compositor | 142 MB | 189 MB | 131 MB |
+| X11 programs (Xwayland) | yes | yes | yes |
+| Window frames | X11 programs get one, Qt draws its own; a GTK3 program with our gtk-nocsd had none | every window | every window |
+| If the compositor ends | all programs end, LightDM shows the login screen | not tried | not tried |
+
+This virtual graphics card needs help that a real one should not: without "no hardware cursor" Wayfire stays black, and Xwayland and GTK4 have to draw in software.
+Real hardware was not tested. Any session of ours must also tell the user's services that it is a Wayland one; without that GTK4 programs showed no window for half a minute and longer.
+
+**The global menu (seen).**
+
+| Program | Wayfire + two plugins | KWin | Polo |
+|---|---|---|---|
+| Mousepad (GTK3) | yes | no | no |
+| Print Editor (GTK4, own menu bar) | yes | no | no |
+| Files (GTK4, header-bar menu, with unity-gtk4-menu) | yes | no | not tried |
+| FeatherPad (Qt 6) | yes | yes | yes |
+
+- The two plugins are Wayfire 0.11's (114 and 413 lines). They build for the 0.10.0 of Ubuntu 26.04 with a few changed lines. Carrying them is far less than carrying 0.11, which
+  also needs wlroots 0.20.
+- Qt speaks KDE's menu protocol by itself. It hands its menu over only while somebody owns `com.canonical.AppMenu.Registrar`; in Unity our panel does.
+- Mousepad and FeatherPad then hide their own menu bar, as in Unity today.
+- Our appmenu-gtk-module added a second copy of the menu to Mousepad: to be looked at. X11 programs with menus were not tried.
+- For KWin and Polo the gap is GTK only. vala-panel-appmenu is writing a GTK module that speaks KDE's protocol, this month (read, from the review named in section 3).
 
 ## 2. Effects and window functions
 
-(To follow, by use.)
+Wayfire 0.10.0, seen unless said:
+
+| Unity today | Wayfire | |
+|---|---|---|
+| Spread (Super+W) | there | with titles |
+| Overview of workspaces (Super+S) | there | the panel is drawn on every workspace |
+| Alt+Tab | different | windows in a row in depth; no icon strip |
+| Snap to a half, maximize | there | |
+| Workspaces, move a window to another | there | |
+| Minimize, always on top, on all workspaces | there | |
+| Launcher's edge and Super held down | missing | tap of Super exists; a long press needs a plugin of ours (read) |
+| Menu in the title bar | missing | the frame is drawn by the compositor and cannot open a GTK menu: unsolved (read) |
+| Keyboard layout | different | read and set over the compositor's interface |
+| Two monitors, scale 1.5 on one | there | second monitor simulated |
+| Screen lock | better | the locker was killed: the screen stayed locked, a new locker took over, the password opened. Flaw: at the edges of the emergency picture pieces of window text shine through (known upstream, issue 2961) |
+
+KWin: snapping works; overview and spread did nothing because they need parts of Plasma. It has no ext-session-lock. Polo: not judged beyond start, frames and Alt+Tab; it is the
+strictest about which program may use the panel's protocols, where Wayfire asks nobody (read).
 
 ## 3. Part by part
 
@@ -36,9 +85,9 @@ Kept = as it is; adapted = the same code with changes; new = written anew; elsew
 | Dash, lenses | Nux, 23,000; scopes over D-Bus | new drawing; scopes kept | in part | UnityCore (15,000) has neither Nux nor X11: it talks to the scopes |
 | HUD | Nux view 2,700, hud service | new view; service adapted | in part | the search stays; its view of the windows (BAMF, X11 properties, X11 window numbers) is written anew (*) |
 | Indicators | separate services, menus over D-Bus | kept | yes | indicator-session has no X11 code; indicator-keyboard takes layout names from libxklavier and GDK (X11): that part has to change, and the switch itself is new |
-| Global menu, GTK3 | appmenu-gtk-module | kept | yes | the module has a Wayland path and hands the menu's address to the compositor (`gtk_surface1.set_dbus_properties`), on by default |
-| Global menu, GTK4 | our unity-gtk4-menu | probably kept | yes, if it holds | it sets the application's menu bar; GTK 4.22 hands that address over in the same way. Header-bar menus: to be tried |
-| Global menu, Qt | KDE appmenu protocol | elsewhere | - | Qt programs need a platform theme that speaks it (plasma-integration); which one without KDE: open |
+| Global menu, GTK3 | appmenu-gtk-module | kept | yes | seen: programs with a GTK menu model need no module at all; for the others the module has a Wayland path and hands the menu's address to the compositor (`gtk_surface1.set_dbus_properties`), on by default |
+| Global menu, GTK4 | our unity-gtk4-menu | kept | yes | seen: header-bar menus arrive without a change of its code; it only has to be switched on for the new session's name |
+| Global menu, Qt | KDE appmenu protocol | elsewhere | - | seen: Qt 6 does it by itself, without a KDE theme |
 | Global menu, panel side | indicator-appmenu + BAMF | adapted | in part | "which window is active, where is its menu" comes from the compositor; every interface of ours that names a window by its X11 number needs a new kind of number (*) |
 | Notifications | notify-osd (X11 window) | adapted or elsewhere | in part | a window on layer-shell; others exist |
 | Lock screen | Unity's own, light-locker + LightDM | elsewhere or new | no | ext-session-lock: the compositor keeps the screen locked even if the locker ends. swaylock and gtklock are in the archive, wf-shell 0.11 has one. The whole class of faults we repaired this month (VT switches, grabs) does not arise |
@@ -55,30 +104,37 @@ Kept = as it is; adapted = the same code with changes; new = written anew; elsew
 
 ## 4. Who else, and which base
 
-Read by a helper and checked in part; the table: [others.md](others.md).
-
-**Checked by reading the source:** Wayfire 0.11 stores a window's menu address from the KDE protocol and from GTK's, and hands it out over its IPC
-(`plugins/protocols/kde-appmenu.cpp`, 114 lines; `gtk-shell.cpp`, 413 lines; `window-rules/get-view-property`). GTK's half is switched off by default
-(`gtk-shell/global_menu_bar`). Wayfire 0.10.0 has neither. The two files are plugins of their own, so they might be built for 0.10.0: to be tried.
+Table with the marks of what was checked: [others.md](others.md).
 
 | Base | One reason for | One reason against |
 |---|---|---|
-| Wayfire | plugins in C++ in the manner of compiz, many of its effects, and the only one with the way for the global menu | nobody packages it; on 26.04 we would carry it, and wlroots 0.20 for the newest |
-| Mir (MirAL) | maintained by Canonical, in main | a library: every effect and the global menu to be written |
-| labwc | in daily use as Ubuntu Budgie 26.04's compositor | no animations and no IPC of its own, by its own README |
+| **Wayfire** | the global menu works with all three toolkits, and most of compiz' window functions are there | nobody packages it; on 26.10 it is gone |
+| **KWin** | maintained and in every Ubuntu release, runs without Plasma | GTK menus do not arrive, no ext-session-lock, overview needs parts of Plasma |
+| **Mir (MirAL)** | Canonical maintains it, in main | a library: every effect and the global menu to be written |
 
-**To watch: Polo**, MATE's compositor on libweston ([changelog](https://github.com/KeremSoke/polo/blob/main/CHANGELOG.md)): first release in November 2026,
-global menus since 1.2.0 through a protocol of its own (`mate_appmenu_manager_v1`, in mate-desktop 1.29.4), scale, expo, cube. MATE intends it to
-replace its Wayfire session. Six weeks old; one author by what the helper saw. It brings libweston 16 along and its README has build steps for Ubuntu 26.04 (to be tried).
+**Polo** ([changelog](https://github.com/KeremSoke/polo/blob/main/CHANGELOG.md)) is to be watched: MATE means to replace its Wayfire session by it, it already tells a panel the active
+window and its menu, and it builds on 26.04. It is six weeks old, by one author as far as we saw, and takes no menus from GTK programs yet. If MATE leaves Wayfire, Wayfire has one user less.
+labwc rules out animations and an interface of its own by its README.
 
 **A Unity shell on Wayland:** one demonstration, by Muqtxdir, May 2026, Wayfire with gtk4-layer-shell and libadwaita; no repository
 ([OMG! Ubuntu](https://www.omgubuntu.co.uk/2026/05/ubuntu-unity-desktop-wayfire-recreation)).
 
 ## 5. The first visible piece
 
-Guess to be tested: a panel with our global menu and the indicators. What speaks for it by reading: the indicators are services already, GTK3 and GTK4
-programs can hand over their menus without a change, and the panel is small beside launcher and Dash.
+**The panel with the global menu and the indicators.** What the trial and the reading say for it:
+
+- the menu's address arrives for all three toolkits, and the listing over D-Bus is a small program (70 lines in the trial);
+- the indicators are services already and speak D-Bus; their menus can be drawn by GTK3 only, so the panel is GTK3 with gtk-layer-shell, which is in the archive;
+- it is the smallest of our own parts and shows at once what is Unity.
+
+What it does not answer: menus in the title bar, launcher and Dash. The panel would have to own the indicator menus itself (section 3), a real change of unity-panel-service.
 
 ## 6. Time
 
-No figure yet.
+No figure. What we have seen: the two plugins were adapted and built within minutes, and the three compositors with their programs were tried within half an hour. That says something about the ground, and
+nothing about launcher, Dash, settings and lock screen. An honest figure needs one more step: a panel that draws one program's menu and opens one indicator, thrown away afterwards.
+
+## Limits
+
+One virtual machine with a virtual graphics card; no real hardware, touch or tablet. Input methods, accessibility, screen sharing and screenshots through the portal, X11 programs with
+menus, and long use were not tried. Not checked: Debian's bug pages on Wayfire.

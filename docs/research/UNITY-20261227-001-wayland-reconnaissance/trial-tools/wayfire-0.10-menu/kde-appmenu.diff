@@ -1,0 +1,30 @@
+--- a/plugins/protocols/kde-appmenu.cpp	2026-12-27 19:29:59.205882794 +0000
++++ b (built for 0.10.0)
+@@ -1,3 +1,4 @@
++#include "wfprop.hpp"
+ #include "kde-appmenu-protocol.h"
+ #include "wayfire/core.hpp"
+ #include "wayfire/object.hpp"
+@@ -27,18 +28,18 @@
+     {
+         if (service_name && *service_name)
+         {
+-            view->set_property<std::string>("kde-appmenu-service-name", service_name);
++            wf_set_prop(view, "kde-appmenu-service-name", service_name);
+         } else
+         {
+-            view->erase_property("kde-appmenu-service-name");
++            view->erase_data("kde-appmenu-service-name");
+         }
+ 
+         if (object_path && *object_path)
+         {
+-            view->set_property<std::string>("kde-appmenu-object-path", object_path);
++            wf_set_prop(view, "kde-appmenu-object-path", object_path);
+         } else
+         {
+-            view->erase_property("kde-appmenu-object-path");
++            view->erase_data("kde-appmenu-object-path");
+         }
+     }
+ }
