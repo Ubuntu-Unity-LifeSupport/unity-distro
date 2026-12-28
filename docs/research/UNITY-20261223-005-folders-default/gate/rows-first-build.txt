@@ -1,0 +1,67 @@
+easytag rc=0
+== A. +unity15 and EasyTAG
+easytag	2.4.3-12
+nemo	6.4.5-1build1
+unity-session	49.4+unity15
+before the program: gio=easytag.desktop xdg-mime=easytag.desktop
+15:24:40 pid 4426 nemo.desktop
+compiz 2776 nemo  nemo-desktop 2785 
+   folder opened by another program: easytag processes 0 -> 1, Nemo windows 1 -> 1
+== B. upgrade, no logout
+rc=0
+unity-session	49.4+unity16
+-rw-r--r-- 1 root root 52 Dec 28 07:28 /usr/share/applications/unity-mimeapps.list
+new processes: gio=nemo.desktop xdg-mime=nemo.desktop
+program that kept running:
+15:24:40 pid 4426 nemo.desktop
+compiz 2776 nemo  nemo-desktop 2785 
+   folder opened by another program: easytag processes 0 -> 0, Nemo windows 1 -> 2
+== C. choices
+unity-session	49.4+unity16
+nothing chosen: gio=nemo.desktop xdg-mime=nemo.desktop
+EasyTAG as default: gio=easytag.desktop xdg-mime=easytag.desktop
+EasyTAG added only: gio=nemo.desktop xdg-mime=nemo.desktop
+Nemo removed: gio=nemo.desktop xdg-mime=nemo.desktop
+chosen with xdg-mime: gio=easytag.desktop xdg-mime=easytag.desktop
+    
+    [Default Applications]
+    inode/directory=easytag.desktop
+list in /etc/xdg: gio=easytag.desktop xdg-mime=easytag.desktop
+inode/directory=easytag.desktop;nemo.desktop;
+== D. with Nautilus and gnome-session-common
+rc=0
+unity-session	49.4+unity16
+nothing chosen: gio=nemo.desktop xdg-mime=nemo.desktop
+EasyTAG as default: gio=easytag.desktop xdg-mime=easytag.desktop
+EasyTAG added only: gio=nemo.desktop xdg-mime=nemo.desktop
+Nemo removed: gio=nemo.desktop xdg-mime=nemo.desktop
+chosen with xdg-mime: gio=easytag.desktop xdg-mime=easytag.desktop
+    
+    [Default Applications]
+    inode/directory=easytag.desktop
+list in /etc/xdg: gio=easytag.desktop xdg-mime=easytag.desktop
+Nautilus installed, nothing chosen: gio=nemo.desktop xdg-mime=nemo.desktop
+Nautilus chosen: gio=org.gnome.Nautilus.desktop xdg-mime=org.gnome.Nautilus.desktop
+with ubuntu-mimeapps.list: gio=nemo.desktop xdg-mime=nemo.desktop
+gnome-session-common: /usr/share/applications/ubuntu-mimeapps.list
+inode/directory=easytag.desktop;nemo.desktop;org.gnome.Nautilus.desktop;
+DONE
+
+== drive6
+15:26:24 back to +unity15 rc=0 49.4+unity15, list: t': No such file or directory
+1
+15:26:30 kept program: 15:26:27 pid 6924 easytag.desktop
+15:26:30 compiz 2776
+15:26:49    Dash, before: easytag 0 -> 0, Nemo windows 2 -> 2
+15:27:03 upgrade rc=0
+15:27:08 kept program: 15:26:27 pid 6924 easytag.desktop;15:26:57 pid 6924 nemo.desktop;
+15:27:08 compiz 2776
+15:27:23    Dash, after: easytag 0 -> 0, Nemo windows 1 -> 1
+15:27:26 DONE
+
+== drive8
+15:32:22 rc=0
+15:32:47 before: 49.4+unity15 compiz 2776 easytag 1 windows: EasyTAG;
+15:33:02 rc=0
+15:33:26 after: 49.4+unity16 compiz 2776 easytag 0 windows: fold;
+15:33:28 DONE

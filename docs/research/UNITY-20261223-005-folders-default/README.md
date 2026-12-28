@@ -27,12 +27,13 @@ a program for folders (`ubuntu-mimeapps.list` of gnome-session-common has no suc
 | Nemo under `[Removed Associations]` | not run | Nemo |
 | Nautilus installed, nothing chosen / chosen | not run | Nemo / Nautilus |
 | gnome-session-common installed (`ubuntu-mimeapps.list`) | not run | Nemo |
-| Cinnamon / Xfce, with the list put in place by hand | Nemo / EasyTAG | the same |
-| Nemo's desktop file missing, list by hand | EasyTAG | EasyTAG |
+| a program told it runs in Cinnamon / Xfce / GNOME (`XDG_CURRENT_DESKTOP`) | not run | Nemo (Cinnamon's own list) / EasyTAG / Nautilus |
+| Nemo's desktop file missing | not run | EasyTAG |
 
 **What changes for whom.** A program chosen as the default is kept. Three groups notice the change:
 
-- Whoever installed Nautilus and gets it today only because it is first in the cache gets Nemo, until Nautilus is chosen.
+- Whoever got used to a program that took over folders without being chosen gets Nemo again, until that program is chosen. The cache is sorted by name, so these are programs whose desktop file sorts before `nemo.desktop`; Nautilus
+  (`org.gnome.Nautilus.desktop`) is not one of them and was never first.
 - Whoever has another program only among the added associations, not as the default, gets Nemo.
 - Whoever removed Nemo from the list of programs for folders still gets Nemo as the default, unless another one is chosen. GLib does not look at removed associations for a default.
 

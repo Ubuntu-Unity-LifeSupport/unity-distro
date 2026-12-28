@@ -1,4 +1,4 @@
-UNITY-20261223-005: target test of unity-session 49.4+unity16, target2, 2026-12-28, 15:24-15:42 UTC
+UNITY-20261223-005: target test of unity-session 49.4+unity16, target2, 2026-12-28, 15:24-15:53 UTC
 
 Two builds were tested. The rows were run on the first (source f51b358, deb f836954d...); its changelog said more than was
 shown. The gated build is the second (source cf91d44). Both debs unpacked and compared: only changelog.gz and its line in
@@ -30,9 +30,14 @@ gnome-session-common installed                    Nemo                          
 All choices again with Nautilus and
 gnome-session-common installed                    the same answers                                                   PASS
 
-Second build (the gated one)
-Installed over the first build (apt)              dpkg --verify and dpkg --audit clean; changelog.gz has 21 entries  PASS
-After a reboot and login                          question: Nemo; `gio open FOLDER` opens Nemo; no failed user unit  PASS
+Second build (the gated one); full output in gate/final-install.txt and gate/final-login.txt
+Installed over the first build (apt), 15:49Z      rc 0; dpkg -V and dpkg --audit clean                                PASS
+Main answers, once in the old session and
+once after a reboot and login                     question: Nemo; `gio open FOLDER` opens Nemo, no EasyTAG           PASS
+A program told that it runs in another desktop
+(XDG_CURRENT_DESKTOP)                             Cinnamon: Nemo (its own list); Xfce: EasyTAG; GNOME: Nautilus      not changed
+Nemo's desktop file away for a moment             EasyTAG; Nemo again when it is back                                PASS
+Failed units, user and system                     0 and 0                                                            PASS
 smoke.sh before (+unity15) and after              differs only in update-notifier, which starts 60 s late and was
                                                   not up yet when the first list was taken                           PASS
 Crash files                                       1, of 22 December: none from this test                             PASS
@@ -41,8 +46,7 @@ Crash files                                       1, of 22 December: none from t
 (2) Clicks sent by the test tool (xdotool) had no effect in the Dash, neither on a folder nor on a file; those tries are not
     counted. Two earlier tries searched for a folder the Dash does not list; not counted either.
 
-From the morning, with the list put in place by hand on +unity15: Cinnamon Nemo (its own list), Xfce EasyTAG as before;
-Nemo's desktop file missing: EasyTAG.
+The output of the tries that are not counted was not kept in full.
 Not tested: VS Code; a mouse click in the Dash; removal of unity-session (it takes the session with it).
 
 Result: PASS.
