@@ -53,10 +53,10 @@ We repaired this in October: unity-settings-daemon +unity16 serves the name (UNI
 |---|---|
 | `dcd7ea9` | the time lock: the idle monitor also under `org.cinnamon.Muffin.IdleMonitor` |
 | `90f5773`, `09f45d9` | repairs of the same monitor beside it; `dcd7ea9` is written on top of them |
-| `8b8c6da` | its test |
-| `4902530`..`216f054` | build and packaging only |
+| `8b8c6da`, `04963c7`, `32ba40e`, `82e9267` | its tests; the last ones also remove a race in the first |
+| `4902530`..`216f054`, `cf8794e` | build and packaging only (the last: a virtual screen for the tests) |
 
-A control is built as well: 0ubuntu7 without the four commits. Only if that one stays unlocked in the same row do the commits carry the result.
+A control is built as well: 0ubuntu7 without the idle monitor commits. Only if that one stays unlocked in the same row do the commits carry the result.
 
 **Why 0ubuntu6 does not build:** `debian/rules:4: /usr/share/cdbs/1/rules/utils.mk: No such file or directory` (sbuild, 2026-12-28, with cdbs 0.4.182 from 26.04 installed). cdbs is still in the archive, but its package in 26.04 holds
 only three rule files: buildcore.mk, buildvars.mk, debhelper.mk ([file list](https://packages.ubuntu.com/resolute/all/cdbs/filelist)). Known as [LP #2143760](https://bugs.launchpad.net/bugs/2143760), "Stop using cdbs"; repaired
