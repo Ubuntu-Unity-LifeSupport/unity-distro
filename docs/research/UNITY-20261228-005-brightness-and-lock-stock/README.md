@@ -8,7 +8,8 @@ Versions: unity 7.7.1+26.04.20260306-0ubuntu3, unity-session 49.4, cinnamon-sess
 
 - **The lock by time does not work, and light-locker is not the cause.** The session does not lock, whatever the panel says.
 - **The lock by key, menu and `loginctl` works.** Unity's own lock screen does it, and the password opens. light-locker aborts and takes no part.
-- **No single one of the two changes we tried repairs the lock by time.** By our records it takes two others, in unity-settings-daemon and cinnamon-session (below). On unmodified Ubuntu that pair is not measured yet.
+- **Two changes together bring the lock by time back:** unity-settings-daemon offers its idle monitor under Muffin's name, and cinnamon-session takes the panel's value ("the pair" below).
+- **The dark screen needs `SessionIsActive` as well** (issue 215, not our finding), and with it the computer also suspends by itself.
 - **light-locker's two patches alone should not be offered for this.** They do not bring the lock by time back, and they put a second locker beside Unity's.
 
 ## Unmodified Ubuntu
@@ -24,6 +25,19 @@ Versions: unity 7.7.1+26.04.20260306-0ubuntu3, unity-session 49.4, cinnamon-sess
 Nothing can be said about the screen in these rows: unity-settings-daemon saves no power in a virtual machine (`gsd_power_is_hardware_a_vm`), unless the kernel parameter `gnome.is_vm=0` overrides that. Rows with the parameter are named so in [rows.md](rows.md).
 
 "Lock" was on and the lock delay 0 in all three; the session manager's presence stayed "available" (0) to the end. The settings were written with gsettings, to the keys the panel writes (panels/screen/cc-screen-panel.c).
+
+## Summary of the rows
+
+Panel at 60 s; number of runs in brackets. All screen and suspend cells with the kernel parameter `gnome.is_vm=0`; the suspend delay was set to 120 s for the row (Ubuntu's default, 1200 s, is read and was not waited out).
+
+| State | Locks by key, menu, `loginctl` | Locks by time | Monitor off after a lock by key | Monitor off by time | Suspends by itself |
+|---|---|---|---|---|---|
+| unmodified Ubuntu | yes (4 each) | no: 150 s, 132 s | no, 60 s (1) | no, 132 s (1) | no, 270 s (1) |
+| the pair | yes (3 each) | yes: seen by 70, 71, 74 s | no, 60 s (1) | no, 131 s (1) | no, 270 s (1) |
+| the pair and `SessionIsActive` | yes (1 each) | yes: seen by 71, 75, 79 s | yes, 22 s after the lock (1) | yes, by 74 s (1) | yes (1) |
+| control: as the pair, without the idle monitor commits | Super+L (1) | no: 132 s | no, 60 s (1) | no, 132 s (1) | not run |
+
+The state was looked at every 3 s, so the times are upper bounds.
 
 ## One change at a time
 
@@ -43,7 +57,7 @@ Nothing can be said about the screen in these rows: unity-settings-daemon saves 
 We repaired this in October: unity-settings-daemon +unity16 serves the name (UNITY-20261008-023), cinnamon-session +unity7 takes the panel's value (UNITY-20261013-016). Published and in use; measured then on our own stack.
 
 **A warning about (b).** unity-settings-daemon does no idle handling at all while `SessionIsActive` is missing. With the property its idle handling starts, and Ubuntu's default there is to suspend after 1200 s on mains power
-(`com.canonical.unity.settings-daemon.plugins.power sleep-inactive-ac-timeout`, read on the machine). We changed that default before we shipped the property (UNITY-20261002-003). By reading, not run.
+(`com.canonical.unity.settings-daemon.plugins.power sleep-inactive-ac-timeout`, read on the machine). We changed that default before we shipped the property (UNITY-20261002-003). Shown with the pair and a delay of 120 s, see the summary.
 
 ## The test packages of the pair (built for this, never published)
 
@@ -89,17 +103,15 @@ the session started by gdm3 may have been GNOME's; that is a guess. Worth asking
 
 ## Owed
 
-- The pair of point 1 and 2 on top of unmodified Ubuntu: does the lock by time come back, and is `SessionIsActive` needed as well?
-- The screen after a lock by key (issue 215): unmodified, with the pair, with (b) on top.
 - (a): the lock by time.
-- (b): whether the computer suspends after 1200 s.
-- Suspend and "lock when suspending".
-- Two more runs of the key, menu and `loginctl` rows; three were asked for.
+- "Lock when suspending" on unmodified Ubuntu.
+- Real hardware: everything here is one virtual machine.
 
 ## Void
 
 - (b), first start: the session was still the old one. Not counted.
 - (a), first block: the keys came before Unity was ready. Repeated in the same session; the table has the repetition.
 - (a), lock by time: the login screen of the row before was still up.
+- The first screen rows of the baseline and the pair and the pair's first suspend row: without the kernel parameter unity-settings-daemon saves no power in a virtual machine.
 
 Rows and logs: [rows.md](rows.md). The builder went down at 11:01Z; the long rows were driven by a script on the test machine itself and their logs end with DONE.
