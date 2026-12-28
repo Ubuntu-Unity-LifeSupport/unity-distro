@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261228-002",
+  "package": "compiz",
+  "target_series": "resolute",
+  "candidate_version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity5",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/a/unity-distro-1228-002/packages/compiz",
+  "source_remote_ref": "origin/a/UNITY-20261228-002",
+  "source_commit": "db5c11a70871404da43465979965da017af709cf",
+  "source_tree_hash": "9e2168334491e050e88b0b0a17909fbd3e2ecd5b",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "PASS, REVIEWED, four looks: PASS WITH CONDITIONS (all eight on the card and its evidence, none against the code), PASS, then on row 5 PASS WITH CONDITIONS (two on the record), both met, PASS. The verifier operated no VM: it read the patch, the whole of src/session.cpp and every path into it, read libICE's close in the installed library, recounted rows 1 to 4 from the raw file and the valgrind counts from the full logs, checked the extract against them, compared the log, the source commit, the tests and the .deb hashes with the manifest, and read the card, the PATCHES row, the target test and the raw files of row 5. The rows were run by the implementer and not repeated by the verifier.",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261228-002"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261228-002-compiz-session-connection/build/UNITY-20261228-002-compiz-build-manifest.json",
+    "sha256": "804ae204648d6d4e03450cf9e637221dbc5cf740596841ebf45cd65c02ae04cf"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261228-002-compiz-session-connection/gate/evidence-manifest.json",
+    "sha256": "feb6e94ffe30a1e567babcca6f734fae921a38f497df855483ae8b946cc9cea7"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261228-002-compiz-session-connection/gate/target-test.txt",
+        "sha256": "297fd8ea57d0fa3d827c61aa83db5858b1e2470cd3e86616d4dd93540ff75c2b"
+      },
+      "debs": {
+        "compiz-core_0.9.14.2+25.10.20250930-0ubuntu3+unity5_amd64.deb": "5ebf4fe812e9bf91b0d539933e3a920250ba14065fd933a08f4f459ddc32ae42",
+        "compiz-gnome_0.9.14.2+25.10.20250930-0ubuntu3+unity5_amd64.deb": "cc75782658735eceb4914e55f266b82fa18ef52c6940da2910a28195a2d2670d",
+        "compiz-plugins-default_0.9.14.2+25.10.20250930-0ubuntu3+unity5_amd64.deb": "d43b504b8129ac7cae54004b29a22bc42b9828265ebf7977ffe8ae2e301e55b4",
+        "compiz_0.9.14.2+25.10.20250930-0ubuntu3+unity5_all.deb": "e37cae45950c99f0aabb91d744d9d394bb63b4b7d352323d1a18b67fab11f380",
+        "libcompizconfig0_0.9.14.2+25.10.20250930-0ubuntu3+unity5_amd64.deb": "1d2a21ef2f02801e11dbcece545b29c4f25984299d6fd46660284ed6acb05bf0",
+        "libdecoration0t64_0.9.14.2+25.10.20250930-0ubuntu3+unity5_amd64.deb": "c415f50c8a76473ff7dbf7264434b0cd8700a9fa08eb5aeb2d4838065103b0f8"
+      }
+    }
+  }
+}

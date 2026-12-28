@@ -1,0 +1,9 @@
+UNITY-20261228-002: peer notice for compiz 1:0.9.14.2+25.10.20250930-0ubuntu3+unity5
+
+2026-12-28, about 13:21Z, A to B (cross-session message): two package commits on b7ad8f8 (the source of the published +unity4): 1960507 (src/session.cpp, three lines in iceProcessMessages())
+and db5c11a (debian/changelog); nothing in the plugins, compizconfig or unity; repository steps: backup, repo add, snapshot unity-resolute-20261228-002 on the live unity-resolute-20261226-002, diff,
+version check, gate.
+
+B's answer, read at 13:24Z: ACK, nothing of B's crosses it; no publication of B's in flight, B starts no repository step before this one is finished and takes the then live snapshot as base.
+
+Binary names: 24 binary packages (the -dbgsym ones included), new against last-live: none.
