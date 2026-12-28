@@ -13,8 +13,11 @@ In a long run of ordinary logins and logouts of a test user on the test machine 
 compiz has a connection to the session manager. When the session manager goes away first, `iceProcessMessages()` in `src/session.cpp` meets an I/O error and closes the connection, which frees it. compiz did not note
 that. When it ended itself, `CompSession::close()` used the freed connection (to set its restart style) and closed it a second time.
 
-Both dumps show this (`measure/backtraces.txt`): one ended in the first use, in `setRestartStyle()`, the other one step later, in the second close. In the first dump the connection carries the marks of freed memory, and
-its transport part already belonged to another object.
+What shows what (`measure/`):
+- **The two dumps** (`backtraces.txt`) show compiz using the connection in `CompSession::close()` after it was gone: the first one in the second close, the second one a step earlier, in `setRestartStyle()`. They do not show who had closed it before. In the
+  first dump the connection carried the marks of freed memory; that reading of the memory is not included here.
+- **The run under valgrind** (`valgrind-extract.txt`) shows the whole order in one report: the connection is made in `CompSession::init()`, freed by `IceCloseConnection()` called from `iceProcessMessages()`, and then used in `setRestartStyle()` called from
+  `CompSession::close()`.
 
 The code is upstream's; none of our earlier changes touches these lines.
 
@@ -24,8 +27,7 @@ suspected that the connection is closed twice.
 
 ## The change
 
-Three lines in `iceProcessMessages()`: before the connection is closed there, compiz notes that it has none any more. `CompSession::close()` then does nothing. The session's own identifier is not freed in this case; that is a
-few bytes at the end of the process.
+Three lines in `iceProcessMessages()`: before the connection is closed there, compiz notes that it has none any more. `CompSession::close()` then does nothing. What libSM keeps for the connection (its own object and the identifiers of the session) is then not freed; that is a few bytes at the end of the process.
 
 ## Build
 
@@ -38,17 +40,22 @@ Lintian ends with "fail", as for +unity4. Its errors are all Ubuntu's own; our c
 
 ## Measured
 
-Rows 1 to 4 ran in a test root on the build machine, compiz with its core plugin alone, the same library built before and after the change. The session manager there is a stand-in of ours (`measure/sm.c`): it registers
+Rows 1 to 4 ran in a test root on the build machine, compiz with its core plugin alone, the core library built twice in that root with the same flags, from the source of +unity4 and with the change (`src/session.cpp` as in `1960507`). **These are not the packaged builds.** sha256 of `libcompiz_core.so.0.9.14.2`: before
+`60251f65e2ca0f63be856f09d839d37b3ff8ff0bb497b269b01f92405798727a`, after `9aa6de36f973d1fbfb52c3d59cd12a6ef70b9cf76bec837731e206bf03909e1a`. The session manager there is a stand-in of ours (`measure/sm.c`): it registers
 compiz in the ordinary way through libSM and then simply ends. **The link to the field is the two dumps**, not these rows.
 
 | Row | Before | After |
 |---|---|---|
-| 1. The session manager ends first, then compiz is told to end | 3 of 3 end with SIGSEGV | 7 of 7 end with status 0 |
+| 1. The session manager ends first, then compiz is told to end | 3 of 3 end with SIGSEGV (frames not recorded) | 7 of 7 end with status 0 |
 | 2. compiz ends while the session manager lives: what the manager receives | restart style 2, then 0, then the close | the same |
-| 3. Row 1 under valgrind: invalid accesses | 107 | 1, not in the session code (see below) |
+| 3. Row 1 once under valgrind: reports of invalid access. valgrind keeps freed memory apart, so both runs end with status 0 | 107 | 1, not in the session code (see below) |
 | 4. The session manager is gone, compiz runs on for a minute | no processor time used, a new window is managed | the same |
 | 5. On the test machine with the published packages: five ordinary logouts, one restart of the shell | - | OWED |
 
-The remaining invalid access is there before and after the change: at the very end of the process compiz destroys its static options in the wrong order. It is a matter of its own (UNITY-20261228-006).
+The remaining report is there before and after the change (both in `valgrind-extract.txt`): at the very end of the process compiz destroys its static options in the wrong order. It is a matter of its own and not repaired here.
+
+Row 2 was run twice. In the first pair the stand-in did not yet write down the restart style, so the second pair (`ordold2`, `ordnew2`) is the one in the table; both pairs ended with status 0.
+
+Not covered by the stand-in: a session manager that asks compiz to save or to end before it goes; one that goes at the same moment at which compiz is told to end (the rows wait two seconds); a second connection of this kind; plugins beyond the core.
 
 Not claimed: a rate after the change. At 2 of 571 a short run of clean logouts would say nothing.
