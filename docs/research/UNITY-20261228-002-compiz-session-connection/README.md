@@ -29,7 +29,12 @@ few bytes at the end of the process.
 
 ## Build
 
-`db5c11a`, built on 2026-12-28, 11:12:58Z to 11:32:14Z: 1439 of 1439 tests passed (`build/`). The 24 binary packages have the same names as those of +unity4; none is new. The errors lintian names are the same as for +unity4.
+`db5c11a`, built on 2026-12-28, 11:12:58Z to 11:32:14Z: 1439 of 1439 tests passed (`build/`). The 24 binary packages have the same names as those of +unity4; none is new. 
+
+Lintian ends with "fail", as for +unity4. Its errors are all Ubuntu's own; our changes touch neither the packaging files nor the CMake files they name:
+- `malformed-debian-changelog-version` (a native source package whose version has a revision, as Ubuntu's `...-0ubuntu3` has);
+- `package-contains-cmake-private-file`: three files in compiz-dev, one in libcompizconfig0-dev;
+- `lacks-ldconfig-trigger` for `libcompizconfig_gsettings_backend.so` in compiz-gnome.
 
 ## Measured
 
