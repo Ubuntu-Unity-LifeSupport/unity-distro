@@ -28,7 +28,7 @@ Upstream is at Wayfire 0.11.0 (July 2026), which needs wlroots 0.20; its build f
 | How it got there | archive, 34 packages with the test programs | archive, 60 packages more | its source, 5 minutes on two cores |
 | Memory of the compositor | 142 MB | 189 MB | 131 MB |
 | X11 programs (Xwayland) | yes | yes | yes |
-| Window frames | X11 programs get one, Qt draws its own; a GTK3 program with our gtk-nocsd had none | every window | every window |
+| Window frames | X11 programs get one, Qt draws its own; a GTK3 program with our gtk-nocsd had none, why is open | every window | every window |
 | If the compositor ends | all programs end, LightDM shows the login screen | not tried | not tried |
 
 This virtual graphics card needs help that a real one should not: without "no hardware cursor" Wayfire stays black, and Xwayland and GTK4 have to draw in software.
