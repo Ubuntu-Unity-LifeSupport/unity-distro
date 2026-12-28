@@ -1,0 +1,22 @@
+UNITY-20261228-002: target test of compiz 1:0.9.14.2+25.10.20250930-0ubuntu3+unity5, target, 2026-12-28, 13:12-13:26 UTC
+
+The gated build (package commit db5c11a, built 11:12-11:32 UTC, 1439 of 1439 unit tests). sha256 of the six installed files, taken with sha256sum on the builder and on target after the copy
+(../raw/debs-sha256-builder.txt, debs-sha256-target.txt: equal):
+5ebf4fe812e9bf91b0d539933e3a920250ba14065fd933a08f4f459ddc32ae42  compiz-core_0.9.14.2+25.10.20250930-0ubuntu3+unity5_amd64.deb
+cc75782658735eceb4914e55f266b82fa18ef52c6940da2910a28195a2d2670d  compiz-gnome_0.9.14.2+25.10.20250930-0ubuntu3+unity5_amd64.deb
+d43b504b8129ac7cae54004b29a22bc42b9828265ebf7977ffe8ae2e301e55b4  compiz-plugins-default_0.9.14.2+25.10.20250930-0ubuntu3+unity5_amd64.deb
+e37cae45950c99f0aabb91d744d9d394bb63b4b7d352323d1a18b67fab11f380  compiz_0.9.14.2+25.10.20250930-0ubuntu3+unity5_all.deb
+1d2a21ef2f02801e11dbcece545b29c4f25984299d6fd46660284ed6acb05bf0  libcompizconfig0_0.9.14.2+25.10.20250930-0ubuntu3+unity5_amd64.deb
+c415f50c8a76473ff7dbf7264434b0cd8700a9fa08eb5aeb2d4838065103b0f8  libdecoration0t64_0.9.14.2+25.10.20250930-0ubuntu3+unity5_amd64.deb
+
+Cold start 13:12Z; NTP synchronized, clock equal to the builder's and to an HTTPS Date. Before the installation 0 of 59 packages differed from the published ones; after it exactly the six above
+(apt-get install --no-remove, simulation first: six upgrades, nothing removed; ../raw/install.txt). A new login afterwards; compiz maps no deleted library.
+
+Rows:
+- smoke before the installation and after it with a new login: equal (../raw/smoke-before.txt, smoke-after.txt).
+- row 5, first part (../raw/row5-logouts.txt): five ordinary logouts of a test user: the session ended, compiz gone within a second, each time; no new and no changed file in /var/crash, no crash of compiz in the journal.
+  The same file has a SIGTERM to compiz in a sixth session: it ended cleanly and was not started again, which is the order it was given; the logout after it was clean.
+- row 5, second part (../raw/row5-restart.txt): SIGHUP to compiz: the shell came back on the bus in the same session, all plugins unloaded and loaded (journal), the logout after it was clean; no new crash file.
+- rows 1 to 4 ran in a test root on the builder, not here (card).
+VOID: a first start of row 5 at 13:18Z: a wrong version of the keyboard helper, no session was opened.
+Not claimed: a rate. At 2 crashes in 571 logouts before, five clean logouts show only that nothing else broke. Not tested: real hardware.

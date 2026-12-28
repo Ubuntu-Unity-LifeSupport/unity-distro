@@ -1,6 +1,6 @@
 # UNITY-20261228-002: compiz crashed at logout when the session manager had gone first
 
-Package: compiz 1:0.9.14.2+25.10.20250930-0ubuntu3+unity5, on the published +unity4 (`b7ad8f8`). Status: candidate `db5c11a`, not published.
+Package: compiz 1:0.9.14.2+25.10.20250930-0ubuntu3+unity5, on the published +unity4 (`b7ad8f8`). Status: built and tested, not published yet.
 Commits: `1960507` (the change), `db5c11a` (changelog).
 
 ## What the user saw
@@ -50,7 +50,10 @@ compiz in the ordinary way through libSM and then simply ends. **The link to the
 | 2. compiz ends while the session manager lives: what the manager receives | restart style 2, then 0, then the close | the same |
 | 3. Row 1 once under valgrind: reports of invalid access. Both runs end with status 0; before the change probably because valgrind keeps freed memory apart | 107 | 1, not in the session code (see below) |
 | 4. The session manager is gone, compiz runs on for a minute | no processor time used, a new window is managed | the same |
-| 5. On the test machine with the published packages: five ordinary logouts, one restart of the shell | - | OWED |
+| 5. On the test machine, the published packages and this build: five ordinary logouts, one restart of the shell (SIGHUP, as `killall -1 compiz` does) | the 2 of 571 above | 5 of 5 logouts end, compiz gone at once; the shell is back after the restart; no new crash file, none changed |
+
+Row 5 (`raw/row5-logouts.txt`, `raw/row5-restart.txt`): the first script ended compiz with SIGTERM. That is the order to end, not to restart: compiz leaves cleanly and the service, which restarts it only after a failure, does not bring it back; this is so by the code and the service file, and the change does not touch it.
+So the restart was run again with SIGHUP. compiz keeps its process number there: it starts itself again in place, and the journal shows every plugin unloaded and loaded. An older crash report of the same user was moved away before the row, because it could have hidden a new one.
 
 The remaining report is there before and after the change (both in `valgrind-extract.txt`): at the very end of the process compiz destroys its static options in the wrong order. It is a matter of its own and not repaired here.
 
