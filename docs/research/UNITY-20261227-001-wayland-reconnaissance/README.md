@@ -25,20 +25,21 @@ Upstream is at Wayfire 0.11.0 (July 2026), which needs wlroots 0.20; its build f
 ## 3. Part by part
 
 Kept = as it is; adapted = the same code with changes; new = written anew; elsewhere = somebody else has it. Sizes are lines of code in our trees.
+(*) = lead from a separate paper review made for May on 2026-12-27 (kept with the coordinator), compared with our sources.
 "Our recent work" is what we repaired or wrote since September 2026 in that part; "-" = we did nothing there. An estimate, not a count of patches.
 
 | Part | Today | On Wayland | Our recent work carries over | Why (read unless said) |
 |---|---|---|---|---|
 | Window manager, effects | compiz, unityshell plugin | elsewhere | no | the compositor is the window manager; compiz is X11 only |
 | Launcher | Nux/OpenGL inside compiz, 26,000 | new | no | Nux draws inside compiz; look, rules and icons can be taken over, the drawing not |
-| Panel | Nux + unity-panel-service, 6,000 + 5,000 | new drawing, service adapted | in part | the service loads the indicators and has little X11; the panel needs layer-shell |
+| Panel | Nux bar + unity-panel-service (GTK3 menus), 6,000 + 5,000 | new bar; the service becomes the panel | in part | today the bar and the menus are two programs: the menu is opened at absolute screen coordinates and the service watches all input of the X display. A Wayland program can do neither, so the program that draws the bar must own the menus too. The indicator libraries know GTK3 only: the panel is GTK3 with gtk-layer-shell (*) |
 | Dash, lenses | Nux, 23,000; scopes over D-Bus | new drawing; scopes kept | in part | UnityCore (15,000) has neither Nux nor X11: it talks to the scopes |
-| HUD | Nux view 2,700, hud service | new view; service adapted | in part | it needs the active window and its menu from the compositor |
+| HUD | Nux view 2,700, hud service | new view; service adapted | in part | the search stays; its view of the windows (BAMF, X11 properties, X11 window numbers) is written anew (*) |
 | Indicators | separate services, menus over D-Bus | kept | yes | indicator-session has no X11 code; indicator-keyboard takes layout names from libxklavier and GDK (X11): that part has to change, and the switch itself is new |
 | Global menu, GTK3 | appmenu-gtk-module | kept | yes | the module has a Wayland path and hands the menu's address to the compositor (`gtk_surface1.set_dbus_properties`), on by default |
 | Global menu, GTK4 | our unity-gtk4-menu | probably kept | yes, if it holds | it sets the application's menu bar; GTK 4.22 hands that address over in the same way. Header-bar menus: to be tried |
 | Global menu, Qt | KDE appmenu protocol | elsewhere | - | Qt programs need a platform theme that speaks it (plasma-integration); which one without KDE: open |
-| Global menu, panel side | indicator-appmenu + BAMF | adapted | in part | "which window is active, where is its menu" comes from the compositor and no longer from X11 |
+| Global menu, panel side | indicator-appmenu + BAMF | adapted | in part | "which window is active, where is its menu" comes from the compositor; every interface of ours that names a window by its X11 number needs a new kind of number (*) |
 | Notifications | notify-osd (X11 window) | adapted or elsewhere | in part | a window on layer-shell; others exist |
 | Lock screen | Unity's own, light-locker + LightDM | elsewhere or new | no | ext-session-lock: the compositor keeps the screen locked even if the locker ends. swaylock and gtklock are in the archive, wf-shell 0.11 has one. The whole class of faults we repaired this month (VT switches, grabs) does not arise |
 | Login screen | LightDM, unity-greeter | kept | yes | LightDM can start a Wayland session; the login screen may stay on X11 |
