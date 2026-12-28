@@ -9,7 +9,7 @@
  "version_safety": "SAFE",
  "version_check": "docs/research/UNITY-20261228-002-compiz-session-connection/gate/version-check.json",
  "verification_result": "PASS",
- "verification_scope": "PASS, REVIEWED, three looks: PASS WITH CONDITIONS (all eight on the card and its evidence, none against the code), then PASS, then a last look at row 5. The verifier operated no VM: it read the patch, the whole of src/session.cpp and every path into it, read libICE's close in the installed library, recounted rows 1 to 4 from the raw file and the valgrind counts from the full logs, checked the extract against them, compared the log, the source commit, the tests and the .deb hashes with the manifest, and read the card, the PATCHES row, the target test and the raw files of row 5. The rows were run by the implementer and not repeated by the verifier.",
+ "verification_scope": "PASS, REVIEWED, four looks: PASS WITH CONDITIONS (all eight on the card and its evidence, none against the code), PASS, then on row 5 PASS WITH CONDITIONS (two on the record), both met, PASS. The verifier operated no VM: it read the patch, the whole of src/session.cpp and every path into it, read libICE's close in the installed library, recounted rows 1 to 4 from the raw file and the valgrind counts from the full logs, checked the extract against them, compared the log, the source commit, the tests and the .deb hashes with the manifest, and read the card, the PATCHES row, the target test and the raw files of row 5. The rows were run by the implementer and not repeated by the verifier.",
  "verification_reason": "",
  "peer_notice": "ACK",
  "patch_and_decision_docs": true,

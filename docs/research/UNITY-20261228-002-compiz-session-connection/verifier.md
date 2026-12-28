@@ -101,6 +101,11 @@ compiz 1:0.9.14.2+25.10.20250930-0ubuntu3+unity5 (`db5c11a`). I found no fault i
 
 **Not checked:** the field rate (2 of 571), the dumps, Launchpad, real hardware.
 
+## Look 4 (2026-12-28T13:31Z), on the two conditions of look 3
+
+PASS. Both conditions are met, and the text says what the files show. Mappings: 39 `memfd:xshmfence` and 2 SYSV, no library; the list comes from a later session of the same build (pid 33623), so for the row 5 sessions it is a close
+inference. Restart: the journal shows 26 plugins stopped and unloaded, then the same 26 loaded and started, all in process 29227. Service file: `Restart=on-failure` confirmed. Points without a raw file are now named as such.
+
 ## What was done with them
 
 - Look 1: all eight conditions taken into the card.
