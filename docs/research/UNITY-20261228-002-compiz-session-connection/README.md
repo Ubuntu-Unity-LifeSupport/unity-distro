@@ -27,7 +27,7 @@ suspected that the connection is closed twice.
 
 ## The change
 
-Three lines in `iceProcessMessages()`: before the connection is closed there, compiz notes that it has none any more. `CompSession::close()` then does nothing. What libSM keeps for the connection (its own object and the identifiers of the session) is then not freed; that is a few bytes at the end of the process.
+Three lines in `iceProcessMessages()`: before the connection is closed there, compiz notes that it has none any more. `CompSession::close()` then does nothing. What libSM keeps for the connection (its own object and the identifiers of the session) is then not freed; that is about 220 bytes at the end of the process.
 
 ## Build
 
@@ -48,7 +48,7 @@ compiz in the ordinary way through libSM and then simply ends. **The link to the
 |---|---|---|
 | 1. The session manager ends first, then compiz is told to end | 3 of 3 end with SIGSEGV (frames not recorded) | 7 of 7 end with status 0 |
 | 2. compiz ends while the session manager lives: what the manager receives | restart style 2, then 0, then the close | the same |
-| 3. Row 1 once under valgrind: reports of invalid access. valgrind keeps freed memory apart, so both runs end with status 0 | 107 | 1, not in the session code (see below) |
+| 3. Row 1 once under valgrind: reports of invalid access. Both runs end with status 0; before the change probably because valgrind keeps freed memory apart | 107 | 1, not in the session code (see below) |
 | 4. The session manager is gone, compiz runs on for a minute | no processor time used, a new window is managed | the same |
 | 5. On the test machine with the published packages: five ordinary logouts, one restart of the shell | - | OWED |
 
