@@ -1,0 +1,50 @@
+UNITY-20261223-006: target test of unity-control-center +unity6, target2, 2026-12-28, 15:55-16:24 UTC and 17:01-17:13 UTC
+
+Two builds were tested. The rows were run on the first (+unity6~testonly1, source e862f7d: the two patches 6e15e37, the version
+line). The gated build is the second (source 2811146). Both sets of
+packages unpacked and compared: 22 programs and libraries differ, only in the sections for the build id, the package note and the
+debug links, no code or data; besides these the changelogs, the version and the bytes of one icon (its pixels are equal).
+
+The gated build itself, sha256 taken on target2:
+  aa60e45a268aabad9bfaa54c92102aa75e8dcc3ea5b45178904fc71e95faf3c7  libunity-control-center1_15.04.0+23.04.20230220-0ubuntu13+unity6_amd64.deb
+  7416434e00344e0a4a33c380bc244f672e1a3c88243ef0cb2b442cfdd4062dc8  unity-control-center_15.04.0+23.04.20230220-0ubuntu13+unity6_amd64.deb
+target2: our published stack of 2026-12-28 (stackcmp: 58 installed, only this package differs). idle-delay 0 for the rows.
+Wallpaper for the figures: wp-big.jpg, 7680 x 4320. Raw output: gate/rows-raw.txt; pictures: pictures/.
+
+First build, against the published +unity5
+Processor time in 25 s, 3 runs          3.9, 4.8, 5.0 s -> 2.3, 2.1, 2.1 s                                         better
+Busy until second                       25, 25, 25 (the end) -> 7, 6, 6                                            better
+Opens of the wallpaper file, strace     167 -> 43 (1 run each)                                                     better
+Preview follows: another wallpaper, another placement, vertical and horizontal gradient                            PASS
+Preview after a change from outside     old picture in both versions, right when opened again                      as before
+File replaced under the same name,
+panel open                              +unity5: new picture at once; patched: old picture until the next change
+                                        or opening                                                                 known loss
+Window size                             the window cannot be resized                                               -
+Closed 0.6, 1, 1.5, 2, 3 s after start  no process left, no critical message, no crash file, both versions         PASS (1)
+Pointer on an item                      Yaru-dark and GTK's own theme: highlighted (before: nothing); HighContrast: hardly
+                                        visible; Ambiance: nothing, the theme has no style for it                  PASS
+Item chosen by keyboard                 filled and readable in Yaru-dark, Adwaita, Ambiance, HighContrast; before,
+                                        in Yaru-dark: a thin frame                                                 PASS
+Theme changed while the window is open  the selection follows; no CSS message before the change (not counted after)  PASS
+Back from a panel by "All Settings"     no highlight left behind once the pointer has moved away                   PASS
+All 18 panels opened once               each with its window, no critical message, both versions                   PASS
+Memory, Appearance opened again and
+again in one window                     about 4 MB more each time in both versions                                 as before
+
+Second build (the gated one); output in gate/final-session.txt and gate/final-login.txt, picture release-build.png
+Installed over +unity5 (apt), 17:01Z    dpkg -V and dpkg --audit clean (the exit code was not kept: the ssh call
+                                        ended first; apt's log ends normally)                                     PASS
+In the old session and again after a
+reboot and login                        highlight for the pointer and the keyboard in Yaru-dark; the preview follows
+                                        two other wallpapers; no critical message, no failed unit, no new crash    PASS
+Processor time in 25 s, 3 runs          2.2, 2.2, 2.4 s; busy until second 7; 43 opens                             PASS
+stackcmp                                58 installed, only the two packages of this source differ                  PASS
+
+(1) At 0.3 s there was no window yet to close, in both versions.
+Not counted: two runs of the last block (the first panel after a cold login was not there yet after 5 s; then two runs at the same
+time by mistake); a first series of the figures for both versions (the session locked by itself during it); a first series of the
+preview rows (an older window was still open, and the closing rows opened the overview instead of the panel).
+Not tested: a slideshow, a picture added and removed, swapped colours; real hardware.
+
+Result: PASS.

@@ -1,0 +1,59 @@
+UNITY-20261223-005: live check of unity-session 49.4+unity16, target2, 2026-12-28, 15:59-16:04 UTC
+
+Published 2026-12-28T15:59:19Z (snapshot unity-resolute-20261223-005, write-once record sha256
+492d5438fe1c3a27265db6a780dba075c38882d9f69e366331b5dba75c86453c).
+
+- From +unity15 upgraded with apt from the repository; the downloaded deb has the gate's sha256 (38dca7dc...); dpkg -V and
+  dpkg --audit clean.
+- After a reboot and login, EasyTAG and Nautilus installed, nothing chosen: gio mime and xdg-mime name Nemo; a folder opened by
+  another program opens in Nemo, EasyTAG does not start. A program told it runs in Xfce or GNOME gets EasyTAG or Nautilus.
+- No failed unit, no new crash file. All 58 installed packages of ours equal the published versions (stackcmp).
+
+Result: PASS. The full output follows.
+
+== 2026-12-28 15:59:43
+unity-session	49.4+unity15
+unity-session:
+  Installed: 49.4+unity15
+  Candidate: 49.4+unity16
+  Version table:
+     49.4+unity16 500
+        500 http://192.168.56.10:8080 resolute/main amd64 Packages
+The following packages will be upgraded:
+1 upgraded, 0 newly installed, 2 downgraded, 0 to remove and 0 not upgraded.
+Get:1 http://192.168.56.10:8080 resolute/main amd64 unity-session all 49.4+unity16 [23.5 kB]
+Setting up libunity-control-center1 (15.04.0+23.04.20230220-0ubuntu13+unity5) ...
+Setting up unity-session (49.4+unity16) ...
+Setting up unity-control-center (15.04.0+23.04.20230220-0ubuntu13+unity5) ...
+rc 0
+38dca7dccf14ca9d98f66b6f88656f6ef794923f02379973607ee3a7bd14c712  /tmp/unity-session_49.4+unity16_all.deb
+unity-control-center	15.04.0+23.04.20230220-0ubuntu13+unity5
+unity-session	49.4+unity16
+bb662cad
+== 2026-12-28 16:03:16
+bb662cad
+38dca7dccf14ca9d98f66b6f88656f6ef794923f02379973607ee3a7bd14c712  /home/mike/p1/unity-session_49.4+unity16_all.deb
+easytag	2.4.3-12
+nautilus	1:50.2.2-0ubuntu0.2
+nemo	6.4.5-1build1
+unity-session	49.4+unity16
+dpkg -V:
+dpkg --audit:
+[Default Applications]
+inode/directory=nemo.desktop
+ls: cannot access '/home/mike/.config/mimeapps.list': No such file or directory
+ls: cannot access '/etc/xdg/mimeapps.list': No such file or directory
+XDG_CURRENT_DESKTOP=Unity:Unity7:ubuntu
+Unity session: gio nemo.desktop, xdg-mime nemo.desktop
+a program told it runs in Cinnamon: gio nemo.desktop, xdg-mime nemo.desktop
+a program told it runs in Xfce: gio easytag.desktop, xdg-mime easytag.desktop
+a program told it runs in GNOME: gio org.gnome.Nautilus.desktop, xdg-mime org.gnome.Nautilus.desktop
+Nemo's desktop file away: gio easytag.desktop, xdg-mime easytag.desktop
+and back: gio nemo.desktop, xdg-mime nemo.desktop
+gio open: easytag processes 0; Nemo windows: Рабочий стол;folder-test;
+failed units, user: 0, system: 0
+-rw-r-----  1 mike whoopsie 1746221 2026-12-22 01:19 _usr_bin_light-locker.1000.crash
+== end 16:03:32
+== stackcmp
+target2 ours installed 58 differ 0
+   ubuntu: upgradable 0, lists of 2026-12-28, kernel 7.0.0-56-generic, no reboot pending

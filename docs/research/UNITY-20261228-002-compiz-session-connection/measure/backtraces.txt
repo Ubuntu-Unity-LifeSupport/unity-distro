@@ -1,0 +1,19 @@
+== first dump, 2026-12-27 20:01:57Z
+#0  0x0000000000000000 in ?? ()
+#1  0x0000761adb276852 in _IceTransClose () from /usr/lib/x86_64-linux-gnu/libICE.so.6
+#2  0x0000761adb2817ac in _IceFreeConnection () from /usr/lib/x86_64-linux-gnu/libICE.so.6
+#3  0x0000761adb281975 in IceCloseConnection () from /usr/lib/x86_64-linux-gnu/libICE.so.6
+#4  0x0000761adb29072b in SmcCloseConnection () from /usr/lib/x86_64-linux-gnu/libSM.so.6
+#5  0x0000761adb7a60fb in CompSession::close () at /usr/src/compiz-1:0.9.14.2+25.10.20250930-0ubuntu3+unity4/src/session.cpp:309
+#6  CompSession::close () at /usr/src/compiz-1:0.9.14.2+25.10.20250930-0ubuntu3+unity4/src/session.cpp:303
+#7  0x00005a080dde9f55 in CompManager::fini (this=<optimized out>) at /usr/src/compiz-1:0.9.14.2+25.10.20250930-0ubuntu3+unity4/src/main.cpp:199
+#8  0x00005a080dde95a2 in main (argc=1, argv=0x7fffe7493c58) at /usr/src/compiz-1:0.9.14.2+25.10.20250930-0ubuntu3+unity4/src/main.cpp:263
+== second dump, 2026-12-28 04:50:53Z
+#0  0x0000000000000000 in ?? ()
+#1  0x00007ff3db4abf06 in _IceWrite () from /usr/lib/x86_64-linux-gnu/libICE.so.6
+#2  0x00007ff3db4abf5a in IceFlush () from /usr/lib/x86_64-linux-gnu/libICE.so.6
+#3  0x00007ff3db9ee0eb in setRestartStyle (connection=<optimized out>, hint=<optimized out>) at /usr/src/compiz-1:0.9.14.2+25.10.20250930-0ubuntu3+unity4/src/session.cpp:141
+#4  CompSession::close () at /usr/src/compiz-1:0.9.14.2+25.10.20250930-0ubuntu3+unity4/src/session.cpp:307
+#5  CompSession::close () at /usr/src/compiz-1:0.9.14.2+25.10.20250930-0ubuntu3+unity4/src/session.cpp:303
+#6  0x000056e0b0522f55 in CompManager::fini (this=<optimized out>) at /usr/src/compiz-1:0.9.14.2+25.10.20250930-0ubuntu3+unity4/src/main.cpp:199
+#7  0x000056e0b05225a2 in main (argc=1, argv=0x7ffc96171c38) at /usr/src/compiz-1:0.9.14.2+25.10.20250930-0ubuntu3+unity4/src/main.cpp:263

@@ -1,0 +1,106 @@
+== before.txt
+unity-control-center	15.04.0+23.04.20230220-0ubuntu13+unity5
+run 1: cpu 3850 ms in 25 s, last busy second 25, rss 166872 kB
+run 2: cpu 4810 ms in 25 s, last busy second 25, rss 70876 kB
+run 3: cpu 4960 ms in 25 s, last busy second 25, rss 71908 kB
+opens in 28 s under strace: 167
+DONE
+
+== after.txt
+unity-control-center	15.04.0+23.04.20230220-0ubuntu13+unity6~testonly1
+run 1: cpu 2300 ms in 25 s, last busy second 7, rss 71180 kB
+run 2: cpu 2130 ms in 25 s, last busy second 6, rss 71408 kB
+run 3: cpu 2050 ms in 25 s, last busy second 6, rss 71540 kB
+opens in 28 s under strace: 43
+DONE
+
+== pv2-old.txt
+unity-control-center	15.04.0+23.04.20230220-0ubuntu13+unity5
+  Geometry: 968x656
+closed after 0.3 s (window none yet ): 1 process left
+closed after 0.6 s (window 46137347 ): 0 process left
+closed after 1 s (window 46137347 ): 0 process left
+closed after 1.5 s (window 46137347 ): 0 process left
+closed after 2 s (window 46137347 ): 0 process left
+closed after 3 s (window 46137347 ): 0 process left
+crash files 1 -> 1; messages of all closings: 0
+DONE
+
+== pv2-new.txt
+unity-control-center	15.04.0+23.04.20230220-0ubuntu13+unity6~testonly1
+  Geometry: 968x656
+closed after 0.3 s (window none yet ): 1 process left
+closed after 0.6 s (window 46137347 ): 0 process left
+closed after 1 s (window 46137347 ): 0 process left
+closed after 1.5 s (window 46137347 ): 0 process left
+closed after 2 s (window 46137347 ): 0 process left
+closed after 3 s (window 46137347 ): 0 process left
+crash files 1 -> 1; messages of all closings: 0
+DONE
+rc 0
+
+== last-old.txt
+unity-control-center	15.04.0+23.04.20230220-0ubuntu13+unity5
+'file:///usr/share/backgrounds/endycal-Flying_Boxes_Light.png'
+'file:///usr/share/backgrounds/Resolute_Raccoon_Wallpaper_Dimmed_3840x2160.png'
+DONE
+74736 79760 84412 87956 91668 95160 98620 102028 rss kB
+panel activity-log-manager: process 1, window 'Security & Privacy', critical 0, not found 0
+panel appearance: process 1, window 'Оформление', critical 0, not found 0
+panel bluetooth: process 1, window 'Bluetooth', critical 0, not found 0
+panel color: process 1, window 'Цвет', critical 0, not found 0
+panel datetime: process 1, window 'Время и дата', critical 0, not found 0
+panel display: process 1, window 'Настройка экранов', critical 0, not found 0
+panel info: process 1, window 'Сведения о системе', critical 0, not found 0
+panel keyboard: process 1, window 'Клавиатура', critical 0, not found 0
+panel mouse: process 1, window 'Мышь и сенсорная панель', critical 0, not found 0
+panel network: process 1, window 'Сеть', critical 0, not found 0
+panel power: process 1, window 'Питание', critical 0, not found 0
+panel region: process 1, window 'Ввод текста', critical 0, not found 0
+panel screen: process 1, window 'Яркость и блокировка', critical 0, not found 0
+panel sharing: process 1, window 'Sha­ring', critical 0, not found 0
+panel sound: process 1, window 'Звук', critical 0, not found 0
+panel universal-access: process 1, window 'Специальные возможности', critical 0, not found 0
+panel user-accounts: process 1, window 'Учётные записи', critical 0, not found 0
+panel wacom: process 1, window 'Планшет Wacom', critical 0, not found 0
+1
+DONE
+
+== last-new.txt
+unity-control-center	15.04.0+23.04.20230220-0ubuntu13+unity6~testonly1
+'file:///usr/share/backgrounds/endycal-Flying_Boxes_Light.png'
+'file:///usr/share/backgrounds/Resolute_Raccoon_Wallpaper_Dimmed_3840x2160.png'
+DONE
+75628 80692 84888 88532 92024 95512 99320 102948 rss kB
+panel activity-log-manager: process 1, window 'Security & Privacy', critical 0, not found 0
+panel appearance: process 1, window 'Оформление', critical 0, not found 0
+panel bluetooth: process 1, window 'Bluetooth', critical 0, not found 0
+panel color: process 1, window 'Цвет', critical 0, not found 0
+panel datetime: process 1, window 'Время и дата', critical 0, not found 0
+panel display: process 1, window 'Настройка экранов', critical 0, not found 0
+panel info: process 1, window 'Сведения о системе', critical 0, not found 0
+panel keyboard: process 1, window 'Клавиатура', critical 0, not found 0
+panel mouse: process 1, window 'Мышь и сенсорная панель', critical 0, not found 0
+panel network: process 1, window 'Сеть', critical 0, not found 0
+panel power: process 1, window 'Питание', critical 0, not found 0
+panel region: process 1, window 'Ввод текста', critical 0, not found 0
+panel screen: process 1, window 'Яркость и блокировка', critical 0, not found 0
+panel sharing: process 1, window 'Sha­ring', critical 0, not found 0
+panel sound: process 1, window 'Звук', critical 0, not found 0
+panel universal-access: process 1, window 'Специальные возможности', critical 0, not found 0
+panel user-accounts: process 1, window 'Учётные записи', critical 0, not found 0
+panel wacom: process 1, window 'Планшет Wacom', critical 0, not found 0
+1
+DONE
+
+== themes-new.txt
+theme at the start 'Greybird'
+Adwaita Adwaita-dark Ambiance Daloa Default Default-hdpi Default-xhdpi Emacs HighContrast Kokodi Moheli Radiance Raleigh Yaru Yaru-blue Yaru-blue-dark Yaru-dark Yaru-dark-hdpi Yaru-dark-xhdpi Yaru-hdpi Yaru-magenta Yaru-magenta-dark Yaru-olive Yaru-olive-dark Yaru-prussiangreen Yaru-prussiangreen-dark Yaru-purple Yaru-purple-dark Yaru-red Yaru-red-dark Yaru-sage Yaru-sage-dark Yaru-wartybrown Yaru-wartybrown-dark Yaru-xhdpi Yaru-yellow Yaru-yellow-dark 
+unity-control-center	15.04.0+23.04.20230220-0ubuntu13+unity6~testonly1
+Ambiance: css messages 0
+Yaru-dark: css messages 0
+HighContrast: css messages 0
+rss 76060 rss 149828 rss 85248 rss 158252 rss 91012 rss 94632 
+1
+DONE
+

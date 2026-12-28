@@ -1,0 +1,92 @@
+--- a/plugins/protocols/gtk-shell.cpp	2026-12-27 19:29:59.205882794 +0000
++++ b (built for 0.10.0)
+@@ -1,3 +1,5 @@
++extern "C" struct wl_signal *xdg_sig(struct wlr_surface*, int);
++#include "wfprop.hpp"
+ #include "gtk-shell-protocol.h"
+ #include "wayfire/core.hpp"
+ #include "wayfire/object.hpp"
+@@ -55,42 +57,42 @@
+     {
+         if (app_menu_path && *app_menu_path)
+         {
+-            view->set_property<std::string>("gtk-shell-app-menu-path", app_menu_path);
++            wf_set_prop(view, "gtk-shell-app-menu-path", app_menu_path);
+         } else
+         {
+-            view->erase_property("gtk-shell-app-menu-path");
++            view->erase_data("gtk-shell-app-menu-path");
+         }
+ 
+         if (application_object_path && *application_object_path)
+         {
+-            view->set_property<std::string>("gtk-shell-application-object-path", application_object_path);
++            wf_set_prop(view, "gtk-shell-application-object-path", application_object_path);
+         } else
+         {
+-            view->erase_property("gtk-shell-application-object-path");
++            view->erase_data("gtk-shell-application-object-path");
+         }
+ 
+         if (menubar_path && *menubar_path)
+         {
+-            view->set_property<std::string>("gtk-shell-menubar-path", menubar_path);
++            wf_set_prop(view, "gtk-shell-menubar-path", menubar_path);
+         } else
+         {
+-            view->erase_property("gtk-shell-menubar-path");
++            view->erase_data("gtk-shell-menubar-path");
+         }
+ 
+         if (unique_bus_name && *unique_bus_name)
+         {
+-            view->set_property<std::string>("gtk-shell-unique-bus-name", unique_bus_name);
++            wf_set_prop(view, "gtk-shell-unique-bus-name", unique_bus_name);
+         } else
+         {
+-            view->erase_property("gtk-shell-unique-bus-name");
++            view->erase_data("gtk-shell-unique-bus-name");
+         }
+ 
+         if (window_object_path && *window_object_path)
+         {
+-            view->set_property<std::string>("gtk-shell-window-object-path", window_object_path);
++            wf_set_prop(view, "gtk-shell-window-object-path", window_object_path);
+         } else
+         {
+-            view->erase_property("gtk-shell-window-object-path");
++            view->erase_data("gtk-shell-window-object-path");
+         }
+     }
+ }
+@@ -301,18 +303,18 @@
+         gtk_surface, handle_gtk_surface_destroy);
+ 
+     wlr_surface *wlr_surface = wlr_surface_from_resource(surface);
+-    if (wlr_xdg_surface *xdg_surface = wlr_xdg_surface_try_from_wlr_surface(wlr_surface))
++    if (xdg_sig(wlr_surface, 0))
+     {
+         gtk_surface->on_configure.set_callback([=] (void*)
+         {
+             handle_xdg_surface_on_configure(gtk_surface);
+         });
+-        gtk_surface->on_configure.connect(&xdg_surface->events.configure);
++        gtk_surface->on_configure.connect(xdg_sig(wlr_surface, 0));
+         gtk_surface->on_destroy.set_callback([=] (void*)
+         {
+             handle_xdg_surface_on_destroy(gtk_surface);
+         });
+-        gtk_surface->on_destroy.connect(&xdg_surface->events.destroy);
++        gtk_surface->on_destroy.connect(xdg_sig(wlr_surface, 1));
+     }
+ }
+ 
+@@ -379,7 +381,7 @@
+ {
+     auto resource = wl_resource_create(client, &gtk_shell1_interface, GTK_SHELL_VERSION, id);
+     wl_resource_set_implementation(resource, &gtk_shell1_impl, data, handle_gtk_shell1_destroy);
+-    wf::option_wrapper_t<bool> global_menu_bar{"gtk-shell/global_menu_bar"};
++    wf::option_wrapper_t<bool> global_menu_bar{"unity-gtk-shell/global_menu_bar"};
+     // Note: we also have the "global_app_menu" capability, but it does not seem to have any effect
+     gtk_shell1_send_capabilities(resource, global_menu_bar ? GTK_SHELL1_CAPABILITY_GLOBAL_MENU_BAR : 0);
+ }
