@@ -56,11 +56,21 @@ We repaired this in October: unity-settings-daemon +unity16 serves the name (UNI
 | `8b8c6da`, `04963c7`, `32ba40e`, `82e9267` | its tests; the last ones also remove a race in the first |
 | `4902530`..`216f054`, `cf8794e` | build and packaging only (the last: a virtual screen for the tests) |
 
-A control is built as well: 0ubuntu7 without the idle monitor commits. Only if that one stays unlocked in the same row do the commits carry the result.
+A control is built as well: 0ubuntu7 without the idle monitor commits. It differs from the package of the pair by exactly `90f5773`, `09f45d9`, `8b8c6da`, `dcd7ea9`, `04963c7`, `32ba40e`, `82e9267` and the version. Only if that one stays unlocked in the same row do the commits carry the result.
 
 **Why 0ubuntu6 does not build:** `debian/rules:4: /usr/share/cdbs/1/rules/utils.mk: No such file or directory` (sbuild, 2026-12-28, with cdbs 0.4.182 from 26.04 installed). cdbs is still in the archive, but its package in 26.04 holds
 only three rule files: buildcore.mk, buildvars.mk, debhelper.mk ([file list](https://packages.ubuntu.com/resolute/all/cdbs/filelist)). Known as [LP #2143760](https://bugs.launchpad.net/bugs/2143760), "Stop using cdbs"; repaired
 in Ubuntu 26.10 (26.10.1ubuntu, by the coordinator's reading of its changelog).
+
+## Ubuntu 26.10 and 27.04, on paper (2026-12-28; nothing built or run)
+
+| Package | 26.10 | 27.04 | The fault there | Our change |
+|---|---|---|---|---|
+| unity-settings-daemon | 26.10.2ubuntu | 26.10.2ubuntu | yes: serves only `org.gnome.Mutter.IdleMonitor` | the four commits with their tests (seven in all) apply without offsets to `c443ed9`, the team's branch on Launchpad |
+| cinnamon-session | 6.6.4-1 | 6.6.4-2, 6.8.1-1 proposed | yes: takes the idle time from `org.cinnamon.desktop.session` only; no `SessionIsActive` | the idle value patch applies to upstream 6.6.4 and 6.8.1, with offsets |
+| cinnamon-desktop (the watching side) | 6.6.2-2 | 6.6.2-3, 6.8.4-1 proposed | asks `org.cinnamon.Muffin.IdleMonitor`, in 6.6.2, 6.8.0 and upstream's master | none needed |
+
+So a new version repairs nothing here; the pair is needed there as well. The default to suspend after 1200 s on mains power is still in 26.10.2ubuntu.
 
 ## Earlier work by others
 
