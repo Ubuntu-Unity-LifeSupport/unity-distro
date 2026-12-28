@@ -220,3 +220,10 @@ unity-settings-daemon 0ubuntu7~testonly1b, without the idle monitor commits; cin
 | panel at 60 s, no input for 132 s | 1 | never idle, not locked |
 | the same, 156 s | 1 | never idle, not locked |
 | Super+L, no input for 60 s | 1 | locked; the monitor stays on |
+
+## The pair with SessionIsActive on top, `gnome.is_vm=0`, second runs, boot b8466eba, 15:09Z
+
+| Row | Runs | Result |
+|---|---|---|
+| panel at 60 s, no input for 130 s | 1 | idle at 62 s, monitor off at 71 s, locked by Unity by 72 s; a key switches the monitor on, one password opens |
+| Super+L, no input for 60 s (issue 215) | 1 | locked; monitor off 14 s after the lock request, on again at a key |

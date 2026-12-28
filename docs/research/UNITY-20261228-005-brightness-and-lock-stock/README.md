@@ -34,7 +34,7 @@ Panel at 60 s; number of runs in brackets. All screen and suspend cells with the
 |---|---|---|---|---|---|
 | unmodified Ubuntu | yes (4 each) | no: 150 s, 132 s | no, 60 s (1) | no, 132 s (1) | no, 270 s (1) |
 | the pair | yes (3 each) | yes: seen by 70, 71, 74 s | no, 60 s (1) | no, 131 s (1) | no, 270 s (1) |
-| the pair and `SessionIsActive` | yes (1 each) | yes: seen by 71, 75, 79 s | yes, 22 s after the lock (1) | yes, by 74 s (1) | yes (1) |
+| the pair and `SessionIsActive` | yes (1 each) | yes: seen by 71, 72, 75, 79 s | yes, 14 and 22 s after the lock (2) | yes, by 71 and 74 s (2) | yes (1) |
 | control: as the pair, without the idle monitor commits | Super+L (1) | no: 132 s, 156 s | no, 60 s (1) | no, 132 and 156 s (2) | not run |
 
 The state was looked at every 3 s, so the times are upper bounds.
@@ -72,7 +72,7 @@ We repaired this in October: unity-settings-daemon +unity16 serves the name (UNI
 | `8b8c6da`, `04963c7`, `32ba40e`, `82e9267` | its tests; the last ones also remove a race in the first |
 | `4902530`..`216f054`, `cf8794e` | build and packaging only (the last: a virtual screen for the tests) |
 
-A control is built as well: 0ubuntu7 without the idle monitor commits. It differs from the package of the pair by exactly `90f5773`, `09f45d9`, `8b8c6da`, `dcd7ea9`, `04963c7`, `32ba40e`, `82e9267` and the version. Only if that one stays unlocked in the same row do the commits carry the result.
+A control is built as well: 0ubuntu7 without the idle monitor commits. It differs from the package of the pair by exactly `90f5773`, `09f45d9`, `8b8c6da`, `dcd7ea9`, `04963c7`, `32ba40e`, `82e9267` and the version. It stayed unlocked, 2 of 2, so these commits carry the result; the row does not tell which of the seven.
 
 **Why 0ubuntu6 does not build:** `debian/rules:4: /usr/share/cdbs/1/rules/utils.mk: No such file or directory` (sbuild, 2026-12-28, with cdbs 0.4.182 from 26.04 installed). cdbs is still in the archive, but its package in 26.04 holds
 only three rule files: buildcore.mk, buildvars.mk, debhelper.mk ([file list](https://packages.ubuntu.com/resolute/all/cdbs/filelist)). Known as [LP #2143760](https://bugs.launchpad.net/bugs/2143760), "Stop using cdbs"; repaired
@@ -103,7 +103,6 @@ the session started by gdm3 may have been GNOME's; that is a guess. Worth asking
 
 ## Owed
 
-- Second runs with `SessionIsActive` on top: dark and locked by time; monitor off after a lock by key (broken off before the start by a pause, 2026-12-28 14:42Z).
 - (a): the lock by time.
 - "Lock when suspending" on unmodified Ubuntu.
 - Real hardware: everything here is one virtual machine.
