@@ -160,7 +160,7 @@ Ubuntu's packages only (unity-settings-daemon 0ubuntu6, cinnamon-session 6.4.2-1
 
 | Row | Runs | Result |
 |---|---|---|
-| Super+L, then no input for 60 s (issue 215) | 1 | locked by Unity; the monitor is on at 5, 12, 18, 25, 40 and 60 s |
+| Super+L, then no input for 60 s | 1 | locked by Unity. VOID for the screen: virtual machine, see below |
 | Super+L | 3 | locked by Unity, one password |
 | Ctrl+Alt+L | 3 | the same |
 | menu | 3 | the same |
@@ -171,11 +171,18 @@ Ubuntu's packages only (unity-settings-daemon 0ubuntu6, cinnamon-session 6.4.2-1
 
 unity-settings-daemon 0ubuntu7~testonly4 and cinnamon-session ~testonly2 (idle value only); everything else Ubuntu's. Panel at 60 s, no input. `org.cinnamon.Muffin.IdleMonitor` has an owner; `SessionIsActive` does not exist.
 
-| Run | Idle at | Locked by | Monitor at the end (132 s) | Afterwards |
-|---|---|---|---|---|
-| 1, 13:32:50Z | 61 s | 70 s | on | one password |
-| 2, 13:35:21Z | 62 s | 71 s | on; the lock screen is shown bright (screenshot 13:36:56Z) | one password |
+| Run | Idle at | Locked by | Afterwards |
+|---|---|---|---|
+| 1, 13:32:50Z | 61 s | 70 s | one password |
+| 2, 13:35:21Z | 62 s | 71 s | one password |
 
-So the pair brings the lock by time back. It does not switch the screen off.
+So the pair brings the lock by time back. The rows say nothing about the screen.
 
-The same boot: Super+L and no input for 60 s: locked, the monitor stays on (1 run). Super+L, Ctrl+Alt+L, menu, `loginctl lock-session`: locked by Unity, one password, 3 runs each.
+The same boot: Super+L, Ctrl+Alt+L, menu, `loginctl lock-session`: locked by Unity, one password, 3 runs each.
+
+**Virtual machine.** unity-settings-daemon refuses every power mode when systemd reports virtualisation, so the screen rows above and a suspend row with the pair (no suspend in 270 s at a delay of 120 s) are VOID.
+The code's own switch, the kernel parameter `gnome.is_vm=0`, turns the detection off; the rows below use it.
+
+## The pair with SessionIsActive on top, boot 0e043245, 13:51Z, without the parameter
+
+Locked by time by 75 s and by 71 s (2 runs, panel at 60 s), one password. `SessionIsActive` true. Key, menu and loginctl rows: 1 run each, locked by Unity, one password.

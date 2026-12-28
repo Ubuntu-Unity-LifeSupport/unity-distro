@@ -6,7 +6,7 @@ Versions: unity 7.7.1+26.04.20260306-0ubuntu3, unity-session 49.4, cinnamon-sess
 
 ## Answer
 
-- **The lock by time does not work, and light-locker is not the cause.** The screen neither goes dark nor locks, whatever the panel says.
+- **The lock by time does not work, and light-locker is not the cause.** The session does not lock, whatever the panel says.
 - **The lock by key, menu and `loginctl` works.** Unity's own lock screen does it, and the password opens. light-locker aborts and takes no part.
 - **No single one of the two changes we tried repairs the lock by time.** By our records it takes two others, in unity-settings-daemon and cinnamon-session (below). On unmodified Ubuntu that pair is not measured yet.
 - **light-locker's two patches alone should not be offered for this.** They do not bring the lock by time back, and they put a second locker beside Unity's.
@@ -16,10 +16,12 @@ Versions: unity 7.7.1+26.04.20260306-0ubuntu3, unity-session 49.4, cinnamon-sess
 | Row | Result | Runs |
 |---|---|---|
 | light-locker after the login | aborts: "session_id is not set, is /proc mounted with hidepid>0?" | 3 of 3 boots (one before the update, one with (b) installed) |
-| Super+L, Ctrl+Alt+L, the menu's lock, `loginctl lock-session` | Unity's lock screen each time; one password opens | 1 each |
-| panel's value 60 s (`org.gnome.desktop.session idle-delay`), Cinnamon's 900 s | 150 s: screen on, not locked | 1 |
-| both at their defaults, 300 s and 900 s | 1002 s: screen on, not locked | 1 |
-| Cinnamon's value 60 s (`org.cinnamon.desktop.session idle-delay`), the panel's 300 s | 122 s: screen on, not locked | 1 |
+| Super+L, Ctrl+Alt+L, the menu's lock, `loginctl lock-session` | Unity's lock screen each time; one password opens | 4 each |
+| panel's value 60 s (`org.gnome.desktop.session idle-delay`), Cinnamon's 900 s | 150 s: not locked | 1 |
+| both at their defaults, 300 s and 900 s | 1002 s: not locked | 1 |
+| Cinnamon's value 60 s (`org.cinnamon.desktop.session idle-delay`), the panel's 300 s | 122 s: not locked | 1 |
+
+Nothing can be said about the screen in these rows: unity-settings-daemon saves no power in a virtual machine (`gsd_power_is_hardware_a_vm`), unless the kernel parameter `gnome.is_vm=0` overrides that. Rows with the parameter are named so in [rows.md](rows.md).
 
 "Lock" was on and the lock delay 0 in all three; the session manager's presence stayed "available" (0) to the end. The settings were written with gsettings, to the keys the panel writes (panels/screen/cc-screen-panel.c).
 
