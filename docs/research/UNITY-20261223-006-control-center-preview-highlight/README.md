@@ -1,6 +1,6 @@
 # UNITY-20261223-006: control center, wallpaper preview and highlight under the mouse
 
-Package: unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity6 (on the published +unity5). Machine: target-desktop-2, 2026-12-28. State: rows done with a test build of the same code, the main ones again with the release build; not published.
+Package: unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity6 (on the published +unity5). Machine: target-desktop-2, 2026-12-28. State: rows done with a test build of the same code, the main ones again with the release build; published 2026-12-28.
 Origin: two items of the survey of outside patches, by c4pp4
 ([gentoo-unity7](https://github.com/c4pp4/gentoo-unity7/tree/master/unity-base/unity-control-center/files)). The third one there, the hotspot button, needs Wi-Fi hardware and is not part of this.
 
@@ -69,3 +69,4 @@ Source of the patches, fixed revisions of c4pp4/gentoo-unity7: `5bd9d87cfa74` (p
 - Database backup: `/home/claude/backups/UNITY-20261223-006-20261228T171800Z`, 16 files, complete, equal to live; list sha256 `5ed96ee62e8c2552ddcb814ef2c45197ef4ddd1f4a7b53f9e99e26662fd3c5dd`.
 - Snapshot `unity-resolute-20261223-006`: the live `unity-resolute-20261223-005` plus the source, four .deb and two .ddeb of +unity6, nothing removed or changed (gate/snapshot-diff.txt); pool files equal the manifest (gate/pool-check.txt).
 - New binary names against the live publication: none.
+- Published 2026-12-28 17:24:18Z; checked on the test machine from our repository: gate/target-verification.txt.
