@@ -12,6 +12,10 @@ Origin: two items of the survey of outside patches, by c4pp4
 
 **Change.** The patch as it is: the rendered preview of a static background is kept until `update_preview` is called, which every change of the background or its settings goes through. A slideshow is rendered as before.
 
+**A change from outside while the panel is open** (gsettings; coordinator's question): the preview stays old today already, before the patch: the desktop showed the new picture, the preview still the old one after the mouse
+had moved over it. The panel does not listen to that setting, so the patch loses nothing there. One difference by reading: a picture file overwritten in place under the same name shows up at the next draw today, and
+only at the next change or opening with the patch.
+
 **Not shown:** a gain in seconds. A first timing (CPU use until the panel is quiet) gave 7.7 to 8.0 s with a small wallpaper and 6.8 s with the big one, while builds were running on the same host: no use. To be
 repeated on a quiet host, before and after.
 
@@ -26,4 +30,4 @@ repeated on a quiet host, before and after.
 ## Rows planned with the built package
 
 - A: number of times the file is opened, before and after; time until the panel is quiet, three runs each; the preview follows a change of picture, of placement and of colour, and a slideshow.
-- B: a picture of an item under the mouse and of a selected one, in the default theme, Ambiance and Yaru-dark; the change of theme while the window is open.
+- B: a picture of an item under the mouse and of a selected one, in the default theme, Ambiance, Yaru-dark and HighContrast; keyboard focus without the mouse; the change of theme while the window is open.
