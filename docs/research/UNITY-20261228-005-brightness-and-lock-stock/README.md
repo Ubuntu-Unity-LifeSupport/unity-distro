@@ -15,7 +15,7 @@ Versions: unity 7.7.1+26.04.20260306-0ubuntu3, unity-session 49.4, cinnamon-sess
 
 | Row | Result | Runs |
 |---|---|---|
-| light-locker after the login | aborts: "session_id is not set, is /proc mounted with hidepid>0?" | 3 of 3 boots |
+| light-locker after the login | aborts: "session_id is not set, is /proc mounted with hidepid>0?" | 3 of 3 boots (one before the update, one with (b) installed) |
 | Super+L, Ctrl+Alt+L, the menu's lock, `loginctl lock-session` | Unity's lock screen each time; one password opens | 1 each |
 | panel's value 60 s (`org.gnome.desktop.session idle-delay`), Cinnamon's 900 s | 150 s: screen on, not locked | 1 |
 | both at their defaults, 300 s and 900 s | 1002 s: screen on, not locked | 1 |
