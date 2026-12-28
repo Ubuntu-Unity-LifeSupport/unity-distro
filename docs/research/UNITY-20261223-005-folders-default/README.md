@@ -1,10 +1,10 @@
 # UNITY-20261223-005: folders open in the wrong application
 
-Package: unity-session 49.4+unity15. Machine: target-desktop-2, 2026-12-28. State: reproduced, built (49.4+unity16); the rows with the built package are owed. Verifier, paper part: pass with notes, 2026-12-28.
+Package: unity-session 49.4+unity16 (on the published +unity15). Machine: target-desktop-2, 2026-12-28. State: rows done with the built package; not published.
 Reports: [LP #2175445](https://bugs.launchpad.net/bugs/2175445) (ulf-zibis, 2026-11-20: the same remedy; part of the cause named there, a fallback to GNOME's list, does not apply, since GLib does not read that list for our session),
 [ubuntu-unity issue 126](https://gitlab.com/ubuntu-unity/issue-tracker/-/work_items/126) (2021).
 
-**What a person sees.** After EasyTAG or VS Code is installed, "open folder" of other programs starts that program and not the file manager.
+**What a person sees.** After EasyTAG is installed (the report names VS Code, which we have not tried), "open folder" of other programs starts that program and not the file manager.
 
 **Cause.** The default for a file type comes from `<desktop>-mimeapps.list`, then from the first program in `mimeinfo.cache`. Our session's names are Unity, Unity7 and ubuntu; no list for them names
 a program for folders (`ubuntu-mimeapps.list` of gnome-session-common has no such entry in 26.04). The only list on the test machine is Cinnamon's. So the default for `inode/directory` is the first name in the cache: `easytag.desktop;nemo.desktop;`.
@@ -13,27 +13,28 @@ a program for folders (`ubuntu-mimeapps.list` of gnome-session-common has no suc
 
 **Change.** `unity-mimeapps.list` in /usr/share/applications with one entry, `inode/directory=nemo.desktop`. Not the longer lists of others: they prefer programs we do not install.
 
-**Rows** (`xdg-mime query default` and `gio mime` agree in each; the list was put in place by hand, the package is not built yet):
+**Rows.** Full record: [gate/target-test.txt](gate/target-test.txt).
 
-| Case | Folders open in |
-|---|---|
-| before, EasyTAG not installed | Nemo |
-| before, EasyTAG installed | **EasyTAG** |
-| with the list | Nemo |
-| with the list, the person chose EasyTAG | EasyTAG |
-| with the list, Nemo's desktop file missing | EasyTAG, as today |
-| with the list, in Cinnamon | Nemo (its own list) |
-| with the list, in Xfce | EasyTAG, as today |
+| Case, EasyTAG installed | +unity15 | +unity16 |
+|---|---|---|
+| nothing chosen: `gio mime`, `xdg-mime` | EasyTAG | Nemo |
+| a folder opened by another program (`gio open`) | EasyTAG | Nemo |
+| a folder opened from the Dash, the same compiz before and after the upgrade | EasyTAG | Nemo |
+| a program that kept running over the upgrade | EasyTAG | Nemo, no restart |
+| EasyTAG chosen as default, in the person's file or with `xdg-mime default` | not run | EasyTAG |
+| a list in /etc/xdg naming EasyTAG | not run | EasyTAG |
+| EasyTAG only under `[Added Associations]` | not run | Nemo |
+| Nemo under `[Removed Associations]` | not run | Nemo |
+| Nautilus installed, nothing chosen / chosen | not run | Nemo / Nautilus |
+| gnome-session-common installed (`ubuntu-mimeapps.list`) | not run | Nemo |
+| Cinnamon / Xfce, with the list put in place by hand | Nemo / EasyTAG | the same |
+| Nemo's desktop file missing, list by hand | EasyTAG | EasyTAG |
 
-**What changes for whom.** A program chosen as the default is kept. Whoever installed Nautilus and gets it today only because it is first in the cache gets Nemo, until Nautilus is chosen.
+**What changes for whom.** A program chosen as the default is kept. Three groups notice the change:
 
-**To do with the built package:**
+- Whoever installed Nautilus and gets it today only because it is first in the cache gets Nemo, until Nautilus is chosen.
+- Whoever has another program only among the added associations, not as the default, gets Nemo.
+- Whoever removed Nemo from the list of programs for folders still gets Nemo as the default, unless another one is chosen. GLib does not look at removed associations for a default.
 
-- the file is installed; upgrade and removal; the first three rows again
-- no restart: with +unity15 and EasyTAG, the running Dash, Nemo and one small GLib program answer EasyTAG; after the upgrade, without a logout, the same processes answer Nemo. Otherwise the sentence leaves the changelog
-- EasyTAG only under `[Added Associations]`; Nemo under `[Removed Associations]`; before and after
-- Nautilus installed: nothing chosen, then chosen
-- gnome-session-common installed
-- a choice made with `xdg-mime default`; a list in /etc/xdg
-- VS Code, or its name leaves the changelog
-- "open folder" from another program, and a folder opened from the Dash
+**Not covered.** VS Code; a removal of unity-session (it takes the session with it; going back to +unity15 removes the file). A mouse click on a folder in the Dash could not be tested: the test tool's clicks had no
+effect in the Dash, on files neither; the row was run with the keyboard.

@@ -1,0 +1,48 @@
+UNITY-20261223-005: target test of unity-session 49.4+unity16, target2, 2026-12-28, 15:24-15:42 UTC
+
+Two builds were tested. The rows were run on the first (source f51b358, deb f836954d...); its changelog said more than was
+shown. The gated build is the second (source cf91d44). Both debs unpacked and compared: only changelog.gz and its line in
+md5sums differ. The last block was run on the second.
+
+The gated build itself, sha256 taken on target2:
+  38dca7dccf14ca9d98f66b6f88656f6ef794923f02379973607ee3a7bd14c712  unity-session_49.4+unity16_all.deb
+target2 was updated from the live archives of 2026-12-28 before; all 58 installed packages of ours equal the published
+versions (stackcmp), at the end only unity-session differs. easytag 2.4.3-12, nemo 6.4.5-1build1.
+idle-delay was set to 0 for the rows, so that the session does not lock.
+
+"EasyTAG" / "Nemo" for a question: `gio mime inode/directory` and `xdg-mime query default` both name it.
+"Opens": the program's process or window was looked for after the folder was opened.
+
+First build, one session (compiz PID 2776 all the time, no logout)
++unity15, EasyTAG installed, nothing chosen       question: EasyTAG; `gio open FOLDER` opens EasyTAG                 (the defect)
+Upgrade to +unity16                               question: Nemo; `gio open FOLDER` opens Nemo                       PASS
+Back to +unity15 (the file is gone), a small
+GLib program started, then the upgrade            the same process: EasyTAG before, Nemo after, no restart           PASS (1)
+Folder opened from the Dash (keyboard)            +unity15: EasyTAG; after the upgrade, same compiz: Nemo            PASS (2)
+EasyTAG as default in ~/.config/mimeapps.list     EasyTAG                                                            PASS
+EasyTAG chosen with `xdg-mime default`            EasyTAG                                                            PASS
+A list in /etc/xdg/mimeapps.list with EasyTAG     EasyTAG                                                            PASS
+EasyTAG only under [Added Associations]           Nemo                                                               as documented
+Nemo under [Removed Associations]                 Nemo                                                               as documented
+Nautilus installed, nothing chosen                Nemo                                                               as documented
+Nautilus chosen                                   Nautilus                                                           PASS
+gnome-session-common installed                    Nemo                                                               PASS
+All choices again with Nautilus and
+gnome-session-common installed                    the same answers                                                   PASS
+
+Second build (the gated one)
+Installed over the first build (apt)              dpkg --verify and dpkg --audit clean; changelog.gz has 21 entries  PASS
+After a reboot and login                          question: Nemo; `gio open FOLDER` opens Nemo; no failed user unit  PASS
+smoke.sh before (+unity15) and after              differs only in update-notifier, which starts 60 s late and was
+                                                  not up yet when the first list was taken                           PASS
+Crash files                                       1, of 22 December: none from this test                             PASS
+
+(1) A first try asked only for programs that accept URIs. EasyTAG does not, so it said Nemo before and after; not counted.
+(2) Clicks sent by the test tool (xdotool) had no effect in the Dash, neither on a folder nor on a file; those tries are not
+    counted. Two earlier tries searched for a folder the Dash does not list; not counted either.
+
+From the morning, with the list put in place by hand on +unity15: Cinnamon Nemo (its own list), Xfce EasyTAG as before;
+Nemo's desktop file missing: EasyTAG.
+Not tested: VS Code; a mouse click in the Dash; removal of unity-session (it takes the session with it).
+
+Result: PASS.
