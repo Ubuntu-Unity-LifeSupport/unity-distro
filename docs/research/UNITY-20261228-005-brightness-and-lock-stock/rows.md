@@ -194,3 +194,10 @@ Locked by time by 75 s and by 71 s (2 runs, panel at 60 s), one password. `Sessi
 | panel at 60 s, no input | 1 | idle at 60 s, monitor off by 74 s, locked by Unity by 79 s; a key switches the monitor on, one password opens |
 | Super+L, no input for 60 s (issue 215) | 1 | locked; monitor off 21 s after the lock signal; a key switches it on |
 | suspend: `sleep-inactive-ac-timeout` set to 120 s for the row (Ubuntu's default is 1200 s) | 1 | the computer suspends by itself 119 s after the last input; woken by a key after 35 s, still locked |
+
+## Unmodified Ubuntu with `gnome.is_vm=0`, restored from the snapshot, boot f60571d8, 14:15Z
+
+| Row | Runs | Result |
+|---|---|---|
+| panel at 60 s, no input for 132 s | 1 | never idle, not locked, monitor on |
+| Super+L, no input for 60 s (issue 215) | 1 | locked; the monitor stays on at 5, 12, 18, 25, 40 and 60 s; one password |
