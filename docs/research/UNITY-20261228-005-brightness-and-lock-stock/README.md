@@ -47,7 +47,7 @@ We repaired this in October: unity-settings-daemon +unity16 serves the name (UNI
 
 ## The test packages of the pair (built for this, never published)
 
-**cinnamon-session:** Ubuntu's 6.4.2-1 with one patch, the panel's idle value (`Take-the-idle-delay-from-the-Unity-Control-Center-in-a-Un.patch`).
+**cinnamon-session:** Ubuntu's 6.4.2-1 with one patch, the panel's idle value (`Take-the-idle-delay-from-the-Unity-Control-Center-in-a-Un.patch`). Its code is that of our commit `f1fed77`; the description has the later wording of `7393f0e`.
 
 **unity-settings-daemon:** Ubuntu's 0ubuntu6 does not build from source in 26.04, so the base is our 0ubuntu7, which has only repairs of the build and the packaging.
 

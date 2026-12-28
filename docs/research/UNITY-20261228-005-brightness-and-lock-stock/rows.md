@@ -209,3 +209,12 @@ Locked by time by 75 s and by 71 s (2 runs, panel at 60 s), one password. `Sessi
 |---|---|---|
 | panel at 60 s, no input for 131 s | 1 | idle at 62 s, locked by Unity by 74 s, monitor on to the end |
 | Super+L, no input for 60 s (issue 215) | 1 | locked; the monitor stays on to 60 s |
+| suspend: delay set to 120 s for the row | 1 | no suspend in 270 s |
+
+## The control with `gnome.is_vm=0`, boot 1a4a519d, 14:37Z
+
+unity-settings-daemon 0ubuntu7~testonly1b, without the idle monitor commits; cinnamon-session ~testonly2 as in the pair. `org.cinnamon.Muffin.IdleMonitor` has no owner.
+
+| Row | Runs | Result |
+|---|---|---|
+| panel at 60 s, no input for 132 s | 1 | never idle, not locked |
