@@ -109,3 +109,7 @@ An independent review is in [verifier.md](verifier.md).
   +unity7 9f62f80.
 - Build: build-gate/ (chroot snapshot 20261218T000000Z, no extra packages).
 - Needs lightdm (>= 1.32.0-6ubuntu4+unity4~), which is published first.
+- Database backup: `/home/claude/backups/UNITY-20261223-021-20261229T140657Z`, 15 files, complete, equal to live; list sha256 `b356c2a15e0f1ab8858044d45b43796b5e18a31a9416606d2d2df5f60c297ca6`.
+- Snapshot `unity-resolute-20261223-021`: the live `unity-resolute-20261222-001` plus the source, one .deb and one .ddeb
+  of +unity9, nothing removed or changed (gate/snapshot-diff.txt); pool files equal the manifest (gate/pool-check.txt).
+- New binary names against the live publication: none.
