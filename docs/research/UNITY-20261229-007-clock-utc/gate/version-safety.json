@@ -1,0 +1,46 @@
+{
+  "schema": 2,
+  "result": "SAFE",
+  "reasons": [
+    "candidate 15.10+21.04.20210304-0ubuntu6+unity4 is newer than resolute 15.10+21.04.20210304-0ubuntu6",
+    "every built binary is apt's candidate at its own version in the target view"
+  ],
+  "target_series": "resolute",
+  "source_package": "indicator-datetime",
+  "source_commit": "7c6418c3cb3751f6b4282cc10f324e77f2241e77",
+  "candidate_source_version": "15.10+21.04.20210304-0ubuntu6+unity4",
+  "pockets": {
+    "resolute": "15.10+21.04.20210304-0ubuntu6"
+  },
+  "in_archive": true,
+  "checked_at": "2026-12-29T18:48:09Z",
+  "mode": "full",
+  "binaries": [
+    {
+      "package": "indicator-datetime-dbgsym",
+      "version": "15.10+21.04.20210304-0ubuntu6+unity4",
+      "architecture": "amd64",
+      "apt_candidate": "15.10+21.04.20210304-0ubuntu6+unity4"
+    },
+    {
+      "package": "indicator-datetime",
+      "version": "15.10+21.04.20210304-0ubuntu6+unity4",
+      "architecture": "amd64",
+      "apt_candidate": "15.10+21.04.20210304-0ubuntu6+unity4"
+    }
+  ],
+  "snapshot": {
+    "name": "unity-resolute-20261229-007-r2",
+    "packages": 1086,
+    "list_sha256": "bc432f1af1d56ed8c4f38b58efb99cbf80c025c76ca7f0701d54b04913e48734",
+    "content_sha256": "9d784eadf8babdf4598d6a0daa60b235fabefbab37fc636e846a5e324a90fe75",
+    "model_entries": 949,
+    "model_release": {
+      "Origin": ". resolute",
+      "Label": ". resolute",
+      "Suite": "resolute",
+      "Codename": "resolute"
+    }
+  },
+  "view_sha256": "b30563b54992f9c4543a9e127e709c8a1d95db09b4e9761f26933cb099eb2156"
+}

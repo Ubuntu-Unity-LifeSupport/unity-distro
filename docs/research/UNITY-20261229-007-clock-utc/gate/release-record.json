@@ -1,0 +1,29 @@
+{
+ "task_id": "UNITY-20261229-007",
+ "package": "indicator-datetime",
+ "target_series": "resolute",
+ "candidate_version": "15.10+21.04.20210304-0ubuntu6+unity4",
+ "source_commit": "7c6418c3cb3751f6b4282cc10f324e77f2241e77",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/a/UNITY-20261229-007",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261229-007-clock-utc/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "PASS in the second round: code read, unit tests in the build log, the old source fails both new tests, build bound to the commit and hashes reproduced, counts reproduced from the records. The verifier operated no machine; the rows on target are the implementer's. NOT TESTED: how often a wrong clock comes by itself at a login.",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261229-007-clock-utc/gate/target-test.txt",
+  "debs": {
+   "indicator-datetime_15.10+21.04.20210304-0ubuntu6+unity4_amd64.deb": "25c8928c7768673e8b751a9ef21ad170bd9bb42fbc48d9058b4ed357dc68444f"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261229-007-clock-utc/README.md",
+  "verification_record": "docs/research/UNITY-20261229-007-clock-utc/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}

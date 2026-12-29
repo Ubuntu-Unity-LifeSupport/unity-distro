@@ -82,3 +82,11 @@ At the cold starts the label was read about every 50 ms
 Only complete passes are counted. "Connection timed out" in some of them is a
 message of the `timedatectl` call in the test script, not of the clock; most
 likely the lost start described above.
+
+## Release
+
+Snapshot `unity-resolute-20261229-007-r2`. The first snapshot of this task left
+the debug package out; it was dropped unpublished and made again
+(ENGINEERING-PROCESS section 6, step 5). Database backup before the second
+pass: `UNITY-20261229-007-20261229T183452Z`, list sha256
+`908670d3e61026980be46eba2433597f2b7739e43da5deda411a166fca85b3ee`.
