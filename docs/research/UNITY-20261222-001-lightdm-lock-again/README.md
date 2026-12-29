@@ -100,3 +100,4 @@ An independent review is in [verifier.md](verifier.md): PASS WITH NOTES.
   .ddeb of +unity4, nothing removed or changed (gate/snapshot-diff.txt); pool files equal the manifest
   (gate/pool-check.txt).
 - New binary names against the live publication: none.
+- Published 2026-12-29T12:14:58Z; check on the target after a reboot: PASS (gate/target-verification.txt).
