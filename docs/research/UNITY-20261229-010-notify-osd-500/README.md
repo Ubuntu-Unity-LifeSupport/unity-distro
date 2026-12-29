@@ -99,7 +99,7 @@ On the test machine, 2026-12-29 (`gate/rows.txt`, `gate/rows-before.txt`,
 | new login | - | one process |
 | message while locked (light-locker) | - | not on the lock screen, shown after unlocking |
 | volume keys held and pressed quickly, three rounds | no crash | not repeated |
-| smoke.sh | - | no difference |
+| smoke.sh | - | nothing lost; the lists differ by update-notifier, which starts minutes after a login, and by the image loader of a bubble |
 
 The package build runs the unit test `test-held` only.
 
