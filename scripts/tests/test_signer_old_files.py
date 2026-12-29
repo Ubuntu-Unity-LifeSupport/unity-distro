@@ -23,7 +23,7 @@ from test_signer_core import (  # noqa: E402
 import aptly_signer  # noqa: E402
 
 # signer_core.py as it ran before this change (1ac96f4b), for the way back
-OLD_CORE_BLOB = "0fc6003c"
+OLD_CORE_BLOB = "0fc6003c95fe25a3eccab5de4b59155e77adbea5"
 
 
 def old_core():
@@ -230,6 +230,15 @@ class OldFilesTest(unittest.TestCase):
                 core.drop_old_files(state)  # must not raise
                 self.assertEqual(state["signed"], signed)
                 self.assertIn("old index files kept", state["log"][-1])
+
+    def test_09_a_resign_stores_no_files_even_when_nothing_is_cleaned(self):
+        self.publish(1)
+        with self.store.locked() as state:
+            state["signed"]["broken"] = None  # a doubt: the cleaning step does nothing
+        self.resign()
+        state = self.state()
+        self.assertIn("old index files kept", state["log"][-1])
+        self.assertEqual(state["signed"][state["current"]]["files"], {})
 
     def test_10b_a_dictionary_shared_with_the_live_set(self):
         self.publish(1)

@@ -25,7 +25,7 @@ There is no conversion: the first re-sign or switch reads the old file and write
 
 ## Tests
 
-13 tests; the state goes through the service's own store on a disk after each step.
+14 tests; the state goes through the service's own store on a disk after each step, except in 10b and in part of 10. Tests 03, 06 and 07 read the code before this change from the git history.
 
 | Test | What |
 |---|---|
@@ -35,12 +35,17 @@ There is no conversion: the first re-sign or switch reads the old file and write
 | 05 | back to an older content |
 | 06, 07 | an old state is cleaned by the first re-sign; the old code works on the cleaned state |
 | 08 | a crash before and after the file is renamed |
+| 09 | a re-sign stores no files even when the cleaning does nothing |
 | 10, 10b | odd states; a dictionary shared by two entries |
 | 12 | the same request again after a re-sign: the stored signature, no new one |
 | 13 | twenty re-signs: the file grows by the signatures only |
 
-Ten deliberate faults in the code were tried by hand (files of the live, open or adopted set dropped, signatures dropped, no cleaning after a switch or a re-sign, emptied in place, a doubt that raises, and so on): each one fails at least one test.
+Ten deliberate faults in the code were tried by hand (files of the live, open or adopted set dropped, signatures dropped, no cleaning after a switch or a re-sign, emptied in place, a doubt that raises, and so on): each one fails at least one test. The Verifier (PASS) found one more that did not, a re-sign that stores its files again; test 09 is for it. It also compared the code before and after in 250 random runs of 40 steps: the same answers, the same stored fields except `files`.
+
+## What the merge means for other branches
+
+`signer/signer_core.py` is one of the publication tools, so after the merge `publish_aptly.py` refuses a task branch that has not merged main.
 
 ## Open
 
-The independent check, a run on a copy of the real state with a throwaway key (time and memory before and after), and the day of the deployment.
+A run on a copy of the real state with a throwaway key (time and memory before and after), and the day of the deployment.
