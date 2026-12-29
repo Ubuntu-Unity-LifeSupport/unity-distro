@@ -1,0 +1,34 @@
+{
+ "task_id": "UNITY-20261229-012",
+ "package": "compiz",
+ "target_series": "resolute",
+ "candidate_version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6",
+ "source_commit": "0c59fb1965b2bf7437af729ae1bc9c3293e9868a",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/b/UNITY-20261229-012",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261229-012-compiz-reload-closed-window/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "PASS, REVIEWED, two looks: PASS WITH CONDITIONS (ten, all on the record, none against the code; all met), then PASS WITH CONDITIONS (three small ones and one word, done as asked and not looked at a third time). Read only: the patch and every way into and out of the list of closed windows, the build record with the hashes of the installed packages, the changelog, the card, the target test, every number of the table against the raw files. The rows were run by the implementer and not repeated by the verifier.",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261229-012-compiz-reload-closed-window/gate/target-test.txt",
+  "debs": {
+   "compiz_0.9.14.2+25.10.20250930-0ubuntu3+unity6_all.deb": "cee185ed07e091ce30b463cc327da217dcf7a272999b10f545988f8e938a9221",
+   "compiz-core_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.deb": "83ed2ed78ea314c8f61126053aabeb0c35fef85d430818b2183165169f38282a",
+   "compiz-gnome_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.deb": "af1a7687efab2ba138a0ad0604ad72d358ffd1a9b63aa3310ae972ffa6d00ed0",
+   "compiz-plugins-default_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.deb": "6a063523fe096d2c0dda0a18b2ca3d72a0269fb8df3d9c7d181ce6f812ae994c",
+   "libcompizconfig0_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.deb": "ae36da872bcd5f772e9a01819b03adca49d4d5f2b4caa109de95fe460eae8f1a",
+   "libdecoration0t64_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.deb": "2fbf8d20c73d6de06e278904ab910a3dcf85fc2e1645ca904fcd0a59964404a4"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261229-012-compiz-reload-closed-window/README.md",
+  "verification_record": "docs/research/UNITY-20261229-012-compiz-reload-closed-window/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}

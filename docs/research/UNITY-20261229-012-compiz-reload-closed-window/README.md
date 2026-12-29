@@ -64,6 +64,10 @@ Before the repair, the count of closed windows could be read in none of the rows
 
 The number of closed windows still kept was read from the running compiz with gdb. The design also planned to count a line of compiz' log about a plugin number stored twice; the old build never wrote it, so that row was dropped.
 
+## Release
+
+Database backup before the repository steps: `~/backups/UNITY-20261229-012-20261229T220146Z`, 15 files, equal to the live one, list sha256 `3e4df00cf6593df60e9a21f4e323f8607db32bc9e36a0b9083e4b0573464f8ee`. Snapshot `unity-resolute-20261229-012`, made on the live `unity-resolute-20261229-007-r2`: the 25 records of this build added, nothing removed or changed (`gate/snapshot-diff.txt`).
+
 ## Not covered
 
 - Main loops inside other libraries while a plugin loads: a window destroyed in that moment would be left out again. None was found in compiz or in Unity; other libraries were not looked at.
