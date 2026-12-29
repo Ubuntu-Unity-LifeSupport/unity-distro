@@ -1,0 +1,11 @@
+Rows on test builds of the same source state, from the working notes (testonly23 = the later 41a0cf2 without the Ukrainian texts)
+
+## 29 December, 21:33Z to 21:46Z, after the review of the C code (code-review.md; testonly23, on top of +unity4 = UNITY-20261229-015)
+- All ten findings taken, and N3, N4, N8 of the notes. NOT taken, limits for the card: N1 (font size changed while a window is open), N6 (codes like &#39; shown as written, as in the bubbles),
+  N7 (50 for all programs together), very many buttons (one row each from the fourth on).
+- My first repair of S8 broke EVERY click (testonly22: button-press-event does not reach a GtkButton's handler); found by the first row, now the button's own "pressed".
+- Updated five times a second: 5 of 5 answered by the button, 5 of 5 closed by the cross, one click each. Resident: two buttons answered, window stays; space, space, Enter, space after a
+  click press nothing. Long title: three lines, buttons in reach (pics/15). Long text with a default action: wheel and bar scroll, a click on the text does nothing, on the title "default".
+  A plain one that waits and is replaced by one with a button: window, no late bubble.
+- Pictures under image-data, image_data, icon_data: windows all three (pics/14), bubbles the first two seen, icon_data in a bubble not seen (order too slow for my pictures).
+- keys13.py again: 262 of 262 characters, 12 messages, no answer. clicks.sh again: 8 of 8 clicks.

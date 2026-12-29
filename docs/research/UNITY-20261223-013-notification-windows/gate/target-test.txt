@@ -1,0 +1,28 @@
+UNITY-20261223-013: target test of notify-osd 0.9.35+20.04.20191129-3+unity5 (source 41a0cf2), target-desktop,
+2026-12-29, 22:18-22:50 UTC
+
+The gated build itself, sha256 taken on target:
+  4eb320020ddcf4698a62d8637e85e1b6fed66db6d5aa7defa43891c619c3ac99  notify-osd_0.9.35+20.04.20191129-3+unity5_amd64.deb
+dpkg --verify clean. Before it was installed, all 59 installed packages of ours equalled the published versions (gate/stack-before.txt).
+
+A message updated five times a second: answered by its button            5 of 5              PASS
+The same, closed by the cross                                            5 of 5              PASS
+A message that stays: two buttons answered; space, space, Enter,
+  space after a click press nothing                                      once                PASS
+Typing in another window while 12 messages come                          262 of 262 signs, no answer   PASS
+Clicks on a dialog of another program while messages are open            8 of 8              PASS
+Long text with a default action: wheel, scroll bar, click on the
+  text (nothing), click on the title (default)                           once                PASS
+A waiting bubble replaced by a window: no late bubble                    once                PASS
+Full screen: an ordinary one waits, an urgent one shows and has the
+  keyboard; the ordinary one comes after the film                        once                PASS
+Lock (light-locker): nothing on the login screen, both windows after     once                PASS
+Scale 2 on 800 lines, light theme, right to left (pictures)              once each           PASS
+Orca: announced on arrival, buttons named; answered with the keyboard    once                PASS
+smoke.sh                                                                 nothing lost        PASS
+
+The rows are the implementer's, made with the scripts in tests/ and keys pressed from the host; records in gate/rows.txt, gate/pictures/.
+
+ONLY ON TEST BUILDS (gate/rows-testbuilds.txt): pictures under the three names.
+NOT TESTED: two monitors, the lock of Unity itself on this build, a picture under icon_data in a bubble, a session of days, the desktop programs that send
+buttons by themselves.

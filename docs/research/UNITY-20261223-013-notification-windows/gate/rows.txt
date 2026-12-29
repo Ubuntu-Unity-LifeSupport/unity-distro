@@ -1,0 +1,86 @@
+4eb320020ddcf4698a62d8637e85e1b6fed66db6d5aa7defa43891c619c3ac99  /home/mike/p4/notify-osd_0.9.35+20.04.20191129-3+unity5_amd64.deb
+Setting up notify-osd (0.9.35+20.04.20191129-3+unity5) ...
+verify clean
+ 151258 Wed Dec 30 00:18:08 2026 /usr/libexec/notify-osd
+
+# real13.sh rows, end 22:27:05Z. The crosses 8 to 10 and the one that stays are VOID: the test client sent one more update after the close, which opened
+# a new window; that one took the next clicks. Repeated below with a new start of notify-osd each time.
+== updated five times a second: button five times, cross five times; then one that stays
+1 button: 5.1 ActionInvoked (1, cancel) 5.1 NotificationClosed (1, 3) 9.4 end
+2 button: 5.0 ActionInvoked (2, cancel) 5.0 NotificationClosed (2, 3) 9.6 end
+3 button: 5.1 ActionInvoked (3, cancel) 5.1 NotificationClosed (3, 3) 8.9 end
+4 button: 5.1 ActionInvoked (4, cancel) 5.1 NotificationClosed (4, 3) 9.1 end
+5 button: 5.1 ActionInvoked (5, cancel) 5.1 NotificationClosed (5, 3) 9.4 end
+6 cross: 5.1 NotificationClosed (6, 2) 9.6 end
+7 cross: 5.0 NotificationClosed (7, 2) 8.8 end
+8 cross: 5.1 NEW NUMBER 9 5.1 NotificationClosed (8, 2) 9.1 end
+9 cross: 9.3 end
+10 cross: 9.6 end
+  0.0 number 12
+ 25.8 end
+== typing while messages come
+typed 262 characters, 48 spaces, 8 Enter
+arrived 262; the same: True
+messages: 12 numbers given, actions sent: 0, closed: 0
+== clicks on a dialog while messages are open
+== dialog focus, opened before the messages
+   8.1 toggled 11.8 toggled
+== dialog focus, opened after the messages
+   5.0 toggled 8.8 toggled
+== dialog nofocus, opened before the messages
+   8.0 toggled 11.8 toggled
+== dialog nofocus, opened after the messages
+   5.0 toggled 8.8 toggled
+== long text with a default action
+start: scroll bar 0 of 626
+wheel over the text: scroll bar 66 of 626 | signals: 
+bar dragged: scroll bar 450 of 626 | signals: 
+click on the text: signals: 
+click on the title: signals: 15.2 ActionInvoked (1, default) 15.2 NotificationClosed (1, 3)
+== a waiting bubble replaced by a window
+  0.1 number 1
+  0.1 number 2
+  0.2 replaced 2
+ 10.9 NotificationClosed (1, 1)
+ 32.6 end
+== full screen
+ 2.1 windows of notify-osd: [] | active: film
+ 3.6 sent ordinary as 1
+ 4.1 windows of notify-osd: [] | active: film
+ 6.1 windows of notify-osd: [] | active: film
+ 8.1 windows of notify-osd: [] | active: film
+ 8.6 sent urgent as 2
+10.1 windows of notify-osd: ['Film test'] | active: Film test
+12.1 windows of notify-osd: ['Film test'] | active: Film test
+14.1 windows of notify-osd: ['Film test'] | active: Film test
+16.1 windows of notify-osd: ['Film test'] | active: Film test
+16.5 film closed
+18.1 windows of notify-osd: ['Film test', 'Film test'] | active: Film test
+20.1 windows of notify-osd: ['Film test', 'Film test'] | active: Film test
+22.1 windows of notify-osd: ['Film test', 'Film test'] | active: Film test
+== plain bubbles and the end
+notify-send: ok
+ActiveState=active NRestarts=0
+22:27:05
+
+# cross.sh, 22:43Z to 22:46Z
+Setting up notify-osd (0.9.35+20.04.20191129-3+unity5) ...
+ 161556 Wed Dec 30 00:43:45 2026
+1 cross: 0.2 number 1 5.0 NotificationClosed (1, 2) 9.5 end
+2 cross: 0.1 number 1 5.0 NotificationClosed (1, 2) 9.7 end
+3 cross: 0.1 number 1 5.0 NotificationClosed (1, 2) 9.9 end
+4 cross: 0.1 number 1 5.0 NotificationClosed (1, 2) 9.1 end
+5 cross: 0.1 number 1 5.1 NotificationClosed (1, 2) 9.3 end
+  0.2 number 1
+  4.0 ActionInvoked (1, 'prev')
+(after space, space, Enter, space)
+  9.6 ActionInvoked (1, 'next')
+ 12.3 NotificationClosed (1, 2)
+22:46:19
+
+# Lock (light-locker), 22:46Z: a window open, Ctrl+Alt+L, LockedHint=yes, a second message with a button sent while locked (number 2), password, LockedHint=no.
+# Pictures: locked-with-a-new-message.png (nothing of either on the login screen), after-unlocking.png (both windows).
+# look13.sh scale, light, rtl, 22:47Z: pictures. For "rtl" the texts are Russian, only the direction of GTK is Hebrew's.
+# orca13.sh, 22:48Z to 22:49Z, Orca 50.3, its own log of speech: on arrival "notification", "Проигрыватель Проверка Кнопки остаются после ответа";
+# Alt+Tab, Tab: "Назад", "button."; Tab, Enter: ActionInvoked (1, 'next'). The title and text are said again at each step.
+# smoke-after.txt differs from smoke-before.txt by one line: apt-check of update-notifier was running.
