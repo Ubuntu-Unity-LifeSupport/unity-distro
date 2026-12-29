@@ -817,6 +817,13 @@ unity-settings-daemon 15.04.1+21.10.20220802-0ubuntu7+unity21 (UNITY-20261229-00
 |---|---|---|---|---|---|
 | unity-settings-daemon | `background: draw the wallpaper if the session is running already` (+unity21, `a8be050`, UNITY-20261229-001) | The wallpaper plugin waited for the session manager's signal SessionRunning, which is sent once and could come before the daemon listened; then the desktop could stay black. It now also asks `IsSessionRunning` once, after listening. | none (ours); mate-settings-daemon draws at its start and does not wait | [`research/UNITY-20261229-001-wallpaper-missing-after-login/`](research/UNITY-20261229-001-wallpaper-missing-after-login/) | published 2026-12-29 (snapshot unity-resolute-20261229-001) |
 
+lightdm 1.32.0-6ubuntu4+unity4 (UNITY-20261222-001). Source commit `6764782` on Ubuntu-Unity-LifeSupport/lightdm branch `b/UNITY-20261222-001`, on the published +unity3 `9c73141`.
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| lightdm | `0011-seat-keep-one-greeter-when-the-seat-is-locked-again.patch` (+unity4, UNITY-20261222-001) | When a seat is locked again, a greeter that is still starting is kept instead of being replaced, and a greeter's unfinished login is stopped together with the greeter. `Session.Lock` returns an error when the seat can't be locked. Takes effect after a reboot. | not forwarded | [`research/UNITY-20261222-001-lightdm-lock-again/`](research/UNITY-20261222-001-lightdm-lock-again/) | published |
+| lightdm | `0012-seat-don-t-wait-for-a-stuck-display-server-when-lock.patch` (+unity4, UNITY-20261222-001) | A lock starts another display server when the greeter's one is not ready 20 s after its start. | not forwarded | same | published |
+
 light-locker 1.8.0-3ubuntu4+unity9 (UNITY-20261223-021; with it UNITY-20261220-008, UNITY-20261222-013, UNITY-20261223-019). Source commit `479a6f6` on Ubuntu-Unity-LifeSupport/light-locker branch `b/UNITY-20261223-021`, on the published +unity7 `9f62f80`; the +unity8 entry of its changelog was not released on its own. Built on chroot snapshot 20261218T000000Z. Depends on lightdm (>= 1.32.0-6ubuntu4+unity4~).
 
 | Package | Patch / change | What it does | Upstream | Where | Status |
