@@ -115,3 +115,6 @@ An independent review is in [verifier.md](verifier.md).
 - New binary names against the live publication: none.
 - Published 2026-12-29T14:33:02Z. A first run at 14:16Z ended without a change, because the signing service did not answer in
   time. Check on the target after a reboot: PASS (gate/target-verification.txt).
+- Correction, 2026-12-29: "no new crash file" in gate/ rests on file names alone, and a second crash of the same program
+  keeps the name. The saved journals of both boots of the check after the publication show no segfault and no end of the
+  desktop's service; they would not show another kind of end of a smaller program.
