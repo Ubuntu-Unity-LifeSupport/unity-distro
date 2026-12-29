@@ -1,5 +1,5 @@
 #!/bin/bash
-# tzfine.sh FROM TO STEP (milliseconds) - target, AS ROOT: like tzrace.sh, with
+# tzfine.sh FROM TO STEP (milliseconds) - target, AS ROOT: restart the clock, with
 # the end of systemd-timedated (its main process, SIGTERM) at a finer grain
 export LC_ALL=C
 u() { runuser -u mike -- env XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus "$@"; }

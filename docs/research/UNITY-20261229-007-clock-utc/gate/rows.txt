@@ -98,3 +98,41 @@ Timezone=Europe/Kyiv
 lrwxrwxrwx 1 root root 33 Dec 29 19:27 /etc/localtime -> ../usr/share/zoneinfo/Europe/Kyiv
 ordinary login: label 19:28, date says 19:28
       1 ./src/timezone-timedated.cpp:193 Couldn't get timezone: GDBus.Error:org.freedesktop.systemd1.UnitMasked: Unit dbus-org.freedesktop.timedate1.service is masked.
+
+# MORE RECORDS OF +unity3, copied from the output of the session on 2026-12-29 (they were not written to a file when run)
+
+# tests/tzfine.sh 10 80 2, two passes, end 15:18:12Z; the second stopped early
+WRONG at 28 ms: label 15:16, local 17:16
+WRONG at 32 ms: label 15:16, local 17:16
+WRONG at 36 ms: label 15:16, local 17:16
+WRONG at 38 ms: label 15:16, local 17:16
+36 restarts, 4 wrong
+WRONG at 24 ms: label 15:17, local 17:17
+WRONG at 26 ms: label 15:17, local 17:17
+Failed to parse bus message: Connection timed out
+
+# tests/persist.sh, end 15:20:41Z
+try 3: label 15:18, local 17:18
++30 s: label 15:19, local 17:19
++60 s: label 15:19, local 17:19
++90 s: label 15:20, local 17:20
++120 s: label 15:20, local 17:20
+after somebody asked timedated: label 17:20, local 17:20
+
+# tests/first-label.sh, three starts, 16:52Z (time since the start, label)
+  +0.07 s 16:52
+  +0.12 s 18:52
+  +0.06 s 16:52
+  +0.10 s 18:52
+  +0.05 s 16:52
+  +0.10 s 18:52
+
+# cold start, 16:37Z, journal (seconds since the kernel started)
+[   49.618822] systemd[1]: Started systemd-timedated.service - Time & Date Service.
+[   82.316032] systemd[1]: systemd-timedated.service: Deactivated successfully.
+[  102.195247] systemd[1273]: Started indicator-datetime.service - Indicator Date & Time Backend.
+[  105.960717] systemd[1]: Starting systemd-timedated.service - Time & Date Service...
+
+# cold start, 16:54Z, a test unit that looks at the label about every 50 ms (epoch, seconds since the first look, label)
+1798563381.000 +0.00 18:56 (local 18:56)
+1798563420.105 +39.11 18:57 (local 18:57)

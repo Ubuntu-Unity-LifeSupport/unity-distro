@@ -3,8 +3,8 @@
 Status: change built and tested (indicator-datetime
 15.10+21.04.20210304-0ubuntu6+unity4, `7c6418c`), not published.
 
-Found on our test machine: 14 s after a login the panel said 15:08 when it was
-17:08. A clock that is wrong by whole hours is believed.
+Found on our test machine: soon after a login the panel said 15:08 when it was
+17:08 (`gate/first-seen-170843.png`). A clock that is wrong by whole hours is believed.
 
 ## Cause
 
@@ -57,6 +57,9 @@ Unit tests (`tests/test-timezone-timedated.cpp`), run by the package build:
 With the old source the first of them fails (built once, log not kept here).
 The second one was not run against the old source yet.
 
+Not covered by a unit test: timedated going away while no call to it is out.
+A failed call is not repeated when the bus says that there is no such service.
+
 On the test machine, 2026-12-29 (`gate/rows.txt`). In the restart rows the
 indicator is restarted and timedated's process ended 10 to 80 ms later, every
 2 ms (`tests/tzfine.sh`, 36 restarts a pass); the label is read 2.5 s after
@@ -64,11 +67,15 @@ that.
 
 | | +unity3 | retry only (first build) | +unity4 |
 |---|---|---|---|
-| wrong clock after a restart | 6 of 72 | 1 of 72 | 0 of 144 |
-| a wrong clock lasts | for good | about 28 s (2 looked at) | - |
+| wrong clock after a restart | 15 of 144 | 1 of 72 | 0 of 144 |
+| a wrong clock lasts | until something else asks timedated; watched for 2 minutes | about 28 s (2 looked at) | - |
 | first label after a start | UTC, 3 of 3 | - | right, 3 of 3 |
 | zone changed to Tokyo, New York, back | - | - | follows |
 | the same after timedated had ended itself | - | - | follows |
 | timedated masked | - | - | right, one warning in the journal |
 | ordinary login | - | - | right |
 | first label after a cold start | right, 1 of 1 looked at | - | owed |
+
+Only complete passes are counted. "Connection timed out" in some of them is a
+message of the `timedatectl` call in the test script, not of the clock; most
+likely the lost start described above.
