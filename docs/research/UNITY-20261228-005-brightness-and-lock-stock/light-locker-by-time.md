@@ -40,14 +40,14 @@ Logged every 5 s by a script on the machine: the X screen saver's timeout and st
 
 ## Results
 
-2026-12-29, 07:44Z to 09:13Z; R5 a second time 10:46Z to 10:57Z. "Locked" means the login screen or Unity's lock screen in front; one password opened each time.
+2026-12-29, 07:44Z to 09:13Z; R5 a second time 10:46Z to 10:57Z, R2 a second time 15:13Z to 15:33Z. "Locked" means the login screen or Unity's lock screen in front; one password opened each time.
 
 "Defaults" are Ubuntu's values, set by the script at the start of every boot: panel 300 s, lock on, delay 0. (The base snapshot itself had the panel at "never", left from the rows of 2026-12-28.)
 
 | State | R1: panel at 60 s | R2: defaults, 1200 s | R3: `xset s 60` | R5: power plugin off, defaults | R4: Super+L / `loginctl` |
 |---|---|---|---|---|---|
 | S0, light-locker aborted | not run (2026-12-28: not locked, README) | not run (the same) | saver starts at 60 s, **not locked** (1) | not run | not run (2026-12-28: Unity's lock screen for both) |
-| S1, Ubuntu's own light-locker, alive | **not locked** (2, and 1 without `gnome.is_vm=0`) | **not locked** (1) | saver starts at 60 s, **locked**, login screen seen at 73 s (2) | saver starts at 600 s, **locked** 6 s later, login screen seen at 613 s (2, one of them without `gnome.is_vm=0`) | Unity's lock screen / LightDM's login screen (1 each) |
+| S1, Ubuntu's own light-locker, alive | **not locked** (2, and 1 without `gnome.is_vm=0`) | **not locked** (2) | saver starts at 60 s, **locked**, login screen seen at 73 s (2) | saver starts at 600 s, **locked** 6 s later, login screen seen at 613 s (2, one of them without `gnome.is_vm=0`) | Unity's lock screen / LightDM's login screen (1 each) |
 | S2, +unity2 (0003 and 0004), ordinary autostart | **not locked** (1) | not run | saver starts at 60 s, **locked**, login screen seen at 73 s (1) | not run | not run (2026-12-28: Unity's lock screen / login screen) |
 
 S2 was cut to one run each of R1 and R3 on the day, for lack of time, after S1 had decided the question.
@@ -83,4 +83,4 @@ In unity-settings-daemon the same watchdog could hand the panel's idle-delay to 
 ### Records
 
 [light-locker-by-time/](light-locker-by-time/): for each boot NAME-main.txt (versions, settings, owners of the names, steps) and NAME-ROW.txt (one line every 5 s), light-locker's own log around the locks (locks.txt, times in EET, UTC+2), and the logging script watch.py.
-Boots: s0; s1a, s1b, s1c (R2), s1n (without the parameter), s1p (power plugin off); s1q (the same again, 650 s, without the parameter); s2a. light-locker's `--debug` was on in S1, not in S2.
+Boots: s0; s1a, s1b, s1c (R2), s1r (R2 again), s1n (without the parameter), s1p (power plugin off); s1q (the same again, 650 s, without the parameter); s2a. light-locker's `--debug` was on in S1, not in S2.
