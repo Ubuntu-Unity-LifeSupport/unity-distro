@@ -1,0 +1,64 @@
+== s1b 2026-12-29 08:05:43 boot 3a558c38
+BOOT_IMAGE=/boot/vmlinuz-7.0.0-56-generic root=UUID=71bdb340-2503-41e8-b314-bc59a43f9670 ro gnome.is_vm=0 quiet splash
+cinnamon-session	6.4.2-1
+light-locker	1.8.0-3ubuntu4
+lightdm	1.32.0-6ubuntu4
+unity	7.7.1+26.04.20260306-0ubuntu3
+unity-session	49.4
+unity-settings-daemon	15.04.1+21.10.20220802-0ubuntu6
+48fa4ea2c57b0b000bd6428553c6df3e  /usr/bin/light-locker
+panel idle-delay uint32 300, cinnamon idle-delay uint32 900, lock-enabled true, lock-delay uint32 0
+apps.light-locker idle-hint false
+apps.light-locker late-locking false
+apps.light-locker lock-after-screensaver uint32 5
+apps.light-locker lock-on-lid false
+apps.light-locker lock-on-suspend true
+2 1000 mike -     1206 manager - no -
+6 1000 mike -     1470 user    - no -
+7 1000 mike seat0 1532 user    - no -
+org.gnome.ScreenSaver: 1683 light-locker
+org.freedesktop.ScreenSaver: 1683 light-locker
+org.gnome.SessionManager: 2698 cinnamon-sessio
+light-locker 1683: /usr/bin/light-locker --debug | 0::/user.slice/user-1000.slice/session-7.scope | XDG_SESSION_PATH=/org/freedesktop/DisplayManager/Session0 XDG_SEAT=seat0 XDG_SESSION_DESKTOP=unity XDG_SESSION_TYPE=x11 XDG_SEAT_PATH=/org/freedesktop/DisplayManager/Seat0 XDG_SESSION_CLASS=user XDG_SESSION_ID=7 
+total 1712
+-rw-r----- 1 mike whoopsie 1749628 09:45:18 _usr_bin_light-locker.1000.crash
+2026-12-29T10:04:42+02:00 target2 dbus-daemon[1253]: [session uid=1000 pid=1253 pidfd=5] Activating via systemd: service name='org.gtk.vfs.Daemon' unit='gvfs-daemon.service' requested by ':1.17' (uid=1000 pid=1683 comm="/usr/bin/light-locker --debug" label="unconfined")
+2026-12-29T10:04:45+02:00 target2 dbus-daemon[1253]: [session uid=1000 pid=1253 pidfd=5] Activating via systemd: service name='org.a11y.Bus' unit='at-spi-dbus-bus.service' requested by ':1.31' (uid=1000 pid=1683 comm="/usr/bin/light-locker --debug" label="unconfined")
+2026-12-29T10:04:51+02:00 target2 dbus-daemon[1253]: [session uid=1000 pid=1253 pidfd=5] Activating via systemd: service name='ca.desrt.dconf' unit='dconf.service' requested by ':1.17' (uid=1000 pid=1683 comm="/usr/bin/light-locker --debug" label="unconfined")
+2026-12-29T10:04:51+02:00 target2 at-spi-bus-launcher[2389]: dbus-daemon[2389]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=1000 pid=1683 comm="/usr/bin/light-locker --debug" label="unconfined")
+2026-12-29T10:05:05+02:00 target2 light-locker[3371]: session_id is not set, is /proc mounted with hidepid>0?
+Screen Saver:
+  prefer blanking:  yes    allow exposures:  yes
+  timeout:  600    cycle:  600
+Colors:
+  default colormap:  0x20    BlackPixel:  0x0    WhitePixel:  0xffffff
+Font Path:
+  /usr/share/fonts/X11/misc,/usr/share/fonts/X11/Type1,built-ins
+DPMS (Display Power Management Signaling):
+  Standby: 0    Suspend: 0    Off: 0
+  DPMS is Enabled
+  Monitor is On
+08:06:21 R1 panel uint32 60
+08:09:45 R1: not locked
+08:09:49 R3 marker xset s 500, wait for the watchdog
+08:11:09 marker gone after 80 s:   timeout:  0    cycle:  0
+08:11:11 R3 xset s 60
+08:13:41 R3: LOCKED
+08:13:41 xset:   timeout:  0    cycle:  0
+08:13:52 open after the password
+08:13:57 R4 Super+L
+08:14:26 open after the password
+08:14:31 R4 loginctl
+08:14:56 open after the password
+08:15:00 light-locker now: 1683 
+Screen Saver:
+  prefer blanking:  yes    allow exposures:  yes
+  timeout:  0    cycle:  0
+Colors:
+  default colormap:  0x20    BlackPixel:  0x0    WhitePixel:  0xffffff
+Font Path:
+  /usr/share/fonts/X11/misc,/usr/share/fonts/X11/Type1,built-ins
+DPMS (Display Power Management Signaling):
+  Standby: 0    Suspend: 0    Off: 0
+  DPMS is Enabled
+ALL
