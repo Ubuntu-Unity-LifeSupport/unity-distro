@@ -1,12 +1,12 @@
 # UNITY-20261229-012: compiz crashed when its plugins were reloaded just after a window had been closed
 
-Package: compiz 1:0.9.14.2+25.10.20250930-0ubuntu3+unity6, on the published +unity5 (`db5c11a`).
+Package: compiz 1:0.9.14.2+25.10.20250930-0ubuntu3+unity6, on +unity5 (`db5c11a`). Published 2026-12-29T22:07:12Z (snapshot `unity-resolute-20261229-012`); live check: `gate/target-verification.txt`.
 Commits: `211583f` (the change), `0c59fb1` (changelog).
 
 ## What the user sees
 
 The desktop disappears for some seconds and starts again, sometimes with a crash message. It needs two things together: a window is closed, and while its closing animation still runs the graphics mode or the list of plugins changes.
-**The published packages do it** (compiz +unity5 with unity +unity31): in both rows in which the reload fell into the animation compiz crashed. For these rows the closing animation was set to 2 s; the ordinary one lasts about a tenth of a second.
+**The packages published before did it** (compiz +unity5 with unity +unity31): in both rows in which the reload fell into the animation compiz crashed. For these rows the closing animation was set to 2 s; the ordinary one lasts about a tenth of a second.
 With the ordinary animation it is a matter of luck. With a test build of the coming Unity it happened in 2 of 3 series, at the 2nd and the 9th switch, and not once in 24 switches of the third.
 
 ## Cause
@@ -57,7 +57,7 @@ The published Unity carries out only some of the switches of the graphics mode (
 | 5. A closing animation with nothing reloaded (set to 9 s to be seen) | not looked at | the window is still fading after 2 s and gone after 12 s (`raw/closing-2s.png`, `closing-over.png`; the pale screen is the flash of the screenshot program) |
 | 6. What the session offers its user (`scripts/smoke.sh`), published Unity, new login | `raw/smoke-before.txt` | equal but for one line: a crash window of apport, open before because of row 3, is gone |
 
-The published Unity reloads the plugins at some of the switches only, and how many differs from run to run: of 40 switches without a closed window 14 and 6 with the new compiz, 0 with the old one (`raw/published-forty-no-window-closed.txt`). Fifteen more single tries of row 1 and one of row 3 on it had no reload at all and are kept as void rows; one try was broken off.
+The published Unity reloads the plugins at some of the switches only, and how many differs from run to run: of 40 switches without a closed window 14 and 6 with the new compiz, 0, 16 and 8 with the old one (`raw/published-forty-no-window-closed.txt`, `published-forty-old-compiz-again.txt`). So there is no sign that the new compiz changes this, and the code says that it cannot: the new lines run only when the plugin list is already marked for a reload, and do nothing when no closed window is left, so they cannot cause one. Fifteen more single tries of row 1 and one of row 3 on it had no reload at all and are kept as void rows; one try was broken off.
 
 Rows 1 to 4c are a direct count, not a rate: how often it happens to a person was not measured.
 Before the repair, the count of closed windows could be read in none of the rows that crashed. In the published row without a reload it was 1, a window whose animation was over and that waited for the next event; that is normal.
