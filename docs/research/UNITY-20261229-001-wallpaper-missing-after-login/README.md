@@ -44,12 +44,13 @@ row of 20 the signal came up to 0.15 s before the name and the wallpaper was
 there, so the name does not mark the moment the plugin listens. No margin is
 known.
 
-Not explained: in some of those logins the signal came before the name, and
-by the reading above it should have been lost. A second way to draw exists
-(the handler for a change of the `draw-background` key); it does run at some
-logins, seen by its message `setup_bg: assertion 'manager->priv->bg == NULL'
-failed`, on the published version too. Whether it drew in those logins was not
-measured.
+Not explained: in 7 of those 20 logins the signal came before the name, and by
+the reading above it should have been lost. The daemon has a second way to
+draw, the handler for a change of the `draw-background` key. The message
+`setup_bg: assertion 'manager->priv->bg == NULL' failed` is seen at some
+logins, on the published version too, and says that the plugin was set up
+twice; what caused it is not known. In five more logins with a watch on dconf
+nobody wrote the key, and the message did not appear.
 
 ## Repair
 
