@@ -1,0 +1,54 @@
+== s2a 2026-12-29 09:04:59 boot 4a6fb261
+BOOT_IMAGE=/boot/vmlinuz-7.0.0-56-generic root=UUID=71bdb340-2503-41e8-b314-bc59a43f9670 ro gnome.is_vm=0 quiet splash
+cinnamon-session	6.4.2-1
+light-locker	1.8.0-3ubuntu4+unity2
+lightdm	1.32.0-6ubuntu4
+unity	7.7.1+26.04.20260306-0ubuntu3
+unity-session	49.4
+unity-settings-daemon	15.04.1+21.10.20220802-0ubuntu6
+b274ab6c2d2a24710283a7cacbdaedb1  /usr/bin/light-locker
+panel idle-delay uint32 300, cinnamon idle-delay uint32 900, lock-enabled true, lock-delay uint32 0
+apps.light-locker idle-hint false
+apps.light-locker late-locking false
+apps.light-locker lock-after-screensaver uint32 5
+apps.light-locker lock-on-lid false
+apps.light-locker lock-on-suspend true
+2 1000 mike -     1199 manager - no -
+5 1000 mike -     1426 user    - no -
+6 1000 mike seat0 1467 user    - no -
+org.gnome.ScreenSaver: 3166 light-locker
+org.freedesktop.ScreenSaver: 3166 light-locker
+org.gnome.SessionManager: 2538 cinnamon-sessio
+light-locker 3166: /usr/bin/light-locker | 0::/user.slice/user-1000.slice/user@1000.service/app.slice/unity-session.service | XDG_SESSION_TYPE=x11 XDG_SESSION_CLASS=user XDG_SESSION_DESKTOP=unity 
+total 1712
+-rw-r----- 1 mike whoopsie 1749628 09:45:18 _usr_bin_light-locker.1000.crash
+Screen Saver:
+  prefer blanking:  yes    allow exposures:  yes
+  timeout:  600    cycle:  600
+Colors:
+  default colormap:  0x20    BlackPixel:  0x0    WhitePixel:  0xffffff
+Font Path:
+  /usr/share/fonts/X11/misc,/usr/share/fonts/X11/Type1,built-ins
+DPMS (Display Power Management Signaling):
+  Standby: 0    Suspend: 0    Off: 0
+  DPMS is Enabled
+  Monitor is On
+09:05:05 R1 panel uint32 60
+09:08:28 R1: not locked
+09:08:31 R3 marker xset s 500, wait for the watchdog
+09:10:30 marker gone after 119 s:   timeout:  0    cycle:  0
+09:10:32 R3 xset s 60
+09:13:02 R3: LOCKED
+09:13:02 xset:   timeout:  0    cycle:  0
+09:13:13 open after the password
+Screen Saver:
+  prefer blanking:  yes    allow exposures:  yes
+  timeout:  0    cycle:  0
+Colors:
+  default colormap:  0x20    BlackPixel:  0x0    WhitePixel:  0xffffff
+Font Path:
+  /usr/share/fonts/X11/misc,/usr/share/fonts/X11/Type1,built-ins
+DPMS (Display Power Management Signaling):
+  Standby: 0    Suspend: 0    Off: 0
+  DPMS is Enabled
+ALL
