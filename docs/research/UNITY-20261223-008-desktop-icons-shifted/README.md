@@ -66,6 +66,11 @@ nothing is reserved.
   1280x800).
 - cinnamon-session starts the entry, in its last phase and by a timer; nothing
   waits for it. The systemd unit generated from it is skipped in Unity.
+  So it is cinnamon-session that brings back a nemo-desktop that was ended by
+  a signal: the new process was its child (seen once; a second end within the
+  same minute was not followed by a restart). The restart drop-in that
+  `debian/rules` installs for the unit of this entry has no effect in Unity;
+  only a remark, not changed here.
 - `org.freedesktop.FileManager1` ("show in folder") is served by plain nemo
   until nemo-desktop is there, by reading.
 
