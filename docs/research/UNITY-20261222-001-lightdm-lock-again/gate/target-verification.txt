@@ -1,0 +1,11 @@
+UNITY-20261222-001: lightdm 1.32.0-6ubuntu4+unity4 after the publication, target-desktop-2, 2026-12-29 12:15 to 12:19Z
+
+Installed by apt from the live repository (snapshot unity-resolute-20261222-001) over the published stack: two packages
+upgraded (lightdm, liblightdm-gobject-1-0), nothing removed, dpkg --audit clean. light-locker 1.8.0-3ubuntu4+unity7,
+unity +unity31. Then a reboot; the running daemon is the packaged file (md5 75b73b57...).
+
+  login at the login screen with the password (1)                            one prompt, one password, desktop
+  lock (2)                                                                   one login screen, one password each
+  lock, a wrong password refused, the right one opens (1)                    still locked after the wrong one, then open
+No critical message and no assertion in lightdm.log, no failed unit, no new crash file.
+PASS

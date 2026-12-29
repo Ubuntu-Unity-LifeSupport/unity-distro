@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261222-001",
+  "package": "lightdm",
+  "target_series": "resolute",
+  "candidate_version": "1.32.0-6ubuntu4+unity4",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/b/unity-distro-1222-001/packages/lightdm",
+  "source_remote_ref": "origin/b/UNITY-20261222-001",
+  "source_commit": "6764782d4d60770c4434cb81786af1eee3783348",
+  "source_tree_hash": "4cda1debd3ccfd085d377b7a9d62be41b5043079",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "PASS WITH NOTES, REVIEWED: the verifier read the code, the build and its manifest and recomputed the target rows from the raw logs; it operated no machine and ran no test. Not covered by a target row: a display server that does not get ready, locking at the login screen, guest sessions, remote seats, other greeters",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261222-001"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261222-001-lightdm-lock-again/build-gate/UNITY-20261222-001-lightdm-build-manifest.json",
+    "sha256": "ce48085bae5338110381e260b6f25bedd38dea1a2c245ac7e41d12b9b47d89d9"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261222-001-lightdm-lock-again/gate/evidence-manifest.json",
+    "sha256": "cf6c3845d145c8e93120f8ae68d43f8b68d02ace922423099e4ed71c35bbfdf0"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261222-001-lightdm-lock-again/gate/target-test.txt",
+        "sha256": "8a0af779dd96c6eedd3e3432e5c1c6ecf91af36979c91573d5ea59debc5e5e0d"
+      },
+      "debs": {
+        "liblightdm-gobject-1-0_1.32.0-6ubuntu4+unity4_amd64.deb": "928f70d7cb693d95b7c2ba59b55c790280031d3d6bde00dde1485190b4552cfa",
+        "lightdm_1.32.0-6ubuntu4+unity4_amd64.deb": "07157c4e274b4dad1e97cfe5e2538b5935ef8e5b44acddb459a3004d4effd728"
+      }
+    }
+  }
+}

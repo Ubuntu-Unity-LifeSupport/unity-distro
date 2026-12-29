@@ -1,0 +1,56 @@
+UNITY-20261222-001: lightdm 1.32.0-6ubuntu4+unity4 on target-desktop-2 (target2), 2026-12-22 06:57-07:43Z, compared with the
+published +unity3, 06:32-06:55Z, on the same machine.
+
+Every installed package of ours was at its published version (unity-session 49.4+unity14, light-locker 1.8.0-3ubuntu4+unity6,
+unity +unity25, compiz +unity3, X server 1ubuntu1.3+unity2), except lightdm +unity4 in the second part.
+Installed debs of the gated build (sha256):
+  lightdm_1.32.0-6ubuntu4+unity4_amd64.deb
+    07157c4e274b4dad1e97cfe5e2538b5935ef8e5b44acddb459a3004d4effd728
+  liblightdm-gobject-1-0_1.32.0-6ubuntu4+unity4_amd64.deb
+    928f70d7cb693d95b7c2ba59b55c790280031d3d6bde00dde1485190b4552cfa
+The running daemon after the reboot is the packaged file (sha256 76b0f672...).
+
+Comparison                                              +unity3                          +unity4
+  two lock requests in a row, first request to the
+  greeter's connection (lightdm.log)                    11.8 s (1 run)                   1.5 to 2.8 s (6 runs)
+  locked again over a password prompt: right
+  password needed                                       twice (2 runs)                   once (5 runs, a wrong one refused first)
+  unfinished login and X server left behind             yes (2 runs)                     no (3 runs)
+
+Two lock requests in a row on +unity4, 18 runs in three ways (6 each; the first way is the one in the table): one
+greeter, one password, one X server and one session process afterwards, session unlocked, no assertion.  PASS
+
+Regression on +unity4                                                                             result
+  logout, login with the password (3)                                                              PASS
+  switch to a second user and back (4)                                                             PASS
+  lock, Ctrl+Alt+F7 back to the session: GetActive true, LockedHint yes                            PASS
+  wrong password refused, right password unlocks                                                   PASS
+  lock with Ctrl+Alt+L, from the log-out dialog, when idle                                         PASS
+  suspend: locked before the sleep, greeter after the resume                                       PASS
+No assertion and no critical message in lightdm.log since the installation.
+
+2026-12-27, target2, the same installed files, everything else as published (unity +unity31, compiz +unity4, X server
+1ubuntu1.3+unity3, light-locker +unity7), one run each unless said
+  a lock right after the upgrade, before the reboot (old daemon still running)                     PASS
+  lock from the keyboard, pressed twice: one login screen; wrong password refused, right one opens  PASS
+  two lock requests in a row (3)                                                                   PASS
+  locked again over a password prompt (3): the right password needed once                          PASS
+  key back to the locked session's console: stays locked                                           PASS
+  suspend: locked before the sleep                                                                 PASS
+  second user and back; logout, login with the password                                            PASS
+The same rows but the keyboard one once more, light-locker +unity9 installed                     PASS
+(In the row with two lock requests light-locker +unity9 passes only one of them on, so for LightDM
+it is an ordinary lock.)
+No assertion and no critical message in lightdm.log, no failed unit, no new crash file.
+
+2026-12-29, target2, the same installed files, everything else as published (unity +unity31, compiz +unity5, unity-session
++unity16, unity-control-center +unity6), one run each
+  a lock right after the upgrade, before the reboot (old daemon still running); a first try does not
+  count, the test typed the password before the login screen asked for it                          PASS
+  lock; wrong password refused, right one opens; two lock requests in a row; locked again over a
+  password prompt                                                                                  PASS
+  With light-locker +unity9 as well: two lock requests, locked again over a password prompt, the
+  locked session's console brought back (chvt), suspend, second user and back, logout and login    PASS
+  cold start and login with the password (3); Ctrl+Alt+L twice in quick succession (3); lock (10),
+  all with light-locker +unity9 as well: one password each                                         PASS
+No assertion and no critical message in lightdm.log, no new crash file.
