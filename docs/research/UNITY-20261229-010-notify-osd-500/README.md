@@ -1,7 +1,7 @@
 # UNITY-20261229-010: no notifications after the 500th of a session
 
-Status: built and tested, notify-osd 0.9.35+20.04.20191129-3+unity3
-(`e51d97b`), not published.
+Status: notify-osd 0.9.35+20.04.20191129-3+unity3
+(`e51d97b`), published 2026-12-29.
 
 After 500 notifications in one session there are none any more until the next
 login. The bubbles for volume and brightness come from the same program and
