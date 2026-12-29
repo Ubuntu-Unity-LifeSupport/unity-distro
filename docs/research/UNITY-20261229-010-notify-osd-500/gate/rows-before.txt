@@ -1,0 +1,52 @@
+# published +unity2, volume keys as a person uses them, 2026-12-29 19:31-19:35Z
+Setting up notify-osd (0.9.35+20.04.20191129-3+unity2) ...
+notify-osd	0.9.35+20.04.20191129-3+unity2
+  17134    1247 /usr/libexec/notify-osd
+round 1
+21:31:56 up held
+21:32:16 down held
+21:32:39 quick turns
+21:32:49 mute
+21:33:05 end
+17134
+round 2
+21:33:07 up held
+21:33:28 down held
+21:33:51 quick turns
+21:34:01 mute
+21:34:17 end
+17134
+round 3
+21:34:19 up held
+21:34:39 down held
+21:35:02 quick turns
+21:35:12 mute
+21:35:28 end
+17134
+      1 -- No entries --
+MainPID=17134
+Result=success
+
+# published +unity2, ended by SIGSEGV after a bubble; the unit as it is, with Restart=on-failure, and with ExitType=main too (net.sh, 19:38Z)
+   notify-send: ok
+== as-is
+21:37:59 start: 18726/notify-osd 18739/ld-linux-x86-64 18748/bwrap 18749/bwrap 18750/glycin-image-rs | ActiveState=active Result=success NRestarts=0
+21:38:04 after crash 1 (of 18726): 18739/notify-osd | ActiveState=active Result=core-dump NRestarts=0
+   notify-send: ok
+21:38:12 after crash 2 (of 18739):  | ActiveState=failed Result=core-dump NRestarts=0
+   notify-send: FAILS
+   notify-send: ok
+== on-failure
+21:38:21 start: 18888/notify-osd 18901/ld-linux-x86-64 18910/bwrap 18911/bwrap 18912/glycin-image-rs | ActiveState=active Result=success NRestarts=0
+21:38:26 after crash 1 (of 18888): 18901/notify-osd | ActiveState=active Result=core-dump NRestarts=0
+   notify-send: ok
+21:38:34 after crash 2 (of 18901): 19003/notify-osd | ActiveState=active Result=success NRestarts=1
+   notify-send: ok
+   notify-send: ok
+== exittype-main
+21:38:42 start: 19058/notify-osd 19072/ld-linux-x86-64 19081/bwrap 19082/bwrap 19083/glycin-image-rs | ActiveState=active Result=success NRestarts=0
+21:38:47 after crash 1 (of 19058): 19122/notify-osd | ActiveState=active Result=success NRestarts=1
+   notify-send: ok
+21:38:55 after crash 2 (of 19122): 19180/notify-osd | ActiveState=active Result=success NRestarts=2
+   notify-send: ok
+21:39:00 end: 19235/notify-osd | ActiveState=active Result=success NRestarts=0

@@ -840,3 +840,11 @@ unity-session 49.4+unity17 (UNITY-20261223-008). Source commit `ae5c8d6` on Ubun
 | Package | Patch / change | What it does | Upstream | Where | Status |
 |---|---|---|---|---|---|
 | unity-session | `Start nemo-desktop when the panel and the Launcher are there` (+unity17, `1ae9c94`, UNITY-20261223-008) | After some logins, mostly the first after switching on, the desktop icons stood too far to the left and too high, partly behind the Launcher. nemo-desktop is now started by a small script that waits until the place reserved for the panel or the Launcher is there and stays the same for half a second, 90 seconds at most. An autostart entry changed by hand in /etc is kept and does not get the wait. | none (ours); the cause in nemo is not known | [`research/UNITY-20261223-008-desktop-icons-shifted/`](research/UNITY-20261223-008-desktop-icons-shifted/) | published 2026-12-29 (snapshot unity-resolute-20261223-008) |
+
+notify-osd 0.9.35+20.04.20191129-3+unity3 (UNITY-20261229-010). Source commit `e51d97b` on Ubuntu-Unity-LifeSupport/notify-osd branch `a/UNITY-20261229-010`, on the published +unity2 `01b7d1e`. Built on chroot snapshot 20261225T000000Z.
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| notify-osd | `0003-Don-t-quit-after-500-notifications.patch`, +unity3, UNITY-20261229-010 | After 500 notifications in a session notify-osd ended itself and nothing started it again: no notifications, no volume and brightness bubbles until the next login. | none (ours); the Debian and Ubuntu package has the same by reading | [`research/UNITY-20261229-010-notify-osd-500/`](research/UNITY-20261229-010-notify-osd-500/) | built, not published |
+| notify-osd | `0004-Drop-a-bubble-s-animation-handlers-with-the-bubble.patch`, +unity3, UNITY-20261229-010 | A crash when a bubble goes away while it is fading. | none (ours) | same card | built, not published |
+| notify-osd | `debian/notify-osd.postinst` dropped, `debian/autostart-restart.conf` added, +unity3, UNITY-20261229-010 | An update of the package ended the running notify-osd for the rest of the session; a crash did too. | none (ours) | same card | built, not published |
