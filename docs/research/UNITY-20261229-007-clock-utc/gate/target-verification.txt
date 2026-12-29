@@ -1,0 +1,32 @@
+UNITY-20261229-007: check of the published package on target-desktop, 2026-12-29, 19:44-19:46Z
+Published 19:43:46Z, snapshot unity-resolute-20261229-007-r2. The first run of the publication, 19:12-19:27Z, ended before the switch: the signer
+answered too late. Installed by apt from the repository, from +unity3; process restarted; sha256 equals the gated build.
+
+Setting up notify-osd (0.9.35+20.04.20191129-3+unity2) ...
+Setting up indicator-datetime (15.10+21.04.20210304-0ubuntu6+unity3) ...
+indicator-datetime:
+  Installed: 15.10+21.04.20210304-0ubuntu6+unity3
+  Candidate: 15.10+21.04.20210304-0ubuntu6+unity4
+  Version table:
+     15.10+21.04.20210304-0ubuntu6+unity4 500
+        500 http://192.168.56.10:8080 resolute/main amd64 Packages
+Inst indicator-datetime [15.10+21.04.20210304-0ubuntu6+unity3] (15.10+21.04.20210304-0ubuntu6+unity4 . resolute:resolute [amd64])
+Setting up indicator-datetime (15.10+21.04.20210304-0ubuntu6+unity4) ...
+verify clean
+25c8928c7768673e8b751a9ef21ad170bd9bb42fbc48d9058b4ed357dc68444f  /var/cache/apt/archives/indicator-datetime_15.10+21.04.20210304-0ubuntu6+u
+/usr/lib/x86_64-linux-gnu/indicator-datetime/indicator-datetime-service
+0
+  +0.07 s 21:44
+36 restarts, 0 wrong, timedated was not running in 0
+
+smoke.sh against the run before the release:
+2c2
+< org.freedesktop.Notifications                  notify-osd
+---
+> org.freedesktop.Notifications                  NO OWNER
+56c56
+< notify-osd-unity                                         running
+---
+> notify-osd-unity                                         ran and ended
+73a74
+> /usr/bin/python3 /usr/share/apport/apport-gtk

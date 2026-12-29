@@ -1,7 +1,8 @@
 # UNITY-20261229-007: the clock in the panel shows UTC
 
-Status: change built and tested (indicator-datetime
-15.10+21.04.20210304-0ubuntu6+unity4, `7c6418c`), not published.
+Status: published 2026-12-29, indicator-datetime
+15.10+21.04.20210304-0ubuntu6+unity4 (`7c6418c`); check of the published
+package: `gate/target-verification.txt`.
 
 Found on our test machine: soon after a login the panel said 15:08 when it was
 17:08 (`gate/first-seen-170843.png`). A clock that is wrong by whole hours is believed.
