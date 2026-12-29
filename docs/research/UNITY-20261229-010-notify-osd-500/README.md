@@ -83,7 +83,7 @@ explained. Not measured: a session of days. By reading, each bubble leaves the
 timer object of its fading behind; that is part of the small growth.
 
 In a last series 200 changes of the volume bubble came within a second, because
-the test program had no pause. notify-osd crashed then (SIGSEGV), see below.
+the test program had no pause. notify-osd crashed then (SIGSEGV); that is the crash of patch 0004.
 
 ## Tests
 
