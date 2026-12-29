@@ -46,6 +46,19 @@ Ten deliberate faults in the code were tried by hand (files of the live, open or
 
 `signer/signer_core.py` is one of the publication tools, so after the merge `publish_aptly.py` refuses a task branch that has not merged main.
 
+## On a copy of the real state
+
+2026-12-29, 22:12Z to 22:14Z, on builder, with a throwaway key; the copy was removed afterwards. 168 sets, one of them adopted, no open approval. Each re-sign ran as its own process, through the service's own command.
+
+| | Code before | This change |
+|---|---|---|
+| Size of the state after two re-signs | 424.5 MB | 8.8 MB |
+| First re-sign (reads the large file in both cases) | 46.4 s, 825 MiB | 1.6 s, 825 MiB |
+| Second re-sign | 28.2 s, 831 MiB | 2.7 s, 46 MiB |
+
+The times depend on the disk, which other work used as well; the first run of all also had to read the file into memory. The new code writes 9 MB instead of 420, which is where the time goes.
+In both cases every older Release, signature, date and approval and every other field were unchanged and two entries were new. With this change two sets have files: the live one and the adopted one. The code before then worked on the small state as well (1.8 s).
+
 ## Open
 
-A run on a copy of the real state with a throwaway key (time and memory before and after), and the day of the deployment.
+The day of the deployment.
