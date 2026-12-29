@@ -54,8 +54,8 @@ Unit tests (`tests/test-timezone-timedated.cpp`), run by the package build:
   (`tests/timedated-that-leaves.py`, started by the test bus);
 - without a timedated the zone is the system's, at once.
 
-With the old source the first of them fails (built once, log not kept here).
-The second one was not run against the old source yet.
+With the old source both fail and the other 28 test programs pass
+(`gate/old-source-new-tests.txt`).
 
 Not covered by a unit test: timedated going away while no call to it is out.
 A failed call is not repeated when the bus says that there is no such service.
