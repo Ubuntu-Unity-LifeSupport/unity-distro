@@ -1,0 +1,67 @@
+Old source with the new tests (test only, commit d2cfd0f, not published): lines from the sbuild log
+sha256 8aded31f0ec6466d92434e358e69152aff158235c74f6e8c1725d1bfc0db9e19, 2026-12-29
+
+17: [----------] 5 tests from TestTimedatedFixture
+17: [ RUN      ] TestTimedatedFixture.HelloWorld
+17: [       OK ] TestTimedatedFixture.HelloWorld (3 ms)
+17: [ RUN      ] TestTimedatedFixture.DefaultTimezone
+17: ./tests/test-timezone-timedated.cpp:46: Failure
+17: Expected equality of these values:
+17:   expected_tzid
+17:     Which is: "America/New_York"
+17:   tmp.timezone.get()
+17:     Which is: "Etc/Utc"
+17: 
+17: ./tests/test-timezone-timedated.cpp:47: Failure
+17: Value of: wait_for_tzid(expected_tzid, tmp)
+17:   Actual: false
+17: Expected: true
+17: expected America/New_York got Etc/Utc
+17: 
+17: [  FAILED  ] TestTimedatedFixture.DefaultTimezone (1021 ms)
+17: [ RUN      ] TestTimedatedFixture.Timedate1First
+17: 1798569110.088 Get /org/freedesktop/timedate1 org.freedesktop.timedate1.Timezone
+17: 1798569110.088 GetAll /org/freedesktop/timedate1 org.freedesktop.timedate1
+17: [       OK ] TestTimedatedFixture.Timedate1First (127 ms)
+17: [ RUN      ] TestTimedatedFixture.Timedate1Last
+17: 1798569110.217 Get /org/freedesktop/timedate1 org.freedesktop.timedate1.Timezone
+17: 1798569110.217 GetAll /org/freedesktop/timedate1 org.freedesktop.timedate1
+17: [       OK ] TestTimedatedFixture.Timedate1Last (179 ms)
+17: [ RUN      ] TestTimedatedFixture.TimezoneChange
+17: 1798569110.397 Get /org/freedesktop/timedate1 org.freedesktop.timedate1.Timezone
+17: 1798569110.397 GetAll /org/freedesktop/timedate1 org.freedesktop.timedate1
+17: 1798569110.397 SetTimezone "America/Los_Angeles" False
+17: 1798569110.397 Set /org/freedesktop/timedate1 org.freedesktop.timedate1.Timezone "America/Los_Angeles"
+17: 1798569110.397 emit /org/freedesktop/timedate1 org.freedesktop.DBus.Properties.PropertiesChanged "org.freedesktop.timedate1" {"Timezone": "America/Los_Angeles"} []
+17: 1798569110.448 SetTimezone "America/Chicago" False
+17: 1798569110.448 Set /org/freedesktop/timedate1 org.freedesktop.timedate1.Timezone "America/Chicago"
+17: 1798569110.448 emit /org/freedesktop/timedate1 org.freedesktop.DBus.Properties.PropertiesChanged "org.freedesktop.timedate1" {"Timezone": "America/Chicago"} []
+17: 1798569110.499 SetTimezone "Etc/Utc" False
+17: 1798569110.499 Set /org/freedesktop/timedate1 org.freedesktop.timedate1.Timezone "Etc/Utc"
+17: 1798569110.499 emit /org/freedesktop/timedate1 org.freedesktop.DBus.Properties.PropertiesChanged "org.freedesktop.timedate1" {"Timezone": "Etc/Utc"} []
+17: [       OK ] TestTimedatedFixture.TimezoneChange (231 ms)
+17: [----------] 5 tests from TestTimedatedFixture (1563 ms total)
+17: 
+17: [----------] 1 test from TimedatedLeavesFixture
+17: [ RUN      ] TimedatedLeavesFixture.TimedatedLeavesFirst
+17: dbus-daemon[1815]: [session uid=999 pid=1815 pidfd=5] Activating service name='org.freedesktop.timedate1' requested by ':1.0' (uid=999 pid=1799 comm="/build/reproducible-path/indicator-datetime-15.10+" label="sbuild (enforce)")
+17: dbus-daemon[1815]: [session uid=999 pid=1815 pidfd=5] Unable to reload configuration: Failed to open "/tmp/g-test-dbus-ZTJE13": No such file or directory
+17: dbus-daemon[1815]: Unable to reload configuration: Failed to open "/tmp/g-test-dbus-ZTJE13": No such file or directory
+17: dbus-daemon[1815]: [session uid=999 pid=1815 pidfd=5] Successfully activated service 'org.freedesktop.timedate1'
+17: 
+17: (process:1799): Indicator-Datetime-WARNING **: 18:31:50.637: ./src/timezone-timedated.cpp:160 Couldn't get timezone: GDBus.Error:org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying
+17: cleaning up pid 1815
+17/29 Test #17: test-timezone-timedated ................................Subprocess aborted***Exception:   1.79 sec
+Running main() from gmock_main.cc
+[==========] Running 6 tests from 2 test suites.
+[----------] Global test environment set-up.
+29/29 Test #29: test-eds-ics-tasks-without-start .......................   Passed    0.28 sec
+
+97% tests passed, 1 tests failed out of 29
+
+Total Test time (real) =  96.33 sec
+
+The following tests FAILED:
+	 17 - test-timezone-timedated (Subprocess aborted)
+Errors while running CTest
+make[1]: *** [Makefile:74: test] Error 8
