@@ -1,0 +1,41 @@
+UNITY-20261229-001: target test of unity-settings-daemon 15.04.1+21.10.20220802-0ubuntu7+unity21 (source 4c4c95a),
+target, 2026-12-29, 09:47-10:08 UTC
+
+The gated build itself, sha256 taken on target:
+  fca8f49378ac2fc62ede25961823ce54d8f9dfb1617bedf1a3106b78bda291fa  unity-settings-daemon_15.04.1+21.10.20220802-0ubuntu7+unity21_amd64.deb
+  e4e55c91d822b4280f5d8c4f8cca0f3caabf2ebf806a6f9a42c0a65231525253  unity-settings-daemon-schemas_15.04.1+21.10.20220802-0ubuntu7+unity21_all.deb
+  7ee91549c7536694cbfbb439c1730a3692f864c6e7b6f97bc422125cefe6aad7  libunity-settings-daemon1_15.04.1+21.10.20220802-0ubuntu7+unity21_amd64.deb
+dpkg --verify clean for the three. All other installed packages of ours equal the published versions (59 compared before
+the installation).
+
+The gated build:
+                                                  +unity20 (published)     +unity21
+Wallpaper, user with an ssh session open          9 of 15 logins           6 of 6                    PASS
+Wallpaper, cold start with autologin, nobody
+logged in by ssh before                           5 of 5                   5 of 5                    PASS
+Drawing: once, then one fade                      yes                      yes (64 to 73 changes of
+                                                                           the root pixmap)          PASS
+Journal of the daemon                             2 (no EDID of the VM's   the same 2
+                                                  screen)                                            PASS
+smoke.sh                                          -                        same bus names and units;
+                                                                           process list differs (1)  PASS
+
+The same source with the changelog of a test version (+unity20+testonly8, package commit a8be050; the code of +unity21 is
+the same, only debian/changelog differs):
+Wallpaper, user with an ssh session open          9 of 15                  14 of 14                  PASS
+Wallpaper, out and in again at once, services
+of the user still alive                           10 of 10                 10 of 10                  PASS
+Wallpaper, login from nothing                     30 of 30                 5 of 5                    PASS
+Order on the bus, six logins                      -                        "true" after the signal 5,
+                                                                           "false" before it 1; drawn
+                                                                           in all 6                  PASS
+Wallpaper changed in the settings and back        -                        drawn (looked at)         PASS
+Monitor 1280x800 -> 1024x768 -> back              -                        drawn at each change      PASS
+smoke.sh                                          -                        identical                 PASS
+
+(1) update-notifier runs in the +unity21 list and a picture loader (glycin, bwrap) in the list from before. The two lists
+    were taken at different ages of the session; that this is the reason was not measured.
+
+The logins were made by the implementer with scripts; each pixmap is a property of the root window read 12 s after the
+panel had started, the cold ones are pictures of the screen as well. One login of the row "out and in" was void (the
+password was typed before the login screen was ready, no session) and is not counted.

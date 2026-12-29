@@ -1,0 +1,9 @@
+UNITY-20261229-001: peer notice for unity-settings-daemon 15.04.1+21.10.20220802-0ubuntu7+unity21
+
+2026-12-29, about 09:32Z, A to B (cross-session message): package commit 4c4c95a488014288fe5026d6bf04fb033ac8441f, two
+commits on the published afb76a5 (+unity20), and the repository steps: backup, repo add (source and binaries), a new
+snapshot, diff against the live one, then C's approval and the publication.
+
+B to A: ACK for unity-settings-daemon +unity21 (4c4c95a). No branch, build or repository work of B's touches the package,
+no sbuild of B's runs, and B does no repository step before A says that these are through. B did not check the code, the
+build, the debs or the rows.

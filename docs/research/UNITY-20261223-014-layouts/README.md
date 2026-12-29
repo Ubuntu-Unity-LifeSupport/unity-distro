@@ -1,5 +1,8 @@
 # UNITY-20261223-014: shortcuts and layout switching with a Russian layout, measured
 
+**Correction, 2026-12-29 (UNITY-20261225-006): row 20 was wrong. "Allow different sources for each window" works; our first
+test had switched a key that Unity does not read.**
+
 Measured on 2026-12-25. Measuring only; no code, no design. Test machine: target (VirtualBox), the fully published stack
 (stackcmp 59 of 59). Unity was +unity25 for the first rows and +unity27 for the repeated ones; the column says which.
 Raw output: `raw/`; scripts: `tests/`; pictures that carry a row: `pictures/`. The machine was put back as it was afterwards.
@@ -7,7 +10,7 @@ Raw output: `raw/`; scripts: `tests/`; pictures that carry a row: `pictures/`. T
 ## How
 
 - **Layouts set the settings panel's way.** The panel "Text Entry" (unity-control-center) writes
-  `org.gnome.desktop.input-sources sources` (and `current`, `per-window`) and the switch keys into
+  `org.gnome.desktop.input-sources sources` (and `current`) and the switch keys into
   `org.gnome.desktop.wm.keybindings switch-input-source` / `-backward`. I set `sources` to us, ru with gsettings.
   The switch keys were captured in the real panel once, with keys, and a settings watcher running
   (`raw/panel-writes.txt`): Ctrl then Shift writes `<Primary>Shift_L`, Shift then Ctrl `<Shift>Control_L`,
@@ -52,7 +55,7 @@ Switching (`raw/switch-4.txt`, `switch-5.txt`, on +25):
 | 17 | Alt+Shift, either order | yes, 6 of 6 | on release | the HUD does not open (`pictures/switch-after-six.png`) |
 | 18 | Caps Lock | yes, 6 of 6 | on release | Caps Lock no longer turns capitals on (state stays off) |
 | 19 | **Keyboard indicator in the panel** | **shows the same globe icon for us and for ru; no letters** | | `pictures/indicator-us-ru.png` |
-| 20 | **"Allow different sources for each window"** | **no effect: the layout is one for all windows** | | `raw/per-window.txt`, on +27 |
+| 20 | "Allow different sources for each window" | **works** (corrected on 2026-12-29): each window keeps its layout, 5 of 5 changes between two programs, again 5 of 5 after a new login, 3 of 3 between two windows of one program | | `raw/per-window-corrected.txt`. The first test (`raw/per-window.txt`, "no effect") had set `org.gnome.desktop.input-sources per-window`; the panel sets `org.gnome.libgnomekbd.desktop group-per-window` |
 
 Login screen and lock screen (`raw/greeter-*.txt`, `lock-*.txt`, on +25 and +27). Both are LightDM's GTK greeter:
 light-locker locks by switching to a LightDM greeter on VT8, so the unlock screen and the login screen are the same
@@ -73,7 +76,8 @@ program. Unity's own lock screen is not used.
 - UNITY-20261225-003: row 19, the keyboard indicator shows the same icon for every layout.
 - UNITY-20261225-004: row 8, the Dash's lens shortcuts with a non-Latin layout.
 - UNITY-20261225-005: rows 21 to 24, the greeter's layouts, switch key and missing indicator.
-- UNITY-20261225-006: row 20, the per-window option without effect.
+- UNITY-20261225-006: row 20. The option works, the first test used a wrong key. What is left of the task, by reading only: after
+  a restart of window-stack-bridge the option stops until it is switched off and on.
 - Not tasks, not layout specific: rows 13 and 14.
 
 ## Not measured

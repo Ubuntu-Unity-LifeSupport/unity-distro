@@ -1,0 +1,88 @@
+# UNITY-20261225-006, 2026-12-29, unity-control-center +unity6, published stack (stackcmp 0 of 59). Correction of row 20
+## the option clicked in the settings panel: which key changed
+08:06:23.501 libgnomekbd.desktop group-per-window: true
+08:06:43.226 input-sources sources: [('xkb', 'us'), ('xkb', 'ru')]
+08:06:51.394 input-sources current: uint32 1
+08:06:53.937 input-sources current: uint32 0
+08:06:56.646 input-sources current: uint32 1
+08:06:57.569 input-sources current: uint32 0
+08:06:59.623 input-sources current: uint32 1
+08:07:01.634 input-sources current: uint32 0
+08:07:03.659 input-sources current: uint32 1
+08:07:05.652 input-sources current: uint32 0
+08:07:07.551 input-sources current: uint32 1
+08:07:09.468 input-sources current: uint32 0
+08:07:11.661 input-sources current: uint32 1
+08:07:13.428 input-sources current: uint32 0
+08:07:14.556 input-sources sources: [('xkb', 'gb'), ('xkb', 'us')]
+08:07:49.725 input-sources sources: [('xkb', 'us'), ('xkb', 'ru')]
+08:07:54.505 input-sources current: uint32 1
+08:08:13.863 input-sources current: uint32 0
+08:08:19.365 libgnomekbd.desktop default-group: -1
+08:08:23.031 input-sources current: uint32 1
+08:08:28.000 input-sources current: uint32 0
+08:08:29.014 libgnomekbd.desktop default-group: 0
+08:08:32.635 input-sources current: uint32 1
+08:08:34.153 input-sources current: uint32 0
+08:08:38.603 libgnomekbd.desktop default-group: -1
+08:08:38.631 input-sources sources: [('xkb', 'gb'), ('xkb', 'us')]
+08:08:50.999 input-sources sources: [('xkb', 'us'), ('xkb', 'ru')]
+08:08:55.131 input-sources current: uint32 1
+08:08:58.808 input-sources current: uint32 0
+08:09:00.810 input-sources current: uint32 1
+08:09:03.201 input-sources current: uint32 0
+08:09:06.665 input-sources current: uint32 1
+08:09:09.073 input-sources current: uint32 0
+08:09:11.669 input-sources current: uint32 1
+08:09:13.988 input-sources current: uint32 0
+08:09:16.181 input-sources sources: [('xkb', 'gb'), ('xkb', 'us')]
+## two programs, group-per-window true
+08:06:43 group-per-window true, default-group -1; sources before: [('xkb', 'gb'), ('xkb', 'us')]
+   A opened: active * "A1"; current uint32 0; group 0 layout us of us; A1='q' B1=''
+   B opened: active * "B1"; current uint32 0; group 0 layout us of us; A1='q' B1=''
+   B switched to ru: active * "B1"; current uint32 1; group 0 layout ru of ru,us; A1='q' B1='й'
+   1 to A: active * "A1"; current uint32 0; group 0 layout us of us; A1='qw' B1='й'
+   1 to B: active * "B1"; current uint32 1; group 0 layout ru of ru,us; A1='qw' B1='йц'
+   2 to A: active * "A1"; current uint32 0; group 0 layout us of us; A1='qww' B1='йц'
+   2 to B: active * "B1"; current uint32 1; group 0 layout ru of ru,us; A1='qww' B1='йцц'
+   3 to A: active * "A1"; current uint32 0; group 0 layout us of us; A1='qwww' B1='йцц'
+   3 to B: active * "B1"; current uint32 1; group 0 layout ru of ru,us; A1='qwww' B1='йццц'
+   4 to A: active * "A1"; current uint32 0; group 0 layout us of us; A1='qwwww' B1='йццц'
+   4 to B: active * "B1"; current uint32 1; group 0 layout ru of ru,us; A1='qwwww' B1='йцццц'
+   5 to A: active * "A1"; current uint32 0; group 0 layout us of us; A1='qwwwww' B1='йцццц'
+   5 to B: active * "B1"; current uint32 1; group 0 layout ru of ru,us; A1='qwwwww' B1='йццццц'
+13
+/com/canonical/Unity/WindowStack: com.canonical.Unity.WindowStack.FocusedWindowChanged (uint32 56623107, '56623107', uint32 0)
+/com/canonical/Unity/WindowStack: com.canonical.Unity.WindowStack.FocusedWindowChanged (uint32 50331688, '50331688', uint32 0)
+/com/canonical/Unity/WindowStack: com.canonical.Unity.WindowStack.WindowDestroyed (uint32 56623107, '56623107')
+/com/canonical/Unity/WindowStack: com.canonical.Unity.WindowStack.WindowDestroyed (uint32 54525955, '54525955')
+[('xkb', 'gb'), ('xkb', 'us')]
+end p2
+## two windows of one program, the Dash, the desktop, new windows
+08:07:50 P5: two windows of ONE program, C1 and C2; true
+   both open: active * "C2"; current 0; group 0 layout us of us
+   switched to ru here: active * "C2"; current 1; group 0 layout ru of ru,us
+   the other one: active * "C1"; current 1; group 0 layout ru of ru,us
+   back: active * "C2"; current 1; group 0 layout ru of ru,us
+   C1='й' C2='йй'
+P5: the Dash from the window with ru
+   Dash open: active * "unity-dash"; current 1; group 0 layout ru of ru,us
+   Dash closed: active * "C2"; current 1; group 0 layout ru of ru,us
+P5: the desktop
+   desktop shown: active * "C2"; current 1; group 0 layout ru of ru,us
+   Super+Space at the desktop: active * "C2"; current 0; group 0 layout us of us
+   windows back: active * "C2"; current 0; group 0 layout us of us
+P6: default-group -1
+   D1 switched to ru: active * "D1"; current 1; group 0 layout ru of ru,us
+   new window E1: active * "E1"; current 1; group 0 layout ru of ru,us
+   E1='й'
+P6: default-group 0
+   D1 switched to ru: active * "D1"; current 1; group 0 layout ru of ru,us
+   new window E1: active * "E1"; current 0; group 0 layout us of us
+   E1='q'
+end p5
+## control: only org.gnome.desktop.input-sources per-window true
+   1 to A: active * "A1"; current uint32 1; group 0 layout ru of ru,us; A1='qц' B1='й'
+   1 to B: active * "B1"; current uint32 1; group 0 layout ru of ru,us; A1='qц' B1='йц'
+   2 to A: active * "A1"; current uint32 1; group 0 layout ru of ru,us; A1='qцц' B1='йц'
+   2 to B: active * "B1"; current uint32 1; group 0 layout ru of ru,us; A1='qцц' B1='йцц'

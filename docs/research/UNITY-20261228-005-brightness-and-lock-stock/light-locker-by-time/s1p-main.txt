@@ -1,0 +1,55 @@
+== s1p 2026-12-29 08:49:21 boot 27a30370
+BOOT_IMAGE=/boot/vmlinuz-7.0.0-56-generic root=UUID=71bdb340-2503-41e8-b314-bc59a43f9670 ro gnome.is_vm=0 quiet splash
+cinnamon-session	6.4.2-1
+light-locker	1.8.0-3ubuntu4
+lightdm	1.32.0-6ubuntu4
+unity	7.7.1+26.04.20260306-0ubuntu3
+unity-session	49.4
+unity-settings-daemon	15.04.1+21.10.20220802-0ubuntu6
+48fa4ea2c57b0b000bd6428553c6df3e  /usr/bin/light-locker
+panel idle-delay uint32 300, cinnamon idle-delay uint32 900, lock-enabled true, lock-delay uint32 0
+apps.light-locker idle-hint false
+apps.light-locker late-locking false
+apps.light-locker lock-after-screensaver uint32 5
+apps.light-locker lock-on-lid false
+apps.light-locker lock-on-suspend true
+2 1000 mike -     1213 manager - no -
+3 1000 mike seat0 1248 user    - no -
+5 1000 mike -     1441 user    - no -
+org.gnome.ScreenSaver: 1397 light-locker
+org.freedesktop.ScreenSaver: 1397 light-locker
+org.gnome.SessionManager: 2650 cinnamon-sessio
+light-locker 1397: /usr/bin/light-locker --debug | 0::/user.slice/user-1000.slice/session-3.scope | XDG_SESSION_PATH=/org/freedesktop/DisplayManager/Session0 XDG_SEAT=seat0 XDG_SESSION_DESKTOP=unity XDG_SESSION_TYPE=x11 XDG_SEAT_PATH=/org/freedesktop/DisplayManager/Seat0 XDG_SESSION_CLASS=user XDG_SESSION_ID=3 
+total 1712
+-rw-r----- 1 mike whoopsie 1749628 09:45:18 _usr_bin_light-locker.1000.crash
+2026-12-29T10:47:11+02:00 target2 dbus-daemon[1244]: [session uid=1000 pid=1244 pidfd=5] Activating via systemd: service name='org.gtk.vfs.Daemon' unit='gvfs-daemon.service' requested by ':1.5' (uid=1000 pid=1397 comm="/usr/bin/light-locker --debug" label="unconfined")
+2026-12-29T10:47:37+02:00 target2 dbus-daemon[1244]: [session uid=1000 pid=1244 pidfd=5] Activating via systemd: service name='org.a11y.Bus' unit='at-spi-dbus-bus.service' requested by ':1.42' (uid=1000 pid=1397 comm="/usr/bin/light-locker --debug" label="unconfined")
+2026-12-29T10:47:46+02:00 target2 dbus-daemon[1244]: [session uid=1000 pid=1244 pidfd=5] Activating via systemd: service name='ca.desrt.dconf' unit='dconf.service' requested by ':1.5' (uid=1000 pid=1397 comm="/usr/bin/light-locker --debug" label="unconfined")
+2026-12-29T10:47:46+02:00 target2 at-spi-bus-launcher[2666]: dbus-daemon[2666]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=1000 pid=1397 comm="/usr/bin/light-locker --debug" label="unconfined")
+2026-12-29T10:48:16+02:00 target2 light-locker[2979]: Error creating proxy: Ошибка вызова StartServiceByName для org.gtk.vfs.Daemon: Истекло время ожидания (g-io-error-quark, 24)
+2026-12-29T10:48:16+02:00 target2 light-locker[2979]: session_id is not set, is /proc mounted with hidepid>0?
+Screen Saver:
+  prefer blanking:  yes    allow exposures:  yes
+  timeout:  600    cycle:  600
+Colors:
+  default colormap:  0x20    BlackPixel:  0x0    WhitePixel:  0xffffff
+Font Path:
+  /usr/share/fonts/X11/misc,/usr/share/fonts/X11/Type1,built-ins
+DPMS (Display Power Management Signaling):
+  Standby: 600    Suspend: 600    Off: 600
+  DPMS is Enabled
+  Monitor is On
+08:49:23 R5 power plugin active: false
+09:01:26 R5: LOCKED
+09:01:38 open after the password
+Screen Saver:
+  prefer blanking:  yes    allow exposures:  yes
+  timeout:  600    cycle:  600
+Colors:
+  default colormap:  0x20    BlackPixel:  0x0    WhitePixel:  0xffffff
+Font Path:
+  /usr/share/fonts/X11/misc,/usr/share/fonts/X11/Type1,built-ins
+DPMS (Display Power Management Signaling):
+  Standby: 600    Suspend: 600    Off: 600
+  DPMS is Enabled
+ALL
