@@ -3,7 +3,7 @@
 Status: change built and tested (unity-session 49.4+unity17, `ae5c8d6`), not
 published.
 
-Reported outside as "icons behind the Launcher at login, sometimes".
+Users have seen it now and then; found again on our test machine.
 
 ## What a person sees
 
@@ -104,11 +104,11 @@ Run on target, 2026-12-29. Pictures were taken from outside the machine.
   second pair of the 60 on also light-locker +unity9.
 - WORK AREA LATER THAN THE 30 S LIMIT (row 2, `tests/late-area.sh`): compiz
   started 31, 32 and 45 s late by a start delay; warm logins, icons right in 3
-  of 3. By the limit nemo-desktop started before the area came; its own start
-  was not noted. This shows that running into the limit did no harm in these
-  three, not that it cannot. A further run, with a full area that stayed for
-  100 s, was made by freezing compiz without asking first and is left out. The
-  90 s limit rests on the stand-in cases and on reading.
+  of 3. nemo-desktop's own start was not noted; going by the limit it started
+  shortly before the area came, at 31 and 32 s with little margin. This shows that running into the limit did no harm in these
+  three, not that it cannot. One more run, a full
+  area that stayed for 100 s because compiz was frozen, is left out. The 90 s
+  limit rests on the stand-in cases and on reading.
 - Row 3: see "Cause", the Launcher moved in a wrong login.
 - WARM LOGINS with +unity17 (row 4, `tests/warm-login.sh`): right 9 of 9 looked
   at, 4 with 60 icons and 5 with places by hand; one more was not looked at.
@@ -146,3 +146,7 @@ Run on target, 2026-12-29. Pictures were taken from outside the machine.
   line more, "nemo-desktop" beside "/usr/bin/nemo-desktop". It is one process
   in both versions, called by its short name now; the second name is a helper
   of gtk-nocsd that runs with +unity16 too.
+
+Records: `gate/rows.txt` has the twenty alternating cold starts, the late work
+area and rows 6 (logout), 7, 8 and 9. For rows 3, 4, 5 and 10, the restart in
+row 6 and the logins of the morning in "How often" there is only this card.
