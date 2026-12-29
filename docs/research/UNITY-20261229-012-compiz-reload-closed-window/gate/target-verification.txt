@@ -1,0 +1,8 @@
+UNITY-20261229-012: live check of compiz 1:0.9.14.2+25.10.20250930-0ubuntu3+unity6 on target-desktop-2, 2026-12-29, 22:08-22:12 UTC
+
+Published 2026-12-29T22:07:12Z, snapshot unity-resolute-20261229-012; the release run ended without a hold, exit code 0.
+- apt-get update: the candidate is +unity6 from our repository. The tested files were installed already, so the six packages were fetched again (sha256 equal to the tested build) and installed again from the repository with
+  --no-remove, rc 0; indicator-datetime was brought to its published version in the same run (../raw/live-install.txt).
+- New boot and login: compiz runs +unity6, no deleted library mapped, no new crash report, no failed user unit (../raw/live-session.txt); 0 of 58 of our packages differ from the published ones (../raw/live-stackcmp.txt).
+- Smoke: equal to the one taken with the tested build (../raw/live-smoke.txt, smoke-after.txt).
+The package's unity/resolute was moved forward to 0c59fb1.
