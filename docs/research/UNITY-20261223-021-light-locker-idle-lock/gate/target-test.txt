@@ -1,0 +1,53 @@
+UNITY-20261223-021: light-locker 1.8.0-3ubuntu4+unity9 on target-desktop-2 (target2), 2026-12-24 to 2026-12-27.
+
+Installed file of the gated build (sha256):
+  light-locker_1.8.0-3ubuntu4+unity9_amd64.deb
+    be06f454fff5c045ef124b7852a8af169654febff94c710f6cf08b89cb4387be
+Running program, md5 b00191b56b7fe5a435feee3db9c7cdc6. The rows of the first series ran on a build whose package differs in
+the changelog only; its program is the same file.
+With lightdm 1.32.0-6ubuntu4+unity4 (not yet published then) in every row; our other packages as published on the day.
+
+Rows on 2026-12-24 (unity +unity25), one run each unless said                                            result
+  idle while a text console is in front, return, password (S1, S2, Z1)                                   PASS
+  lock, 16 s at the login screen, password (5)                                                           PASS
+  idle state held off through the session manager; through org.freedesktop.ScreenSaver, then released    PASS
+  lock switched off: by the administrator; in the settings                                               PASS
+  lock delay 5 s; lock delay 60 s with a return during it                                                PASS
+  log-out dialog open, idle while away: locked at the return (2)                                         PASS
+  first action after a login                                                                             PASS
+  a lock already taken when a second request comes; logind's request with the fallback service (2)       PASS
+  two lock requests in a row; second lock over a login screen; lock just before a suspend;
+  suspend twice; suspend with the dialog; the dialog closing too late, lock and suspend                  PASS
+  Xfce: no subscription to the session manager's idle state; late locking with a suspend                 PASS
+  lock delay 5 s, no lock right after the unlock, +unity9 (6), +unity8 build (3), published +unity7 (3)  PASS
+  return after an idle lock taken while away, password, stays open (20)                                  PASS
+2026-12-25 (unity +unity27, X server 1ubuntu1.3+unity3)
+  suspend with the log-out dialog open, 20 runs: locked in the session before the sleep 19; through the
+  login screen 1; each opened with one password                                                         PASS
+2026-12-26 and 27 (unity +unity30)
+  idle lock taken while a text console is in front, return, 16 s at the login screen, password,
+  recorded on the system bus: 301 of 301 open after one password; light-locker answered each of
+  1806 session changes, the slowest after 1.1 s; no stall (3 s or more), no second lock;
+  login screen 11.0 to 13.2 s after the return.  Two further blocks do not count: one stopped by
+  hand, one in which the host machine stood still for 31 s                                               PASS
+2026-12-27, everything else as published (unity +unity31, compiz +unity4, X server 1ubuntu1.3+unity3), one run each unless said
+  idle lock in front; idle while a text console is in front (3)                                          PASS
+  lock request with the log-out dialog open, also asked for from a text console                          PASS
+  suspend with the dialog open (3): locked in the session before the sleep each time; plain suspend      PASS
+  two lock requests in a row; second lock over a login screen; key back to the session's console         PASS
+  second user and back; logout and login                                                                 PASS
+  upgrade from the published lightdm +unity3 and light-locker +unity7 in one apt command: nothing
+  removed; a lock before the reboot with the old programs still running; after it a lock, and idle
+  while a text console is in front with lock delay 5 s (locked 5.6 s after the idle state)               PASS
+  every unlock with one password; no critical message in lightdm.log, no failed unit, no new crash file
+2026-12-29, everything else as published (unity +unity31, compiz +unity5, unity-session +unity16, unity-control-center +unity6),
+one run each unless said
+  a lock right after the upgrade, before the new login (old program still running)                       PASS
+  idle lock in front; idle while a text console is in front (3)                                          PASS
+  lock request 2 s after the log-out dialog was asked for, also from a text console                      PASS
+  two lock requests in a row; second lock over a login screen; session's console back (chvt)             PASS
+  suspend: locked in the session before the sleep; second user and back; logout and login                PASS
+  upgrade from the published pair in one apt command: nothing removed; a lock before the reboot with
+  the old programs still running; after it a lock, and idle while a text console is in front             PASS
+  cold start and login with the password (3); Ctrl+Alt+L twice in quick succession (3); lock (10)        PASS
+  every unlock with one password; no critical message in lightdm.log, no new crash file

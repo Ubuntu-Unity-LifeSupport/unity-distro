@@ -1,0 +1,15 @@
+UNITY-20261223-021: light-locker 1.8.0-3ubuntu4+unity9 after the publication, target-desktop-2, 2026-12-29 14:34 to 14:45Z
+
+Installed by apt from the live repository (snapshot unity-resolute-20261223-021), in one upgrade from a published state of
+the day before: light-locker +unity7 -> +unity9, lightdm +unity3 -> +unity4, and what else had come out since. Nothing removed,
+dpkg --audit clean, all 58 packages of ours at the published version. Then a reboot; the running programs are the packaged
+files (md5 light-locker b00191b5..., lightdm 75b73b57...). unity +unity31.
+
+  lock (1)                                                      one login screen, one password
+  lock, a wrong password refused, the right one opens (1)       one lock, one login screen
+  idle while a text console is in front (1)                     session marked locked while still away, 10 s after leaving
+                                                                (idle time set to 10 s for the row); login screen 13 s after
+                                                                the return, one password
+  idle with the session in front (1)                            one login screen, one password
+No critical message and no assertion in lightdm.log, no failed unit, no new crash file.
+PASS

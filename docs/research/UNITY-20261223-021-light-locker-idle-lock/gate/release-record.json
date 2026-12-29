@@ -1,0 +1,29 @@
+{
+ "task_id": "UNITY-20261223-021",
+ "package": "light-locker",
+ "target_series": "resolute",
+ "candidate_version": "1.8.0-3ubuntu4+unity9",
+ "source_commit": "479a6f658e509b6054dc044d82ff49570366c0bc",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/b/UNITY-20261223-021",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261223-021-light-locker-idle-lock/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "PASS, REVIEWED: the verifier read the code, the build records and the logs of the tester's runs and recomputed the rows from the raw logs; it ran nothing on a machine. Not tested: real hardware, the laptop lid, two screens, guest sessions, a suspend while a text console is in front",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261223-021-light-locker-idle-lock/gate/target-test.txt",
+  "debs": {
+   "light-locker_1.8.0-3ubuntu4+unity9_amd64.deb": "be06f454fff5c045ef124b7852a8af169654febff94c710f6cf08b89cb4387be"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261223-021-light-locker-idle-lock/README.md",
+  "verification_record": "docs/research/UNITY-20261223-021-light-locker-idle-lock/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}
