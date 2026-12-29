@@ -73,12 +73,14 @@ instead of 10 s; one process, one notification a second (`tests/leak.py`,
 | after the start | 7.3 |
 | after 100 plain notifications | 28.7 |
 | after 2100 plain ones | 30.8 |
-| after 1000 more with a new 64x64 picture each | 32.3 |
+| after 1000 more, each with a new 64x64 picture under a name that this version does not read | 32.3 |
 | after 500 more with one of four icons | 34.3 |
 | after 100 more with 120 words each | 93.0 |
 | after 500 of these | 92.0 |
 
-So it does not grow with the number. The one step with long texts is not
+So it does not grow with the number. The row with pictures says nothing about
+pictures: they were sent as `image-data`, and this version reads `image_data`
+and `icon_data` only. The one step with long texts is not
 explained. Not measured: a session of days. By reading, each bubble leaves the
 timer object of its fading behind; that is part of the small growth.
 
