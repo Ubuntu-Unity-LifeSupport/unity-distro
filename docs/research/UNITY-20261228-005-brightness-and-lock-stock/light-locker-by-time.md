@@ -21,6 +21,8 @@ Logged every 5 s by a script on the machine: the X screen saver's timeout and st
 - **R3** `xset s 60` by hand, 150 s without input. Two runs each for S1 and S2, once for S0 as the control. To give the 60 s room, the row starts right after the settings daemon has reset a marker value (`xset s 500`).
   R3 counts only if the X screen saver is seen to start (state 1).
 - **R4** Super+L and `loginctl lock-session`, once each for S1 and S2: the locker works at all.
+- **R5** (added 08:05Z, after the first run of R1 and R3, before any R2 or R5): S1 with unity-settings-daemon's power plugin switched off by its own key
+  (`com.canonical.unity.settings-daemon.plugins.power active false`, new login), all other defaults, 720 s without input. If the plugin is what resets the X screen saver, its 600 s stay and light-locker locks at about 605 s.
 
 ## How the result is judged
 
