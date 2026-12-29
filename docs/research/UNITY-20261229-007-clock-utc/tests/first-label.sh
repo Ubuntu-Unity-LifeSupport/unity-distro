@@ -1,5 +1,5 @@
 #!/bin/bash
-# first.sh - restart the clock with timedated at rest, read the label every 20 ms: what is shown first, for how long
+# first-label.sh - restart the clock with timedated at rest, read the label every 20 ms: what is shown first, for how long
 export LC_ALL=C XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
 python3 - <<"P"
 import subprocess, time

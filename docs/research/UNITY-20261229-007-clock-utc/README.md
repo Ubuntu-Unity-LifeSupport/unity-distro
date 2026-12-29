@@ -55,7 +55,8 @@ Unit tests (`tests/test-timezone-timedated.cpp`), run by the package build:
 - without a timedated the zone is the system's, at once.
 
 With the old source both fail and the other 28 test programs pass
-(`gate/old-source-new-tests.txt`).
+(`gate/old-source-new-tests.txt`). The first of them ends there at the warning
+for the call without an answer, before it looks at the zone.
 
 Not covered by a unit test: timedated going away while no call to it is out.
 A failed call is not repeated when the bus says that there is no such service.
@@ -76,6 +77,8 @@ that.
 | ordinary login | - | - | right |
 | first label after a cold start | right, 1 of 1 looked at | - | right, 1 of 1 looked at |
 
+At the cold starts the label was read about every 50 ms
+(`tests/labelwatch.py`), so UTC shown for 40 to 50 ms could be missed there.
 Only complete passes are counted. "Connection timed out" in some of them is a
 message of the `timedatectl` call in the test script, not of the clock; most
 likely the lost start described above.
