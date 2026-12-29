@@ -42,3 +42,12 @@ The same rows but the keyboard one once more, light-locker +unity9 installed    
 (In the row with two lock requests light-locker +unity9 passes only one of them on, so for LightDM
 it is an ordinary lock.)
 No assertion and no critical message in lightdm.log, no failed unit, no new crash file.
+
+2026-12-29, target2, the same installed files, everything else as published (unity +unity31, compiz +unity5, unity-session
++unity16, unity-control-center +unity6), one run each
+  a lock right after the upgrade, before the reboot (old daemon still running)                     PASS
+  lock; wrong password refused, right one opens; two lock requests in a row; locked again over a
+  password prompt                                                                                  PASS
+  With light-locker +unity9 as well: two lock requests, locked again over a password prompt, key
+  back to the locked session's console, suspend, second user and back, logout and login            PASS
+No assertion and no critical message in lightdm.log, no new crash file.
