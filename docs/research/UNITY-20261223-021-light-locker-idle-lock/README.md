@@ -113,3 +113,5 @@ An independent review is in [verifier.md](verifier.md).
 - Snapshot `unity-resolute-20261223-021`: the live `unity-resolute-20261222-001` plus the source, one .deb and one .ddeb
   of +unity9, nothing removed or changed (gate/snapshot-diff.txt); pool files equal the manifest (gate/pool-check.txt).
 - New binary names against the live publication: none.
+- Published 2026-12-29T14:33:02Z. A first run at 14:16Z ended without a change, because the signing service did not answer in
+  time. Check on the target after a reboot: PASS (gate/target-verification.txt).
