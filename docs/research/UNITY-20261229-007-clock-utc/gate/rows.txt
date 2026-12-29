@@ -136,3 +136,12 @@ after somebody asked timedated: label 17:20, local 17:20
 # cold start, 16:54Z, a test unit that looks at the label about every 50 ms (epoch, seconds since the first look, label)
 1798563381.000 +0.00 18:56 (local 18:56)
 1798563420.105 +39.11 18:57 (local 18:57)
+
+# +unity4, COLD START, 18:05Z, the same test unit; the label from its first appearance on
+1798567595.954 +0.00 20:06 (local 20:06)
+1798567620.044 +24.09 20:07 (local 20:07)
+[   33.766127] systemd[1]: Started systemd-timedated.service - Time & Date Service.
+[   66.325543] systemd[1]: systemd-timedated.service: Deactivated successfully.
+[   88.464549] systemd[1247]: Started indicator-datetime.service - Indicator Date & Time Backend.
+[   93.994258] systemd[1]: Started systemd-timedated.service - Time & Date Service.
+[  124.084644] systemd[1]: systemd-timedated.service: Deactivated successfully.

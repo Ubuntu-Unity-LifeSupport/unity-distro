@@ -74,7 +74,7 @@ that.
 | the same after timedated had ended itself | - | - | follows |
 | timedated masked | - | - | right, one warning in the journal |
 | ordinary login | - | - | right |
-| first label after a cold start | right, 1 of 1 looked at | - | owed |
+| first label after a cold start | right, 1 of 1 looked at | - | right, 1 of 1 looked at |
 
 Only complete passes are counted. "Connection timed out" in some of them is a
 message of the `timedatectl` call in the test script, not of the clock; most
