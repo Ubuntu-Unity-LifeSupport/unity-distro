@@ -77,6 +77,13 @@ nothing is reserved.
 - `org.freedesktop.FileManager1` ("show in folder") is served by plain nemo
   until nemo-desktop is there, by reading.
 
+Going back from 49.4+unity17 to an older version should be done outside the
+session, or the session ended soon after: the running session manager still
+knows the script by its name, and when it wants to start nemo-desktop again and
+the script is gone it can crash (one crash in seven power-offs right after such
+a step, 2026-12-29; a defect of its own in cinnamon-session,
+UNITY-20261229-008).
+
 Not covered: panels of two monitors that come more than 0.5 s apart; a work
 area later than 90 s; a user's own copy of the entry in `~/.config/autostart`.
 

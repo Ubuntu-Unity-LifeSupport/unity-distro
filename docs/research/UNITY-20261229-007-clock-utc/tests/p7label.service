@@ -1,0 +1,7 @@
+[Unit]
+Description=test UNITY-20261229-007: watch the label of the clock
+[Service]
+User=mike
+ExecStart=/usr/bin/python3 /home/mike/p4/labelwatch.py
+[Install]
+WantedBy=multi-user.target

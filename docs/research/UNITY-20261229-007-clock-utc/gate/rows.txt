@@ -1,0 +1,147 @@
+# +unity3, both passes complete, 17:31-17:34Z
+Setting up indicator-datetime (15.10+21.04.20210304-0ubuntu6+unity3) ...
+indicator-datetime	15.10+21.04.20210304-0ubuntu6+unity3
+WRONG at 28 ms: label 17:31, local 19:31
+WRONG at 30 ms: label 17:31, local 19:31
+WRONG at 36 ms: label 17:32, local 19:32
+WRONG at 44 ms: label 17:32, local 19:32
+36 restarts, 4 wrong, timedated was not running in 0
+WRONG at 30 ms: label 17:33, local 19:33
+WRONG at 36 ms: label 17:33, local 19:33
+36 restarts, 2 wrong, timedated was not running in 0
+
+# final build 7c6418c, both passes complete, 17:35-17:38Z
+25c8928c7768673e8b751a9ef21ad170bd9bb42fbc48d9058b4ed357dc68444f  /home/mike/p4/indicator-datetime_15.10+21.04.20210304-0ubuntu6+unity4_amd64.deb
+Setting up indicator-datetime (15.10+21.04.20210304-0ubuntu6+unity4) ...
+indicator-datetime	15.10+21.04.20210304-0ubuntu6+unity4
+36 restarts, 0 wrong, timedated was not running in 0
+Failed to parse bus message: Connection timed out
+36 restarts, 0 wrong, timedated was not running in 0
+
+# EARLIER PASSES. In the ones before the final build the script could end itself (kill with the number 0 when timedated was
+# not running); a pass without the line "36 restarts" stopped early and is not counted.
+
+# +unity3, 16:38-16:41Z
+WRONG at 28 ms: label 16:38, local 18:38
+WRONG at 30 ms: label 16:38, local 18:38
+WRONG at 36 ms: label 16:39, local 18:39
+WRONG at 40 ms: label 16:39, local 18:39
+WRONG at 42 ms: label 16:39, local 18:39
+36 restarts, 5 wrong
+WRONG at 44 ms: label 16:40, local 18:40
+
+# first build of +unity4 (retry only), 16:41-16:45Z
+Use 'sudo apt autoremove' to remove them.
+The following packages will be upgraded:
+1 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+Setting up indicator-datetime (15.10+21.04.20210304-0ubuntu6+unity4) ...
+indicator-datetime	15.10+21.04.20210304-0ubuntu6+unity4
+clean
+ead93d844e92d640b353a35ccc869ea1971ebd0066c291f008556f1619456774  /home/mike/p4/indicator-datetime_15.10+21.04.20210304-0ubuntu6+unity4_amd64.deb
+36 restarts, 0 wrong
+WRONG at 34 ms: label 16:43, local 18:43
+36 restarts, 1 wrong
+      1 ./src/timezone-timedated.cpp:160 Couldn't get timezone: Истекло время ожидания
+
+# the same build, how long a wrong clock lasts, 16:46-16:52Z
+try 4, 28 ms: label 16:48, local 18:48
+  right again after about 28 s
+18:48:36.703188 mike-virtualbox dbus-daemon[851]: [system] Activating via systemd: service name='org.freedesktop.timedate1' unit='dbus-org.freedesktop.timedate1.service' requested by ':1.548' (
+18:48:36.705823 mike-virtualbox systemd[1]: systemd-timedated.service: Deactivated successfully.
+18:49:01.775459 mike-virtualbox dbus-daemon[851]: [system] Failed to activate service 'org.freedesktop.timedate1': timed out (service_start_timeout=25000ms)
+18:49:01.776005 mike-virtualbox dbus-daemon[851]: [system] Activating via systemd: service name='org.freedesktop.timedate1' unit='dbus-org.freedesktop.timedate1.service' requested by ':1.548' (
+18:49:01.779544 mike-virtualbox systemd[1]: Starting systemd-timedated.service - Time & Date Service...
+18:49:01.907480 mike-virtualbox systemd[1]: Started systemd-timedated.service - Time & Date Service.
+18:49:01.907788 mike-virtualbox dbus-daemon[851]: [system] Successfully activated service 'org.freedesktop.timedate1'
+try 60, 40 ms: label 16:51, local 18:51
+  right again after about 28 s
+18:51:32.502184 mike-virtualbox dbus-daemon[851]: [system] Activating via systemd: service name='org.freedesktop.timedate1' unit='dbus-org.freedesktop.timedate1.service' requested by ':1.714' (
+18:51:32.506268 mike-virtualbox systemd[1]: Starting systemd-timedated.service - Time & Date Service...
+18:51:32.555926 mike-virtualbox systemd[1]: Started systemd-timedated.service - Time & Date Service.
+18:51:32.556726 mike-virtualbox dbus-daemon[851]: [system] Successfully activated service 'org.freedesktop.timedate1'
+18:51:32.639327 mike-virtualbox dbus-daemon[851]: [system] Activating via systemd: service name='org.freedesktop.timedate1' unit='dbus-org.freedesktop.timedate1.service' requested by ':1.716' (
+18:51:32.641320 mike-virtualbox systemd[1]: systemd-timedated.service: Deactivated successfully.
+18:51:57.641767 mike-virtualbox dbus-daemon[851]: [system] Failed to activate service 'org.freedesktop.timedate1': timed out (service_start_timeout=25000ms)
+18:51:57.642443 mike-virtualbox dbus-daemon[851]: [system] Activating via systemd: service name='org.freedesktop.timedate1' unit='dbus-org.freedesktop.timedate1.service' requested by ':1.716' (
+18:51:57.646201 mike-virtualbox systemd[1]: Starting systemd-timedated.service - Time & Date Service...
+18:51:57.704694 mike-virtualbox systemd[1]: Started systemd-timedated.service - Time & Date Service.
+18:51:57.705358 mike-virtualbox dbus-daemon[851]: [system] Successfully activated service 'org.freedesktop.timedate1'
+60 tries, 2 wrong
+
+# final build 7c6418c, 17:20-17:27Z
+Setting up indicator-datetime (15.10+21.04.20210304-0ubuntu6+unity4) ...
+indicator-datetime	15.10+21.04.20210304-0ubuntu6+unity4
+clean
+25c8928c7768673e8b751a9ef21ad170bd9bb42fbc48d9058b4ed357dc68444f  /home/mike/p4/indicator-datetime_15.10+21.04.20210304-0ubuntu6+unity4_amd64.deb
+  +0.07 s 19:22
+  +4.23 s 19:23
+  +0.07 s 19:23
+  +0.07 s 19:23
+Failed to parse bus message: Connection timed out
+36 restarts, 0 wrong
+36 restarts, 0 wrong
+
+# final build, other rows, 17:27-17:28Z
+zone Asia/Tokyo: label 02:27, date says 02:27
+zone America/New_York: label 12:27, date says 12:27
+zone Europe/Kyiv: label 19:27, date says 19:27
+timedated now: inactive
+changed after the service had ended itself: label 02:27, date says 02:27
+back: 19:27 19:27
+Created symlink '/run/systemd/system/dbus-org.freedesktop.timedate1.service' -> '/dev/null'.
+  +0.07 s 19:27
+  +4.42 s 19:28
+masked: label 19:28, date says 19:28
+Removed '/run/systemd/system/systemd-timedated.service'.
+Removed '/run/systemd/system/dbus-org.freedesktop.timedate1.service'.
+Timezone=Europe/Kyiv
+lrwxrwxrwx 1 root root 33 Dec 29 19:27 /etc/localtime -> ../usr/share/zoneinfo/Europe/Kyiv
+ordinary login: label 19:28, date says 19:28
+      1 ./src/timezone-timedated.cpp:193 Couldn't get timezone: GDBus.Error:org.freedesktop.systemd1.UnitMasked: Unit dbus-org.freedesktop.timedate1.service is masked.
+
+# MORE RECORDS OF +unity3, copied from the output of the session on 2026-12-29 (they were not written to a file when run)
+
+# tests/tzfine.sh 10 80 2, two passes, end 15:18:12Z; the second stopped early
+WRONG at 28 ms: label 15:16, local 17:16
+WRONG at 32 ms: label 15:16, local 17:16
+WRONG at 36 ms: label 15:16, local 17:16
+WRONG at 38 ms: label 15:16, local 17:16
+36 restarts, 4 wrong
+WRONG at 24 ms: label 15:17, local 17:17
+WRONG at 26 ms: label 15:17, local 17:17
+Failed to parse bus message: Connection timed out
+
+# tests/persist.sh, end 15:20:41Z
+try 3: label 15:18, local 17:18
++30 s: label 15:19, local 17:19
++60 s: label 15:19, local 17:19
++90 s: label 15:20, local 17:20
++120 s: label 15:20, local 17:20
+after somebody asked timedated: label 17:20, local 17:20
+
+# tests/first-label.sh, three starts, 16:52Z (time since the start, label)
+  +0.07 s 16:52
+  +0.12 s 18:52
+  +0.06 s 16:52
+  +0.10 s 18:52
+  +0.05 s 16:52
+  +0.10 s 18:52
+
+# cold start, 16:37Z, journal (seconds since the kernel started)
+[   49.618822] systemd[1]: Started systemd-timedated.service - Time & Date Service.
+[   82.316032] systemd[1]: systemd-timedated.service: Deactivated successfully.
+[  102.195247] systemd[1273]: Started indicator-datetime.service - Indicator Date & Time Backend.
+[  105.960717] systemd[1]: Starting systemd-timedated.service - Time & Date Service...
+
+# cold start, 16:54Z, a test unit that looks at the label about every 50 ms (epoch, seconds since the first look, label)
+1798563381.000 +0.00 18:56 (local 18:56)
+1798563420.105 +39.11 18:57 (local 18:57)
+
+# +unity4, COLD START, 18:05Z, the same test unit; the label from its first appearance on
+1798567595.954 +0.00 20:06 (local 20:06)
+1798567620.044 +24.09 20:07 (local 20:07)
+[   33.766127] systemd[1]: Started systemd-timedated.service - Time & Date Service.
+[   66.325543] systemd[1]: systemd-timedated.service: Deactivated successfully.
+[   88.464549] systemd[1247]: Started indicator-datetime.service - Indicator Date & Time Backend.
+[   93.994258] systemd[1]: Started systemd-timedated.service - Time & Date Service.
+[  124.084644] systemd[1]: systemd-timedated.service: Deactivated successfully.

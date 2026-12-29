@@ -840,3 +840,9 @@ unity-session 49.4+unity17 (UNITY-20261223-008). Source commit `ae5c8d6` on Ubun
 | Package | Patch / change | What it does | Upstream | Where | Status |
 |---|---|---|---|---|---|
 | unity-session | `Start nemo-desktop when the panel and the Launcher are there` (+unity17, `1ae9c94`, UNITY-20261223-008) | After some logins, mostly the first after switching on, the desktop icons stood too far to the left and too high, partly behind the Launcher. nemo-desktop is now started by a small script that waits until the place reserved for the panel or the Launcher is there and stays the same for half a second, 90 seconds at most. An autostart entry changed by hand in /etc is kept and does not get the wait. | none (ours); the cause in nemo is not known | [`research/UNITY-20261223-008-desktop-icons-shifted/`](research/UNITY-20261223-008-desktop-icons-shifted/) | published 2026-12-29 (snapshot unity-resolute-20261223-008) |
+
+indicator-datetime 15.10+21.04.20210304-0ubuntu6+unity4 (UNITY-20261229-007). Source commit `7c6418c` on Ubuntu-Unity-LifeSupport/indicator-datetime branch `a/UNITY-20261229-007`, on the published +unity3 `9a00446` (direct commits). Built on chroot snapshot 20261225T000000Z.
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| indicator-datetime | `Ask timedated for the time zone again if it left without an answer` (`aa1e9a9`) and `Start with the system's time zone instead of UTC` (`f8e49e4`), +unity4, UNITY-20261229-007 | The clock in the panel could show UTC instead of the local time after a login, for a moment or until something else asked for the time zone: it started with UTC and got the time zone from a service that ends itself when idle, and did not ask twice. | none (ours); Ayatana's version has the same code | [`research/UNITY-20261229-007-clock-utc/`](research/UNITY-20261229-007-clock-utc/) | published 2026-12-29 |

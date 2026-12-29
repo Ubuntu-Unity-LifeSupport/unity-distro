@@ -1,0 +1,21 @@
+UNITY-20261229-007: target test of indicator-datetime 15.10+21.04.20210304-0ubuntu6+unity4 (source 7c6418c), target-desktop,
+2026-12-29, 17:20-18:35 UTC
+
+The gated build itself, sha256 taken on target:
+  25c8928c7768673e8b751a9ef21ad170bd9bb42fbc48d9058b4ed357dc68444f  indicator-datetime_15.10+21.04.20210304-0ubuntu6+unity4_amd64.deb
+dpkg --verify clean. Before the cold start all other installed packages of ours equalled the published versions (59 compared).
+
+                                                       +unity3 (published)      +unity4
+Clock restarted while timedated ends, wrong clock      15 of 144                0 of 144              PASS
+First label after a start                              UTC, 3 of 3              right, 3 of 3         PASS
+First label after a cold start, one each               right                    right                 PASS
+Zone changed to Tokyo, New York and back               -                        follows               PASS
+The same after timedated had ended itself              -                        follows               PASS
+timedated masked                                       -                        right, one warning    PASS
+Ordinary login                                         -                        right                 PASS
+smoke.sh                                               -                        no difference         PASS
+
+During the two runs of smoke.sh a test build of notify-osd was installed. The rows are the implementer's, made with the scripts in
+tests/; records in gate/rows.txt.
+
+NOT TESTED: how often the clock is wrong by itself at a login; a suspend.
