@@ -95,3 +95,8 @@ An independent review is in [verifier.md](verifier.md): PASS WITH NOTES.
 - Source: commit 6764782 on Ubuntu-Unity-LifeSupport/lightdm branch
   `b/UNITY-20261222-001`, on the published +unity3 9c73141.
 - Build: build-gate/ (chroot snapshot 20261218T000000Z, no extra packages).
+- Database backup: `/home/claude/backups/UNITY-20261222-001-20261229T120833Z`, 14 files, complete, equal to live; list sha256 `b39186892ef6dfb82414697e5de0dcc5fa10580b633b57d5998e395ae13ce1c7`.
+- Snapshot `unity-resolute-20261222-001`: the live `unity-resolute-20261229-001` plus the source, seven .deb and three
+  .ddeb of +unity4, nothing removed or changed (gate/snapshot-diff.txt); pool files equal the manifest
+  (gate/pool-check.txt).
+- New binary names against the live publication: none.

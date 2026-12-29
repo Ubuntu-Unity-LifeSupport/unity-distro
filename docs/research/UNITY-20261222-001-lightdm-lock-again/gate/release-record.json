@@ -1,0 +1,30 @@
+{
+ "task_id": "UNITY-20261222-001",
+ "package": "lightdm",
+ "target_series": "resolute",
+ "candidate_version": "1.32.0-6ubuntu4+unity4",
+ "source_commit": "6764782d4d60770c4434cb81786af1eee3783348",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/b/UNITY-20261222-001",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261222-001-lightdm-lock-again/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "PASS WITH NOTES, REVIEWED: the verifier read the code, the build and its manifest and recomputed the target rows from the raw logs; it operated no machine and ran no test. Not covered by a target row: a display server that does not get ready, locking at the login screen, guest sessions, remote seats, other greeters",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261222-001-lightdm-lock-again/gate/target-test.txt",
+  "debs": {
+   "liblightdm-gobject-1-0_1.32.0-6ubuntu4+unity4_amd64.deb": "928f70d7cb693d95b7c2ba59b55c790280031d3d6bde00dde1485190b4552cfa",
+   "lightdm_1.32.0-6ubuntu4+unity4_amd64.deb": "07157c4e274b4dad1e97cfe5e2538b5935ef8e5b44acddb459a3004d4effd728"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261222-001-lightdm-lock-again/README.md",
+  "verification_record": "docs/research/UNITY-20261222-001-lightdm-lock-again/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}
