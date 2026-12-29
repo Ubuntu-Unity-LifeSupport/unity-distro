@@ -816,3 +816,9 @@ unity-settings-daemon 15.04.1+21.10.20220802-0ubuntu7+unity21 (UNITY-20261229-00
 | Package | Patch / change | What it does | Upstream | Where | Status |
 |---|---|---|---|---|---|
 | unity-settings-daemon | `background: draw the wallpaper if the session is running already` (+unity21, `a8be050`, UNITY-20261229-001) | The wallpaper plugin waited for the session manager's signal SessionRunning, which is sent once and could come before the daemon listened; then the desktop could stay black. It now also asks `IsSessionRunning` once, after listening. | none (ours); mate-settings-daemon draws at its start and does not wait | [`research/UNITY-20261229-001-wallpaper-missing-after-login/`](research/UNITY-20261229-001-wallpaper-missing-after-login/) | published 2026-12-29 (snapshot unity-resolute-20261229-001) |
+
+unity-session 49.4+unity17 (UNITY-20261223-008). Source commit `ae5c8d6` on Ubuntu-Unity-LifeSupport/unity-session branch `a/UNITY-20261223-008`, on the published +unity16 `cf91d44` (native, two commits). Built on chroot snapshot 20261225T000000Z.
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| unity-session | `Start nemo-desktop when the panel and the Launcher are there` (+unity17, `1ae9c94`, UNITY-20261223-008) | After some logins, mostly the first after switching on, the desktop icons stood too far to the left and too high, partly behind the Launcher. nemo-desktop is now started by a small script that waits until the panel and the Launcher have reserved their place, 90 seconds at most. An autostart entry changed by hand in /etc is kept and does not get the wait. | none (ours); the cause in nemo is not known | [`research/UNITY-20261223-008-desktop-icons-shifted/`](research/UNITY-20261223-008-desktop-icons-shifted/) | built, not published |

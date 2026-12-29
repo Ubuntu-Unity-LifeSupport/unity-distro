@@ -1,7 +1,7 @@
 # UNITY-20261223-008: desktop icons shifted after a login
 
-Status: change built (unity-session 49.4+unity17, `ae5c8d6`), not published.
-The rows below marked "owed" are still to be run.
+Status: change built and tested (unity-session 49.4+unity17, `ae5c8d6`), not
+published.
 
 Reported outside as "icons behind the Launcher at login, sometimes".
 
@@ -19,9 +19,9 @@ Published stack, target-desktop, one monitor, 1280x800, 2026-12-29.
 
 | Login | Wrong |
 |---|---|
-| cold, 60 icons, automatic arrangement | 2 of 2 |
+| cold, 60 icons, automatic arrangement | 5 of 5 |
 | cold, 5 icons, automatic arrangement | 0 of 1 |
-| cold, 5 icons, places by hand | 9 of 13 |
+| cold, 5 icons, places by hand | 10 of 14 |
 | warm, 8 or 60 icons, automatic, Launcher left or at the bottom | 0 of 9 |
 | warm, places by hand | 1 of 5 |
 
@@ -41,14 +41,16 @@ touched.
 
 Not found to the end.
 
-- In the eleven wrong cold logins nemo-desktop started between 2.9 s before and
-  1.4 s after compiz, in the five right ones 2.7 to 6.5 s before it. So the
-  order alone does not decide it. The work area was set 8 to 34 s after
-  nemo-desktop's start (fourteen logins with times).
+- In the fifteen wrong cold logins nemo-desktop started between 2.9 s before
+  and 1.4 s after compiz, in the five right ones 2.7 to 6.5 s before it. So
+  the order alone does not decide it.
+- In a wrong login the Launcher was moved to the bottom and back: all icons
+  went to their right places. So nemo-desktop follows later changes and only
+  misses the one at its start.
 - nemo reads the margins when its window is realized
   (`nemo-desktop-icon-grid-view.c`, `realized_callback`), and follows later
   changes of `_NET_WORKAREA`: moving the Launcher in a running session moves
-  the icons. A lost event at its start is a guess.
+  the icons. How the one at its start gets lost is not known.
 - Started when the work area was right, nemo-desktop placed the icons right in
   3 of 3; by reading it has to.
 - compiz ended and restarted in a session does not shift the icons (one try).
@@ -86,27 +88,44 @@ of our packages. An outside patch for it exists and was not tested.
 `tests/wait-cases.sh SCRIPT` runs the script with stand-ins for xprop, xrandr
 and nemo-desktop and shortened limits: 8 cases, all as intended.
 
-Run on target, 2026-12-29:
+Run on target, 2026-12-29. Pictures were taken from outside the machine.
 
-- COLD STARTS, five icons with places by hand, alternating (row 1):
+- COLD STARTS, alternating (row 1):
 
-  | | right | wrong |
+  | icons | 49.4+unity17 right | 49.4+unity16 right |
   |---|---|---|
-  | 49.4+unity17 | 6 | 0 |
-  | 49.4+unity16 | 2 | 4 |
+  | 5, places by hand | 7 of 7 | 2 of 7 |
+  | 60, automatic arrangement | 3 of 3 | 0 of 3 |
 
   With +unity17 nemo-desktop itself started 0.8 to 1.7 s after the final work
-  area, which came 18 to 34 s after unity-settings-daemon's start. Once the
-  area came 18.5 s after the script's start, the longest wait.
+  area. The area came at most 25 s after the script's start.
+  Stacks: the first six pairs with lightdm +unity3 and light-locker +unity7,
+  the seventh and the first pair of the 60 with lightdm +unity4, from the
+  second pair of the 60 on also light-locker +unity9.
 - WORK AREA LATER THAN THE 30 S LIMIT (row 2, `tests/late-area.sh`): compiz
   started 31, 32 and 45 s late by a start delay; warm logins, icons right in 3
   of 3. By the limit nemo-desktop started before the area came; its own start
   was not noted. This shows that running into the limit did no harm in these
-  three, not that it cannot.
-- LEFT OUT: one more run in which a full area stayed for 100 s. It was made by
-  freezing compiz with SIGSTOP, which was outside what is allowed on the test
-  machines, and does not count. The 90 s limit rests on the stand-in cases and
-  on reading.
+  three, not that it cannot. A further run, with a full area that stayed for
+  100 s, was made by freezing compiz without asking first and is left out. The
+  90 s limit rests on the stand-in cases and on reading.
+- Row 3: see "Cause", the Launcher moved in a wrong login.
+- WARM LOGINS with +unity17 (row 4, `tests/warm-login.sh`): right 9 of 9 looked
+  at, 4 with 60 icons and 5 with places by hand; one more was not looked at.
+  The script starts nemo-desktop 0.8 to 1.4 s after its own start, 2.6 s in one
+  login, where the area came late.
+- Row 5, one warm login each: Launcher at the bottom, Launcher hidden, scale 2:
+  the offset is right. At scale 2 the places by hand no longer fit the smaller
+  desktop and nemo pushes icons together, which is its own doing.
+- Row 6: nemo-desktop ended by a signal: back within 6 s, started by the
+  session manager without the wait being noticeable. Logout during the wait:
+  the script is gone. The session itself ended only after the artificial start
+  delay of compiz, the same with +unity16.
+- Row 7 (`tests/rows.sh 7`): icons switched off during the wait ends the
+  script; switched on again starts it, and nemo-desktop runs once the area is
+  there. Off and on afterwards works too.
+- Row 8: "show in folder" opens a file window during the wait and after it,
+  served by plain nemo both times.
 - CHANGED AUTOSTART ENTRY (row 9, `tests/conffile.sh`), `Hidden=true` added to
   the entry in /etc by hand, then the upgrade from +unity16 to +unity17:
   - in a terminal dpkg asks its usual question ("Modified (by you or by a
@@ -119,17 +138,11 @@ Run on target, 2026-12-29:
     kept without a question.
   Who keeps an own version does not get the wait. An unchanged entry is
   replaced without a question (seen at each change to +unity17).
-- `scripts/smoke.sh` the same before and after the series, with the published
-  version installed again.
-
-Owed on target:
-
-1. the seventh pair of cold starts; 60 icons automatic, 3 with the change
-3. without the change, a wrong login: the Launcher moved in it
-4. warm logins, both arrangements, 5 each; time from the panel to the icons
-5. Launcher at the bottom, hidden, scale 2
-6. nemo-desktop ended by a signal; logout during the wait
-7. desktop icons switched off during the wait and on again
-8. "show in folder" during and after the wait
-10. two monitors as far as the VM allows
-11. smoke.sh with the change installed
+- Row 10: the VM has one output. One screen divided into two logical monitors
+  (`xrandr --setmonitor` before the session): the left one, with Launcher and
+  panel, is right; the right half is not redrawn in that setup and says
+  nothing. Two real monitors: not tested.
+- Row 11, `scripts/smoke.sh` with +unity17 against the morning (`gate/`): one
+  line more, "nemo-desktop" beside "/usr/bin/nemo-desktop". It is one process
+  in both versions, called by its short name now; the second name is a helper
+  of gtk-nocsd that runs with +unity16 too.
