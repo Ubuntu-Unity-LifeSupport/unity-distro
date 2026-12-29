@@ -30,3 +30,7 @@ smoke.sh against the run before the release:
 > notify-osd-unity                                         ran and ended
 73a74
 > /usr/bin/python3 /usr/share/apport/apport-gtk
+
+The two differences are not of this package: notify-osd was put back from a test build to the published version in the same
+minute, and the maintainer script of notify-osd ends the running program (UNITY-20261229-010); the crash dialog is from
+signals sent to notify-osd in rows of that task.
