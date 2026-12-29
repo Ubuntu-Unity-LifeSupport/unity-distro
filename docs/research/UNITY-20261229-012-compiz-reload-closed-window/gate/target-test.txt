@@ -1,0 +1,27 @@
+UNITY-20261229-012: target test of compiz 1:0.9.14.2+25.10.20250930-0ubuntu3+unity6, target-desktop-2, 2026-12-29, 20:19-22:00 UTC
+
+The gated build (package commit 0c59fb1, built 20:02-20:17 UTC, 1439 of 1439 unit tests). sha256 of the six installed files, taken with sha256sum on the builder and on the target after the copy
+(../raw/debs-sha256-builder.txt, debs-sha256-target.txt: equal):
+cee185ed07e091ce30b463cc327da217dcf7a272999b10f545988f8e938a9221  compiz_0.9.14.2+25.10.20250930-0ubuntu3+unity6_all.deb
+83ed2ed78ea314c8f61126053aabeb0c35fef85d430818b2183165169f38282a  compiz-core_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.deb
+af1a7687efab2ba138a0ad0604ad72d358ffd1a9b63aa3310ae972ffa6d00ed0  compiz-gnome_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.deb
+6a063523fe096d2c0dda0a18b2ca3d72a0269fb8df3d9c7d181ce6f812ae994c  compiz-plugins-default_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.deb
+ae36da872bcd5f772e9a01819b03adca49d4d5f2b4caa109de95fe460eae8f1a  libcompizconfig0_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.deb
+2fbf8d20c73d6de06e278904ab910a3dcf85fc2e1645ca904fcd0a59964404a4  libdecoration0t64_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.deb
+
+apt-get install --no-remove, simulation first: six upgrades, nothing removed (../raw/install.txt). After it, of our installed packages only these six and indicator-datetime (one version behind; not touched by this change)
+differed from the published ones (../raw/stackcmp-after.txt). Then a new boot and login. The installed core library was compared by md5 with the one in the package: equal. Clock NTP synchronized, equal to the builder's at the end.
+
+Rows (numbers as in the card):
+- 6. smoke on the published Unity +unity31, before the installation and after it with a new login: equal, except that an apport window for an earlier crash is gone (../raw/smoke-before.txt, smoke-after.txt).
+- 1. on the published Unity: 40 closes with a switch during the 2 s animation, 6 reloads, no crash (../raw/after-published-forty.txt). Fifteen single tries before it, and one of row 3, had no reload and test nothing, one more was broken off (../raw/void-*.txt). A fault of the published Unity (UNITY-20261229-006), which carries out only some of the switches.
+- void-plugin-after-animation-no-reload.txt ends with another process number of compiz: my next script restarted the session at that moment; it is no crash.
+- For a reload at every switch unity +unity32 (a test build, not published) was installed for rows 2 to 5, new boot and login, core library again the same:
+  2. 6 of 6 without a crash, two reloads each, no closed window kept (../raw/after-1.txt to after-6.txt).
+  3. 6 reloads, compiz kept its process number (../raw/after-plugin-after-animation.txt).
+  4. 3 x 40 switches with a window closed just before each: 120 reloads, no crash, no kernel line (../raw/after-short-animation.txt).
+  4a, 4b, 4c. three windows at once 10 times, a new window with the same number 5 times, 100 switches without closing: no crash (../raw/after-three-windows-and-same-number.txt, after-100-no-window-closed.txt).
+  5. a closing animation without a reload plays on and ends (../raw/closing-2s.png, closing-over.png).
+- /var/crash at the end: no compiz file (looked at by hand, no raw file; so was the md5 comparison). Older ones were moved away before the rows, so that a new one could not be hidden.
+
+Not tested: real hardware.
