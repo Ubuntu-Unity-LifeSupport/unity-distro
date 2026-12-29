@@ -1,7 +1,7 @@
 # UNITY-20261223-008: desktop icons shifted after a login
 
-Status: change built and tested (unity-session 49.4+unity17, `ae5c8d6`), not
-published.
+Status: published 2026-12-29 (unity-session 49.4+unity17, `ae5c8d6`), checked on
+target.
 
 Users have seen it now and then; found again on our test machine.
 

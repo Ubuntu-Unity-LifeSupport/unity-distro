@@ -1,0 +1,12 @@
+UNITY-20261223-008: live check of unity-session 49.4+unity17, target-desktop, 2026-12-29, 15:47-15:55 UTC
+
+Published 2026-12-29 (snapshot unity-resolute-20261223-008, write-once record sha256
+4358ad0e0d4b334ed3fa80d8213b48620bdfbb6dc249a860662d91aaf86bcf06).
+
+- target ran the published +unity16; then apt update and an upgrade from the repository, simulated before with
+  --no-remove: unity-session and one Ubuntu library upgraded, nothing removed. The downloaded deb has the gate's sha256
+  (7a4b8e4b...); dpkg --verify clean; the unchanged autostart entry was replaced without a question. All 59 installed
+  packages of ours equal the published versions.
+- One cold start with five icons placed by hand: all in their places (looked at).
+
+Result: PASS.
