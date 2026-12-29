@@ -23,18 +23,20 @@ and expects that the next notification starts the program again through D-Bus.
 ## Shown on the published +unity2
 
 `gate/published-500.txt`, 2026-12-29: 510 plain notifications in two parts. The
-process ended about 10 s after the last full-screen window had closed, unit
-inactive, result success. `notify-send` then said: "The name
+process was gone when looked at 14 s after the last full-screen window had
+closed, unit inactive, result success. `notify-send` then said: "The name
 org.freedesktop.Notifications was not provided by any .service files". Three
 presses of the volume key changed the volume and showed nothing. After
-starting the program by hand the same keys showed the bubble.
+starting the program by hand the same keys showed the bubble
+(`gate/pictures/`).
 
 ## Change
 
 - `debian/patches/0003-Don-t-quit-after-500-notifications.patch` takes the
   forced end out. Only deletions.
 - `debian/patches/0004-Drop-a-bubble-s-animation-handlers-with-the-bubble.patch`:
-  the crash named above. The core shows it in a handler called by the timer of
+  a crash seen in the measurement below, on a test build that shows bubbles for
+  0.3 s and with 200 changes a second. The core shows it in a handler called by the timer of
   an animation, for a bubble that no longer exists. The handlers are now
   connected with the bubble's life. No test shows this one: it would have to
   flood the program. A person holding the volume keys did not cause the crash on
@@ -48,7 +50,8 @@ starting the program by hand the same keys showed the bubble.
 
 `on-failure` and not `always`: the ends with success that are left in `main.c`
 mean that another program has the name org.freedesktop.Notifications or takes
-it over. Then that one shows the notifications.
+it over. Then that one shows the notifications. An end by SIGTERM (`killall
+notify-osd`) counts as success too: as before, it is gone until the next login.
 
 gtk-nocsd is loaded into the session's GTK 3 programs. Its helper starts a
 crashed program again, without gtk-nocsd, but only once and only if a window
@@ -93,10 +96,11 @@ On the test machine, 2026-12-29 (`gate/rows.txt`, `gate/rows-before.txt`,
 | update of the package in a running session | the process ends, `notify-send` fails | the old process goes on, bubbles and volume key work |
 | the same, from +unity3 to a later test build | - | the same |
 | crash before the first bubble | gone until the next login | back after about 1 s |
-| crash after a bubble | back once (gtk-nocsd), then gone | back each time |
+| crash after a bubble | back once (gtk-nocsd), then gone | back each time, 3 of 3 |
+| seven crashes in a row, about 5 s apart | - | back each time |
 | ended five times within 10 s | - | systemd gives up; gone until the next login |
 | another program has the name, or takes it over | - | notify-osd ends, no loop |
-| new login | - | one process |
+| new login | - | one process, the new one |
 | message while locked (light-locker) | - | not on the lock screen, shown after unlocking |
 | volume keys held and pressed quickly, three rounds | no crash | not repeated |
 | smoke.sh | - | nothing lost; the lists differ by update-notifier, which starts minutes after a login, and by the image loader of a bubble |

@@ -68,3 +68,30 @@ clean
 (true,)
 tty8
 At the lock the screen showed the login screen only; after unlocking the bubble "While locked, secret text" (pictures looked at).
+
+## a new login, then ended by SIGSEGV eleven times (crash.sh), 20:15-20:16Z
+  12073 /usr/libexec/notify-osd
+after a new login: notify-osd	0.9.35+20.04.20191129-3+unity3, processes:   13191 вт гру 29 22:14:31 2026 /usr/libexec/notify-osd
+6926078c68ffa37ef118d5e4f4d8bd474c05e52316e22cb82f7d20403494d87a
+notify-osd	0.9.35+20.04.20191129-3+unity3
+22:15:10 before the first bubble: ended 14461, now 14671, ActiveState=active NRestarts=1
+   notify-send: ok
+   notify-send: ok
+22:15:32 after a bubble, 1: ended 14803, now 14817, ActiveState=active NRestarts=0
+   notify-send: ok
+22:15:44 after a bubble, 2: ended 14817, now 15204, ActiveState=active NRestarts=1
+   notify-send: ok
+22:15:54 after a bubble, 3: ended 15204, now 15229, ActiveState=active NRestarts=1
+   notify-send: ok
+22:16:06 in a row, 1: ended 15229, now 15427, ActiveState=active NRestarts=2
+22:16:11 in a row, 2: ended 15427, now 15516, ActiveState=active NRestarts=3
+22:16:17 in a row, 3: ended 15516, now 15604, ActiveState=active NRestarts=4
+22:16:22 in a row, 4: ended 15604, now 15697, ActiveState=active NRestarts=5
+22:16:28 in a row, 5: ended 15697, now 15787, ActiveState=active NRestarts=6
+22:16:33 in a row, 6: ended 15787, now 15875, ActiveState=active NRestarts=7
+22:16:39 in a row, 7: ended 15875, now 15969, ActiveState=active NRestarts=8
+   notify-send: ok
+
+## smoke.sh
+smoke-after.txt is a second run (20:12Z). The first, at 20:10Z, also listed the failed unit update-notifier-crash.service: the crash dialog for
+the ends made by these scripts, which was closed by a signal. That unit was reset before the second run.

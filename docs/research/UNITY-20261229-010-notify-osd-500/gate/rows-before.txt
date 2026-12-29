@@ -50,3 +50,9 @@ Result=success
 21:38:55 after crash 2 (of 19122): 19180/notify-osd | ActiveState=active Result=success NRestarts=2
    notify-send: ok
 21:39:00 end: 19235/notify-osd | ActiveState=active Result=success NRestarts=0
+
+# published +unity2, ended by SIGSEGV before the first bubble, 19:37Z (copied from the output of the session; the lines for SIGTERM and SIGKILL
+# after it: the same end, no notifications)
+21:37:20.308 before SEGV: 18325/notify-osd | ActiveState=active Result=success NRestarts=0
+21:37:23.378 after SEGV:  | ActiveState=failed Result=core-dump NRestarts=0
+Failed to show notification: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Notifications was not provided by any .service files
