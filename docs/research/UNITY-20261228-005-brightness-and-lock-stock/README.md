@@ -6,11 +6,13 @@ Versions: unity 7.7.1+26.04.20260306-0ubuntu3, unity-session 49.4, cinnamon-sess
 
 ## Answer
 
-- **The lock by time does not work, and light-locker is not the cause.** The session does not lock, whatever the panel says.
+- **The lock by time does not work.** The session does not lock, whatever the panel says. light-locker is not running there (it aborts at the login). A living light-locker alone does not bring the lock by time back either: MEASURED on 2026-12-29, see [light-locker-by-time.md](light-locker-by-time.md).
+  The earlier sentence that light-locker "is not the cause" rested on reading and stays withdrawn in that form: light-locker locks properly when the X screen saver starts, but unity-settings-daemon sets that timeout to 0 every 2 minutes.
+  Check: `xset q` right after the login and again three minutes later, timeout 600 and then 0.
 - **The lock by key, menu and `loginctl` works.** Unity's own lock screen does it, and the password opens. light-locker aborts and takes no part.
 - **Two changes together bring the lock by time back:** unity-settings-daemon offers its idle monitor under Muffin's name, and cinnamon-session takes the panel's value ("the pair" below).
 - **The dark screen needs `SessionIsActive` as well** (issue 215, not our finding), and with it the computer also suspends by itself.
-- **light-locker's two patches alone should not be offered for this.** They do not bring the lock by time back, and they put a second locker beside Unity's.
+- **light-locker's two patches alone should not be offered for this.** They put a second locker beside Unity's. They do not bring the lock by time back either (measured 2026-12-29).
 
 ## Unmodified Ubuntu
 
@@ -44,7 +46,7 @@ The state was looked at every 3 s, so the times are upper bounds.
 | Change on top of unmodified Ubuntu | Lock by key, menu, `loginctl` | Lock by time |
 |---|---|---|
 | (b) cinnamon-session 6.4.2-1 with only the patch that adds `SessionIsActive` (test build) | as before, 1 run each | **no**: 101 s with either value at 60 s |
-| (a) light-locker with only patches 0003 and 0004 (our old 1.8.0-3ubuntu4+unity2) | light-locker stays alive. Super+L and the menu: Unity's lock screen. Ctrl+Alt+L and `loginctl`: LightDM's login screen. One password each, 1 run each | not measured (the row was void) |
+| (a) light-locker with only patches 0003 and 0004 (our old 1.8.0-3ubuntu4+unity2) | light-locker stays alive. Super+L and the menu: Unity's lock screen. Ctrl+Alt+L and `loginctl`: LightDM's login screen. One password each, 1 run each | **no**: panel at 60 s, 200 s without input (2026-12-29, 1 run) |
 
 (a) leaves two lockers, and which one comes depends on the key. A second password was not seen.
 
@@ -103,7 +105,6 @@ the session started by gdm3 may have been GNOME's; that is a guess. Worth asking
 
 ## Owed
 
-- (a): the lock by time.
 - "Lock when suspending" on unmodified Ubuntu.
 - Real hardware: everything here is one virtual machine.
 
@@ -111,7 +112,7 @@ the session started by gdm3 may have been GNOME's; that is a guess. Worth asking
 
 - (b), first start: the session was still the old one. Not counted.
 - (a), first block: the keys came before Unity was ready. Repeated in the same session; the table has the repetition.
-- (a), lock by time: the login screen of the row before was still up.
+- (a), lock by time: the login screen of the row before was still up. Repeated properly on 2026-12-29.
 - The first screen rows of the baseline and the pair and the pair's first suspend row: without the kernel parameter unity-settings-daemon saves no power in a virtual machine.
 
 Rows and logs: [rows.md](rows.md). The builder went down at 11:01Z; the long rows were driven by a script on the test machine itself and their logs end with DONE.
