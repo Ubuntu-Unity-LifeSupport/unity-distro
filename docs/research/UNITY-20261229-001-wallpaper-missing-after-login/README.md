@@ -21,7 +21,7 @@ started by systemd, and the session manager does not wait for it.
 The daemon subscribes to the session manager's signals when it takes its bus
 name, and then loads the plugins in one go. A signal that comes during the
 loading waits in the queue and reaches the plugin. One that was sent before
-the subscription is lost, and then nothing draws the wallpaper.
+the subscription is lost, and then the plugin does not draw.
 
 In a black session the root window had no `_XROOTPMAP_ID` at all, and the
 session manager answered `IsSessionRunning` with true.
@@ -30,13 +30,15 @@ No other plugin of the daemon waits for this signal.
 
 ## How often, published +unity20
 
-Warm logins on target-desktop, one monitor.
+Warm logins on target-desktop, one monitor; the last row from a powered-off
+machine, with a busy disk.
 
 | Login | Without wallpaper |
 |---|---|
 | test user, no process left from before | 0 of 30 (20 of them with a listener on the session bus) |
-| test user, out and in again at once | 0 of 11 |
+| test user, out and in again at once | 0 of 11 (in the first the user services had ended already) |
 | user with an ssh session open, whose user services stay alive | 6 of 15 (3 of them with a listener: 2) |
+| cold start with autologin, nobody logged in by ssh before | 0 of 5 |
 
 Withdrawn: a first note gave ordinary logins "a margin of one or two tenths of
 a second", measured against the moment the daemon takes its bus name. In the
@@ -50,7 +52,10 @@ draw, the handler for a change of the `draw-background` key. The message
 `setup_bg: assertion 'manager->priv->bg == NULL' failed` is seen at some
 logins, on the published version too, and says that the plugin was set up
 twice; what caused it is not known. In five more logins with a watch on dconf
-nobody wrote the key, and the message did not appear.
+nobody wrote the key, and the message did not appear. A guess of the
+verifier: dconf reports "everything may have changed" when the database was
+written to while a watch was being set up; that would call the handler without
+a write to the key. Not checked in dconf's source.
 
 ## Repair
 
@@ -65,14 +70,16 @@ desktop itself.
 
 ## Rows with the repair
 
-Test package +unity20+testonly8 (package commit a8be050), warm logins on
-target-desktop.
+Test package +unity20+testonly8 (package commit a8be050), and the release
+build +unity21 (4c4c95a) where it is named; target-desktop.
 
 | Row | Result |
 |---|---|
 | user with an ssh session open | wallpaper 14 of 14 (before: 9 of 15) |
-| out and in again at once | 11 of 11 |
+| out and in again at once | 10 of 10 with the user services still alive, and 2 of 2 where they had ended |
 | no process left from before | 5 of 5 |
+| the release build +unity21, user with an ssh session open | 6 of 6 |
+| the release build +unity21, cold start with autologin | 5 of 5 |
 | order on the bus, six more logins with a listener | wallpaper 6 of 6. Five times the signal came before the question and the answer was "true"; once the answer was "false" and the signal came 0.25 s later |
 | how it is drawn | as before: the picture once, then one fade, 1.4 to 1.9 s together. One login of 14 drew the picture twice before the fade, with the assertion message named above |
 | wallpaper changed in the settings and back | drawn, seen in a picture of the screen |
@@ -81,6 +88,4 @@ target-desktop.
 
 One login of the row "out and in" was void: the script typed the password
 before the login screen was ready, the login failed, and there was no session.
-It was repeated.
-
-Not run yet: cold logins, before and after.
+It is not in the counts.
