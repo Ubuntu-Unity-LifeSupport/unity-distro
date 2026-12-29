@@ -1,0 +1,23 @@
+UNITY-20261229-010: target test of notify-osd 0.9.35+20.04.20191129-3+unity3 (source e51d97b), target-desktop,
+2026-12-29, 20:03-20:16 UTC
+
+The gated build itself, sha256 taken on target:
+  6926078c68ffa37ef118d5e4f4d8bd474c05e52316e22cb82f7d20403494d87a  notify-osd_0.9.35+20.04.20191129-3+unity3_amd64.deb
+dpkg --verify clean.
+
+                                                       +unity2 (published)      +unity3
+510 notifications in one session                       gone, notify-send fails  same process, works    PASS
+Update of the package in a running session             gone, notify-send fails  old process goes on    PASS
+Crash before the first bubble                          gone                     back after about 1 s   PASS
+Crash after a bubble                                   back once, then gone     back, 3 of 3           PASS
+Seven crashes in a row, about 5 s apart                -                        back each time         PASS
+Five ends within 10 s                                  -                        systemd gives up       as designed
+Another program has the name, or takes it over         -                        ends, no loop          PASS
+New login                                              -                        one process, the new   PASS
+Message while locked (light-locker)                    -                        shown after unlocking  PASS
+smoke.sh                                               -                        nothing lost           PASS
+
+One run each. Every crash in these rows was made by the scripts (a signal to the program). The rows are the implementer's; records in
+gate/rows.txt, gate/rows-before.txt, gate/published-500.txt.
+
+NOT TESTED: a session of days, Orca, the lock of Unity itself, the crash repaired by patch 0004.

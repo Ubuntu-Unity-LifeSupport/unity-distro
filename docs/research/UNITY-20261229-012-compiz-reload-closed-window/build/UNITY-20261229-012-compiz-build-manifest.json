@@ -1,0 +1,312 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261229-012",
+  "package": "compiz",
+  "candidate_version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6",
+  "target_series": "resolute",
+  "source_repo": "/home/claude/work/b/unity-distro-1229-012/packages/compiz",
+  "source_commit": "0c59fb1965b2bf7437af729ae1bc9c3293e9868a",
+  "source_tree_hash": "87c7074ca7ec063907db531492574004003f8105",
+  "build_command": [
+    "sbuild",
+    "-d",
+    "resolute",
+    "--no-clean-source",
+    "--verbose",
+    "--dpkg-source-opt=-i",
+    "--dpkg-source-opt=-I",
+    "--chroot-mode=unshare",
+    "--chroot=/home/claude/.cache/sbuild/chroots/resolute-amd64-20261225T000000Z.tar.zst"
+  ],
+  "build_started": "2026-12-29T20:02:11.165078+00:00",
+  "build_finished": "2026-12-29T20:19:40.276981+00:00",
+  "result": "PASS",
+  "log": {
+    "file": "UNITY-20261229-012-compiz-1:0.9.14.2+25.10.20250930-0ubuntu3+unity6-sbuild.log",
+    "sha256": "8c31754fa56c0736dee6bc24e769272ad738d2744ec327c5a624a9db1a774b93"
+  },
+  "artifacts": [
+    {
+      "file": "compiz_0.9.14.2+25.10.20250930-0ubuntu3+unity6.dsc",
+      "sha256": "fe534caec317c108f811c9c00a0c28259d82d34bbdc77930938cbb463d1b0ace",
+      "size": 3253,
+      "kind": "source",
+      "package": "compiz",
+      "version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6"
+    },
+    {
+      "file": "compiz_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.changes",
+      "sha256": "f077573766a6bc77c5d7821ab594cf150bb10b17882e766f6e9386ad46790559",
+      "size": 12046,
+      "kind": "changes"
+    },
+    {
+      "file": "compiz_0.9.14.2+25.10.20250930-0ubuntu3+unity6.tar.xz",
+      "sha256": "ff7f5dc3c645f5056339025d839c46f979305677a7583739a8e633000ff9fb7c",
+      "size": 4124304,
+      "kind": "source_file",
+      "package": "compiz",
+      "version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6"
+    },
+    {
+      "file": "compiz-core-dbgsym_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.ddeb",
+      "sha256": "ae8670675ca484ca1df83ad1f5d54d9b8795e8022d5b1bd06c8284cb1a0a4a24",
+      "size": 4373948,
+      "kind": "binary",
+      "package": "compiz-core-dbgsym",
+      "version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6",
+      "architecture": "amd64"
+    },
+    {
+      "file": "compiz-core_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.deb",
+      "sha256": "83ed2ed78ea314c8f61126053aabeb0c35fef85d430818b2183165169f38282a",
+      "size": 1073546,
+      "kind": "binary",
+      "package": "compiz-core",
+      "version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6",
+      "architecture": "amd64"
+    },
+    {
+      "file": "compiz-dev_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.deb",
+      "sha256": "2b4a77ce2bfd6a94620fd22c865cb4dbcc6a242f64626e391f4a52e9247e53f7",
+      "size": 117044,
+      "kind": "binary",
+      "package": "compiz-dev",
+      "version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6",
+      "architecture": "amd64"
+    },
+    {
+      "file": "compiz-gnome-dbgsym_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.ddeb",
+      "sha256": "612f182139f12afbf658229f1b39ddfe0483e81a1b6828a95a6f85b747f10892",
+      "size": 301512,
+      "kind": "binary",
+      "package": "compiz-gnome-dbgsym",
+      "version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6",
+      "architecture": "amd64"
+    },
+    {
+      "file": "compiz-gnome_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.deb",
+      "sha256": "af1a7687efab2ba138a0ad0604ad72d358ffd1a9b63aa3310ae972ffa6d00ed0",
+      "size": 157666,
+      "kind": "binary",
+      "package": "compiz-gnome",
+      "version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6",
+      "architecture": "amd64"
+    },
+    {
+      "file": "compiz-mate_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.deb",
+      "sha256": "e0bd9f9f6dc3d8dcfce94d63af07c606fd09c64ae221be3212c5614e705df580",
+      "size": 7454,
+      "kind": "binary",
+      "package": "compiz-mate",
+      "version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6",
+      "architecture": "amd64"
+    },
+    {
+      "file": "compiz-plugins-dbgsym_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.ddeb",
+      "sha256": "530bbae751df045ca8dbed22426ff556ba7861eebd53bd75ac2da91e043c7080",
+      "size": 20141960,
+      "kind": "binary",
+      "package": "compiz-plugins-dbgsym",
+      "version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6",
+      "architecture": "amd64"
+    },
+    {
+      "file": "compiz-plugins-default-dbgsym_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.ddeb",
+      "sha256": "81e3f534836bd7742097330ea17cc6eb68891fdad4e139388547cd85d777a004",
+      "size": 13958050,
+      "kind": "binary",
+      "package": "compiz-plugins-default-dbgsym",
+      "version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6",
+      "architecture": "amd64"
+    },
+    {
+      "file": "compiz-plugins-default_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.deb",
+      "sha256": "6a063523fe096d2c0dda0a18b2ca3d72a0269fb8df3d9c7d181ce6f812ae994c",
+      "size": 1035280,
+      "kind": "binary",
+      "package": "compiz-plugins-default",
+      "version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6",
+      "architecture": "amd64"
+    },
+    {
+      "file": "compiz-plugins-extra_0.9.14.2+25.10.20250930-0ubuntu3+unity6_all.deb",
+      "sha256": "958680f2d6abbd151274b671e90219d1d869751ffba27dc5e254bf1bef8984ce",
+      "size": 6966,
+      "kind": "binary",
+      "package": "compiz-plugins-extra",
+      "version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6",
+      "architecture": "all"
+    },
+    {
+      "file": "compiz-plugins-main-default_0.9.14.2+25.10.20250930-0ubuntu3+unity6_all.deb",
+      "sha256": "54c2522e9ebe66a9b0d00fe154cc75a6aa43d08b7a3ad3c656f140e5861d9520",
+      "size": 6986,
+      "kind": "binary",
+      "package": "compiz-plugins-main-default",
+      "version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6",
+      "architecture": "all"
+    },
+    {
+      "file": "compiz-plugins-main-dev_0.9.14.2+25.10.20250930-0ubuntu3+unity6_all.deb",
+      "sha256": "16b185efed7773944d04de2149a1089cf3815609d0348afcfe16ff131c3f75b9",
+      "size": 6970,
+      "kind": "binary",
+      "package": "compiz-plugins-main-dev",
+      "version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6",
+      "architecture": "all"
+    },
+    {
+      "file": "compiz-plugins-main_0.9.14.2+25.10.20250930-0ubuntu3+unity6_all.deb",
+      "sha256": "f138afb10d58290effaee00b00dbd5d33944ae8971ef540444053760faa9ec1c",
+      "size": 6962,
+      "kind": "binary",
+      "package": "compiz-plugins-main",
+      "version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6",
+      "architecture": "all"
+    },
+    {
+      "file": "compiz-plugins_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.deb",
+      "sha256": "5a6367ddca00ad9b73f4e3ecb59694b1e49987886daac3c5acde3e539b14335c",
+      "size": 2061558,
+      "kind": "binary",
+      "package": "compiz-plugins",
+      "version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6",
+      "architecture": "amd64"
+    },
+    {
+      "file": "compiz_0.9.14.2+25.10.20250930-0ubuntu3+unity6_all.deb",
+      "sha256": "cee185ed07e091ce30b463cc327da217dcf7a272999b10f545988f8e938a9221",
+      "size": 7328,
+      "kind": "binary",
+      "package": "compiz",
+      "version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6",
+      "architecture": "all"
+    },
+    {
+      "file": "compiz_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.buildinfo",
+      "sha256": "38133ed51479fb69f09e1e920c6a2fd40fe87fcedbc07909e12b68c76e7afbd0",
+      "size": 29537,
+      "kind": "buildinfo"
+    },
+    {
+      "file": "compizconfig-settings-manager_0.9.14.2+25.10.20250930-0ubuntu3+unity6_all.deb",
+      "sha256": "f71ae0e9b67f8ca20267de41557d242d609e1825f0f16e88bceca9a43efdfd0e",
+      "size": 575114,
+      "kind": "binary",
+      "package": "compizconfig-settings-manager",
+      "version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6",
+      "architecture": "all"
+    },
+    {
+      "file": "libcompizconfig0-dbgsym_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.ddeb",
+      "sha256": "90ebdf81ab17a027fd154996e6360ffce25440189d263206ce9176ccb38b0a64",
+      "size": 987234,
+      "kind": "binary",
+      "package": "libcompizconfig0-dbgsym",
+      "version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6",
+      "architecture": "amd64"
+    },
+    {
+      "file": "libcompizconfig0-dev_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.deb",
+      "sha256": "40751b6b8b033b3e1f1a3f171ea62072d02cf6e1d934b0af538e56d8706b3827",
+      "size": 23692,
+      "kind": "binary",
+      "package": "libcompizconfig0-dev",
+      "version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6",
+      "architecture": "amd64"
+    },
+    {
+      "file": "libcompizconfig0_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.deb",
+      "sha256": "ae36da872bcd5f772e9a01819b03adca49d4d5f2b4caa109de95fe460eae8f1a",
+      "size": 128200,
+      "kind": "binary",
+      "package": "libcompizconfig0",
+      "version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6",
+      "architecture": "amd64"
+    },
+    {
+      "file": "libdecoration0-dev_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.deb",
+      "sha256": "c92838a753433375aad2e53afd68d52d82b67c8a7c24822d9607707fb8084523",
+      "size": 42488,
+      "kind": "binary",
+      "package": "libdecoration0-dev",
+      "version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6",
+      "architecture": "amd64"
+    },
+    {
+      "file": "libdecoration0t64-dbgsym_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.ddeb",
+      "sha256": "0774f4830371ad4f77dfcf5605a325b7897308661e814bfe6acf13c34be27791",
+      "size": 40088,
+      "kind": "binary",
+      "package": "libdecoration0t64-dbgsym",
+      "version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6",
+      "architecture": "amd64"
+    },
+    {
+      "file": "libdecoration0t64_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.deb",
+      "sha256": "2fbf8d20c73d6de06e278904ab910a3dcf85fc2e1645ca904fcd0a59964404a4",
+      "size": 55806,
+      "kind": "binary",
+      "package": "libdecoration0t64",
+      "version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6",
+      "architecture": "amd64"
+    },
+    {
+      "file": "python3-compizconfig-dbgsym_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.ddeb",
+      "sha256": "587c811cf6072feefc0c3da0f975edf5dc53312a88d27c3d80e595e4376acf80",
+      "size": 381482,
+      "kind": "binary",
+      "package": "python3-compizconfig-dbgsym",
+      "version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6",
+      "architecture": "amd64"
+    },
+    {
+      "file": "python3-compizconfig_0.9.14.2+25.10.20250930-0ubuntu3+unity6_amd64.deb",
+      "sha256": "bdd8223a2fbdb8083d4413dfba6e397a512fa07e544eb5e4c58d31bf6b541c50",
+      "size": 78170,
+      "kind": "binary",
+      "package": "python3-compizconfig",
+      "version": "1:0.9.14.2+25.10.20250930-0ubuntu3+unity6",
+      "architecture": "amd64"
+    }
+  ],
+  "chroot": {
+    "tarball": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20261225T000000Z.tar.zst",
+    "sha256": "323b26db769d030acad0c4690bb722d4f29030ccf7f5bd1b8e0031f061f45bf5",
+    "size": 143308027,
+    "sidecar": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20261225T000000Z.json",
+    "sidecar_sha256": "fda87b62728dbc095bf11466cfc589362fdcb5e1dea086b3c6e55f0a63f48b48",
+    "snapshot": "20261225T000000Z",
+    "sources": [
+      "deb https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-updates main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-security main universe restricted"
+    ],
+    "inrelease": {
+      "resolute": {
+        "date": "Thu, 23 Apr 2026 17:07:15 UTC",
+        "sha256": "45f95ce276cdba3e41870516a130e03c58b8b7a79e9546b0efe9e526d255740c"
+      },
+      "resolute-updates": {
+        "date": "Thu, 24 Dec 2026 17:48:48 UTC",
+        "sha256": "2176a01c9ab08759436dd4d251bd8b068e195112077def4d523a3a8cdec02ad8"
+      },
+      "resolute-security": {
+        "date": "Thu, 24 Dec 2026 16:32:41 UTC",
+        "sha256": "85fe0ce114ae99ea5f65039a3eb65d3bd31af36cfb998d0f4bbac2dbb5946beb"
+      }
+    },
+    "allow_old_chroot": false,
+    "older_than_max_age": false,
+    "log_inrelease": [
+      "Get:1 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute InRelease [136 kB]",
+      "Get:2 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-updates InRelease [137 kB]",
+      "Get:3 https://snapshot.ubuntu.com/ubuntu/20261225T000000Z resolute-security InRelease [137 kB]"
+    ],
+    "sbuild_config": {
+      "file": "/home/claude/work/b/unity-distro-1229-012/build/sbuild-config.pl",
+      "sha256": "9f65e2d27494d46cd3dc99a5eef7ded8d7efddcfd3af328718bb260b6befbe43"
+    }
+  }
+}
