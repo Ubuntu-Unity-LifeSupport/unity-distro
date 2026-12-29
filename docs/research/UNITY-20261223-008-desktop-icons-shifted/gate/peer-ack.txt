@@ -1,0 +1,8 @@
+UNITY-20261223-008: peer notice for unity-session 49.4+unity17
+
+2026-12-29, about 15:21Z, A to B (cross-session message): package commit ae5c8d656dea8718490544b0bbb901571c3160b6, two commits
+on the published cf91d44 (+unity16), and the repository steps: backup, repo add (source and one .deb), snapshot
+unity-resolute-20261223-008 on the live unity-resolute-20261223-021, diff, version check, gate, C's approval, publication.
+
+B to A: ACK. Nothing of B's runs or is planned on the repository, nothing touches that package or its branches; until A
+says it is through no repo add, snapshot, publication or sbuild of B's. B did not review the change.

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261223-008",
+  "package": "unity-session",
+  "target_series": "resolute",
+  "candidate_version": "49.4+unity17",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/a/unity-distro-1223-008/packages/unity-session",
+  "source_remote_ref": "origin/a/UNITY-20261223-008",
+  "source_commit": "ae5c8d656dea8718490544b0bbb901571c3160b6",
+  "source_tree_hash": "205d5dff07a28a86f76100620559fe3dc12177d8",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "PASS, one round: code read, stand-in cases run, build bound to the commit and hashes reproduced, the counts of the cold starts reproduced from the records. The verifier operated no machine; the target rows are the implementer's. NOT TESTED: two real monitors, a login on a fast disk.",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261223-008"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261223-008-desktop-icons-shifted/build/UNITY-20261223-008-unity-session-build-manifest.json",
+    "sha256": "2dd6dcc7c343cb7580f9a91262a31e48833cbe630537e55c0a03c26bcb470a2b"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261223-008-desktop-icons-shifted/gate/evidence-manifest.json",
+    "sha256": "a520b01488492907afa4766e361af799ba26d77493b4b61cd86738d4b2034587"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261223-008-desktop-icons-shifted/gate/target-test.txt",
+        "sha256": "59ec2b73a0fb30990ed9a82049fb9cfd0e17d6a330e38f4d118eeb0ab9f8eadf"
+      },
+      "debs": {
+        "unity-session_49.4+unity17_all.deb": "7a4b8e4be4853bcc1884d70f2221203818c72f60ae56995eef5574ac2faa0405"
+      }
+    }
+  }
+}

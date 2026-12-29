@@ -1,0 +1,27 @@
+UNITY-20261223-008: target test of unity-session 49.4+unity17 (source ae5c8d6), target-desktop, 2026-12-29,
+11:12-15:12 UTC
+
+The gated build itself, sha256 taken on target:
+  7a4b8e4be4853bcc1884d70f2221203818c72f60ae56995eef5574ac2faa0405  unity-session_49.4+unity17_all.deb
+dpkg --verify clean. All other installed packages of ours equal the published versions (59 compared). During the day
+lightdm +unity4 and light-locker +unity9 were published and taken; which row ran on which stack is in the card.
+
+                                                  +unity16 (published)     +unity17
+Cold start, five icons with places by hand        right 2 of 7             right 7 of 7              PASS
+Cold start, 60 icons, automatic arrangement       right 0 of 3             right 3 of 3              PASS
+Warm login, both arrangements                     1 of 14 wrong            right 9 of 9 looked at    PASS
+Work area later than the 30 s limit               -                        right 3 of 3              PASS
+Launcher at the bottom, hidden, scale 2           -                        right, one login each     PASS
+nemo-desktop ended by a signal                    comes back               comes back within 6 s     PASS
+Logout during the wait                            session ends             the same, script gone     PASS
+Desktop icons off and on, during and after wait   -                        follows                   PASS
+"Show in folder" during and after the wait        -                        opens a file window       PASS
+Upgrade with a changed autostart entry            -                        own version kept by
+                                                                           default                   PASS
+smoke.sh                                          -                        same but for the name under
+                                                                           which nemo-desktop runs   PASS
+
+The two versions were alternated in the cold series. Right and wrong were read from pictures of the VM's screen taken
+from outside; made by the implementer with scripts (tests/).
+
+NOT TESTED: two real monitors (the VM has one output), a cold start on a fast disk, the 90 s limit on a machine.
