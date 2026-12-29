@@ -1,0 +1,46 @@
+**Do not merge before the day named by C (merging is deploying).** Other task branches must not take this branch in either.
+
+# UNITY-20261229-005: the signer's state no longer grows with every signature
+
+Status: code and tests written, not deployed. Code: `signer/signer_core.py`; tests: `scripts/tests/test_signer_old_files.py`.
+
+## What was wrong
+
+Each signed set was stored with all its index files, and each scheduled re-sign stored the same files once more. The state is one JSON file which every request reads and writes as a whole. On 2026-12-29 it was 410 MB, and requests of a publication ran into the client's limit of 120 s when the disk was busy.
+
+## Who reads the stored files
+
+Only the scheduled re-sign, and only those of the live set (`last_live.signed_key`). A request that is repeated reads the stored Release and signatures. Going back to an older snapshot sends the whole old index set as a new proposal and reads nothing old.
+
+## The change
+
+1. A re-sign stores no files in its own entry.
+2. After a switch and after a re-sign the files of all sets are dropped, except those of the live set, of sets signed but not yet live, and of an adopted set (its Release is empty, so nothing else lists them).
+3. This step never raises. If something is odd (the live set's entry is missing or has no files, an entry is not an object), it drops nothing and writes one line into the log: neither a switch nor a re-sign may stop because of it.
+
+Every Release, which lists the checksums of the files, and every signature stay. What is given up: the signer can still show which content it signed when somebody brings the files; it no longer has the old files itself.
+Sets that were signed and never went live keep their files until the next switch.
+
+There is no conversion: the first re-sign or switch reads the old file and writes the small one. The code before this change reads the small file as well (test 07).
+
+## Tests
+
+13 tests; the state goes through the service's own store on a disk after each step.
+
+| Test | What |
+|---|---|
+| 01, 02 | only the live set and signed, not yet live sets have files; Releases and signatures byte for byte |
+| 03 | the refusals and their words are those of the code before |
+| 04, 11 | an adopted set, with a re-sign and with a switch straight after it |
+| 05 | back to an older content |
+| 06, 07 | an old state is cleaned by the first re-sign; the old code works on the cleaned state |
+| 08 | a crash before and after the file is renamed |
+| 10, 10b | odd states; a dictionary shared by two entries |
+| 12 | the same request again after a re-sign: the stored signature, no new one |
+| 13 | twenty re-signs: the file grows by the signatures only |
+
+Ten deliberate faults in the code were tried by hand (files of the live, open or adopted set dropped, signatures dropped, no cleaning after a switch or a re-sign, emptied in place, a doubt that raises, and so on): each one fails at least one test.
+
+## Open
+
+The independent check, a run on a copy of the real state with a throwaway key (time and memory before and after), and the day of the deployment.
