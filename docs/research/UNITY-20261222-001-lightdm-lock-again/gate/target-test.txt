@@ -51,4 +51,6 @@ No assertion and no critical message in lightdm.log, no failed unit, no new cras
   password prompt                                                                                  PASS
   With light-locker +unity9 as well: two lock requests, locked again over a password prompt, the
   locked session's console brought back (chvt), suspend, second user and back, logout and login    PASS
+  cold start and login with the password (3); Ctrl+Alt+L twice in quick succession (3); lock (10),
+  all with light-locker +unity9 as well: one password each                                         PASS
 No assertion and no critical message in lightdm.log, no new crash file.
