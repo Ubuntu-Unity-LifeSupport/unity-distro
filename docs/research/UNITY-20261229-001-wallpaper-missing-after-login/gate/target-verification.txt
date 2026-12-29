@@ -1,0 +1,14 @@
+UNITY-20261229-001: live check of unity-settings-daemon 15.04.1+21.10.20220802-0ubuntu7+unity21, target, 2026-12-29,
+10:15-10:19 UTC
+
+Published 2026-12-29 (snapshot unity-resolute-20261229-001, write-once record sha256
+d369b27a7263153fada780e4bae4297553f754181fcada1d5b92aa974bde5ede).
+
+- target was put back to the published +unity20 first; then apt update and an upgrade from the repository, simulated
+  before with --no-remove: three packages upgraded, none removed. The three downloaded debs have the gate's sha256
+  values (fca8f493..., e4e55c91..., 7ee91549...); dpkg --verify clean. All 59 installed packages of ours equal the
+  published versions.
+- Three new logins with an ssh session open, the case that was hit: wallpaper there in 3 of 3 by the root pixmap, the
+  last one looked at.
+
+Result: PASS.
