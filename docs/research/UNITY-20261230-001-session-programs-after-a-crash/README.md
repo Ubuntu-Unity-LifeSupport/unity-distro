@@ -23,7 +23,8 @@ drop-in with `Restart=on-failure` for entries that ask for
 ## Change
 
 The six names are added to the list `AUTORESTART` in `debian/rules`; the drop-in
-is the same: again after one second and at most five times in ten seconds. Not
+is the same: again after one second and at most five times in ten seconds;
+after that the program is gone until the next login. Not
 after exit status 1, because that is how these programs end when the X server
 ends; a program that ends itself with status 1 stays away as before.
 

@@ -1,57 +1,45 @@
 # UNITY-20261230-001: verifier, unity-session 49.4+unity18
 
-Verdict: INCOMPLETE
+Verdict: PASS
 
-The change and the build are right. One PASS in `gate/target-test.txt` has no
-valid record (finding 1). Read only: nothing was run on a test machine.
+Second pass, on commit `05b19379` (rows repeated, texts changed). The first pass
+was INCOMPLETE because of finding 1. The package is the same: source `6be3f29`, .deb
+`52d0d51e...`. Read only: nothing was run on a test machine.
 
-## Findings
+## Findings of the first pass
 
-1. MEDIUM. "the second question shows the window and takes the password ... PASS".
-   The window is proven (`gate/pictures/second-question.png`, 03:28). The password
-   is not: the only record is an unlabelled `Result=success` in `gate/rows.txt`.
-   No script in `tests/` prints that line. If it comes from `systemctl show` of the
-   `ask-N` unit, it proves nothing: the unit is made with `--collect`, and
-   systemctl gives `LoadState=not-found Result=success` for a unit that does not
-   exist (checked on builder with an invented name). README "The next question
-   works" rests on the same record. Repeat the row and keep the exit status of
-   `pkexec`, or claim the window only.
-2. LOW. "Log-out: ... no restart in the journal" and "The X server ends: none is
-   started again": the journal filter in `tests/pkg1.sh` (`look`) has
-   `unity..fallback`, which does not match `app-unity\x2dfallback...` (four
-   characters; checked with grep: 0 matches). The mount helper is never seen in
-   the journal part. That it is not running afterwards is recorded (count 0 after
-   12 s and after 6 s).
-3. LOW. "indicator-application ended seven times quickly": the record does not show
-   seven. NRestarts=8 with two restarts from the earlier row leaves six. The result
-   (systemd gives up, the other five go on) is recorded.
-4. LOW. README: `gets "Not authorized" at once`. The error is recorded, no time is.
-5. LOW. README "not after exit status 1 (the end of the X server)": true, but
-   status 1 is also what a program gives when it ends itself with an ordinary
-   error; it then stays away. Also not said: after the limit the program is gone
-   until the next login, as before.
-6. INFO. `build/` is not committed yet.
+1. MEDIUM, closed. "Takes the password" had only a `Result=success` that proved
+   nothing. Repeated with `pkexec /usr/bin/id -un`: first question exit 127 at
+   04:09:29.854, 0.04 s after the agent ended; second question `root`, exit 0, 3.6 s
+   after it was asked. The old line is marked in `gate/rows.txt`.
+2. LOW, closed. The journal filter did not match the mount helper. The new one
+   (`unity.x2dfallback`) does; log-out repeated: no line, none of the six there. The
+   X server row was not repeated. Its claim, none started again, rests for the
+   mount helper on the count 0 after 6 s, which is enough with a restart after 1 s.
+3. LOW, closed. Now "ended six times": there at looks 1 to 6, not at the seventh,
+   `ActiveState=failed`, NRestarts=6, all six there after the next login.
+4. LOW, closed. "At once" is gone from README; the time is recorded.
+5. LOW, closed but for one sentence. README now says that a program that ends
+   itself with status 1 stays away. It does not say that after the limit of five in
+   ten seconds the program is gone until the next login. Does not hold the release.
+6. INFO, closed. `build/` is left uncommitted on purpose, for the gate step.
 
-## Checked and right
+No new finding.
+
+## Checked and right (first pass, not changed since)
 
 - Change: six names in `AUTORESTART`; `systemd-escape` gives the same names as the
-  package has, the dots in `org.gnome.Evolution` stay. They equal the units in
-  `gate/before.txt`, and in `gate/rows.txt` each is loaded with
-  `50-unity-restart.conf` and `Restart=on-failure`.
+  package has. They equal the units in `gate/before.txt`, and in `gate/rows.txt`
+  each is loaded with `50-unity-restart.conf` and `Restart=on-failure`.
 - Drop-in: `Restart=on-failure`, `RestartSec=1s`, `RestartPreventExitStatus=1`.
-  Nothing in the package sets a start limit, so systemd's default holds: 5 in 10 s.
-- Harm, by reading: an end with status 0 or 1 or by SIGTERM is not followed by a
-  restart; another error status is, at most five times in 10 s. A new one starts
-  only after the unit's own process ended, so the unit makes no second instance.
-  End of the session: none of the six left in the record.
-- Build: manifest names `6be3f29`, its tree hash is the commit's; log, .dsc,
-  .changes, tar, .deb and .buildinfo equal the manifest; the .deb equals the hash in
-  `gate/target-test.txt`; the source tar equals the commit file by file.
+  Nothing in the package sets a start limit: systemd's default, 5 in 10 s.
+- Harm, by reading: none found. The unit starts a new one only after its own
+  process ended; status 0 or 1 and SIGTERM are not followed by a restart.
+- Build: manifest names `6be3f29`; all hashes equal it and `gate/target-test.txt`;
+  the source tar equals the commit file by file.
 - Against the published +unity17: same name, dependencies and maintainer scripts;
   six new files with their directories, otherwise only version, size, md5sums and
   changelog.gz differ.
-- Rows: 12 of 12 back after 1.1 to 1.3 s; package installed again; nm-applet
-  switched off; smoke before and after equal; before: none of the six in 40 s.
-- Changelog and the new row in `docs/PATCHES.md`: nothing untrue found.
-- Screen locks: README and target-test.txt say nothing, not even "not looked at".
-  Only the raw smoke lists name light-locker and a lockscreen unit.
+- The other rows match their records. Changelog and `docs/PATCHES.md`: nothing
+  untrue found.
+- Screen locks: README says only "The screen lock was not looked at here."
