@@ -1,0 +1,97 @@
+# gated deb +unity3, sha256 6926078c68ffa37ef118d5e4f4d8bd474c05e52316e22cb82f7d20403494d87a, target-desktop, 2026-12-29 20:03-20:10Z
+# every end of notify-osd by SIGSEGV or SIGKILL here was made by the scripts
+
+## the update in a running session (update.sh)
+== +unity2 installed again over +unity2 (what the published package does)
+before: notify-osd 0.9.35+20.04.20191129-3+unity2, pid 4796, /usr/libexec/notify-osd, ActiveState=active Result=success
+   notify-send: ok
+Setting up notify-osd (0.9.35+20.04.20191129-3+unity2) ...
+after: notify-osd 0.9.35+20.04.20191129-3+unity2, pid , , ActiveState=inactive Result=success
+   notify-send: FAILS
+== +unity2 to +unity3
+before: notify-osd 0.9.35+20.04.20191129-3+unity2, pid 5555, /usr/libexec/notify-osd, ActiveState=active Result=success
+   notify-send: ok
+Setting up notify-osd (0.9.35+20.04.20191129-3+unity3) ...
+after: notify-osd 0.9.35+20.04.20191129-3+unity3, pid 5555, /usr/libexec/notify-osd (deleted), ActiveState=active Result=success
+   notify-send: ok
+verify clean
+6926078c68ffa37ef118d5e4f4d8bd474c05e52316e22cb82f7d20403494d87a  /home/mike/p4/notify-osd_0.9.35+20.04.20191129-3+unity3_amd64.deb
+
+## after a new login (rows.sh)
+notify-osd	0.9.35+20.04.20191129-3+unity3
+DropInPaths="/usr/lib/systemd/user/app-notify\\x2dosd\\x2dunity@autostart.service.d/50-restart.conf"
+Restart=on-failure
+RestartUSec=1s
+RestartPreventExitStatus=1
+== crash: comes back
+22:04:54 before: pid 8355, ActiveState=active Result=success NRestarts=0
+22:04:58 after: pid 8427, ActiveState=active Result=success NRestarts=1
+notify-send: ok
+== five more crashes, one after the other
+22:05:11 after: pid 8666, ActiveState=active Result=success NRestarts=2
+notify-send: ok
+== another program has the name before the start
+has the name
+22:05:22 while it has it: pid , ActiveState=inactive Result=success NRestarts=0
+== another program takes the name over
+22:05:29 before: pid 8775, ActiveState=active Result=success NRestarts=0
+has the name
+22:05:36 while it has it: pid , ActiveState=inactive Result=success NRestarts=0
+== 510 notifications
+22:05:41 before: pid 8879, ActiveState=active Result=success NRestarts=0
+sent 255 numbers [1] to [255]
+22:07:11 after part 1: pid 8879, ActiveState=active Result=success NRestarts=0
+sent 255 numbers [256] to [510]
+22:08:41 after part 2: pid 8879, ActiveState=active Result=success NRestarts=0
+notify-send: ok
+22:08:42 end: pid 8879, ActiveState=active Result=success NRestarts=0
+
+## the limit of systemd (limit.sh), update to a later build, lock
+ended 5 times in 10 s: ActiveState=failed Result=signal NRestarts=5
+notify-send: FAILS
+started by hand: pid 9348
+== +unity3 to a later build (+unity3+testonly3)
+before: notify-osd 0.9.35+20.04.20191129-3+unity3, pid 9348, /usr/libexec/notify-osd, ActiveState=active Result=success
+   notify-send: ok
+Setting up notify-osd (0.9.35+20.04.20191129-3+unity3+testonly3) ...
+after: notify-osd 0.9.35+20.04.20191129-3+unity3+testonly3, pid 9348, /usr/libexec/notify-osd (deleted), ActiveState=active Result=success
+   notify-send: ok
+== back to the gated deb
+before: notify-osd 0.9.35+20.04.20191129-3+unity3+testonly3, pid 9348, /usr/libexec/notify-osd (deleted), ActiveState=active Result=success
+   notify-send: ok
+Setting up notify-osd (0.9.35+20.04.20191129-3+unity3) ...
+after: notify-osd 0.9.35+20.04.20191129-3+unity3, pid 9348, /usr/libexec/notify-osd (deleted), ActiveState=active Result=success
+   notify-send: ok
+clean
+/usr/libexec/notify-osd
+== lock
+(true,)
+tty8
+At the lock the screen showed the login screen only; after unlocking the bubble "While locked, secret text" (pictures looked at).
+
+## a new login, then ended by SIGSEGV eleven times (crash.sh), 20:15-20:16Z
+  12073 /usr/libexec/notify-osd
+after a new login: notify-osd	0.9.35+20.04.20191129-3+unity3, processes:   13191 вт гру 29 22:14:31 2026 /usr/libexec/notify-osd
+6926078c68ffa37ef118d5e4f4d8bd474c05e52316e22cb82f7d20403494d87a
+notify-osd	0.9.35+20.04.20191129-3+unity3
+22:15:10 before the first bubble: ended 14461, now 14671, ActiveState=active NRestarts=1
+   notify-send: ok
+   notify-send: ok
+22:15:32 after a bubble, 1: ended 14803, now 14817, ActiveState=active NRestarts=0
+   notify-send: ok
+22:15:44 after a bubble, 2: ended 14817, now 15204, ActiveState=active NRestarts=1
+   notify-send: ok
+22:15:54 after a bubble, 3: ended 15204, now 15229, ActiveState=active NRestarts=1
+   notify-send: ok
+22:16:06 in a row, 1: ended 15229, now 15427, ActiveState=active NRestarts=2
+22:16:11 in a row, 2: ended 15427, now 15516, ActiveState=active NRestarts=3
+22:16:17 in a row, 3: ended 15516, now 15604, ActiveState=active NRestarts=4
+22:16:22 in a row, 4: ended 15604, now 15697, ActiveState=active NRestarts=5
+22:16:28 in a row, 5: ended 15697, now 15787, ActiveState=active NRestarts=6
+22:16:33 in a row, 6: ended 15787, now 15875, ActiveState=active NRestarts=7
+22:16:39 in a row, 7: ended 15875, now 15969, ActiveState=active NRestarts=8
+   notify-send: ok
+
+## smoke.sh
+smoke-after.txt is a second run (20:10:41Z). The first, a minute earlier, also listed the failed unit update-notifier-crash.service: the crash dialog for
+the ends made by these scripts, which was closed by a signal. That unit was reset before the second run.

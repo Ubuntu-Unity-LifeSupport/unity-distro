@@ -24,6 +24,11 @@ starts another one.
 
 This also closes UNITY-20261220-005 (the password asked for twice).
 
+Reported to LightDM on 2026-12-29:
+[ubuntu/lightdm#516](https://github.com/ubuntu/lightdm/issues/516),
+[ubuntu/lightdm#517](https://github.com/ubuntu/lightdm/issues/517),
+[ubuntu/lightdm#518](https://github.com/ubuntu/lightdm/issues/518).
+
 The upgrade does not restart LightDM. **The change takes effect only after a
 reboot** (or a restart of the display manager, which ends the session).
 

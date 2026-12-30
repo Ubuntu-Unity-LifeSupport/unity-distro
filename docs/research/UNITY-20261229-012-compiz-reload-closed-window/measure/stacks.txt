@@ -1,0 +1,36 @@
+First dump (19:48:51Z), the window that was deleted late, the plugin slots:
+#0  0x000078d7e97d9299 in CompPlugin::VTableForScreenAndWindow<UnityMTGrabHandlesScreen, UnityMTGrabHandlesWindow, 0>::finiWindow (this=<optimized out>, w=<optimized out>) at /usr/include/compiz/core/plugin.h:349
+#1  0x000078d808abcfe1 in CompPlugin::windowFiniPlugins (w=w@entry=0x5867de2df800) at /usr/src/compiz-1:0.9.14.2+25.10.20250930-0ubuntu3+unity5/src/plugin.cpp:390
+#2  0x000078d808aa0398 in CompWindow::~CompWindow (this=0x5867de2df800) at /usr/src/compiz-1:0.9.14.2+25.10.20250930-0ubuntu3+unity5/src/window.cpp:6445
+#3  0x000078d808aa06c5 in CompWindow::~CompWindow (this=0x5867de2df800) at /usr/src/compiz-1:0.9.14.2+25.10.20250930-0ubuntu3+unity5/src/window.cpp:6448
+#4  0x000078d808a7bc49 in compiz::private_screen::WindowManager::removeDestroyed (this=0x5867de29af98) at /usr/src/compiz-1:0.9.14.2+25.10.20250930-0ubuntu3+unity5/src/screen.cpp:4788
+#5  0x000078d808a87f2c in PrivateScreen::processEvents (this=0x5867de29a998) at /usr/src/compiz-1:0.9.14.2+25.10.20250930-0ubuntu3+unity5/src/screen.cpp:903
+#6  0x000078d808ac370b in CompEventSource::callback (this=<optimized out>) at /usr/src/compiz-1:0.9.14.2+25.10.20250930-0ubuntu3+unity5/src/eventsource.cpp:64
+#7  0x000078d808941aeb in Glib::Source::dispatch_vfunc(_GSource*, int (*)(void*), void*) () at /usr/lib/x86_64-linux-gnu/libglibmm-2.4.so.1
+#8  0x000078d808108c1b in ??? () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#9  0x000078d80810a257 in ??? () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#10 0x000078d80810a5f7 in g_main_loop_run () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
+#11 0x00005867d1967599 in main (argc=1, argv=0x7ffddba8f138) at /usr/src/compiz-1:0.9.14.2+25.10.20250930-0ubuntu3+unity5/src/main.cpp:261
+$1 = {index = 17, refCount = 85, initiated = true, failed = false, pcFailed = false, pcIndex = 5011}
+$2 = true
+$3 = 5011
+$4 = 0
+$5 = 48234510
+$6 = true
+$7 = 17
+$8 = 14
+($1 mIndex of the plugin that failed, $2 loaded, $3 pluginClassHandlerIndex, $4 id, $5 serverId, $6 destroyed, $7 pluginClasses.size() of the window)
+
+Second dump (20:06Z), a handler of the fade plugin right after the reload:
+#0  FadeWindow::removeDisplayModal (this=0x644f076bb290) at /usr/src/compiz-1:0.9.14.2+25.10.20250930-0ubuntu3+unity5/plugins/fade/src/fade.cpp:129
+#1  FadeWindow::removeDisplayModal (this=0x644f076bb290) at /usr/src/compiz-1:0.9.14.2+25.10.20250930-0ubuntu3+unity5/plugins/fade/src/fade.cpp:122
+#2  0x00007459d35b2347 in CompScreen::handleEvent (this=0x644f0724d630, event=<optimized out>) at /usr/include/c++/15/bits/stl_vector.h:1263
+#3  0x00007459d35b2347 in CompScreen::handleEvent (this=0x644f0724d630, event=<optimized out>) at /usr/include/c++/15/bits/stl_vector.h:1263
+#4  0x00007459d35b2347 in CompScreen::handleEvent (this=0x644f0724d630, event=<optimized out>) at /usr/include/c++/15/bits/stl_vector.h:1263
+#5  0x00007459b4c807f8 in unity::UnityScreen::handleEvent (this=0x644f079afd30, event=0x7ffd6f6256f0) at /usr/src/unity-7.7.1+26.04.20260306-0ubuntu3+unity32/plugins/unityshell/src/unityshell.cpp:2149
+#6  0x00007459d35b2347 in CompScreen::handleEvent (this=0x644f0724d630, event=<optimized out>) at /usr/include/c++/15/bits/stl_vector.h:1263
+#7  0x00007459d35b2399 in CompScreenImpl::alwaysHandleEvent (this=0x644f0724d630, event=0x7ffd6f6256f0) at /usr/src/compiz-1:0.9.14.2+25.10.20250930-0ubuntu3+unity5/src/event.cpp:1292
+#8  0x00007459d3584e66 in PrivateScreen::processEvents (this=0x644f07251998) at /usr/src/compiz-1:0.9.14.2+25.10.20250930-0ubuntu3+unity5/src/screen.cpp:892
+#9  0x00007459d35c070b in CompEventSource::callback (this=<optimized out>) at /usr/src/compiz-1:0.9.14.2+25.10.20250930-0ubuntu3+unity5/src/eventsource.cpp:64
+#10 0x00007459d2dd0aeb in Glib::Source::dispatch_vfunc(_GSource*, int (*)(void*), void*) () at /usr/lib/x86_64-linux-gnu/libglibmm-2.4.so.1
+#11 0x00007459d2c79c1b in ??? () at /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
