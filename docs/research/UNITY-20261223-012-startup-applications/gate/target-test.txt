@@ -21,8 +21,8 @@ The list keeps its place after an entry low in it was changed                   
 Another program writes while the page is open: the list follows                                     PASS
 Program not installed, and a system entry gone while off: no switch, with the reason; back: still off  PASS
 "-": to the waste bin; without a usable waste bin it asks (Cancel keeps, Delete deletes); with a system entry
-  of the same name it asks (Escape keeps)                                                           PASS
-A directory that can't be written: a message, no file changed                                       PASS
+  of the same name it asks (after Escape the file is still in the list; its text was not looked at)  PASS
+A directory that can't be written: a message; the list of files is the same                         PASS
 The dialog "+" ended from outside, four ways, G_DEBUG=fatal-criticals: the program goes on           PASS
 Keyboard only: Tab, Down, Tab, Space, Space                                                         PASS
 Found in the Dash by its Russian name, opened with Enter                                            PASS
