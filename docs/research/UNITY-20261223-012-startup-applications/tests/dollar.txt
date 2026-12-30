@@ -1,0 +1,17 @@
+0
+dollar               DID NOT RUN
+dollar-skip          ['/home/mike', '2026']
+backtick             ['`date', '+%Y`']
+backtick-skip        ['2026']
+dquote               ['a  b']
+dquote-skip          ['a  b']
+plain-dollar         ['\\$HOME']
+plain-dollar-skip    ['$HOME']
+single               ['a  b']
+single-skip          ['a  b']
+percent              ['100%', 'a  b']
+percent-skip         ['100%', 'a  b']
+[Desktop Entry]
+Type=Application
+Name=zz single
+Exec=sh -c 'python3 /home/mike/p4/argv.py single '\\''a  b'\\'''

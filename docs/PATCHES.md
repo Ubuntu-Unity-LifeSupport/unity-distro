@@ -873,3 +873,9 @@ notify-osd 0.9.35+20.04.20191129-3+unity4 (UNITY-20261229-015). Source commit `2
 | Package | Patch / change | What it does | Upstream | Where | Status |
 |---|---|---|---|---|---|
 | notify-osd | `0005-Check-the-size-of-a-picture-and-free-it-after-use.patch`, +unity4, UNITY-20261229-015 | notify-osd kept the data of every picture that came with a notification until the end of the session. The size of a picture is checked before use. | none (ours) | [`research/UNITY-20261229-015-notify-osd-picture/`](research/UNITY-20261229-015-notify-osd-picture/) | published |
+
+unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity7 (UNITY-20261223-012). Source commit `13579b7` on Ubuntu-Unity-LifeSupport/unity-control-center branch `a/UNITY-20261223-012`, on the published +unity6 `2811146`.
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| unity-control-center | new page `panels/startup/` (+unity7, `13579b7`, UNITY-20261223-012) | A page "Startup Applications" in System Settings: see and switch what starts at login, add, change and remove one's own entries. | none (ours) | [`research/UNITY-20261223-012-startup-applications/`](research/UNITY-20261223-012-startup-applications/) | published |
