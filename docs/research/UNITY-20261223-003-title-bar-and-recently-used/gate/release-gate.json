@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261223-003",
+  "package": "unity",
+  "target_series": "resolute",
+  "candidate_version": "7.7.1+26.04.20260306-0ubuntu3+unity32",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/b/unity-distro-1223-003/packages/unity",
+  "source_remote_ref": "origin/b/UNITY-20261223-003",
+  "source_commit": "c27f26de02c5fce6def29bb3178373d8d319b7e9",
+  "source_tree_hash": "a42da248fad512eba90da254b941fd07a22f0dc0",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "PASS, REVIEWED, several looks, read only: the source against +unity31, the build record and all hashes, the last two builds file by file, the rows from the raw files, the public texts. Conditions were on words of changelog and cards and on one missing row; done, the last of them as asked and not looked at again. Not looked at: the first-start rows and the row with the centred title, which came later. The rows were run by the implementer and not repeated by the verifier.",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261230-u32"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261223-003-title-bar-and-recently-used/build/UNITY-20261223-003-unity-build-manifest.json",
+    "sha256": "10ddb6153dc6023d9ce634d26f9e31e6375900edb51a613665a02225babb951a"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261223-003-title-bar-and-recently-used/gate/evidence-manifest.json",
+    "sha256": "4f23d3edf3b278f632201dffea5ce6767f59d839a81ea7c17ca6bada8312b3b3"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261223-003-title-bar-and-recently-used/gate/target-test.txt",
+        "sha256": "0c5483fb029b8a59a6378654d23fbd9572a113da757d2d846ef9f61720959ac3"
+      },
+      "debs": {
+        "libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity32_amd64.deb": "68dadf4f91de576e22e003e20371c153682078cc2b2966ad4f8234915d077302",
+        "unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity32_all.deb": "5c3a3d15d1b3cafa719f175de42197ab3af650b479026f1277c0829871cb8207",
+        "unity-services_7.7.1+26.04.20260306-0ubuntu3+unity32_amd64.deb": "9572157c6000a9e16bda2c81a4469475d11e56603fe664833e4d7e51df6c8ca6",
+        "unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity32_all.deb": "53b868d7e13ca73b1519d9dfb5222473633f5c82b8e52bb816c94be91dee0d27",
+        "unity_7.7.1+26.04.20260306-0ubuntu3+unity32_amd64.deb": "44a745d497f0fc6ff13ca6b65153c3893e7da876e58c807b0800a8410481a653"
+      }
+    }
+  }
+}

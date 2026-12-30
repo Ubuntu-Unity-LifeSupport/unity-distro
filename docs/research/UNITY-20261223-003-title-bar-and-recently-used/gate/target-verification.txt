@@ -1,0 +1,11 @@
+UNITY-20261223-003: check of the published unity 7.7.1+26.04.20260306-0ubuntu3+unity32 on target-desktop-2, 2026-12-30, 04:22-04:33 UTC
+
+Published 04:22:28Z, snapshot unity-resolute-20261230-u32. The first run of the publisher at 04:15Z ended with exit code 3: less than ten minutes had passed since the last automatic approval of the signer; May approved the proposal at the console, and the same command was run once more.
+
+- Before: +unity31 put back, new login, light-locker running. apt-get update: no error, no warning. The simulation named ten packages (five of unity, notify-osd +unity4, four of cryptsetup from Ubuntu), nothing removed; then the upgrade, a new boot and login.
+- The shell library and the lock guard on the machine are those of the package in the pool (sha256). compiz has no file of a package open that has been replaced.
+- smoke.sh before and after: no difference.
+- Mines and XTerm from the Dash, twice each: one access event each time.
+- Low graphics, 10 times on and off: right 20 of 20, compiz keeps its process.
+- Three locks with light-locker: each opened after one password, one login screen each, no critical message from lightdm.
+- No new file in /var/crash, no failed unit.

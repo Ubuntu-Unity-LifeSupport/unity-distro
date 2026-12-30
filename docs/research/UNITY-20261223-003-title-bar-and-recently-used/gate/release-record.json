@@ -1,0 +1,33 @@
+{
+ "task_id": "UNITY-20261223-003",
+ "package": "unity",
+ "target_series": "resolute",
+ "candidate_version": "7.7.1+26.04.20260306-0ubuntu3+unity32",
+ "source_commit": "c27f26de02c5fce6def29bb3178373d8d319b7e9",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/b/UNITY-20261223-003",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261223-003-title-bar-and-recently-used/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "PASS, REVIEWED, several looks, read only: the source against +unity31, the build record and all hashes, the last two builds file by file, the rows from the raw files, the public texts. Conditions were on words of changelog and cards and on one missing row; done, the last of them as asked and not looked at again. Not looked at: the first-start rows and the row with the centred title, which came later. The rows were run by the implementer and not repeated by the verifier.",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261223-003-title-bar-and-recently-used/gate/target-test.txt",
+  "debs": {
+   "libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity32_amd64.deb": "68dadf4f91de576e22e003e20371c153682078cc2b2966ad4f8234915d077302",
+   "unity_7.7.1+26.04.20260306-0ubuntu3+unity32_amd64.deb": "44a745d497f0fc6ff13ca6b65153c3893e7da876e58c807b0800a8410481a653",
+   "unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity32_all.deb": "5c3a3d15d1b3cafa719f175de42197ab3af650b479026f1277c0829871cb8207",
+   "unity-services_7.7.1+26.04.20260306-0ubuntu3+unity32_amd64.deb": "9572157c6000a9e16bda2c81a4469475d11e56603fe664833e4d7e51df6c8ca6",
+   "unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity32_all.deb": "53b868d7e13ca73b1519d9dfb5222473633f5c82b8e52bb816c94be91dee0d27"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261223-003-title-bar-and-recently-used/README.md",
+  "verification_record": "docs/research/UNITY-20261223-003-title-bar-and-recently-used/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}
