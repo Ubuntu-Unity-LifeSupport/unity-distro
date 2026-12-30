@@ -1,0 +1,22 @@
+UNITY-20261229-016: target test of lightdm 1.32.0-6ubuntu4+unity5 (source 213bdab), target-desktop, 2026-12-30, 04:37-05:07 UTC
+
+The built package itself, sha256 taken on target:
+  02724e37f0b60470c40939a6e7dfea7f5ea9078445cd70a5245c3d345691532d  lightdm_1.32.0-6ubuntu4+unity5_amd64.deb
+  c6f184f8998b7917f2153e52d6fbbd1373f5a15e1b3e517b84da0919484199a8  liblightdm-gobject-1-0_1.32.0-6ubuntu4+unity5_amd64.deb
+The running LightDM was compared with the one in the package. dpkg --verify names /etc/lightdm/lightdm.conf only: a setting of this machine since September. All other packages of ours as published.
+
+Stop in the forced order, gtk login screen: 14 stops, 0.1 s each; 10 of them with the late question,
+  each time one question, no new process, "Stopped"                        before: 3 of 3 took 90 s   PASS
+The same with the user's session open and locked: 4 stops, 0.2 s, 3 with the late question;
+  both X servers and all LightDM processes gone                                                       PASS
+The same with unity-greeter: 6 stops, 0.1 s; NO late question in any                                   no hang, says nothing about a loop
+Real restart from the login screen in the forced order: 2, 0.15 and 0.26 s; NO late question           no hang, no proof of the change
+Wrong password, then the right one: gtk login screen, unity-greeter                      once each     PASS
+Lock and unlock (light-locker)                                                           once          PASS
+Another user logs in, the first session stays locked                                     once          PASS
+smoke.sh: no part of the desktop lost; two short-lived helpers more, update-notifier had ended already  PASS
+
+LightDM's own test suite, run apart (tests/suite.sh): 286 of 286 before and after (gate/suite.txt). It does not run in the package build.
+The rows are the implementer's; records in gate/rows.txt, gate/pictures/.
+
+NOT TESTED: a login screen inside a user session; a guest login (guests are off); several seats; other login screens; a late question with unity-greeter.

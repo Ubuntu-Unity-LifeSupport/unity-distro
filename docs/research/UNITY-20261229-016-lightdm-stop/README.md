@@ -1,6 +1,6 @@
 # UNITY-20261229-016: LightDM can take 90 s to stop at the login screen
 
-Status: in work, not published. lightdm 1.32.0-6ubuntu4+unity5 (`213bdab`).
+Status: built, not published. lightdm 1.32.0-6ubuntu4+unity5 (`213bdab`).
 
 Shutting down or restarting from the login screen sometimes waited for 90 s.
 
@@ -39,6 +39,9 @@ Not repaired in newer versions: the `main` branch of LightDM (1.33.1 is its
 newest release) has the same `greeter_create_session_cb()` (read 2026-12-30).
 
 ## Tests
+
+`gate/target-test.txt`: in the forced order 14 of 14 stops took 0.1 s, 10 of them
+with the late question. Records in `gate/rows.txt`.
 
 LightDM's own test suite does not run in the package build (`debian/rules`, as in
 Ubuntu). Run apart with `tests/suite.sh`: 286 of 286 pass before and after the
