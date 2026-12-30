@@ -23,15 +23,16 @@ drop-in with `Restart=on-failure` for entries that ask for
 ## Change
 
 The six names are added to the list `AUTORESTART` in `debian/rules`; the drop-in
-is the same: again after one second, not after exit status 1 (the end of the X
-server), and at most five times in ten seconds.
+is the same: again after one second and at most five times in ten seconds. Not
+after exit status 1, because that is how these programs end when the X server
+ends; a program that ends itself with status 1 stays away as before.
 
 ## Good to know
 
 - The drop-ins hold for these programs in other desktops on the same machine
   too, where systemd starts them.
 - If the password window is open when its program crashes, the program that
-  asked gets "Not authorized" at once. The next question works.
+  asked gets "Not authorized". The next question works.
 - An entry that is switched off has no unit, so nothing starts it.
 
 ## Not changed
@@ -39,6 +40,8 @@ server), and at most five times in ten seconds.
 nemo-desktop and unity-indicator-appearance are started by cinnamon-session, so
 their drop-ins do nothing; nemo-desktop comes back once in 60 seconds, the other
 one does not. update-notifier does not come back either.
+
+The screen lock was not looked at here.
 
 ## Tests
 

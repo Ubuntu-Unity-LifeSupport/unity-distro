@@ -51,7 +51,7 @@ Error executing command as another user: Not authorized
 This incident has been reported.
 ask-11.service: Main process exited, code=exited, status=127/n/a
 ask-11.service: Failed with result 'exit-code'.
-Result=success
+# (a line "Result=success" of a unit that was gone already stood here; it proved nothing, the row is repeated below)
 == the package installed again in the running session
 Setting up unity-session (49.4+unity18) ...
 nm-applet before 12654, after 12654
@@ -80,3 +80,38 @@ nm-applet 1, polkit-gnome-authentication-agent-1 1, indicator-application-servic
 03:38:03.019659 mike-virtualbox systemd[1292]: app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service: Failed with result 'exit-code'.
 nm-applet 0, polkit-gnome-authentication-agent-1 0, indicator-application-service 0, ayatana-indicator-messages-service 0, unity-fallback-mount-helper 0, evolution-alarm-notify 0, 
 nm-applet 1, polkit-gnome-authentication-agent-1 1, indicator-application-service 1, ayatana-indicator-messages-service 1, unity-fallback-mount-helper 1, evolution-alarm-notify 1, 
+
+# Repeated after the first pass of the Verifier, 2026-12-30 02:08Z to 02:12Z: pkg1.sh question, endagent, answer, question, (password typed), answer; limit; login; logout.
+# "answer" prints what pkexec /usr/bin/id -un wrote, its exit status with the time, and how many pkexec still run.
+52d0d51e2474a2e03f9461a9d02de4283645a9676bb73841f1daa4e092d426f9  /home/mike/p4/unity-session_49.4+unity18_all.deb
+Use 'sudo apt autoremove' to remove them.
+1 upgraded, 0 newly installed, 0 to remove and 4 not upgraded.
+Setting up unity-session (49.4+unity18) ...
+unity-session	49.4+unity18
+verify clean
+nm-applet 1, polkit-gnome-authentication-agent-1 1, indicator-application-service 1, ayatana-indicator-messages-service 1, unity-fallback-mount-helper 1, evolution-alarm-notify 1, 
+== asked at 04:09:26.770
+agent ended at 04:09:29.812
+Error executing command as another user: Not authorized
+
+This incident has been reported.
+exit 127 at 04:09:29.854
+0
+== asked at 04:09:32.853
+root
+exit 0 at 04:09:36.475
+0
+== ended seven times
+1: indicator-application-service 1
+2: indicator-application-service 1
+3: indicator-application-service 1
+4: indicator-application-service 1
+5: indicator-application-service 1
+6: indicator-application-service 1
+7: indicator-application-service 0
+nm-applet 1, polkit-gnome-authentication-agent-1 1, indicator-application-service 0, ayatana-indicator-messages-service 1, unity-fallback-mount-helper 1, evolution-alarm-notify 1, 
+ActiveState=failed Result=signal NRestarts=6
+nm-applet 1, polkit-gnome-authentication-agent-1 1, indicator-application-service 1, ayatana-indicator-messages-service 1, unity-fallback-mount-helper 1, evolution-alarm-notify 1, 
+== log out (2026-12-30 04:11:07)
+()
+nm-applet 0, polkit-gnome-authentication-agent-1 0, indicator-application-service 0, ayatana-indicator-messages-service 0, unity-fallback-mount-helper 0, evolution-alarm-notify 0, 
