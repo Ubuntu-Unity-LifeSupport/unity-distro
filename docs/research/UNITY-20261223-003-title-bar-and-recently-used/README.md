@@ -1,6 +1,6 @@
 # UNITY-20261223-003: remains in the title bar; applications missing in "Recently used"
 
-Package: unity 7.7.1+26.04.20260306-0ubuntu3+unity31. Machine: target-desktop-2, 2026-12-28. State: reproduced; rows done with the first candidate (`fb98bf7c`, a local number) and again, shorter, on 2026-12-30; +unity32 has grown since the first one and carries more tasks (UNITY-20261229-006 among them); final source `c27f26de`; not published.
+Package: unity 7.7.1+26.04.20260306-0ubuntu3+unity31. Machine: target-desktop-2, 2026-12-28. State: reproduced; rows done with the first candidate (`fb98bf7c`, a local number) and again, shorter, on 2026-12-30; +unity32 has grown since the first one and carries more tasks (UNITY-20261229-006 among them); final source `c27f26de`; published 2026-12-30, 04:22Z (gate/target-verification.txt).
 Origin: two items of the survey of outside patches, by c4pp4
 ([gentoo-unity7](https://github.com/c4pp4/gentoo-unity7/tree/master/unity-base/unity/files): `redraw-title-bar-when-menus-change`, `redraw-centered-title-when-menus-show-or-hide`,
 `fix-recently-used-tracking-for-DBusActivatable-apps`).

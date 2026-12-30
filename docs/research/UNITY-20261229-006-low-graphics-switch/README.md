@@ -1,7 +1,7 @@
 # UNITY-20261229-006: the "low graphics" switch in Appearance did not always take effect
 
 Package: unity. In unity 7.7.1+26.04.20260306-0ubuntu3+unity32. Machine: target-desktop-2, 2026-12-29.
-Tested only as part of +unity32.
+Tested only as part of +unity32. Published with it on 2026-12-30.
 
 ## What a person sees
 Settings, Appearance, low graphics switched on or off: often nothing changes, or the window manager's profile ends at "Default" instead of "unity" or "unity-lowgfx".
