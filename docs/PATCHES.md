@@ -913,3 +913,10 @@ unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity8 (UNITY-20261229-014
 | Package | Patch / change | What it does | Upstream | Where | Status |
 |---|---|---|---|---|---|
 | unity-control-center | `shell: translate the headings and the name of the page Sharing` and two small changes of the page Startup Applications (+unity8, `57310ad`, UNITY-20261229-014) | The headings of the overview and "Sharing" are in the person's language (Russian and Ukrainian complete). An entry that was added or changed is brought into view; `"%u"` in quotation marks as a word of its own is no longer handed to a shell command. | none (ours) | [`research/UNITY-20261229-014-headings/`](research/UNITY-20261229-014-headings/) | published |
+
+unity 7.7.1+26.04.20260306-0ubuntu3+unity33 (UNITY-20261223-004, part 1). Source commit `830324c7` on Ubuntu-Unity-LifeSupport/unity branch `b/UNITY-20261223-004-u33`, on the published +unity32 `c27f26de`.
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| unity | `tools: start the shell when a profile tool fails` (+unity33, `4e7b042f`, UNITY-20261223-004) | When one of the two small programs that run before the shell fails, it is run once more and the shell starts all the same, unless the session is locked or its state is not known. Before, the session ended some seconds after the login, each time. | none (ours) | [`research/UNITY-20261223-004-shell-start-after-tool-failure/`](research/UNITY-20261223-004-shell-start-after-tool-failure/) | not published |
+| unity | `lock-guard: ask for the session's state again after a hand-over that ran out of time` (+unity33, `dc9e19bd`) | The lock guard asks logind once more whether the session is locked when a hand-over was not finished in time. A precaution, by reading. | none (ours) | [`research/UNITY-20261223-004-shell-start-after-tool-failure/`](research/UNITY-20261223-004-shell-start-after-tool-failure/) | not published |
