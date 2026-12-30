@@ -855,3 +855,9 @@ notify-osd 0.9.35+20.04.20191129-3+unity3 (UNITY-20261229-010). Source commit `e
 | notify-osd | `0003-Don-t-quit-after-500-notifications.patch`, +unity3, UNITY-20261229-010 | After 500 notifications in a session notify-osd ended itself and nothing started it again: no notifications, no volume and brightness bubbles until the next login. | none (ours); the Debian and Ubuntu package has the same by reading | [`research/UNITY-20261229-010-notify-osd-500/`](research/UNITY-20261229-010-notify-osd-500/) | published |
 | notify-osd | `0004-Drop-a-bubble-s-animation-handlers-with-the-bubble.patch`, +unity3, UNITY-20261229-010 | A crash when a bubble goes away while it is fading; seen once, on a test build with bubbles of 0.3 s and 200 changes a second. | none (ours) | same card | published |
 | notify-osd | `debian/notify-osd.postinst` dropped, `debian/autostart-restart.conf` added, +unity3, UNITY-20261229-010 | An update of the package ended the running notify-osd for the rest of the session; a crash did too. | none (ours) | same card | published |
+
+notify-osd 0.9.35+20.04.20191129-3+unity5 (UNITY-20261223-013). Source commit `c104b04` on Ubuntu-Unity-LifeSupport/notify-osd branch `a/UNITY-20261223-013`, on +unity4 `218d9bf`.
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| notify-osd | `0006-Show-notifications-with-actions-as-notification-windows.patch`, +unity5, UNITY-20261223-013 | A notification with buttons was an old dialog in the middle of the screen that took the keyboard. It is now a window in the look of the bubbles, at the edge of the screen. | none (ours) | [`research/UNITY-20261223-013-notification-windows/`](research/UNITY-20261223-013-notification-windows/) | built, not published |
