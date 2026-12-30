@@ -1,6 +1,6 @@
 # UNITY-20261223-013: notifications that wait for an answer
 
-Status: built, not published. notify-osd 0.9.35+20.04.20191129-3+unity5
+Status: published 2026-12-30. notify-osd 0.9.35+20.04.20191129-3+unity5
 (`c104b04`), on top of +unity4 (UNITY-20261229-015).
 
 A notification with buttons was an old dialog box in the middle of the screen,

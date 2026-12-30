@@ -860,4 +860,4 @@ notify-osd 0.9.35+20.04.20191129-3+unity5 (UNITY-20261223-013). Source commit `c
 
 | Package | Patch / change | What it does | Upstream | Where | Status |
 |---|---|---|---|---|---|
-| notify-osd | `0006-Show-notifications-with-actions-as-notification-windows.patch`, +unity5, UNITY-20261223-013 | A notification with buttons was an old dialog in the middle of the screen that took the keyboard. It is now a window in the look of the bubbles, at the edge of the screen. | none (ours) | [`research/UNITY-20261223-013-notification-windows/`](research/UNITY-20261223-013-notification-windows/) | built, not published |
+| notify-osd | `0006-Show-notifications-with-actions-as-notification-windows.patch`, +unity5, UNITY-20261223-013 | A notification with buttons was an old dialog in the middle of the screen that took the keyboard. It is now a window in the look of the bubbles, at the edge of the screen. | none (ours) | [`research/UNITY-20261223-013-notification-windows/`](research/UNITY-20261223-013-notification-windows/) | published |
