@@ -1,6 +1,6 @@
 # UNITY-20261229-015: notify-osd grows with each picture
 
-Status: built, not published. notify-osd 0.9.35+20.04.20191129-3+unity4
+Status: published 2026-12-30. notify-osd 0.9.35+20.04.20191129-3+unity4
 (`218d9bf`), on top of +unity3 (UNITY-20261229-010).
 
 A program can send a picture with a notification, for example the portrait of

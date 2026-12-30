@@ -860,4 +860,4 @@ notify-osd 0.9.35+20.04.20191129-3+unity4 (UNITY-20261229-015). Source commit `2
 
 | Package | Patch / change | What it does | Upstream | Where | Status |
 |---|---|---|---|---|---|
-| notify-osd | `0005-Check-the-size-of-a-picture-and-free-it-after-use.patch`, +unity4, UNITY-20261229-015 | notify-osd kept the data of every picture that came with a notification until the end of the session. The size of a picture is checked before use. | none (ours) | [`research/UNITY-20261229-015-notify-osd-picture/`](research/UNITY-20261229-015-notify-osd-picture/) | built, not published |
+| notify-osd | `0005-Check-the-size-of-a-picture-and-free-it-after-use.patch`, +unity4, UNITY-20261229-015 | notify-osd kept the data of every picture that came with a notification until the end of the session. The size of a picture is checked before use. | none (ours) | [`research/UNITY-20261229-015-notify-osd-picture/`](research/UNITY-20261229-015-notify-osd-picture/) | published |
