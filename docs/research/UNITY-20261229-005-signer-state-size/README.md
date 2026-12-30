@@ -1,8 +1,6 @@
-**Do not merge before the day named by C (merging is deploying).** Other task branches must not take this branch in either.
-
 # UNITY-20261229-005: the signer's state no longer grows with every signature
 
-Status: code and tests written, not deployed. Code: `signer/signer_core.py`; tests: `scripts/tests/test_signer_old_files.py`.
+Status: deployed 30 December 2026, 04:04Z (main `0626685e`). Code: `signer/signer_core.py`; tests: `scripts/tests/test_signer_old_files.py`.
 
 ## What was wrong
 
@@ -62,3 +60,16 @@ In both cases every older Release, signature, date and approval and every other 
 ## Open
 
 The day of the deployment.
+
+## Deployment, 2026-12-30
+
+Timers and service stopped 03:59Z, state copied, code merged, two re-signs by hand, service and timers started again 04:04Z.
+
+| | Before | After |
+|---|---|---|
+| State file | 428.05 MB | 8.85 MB |
+| Sets stored with their index files | 171 of 171 | 2 of 173 (the live one and the adopted one) |
+| Re-sign | 28 s in the trial on a copy | 0.4 s for the second one, which reads the small file |
+
+All older entries and all other fields were unchanged after the re-signs. The new signature was installed by the scheduled service at 04:03Z; `apt-get update` on both test machines: no error, no warning.
+Not seen yet with the new code on the real state: a proposal, a signature and a switch of a publication, and a run started by a timer.
