@@ -1,0 +1,52 @@
+2026-12-30 04:46:56Z
+before: unity-session 49.4+unity17, notify-osd 57855, nm-applet 57850, notify-send ok
+unity-session:
+  Installed: 49.4+unity17
+  Candidate: 49.4+unity18
+Use 'sudo apt autoremove' to remove them.
+1 upgraded, 0 newly installed, 0 to remove and 9 not upgraded.
+Setting up unity-session (49.4+unity18) ...
+after the update: unity-session 49.4+unity18, notify-osd 57855, nm-applet 57850, notify-send ok
+unity-session is 49.4+unity18
+52d0d51e2474a2e03f9461a9d02de4283645a9676bb73841f1daa4e092d426f9  /var/cache/apt/archives/unity-session_49.4+unity18_all.deb
+verify clean
+after a new login: unity-session 49.4+unity18, notify-osd 60877, nm-applet 60874, notify-send ok
+2026-12-30 04:48:25Z
+app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service: drop-in 50-unity-restart.conf, LoadState=loaded DropInPaths=".../60-cinnamon-session-keeps.conf" Restart=on-failure
+app-ayatana\x2dindicator\x2dmessages@autostart.service: drop-in 50-unity-restart.conf, LoadState=loaded DropInPaths=".../50-unity-restart.conf" Restart=on-failure
+app-indicator\x2dapplication@autostart.service: drop-in 50-unity-restart.conf, LoadState=loaded DropInPaths=".../50-unity-restart.conf" Restart=on-failure
+app-nemo\x2dunity\x2dautostart@autostart.service: drop-in 50-unity-restart.conf, LoadState=loaded DropInPaths=".../60-cinnamon-session-keeps.conf" Restart=on-failure
+app-nm\x2dapplet@autostart.service: drop-in 50-unity-restart.conf, LoadState=loaded DropInPaths=".../50-unity-restart.conf" Restart=on-failure
+app-notify\x2dosd\x2dunity@autostart.service: drop-in 50-restart.conf, LoadState=loaded DropInPaths=".../50-restart.conf" Restart=on-failure
+app-onboard\x2dautostart@autostart.service: drop-in 50-unity-restart.conf, LoadState=loaded DropInPaths=".../60-cinnamon-session-keeps.conf" Restart=on-failure
+app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service: drop-in 50-unity-restart.conf, LoadState=loaded DropInPaths=".../50-unity-restart.conf" Restart=on-failure
+app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service: drop-in 50-unity-restart.conf, LoadState=loaded DropInPaths=".../50-unity-restart.conf" Restart=on-failure
+app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service: drop-in 50-unity-restart.conf, LoadState=loaded DropInPaths=".../50-unity-restart.conf" Restart=on-failure
+app-unity\x2dindicator\x2dappearance@autostart.service: drop-in 50-unity-restart.conf, LoadState=loaded DropInPaths=".../60-cinnamon-session-keeps.conf" Restart=on-failure
+app-zeitgeist\x2ddatahub@autostart.service: drop-in 50-unity-restart.conf, LoadState=loaded DropInPaths=".../50-unity-restart.conf" Restart=on-failure
+nm-applet 1: 06:48:25 ended pid 60874, age 70 s, parent systemd, helper yes, app-nm\x2dapplet@autostart.service
+   back after 1.2 s, pid 62476, parent systemd, app-nm\x2dapplet@autostart.service; helper yes
+nm-applet 2: 06:48:33 ended pid 62476, age 6 s, parent systemd, helper yes, app-nm\x2dapplet@autostart.service
+   back after 1.3 s, pid 62568, parent systemd, app-nm\x2dapplet@autostart.service; helper yes
+polkit-agent 1: 06:48:40 ended pid 60887, age 85 s, parent systemd, helper no, app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service
+   back after 1.5 s, pid 62639, parent systemd, app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service; helper no
+polkit-agent 2: 06:48:48 ended pid 62639, age 6 s, parent systemd, helper no, app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service
+   back after 1.4 s, pid 62649, parent systemd, app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service; helper no
+indicator-application 1: 06:48:55 ended pid 60869, age 100 s, parent systemd, helper no, app-indicator\x2dapplication@autostart.service
+   back after 1.4 s, pid 62744, parent systemd, app-indicator\x2dapplication@autostart.service; helper no
+indicator-application 2: 06:49:03 ended pid 62744, age 6 s, parent systemd, helper no, app-indicator\x2dapplication@autostart.service
+   back after 1.4 s, pid 62794, parent systemd, app-indicator\x2dapplication@autostart.service; helper no
+indicator-messages 1: 06:49:10 ended pid 60858, age 115 s, parent systemd, helper no, app-ayatana\x2dindicator\x2dmessages@autostart.service
+   back after 1.5 s, pid 62829, parent systemd, app-ayatana\x2dindicator\x2dmessages@autostart.service; helper no
+indicator-messages 2: 06:49:18 ended pid 62829, age 6 s, parent systemd, helper no, app-ayatana\x2dindicator\x2dmessages@autostart.service
+   back after 1.3 s, pid 62838, parent systemd, app-ayatana\x2dindicator\x2dmessages@autostart.service; helper no
+mount-helper 1: 06:49:25 ended pid 60893, age 130 s, parent systemd, helper no, app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service
+   back after 1.3 s, pid 62848, parent systemd, app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service; helper no
+mount-helper 2: 06:49:32 ended pid 62848, age 6 s, parent systemd, helper no, app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service
+   back after 1.2 s, pid 62859, parent systemd, app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service; helper no
+alarm-notify 1: 06:49:40 ended pid 60801, age 145 s, parent systemd, helper yes, app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service
+   back after 1.2 s, pid 62871, parent systemd, app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service; helper yes
+alarm-notify 2: 06:49:47 ended pid 62871, age 6 s, parent systemd, helper yes, app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service
+   back after 1.3 s, pid 62890, parent systemd, app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service; helper yes
+Each of the six programs ended by SIGKILL twice on the published package: 12 of 12 back after 1.2 to 1.5 s.
+smoke.sh against gate/smoke-after.txt: one line less, unity-panel-service-lockscreen.service. That service runs only while Unity's own lock is on; the earlier lists still had its entry from a lock before them. It was missing in the lists of this morning before this release too.

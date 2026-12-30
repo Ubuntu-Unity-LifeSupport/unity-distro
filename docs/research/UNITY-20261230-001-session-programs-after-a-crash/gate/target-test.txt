@@ -1,0 +1,24 @@
+UNITY-20261230-001: target test of unity-session 49.4+unity18 (source 6be3f29), target-desktop, 2026-12-30, 01:25-01:39 and
+02:08-02:12 UTC
+
+The gated build itself, sha256 taken on target:
+  52d0d51e2474a2e03f9461a9d02de4283645a9676bb73841f1daa4e092d426f9  unity-session_49.4+unity18_all.deb
+dpkg --verify clean. Before, all 59 installed packages of ours equalled the published versions (gate/stack-before.txt).
+
+The six drop-in directories have the names of the units that systemd makes; each unit shows Restart=on-failure from our file     PASS
+Each of the six ended by SIGKILL, twice: back after 1.1 to 1.3 s                              12 of 12   PASS
+The PolicyKit agent ended while its window was open: the asking program gets "Not authorized",
+  exit status 127, 0.04 s later; the second question takes the password (id says root, exit 0) once      PASS
+Package installed again in the running session: all six go on, nm-applet the same process     once       PASS
+indicator-application ended six times within ten seconds: not there at the seventh look, systemd
+  has given up; the other five go on; all six there after the next login                       once       PASS
+nm-applet switched off by a file in ~/.config/autostart: no unit, not started                 once       PASS
+Log-out: none of the six is there afterwards, no restart in the journal                       twice      PASS
+The X server ends: none is started again                                                      once       PASS
+
+BEFORE (gate/before.txt, the published +unity17): none of the six came back in 40 s.
+The rows are the implementer's; records in gate/rows.txt, picture in gate/pictures/.
+
+smoke.sh: no difference                                                                       once       PASS
+
+NOT TESTED: a crash with a core instead of SIGKILL; other desktops; a disk plugged in and a reminder after such a restart.

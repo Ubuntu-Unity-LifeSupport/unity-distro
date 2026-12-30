@@ -885,3 +885,9 @@ notify-osd 0.9.35+20.04.20191129-3+unity5 (UNITY-20261223-013). Source commit `c
 | Package | Patch / change | What it does | Upstream | Where | Status |
 |---|---|---|---|---|---|
 | notify-osd | `0006-Show-notifications-with-actions-as-notification-windows.patch`, +unity5, UNITY-20261223-013 | A notification with buttons was an old dialog in the middle of the screen that took the keyboard. It is now a window in the look of the bubbles, at the edge of the screen. | none (ours) | [`research/UNITY-20261223-013-notification-windows/`](research/UNITY-20261223-013-notification-windows/) | published |
+
+unity-session 49.4+unity18 (UNITY-20261230-001). Source commit `6be3f29` on Ubuntu-Unity-LifeSupport/unity-session branch `a/UNITY-20261230-001`, on the published +unity17 `ae5c8d6` (native).
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| unity-session | six more names in `AUTORESTART` in `debian/rules` (+unity18, `6be3f29`, UNITY-20261230-001) | The password window, the network icon, the application and message indicators, the mount helper and the calendar reminders were gone until the next login when they crashed. systemd starts them again after one second. | none (ours) | [`research/UNITY-20261230-001-session-programs-after-a-crash/`](research/UNITY-20261230-001-session-programs-after-a-crash/) | published |
