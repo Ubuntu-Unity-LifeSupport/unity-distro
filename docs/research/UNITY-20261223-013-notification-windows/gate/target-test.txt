@@ -1,12 +1,16 @@
-UNITY-20261223-013: target test of notify-osd 0.9.35+20.04.20191129-3+unity5 (source 41a0cf2), target-desktop,
-2026-12-29, 22:18-22:50 UTC
+UNITY-20261223-013: target test of notify-osd 0.9.35+20.04.20191129-3+unity5 (source c104b04), target-desktop,
+2026-12-29, 23:24-23:45 UTC
 
 The gated build itself, sha256 taken on target:
-  4eb320020ddcf4698a62d8637e85e1b6fed66db6d5aa7defa43891c619c3ac99  notify-osd_0.9.35+20.04.20191129-3+unity5_amd64.deb
-dpkg --verify clean. Before it was installed, all 59 installed packages of ours equalled the published versions (gate/stack-before.txt).
+  410b3591fd99bc0b86d042f227c35d7d0b89e17d778755f2c3652035b10fb3fa  notify-osd_0.9.35+20.04.20191129-3+unity5_amd64.deb
+dpkg --verify clean; the running program equals the one in the package. Before it was installed, all 59 installed packages of ours equalled the
+published versions (gate/stack-before.txt).
 
 A message updated five times a second: answered by its button            5 of 5              PASS
 The same, closed by the cross                                            5 of 5              PASS
+Its text changing between 1 and 4 lines: button / cross                  3 of 3 / 3 of 3     PASS
+A button of the window below that one                                    3 of 3              PASS
+Text short, long, short: scroller, then the text under its title         once (pictures)     PASS
 A message that stays: two buttons answered; space, space, Enter,
   space after a click press nothing                                      once                PASS
 Typing in another window while 12 messages come                          262 of 262 signs, no answer   PASS
@@ -14,15 +18,25 @@ Clicks on a dialog of another program while messages are open            8 of 8 
 Long text with a default action: wheel, scroll bar, click on the
   text (nothing), click on the title (default)                           once                PASS
 A waiting bubble replaced by a window: no late bubble                    once                PASS
+12 messages: four and "8 more"                                           once (picture)      PASS
+A waiting message becomes urgent: it goes to the top                     once (picture)      PASS
+Another program can neither replace nor close a message, its own can     once                PASS
+At 50 messages an error; an update of an open one still works            once                PASS
 Full screen: an ordinary one waits, an urgent one shows and has the
   keyboard; the ordinary one comes after the film                        once                PASS
-Lock (light-locker): nothing on the login screen, both windows after     once                PASS
-Scale 2 on 800 lines, light theme, right to left (pictures)              once each           PASS
+Lock with light-locker: nothing on the login screen, both after          once (pictures)     PASS
+The lock of Unity itself: nothing seen, three clicks at the places of
+  buttons answer nothing, both after                                     once (pictures)     PASS
+Scale 2 on 800 lines, light theme, right to left                         once each (pictures) PASS
+A picture under icon_data in a bubble                                    once (picture)      PASS
 Orca: announced on arrival, buttons named; answered with the keyboard    once                PASS
 smoke.sh                                                                 nothing lost        PASS
 
 The rows are the implementer's, made with the scripts in tests/ and keys pressed from the host; records in gate/rows.txt, gate/pictures/.
 
-ONLY ON TEST BUILDS (gate/rows-testbuilds.txt): pictures under the three names.
-NOT TESTED: two monitors, the lock of Unity itself on this build, a picture under icon_data in a bubble, a session of days, the desktop programs that send
-buttons by themselves.
+ONLY ON A TEST BUILD (gate/rows-testbuilds.txt, picture three-names-testonly23): image-data and image_data in windows and bubbles.
+NOT TESTED: two monitors; clicks within the 0.3 s after a move or a growth; more than three buttons on a small screen; a session of days; the desktop
+programs that send buttons by themselves.
+
+An earlier build of +unity5 (41a0cf2) was given up after the Verifier's first pass: an update with one line more moved the buttons under the pointer.
+A first series meant for this build ran on a test build of the same source, because apt had refused the package; it is void and not in the records.

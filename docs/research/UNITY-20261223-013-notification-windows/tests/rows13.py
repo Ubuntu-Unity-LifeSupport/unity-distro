@@ -58,6 +58,9 @@ elif case == 'names':
         say(n, 'window', send(0, n, 'окно', ('a', 'Да'), {n: pic}, ''))
     for n in ('image-data', 'image_data', 'icon_data'):
         say(n, 'bubble', send(0, n, 'пузырь', (), {n: pic}, ''))
+elif case == 'icondata':
+    px = bytes(v for y in range(64) for x in range(64) for v in ((255, 180, 0, 255) if (x // 16 + y // 16) % 2 else (0, 120, 255, 255)))
+    say('bubble', send(0, 'icon_data', 'пузырь', (), {'icon_data': GLib.Variant('(iiibiiay)', (64, 64, 256, True, 8, 4, px))}, ''))
 elif case == 'queued':
     say('number', send(0, 'Первый', 'обычный пузырь'))
     two = send(0, 'Второй', '10 %')
