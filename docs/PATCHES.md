@@ -855,3 +855,39 @@ notify-osd 0.9.35+20.04.20191129-3+unity3 (UNITY-20261229-010). Source commit `e
 | notify-osd | `0003-Don-t-quit-after-500-notifications.patch`, +unity3, UNITY-20261229-010 | After 500 notifications in a session notify-osd ended itself and nothing started it again: no notifications, no volume and brightness bubbles until the next login. | none (ours); the Debian and Ubuntu package has the same by reading | [`research/UNITY-20261229-010-notify-osd-500/`](research/UNITY-20261229-010-notify-osd-500/) | published |
 | notify-osd | `0004-Drop-a-bubble-s-animation-handlers-with-the-bubble.patch`, +unity3, UNITY-20261229-010 | A crash when a bubble goes away while it is fading; seen once, on a test build with bubbles of 0.3 s and 200 changes a second. | none (ours) | same card | published |
 | notify-osd | `debian/notify-osd.postinst` dropped, `debian/autostart-restart.conf` added, +unity3, UNITY-20261229-010 | An update of the package ended the running notify-osd for the rest of the session; a crash did too. | none (ours) | same card | published |
+
+unity 7.7.1+26.04.20260306-0ubuntu3+unity32 (UNITY-20261223-003). Source commit `c27f26de` on Ubuntu-Unity-LifeSupport/unity branch `b/UNITY-20261223-003`, on the published +unity31 `b6c25e8c` (native, direct commits). Built with our nux +unity3 as build dependency.
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| unity | `decorations: redraw the title bar when its menus are replaced` (+unity32, `033495eb`, UNITY-20261223-003) | A window's title bar keeps no remains of the old menus when the program replaces them. | none known; patch by c4pp4, [gentoo-unity7](https://github.com/c4pp4/gentoo-unity7), unchanged | [`research/UNITY-20261223-003-title-bar-and-recently-used/`](research/UNITY-20261223-003-title-bar-and-recently-used/) | published |
+| unity | `decorations: redraw a centred title when the menus show or hide` (+unity32, `f6167d71`, UNITY-20261223-003) | A centred title and the menus leave no remains of each other when they change places. | none known; patch by c4pp4, [gentoo-unity7](https://github.com/c4pp4/gentoo-unity7), unchanged | [`research/UNITY-20261223-003-title-bar-and-recently-used/`](research/UNITY-20261223-003-title-bar-and-recently-used/) | published |
+| unity | `AppLaunchContext: log applications activated over D-Bus as recently used` (+unity32, `e37af773`, `f29e3fff`, UNITY-20261223-003) | Programs that Unity starts over D-Bus (Mines, Sudoku) appear in "Recently used" of the Dash. Unity sends the event to zeitgeist itself, without waiting for it; the person's choice not to record is applied by zeitgeist as before. Starts from a file manager and actions of a quicklist are still not logged. Test `test-app-launch-context` (not run by the package build). | none known; the gap was described by c4pp4, [gentoo-unity7](https://github.com/c4pp4/gentoo-unity7), whose own patch solves it another way | [`research/UNITY-20261223-003-title-bar-and-recently-used/`](research/UNITY-20261223-003-title-bar-and-recently-used/) | published |
+| unity | `Low graphics: do not switch the profile twice` (+unity32, `80fd621e`, UNITY-20261229-006) | The low graphics switch in Appearance takes effect every time: Unity no longer starts a second switch against the first, and the switcher waits for its last write. Tested only as part of +unity32. Unit test `TestUnitySettings.LowGfxFollowsOnlyUnityProfiles` (not run by the package build). | none known | [`research/UNITY-20261229-006-low-graphics-switch/`](research/UNITY-20261229-006-low-graphics-switch/) | published |
+| unity | `lock-guard: also follow Unity itself, not only compiz`, `lock-guard: cover at once when started while Unity is not there`, `lock-guard: stay armed after a hand-over` (+unity32, `2a002b1e`, `d6639782`, `77cb03c8`, UNITY-20261229-004) | The lock guard follows Unity's shell as well as compiz. | none (the guard is ours) | release record: [`research/UNITY-20261223-003-title-bar-and-recently-used/`](research/UNITY-20261223-003-title-bar-and-recently-used/) | published |
+| unity | `UserAuthenticatorPam: let the thread own what it uses` (+unity32, `7f3f6dcb`, UNITY-20261229-004) | compiz no longer crashes when the shell is loaded again during a password check. Test `test-user-authenticator-pam` (not run by the package build). | none known | release record: [`research/UNITY-20261223-003-title-bar-and-recently-used/`](research/UNITY-20261223-003-title-bar-and-recently-used/) | published |
+| unity | `lockscreen: drop a pending question about the session with its owner` (+unity32, `e1f2bae4`, UNITY-20261229-004) | The answer to a question about the session is dropped when the shell that asked is gone. | none (ours) | release record: [`research/UNITY-20261223-003-title-bar-and-recently-used/`](research/UNITY-20261223-003-title-bar-and-recently-used/) | published |
+
+notify-osd 0.9.35+20.04.20191129-3+unity4 (UNITY-20261229-015). Source commit `218d9bf` on Ubuntu-Unity-LifeSupport/notify-osd branch `a/UNITY-20261229-015`, on the published +unity3 `e51d97b`.
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| notify-osd | `0005-Check-the-size-of-a-picture-and-free-it-after-use.patch`, +unity4, UNITY-20261229-015 | notify-osd kept the data of every picture that came with a notification until the end of the session. The size of a picture is checked before use. | none (ours) | [`research/UNITY-20261229-015-notify-osd-picture/`](research/UNITY-20261229-015-notify-osd-picture/) | published |
+
+unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity7 (UNITY-20261223-012). Source commit `13579b7` on Ubuntu-Unity-LifeSupport/unity-control-center branch `a/UNITY-20261223-012`, on the published +unity6 `2811146`.
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| unity-control-center | new page `panels/startup/` (+unity7, `13579b7`, UNITY-20261223-012) | A page "Startup Applications" in System Settings: see and switch what starts at login, add, change and remove one's own entries. | none (ours) | [`research/UNITY-20261223-012-startup-applications/`](research/UNITY-20261223-012-startup-applications/) | published |
+
+notify-osd 0.9.35+20.04.20191129-3+unity5 (UNITY-20261223-013). Source commit `c104b04` on Ubuntu-Unity-LifeSupport/notify-osd branch `a/UNITY-20261223-013`, on +unity4 `218d9bf`.
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| notify-osd | `0006-Show-notifications-with-actions-as-notification-windows.patch`, +unity5, UNITY-20261223-013 | A notification with buttons was an old dialog in the middle of the screen that took the keyboard. It is now a window in the look of the bubbles, at the edge of the screen. | none (ours) | [`research/UNITY-20261223-013-notification-windows/`](research/UNITY-20261223-013-notification-windows/) | published |
+
+unity-session 49.4+unity18 (UNITY-20261230-001). Source commit `6be3f29` on Ubuntu-Unity-LifeSupport/unity-session branch `a/UNITY-20261230-001`, on the published +unity17 `ae5c8d6` (native).
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| unity-session | six more names in `AUTORESTART` in `debian/rules` (+unity18, `6be3f29`, UNITY-20261230-001) | The password window, the network icon, the application and message indicators, the mount helper and the calendar reminders were gone until the next login when they crashed. systemd starts them again after one second. | none (ours) | [`research/UNITY-20261230-001-session-programs-after-a-crash/`](research/UNITY-20261230-001-session-programs-after-a-crash/) | published |

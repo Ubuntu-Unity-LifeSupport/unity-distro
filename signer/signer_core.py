@@ -788,6 +788,24 @@ def signed_trio(backend, own):
     return {"release": own, "inrelease": clear, "release_gpg": detached}
 
 
+def drop_old_files(state):
+    """Keep the index files of the live set, of sets signed but not yet live, and
+    of an adopted set (its Release is empty, so nothing else lists them). Of all
+    others keep the Release, which lists the files' checksums, and the signatures.
+    Never raises: a doubt here must not stop a switch or a re-sign."""
+    try:
+        signed = state["signed"]
+        keep = {state["last_live"]["signed_key"]} | {a.get("signed_key") for a in state["approvals"].values()}
+        if not signed[state["last_live"]["signed_key"]]["files"]:
+            raise ValueError("the live set has no files")
+        old = [k for k, done in signed.items() if k not in keep and not done.get("adopted") and done.get("files")]
+    except Exception as exc:
+        log(state, f"old index files kept: {type(exc).__name__} {exc}")
+        return
+    for key in old:
+        signed[key]["files"] = {}  # a new one: two entries can share a dictionary
+
+
 def live(state, served_inrelease):
     """builder reports the switch: the InRelease served must be exactly the one
     the signer produced for an approval that is signed, unconsumed, and based on
@@ -808,6 +826,7 @@ def live(state, served_inrelease):
         state["approvals"] = {}
         state["proposals"] = {pid: p for pid, p in state["proposals"].items() if p["base"] == done["set_id"]}
         log(state, f"live {done['approval']}")
+        drop_old_files(state)
         return done["set_id"]
     raise Refused("the served InRelease is not one the signer produced for a pending approval")
 
@@ -828,10 +847,11 @@ def resign(state, template, backend, now):
     trio = signed_trio(backend, own)
     key = "resign-" + sha(own)
     state["signed"][key] = {"approval": None, "set_id": live_state["set_id"], "date": date.isoformat(),
-                            "files": base["files"], **{k: v.hex() for k, v in trio.items()}}
+                            "files": {}, **{k: v.hex() for k, v in trio.items()}}  # the files stay with last-live's own entry
     state["current"] = key
     state["last_date"] = date.isoformat()
     log(state, f"re-signed last-live Date {format_date(date)}")
+    drop_old_files(state)
     return trio
 
 

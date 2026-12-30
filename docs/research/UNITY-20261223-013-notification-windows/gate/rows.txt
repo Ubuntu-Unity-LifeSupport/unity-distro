@@ -1,0 +1,161 @@
+# The package from c104b04, target, 2026-12-29
+# real13.sh install, rows: 23:24Z to 23:34:31Z
+410b3591fd99bc0b86d042f227c35d7d0b89e17d778755f2c3652035b10fb3fa  /home/mike/p4/notify-osd_0.9.35+20.04.20191129-3+unity5_amd64.deb
+Setting up notify-osd (0.9.35+20.04.20191129-3+unity5) ...
+verify clean
+ 187478 Wed Dec 30 01:25:26 2026 /usr/libexec/notify-osd
+notify-osd	0.9.35+20.04.20191129-3+unity5
+the running program is the one in the package
+== updated five times a second, notify-osd started anew each time
+1 button: 0.2 number 1 5.1 ActionInvoked (1, cancel) 5.1 NotificationClosed (1, 3) 9.1 end
+2 button: 0.1 number 1 5.1 ActionInvoked (1, cancel) 5.1 NotificationClosed (1, 3) 9.3 end
+3 button: 0.1 number 1 5.0 ActionInvoked (1, cancel) 5.0 NotificationClosed (1, 3) 9.5 end
+4 button: 0.2 number 1 5.1 ActionInvoked (1, cancel) 5.1 NotificationClosed (1, 3) 9.7 end
+5 button: 0.1 number 1 5.0 ActionInvoked (1, cancel) 5.0 NotificationClosed (1, 3) 9.9 end
+1 cross: 0.1 number 1 5.0 NotificationClosed (1, 2) 9.1 end
+2 cross: 0.1 number 1 5.0 NotificationClosed (1, 2) 9.3 end
+3 cross: 0.1 number 1 5.0 NotificationClosed (1, 2) 9.5 end
+4 cross: 0.1 number 1 5.0 NotificationClosed (1, 2) 9.7 end
+5 cross: 0.2 number 1 5.0 NotificationClosed (1, 2) 9.9 end
+== typing while messages come
+typed 262 characters, 48 spaces, 8 Enter
+arrived 262; the same: True
+messages: 12 numbers given, actions sent: 0, closed: 0
+== clicks on a dialog while messages are open
+== dialog focus, opened before the messages
+   8.0 toggled 11.8 toggled
+== dialog focus, opened after the messages
+   5.0 toggled 8.8 toggled
+== dialog nofocus, opened before the messages
+   8.0 toggled 11.8 toggled
+== dialog nofocus, opened after the messages
+   5.0 toggled 8.8 toggled
+== long text with a default action
+start: scroll bar 0 of 626
+wheel over the text: scroll bar 66 of 626 | signals: 
+bar dragged: scroll bar 450 of 626 | signals: 
+click on the text: signals: 
+click on the title: signals: 15.2 ActionInvoked (1, default) 15.2 NotificationClosed (1, 3)
+== a waiting bubble replaced by a window
+  0.1 number 1
+  0.2 number 2
+  0.2 replaced 2
+ 11.1 NotificationClosed (1, 1)
+ 32.8 end
+== full screen
+ 2.1 windows of notify-osd: [] | active: film
+ 3.8 sent ordinary as 1
+ 4.1 windows of notify-osd: [] | active: film
+ 6.1 windows of notify-osd: [] | active: film
+ 8.1 windows of notify-osd: [] | active: film
+ 8.7 sent urgent as 2
+10.1 windows of notify-osd: ['Film test'] | active: Film test
+12.1 windows of notify-osd: ['Film test'] | active: Film test
+14.1 windows of notify-osd: ['Film test'] | active: Film test
+16.1 windows of notify-osd: ['Film test'] | active: Film test
+16.7 film closed
+18.1 windows of notify-osd: ['Film test', 'Film test'] | active: Film test
+20.1 windows of notify-osd: ['Film test', 'Film test'] | active: Film test
+22.1 windows of notify-osd: ['Film test', 'Film test'] | active: Film test
+== plain bubbles and the end
+notify-send: ok
+ActiveState=active NRestarts=0
+23:34:31
+
+# rows5.sh height, below, foreign, limit; real13.sh stays: 23:34Z to 23:38Z
+notify-osd	0.9.35+20.04.20191129-3+unity5
+== text of 1 to 4 lines in turn, five updates a second: one click on a button, then one on the cross, three times each
+1 button: 6.0 one ActionInvoked (1, yes) 6.0 one NotificationClosed (1, 3) 8.9 end
+2 button: 6.0 one ActionInvoked (1, yes) 6.0 one NotificationClosed (1, 3) 9.2 end
+3 button: 6.1 one ActionInvoked (1, yes) 6.1 one NotificationClosed (1, 3) 9.3 end
+1 cross: 6.1 one NotificationClosed (1, 2) 9.5 end
+2 cross: 6.0 one NotificationClosed (1, 2) 9.7 end
+3 cross: 6.0 one NotificationClosed (1, 2) 9.9 end
+== a message below one whose text changes, three times
+1: 0.2 below it 2 6.1 one ActionInvoked (2, yes) 6.1 one NotificationClosed (2, 3) 9.1 end
+2: 0.2 below it 2 6.1 one ActionInvoked (2, yes) 6.1 one NotificationClosed (2, 3) 9.3 end
+3: 0.2 below it 2 6.1 one ActionInvoked (2, yes) 6.1 one NotificationClosed (2, 3) 9.5 end
+== foreign
+  0.1 one sent 1
+  0.2 two replaces it, gets 2
+  0.2 two closed 1
+  6.7 one closed 1
+  6.7 one NotificationClosed (1, 3)
+ 12.7 end
+== limit
+  8.4 error Lib.UnmappedError.NotifyOsd.Code1: Reached stack-limit of 50
+  8.4 accepted 50
+  8.4 update of the first 1
+ 20.6 end
+23:37:46
+  0.1 number 1
+  4.1 ActionInvoked (1, 'prev')
+(after space, space, Enter, space)
+  8.3 ActionInvoked (1, 'next')
+ 11.1 NotificationClosed (1, 2)
+
+# rows5.sh show many, urgent, grow, 23:38Z: pictures twelve-messages, a-waiting-one-became-urgent, text-got-long, text-got-short-again
+# ulock13.sh icon, 23:39Z: picture bubble-icon_data
+# Lock with light-locker, 23:39Z: a window open, Ctrl+Alt+L, a second message (number 2) while locked, then the password.
+# Pictures: locked-with-a-new-message, after-unlocking.
+LockedHint=yes
+  0.2 number 2
+LockedHint=no
+
+# The lock of Unity itself, 23:40Z to 23:41Z: light-locker ended by its PID for this row, Ctrl+Alt+L, a second message while locked, three clicks at
+# the places of the buttons, then the password. "end" is the end of the test client (120 s), its window stays. No answer was sent.
+# Pictures: lock-of-unity-with-a-new-message, lock-of-unity-after-unlocking.
+light-locker running: 0
+login screens: 0, VT tty7, GetActive (true,)
+  0.2 number 2
+three clicks at the places of buttons
+GetActive (true,)
+  0.3 number 1
+  0.2 number 2
+(password)
+GetActive (false,)
+  0.3 number 1
+120.6 end
+  0.2 number 2
+
+# look13.sh scale, light, rtl, 23:42Z: pictures. For "rtl" the texts are Russian, only the direction of GTK is Hebrew's. The two messages come from
+# two programs started together, so their order differs from picture to picture.
+# Orca 50.3, 23:43Z to 23:44Z, its own log of speech (local time): arrival, Alt+Tab, Tab, then Tab and Enter
+01:43:54.563137 - SPEECH OUTPUT: 'Чтение с экрана включено.'
+01:43:55.591094 - SPEECH OUTPUT: 'PanelWindow.'
+01:43:58.040035 - SPEECH OUTPUT: 'notification'
+01:43:58.052054 - SPEECH OUTPUT: 'Проигрыватель Проверка Кнопки остаются после ответа'
+01:44:03.251868 - SPEECH OUTPUT: 'notification'
+01:44:03.253676 - SPEECH OUTPUT: 'Проигрыватель.'
+01:44:03.257376 - SPEECH OUTPUT: 'Кнопки остаются после ответа'
+01:44:03.319294 - SPEECH OUTPUT: 'левый alt'
+01:44:03.380563 - SPEECH OUTPUT: 'notification'
+01:44:03.383758 - SPEECH OUTPUT: 'Проигрыватель.'
+01:44:03.385428 - SPEECH OUTPUT: 'Кнопки остаются после ответа'
+01:44:03.751295 - SPEECH OUTPUT: 'notification'
+01:44:03.753177 - SPEECH OUTPUT: 'Проигрыватель.'
+01:44:03.757652 - SPEECH OUTPUT: 'Кнопки остаются после ответа'
+01:44:03.791586 - SPEECH OUTPUT: 'notification'
+01:44:03.795339 - SPEECH OUTPUT: 'Проигрыватель.'
+01:44:03.797302 - SPEECH OUTPUT: 'Кнопки остаются после ответа'
+01:44:03.897474 - SPEECH OUTPUT: 'Уведомления'
+01:44:03.898315 - SPEECH OUTPUT: 'button.'
+01:44:06.240431 - SPEECH OUTPUT: 'notification'
+01:44:06.243085 - SPEECH OUTPUT: 'Проигрыватель.'
+01:44:06.247321 - SPEECH OUTPUT: 'Кнопки остаются после ответа'
+01:44:06.265840 - SPEECH OUTPUT: 'табуляция'
+01:44:06.323505 - SPEECH OUTPUT: 'Назад'
+01:44:06.324245 - SPEECH OUTPUT: 'button.'
+01:44:09.485006 - SPEECH OUTPUT: 'notification'
+01:44:09.486681 - SPEECH OUTPUT: 'Проигрыватель.'
+01:44:09.490428 - SPEECH OUTPUT: 'Кнопки остаются после ответа'
+01:44:09.508654 - SPEECH OUTPUT: 'табуляция'
+01:44:09.552575 - SPEECH OUTPUT: 'notification'
+01:44:09.553356 - SPEECH OUTPUT: 'Проигрыватель.'
+01:44:09.554647 - SPEECH OUTPUT: 'Кнопки остаются после ответа'
+01:44:09.570719 - SPEECH OUTPUT: 'return'
+false
+  0.1 number 1
+ 11.7 ActionInvoked (1, 'next')
+verify clean
+23:44:15

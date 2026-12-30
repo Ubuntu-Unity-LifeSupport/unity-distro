@@ -1,0 +1,22 @@
+UNITY-20261223-003: target test of unity 7.7.1+26.04.20260306-0ubuntu3+unity32, target-desktop-2, 2026-12-29 and 2026-12-30
+
+The gated build (package commit c27f26de, built 2026-12-30 01:43-02:02 UTC). sha256 of the five installed files, on the target, equal to the build manifest:
+68dadf4f91de576e22e003e20371c153682078cc2b2966ad4f8234915d077302  libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity32_amd64.deb
+44a745d497f0fc6ff13ca6b65153c3893e7da876e58c807b0800a8410481a653  unity_7.7.1+26.04.20260306-0ubuntu3+unity32_amd64.deb
+5c3a3d15d1b3cafa719f175de42197ab3af650b479026f1277c0829871cb8207  unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity32_all.deb
+9572157c6000a9e16bda2c81a4469475d11e56603fe664833e4d7e51df6c8ca6  unity-services_7.7.1+26.04.20260306-0ubuntu3+unity32_amd64.deb
+53b868d7e13ca73b1519d9dfb5222473633f5c82b8e52bb816c94be91dee0d27  unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity32_all.deb
+
+Installed with apt-get install --no-remove, simulation first; nothing removed. After it a new boot and login; md5 of the installed shell library equal to the one in the package.
+Some rows ran on the build before it. Its source differs only in debian/changelog, and its eight programs and libraries are the same byte for byte. Those rows are marked (*).
+
+- Title bar in Yaru with a centred title, 11 steps (six menus, two left, title, menus shown, title again, one hidden, shown, renamed, made longer): nothing remains (../pictures/2026-12-30-title-bar-centred.png). The same with the title at the left, on an earlier build with the same title bar code: nothing remains (../pictures/2026-12-30-title-bar-left.png).
+- Mines and XTerm from the Dash, twice each, on an earlier build with the same code for it: one access event each time.
+- First start of XTerm from the Dash after a login, 5 fresh logins with +unity31 and 5 with +unity32 in turn: median 0.97 and 0.93 s from Return to the window (first-start-20261230.txt).
+- Low graphics on and off (*): 19 of 19 right, compiz keeps its process. CCSM opened and closed in low graphics (*): it stays, 3 of 3. After compiz had been ended and had started again: off, on, off, right each time.
+- Screen lock: 3 locks one after the other, a change of the screen size (*), an hour with a suspend in it (*): the session stays locked, and one password opens it.
+- With light-locker, on an earlier build: two cold logins with five locks each, 10 of 10 opened with one password.
+- smoke.sh: as on 2026-12-28 except for light-locker, which was not running at that moment, and a waiting parent process of nemo-desktop.
+- No new file in /var/crash, no failed unit.
+
+Not tested: real hardware.

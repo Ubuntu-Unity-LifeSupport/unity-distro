@@ -1,0 +1,23 @@
+UNITY-20261229-015: target test of notify-osd 0.9.35+20.04.20191129-3+unity4 (source 218d9bf), target-desktop,
+2026-12-29, 21:53-22:03 UTC
+
+The gated build itself, sha256 taken on target:
+  a212a7bf84461209ca32b29df06487498b014c99ab311cfa65da6cc37fce7b30  notify-osd_0.9.35+20.04.20191129-3+unity4_amd64.deb
+dpkg --verify clean. Before it was installed, all 59 installed packages of ours equalled the published versions (gate/stack-before.txt).
+
+                                                       +unity2 (published)      +unity4
+One notification, 200 pictures of 64 KB (image_data)   8.3 to 21.4 MB           8.3 to 8.3 MB          PASS
+The same (icon_data)                                   -                        8.4 to 8.4 MB          PASS
+A picture in a bubble                                  -                        shown                  PASS
+Plain notification, one with an icon by name           -                        ok                     PASS
+New login                                              -                        one process            PASS
+smoke.sh                                               -                        no difference          PASS
+
+One run each. The numbers of +unity2 are from gate/memory-before-build.txt, made earlier the same evening in the same way. The rows are the
+implementer's: the notifications and the login by the scripts in tests/ (record in gate/rows.txt), the picture looked at on a screenshot of the
+machine (gate/pictures/), smoke.sh from scripts/. The unit tests test-held and test-picture ran in the package build.
+
++unity4 contains +unity3 (UNITY-20261229-010), whose own rows were not repeated here.
+
+NOT TESTED: pictures from ordinary chat programs, a session of days, a notification with a picture that arrives while the screen is locked (the
+second place that uses the changed code, by reading right), a picture that does not pass the check (unit test only).

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261223-013",
+  "package": "notify-osd",
+  "target_series": "resolute",
+  "candidate_version": "0.9.35+20.04.20191129-3+unity5",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/a/unity-distro-1223-013/packages/notify-osd",
+  "source_remote_ref": "origin/a/UNITY-20261223-013",
+  "source_commit": "c104b043039e39f82436ba584bc8024e9e8e4d00",
+  "source_tree_hash": "44be46df7b923e2dfae3fd1e867e1e94500b1f45",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "PASS: code and packaging read, build bound to the commit, hashes compared, the claims of the card checked against the records. The verifier operated no machine; the rows on target are the implementer's. NOT TESTED: two monitors; clicks within the 0.3 s after a move or a growth; more than three buttons on a small screen; a session of days; the desktop programs that send buttons by themselves.  An earlier build of +unity5 (41a0cf2) was given up after the Verifier's first pass: an update with one line more moved the buttons under the pointer. A first series meant for this build ran on a test build of the same source, because apt had refused the package; it is void and not in the records.",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20261230-013"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261223-013-notification-windows/build/UNITY-20261223-013-notify-osd-build-manifest.json",
+    "sha256": "dc15ebf10b12239fb882ac902be7e2dc61cccc77465c2673f2d5d6a00d5735ab"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261223-013-notification-windows/gate/evidence-manifest.json",
+    "sha256": "bac6e94e6e1a401c3a872650bdfe6cb9ab8491264f98850392bb3d92c2944a64"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261223-013-notification-windows/gate/target-test.txt",
+        "sha256": "b9880a82f307cb6ac8b8009bd2761c1e8175f86fde267c35ff814669f981288d"
+      },
+      "debs": {
+        "notify-osd_0.9.35+20.04.20191129-3+unity5_amd64.deb": "410b3591fd99bc0b86d042f227c35d7d0b89e17d778755f2c3652035b10fb3fa"
+      }
+    }
+  }
+}
