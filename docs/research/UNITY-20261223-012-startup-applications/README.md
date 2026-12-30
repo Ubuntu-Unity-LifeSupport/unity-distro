@@ -1,6 +1,6 @@
 # UNITY-20261223-012: a page "Startup Applications" in System Settings
 
-Status: built, not published. unity-control-center
+Status: published 2026-12-30. unity-control-center
 15.04.0+23.04.20230220-0ubuntu13+unity7 (`13579b7`).
 
 There was no place in Unity to see or change what starts at login. The page

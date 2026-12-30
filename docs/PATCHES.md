@@ -860,4 +860,4 @@ unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity7 (UNITY-20261223-012
 
 | Package | Patch / change | What it does | Upstream | Where | Status |
 |---|---|---|---|---|---|
-| unity-control-center | new page `panels/startup/` (+unity7, `13579b7`, UNITY-20261223-012) | A page "Startup Applications" in System Settings: see and switch what starts at login, add, change and remove one's own entries. | none (ours) | [`research/UNITY-20261223-012-startup-applications/`](research/UNITY-20261223-012-startup-applications/) | built, not published |
+| unity-control-center | new page `panels/startup/` (+unity7, `13579b7`, UNITY-20261223-012) | A page "Startup Applications" in System Settings: see and switch what starts at login, add, change and remove one's own entries. | none (ours) | [`research/UNITY-20261223-012-startup-applications/`](research/UNITY-20261223-012-startup-applications/) | published |
