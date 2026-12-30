@@ -1,0 +1,417 @@
+# The package from 13579b7 on target, 2026-12-30 02:19Z to 02:38Z. Times of files are local (UTC+2). In "started" the number is how many processes match.
+# 1. real12.sh install, seed (a-off, b-on, c-late with a delay of 15 s, d-disabled with X-GNOME-Autostart-enabled=false only), a small marked file for nm-applet, my-tool in ~/.local/bin; a login.
+# 2. By clicks: a-off off, d-disabled on, all five entries of the system off (Events, UWidgets, Zeitgeist, update-notifier, Ubuntu Advantage), nm-applet on again (it stays in the list as "part of the
+#    desktop" until the page is opened anew); Firefox added; two commands typed in; the files; a login; the screen lock by Ctrl+Alt+L.
+# 3. By clicks: the five of the system on again (their small files are gone), "zz dollar" edited to another command, "zz tool" removed; the files; a login. The first picture of the edited list:
+#    list-keeps-its-place. The line "100% 04" is what the edited command wrote.
+#    Firefox was switched off as well in this step (the click at y 557; not written down at the time), so it does not run after login 3. Repeated with its file printed: part 9.
+# 4. more12.sh: another program removes files and adds one whose program does not exist, a system entry appears (another-program-wrote); that one off, its file in /etc removed (package-gone), back
+#    again: still off (package-back). "-" with a file in the place of the waste bin: Cancel, then Delete (no-waste-bin). A directory that can't be written (read-only). One's own file with the name of a
+#    system entry: the question, Escape (remove-question).
+# 5. crit.sh start, crit4.sh with G_DEBUG=fatal-criticals: the same process number means no critical message; the last lines of crit.sh look would list messages, there are none.
+# 6. daemon-reload while nm-applet runs, with its entry off, then on again.
+# 7. Pictures of themes, scale, languages; keyboard only; the Dash; Orca. Orca's own log is buffered: what it said last before it was ended is missing in the first runs; the last run is complete.
+# 8. Every page of System Settings opened once.
+1966c3357f26d607687a324f1989838f196bb53ffa271d46ec28176d7181fa87  unity-control-center_15.04.0+23.04.20230220-0ubuntu13+unity7_amd64.deb
+c23145cd8a27df569a471722ec6f0bcfea17f18bc36ef74339ba87a09ea60cc7  libunity-control-center1_15.04.0+23.04.20230220-0ubuntu13+unity7_amd64.deb
+Use 'sudo apt autoremove' to remove them.
+2 upgraded, 0 newly installed, 0 to remove and 4 not upgraded.
+Setting up libunity-control-center1 (15.04.0+23.04.20230220-0ubuntu13+unity7) ...
+Setting up unity-control-center (15.04.0+23.04.20230220-0ubuntu13+unity7) ...
+libunity-control-center1	15.04.0+23.04.20230220-0ubuntu13+unity7
+unity-control-center	15.04.0+23.04.20230220-0ubuntu13+unity7
+verify clean
+0
+02:21:32
+04:20:24 /tmp/e-a-off
+04:20:24 /tmp/e-b-on
+04:20:41 /tmp/e-c-late
+session start 04:20:24
+zeitgeist-datahub: 1
+evolution-alarm-notify: 2
+update-notifier: 2
+firefox: 0
+light-locker: 1
+notify-osd: 1
+nm-applet: 0
+Started run-p149116-i149845.service - [systemd-run] /usr/bin/unity-control-center startup.
+-- a-off.desktop
+[Desktop Entry]
+Type=Application
+Name=a-off
+Exec=touch /tmp/e-a-off
+Hidden=true
+# kept
+-- b-on.desktop
+[Desktop Entry]
+Type=Application
+Name=b-on
+Exec=touch /tmp/e-b-on
+# kept
+-- c-late.desktop
+[Desktop Entry]
+Type=Application
+Name=c-late
+Exec=touch /tmp/e-c-late
+X-GNOME-Autostart-Delay=15
+# kept
+-- d-disabled.desktop
+[Desktop Entry]
+Type=Application
+Name=d-disabled
+Exec=touch /tmp/e-d-disabled
+# kept
+-- firefox_firefox.desktop
+[Desktop Entry]
+X-SnapInstanceName=firefox
+Version=1.0
+Type=Application
+X-SnapAppName=firefox
+Exec=/snap/bin/firefox %u
+Terminal=false
+Icon=/snap/firefox/current/default256.png
+StartupWMClass=firefox_firefox
+Categories=GNOME;GTK;Network;WebBrowser;
+StartupNotify=true
+Name=Firefox
+Comment=Fast and private browser
+GenericName=Web Browser
+
+-- org.gnome.Evolution-alarm-notify.desktop
+[Desktop Entry]
+Type=Application
+Name=Events and Tasks Reminders
+Hidden=true
+X-Unity-Autostart-Off=true
+-- ubuntu-advantage-notification.desktop
+[Desktop Entry]
+Type=Application
+Name=Ubuntu Advantage Notification
+Hidden=true
+X-Unity-Autostart-Off=true
+-- update-notifier.desktop
+[Desktop Entry]
+Type=Application
+Name=Update Notifier
+Hidden=true
+X-Unity-Autostart-Off=true
+-- uwidgets-runner.desktop
+[Desktop Entry]
+Type=Application
+Name=UWidgets Runner
+Hidden=true
+X-Unity-Autostart-Off=true
+-- zeitgeist-datahub.desktop
+[Desktop Entry]
+Type=Application
+Name=Zeitgeist Datahub
+Hidden=true
+X-Unity-Autostart-Off=true
+-- zz-dollar.desktop
+[Desktop Entry]
+Type=Application
+Name=zz dollar
+X-systemd-skip=true
+Exec=sh -c 'touch '\\''/tmp/e-user'\\'' /tmp/e-$USER-$(date +%%F_%%H)'
+Icon=application-x-executable
+-- zz-tool.desktop
+[Desktop Entry]
+Type=Application
+Name=zz tool
+Exec=/home/mike/.local/bin/my-tool 'a b'
+Icon=application-x-executable
+== login 2
+02:24:29
+04:23:08 /tmp/e-b-on
+04:23:25 /tmp/e-c-late
+04:23:08 /tmp/e-d-disabled
+04:23:09 /tmp/e-mike-2026-12-30_04
+04:23:08 /tmp/e-tool
+04:23:09 /tmp/e-user
+session start 04:23:08
+zeitgeist-datahub: 0
+evolution-alarm-notify: 0
+update-notifier: 0
+firefox: 11
+light-locker: 1
+notify-osd: 1
+nm-applet: 2
+/tmp/e-b-on
+/tmp/e-c-late
+/tmp/e-d-disabled
+/tmp/e-mike-2026-12-30_04
+/tmp/e-tool a b
+/tmp/e-user
+Ctrl+Alt+L with everything of the system on the page off: LockedHint=yes
+in the bin: zz-tool.desktop
+a-off.desktop b-on.desktop c-late.desktop d-disabled.desktop firefox_firefox.desktop zz-dollar.desktop
+[Desktop Entry]
+Type=Application
+Name=zz dollar
+Exec=sh -c 'date '\\''+100%% %%H'\\'' > '\\''/tmp/e-pipe line'\\''; sync'
+Icon=application-x-executable
+== login 3, all of the system on again
+02:27:13
+04:25:52 /tmp/e-b-on
+04:26:09 /tmp/e-c-late
+04:25:52 /tmp/e-d-disabled
+04:25:52 /tmp/e-pipe
+session start 04:25:52
+zeitgeist-datahub: 1
+evolution-alarm-notify: 2
+update-notifier: 2
+firefox: 0
+light-locker: 1
+notify-osd: 1
+nm-applet: 2
+100% 04
+Started run-p156869-i154924.service - [systemd-run] /usr/bin/unity-control-center startup.
+== system entry off, then its package gone
+[Desktop Entry]
+Type=Application
+Name=AA system
+Hidden=true
+X-Unity-Autostart-Off=true
+Started run-p157039-i157683.service - [systemd-run] /usr/bin/unity-control-center startup.
+aa-other.desktop aa-test.desktop b-on.desktop zz-dollar.desktop
+== no waste bin, remove b-on
+drwx------ 4 mike mike 4096 De
+Cancel: aa-other.desktop aa-test.desktop b-on.desktop zz-dollar.desktop
+Delete:
+aa-other.desktop
+aa-test.desktop
+zz-dollar.desktop
+drwx------ 4 mike mike 4096 De
+== read-only directory, a click on a switch
+aa-other.desktop aa-test.desktop zz-dollar.desktop
+aa-other.desktop aa-test.desktop zz-dollar.desktop
+== dialogs ended from outside, G_DEBUG=fatal-criticals
+process 157985
+1 program selected, Cancel: 157985
+2 command page, Cancel: 157985
+3 program selected, another page: 157985
+4 command page, another page: 157985
+ 157985 ср гру 30 04:28:30 2026
+zz-dollar.desktop
+== a unit whose entry is switched off, after daemon-reload
+Started run-p158985-i160116.service - [systemd-run] /usr/bin/unity-control-center startup.
+LoadState=not-found ActiveState=active
+LoadState=loaded ActiveState=active
+== keyboard only: Tab Down Tab Space
+[Desktop Entry]
+Type=Application
+Name=kb one
+Exec=true one
+Hidden=true
+Space again:
+[Desktop Entry]
+Type=Application
+Name=kb one
+Exec=true one
+== Dash, Enter: /usr/bin/unity-control-center startup
+== Orca
+Started run-p163179-i162247.service - [systemd-run] /usr/bin/unity-control-center startup.
+'Чтение с экрана включено.'
+'Автозапуск'
+'Автозапуск'
+'button.'
+'Рабочий стол'
+'Значки 0 элементов'
+'Автозапуск'
+'Автозапуск'
+'button.'
+'page tab'
+'Автозапуск'
+'Список с 6 элементами'
+'UWidgets Runner.'
+'Start UWidgets at login.'
+'табуляция'
+'пробел'
+1
+== every page
+activity-log-manager: 1 running, title  "Security & Privacy"
+appearance: 1 running, title  "Оформление"
+bluetooth: 1 running, title  "Bluetooth"
+color: 1 running, title  "Цвет"
+datetime: 1 running, title  "Время и дата"
+display: 1 running, title  "Настройка экранов"
+info: 1 running, title  "Сведения о системе"
+keyboard: 1 running, title  "Клавиатура"
+language: 1 running, title  "Язык системы"
+mouse: 1 running, title  "Мышь и сенсорная панель"
+network: 1 running, title  "Сеть"
+power: 1 running, title  "Питание"
+printing: 1 running, title  "Принтеры - localhost"
+region: 1 running, title  "Ввод текста"
+screen: 1 running, title  "Яркость и блокировка"
+sharing: 1 running, title  "Sha­ring"
+software-properties: 1 running, title  "Параметры системы"
+sound: 1 running, title  "Звук"
+startup: 1 running, title  "Автозапуск"
+universal-access: 1 running, title  "Специальные возможности"
+user-accounts: 1 running, title  "Учётные записи"
+wacom: 1 running, title  "Планшет Wacom"
+total 65220
+-rw-r----- 1 mike    whoopsie    68613 13:24:25 _usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash
+-rw-r----- 1 root    whoopsie   335499 17:10:26 _usr_lib_xorg_Xorg.0.crash
+1
+== Orca again, one key every 3 s: Up, Tab, Space
+'Чтение с экрана включено.'
+'Рабочий стол'
+'Значки 0 элементов'
+'Автозапуск'
+'Автозапуск'
+'button.'
+'page tab'
+'Автозапуск'
+'Список с 6 элементами'
+'UWidgets Runner.'
+'Start UWidgets at login.'
+'kb one.'
+'true one.'
+'табуляция'
+'kb one'
+'toggle button нажато.'
+'пробел'
+1
+1
+== Orca, Up, Tab, Space three times, 8 s apart
+353:04:34:13.909681 - EVENT MANAGER: registering listener for: object:state-changed:checked
+5761:04:34:40.477800 - SPEECH OUTPUT: 'toggle button нажато.' {'established': False}
+6092:04:34:43.727405 - EVENT MANAGER: object:state-changed:checked for [toggle button: 'kb one' (0x7b763d14b700)]  in unity-control-center (gtk 3.24.52) (0, 0, 0)
+6094:04:34:43.727573 - EVENT_MANAGER: Not ignoring object:state-changed:checked due to source being locus of focus
+6095:04:34:43.727667 - EVENT MANAGER: Queueing object:state-changed:checked for [toggle button: 'kb one' (0x7b763d14b700)]  in unity-control-center (gtk 3.24.52) (0, 0, 0)
+6099:04:34:43.727986 - EVENT MANAGER: object:state-changed:checked for [toggle button: 'kb one' (0x7b763d14b700)]  in unity-control-center (gtk 3.24.52) (0, 0, 0) has priority level: 4
+6100:04:34:43.728097 - EVENT MANAGER: Queued object:state-changed:checked for [toggle button: 'kb one' (0x7b763d14b700)]  in unity-control-center (gtk 3.24.52) (0, 0, 0) priority: 4, counter: 32
+6101:04:34:43.728286 - EVENT MANAGER: Dequeueing object:state-changed:checked for [toggle button: 'kb one' (0x7b763d14b700)]  in unity-control-center (gtk 3.24.52) (0, 0, 0)
+6102:04:34:43.728432 - EVENT MANAGER: Dequeued object:state-changed:checked for [toggle button: 'kb one' (0x7b763d14b700)]  in unity-control-center (gtk 3.24.52) (0, 0, 0) priority: 4, counter: 32
+'Чтение с экрана включено.'
+'Автозапуск'
+'page tab'
+'Автозапуск'
+'Список с 6 элементами'
+'UWidgets Runner.'
+'не выбрано.'
+'Start UWidgets at login.'
+'Рабочий стол'
+'Значки 0 элементов'
+'Автозапуск'
+'Автозапуск'
+'button.'
+'page tab'
+'Автозапуск'
+'Список с 6 элементами'
+'UWidgets Runner.'
+'Start UWidgets at login.'
+'kb one.'
+'true one.'
+'табуляция'
+'kb one'
+'toggle button нажато.'
+'пробел'
+1
+== Orca, Up, Tab, Space, Space, Down, Down, Up (the end of its log is buffered: more keys push it out)
+'Чтение с экрана включено.'
+'Автозапуск'
+'page tab'
+'Автозапуск'
+'Список с 6 элементами'
+'UWidgets Runner.'
+'не выбрано.'
+'Start UWidgets at login.'
+'Рабочий стол'
+'Значки 0 элементов'
+'Автозапуск'
+'Автозапуск'
+'button.'
+'page tab'
+'Автозапуск'
+'Список с 6 элементами'
+'UWidgets Runner.'
+'Start UWidgets at login.'
+'kb one.'
+'true one.'
+'табуляция'
+'kb one'
+'toggle button нажато.'
+'пробел'
+'не нажато'
+'пробел'
+'нажато'
+'UWidgets Runner.'
+'Start UWidgets at login.'
+'Zeitgeist Datahub.'
+'Запоминает открытые файлы для Dash; если выключено, ничего не записывается.'
+1
+== the end
+0
+verify clean
+-rw-r----- 1 mike    whoopsie    68613 2026-12-29_13:24:25 _usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash
+-rw-r----- 1 root    whoopsie   335499 2026-12-28_17:10:26 _usr_lib_xorg_Xorg.0.crash
+0
+Setting up libunity-control-center1 (15.04.0+23.04.20230220-0ubuntu13+unity6) ...
+Setting up unity-control-center (15.04.0+23.04.20230220-0ubuntu13+unity6) ...
+
+# (lines about old crash files of other programs are taken out of this part)
+# ... and the pages with the published +unity6 (the two other titles there are the overview's: the page had not come up yet after 4 s)
+-rw-r-----  1 root    whoopsie   335499 2026-12-28_17:10:26 _usr_lib_xorg_Xorg.0.crash
+Setting up libunity-control-center1 (15.04.0+23.04.20230220-0ubuntu13+unity6) ...
+Setting up unity-control-center (15.04.0+23.04.20230220-0ubuntu13+unity6) ...
+activity-log-manager: 1 running, title  "Security & Privacy"
+appearance: 1 running, title  "Оформление"
+bluetooth: 1 running, title  "Bluetooth"
+color: 1 running, title  "Цвет"
+datetime: 1 running, title  "Время и дата"
+display: 1 running, title  "Настройка экранов"
+info: 1 running, title  "Сведения о системе"
+keyboard: 1 running, title  "Клавиатура"
+language: 1 running, title  "Параметры системы"
+mouse: 1 running, title  "Мышь и сенсорная панель"
+network: 1 running, title  "Сеть"
+power: 1 running, title  "Питание"
+printing: 1 running, title  "Параметры системы"
+region: 1 running, title  "Ввод текста"
+screen: 1 running, title  "Яркость и блокировка"
+sharing: 1 running, title  "Sha­ring"
+software-properties: 1 running, title  "Параметры системы"
+sound: 1 running, title  "Звук"
+universal-access: 1 running, title  "Специальные возможности"
+user-accounts: 1 running, title  "Учётные записи"
+wacom: 1 running, title  "Планшет Wacom"
+total 65220
+-rw-r----- 1 mike    whoopsie    68613 13:24:25 _usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash
+-rw-r----- 1 root    whoopsie   335499 17:10:26 _usr_lib_xorg_Xorg.0.crash
+
+# TWO DIALOGS AT ONCE (picture two-dialogs), 01:50Z, before the build: the same source, its libstartup.so put in by hand. "+" with an error over it, then another page asked for from outside:
+# both dialogs gone, the same process, no critical message.
+process 39828
+1 program selected, Cancel: 39828
+2 command page, Cancel: 39828
+3 program selected, another page: 39828
+4 command page, another page: 39828
+  39828 ср гру 30 03:49:33 2026
+== two dialogs: + and an error over it, then another page
+  39828 ср гру 30 03:49:33 2026
+  39828 ср гру 30 03:49:33 2026
+  39828 ср гру 30 03:49:33 2026
+
+# 9. After the second pass of the Verifier, 02:43Z to 02:47Z, the same package installed again: ff12.sh. And software-properties with 10 s to come up: picture software-properties.
+2026-12-30 04:40:02
+1966c3357f26d607687a324f1989838f196bb53ffa271d46ec28176d7181fa87  unity-control-center_15.04.0+23.04.20230220-0ubuntu13+unity7_amd64.deb
+c23145cd8a27df569a471722ec6f0bcfea17f18bc36ef74339ba87a09ea60cc7  libunity-control-center1_15.04.0+23.04.20230220-0ubuntu13+unity7_amd64.deb
+Use 'sudo apt autoremove' to remove them.
+2 upgraded, 0 newly installed, 0 to remove and 4 not upgraded.
+Setting up libunity-control-center1 (15.04.0+23.04.20230220-0ubuntu13+unity7) ...
+Setting up unity-control-center (15.04.0+23.04.20230220-0ubuntu13+unity7) ...
+libunity-control-center1	15.04.0+23.04.20230220-0ubuntu13+unity7
+unity-control-center	15.04.0+23.04.20230220-0ubuntu13+unity7
+verify clean
+== Firefox added by the page, then a login (04:43:25)
+Started run-p5687-i2977.service - [systemd-run] /usr/bin/unity-control-center startup.
+before the login: Hidden lines in the file of Firefox: 0
+processes of Firefox: 11
+firefox_firefox.desktop
+== Firefox switched off by the page, then a login (04:45:15)
+Started run-p10055-i9130.service - [systemd-run] /usr/bin/unity-control-center startup.
+before the login: Hidden lines in the file of Firefox: 1
+processes of Firefox: 0

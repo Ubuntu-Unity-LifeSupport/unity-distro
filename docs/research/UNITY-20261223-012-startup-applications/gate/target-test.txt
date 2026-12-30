@@ -1,0 +1,38 @@
+UNITY-20261223-012: target test of unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity7 (source 13579b7), target-desktop,
+2026-12-30, 02:19-02:38 and 02:43-02:47 UTC
+
+The gated build itself, sha256 taken on target:
+  1966c3357f26d607687a324f1989838f196bb53ffa271d46ec28176d7181fa87  unity-control-center_15.04.0+23.04.20230220-0ubuntu13+unity7_amd64.deb
+  c23145cd8a27df569a471722ec6f0bcfea17f18bc36ef74339ba87a09ea60cc7  libunity-control-center1_15.04.0+23.04.20230220-0ubuntu13+unity7_amd64.deb
+dpkg --verify clean. Before, all 59 installed packages of ours equalled the published versions (gate/stack-before.txt).
+
+Each row once if not said otherwise, five real logins:
+Entries of the system off: Zeitgeist Datahub, the reminders and update-notifier do not start; on again: they start  PASS
+With all five of the system off: screen lock works by Ctrl+Alt+L, lock, notifications and network icon run    PASS
+One's own switched off: does not start; a disabled one switched on: starts                          PASS
+An entry with a delay of 15 s starts 17 s after the others                                          PASS
+Part of the desktop that is off (nm-applet): in the list; switched on it stays there and starts     PASS
+Firefox added: starts (2 logins); switched off in the page: does not                                PASS
+A command with $USER, $(date ...), quotes: runs (X-systemd-skip=true in its file)                    PASS
+The same changed to one with ">", ";", "%" and a space in a name: runs, that line is gone           PASS
+A command of ~/.local/bin with an argument that has a space: runs                                   PASS
+Comments and unknown keys in the files stay                                                         PASS
+The list keeps its place after an entry low in it was changed                                       PASS
+Another program writes while the page is open: the list follows                                     PASS
+Program not installed, and a system entry gone while off: no switch, with the reason; back: still off  PASS
+"-": to the waste bin; without a usable waste bin it asks (Cancel keeps, Delete deletes); with a system entry
+  of the same name it asks (Escape keeps)                                                           PASS
+A directory that can't be written: a message, no file changed                                       PASS
+The dialog "+" ended from outside, four ways, G_DEBUG=fatal-criticals: the program goes on           PASS
+Keyboard only: Tab, Down, Tab, Space, Space                                                         PASS
+Found in the Dash by its Russian name, opened with Enter                                            PASS
+Light theme, scale 2, right to left, Ukrainian (pictures)                                           PASS
+Orca: name, comment, state, "not pressed", "pressed"                                                PASS
+All 22 pages of System Settings open                                                                PASS
+smoke.sh                                                                                            no difference
+
+The rows are the implementer's, made with the scripts in tests/ and keys pressed from the host; records in gate/rows.txt, gate/pictures/.
+
+NOT ON THIS BUILD: two dialogs at once (the same source, its library put in by hand).
+NOT TESTED: a test broken on purpose failing the build (the log shows that the tests run); a command with a delay set by hand on target; a pipe sign in a command on target and a file that can't be read (unit tests only);
+other desktops; a real package removed (the entry's file was removed by hand).

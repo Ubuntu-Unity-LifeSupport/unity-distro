@@ -855,3 +855,9 @@ notify-osd 0.9.35+20.04.20191129-3+unity3 (UNITY-20261229-010). Source commit `e
 | notify-osd | `0003-Don-t-quit-after-500-notifications.patch`, +unity3, UNITY-20261229-010 | After 500 notifications in a session notify-osd ended itself and nothing started it again: no notifications, no volume and brightness bubbles until the next login. | none (ours); the Debian and Ubuntu package has the same by reading | [`research/UNITY-20261229-010-notify-osd-500/`](research/UNITY-20261229-010-notify-osd-500/) | published |
 | notify-osd | `0004-Drop-a-bubble-s-animation-handlers-with-the-bubble.patch`, +unity3, UNITY-20261229-010 | A crash when a bubble goes away while it is fading; seen once, on a test build with bubbles of 0.3 s and 200 changes a second. | none (ours) | same card | published |
 | notify-osd | `debian/notify-osd.postinst` dropped, `debian/autostart-restart.conf` added, +unity3, UNITY-20261229-010 | An update of the package ended the running notify-osd for the rest of the session; a crash did too. | none (ours) | same card | published |
+
+unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity7 (UNITY-20261223-012). Source commit `13579b7` on Ubuntu-Unity-LifeSupport/unity-control-center branch `a/UNITY-20261223-012`, on the published +unity6 `2811146`.
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| unity-control-center | new page `panels/startup/` (+unity7, `13579b7`, UNITY-20261223-012) | A page "Startup Applications" in System Settings: see and switch what starts at login, add, change and remove one's own entries. | none (ours) | [`research/UNITY-20261223-012-startup-applications/`](research/UNITY-20261223-012-startup-applications/) | built, not published |
