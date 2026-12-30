@@ -1,6 +1,6 @@
 # UNITY-20261230-001: programs of the desktop come back after a crash
 
-Status: built, not published. unity-session 49.4+unity18 (`6be3f29`).
+Status: published 2026-12-30. unity-session 49.4+unity18 (`6be3f29`).
 
 Six programs that systemd starts at login from `/etc/xdg/autostart` were gone
 until the next login when they crashed:

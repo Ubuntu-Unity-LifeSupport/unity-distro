@@ -860,4 +860,4 @@ unity-session 49.4+unity18 (UNITY-20261230-001). Source commit `6be3f29` on Ubun
 
 | Package | Patch / change | What it does | Upstream | Where | Status |
 |---|---|---|---|---|---|
-| unity-session | six more names in `AUTORESTART` in `debian/rules` (+unity18, `6be3f29`, UNITY-20261230-001) | The password window, the network icon, the application and message indicators, the mount helper and the calendar reminders were gone until the next login when they crashed. systemd starts them again after one second. | none (ours) | [`research/UNITY-20261230-001-session-programs-after-a-crash/`](research/UNITY-20261230-001-session-programs-after-a-crash/) | built, not published |
+| unity-session | six more names in `AUTORESTART` in `debian/rules` (+unity18, `6be3f29`, UNITY-20261230-001) | The password window, the network icon, the application and message indicators, the mount helper and the calendar reminders were gone until the next login when they crashed. systemd starts them again after one second. | none (ours) | [`research/UNITY-20261230-001-session-programs-after-a-crash/`](research/UNITY-20261230-001-session-programs-after-a-crash/) | published |
