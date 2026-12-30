@@ -124,6 +124,10 @@ Except where the final build is named, the rows ran on two builds before it. The
 - The first start after a login, on a quiet disk, 5 fresh logins with each version in turn, XTerm from the Dash, from Return to the window (gate/first-start-20261230.txt): +unity31 0.77, 1.52, 0.97, 0.86, 1.03 s; +unity32 1.58, 0.85, 1.00, 0.84, 0.93 s. Started without the Dash: 0.68 to 1.35 s, 5 logins with either version. No difference is seen.
 - smoke.sh with the final build against the list of 2026-12-28: the same, except that light-locker was not running (so compiz owns org.gnome.ScreenSaver, unity-settings-daemon owns org.freedesktop.ScreenSaver, and light-locker's entry is missing), and that nemo-desktop is listed with its waiting parent process as well, both from the login.
 
+## Release
+
+Database backup before the repository steps: `~/backups/UNITY-20261223-003-20261230T041247Z`. Snapshot unity-resolute-20261230-u32 on the live unity-resolute-20261230-015; the difference is the eleven packages of unity (gate/snapshot-diff.txt). No new binary names. After the update a person has to log out and in again.
+
 ## Tests planned
 
 - Unit: the event for a desktop file (subject, actor; none for a hidden entry, an entry without a name, no entry): `test-app-launch-context`, 4 cases, pass; each of three mutants fails its own case (hidden entry accepted, missing id accepted, wrong kind of event). The first form of the hidden-entry case passed for a wrong reason, which a mutant showed; repaired; the two test programs of the title bar pass as before (42 and 11).
