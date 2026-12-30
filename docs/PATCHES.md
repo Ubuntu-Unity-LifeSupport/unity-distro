@@ -879,3 +879,9 @@ unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity7 (UNITY-20261223-012
 | Package | Patch / change | What it does | Upstream | Where | Status |
 |---|---|---|---|---|---|
 | unity-control-center | new page `panels/startup/` (+unity7, `13579b7`, UNITY-20261223-012) | A page "Startup Applications" in System Settings: see and switch what starts at login, add, change and remove one's own entries. | none (ours) | [`research/UNITY-20261223-012-startup-applications/`](research/UNITY-20261223-012-startup-applications/) | published |
+
+notify-osd 0.9.35+20.04.20191129-3+unity5 (UNITY-20261223-013). Source commit `c104b04` on Ubuntu-Unity-LifeSupport/notify-osd branch `a/UNITY-20261223-013`, on +unity4 `218d9bf`.
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| notify-osd | `0006-Show-notifications-with-actions-as-notification-windows.patch`, +unity5, UNITY-20261223-013 | A notification with buttons was an old dialog in the middle of the screen that took the keyboard. It is now a window in the look of the bubbles, at the edge of the screen. | none (ours) | [`research/UNITY-20261223-013-notification-windows/`](research/UNITY-20261223-013-notification-windows/) | published |
