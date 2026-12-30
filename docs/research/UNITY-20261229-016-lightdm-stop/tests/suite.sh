@@ -1,6 +1,8 @@
 #!/bin/bash
 # suite.sh REV... - builder: LightDM's own test suite in the test root, on the unpacked source /w/ldm-REV with all patches; without Qt and introspection
 # "make check" runs the tests one by one; a test that fails in both revisions is not of the patch
+# Before it, in the root, once for each REV: a user with number 1000, a directory /w/ldm-REV/b of that user, and in tests/data/system.conf and session.conf
+#   <listen>unix:tmpdir=/tmp</listen> changed to <listen>unix:dir=/w/ldm-REV/b</listen> (the suite redirects /tmp, a new dbus-daemon puts its socket there)
 O=/home/claude/work/a/1229-016
 for r in "$@"; do
   test -e ~/coordinator/PAUSE && { echo PAUSE; exit 1; }

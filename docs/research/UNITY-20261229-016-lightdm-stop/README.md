@@ -19,7 +19,7 @@ Shutting down or restarting from the login screen sometimes waited for 90 s.
 ## How often
 
 It is a race. In the log of one day with many stops, 1 of 34 with a question
-open at the login screen was lost; 30 stops in a row made for counting were not.
+open at the login screen was lost (`gate/rate-day.txt`); 30 stops in a row made for counting were not.
 Four real restarts 2 to 10 s after a log-out took 0.2 to 0.4 s (`gate/restarts.txt`).
 In the forced order (`tests/force.sh`: the waiting process gets its signal a
 moment earlier) 3 of 3 took 90 s (`gate/force-before.txt`).
