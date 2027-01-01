@@ -61,3 +61,5 @@ Rows with the gate build on 2027-01-01, light-locker off, the new shell held sti
 - The wrong call in the tool itself: part 2 of this task.
 - The first start of the shell in the row with the switched-off plugin and a working check needs the check to run, as before.
 
+## Publication
+Not published. Database backup before the repository steps: `~/backups/UNITY-20261223-004-20270101T160738Z`. Snapshot unity-resolute-20270101-u33 on the live unity-resolute-20270101-014; the difference is unity +unity33 with its packages and source. No new binary names. After the update a person has to log out and in again. Part 2, the wrong call in the profile tool itself: UNITY-20270101-001.
