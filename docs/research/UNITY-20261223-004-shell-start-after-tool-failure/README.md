@@ -1,6 +1,6 @@
 # UNITY-20261223-004, part 1: a login without a desktop when a profile tool fails
 
-Package: unity 7.7.1+26.04.20260306-0ubuntu3+unity33. Machine: target-desktop-2. Source: `830324c7` (this change: `4e7b042f`), on the published +unity32 `c27f26de`. Not published.
+Package: unity 7.7.1+26.04.20260306-0ubuntu3+unity33. Machine: target-desktop-2. Source: `830324c7` (this change: `4e7b042f`), on the published +unity32 `c27f26de`. Published 2027-01-01.
 Origin: item A10 of the survey of outside patches (UNITY-20261222-012): startup tools of compiz and Unity that can crash.
 
 ## What a person sees
@@ -62,4 +62,4 @@ Rows with the gate build on 2027-01-01, light-locker off, the new shell held sti
 - The first start of the shell in the row with the switched-off plugin and a working check needs the check to run, as before.
 
 ## Publication
-Not published. Database backup before the repository steps: `~/backups/UNITY-20261223-004-20270101T160738Z`. Snapshot unity-resolute-20270101-u33 on the live unity-resolute-20270101-014; the difference is unity +unity33 with its packages and source. No new binary names. After the update a person has to log out and in again. Part 2, the wrong call in the profile tool itself: UNITY-20270101-001.
+Published 2027-01-01 16:16 UTC, snapshot unity-resolute-20270101-u33. Checked afterwards: gate/live-check.txt. Database backup before the repository steps: `~/backups/UNITY-20261223-004-20270101T160738Z`. Snapshot unity-resolute-20270101-u33 on the live unity-resolute-20270101-014; the difference is unity +unity33 with its packages and source. No new binary names. After the update a person has to log out and in again. Part 2, the wrong call in the profile tool itself: UNITY-20270101-001.
