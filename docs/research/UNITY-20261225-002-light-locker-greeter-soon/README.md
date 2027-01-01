@@ -75,7 +75,7 @@ With the release build itself, 2026-12-30, unity +unity32 and the published pack
 
 ## Publication
 
-Not published. Source: commit 4741258 on Ubuntu-Unity-LifeSupport/light-locker branch `b/UNITY-20261225-002`, on the published
+Published 2027-01-01 13:52 UTC, snapshot unity-resolute-20270101-ll10. Checked afterwards: gate/live-check.txt. Source: commit 4741258 on Ubuntu-Unity-LifeSupport/light-locker branch `b/UNITY-20261225-002`, on the published
 +unity9 479a6f6. Build: build-gate/ (2026-12-30, chroot snapshot 20261225T000000Z, no extra packages).
 Rows with the release build: done on 2026-12-30, see "Tests"; a short round with the last package on 2027-01-01 (gate/target-test.txt).
 Database backup before the repository steps: `~/backups/UNITY-20261225-002-20270101T134105Z`. Snapshot unity-resolute-20270101-ll10 on the live unity-resolute-20270101-016; the difference is light-locker, its debug symbols and its source. No new binary names. After the update a person has to log out and in again.
