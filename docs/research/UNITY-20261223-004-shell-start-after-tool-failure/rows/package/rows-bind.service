@@ -1,0 +1,14 @@
+[Unit]
+Description=test rows: stand-ins over the two profile tools
+DefaultDependencies=no
+After=local-fs.target
+Before=display-manager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=mount --bind /opt/rows/t/compiz-config-profile-setter /usr/lib/x86_64-linux-gnu/unity/compiz-config-profile-setter
+ExecStart=mount --bind /opt/rows/t/unity-active-plugins-safety-check /usr/lib/x86_64-linux-gnu/unity/unity-active-plugins-safety-check
+
+[Install]
+WantedBy=multi-user.target

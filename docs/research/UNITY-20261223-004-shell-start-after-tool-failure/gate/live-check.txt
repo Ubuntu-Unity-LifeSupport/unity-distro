@@ -1,0 +1,8 @@
+UNITY-20261223-004: check after the publication, target-desktop-2, 2027-01-01
+
+Published 16:16 UTC, snapshot unity-resolute-20270101-u33.
+- Upgrade by apt as everybody does it, from the published +unity32 (apt-get --no-remove upgrade; unity-control-center +unity8 came with it). Nothing removed.
+- After a new boot: unity-lock-guard and compiz-profile-selector are the files of the gate build; dpkg -V clean.
+- smoke.sh before (+unity32) and after: no difference.
+- One lock by the key, login screen, password: open after one password.
+- No crash file, no failed unit. All our packages on the machine are the published ones (58 compared, 0 differ).

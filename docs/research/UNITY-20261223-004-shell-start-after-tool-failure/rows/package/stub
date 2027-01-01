@@ -1,0 +1,5 @@
+#!/bin/sh
+# stub - test stand-in laid over a profile tool by a bind mount: mode in /opt/rows/t/NAME.mode: real | fail | once (fails the first time of this boot) | term (ends itself by a signal). Counts its starts.
+N=$(basename "$0"); M=$(cat /opt/rows/t/$N.mode 2>/dev/null || echo real); C=/var/tmp/rows-$N-$(cat /proc/sys/kernel/random/boot_id); echo "$(date -u +%s) $M" >> $C
+case $M in fail) exit 1 ;; once) [ "$(wc -l < $C)" -gt 1 ] || exit 1 ;; term) kill -TERM $$ ;; esac
+exec /opt/rows/real/$N "$@"
