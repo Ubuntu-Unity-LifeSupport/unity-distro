@@ -1,0 +1,21 @@
+# force.sh on the published stack, lightdm +unity4 (stackcmp.py at 02:20Z: no difference to the published versions), 2026-12-30 02:14Z to 02:18Z
+1: password process 135804 of 133012, stop took 90.3 s, result timeout
+2: password process 138364 of 135908, stop took 90.1 s, result timeout
+3: password process 140935 of 138480, stop took 90.2 s, result timeout
+02:18:49
+--
+[+24.17s] DEBUG: Got signal 15 from process 1
+[+24.17s] DEBUG: Caught Terminated signal, shutting down
+[+24.17s] DEBUG: Stopping display manager
+[+24.17s] DEBUG: Seat seat0: Stopping
+[+24.17s] DEBUG: Seat seat0: Stopping display server
+[+24.17s] DEBUG: Sending signal 15 to process 140777
+[+24.17s] DEBUG: Seat seat0: Stopping session
+[+24.17s] DEBUG: Terminating login1 session c37
+[+24.17s] DEBUG: Session pid=140785: Sending SIGTERM
+[+24.21s] DEBUG: Greeter start authentication for mike
+[+24.21s] DEBUG: Session pid=140962: Started with service 'lightdm', username 'mike'
+[+24.21s] DEBUG: Session pid=140785: Exited with return value 0
+[+24.21s] DEBUG: Seat seat0: Session stopped
+[+24.26s] DEBUG: Process 140777 exited with return value 0
+[+24.26s] DEBUG: XServer 0: X server stopped
