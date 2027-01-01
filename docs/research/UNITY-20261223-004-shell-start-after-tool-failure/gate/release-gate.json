@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261223-004",
+  "package": "unity",
+  "target_series": "resolute",
+  "candidate_version": "7.7.1+26.04.20260306-0ubuntu3+unity33",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/b/unity-distro-1223-004/packages/unity",
+  "source_remote_ref": "origin/b/UNITY-20261223-004-u33",
+  "source_commit": "830324c7164cf5f5a70ef60c9a5cde60940e5e16",
+  "source_tree_hash": "aca323a07798196ba3b3514a4a5a329e45a2ba7c",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "REVIEWED, first verdict PASS WITH CONDITIONS, read only: the code, tried with stand-ins in dash and bash; the gate build with all hashes and every program against +unity32; the rows from the journals; the texts. The conditions (words of the card, one row) were taken in by the implementer and not looked at again. The rows were run by the implementer and not repeated by the verifier; the package build runs no unit tests.",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20270101-u33"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261223-004-shell-start-after-tool-failure/build-gate/UNITY-20261223-004-unity-build-manifest.json",
+    "sha256": "038628e81f3be8ebfd5534b5720f41089abd3d99cd063a819ee30fe60c9cef29"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261223-004-shell-start-after-tool-failure/gate/evidence-manifest.json",
+    "sha256": "b70583cae87f0021db973143b582a29aaa65100af5fc051fef42c0fa1b578dd4"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261223-004-shell-start-after-tool-failure/gate/target-test.txt",
+        "sha256": "fd84fd043c35374ff72bbc982c18d9539092dfa3405b6be7c2e16b4d70dd9cf6"
+      },
+      "debs": {
+        "libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity33_amd64.deb": "6cf91c95a41ea4d694e3fee6397cbe613e35669132c1d55ebeb0df7b94cd7877",
+        "unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity33_all.deb": "d43202fd4a1061a36887d546f150a2045b4e67c8b3d1791541e1797491c966ef",
+        "unity-services_7.7.1+26.04.20260306-0ubuntu3+unity33_amd64.deb": "9c5839c62e87afefd2bde6626a5a1edf3b6da97b95742e71a47282fbbe306761",
+        "unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity33_all.deb": "b611c98f3aed46a81b22af9ad6565d954da205412df822bc597bf92a975579e4",
+        "unity_7.7.1+26.04.20260306-0ubuntu3+unity33_amd64.deb": "7126b1d47fec58a84a0b09f58d69de2bd94c0d3adeba7b82b6a00e46d464e5ab"
+      }
+    }
+  }
+}
