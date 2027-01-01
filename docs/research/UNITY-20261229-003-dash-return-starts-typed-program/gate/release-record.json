@@ -1,0 +1,33 @@
+{
+ "task_id": "UNITY-20261229-003",
+ "package": "unity",
+ "target_series": "resolute",
+ "candidate_version": "7.7.1+26.04.20260306-0ubuntu3+unity34",
+ "source_commit": "f7b19de07494441e3efb8c99cb66f4c737d5c84d",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/b/UNITY-20261229-003-u34",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261229-003-dash-return-starts-typed-program/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "REVIEWED, two looks, both PASS WITH CONDITIONS, read only, nothing run: the code; the tests; every count and time of the first rows from the raw records; the texts. Two holes found in the first look were closed and read again in the second. The last conditions (one line in a test, the order of the card) were taken in by the implementer; the coordinator read that difference. The gate build and the rows with the final package came after the review and were not looked at by the verifier.",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261229-003-dash-return-starts-typed-program/gate/target-test.txt",
+  "debs": {
+   "libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity34_amd64.deb": "a48512aee7a2d0f306451f0fa9abf332f9a38814d2eb09f6e286484e44b647a4",
+   "unity_7.7.1+26.04.20260306-0ubuntu3+unity34_amd64.deb": "73492106de9be9c266d98edcc3af7c40ec910f1382d2d931d217d5ba1c2c3af5",
+   "unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity34_all.deb": "a271e9d759480f8b895dc2b97554eb1533782980d434616ce46e90511235e1fc",
+   "unity-services_7.7.1+26.04.20260306-0ubuntu3+unity34_amd64.deb": "022bf01cfe0d0f44137d7e342005774a412959a4d2ca000cd1101b37aeff0a6e",
+   "unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity34_all.deb": "9e14bbe4a20b0ec676fcff1902fe139e23c40294a29ed443fc7e05c403f39b29"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261229-003-dash-return-starts-typed-program/README.md",
+  "verification_record": "docs/research/UNITY-20261229-003-dash-return-starts-typed-program/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}

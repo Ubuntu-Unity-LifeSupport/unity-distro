@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261229-003",
+  "package": "unity",
+  "target_series": "resolute",
+  "candidate_version": "7.7.1+26.04.20260306-0ubuntu3+unity34",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/b/unity-distro-1229-003/packages/unity",
+  "source_remote_ref": "origin/b/UNITY-20261229-003-u34",
+  "source_commit": "f7b19de07494441e3efb8c99cb66f4c737d5c84d",
+  "source_tree_hash": "f0f9961e2c6a605a38c9f452dfe60408d95c4e31",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "REVIEWED, two looks, both PASS WITH CONDITIONS, read only, nothing run: the code; the tests; every count and time of the first rows from the raw records; the texts. Two holes found in the first look were closed and read again in the second. The last conditions (one line in a test, the order of the card) were taken in by the implementer; the coordinator read that difference. The gate build and the rows with the final package came after the review and were not looked at by the verifier.",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20270101-u34"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261229-003-dash-return-starts-typed-program/build-gate/UNITY-20261229-003-unity-build-manifest.json",
+    "sha256": "a61ee85cc80e9cc36410344b0b24966044c8aff992179089ac4e6b80d0154978"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261229-003-dash-return-starts-typed-program/gate/evidence-manifest.json",
+    "sha256": "f7c26609f2440ce2b270d804fbbe19c993db226ad7782c326b9676feb1d4795b"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261229-003-dash-return-starts-typed-program/gate/target-test.txt",
+        "sha256": "1dbfda3e25e930a55bb40d73a516c1342a0747732400e7d7174040dbacffd5ef"
+      },
+      "debs": {
+        "libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity34_amd64.deb": "a48512aee7a2d0f306451f0fa9abf332f9a38814d2eb09f6e286484e44b647a4",
+        "unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity34_all.deb": "a271e9d759480f8b895dc2b97554eb1533782980d434616ce46e90511235e1fc",
+        "unity-services_7.7.1+26.04.20260306-0ubuntu3+unity34_amd64.deb": "022bf01cfe0d0f44137d7e342005774a412959a4d2ca000cd1101b37aeff0a6e",
+        "unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity34_all.deb": "9e14bbe4a20b0ec676fcff1902fe139e23c40294a29ed443fc7e05c403f39b29",
+        "unity_7.7.1+26.04.20260306-0ubuntu3+unity34_amd64.deb": "73492106de9be9c266d98edcc3af7c40ec910f1382d2d931d217d5ba1c2c3af5"
+      }
+    }
+  }
+}
