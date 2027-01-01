@@ -1,0 +1,141 @@
+22:40:20
+JOB  UNIT                                                                           TYPE  STATE
+3332 unity-panel-service.service                                                    start waiting
+3311 app-gnome\x2dkeyring\x2dsecrets@autostart.service                              start waiting
+3307 app-cinnamon\x2dsettings\x2ddaemon\x2da11y\x2dsettings@autostart.service       start waiting
+3300 app-cinnamon\x2dsettings\x2ddaemon\x2dsettings\x2dremap@autostart.service      start waiting
+3339 indicator-bluetooth.service                                                    start waiting
+3310 app-pulseaudio@autostart.service                                               start waiting
+3335 indicator-keyboard.service                                                     start waiting
+3292 app-cinnamon\x2dsettings\x2ddaemon\x2dautomount@autostart.service              start waiting
+3297 app-cinnamon\x2dsettings\x2ddaemon\x2dkeyboard@autostart.service               start waiting
+3304 app-im\x2dlaunch@autostart.service                                             start waiting
+3324 app-cinnamon\x2dsettings\x2ddaemon\x2dsmartcard@autostart.service              start waiting
+3343 spice-vdagent.service                                                          start waiting
+3317 app-cinnamon\x2dsettings\x2ddaemon\x2dscreensaver\x2dproxy@autostart.service   start waiting
+3328 app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service                   start waiting
+3346 window-stack-bridge.service                                                    start waiting
+3372 xdg-desktop-portal.service                                                     start waiting
+3337 indicator-printers.service                                                     start waiting
+3320 app-cinnamon\x2dsettings\x2ddaemon\x2dbackground@autostart.service             start waiting
+3306 app-update\x2dnotifier@autostart.service                                       start waiting
+3340 indicator-session.service                                                      start waiting
+3341 unity-session.service                                                          start waiting
+3315 app-fcitx\x2dqimpanel\x2dautostart@autostart.service                           start waiting
+3284 xdg-desktop-portal-rewrite-launchers.service                                   start running
+3329 unity7.service                                                                 start waiting
+3336 indicator-power.service                                                        start waiting
+3342 graphical-session.target                                                       start waiting
+3318 app-cinnamon\x2dsettings\x2ddaemon\x2dprint\x2dnotifications@autostart.service start waiting
+3314 app-xapp\x2dsn\x2dwatcher@autostart.service                                    start waiting
+3330 unity-settings-daemon.service                                                  start waiting
+3288 app-nemo\x2dunity\x2dautostart@autostart.service                               start waiting
+3325 app-a11y\x2dprofile\x2dmanager\x2dindicator\x2dautostart@autostart.service     start waiting
+3293 app-notify\x2dosd\x2dunity@autostart.service                                   start waiting
+3322 app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service          start waiting
+3295 app-light\x2dlocker@autostart.service                                          start waiting
+3299 app-onboard\x2dautostart@autostart.service                                     start waiting
+3338 indicator-sound.service                                                        start waiting
+3289 app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service                     start waiting
+3291 app-cinnamon\x2dsettings\x2ddaemon\x2dxsettings@autostart.service              start waiting
+3309 app-cinnamon\x2dsettings\x2ddaemon\x2dpower@autostart.service                  start waiting
+3319 app-nm\x2dapplet@autostart.service                                             start waiting
+3287 xdg-desktop-autostart.target                                                   start waiting
+3331 bamfdaemon.service                                                             start waiting
+3334 indicator-datetime.service                                                     start waiting
+3326 app-cinnamon\x2dsettings\x2ddaemon\x2dclipboard@autostart.service              start waiting
+3301 app-unity\x2dindicator\x2dappearance@autostart.service                         start waiting
+3254 unity-session.target                                                           start waiting
+3327 app-gnome\x2dkeyring\x2dpkcs11@autostart.service                               start waiting
+3321 app-cinnamon\x2dsettings\x2ddaemon\x2dhousekeeping@autostart.service           start waiting
+3296 app-ubuntu\x2dadvantage\x2dnotification@autostart.service                      start waiting
+3323 app-snap\x2duserd\x2dautostart@autostart.service                               start waiting
+3316 app-zeitgeist\x2ddatahub@autostart.service                                     start waiting
+3313 app-org.gnome.SettingsDaemon.DiskUtilityNotify@autostart.service               start waiting
+3303 app-cinnamon\x2dsettings\x2ddaemon\x2dwacom@autostart.service                  start waiting
+3290 app-cinnamon\x2dsettings\x2ddaemon\x2dmedia\x2dkeys@autostart.service          start waiting
+3302 app-notify\x2dosd@autostart.service                                            start waiting
+3305 app-indicator\x2dapplication@autostart.service                                 start waiting
+3294 app-uwidgets\x2drunner@autostart.service                                       start waiting
+3255 graphical-session-pre.target                                                   start waiting
+3308 app-print\x2dapplet@autostart.service                                          start waiting
+3312 app-ayatana\x2dindicator\x2dmessages@autostart.service                         start waiting
+3347 gvfs-daemon.service                                                            start waiting
+3298 app-cinnamon\x2dsettings\x2ddaemon\x2dcolor@autostart.service                  start waiting
+
+62 jobs listed.
+* xdg-desktop-portal-rewrite-launchers.service loaded activating start start Rewrite dynamic launcher portal entries
+   1030     813 /usr/bin/python3 -I /usr/libexec/unity-session-lock-fallback watch
+  15144      62 /bin/sh /usr/bin/unity-session
+  15562      61 /bin/sh /usr/libexec/run-systemd-session unity-session.target
+  15914      16 systemctl --user start --wait unity-session.target
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: unity-session.service: Main process exited, code=dumped, status=11/SEGV
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped target unity-session.target - User systemd services for the Unity graphical session.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped target xdg-desktop-autostart.target - Startup of XDG autostart applications.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping app-ayatana\x2dindicator\x2dmessages@autostart.service - Ayatana Indicator Messages...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping app-indicator\x2dapplication@autostart.service - Indicator Application...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping app-nm\x2dapplet@autostart.service - NetworkManager Applet...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping app-notify\x2dosd\x2dunity@autostart.service - Notify OSD...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service - Events and Tasks Reminders...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service - PolicyKit Authentication Agent...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service - Mount Helper...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping app-zeitgeist\x2ddatahub@autostart.service - Zeitgeist Datahub...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping at-spi-dbus-bus.service - Accessibility services bus...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping bamfdaemon.service - BAMF Application Matcher Framework...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping gvfs-afc-volume-monitor.service - Virtual filesystem service - Apple File Conduit monitor...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping gvfs-daemon.service - Virtual filesystem service...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping gvfs-goa-volume-monitor.service - Virtual filesystem service - GNOME Online Accounts monitor...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping gvfs-gphoto2-volume-monitor.service - Virtual filesystem service - digital camera monitor...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping gvfs-metadata.service - Virtual filesystem metadata service...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping gvfs-mtp-volume-monitor.service - Virtual filesystem service - Media Transfer Protocol monitor...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping gvfs-udisks2-volume-monitor.service - Virtual filesystem service - disk device monitor...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping hud.service - Unity HUD...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping indicator-bluetooth.service - Indicator Bluetooth Backend...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping indicator-datetime.service - Indicator Date & Time Backend...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping indicator-keyboard.service - Indicator Keyboard Backend...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping indicator-power.service - Indicator Power...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping indicator-printers.service - Indicator Printers Service...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping indicator-session.service - Indicator Session Service...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping indicator-sound.service - Indicator Sound Service...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping unity-panel-service.service - Backing Service for the Unity Panel...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping window-stack-bridge.service - Window Stack Bridge...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping xdg-desktop-portal-gtk.service - Portal service (GTK/GNOME implementation)...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping xdg-desktop-portal.service - Portal service...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: xdg-document-portal.service: Failed to kill control group /user.slice/user-1000.slice/user@1000.service/session.slice/xdg-document-portal.servi
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping xdg-document-portal.service - flatpak document portal service...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping xdg-permission-store.service - sandboxed app permission store...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping zeitgeist-fts.service - Zeitgeist full-text search indexer...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopping zeitgeist.service - Zeitgeist activity log service...
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped at-spi-dbus-bus.service - Accessibility services bus.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped xdg-desktop-portal.service - Portal service.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped xdg-permission-store.service - sandboxed app permission store.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped gvfs-metadata.service - Virtual filesystem metadata service.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped app-zeitgeist\x2ddatahub@autostart.service - Zeitgeist Datahub.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped indicator-bluetooth.service - Indicator Bluetooth Backend.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped indicator-power.service - Indicator Power.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped indicator-keyboard.service - Indicator Keyboard Backend.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped indicator-printers.service - Indicator Printers Service.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped indicator-session.service - Indicator Session Service.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped indicator-datetime.service - Indicator Date & Time Backend.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped window-stack-bridge.service - Window Stack Bridge.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped app-ayatana\x2dindicator\x2dmessages@autostart.service - Ayatana Indicator Messages.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped app-indicator\x2dapplication@autostart.service - Indicator Application.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped app-nm\x2dapplet@autostart.service - NetworkManager Applet.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped app-notify\x2dosd\x2dunity@autostart.service - Notify OSD.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service - PolicyKit Authentication Agent.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service - Mount Helper.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped gvfs-udisks2-volume-monitor.service - Virtual filesystem service - disk device monitor.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped gvfs-mtp-volume-monitor.service - Virtual filesystem service - Media Transfer Protocol monitor.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped zeitgeist-fts.service - Zeitgeist full-text search indexer.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped gvfs-goa-volume-monitor.service - Virtual filesystem service - GNOME Online Accounts monitor.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped gvfs-gphoto2-volume-monitor.service - Virtual filesystem service - digital camera monitor.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped gvfs-afc-volume-monitor.service - Virtual filesystem service - Apple File Conduit monitor.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped gvfs-daemon.service - Virtual filesystem service.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped xdg-desktop-portal-gtk.service - Portal service (GTK/GNOME implementation).
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped bamfdaemon.service - BAMF Application Matcher Framework.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: unity-session.service: Failed with result 'core-dump'.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: Stopped unity-session.service - Unity Session Manager.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: xdg-document-portal.service: Failed to kill control group /user.slice/user-1000.slice/user@1000.service/session.slice/xdg-document-portal.servi
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: xdg-document-portal.service: Killing process 11444 (fusermount3) with signal SIGKILL.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: xdg-document-portal.service: Killing process 13218 (fusermount3) with signal SIGKILL.
+Jan 02 00:37:43 mike-virtualbox systemd[1268]: xdg-document-portal.service: Failed to kill control group /user.slice/user-1000.slice/user@1000.service/session.slice/xdg-document-portal.servi

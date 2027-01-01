@@ -1,0 +1,35 @@
+journal 2027-01-02 00:42:30 to 2027-01-02 00:45:20: 14005 lines, session manager started 5 times
+  ended by a signal or a core: 4
+      4     Failed with result 'core-dump'.
+      4     Main process exited, code=dumped, status=11/SEGV
+  GLib's message: 8
+  any other program with a core: 
+journal 2027-01-02 01:18:50 to now: 30215 lines, session manager started 22 times
+  ended by a signal or a core: 0
+  GLib's message: 0
+  any other program with a core: 
+23:27:41 now: up 3721 s, 6.4.2-1+unity15, session manager 104060
+  running = installed file, sha256 ec2b66be87aab348f4d6be2278d1d98bda0e5e77488b8e8bef4ea2fa6c47ab64
+33
+23:32:06 cold start: up 220 s, 6.4.2-1+unity15, session manager 2728
+  running = installed file, sha256 ec2b66be87aab348f4d6be2278d1d98bda0e5e77488b8e8bef4ea2fa6c47ab64
+!! zzphase  ran 1; want ['$HOME'] got [['\\$HOME']] by systemd
+cold start right: 32 of 33
+23:35:04 reboot: up 165 s, 6.4.2-1+unity15, session manager 2660
+  running = installed file, sha256 ec2b66be87aab348f4d6be2278d1d98bda0e5e77488b8e8bef4ea2fa6c47ab64
+!! zzphase  ran 1; want ['$HOME'] got [['\\$HOME']] by systemd
+reboot right: 32 of 33
+journal 2027-01-02 01:18:50 to now: 35546 lines, session manager started 24 times
+  ended by a signal or a core: 0
+  GLib's message: 0
+  any other program with a core: 
+23:35:40 login after 26 s, cinnamon-session 6.4.2-1+unity15
+false
+   4427 bash -c cd p4; bash end15.sh state "reboot"; bash end15.sh crashes "2027-01-02 01:18:50" "no
+00-keyboard.conf.before-1225-005
+gtk-greeter.conf.a005
+keyboard.before-1225-005
+lightdm.conf.before-1225-005
+snap
+u14-test-crash
+smoke rc 0
