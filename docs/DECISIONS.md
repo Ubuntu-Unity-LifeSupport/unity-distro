@@ -2529,3 +2529,42 @@ crashes, GTK-NoCSD's crash handler re-executes it in parallel with unity7.servic
 - Changes by other people are not sent as ours.
 
 **What it does not decide.** The base for layer C (which compositor) is open.
+
+
+## 2027-01-01 - unity-greeter is the login screen of a fresh and an upgraded system (May; agent C)
+
+**May's word.**
+- 2026-12-26: Unity gets its own login screen back, for its look and for a complete system.
+- 2027-01-01: yes to the look and to the switch; the switch was confirmed in the evening, before it was published.
+
+**Decision.**
+- `unity-greeter` takes the place of `lightdm-gtk-greeter` as the login screen. The metapackage settings do it
+  (`ubuntu-unity-settings` +unity1): the alternative `lightdm-greeter` points to `ubuntu-unity-greeter` with priority 70;
+  `lightdm-gtk-greeter` has 60, `unity-greeter` alone 50.
+- `lightdm-gtk-greeter` stays installed as the fallback. `unity-greeter` is run by a starter: when it ends abnormally, or
+  shows no window within two minutes while its console is in front, the old login screen takes over until the next boot.
+- Published as `unity-greeter` 25.04.1-0ubuntu1+unity3 and `ubuntu-unity-settings` 22.10-0ubuntu5+unity1.
+
+**The way back.** `sudo update-alternatives --set lightdm-greeter /usr/share/xgreeters/lightdm-gtk-greeter.desktop`;
+undone with `sudo update-alternatives --auto lightdm-greeter`.
+
+**What it costs.** The first login screen after switching the machine on comes some seconds later than the old one on a
+slow disk; later ones do not differ noticeably (UNITY-20270101-004, closed without a change).
+
+Tasks: UNITY-20261226-004, UNITY-20270101-003.
+
+
+## 2027-01-01 - The screen lock on X11 stays as it is until Unity on Wayland (May; agent C)
+
+**May's word, 2027-01-01.** No new lock of our own is written for X11: it has to be written again for Wayland, and the
+Ubuntu Unity team plans its own.
+
+**Decision.**
+- light-locker, and Unity's own lock behind it, stay as they are.
+- Only serious faults are repaired there: the right password is refused, the screen does not stay covered, something
+  crashes. No new features.
+- The team has said that light-locker goes and that Unity's lock gets the missing parts
+  (https://gitlab.com/ubuntu-unity/issue-tracker/-/issues/211). When their version exists, it is tested here and taken over
+  if it is not worse than what we have.
+
+**What it does not change.** unity-greeter is the login screen (entry of the same day).
