@@ -1,0 +1,34 @@
+UNITY-20270101-003: target test of ubuntu-unity-settings 22.10-0ubuntu5+unity1 (source 934e456), target-desktop, 2027-01-01, 17:28-18:02 UTC
+
+The built package itself, sha256 taken on target:
+  c6a7726397f09b2bda0ab2aea9a7fb1e69e276baeda5650bcc7b012f0064b9c4  ubuntu-unity-settings_22.10-0ubuntu5+unity1_all.deb
+Together with unity-greeter as released before it (UNITY-20261226-004):
+  a0bf1249aed4233b4150b44adc895d11e8d7d91ece1ea6f8e4bab8e6ea95c5f8  unity-greeter_25.04.1-0ubuntu1+unity3_amd64.deb
+The rows marked (S) had this package.
+
+Before the installation stackcmp.py found all 59 packages of ours as published (unity +unity33, lightdm +unity5, light-locker +unity10). dpkg --verify of both: clean.
+
+unity-greeter alone: the alternative stays on lightdm-gtk-greeter, and that login screen comes                          once   PASS
+(S) unity-greeter comes by itself, login                                                                                once   PASS
+(S) a text console opened by the keyboard as the login screen starts, login screen shown to be waiting: 154 s there,
+    nobody pulled away, no failure noted; back: wrong password refused, right one opens                                 once   PASS
+(S) unity-greeter stopped by the tester before its window, in front: the other one after 129 s, its password works      once   PASS
+(S) lock, wrong password refused, right one opens in 0.09 and 0.15 s                                                    twice  PASS
+(S) return to the locked session by its console key: login screen in front again after 1.9 s, never open                once   PASS
+(S) the login screen ended by a signal of the tester at a lock: the other one after 6.2 s, still locked, wrong password
+    refused, right one opens                                                                                            once   PASS
+(S) the former login screen by hand, and back to automatic                                                              once   PASS
+(S) ubuntu-unity-settings removed (apt takes ubuntu-unity-desktop with it): former login screen; installed again        once   PASS
+(S) cold start of the whole machine: unity-greeter with the password field; login after the first one                    4x     PASS
+(S) ordinary restart of the whole machine: unity-greeter, login                                                         once   PASS
+(S) three cold starts with each login screen in turn, nothing else running: seconds from the run of the login screen to the question for the password:
+    unity-greeter 35.1, 18.5, 17.9; lightdm-gtk-greeter 14.4, 14.8, 14.3; from the start of LightDM 67.0, 39.1, 42.6 and 34.8, 43.8, 37.5                 slower
+
+On the build before (+unity2, c74d95f, not published), 16:19-16:26 UTC: login through the former login screen with unity-greeter installed, smoke.sh after it, both packages back
+to the published versions: PASS. That build took a text console away after two minutes when it was opened in the first 0.2 to 0.4 s (+unity3 repairs it).
+
+This package has no tests of its own in its build. Earlier rows on test builds are in the card of UNITY-20261226-004.
+The rows are the implementer's.
+
+NOT TESTED: real hardware, real second monitors, several seats; what a screen reader speaks; Xubuntu and Ubuntu Unity together; the final package with a slow or missing
+settings service (earlier test builds only).

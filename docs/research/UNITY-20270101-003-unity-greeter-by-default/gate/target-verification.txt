@@ -1,0 +1,9 @@
+UNITY-20270101-003: live check of ubuntu-unity-settings 22.10-0ubuntu5+unity1, target-desktop, 2027-01-01, 19:15-19:20 UTC
+Published at 19:15Z, snapshot unity-resolute-20270101-003.
+Ordinary upgrade of the whole system from the server: 7 packages, nothing removed, nothing newly installed.                        PASS
+The downloaded file: sha256 c6a7726397f09b2bda0ab2aea9a7fb1e69e276baeda5650bcc7b012f0064b9c4, as built; dpkg --verify clean.       PASS
+The alternative lightdm-greeter: automatic, ubuntu-unity-greeter.                                                                  PASS
+Restart of the machine: unity-greeter with the password field; no failure noted, no failed unit.                                   PASS
+Wrong password refused, right password opens the session; the same programs of the desktop as before (smoke.sh).                   PASS
+Lock: wrong password refused, right one opens in 0.16 s; return by the console key: login screen in front after 1.7 s, never open. PASS
+Former login screen by hand, and back to automatic; login after it.                                                                PASS
