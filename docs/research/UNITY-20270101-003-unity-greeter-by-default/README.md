@@ -1,6 +1,6 @@
 # UNITY-20270101-003: unity-greeter as the login and lock screen of Ubuntu Unity
 
-Status: built, not published. ubuntu-unity-settings 22.10-0ubuntu5+unity1
+Status: published 2027-01-01. ubuntu-unity-settings 22.10-0ubuntu5+unity1
 (`934e456`), on Ubuntu's 22.10-0ubuntu5. First version of this package from us.
 It belongs together with UNITY-20261226-004; its changelog names that task.
 

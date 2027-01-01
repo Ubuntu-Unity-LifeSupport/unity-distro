@@ -918,7 +918,7 @@ ubuntu-unity-settings 22.10-0ubuntu5+unity1 (UNITY-20270101-003; first version f
 
 | Package | Patch / change | What it does | Upstream | Where | Status |
 |---|---|---|---|---|---|
-| ubuntu-unity-settings | `debian: Use unity-greeter as the login screen of Ubuntu Unity` (+unity1, UNITY-20270101-003) | The login and lock screen is unity-greeter again, lightdm-gtk-greeter stays as the one that takes over after a failure. A login screen chosen by hand stays. | none (ours) | [`research/UNITY-20270101-003-unity-greeter-by-default/`](research/UNITY-20270101-003-unity-greeter-by-default/) | built |
+| ubuntu-unity-settings | `debian: Use unity-greeter as the login screen of Ubuntu Unity` (+unity1, UNITY-20270101-003) | The login and lock screen is unity-greeter again, lightdm-gtk-greeter stays as the one that takes over after a failure. A login screen chosen by hand stays. | none (ours) | [`research/UNITY-20270101-003-unity-greeter-by-default/`](research/UNITY-20270101-003-unity-greeter-by-default/) | published |
 
 unity 7.7.1+26.04.20260306-0ubuntu3+unity33 (UNITY-20261223-004, part 1). Source commit `830324c7` on Ubuntu-Unity-LifeSupport/unity branch `b/UNITY-20261223-004-u33`, on the published +unity32 `c27f26de`.
 
