@@ -1,5 +1,5 @@
 #!/bin/bash
-# rows14.sh open LANG [PAGE] | close | names | find TEXT - target: System Settings in a language given by LANGUAGE, or one page of it; "names": headings and pages as the accessibility tree has them
+# rows14.sh open LANG [PAGE] | close | names - target: System Settings in a language given by LANGUAGE, or one page of it; "names": headings and pages as the accessibility tree has them
 export XDG_RUNTIME_DIR=/run/user/1000
 S=$(dirname "$0")/s.sh
 case $1 in

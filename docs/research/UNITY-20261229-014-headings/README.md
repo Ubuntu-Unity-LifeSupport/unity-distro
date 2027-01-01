@@ -19,8 +19,9 @@ our desktop file, and no catalogue had that form.
 - `po/ru.po`, `po/uk.po`: "Personal", "Hardware" and "Sharing".
 - Startup Applications: an entry that was added or changed is brought into
   view, also when its new name moves it far.
-- Startup Applications: a field code in quotation marks (`"%u"`) is dropped
-  when a command is changed to one for the shell, like `%u` without them.
+- Startup Applications: a field code in quotation marks (`"%u"`) that stands
+  as a word of its own is dropped when a command is changed to one for the
+  shell, like `%u` without them. `--file="%u"` stays as it is.
 
 ## Checked
 
@@ -31,4 +32,5 @@ our desktop file, and no catalogue had that form.
 - "Security & Privacy" belongs to the package activity-log-manager.
 - The description of the page Sharing is still English in Russian.
 - Two headings with the same word in some language would share one heading
-  with the pages of both groups (by reading; none of our catalogues has it).
+  with the pages of both groups (by reading). None of our catalogues has it;
+  the language packs were not looked through.

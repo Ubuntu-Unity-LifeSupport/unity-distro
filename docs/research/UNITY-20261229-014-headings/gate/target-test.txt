@@ -1,5 +1,5 @@
 UNITY-20261229-014, unity-control-center +unity8 (57310ad), target-desktop, 2027-01-01 13:53Z to 14:13Z.
-Both packages of the build installed with apt over the published +unity7. Raw output: rows.txt. Scripts: tests/.
+Both packages of the build installed with apt over the published +unity7. Raw output: rows.txt, smoke-after.txt, pictures/. Scripts: tests/.
 idle-delay was 0 for the rows and is 300 again; the layout "ru" was added for the Dash row and is gone again.
 
 Russian and Ukrainian overview: three headings and the page Sharing translated (pictures)                  PASS
@@ -18,7 +18,7 @@ Startup Applications with 27 entries:
   runs on, no critical message (G_DEBUG=fatal-criticals)                                                   PASS
   Earlier runs of this script do not count: it put the name into the field for the command, and nothing was saved.
 Unit tests of the page in the build: PASS. The quoted field code is checked there only.
-smoke.sh: no failed units.
+smoke.sh (smoke-after.txt): no failed units.
 
 NOT SHOWN: a layout from right to left (Hebrew words were shown, but GTK kept left to right without its
 language pack); Orca; the quoted field code on the page itself.

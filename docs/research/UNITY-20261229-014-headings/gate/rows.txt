@@ -108,3 +108,38 @@ closed
 ru ['Личные', 'Оборудование', 'Система']
 uk ['Особисті', 'Обладнання', 'Система']
 124 catalogues; translated: {'Personal': 2, 'Hardware': 2, 'System': 103} ; two equal: []
+
+== packages, menu changed while open, the three programs of their own (rest14.sh; comm's complaints and unchanged processes left out)
+2027-01-01 14:15:33Z
+libunity-control-center1	15.04.0+23.04.20230220-0ubuntu13+unity8
+unity-control-center	15.04.0+23.04.20230220-0ubuntu13+unity8
+d74b7e4b5bd3484ebb5259cce8e7f492a6859b11def319f778de633fe04c6335  ./libunity-control-center1_15.04.0+23.04.20230220-0ubuntu13+unity8_amd64.deb
+dc38562d5301a7e1f9b65b3e8a886da4c658de5df815025e640f704bb49b02f9  ./unity-control-center_15.04.0+23.04.20230220-0ubuntu13+unity8_amd64.deb
+installed files as in the packages
+  34407 /usr/bin/unity-control-center
+-- a desktop file of a page added, window open
+label        Личные
+label        Оборудование
+label        Система
+-- and removed
+label        Личные
+label        Оборудование
+label        Система
+  34407 /usr/bin/unity-control-center
+-- icon at 788,215 started:
+  34584 /usr/bin/python3 /usr/bin/gnome-language-selector
+-- icon at 316,545 started:
+  35518 /usr/bin/python3 /usr/share/system-config-printer/system-config-printer.py
+-- icon at 552,750 started:
+  35939 /usr/bin/python3 /usr/bin/software-properties-gtk
+closed
+
+== window after Enter in the Dash (title14.py, 14:11Z)
+['Общий доступ']
+== window after Tab, Down x3, Right, Enter (title14.py, 14:12Z; keyboard.png is before Enter)
+['Общий доступ']
+
+== where French "Hardware" comes from
+/usr/share/locale/fr/LC_MESSAGES/unity-control-center.mo: 
+/usr/share/locale-langpack/fr/LC_MESSAGES/unity-control-center.mo: msgstr "Matériel"
+language-pack-gnome-fr-base: /usr/share/locale-langpack/fr/LC_MESSAGES/unity-control-center.mo
