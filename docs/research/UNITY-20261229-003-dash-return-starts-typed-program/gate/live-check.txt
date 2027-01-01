@@ -1,0 +1,10 @@
+UNITY-20261229-003: check after the publication, target-desktop-2, 2027-01-01
+
+Published 21:04 UTC, snapshot unity-resolute-20270101-u34.
+- The machine was first set back to the packages of the published +unity33, with a new boot.
+- Upgrade by apt as everybody does it (apt-get --no-remove upgrade): the five unity packages, nothing removed. The packages apt downloads are those of the gate build (sha256).
+- New boot; about 10 s after the shell had started, "xterm" and Return at once: XTerm started after 1.48 s.
+- The shell library is the one of the gate build; dpkg -V clean.
+- smoke.sh before (+unity33) and after: no difference.
+- One lock by the key, password on the login screen: open after one password. (The row script looks for the gtk login screen by name and so does not count unity-greeter.)
+- No new crash file (one of pluma is there from an earlier row, see target-test.txt), no failed unit. All our packages on the machine are the published ones (59 compared, 0 differ).
