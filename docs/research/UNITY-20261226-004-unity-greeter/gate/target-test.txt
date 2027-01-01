@@ -1,0 +1,24 @@
+UNITY-20261226-004: target test of unity-greeter 25.04.1-0ubuntu1+unity2 (source c74d95f), target-desktop, 2027-01-01, 16:19-16:26 UTC
+
+The built package itself, sha256 taken on target:
+  0798fe1050789023f65585073e9b6aec80c0f08fa24127b51d2d57d60a7ab20b  unity-greeter_25.04.1-0ubuntu1+unity2_amd64.deb
+For the rows marked (S) also, as it is released after this one:
+  c6a7726397f09b2bda0ab2aea9a7fb1e69e276baeda5650bcc7b012f0064b9c4  ubuntu-unity-settings_22.10-0ubuntu5+unity1_all.deb
+Before the installation stackcmp.py found all 59 packages of ours as published (unity +unity33, lightdm +unity5, light-locker +unity10). dpkg --verify unity-greeter: clean.
+
+unity-greeter alone: the alternative stays on lightdm-gtk-greeter, that login screen comes, login with the password     once   PASS
+smoke.sh after that login against an earlier list: nothing of the desktop missing but update-notifier, which is not in every list        PASS
+(S) unity-greeter comes by itself, login                                                                                once   PASS
+(S) lock, wrong password refused, right one opens in 0.11 and 0.17 s                                                    twice  PASS
+(S) return to the locked session by its console key: login screen in front again after 1.8 s, never open                once   PASS
+(S) the login screen ended by a signal of the tester at a lock: the other one after 6.1 s, still locked, wrong password
+    refused, right one opens                                                                                            once   PASS
+(S) the former login screen by hand, and back to automatic                                                              once   PASS
+(S) ubuntu-unity-settings removed (apt takes ubuntu-unity-desktop with it): former login screen; installed again        once   PASS
+Both packages back to the published versions: former login screen, stack as published                                   once   PASS
+
+Tests in the package build: 46 of the starter, 41 of the layouts, 11 of the login, all pass. Earlier rows on test builds are in README.md.
+The rows are the implementer's.
+
+NOT TESTED: real hardware, real second monitors, several seats; what a screen reader speaks; Xubuntu and Ubuntu Unity together; the final package with a slow or missing
+settings service (earlier test builds only); a restart of the whole machine with the final packages.
