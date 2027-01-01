@@ -919,3 +919,10 @@ ubuntu-unity-settings 22.10-0ubuntu5+unity1 (UNITY-20270101-003; first version f
 | Package | Patch / change | What it does | Upstream | Where | Status |
 |---|---|---|---|---|---|
 | ubuntu-unity-settings | `debian: Use unity-greeter as the login screen of Ubuntu Unity` (+unity1, UNITY-20270101-003) | The login and lock screen is unity-greeter again, lightdm-gtk-greeter stays as the one that takes over after a failure. A login screen chosen by hand stays. | none (ours) | [`research/UNITY-20270101-003-unity-greeter-by-default/`](research/UNITY-20270101-003-unity-greeter-by-default/) | built |
+
+unity 7.7.1+26.04.20260306-0ubuntu3+unity33 (UNITY-20261223-004, part 1). Source commit `830324c7` on Ubuntu-Unity-LifeSupport/unity branch `b/UNITY-20261223-004-u33`, on the published +unity32 `c27f26de`.
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| unity | `tools: start the shell when a profile tool fails` (+unity33, `4e7b042f`, UNITY-20261223-004) | When one of the two small programs that run before the shell fails, it is run once more and the shell starts all the same, unless the session is locked or its state is not known. Before, the session ended some seconds after the login, each time. | none (ours) | [`research/UNITY-20261223-004-shell-start-after-tool-failure/`](research/UNITY-20261223-004-shell-start-after-tool-failure/) | published |
+| unity | `lock-guard: ask for the session's state again after a hand-over that ran out of time` (+unity33, `dc9e19bd`) | The lock guard asks logind once more whether the session is locked when a hand-over was not finished in time. A precaution, by reading. | none (ours) | [`research/UNITY-20261223-004-shell-start-after-tool-failure/`](research/UNITY-20261223-004-shell-start-after-tool-failure/) | published |

@@ -1,0 +1,397 @@
+23:24:41 row plain (off, setter -, check -)
+== plain user mike 23:24:41 up 132 s, compiz 2721, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity', wanted low graphics false, file: [general_ubuntu] profile = unity  
+setter started: 0
+check started: 0
+23:27:11 row n-real (new, setter real, check real)
+== n-real user mike 23:27:12 up 139 s, compiz 2768, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity', wanted low graphics false, file: [general_ubuntu] profile = unity  
+setter started: 1
+check started: 1
+23:29:38 row n-fail (new, setter fail, check real)
+== n-fail user mike 23:29:39 up 135 s, compiz 2729, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity', wanted low graphics false, file: [general_ubuntu] profile = unity  
+setter started: 2
+check started: 1
+      1 /opt/rows/t/setter failed (1), going on
+      1 /opt/rows/t/setter failed (1), trying again
+23:32:04 row n-term (new, setter term, check real)
+== n-term user mike 23:32:05 up 133 s, compiz 2737, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity', wanted low graphics false, file: [general_ubuntu] profile = unity  
+setter started: 2
+check started: 1
+      1 /opt/rows/t/setter failed (143), going on
+      1 /opt/rows/t/setter failed (143), trying again
+23:34:36 row n-once (new, setter once, check real)
+== n-once user mike 23:34:36 up 139 s, compiz 2781, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity', wanted low graphics false, file: [general_ubuntu] profile = unity  
+setter started: 2
+check started: 1
+      1 /opt/rows/t/setter failed (1), trying again
+23:37:48 row n-check (new, setter real, check fail)
+== n-check user mike 23:37:48 up 161 s, compiz 2737, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity', wanted low graphics false, file: [general_ubuntu] profile = unity  
+setter started: 1
+check started: 2
+      1 /opt/rows/t/check failed (1), going on
+      1 /opt/rows/t/check failed (1), trying again
+23:40:16 row o-real (old, setter real, check real)
+== o-real user mike 23:40:16 up 135 s, compiz 2715, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity', wanted low graphics false, file: [general_ubuntu] profile = unity  
+setter started: 1
+check started: 1
+23:43:01 row o-once (old, setter once, check real)
+== o-once user mike 23:43:02 up 140 s, compiz NONE, panel 0
+ActiveState=inactive SubState=dead NRestarts=0 ExecMainStatus=0 inactive
+Unity answers: Ошибка: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.Unit
+profile key 'unity', wanted low graphics false, file: [general_ubuntu] profile = unity  
+setter started: 0
+check started: 0
+      1 app-nm\x2dapplet@autostart.service: Failed with result 'exit-code'.
+      1 app-nm\x2dapplet@autostart.service: Main process exited, code=exited, status=1/FAILURE
+      1 app-notify\x2dosd\x2dunity@autostart.service: Failed with result 'exit-code'.
+      1 app-notify\x2dosd\x2dunity@autostart.service: Main process exited, code=exited, status=1/FAILURE
+      1 app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service: Failed with result 'exit-code'.
+      1 app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service: Main process exited, code=exited, status=1/FAILURE
+      1 app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service: Failed with result 'exit-code'.
+      1 app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service: Main process exited, code=exited, status=1/FAILURE
+      1 app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service: Failed with result 'exit-code'.
+      1 app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service: Main process exited, code=exited, status=1/FAILURE
+      1 bamfdaemon.service: Failed with result 'exit-code'.
+      1 bamfdaemon.service: Main process exited, code=exited, status=1/FAILURE
+      1 indicator-keyboard.service: Failed with result 'exit-code'.
+      1 indicator-keyboard.service: Main process exited, code=exited, status=1/FAILURE
+      6 indicator-printers.service: Failed with result 'exit-code'.
+      5 indicator-printers.service: Main process exited, code=exited, status=1/FAILURE
+      1 unity7.service: Control process exited, code=exited, status=1/FAILURE
+      2 unity7.service: Failed with result 'exit-code'.
+      1 unity7.service: Main process exited, code=exited, status=1/FAILURE
+      1 unity-panel-service.service: Failed with result 'exit-code'.
+      1 unity-panel-service.service: Main process exited, code=exited, status=1/FAILURE
+      1 unity-settings-daemon.service: Failed with result 'exit-code'.
+      1 unity-settings-daemon.service: Main process exited, code=exited, status=1/FAILURE
+      1 xdg-desktop-portal-gtk.service: Failed with result 'exit-code'.
+      1 xdg-desktop-portal-gtk.service: Main process exited, code=exited, status=1/FAILURE
+23:46:46 row o-fail (old, setter fail, check real)
+== o-fail user mike 23:46:46 up 212 s, compiz NONE, panel 0
+ActiveState=inactive SubState=dead NRestarts=0 ExecMainStatus=0 inactive
+Unity answers: Ошибка: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.Unit
+profile key 'unity', wanted low graphics false, file: [general_ubuntu] profile = unity  
+setter started: 0
+check started: 0
+      1 app-nm\x2dapplet@autostart.service: Failed with result 'exit-code'.
+      1 app-nm\x2dapplet@autostart.service: Main process exited, code=exited, status=1/FAILURE
+      1 app-notify\x2dosd\x2dunity@autostart.service: Failed with result 'exit-code'.
+      1 app-notify\x2dosd\x2dunity@autostart.service: Main process exited, code=exited, status=1/FAILURE
+      1 app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service: Failed with result 'exit-code'.
+      1 app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service: Main process exited, code=exited, status=1/FAILURE
+      1 app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service: Failed with result 'exit-code'.
+      1 app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service: Main process exited, code=exited, status=1/FAILURE
+      1 app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service: Failed with result 'exit-code'.
+      1 app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service: Main process exited, code=exited, status=1/FAILURE
+      7 bamfdaemon.service: Failed with result 'exit-code'.
+      5 bamfdaemon.service: Main process exited, code=exited, status=1/FAILURE
+      1 indicator-keyboard.service: Failed with result 'exit-code'.
+      1 indicator-keyboard.service: Main process exited, code=exited, status=1/FAILURE
+      8 indicator-printers.service: Failed with result 'exit-code'.
+      4 indicator-printers.service: Main process exited, code=exited, status=1/FAILURE
+      5 unity7.service: Control process exited, code=exited, status=1/FAILURE
+      6 unity7.service: Failed with result 'exit-code'.
+      5 unity-panel-service.service: Failed with result 'exit-code'.
+      5 unity-panel-service.service: Main process exited, code=exited, status=1/FAILURE
+      3 unity-settings-daemon.service: Failed with result 'exit-code'.
+      3 unity-settings-daemon.service: Main process exited, code=exited, status=1/FAILURE
+      1 xdg-desktop-portal-gtk.service: Failed with result 'exit-code'.
+      1 xdg-desktop-portal-gtk.service: Main process exited, code=exited, status=1/FAILURE
+23:50:42 row o-check (old, setter real, check fail)
+== o-check user mike 23:50:43 up 225 s, compiz NONE, panel 0
+ActiveState=inactive SubState=dead NRestarts=0 ExecMainStatus=0 inactive
+Unity answers: Ошибка: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.Unit
+profile key 'unity-lowgfx', wanted low graphics false, file: [general_ubuntu] profile = unity-lowgfx  
+setter started: 0
+check started: 0
+      1 app-nm\x2dapplet@autostart.service: Failed with result 'exit-code'.
+      1 app-nm\x2dapplet@autostart.service: Main process exited, code=exited, status=1/FAILURE
+      1 app-notify\x2dosd\x2dunity@autostart.service: Failed with result 'exit-code'.
+      1 app-notify\x2dosd\x2dunity@autostart.service: Main process exited, code=exited, status=1/FAILURE
+      1 app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service: Failed with result 'exit-code'.
+      1 app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service: Main process exited, code=exited, status=1/FAILURE
+      1 app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service: Failed with result 'exit-code'.
+      1 app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service: Main process exited, code=exited, status=1/FAILURE
+      1 app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service: Failed with result 'exit-code'.
+      1 app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service: Main process exited, code=exited, status=1/FAILURE
+      9 bamfdaemon.service: Failed with result 'exit-code'.
+      5 bamfdaemon.service: Main process exited, code=exited, status=1/FAILURE
+      1 indicator-keyboard.service: Failed with result 'exit-code'.
+      1 indicator-keyboard.service: Main process exited, code=exited, status=1/FAILURE
+     12 indicator-printers.service: Failed with result 'exit-code'.
+      5 indicator-printers.service: Main process exited, code=exited, status=1/FAILURE
+      5 unity7.service: Control process exited, code=exited, status=1/FAILURE
+      6 unity7.service: Failed with result 'exit-code'.
+      6 unity-panel-service.service: Failed with result 'exit-code'.
+      5 unity-panel-service.service: Main process exited, code=exited, status=1/FAILURE
+      5 unity-settings-daemon.service: Failed with result 'exit-code'.
+      5 unity-settings-daemon.service: Main process exited, code=exited, status=1/FAILURE
+      1 xdg-desktop-portal-gtk.service: Failed with result 'exit-code'.
+      1 xdg-desktop-portal-gtk.service: Main process exited, code=exited, status=1/FAILURE
+23:53:18 row low-real (new, setter real, check real)
+== low-real user mike 23:53:19 up 139 s, compiz 2802, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity-lowgfx', wanted low graphics true, file: [general_ubuntu] profile = unity-lowgfx  
+setter started: 1
+check started: 1
+
+(process:4541): GLib-CRITICAL **: 01:53:26.974: g_variant_get_type: assertion 'value != NULL' failed
+compizconfig - Error: NULL encountered while reading GSettings value
+compizconfig - Info: Backend     : gsettings
+compizconfig - Info: Integration : true
+compizconfig - Info: Profile     : unity-lowgfx
+Switched to profile 'unity' (for environment 'ubuntu')
+23:55:58 row low-1 (new, setter fail, check real)
+== low-1 user mike 23:55:58 up 137 s, compiz 2741, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity-lowgfx', wanted low graphics true, file: [general_ubuntu] profile = unity-lowgfx  
+setter started: 2
+check started: 1
+      1 /opt/rows/t/setter failed (1), going on
+      1 /opt/rows/t/setter failed (1), trying again
+
+(process:4440): GLib-CRITICAL **: 01:56:05.381: g_variant_get_type: assertion 'value != NULL' failed
+compizconfig - Error: NULL encountered while reading GSettings value
+compizconfig - Info: Backend     : gsettings
+compizconfig - Info: Integration : true
+compizconfig - Info: Profile     : unity-lowgfx
+Switched to profile 'unity' (for environment 'ubuntu')
+23:58:34 row low-2 (new, setter fail, check real)
+== low-2 user mike 23:58:34 up 136 s, compiz 2826, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity-lowgfx', wanted low graphics true, file: [general_ubuntu] profile = unity-lowgfx  
+setter started: 2
+check started: 1
+      1 /opt/rows/t/setter failed (1), going on
+      1 /opt/rows/t/setter failed (1), trying again
+
+(process:4462): GLib-CRITICAL **: 01:58:41.090: g_variant_get_type: assertion 'value != NULL' failed
+compizconfig - Error: NULL encountered while reading GSettings value
+compizconfig - Info: Backend     : gsettings
+compizconfig - Info: Integration : true
+compizconfig - Info: Profile     : unity-lowgfx
+Switched to profile 'unity' (for environment 'ubuntu')
+00:01:01 row low-3 (new, setter fail, check real)
+== low-3 user mike 00:01:01 up 128 s, compiz 2742, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity-lowgfx', wanted low graphics true, file: [general_ubuntu] profile = unity-lowgfx  
+setter started: 2
+check started: 1
+      1 /opt/rows/t/setter failed (1), going on
+      1 /opt/rows/t/setter failed (1), trying again
+
+(process:4379): GLib-CRITICAL **: 02:01:08.157: g_variant_get_type: assertion 'value != NULL' failed
+compizconfig - Error: NULL encountered while reading GSettings value
+compizconfig - Info: Backend     : gsettings
+compizconfig - Info: Integration : true
+compizconfig - Info: Profile     : unity-lowgfx
+Switched to profile 'unity' (for environment 'ubuntu')
+00:03:44 row low-4 (new, setter fail, check real)
+== low-4 user mike 00:03:45 up 138 s, compiz 2754, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity-lowgfx', wanted low graphics true, file: [general_ubuntu] profile = unity-lowgfx  
+setter started: 2
+check started: 1
+      1 /opt/rows/t/setter failed (1), going on
+      1 /opt/rows/t/setter failed (1), trying again
+
+(process:4427): GLib-CRITICAL **: 02:03:52.149: g_variant_get_type: assertion 'value != NULL' failed
+compizconfig - Error: NULL encountered while reading GSettings value
+compizconfig - Info: Backend     : gsettings
+compizconfig - Info: Integration : true
+compizconfig - Info: Profile     : unity-lowgfx
+Switched to profile 'unity' (for environment 'ubuntu')
+00:06:11 row low-5 (new, setter fail, check real)
+== low-5 user mike 00:06:11 up 127 s, compiz 2738, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity-lowgfx', wanted low graphics true, file: [general_ubuntu] profile = unity-lowgfx  
+setter started: 2
+check started: 1
+      1 /opt/rows/t/setter failed (1), going on
+      1 /opt/rows/t/setter failed (1), trying again
+
+(process:4414): GLib-CRITICAL **: 02:06:18.765: g_variant_get_type: assertion 'value != NULL' failed
+compizconfig - Error: NULL encountered while reading GSettings value
+compizconfig - Info: Backend     : gsettings
+compizconfig - Info: Integration : true
+compizconfig - Info: Profile     : unity-lowgfx
+Switched to profile 'unity' (for environment 'ubuntu')
+00:08:49 row low-6 (new, setter fail, check real)
+== low-6 user mike 00:08:49 up 132 s, compiz 2757, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity-lowgfx', wanted low graphics true, file: [general_ubuntu] profile = unity-lowgfx  
+setter started: 2
+check started: 1
+      1 /opt/rows/t/setter failed (1), going on
+      1 /opt/rows/t/setter failed (1), trying again
+
+(process:4481): GLib-CRITICAL **: 02:08:56.050: g_variant_get_type: assertion 'value != NULL' failed
+compizconfig - Error: NULL encountered while reading GSettings value
+compizconfig - Info: Backend     : gsettings
+compizconfig - Info: Integration : true
+compizconfig - Info: Profile     : unity-lowgfx
+Switched to profile 'unity' (for environment 'ubuntu')
+00:11:16 row low-7 (new, setter fail, check real)
+== low-7 user mike 00:11:16 up 128 s, compiz 2730, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity-lowgfx', wanted low graphics true, file: [general_ubuntu] profile = unity-lowgfx  
+setter started: 2
+check started: 1
+      1 /opt/rows/t/setter failed (1), going on
+      1 /opt/rows/t/setter failed (1), trying again
+
+(process:4402): GLib-CRITICAL **: 02:11:22.858: g_variant_get_type: assertion 'value != NULL' failed
+compizconfig - Error: NULL encountered while reading GSettings value
+compizconfig - Info: Backend     : gsettings
+compizconfig - Info: Integration : true
+compizconfig - Info: Profile     : unity-lowgfx
+Switched to profile 'unity' (for environment 'ubuntu')
+00:13:46 row low-8 (new, setter fail, check real)
+== low-8 user mike 00:13:46 up 132 s, compiz 2727, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity-lowgfx', wanted low graphics true, file: [general_ubuntu] profile = unity-lowgfx  
+setter started: 2
+check started: 1
+      1 /opt/rows/t/setter failed (1), going on
+      1 /opt/rows/t/setter failed (1), trying again
+
+(process:4393): GLib-CRITICAL **: 02:13:53.183: g_variant_get_type: assertion 'value != NULL' failed
+compizconfig - Error: NULL encountered while reading GSettings value
+compizconfig - Info: Backend     : gsettings
+compizconfig - Info: Integration : true
+compizconfig - Info: Profile     : unity-lowgfx
+Switched to profile 'unity' (for environment 'ubuntu')
+00:16:17 row low-9 (new, setter fail, check real)
+== low-9 user mike 00:16:18 up 134 s, compiz 2784, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity-lowgfx', wanted low graphics true, file: [general_ubuntu] profile = unity-lowgfx  
+setter started: 2
+check started: 1
+      1 /opt/rows/t/setter failed (1), going on
+      1 /opt/rows/t/setter failed (1), trying again
+
+(process:4472): GLib-CRITICAL **: 02:16:24.907: g_variant_get_type: assertion 'value != NULL' failed
+compizconfig - Error: NULL encountered while reading GSettings value
+compizconfig - Info: Backend     : gsettings
+compizconfig - Info: Integration : true
+compizconfig - Info: Profile     : unity-lowgfx
+Switched to profile 'unity' (for environment 'ubuntu')
+00:18:45 row low-10 (new, setter fail, check real)
+== low-10 user mike 00:18:45 up 127 s, compiz 2710, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity-lowgfx', wanted low graphics true, file: [general_ubuntu] profile = unity-lowgfx  
+setter started: 2
+check started: 1
+      1 /opt/rows/t/setter failed (1), going on
+      1 /opt/rows/t/setter failed (1), trying again
+00:21:08 row half-new (new, setter real, check real)
+== half-new user mike 00:21:08 up 126 s, compiz 2728, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity', wanted low graphics false, file: [general_ubuntu] profile = unity  
+setter started: 1
+check started: 1
+00:23:28 row half-check (new, setter real, check fail)
+== half-check user mike 00:23:28 up 128 s, compiz 2732, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity', wanted low graphics false, file: [general_ubuntu] profile = unity  
+setter started: 1
+check started: 2
+      1 /opt/rows/t/check failed (1), going on
+      1 /opt/rows/t/check failed (1), trying again
+00:25:46 row off-real (new, setter real, check real)
+== off-real user mike 00:25:46 up 126 s, compiz 2725, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity', wanted low graphics false, file: [general_ubuntu] profile = unity  
+setter started: 1
+check started: 1
+00:28:11 row off-check (new, setter real, check fail)
+== off-check user mike 00:28:11 up 133 s, compiz 2780, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: Ошибка: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.Unit
+mark: 0; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity', wanted low graphics false, file: [general_ubuntu] profile = unity  
+setter started: 1
+check started: 2
+      1 /opt/rows/t/check failed (1), going on
+      1 /opt/rows/t/check failed (1), trying again
+00:31:33 row new-user (new, setter fail, check real)
+== new-user user rowsnew 00:31:34 up 187 s, compiz 2834, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity', wanted low graphics false, file: [general_ubuntu] profile = unity  
+setter started: 2
+check started: 1
+      1 /opt/rows/t/setter failed (1), going on
+      1 /opt/rows/t/setter failed (1), trying again
+00:34:10 row new-user2 (new, setter real, check real)
+== new-user2 user rowsnew 00:34:11 up 145 s, compiz 2786, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity', wanted low graphics false, file: [general_ubuntu] profile = unity  
+setter started: 1
+check started: 1
+== end user mike 00:36:33 up 130 s, compiz 2722, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity', wanted low graphics false, file: [general_ubuntu] profile = unity  
+setter started: 0
+check started: 0
+00:36:33 NIGHT 1223-004 DONE

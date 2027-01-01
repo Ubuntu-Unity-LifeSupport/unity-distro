@@ -1,0 +1,171 @@
+== published +unity32, 2027-01-01
+== o-real user mike 14:00:25 up 147 s, compiz 2731, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity', wanted low graphics false, file: [general_ubuntu] profile = unity  [general] profile =  integration = true  
+compiz-config-profile-setter: started 1, covered 1, mode real
+unity-active-plugins-safety-check: started 1, covered 1, mode real
+unity 7.7.1+26.04.20260306-0ubuntu3+unity32, selector 9d35c930, console tty7
+4 1000 mike seat0 1396 user    - no -
+== o-fail user mike 14:03:36 up 173 s, compiz NONE, panel 0
+ActiveState=inactive SubState=dead NRestarts=0 ExecMainStatus=0 inactive
+Unity answers: Ошибка: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.Unit
+profile key 'unity', wanted low graphics false, file: [general_ubuntu] profile = unity  [general] profile =  integration = true  
+      1 app-nm\x2dapplet@autostart.service: Failed with result 'exit-code'.
+      1 app-nm\x2dapplet@autostart.service: Main process exited, code=exited, status=1/FAILURE
+      1 app-notify\x2dosd\x2dunity@autostart.service: Failed with result 'exit-code'.
+      1 app-notify\x2dosd\x2dunity@autostart.service: Main process exited, code=exited, status=1/FAILURE
+      1 app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service: Failed with result 'exit-code'.
+      1 app-org.gnome.Evolution\x2dalarm\x2dnotify@autostart.service: Main process exited, code=exited, status=1/FAILURE
+      1 app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service: Failed with result 'exit-code'.
+      1 app-polkit\x2dgnome\x2dauthentication\x2dagent\x2d1@autostart.service: Main process exited, code=exited, status=1/FAILURE
+      1 app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service: Failed with result 'exit-code'.
+      1 app-unity\x2dfallback\x2dmount\x2dhelper@autostart.service: Main process exited, code=exited, status=1/FAILURE
+      8 bamfdaemon.service: Failed with result 'exit-code'.
+      5 bamfdaemon.service: Main process exited, code=exited, status=1/FAILURE
+      1 indicator-keyboard.service: Failed with result 'exit-code'.
+      1 indicator-keyboard.service: Main process exited, code=exited, status=1/FAILURE
+      7 indicator-printers.service: Failed with result 'exit-code'.
+      4 indicator-printers.service: Main process exited, code=exited, status=1/FAILURE
+      5 unity7.service: Control process exited, code=exited, status=1/FAILURE
+      6 unity7.service: Failed with result 'exit-code'.
+      4 unity-panel-service.service: Failed with result 'exit-code'.
+      4 unity-panel-service.service: Main process exited, code=exited, status=1/FAILURE
+      1 unity-settings-daemon.service: Failed with result 'exit-code'.
+      1 unity-settings-daemon.service: Main process exited, code=exited, status=1/FAILURE
+      1 xdg-desktop-portal-gtk.service: Failed with result 'exit-code'.
+      1 xdg-desktop-portal-gtk.service: Main process exited, code=exited, status=1/FAILURE
+compiz-config-profile-setter: started 5, covered 1, mode fail
+unity-active-plugins-safety-check: started 0, covered 1, mode real
+unity 7.7.1+26.04.20260306-0ubuntu3+unity32, selector 9d35c930, console tty7
+c1  109 lightdm seat0 2851 greeter       - no -
+січ 01 16:01:54.917918 target2 systemd[1209]: unity7.service: Control process exited, code=exited, status=1/FAILURE
+січ 01 16:01:54.918243 target2 systemd[1209]: Dependency failed for unity-session.target - User systemd services for the Unity graphical session.
+січ 01 16:01:55.194835 target2 systemd[1209]: unity7.service: Control process exited, code=exited, status=1/FAILURE
+січ 01 16:01:55.373882 target2 cinnamon-session[2315]: cinnamon-session-binary[2315]: WARNING: t+2.52895s: The session is being ended from outside; ending it as a logout
+січ 01 16:01:55.372976 target2 cinnamon-session-binary[2315]: WARNING: t+2.52895s: The session is being ended from outside; ending it as a logout
+січ 01 16:01:55.530297 target2 systemd[1209]: unity7.service: Control process exited, code=exited, status=1/FAILURE
+січ 01 16:01:55.727052 target2 systemd[1209]: unity7.service: Control process exited, code=exited, status=1/FAILURE
+січ 01 16:01:55.920940 target2 systemd[1209]: unity7.service: Control process exited, code=exited, status=1/FAILURE
+== the same boot as o-fail: login by password
+active
+16:03:53
+16:03:54 tty7 user sessions: 1 greeter: 0 compiz: 0
+16:04:00 tty7 user sessions: 0 greeter: 0 compiz: 0
+16:04:01 tty7 user sessions: 0 greeter: 1 compiz: 0
+січ 01 16:03:48.160448 target2 systemd-logind[883]: Removed session 7.
+січ 01 16:03:50.723715 target2 systemd-logind[883]: New session '10' of user 'mike' with class 'user' and type 'tty'.
+січ 01 16:03:50.757176 target2 systemd-logind[883]: New session '11' of user 'mike' with class 'manager' and type 'unspecified'.
+січ 01 16:03:54.420512 target2 systemd-logind[883]: Removed session c1.
+січ 01 16:03:54.428661 target2 systemd-logind[883]: New session '12' of user 'mike' with class 'user' and type 'x11'.
+січ 01 16:03:59.681163 target2 systemd[3424]: Dependency failed for unity-session.target - User systemd services for the Unity graphical session.
+січ 01 16:03:59.884182 target2 systemd-logind[883]: Removed session 12.
+січ 01 16:03:59.912208 target2 cinnamon-session[4547]: cinnamon-session-binary[4547]: WARNING: t+1.05445s: The session is being ended from outside; en
+січ 01 16:03:59.912059 target2 cinnamon-session-binary[4547]: WARNING: t+1.05445s: The session is being ended from outside; ending it as a logout
+січ 01 16:04:00.533215 target2 systemd-logind[883]: New session 'c2' of user 'lightdm' with class 'greeter' and type 'x11'.
+== +unity33, gate build, 2027-01-01
+== n-real user mike 14:26:17 up 145 s, compiz 2846, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity', wanted low graphics false, file: [general_ubuntu] profile = unity  [general] profile =  integration = true  
+compiz-config-profile-setter: started 1, covered 1, mode real
+unity-active-plugins-safety-check: started 1, covered 1, mode real
+unity 7.7.1+26.04.20260306-0ubuntu3+unity33, selector 23942263, console tty7
+3 1000 mike seat0 1400 user    - no -
+== n-fail user mike 14:28:45 up 135 s, compiz 2735, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity', wanted low graphics false, file: [general_ubuntu] profile = unity  [general] profile =  integration = true  
+      1 /usr/lib/x86_64-linux-gnu/unity/compiz-config-profile-setter failed (1), going on
+      1 /usr/lib/x86_64-linux-gnu/unity/compiz-config-profile-setter failed (1), trying again
+compiz-config-profile-setter: started 2, covered 1, mode fail
+unity-active-plugins-safety-check: started 1, covered 1, mode real
+unity 7.7.1+26.04.20260306-0ubuntu3+unity33, selector 23942263, console tty7
+3 1000 mike seat0 1252 user    - no -
+січ 01 16:27:45.023756 target2 compiz-profile-selector[2405]: /usr/lib/x86_64-linux-gnu/unity/compiz-config-profile-setter failed (1), trying again
+січ 01 16:27:45.063129 target2 compiz-profile-selector[2405]: /usr/lib/x86_64-linux-gnu/unity/compiz-config-profile-setter failed (1), going on
+== n-term user mike 14:31:13 up 132 s, compiz 2805, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity', wanted low graphics false, file: [general_ubuntu] profile = unity  [general] profile =  integration = true  
+      1 /usr/lib/x86_64-linux-gnu/unity/compiz-config-profile-setter failed (143), going on
+      1 /usr/lib/x86_64-linux-gnu/unity/compiz-config-profile-setter failed (143), trying again
+compiz-config-profile-setter: started 2, covered 1, mode term
+unity-active-plugins-safety-check: started 1, covered 1, mode real
+unity 7.7.1+26.04.20260306-0ubuntu3+unity33, selector 23942263, console tty7
+4 1000 mike seat0 1461 user    - no -
+січ 01 16:30:12.747532 target2 compiz-profile-selector[2483]: /usr/lib/x86_64-linux-gnu/unity/compiz-config-profile-setter failed (143), trying again
+січ 01 16:30:12.762495 target2 compiz-profile-selector[2483]: /usr/lib/x86_64-linux-gnu/unity/compiz-config-profile-setter failed (143), going on
+== n-once user mike 14:33:37 up 130 s, compiz 2748, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity', wanted low graphics false, file: [general_ubuntu] profile = unity  [general] profile =  integration = true  
+      1 /usr/lib/x86_64-linux-gnu/unity/compiz-config-profile-setter failed (1), trying again
+compiz-config-profile-setter: started 2, covered 1, mode once
+unity-active-plugins-safety-check: started 1, covered 1, mode real
+unity 7.7.1+26.04.20260306-0ubuntu3+unity33, selector 23942263, console tty7
+4 1000 mike seat0 1221 user    - no -
+січ 01 16:32:35.588340 target2 compiz-profile-selector[2408]: /usr/lib/x86_64-linux-gnu/unity/compiz-config-profile-setter failed (1), trying again
+== n-check user mike 14:36:03 up 133 s, compiz 2813, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity', wanted low graphics false, file: [general_ubuntu] profile = unity  [general] profile =  integration = true  
+      1 /usr/lib/x86_64-linux-gnu/unity/unity-active-plugins-safety-check failed (1), going on
+      1 /usr/lib/x86_64-linux-gnu/unity/unity-active-plugins-safety-check failed (1), trying again
+compiz-config-profile-setter: started 1, covered 1, mode real
+unity-active-plugins-safety-check: started 2, covered 1, mode fail
+unity 7.7.1+26.04.20260306-0ubuntu3+unity33, selector 23942263, console tty7
+4 1000 mike seat0 1473 user    - no -
+січ 01 16:35:06.618133 target2 compiz-profile-selector[2475]: /usr/lib/x86_64-linux-gnu/unity/unity-active-plugins-safety-check failed (1), trying again
+січ 01 16:35:06.630930 target2 compiz-profile-selector[2475]: /usr/lib/x86_64-linux-gnu/unity/unity-active-plugins-safety-check failed (1), going on
+== +unity33, low graphics wanted, full profile stored, working tool
+stored before the boot: lowgfx true, profile 'unity', compiz none
+== low-real user mike 14:48:17 up 135 s, compiz 2871, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity-lowgfx', wanted low graphics true, file: [general_ubuntu] profile = unity-lowgfx  [general] profile =  integration = true  
+compiz-config-profile-setter: started 1, covered 1, mode real
+unity-active-plugins-safety-check: started 1, covered 1, mode real
+unity 7.7.1+26.04.20260306-0ubuntu3+unity33, selector 23942263, console tty7
+5 1000 mike seat0 1459 user    - no -
+січ 01 16:47:21.585279 target2 compiz-profile-selector[2507]: Using compiz profile 'ubuntu:unity-lowgfx'
+січ 01 16:47:26.986343 target2 compiz-profile-selector[2697]: Switched to profile 'unity-lowgfx' (for environment 'ubuntu')
+січ 01 16:47:31.533379 target2 compiz[2871]: compizconfig - Info: Profile     : unity-lowgfx
+== the same with the failing tool (compiz own file set to the full profile as well)
+stored before the boot: lowgfx true, key 'unity', compiz none, file: [general_ubuntu] profile = unity  [general] profile =  integration = true  
+== low2-fail user mike 15:00:46 up 141 s, compiz 2889, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: (false,)
+mark: 1; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity', wanted low graphics true, file: [general_ubuntu] profile = unity  [general] profile =  integration = true  
+      1 /usr/lib/x86_64-linux-gnu/unity/compiz-config-profile-setter failed (1), going on
+      1 /usr/lib/x86_64-linux-gnu/unity/compiz-config-profile-setter failed (1), trying again
+compiz-config-profile-setter: started 3, covered 1, mode fail
+unity-active-plugins-safety-check: started 1, covered 1, mode real
+unity 7.7.1+26.04.20260306-0ubuntu3+unity33, selector 23942263, console tty7
+5 1000 mike seat0 1435 user    - no -
+січ 01 16:59:45.089197 target2 compiz-profile-selector[2549]: /usr/lib/x86_64-linux-gnu/unity/compiz-config-profile-setter failed (1), trying again
+січ 01 16:59:45.103824 target2 compiz-profile-selector[2549]: /usr/lib/x86_64-linux-gnu/unity/compiz-config-profile-setter failed (1), going on
+січ 01 16:59:44.229660 target2 compiz-profile-selector[2549]: Using compiz profile 'ubuntu:unity-lowgfx'
+січ 01 16:59:55.287004 target2 compiz[2889]: compizconfig - Info: Profile     : unity
+== +unity33, two faults at once: plugin switched off in the profile, check failing
+== both user mike 14:55:39 up 134 s, compiz 2816, panel 2
+ActiveState=active SubState=running NRestarts=0 ExecMainStatus=0 active
+Unity answers: Ошибка: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name com.canonical.Unit
+mark: 0; COMPIZ_CONFIG_PROFILE=ubuntu
+profile key 'unity', wanted low graphics false, file: [general_ubuntu] profile = unity  [general] profile =  integration = true  
+      1 /usr/lib/x86_64-linux-gnu/unity/unity-active-plugins-safety-check failed (1), going on
+      1 /usr/lib/x86_64-linux-gnu/unity/unity-active-plugins-safety-check failed (1), trying again
+compiz-config-profile-setter: started 1, covered 1, mode real
+unity-active-plugins-safety-check: started 2, covered 1, mode fail
+unity 7.7.1+26.04.20260306-0ubuntu3+unity33, selector 23942263, console tty7
+4 1000 mike seat0 1485 user    - no -
+січ 01 16:54:43.469899 target2 compiz-profile-selector[2475]: /usr/lib/x86_64-linux-gnu/unity/unity-active-plugins-safety-check failed (1), trying again
+січ 01 16:54:43.482281 target2 compiz-profile-selector[2475]: /usr/lib/x86_64-linux-gnu/unity/unity-active-plugins-safety-check failed (1), going on
