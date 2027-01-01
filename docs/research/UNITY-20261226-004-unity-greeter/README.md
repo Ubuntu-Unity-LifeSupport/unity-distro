@@ -1,6 +1,6 @@
 # UNITY-20261226-004: unity-greeter as the login and lock screen
 
-Status: built, not published. unity-greeter 25.04.1-0ubuntu1+unity3.
+Status: published 2027-01-01. unity-greeter 25.04.1-0ubuntu1+unity3.
 (+unity2 was built and tested, but never published.)
 The switch itself is a package of its own, released after this one:
 ubuntu-unity-settings 22.10-0ubuntu5+unity1 (UNITY-20270101-003).
