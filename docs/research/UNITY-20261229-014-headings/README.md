@@ -1,6 +1,6 @@
 # UNITY-20261229-014: the headings of System Settings in the person's language
 
-Status: built, not published. unity-control-center
+Status: published 2027-01-01. unity-control-center
 15.04.0+23.04.20230220-0ubuntu13+unity8 (`57310ad`), on +unity7 (`13579b7`).
 
 In a Russian session the overview had the headings "Personal", "Hardware" and
