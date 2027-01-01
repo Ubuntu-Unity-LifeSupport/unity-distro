@@ -1,0 +1,16 @@
+UNITY-20261225-002: target test of light-locker 1.8.0-3ubuntu4+unity10, target-desktop-2, 2026-12-30 and 2027-01-01
+
+The gated build (package commit 4741258, built 2026-12-30 05:30-05:44 UTC, 9 of 9 test programs). sha256 of the installed file, on the target, equal to the build manifest:
+7f86e5c25c8d738ce0c76afd71f9307571788c9a27e6976c198b44fd022439dc  light-locker_1.8.0-3ubuntu4+unity10_amd64.deb
+
+Installed with apt-get install --no-remove on the published packages (unity +unity32, lightdm +unity4, unity-session +unity18), then a new boot and login. Of our packages only light-locker differs from those published at the start of the rows; lightdm +unity5 came out while they ran.
+
+With this package, 2027-01-01:
+- Lock by the key, login screen, password: open, one password.
+- Lock, VT key back to the locked session: the login screen is there again after 2005 ms; open after one password.
+- Idle lock on a text console, return, password: 2 of 2 open after one password.
+- smoke.sh: the same list as on 2026-12-30 before these rows (the list taken first on this day was taken while the session was still starting and is not used). No new file in /var/crash, no failed unit.
+
+On 2026-12-30 the rows of the card ("With the release build itself") ran with the build before it. Its source differs only in debian/changelog, the header and one comment of patch 0026, and its two programs are the same byte for byte.
+
+Not tested: real hardware, two screens, a lid.
