@@ -25,14 +25,6 @@ Before: published +unity33. After: test-only build with both commits, before the
 
 "Frozen": the applications service was stopped and continued by the test script. Raw rows: `rows/`.
 
-## After the review
-Two holes found by reading, both also in +unity33, are closed in the second commit:
-- the text was also found in ".desktop" and "org.gnome.", so "top" or "desktop" fitted every program;
-- after "x", "xk" and back to "x" a late batch of "xk" could replace the rows that were held for those of "x".
-
-Unit tests: 45 of 45. The rows above are to be repeated with the final package.
-
-
 Service frozen for 6 s, 10 times after: 10 right, nine of them 5.73 to 5.76 s after the Return, when the service wakes up. The first came after 0.23 s: the Dash had opened with the last text, which was the same one, so its rows were already the right ones.
 
 A Return at once after a fresh login (Super 9 to 15 s after compiz started, service not running before), ten logins after:
@@ -42,6 +34,14 @@ Filters, applications page, "m" and the filter "games":
 - filter clicked, back into the search field, Return: a game started 9 of 9 times (six times the filter's answer was probably there already; three times the service was frozen for 3 s, and the game started after 1.76 to 2.44 s).
 - filter clicked, Return at once: the keyboard is on the filter button then, and the Return presses that (one try).
 - Return, then a click on the filter while the Return is kept: nothing starts (4 times, in two of them with "mmm" or "mmmm" left in the field; that the Return was still kept is concluded from the times). A mouse click drops a kept Return on purpose; so it is in +unity33 too.
+
+## After the review
+Two holes found by reading, both also in +unity33, are closed in the second commit:
+- the text was also found in ".desktop" and "org.gnome.", so "top" or "desktop" fitted every program;
+- after "x", "xk" and back to "x" a late batch of "xk" could replace the rows that were held for those of "x".
+
+Unit tests: 45 of 45. The rows above are to be repeated with the final package.
+
 
 ## Limits
 - Among rows that all contain the whole text, the finished search might have put another one first. That was so before.
