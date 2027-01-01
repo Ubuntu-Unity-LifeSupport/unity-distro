@@ -1,6 +1,7 @@
 # UNITY-20261226-004: unity-greeter as the login and lock screen
 
-Status: built, not published. unity-greeter 25.04.1-0ubuntu1+unity2.
+Status: built, not published. unity-greeter 25.04.1-0ubuntu1+unity3.
+(+unity2 was built and tested, but never published.)
 The switch itself is a package of its own, released after this one:
 ubuntu-unity-settings 22.10-0ubuntu5+unity1 (UNITY-20270101-003).
 
@@ -8,7 +9,7 @@ The login screen and the lock screen become Unity's own again: the list of
 users on the left, the wallpaper of the chosen user, the panel at the top.
 Until now Ubuntu Unity used lightdm-gtk-greeter.
 
-unity-greeter +unity2 alone switches nobody to another login screen. Who uses
+unity-greeter +unity3 alone switches nobody to another login screen. Who uses
 unity-greeter already gets the new version at once.
 
 ## What a person sees
@@ -25,6 +26,11 @@ unity-greeter already gets the new version at once.
 - After another user is chosen, wait for the password field before typing.
   What is typed in the first half second is lost, as in Ubuntu's version.
 
+- **The start is slower.** In three cold starts each of a slow virtual machine
+  the password could be typed 18 s, 18.5 s and 35 s after unity-greeter was
+  started, 14 to 15 s with lightdm-gtk-greeter. At least 4 s of it is the wait
+  for unity-settings-daemon, which Ubuntu's version has too.
+
 ## If the login screen itself fails
 
 lightdm-gtk-greeter stays installed and takes over by itself: within some
@@ -35,6 +41,10 @@ computer tries unity-greeter again.
 After such a failure at a lock, look at the name before you type: the other
 login screen may offer another user, because LightDM does not tell it whose
 session is locked.
+
+The two minutes count only while the login screen is in front. Who opens a
+text console just as the login screen starts can stay there. (In +unity2 a
+console opened in the first 0.2 to 0.4 s was taken away after two minutes.)
 
 If both fail, the text console stays usable: new tries come after 30 seconds
 and then every 5 minutes.
@@ -83,20 +93,23 @@ had a short round on 1 January 2027: see the second table.
 | Scale 2 (HiDPI) set by hand | 1 | all twice as large, nothing cut off; logo and session icon a little soft |
 | Two monitors, in the program's own test mode | 1 | a wallpaper on each; the box follows the pointer and keeps what was typed |
 
-The final packages (unity-greeter `c74d95f`, ubuntu-unity-settings `934e456`):
+The final packages (unity-greeter `f5bf558`, ubuntu-unity-settings `934e456`):
 
 | What | Runs | Result |
 |---|---|---|
 | unity-greeter alone: login screen, login | 1 | still lightdm-gtk-greeter, login as before |
 | With the settings package: login | 1 | unity-greeter by itself, session opens |
-| Lock, wrong password, right password | 2 | refused, then opens in 0.11 and 0.17 s |
-| Return to the locked session by its console key | 1 | login screen in front again after 1.8 s, never open |
-| Login screen crashes at a lock | 1 | the other one after 6.1 s, session stays locked, opens with its password |
+| Lock, wrong password, right password | 2 | refused, then opens in 0.09 and 0.15 s |
+| Return to the locked session by its console key | 1 | login screen in front again after 1.9 s, never open |
+| Login screen crashes at a lock | 1 | the other one after 6.2 s, session stays locked, opens with its password |
+| Text console opened just as the login screen starts, 154 s there | 1 | left alone; on the return the login screen, its password works |
+| Login screen hangs before its window, in front | 1 | the other one after 129 s, its password works |
+| Cold start of the whole machine; ordinary restart | 4; 1 | unity-greeter with the password field, login |
 | Former login screen chosen by hand, and back to automatic | 1 | each in place from the next login screen on |
 | Settings package removed (ubuntu-unity-desktop goes with it), installed again | 1 | lightdm-gtk-greeter, then unity-greeter |
 | Both packages back to the published versions | 1 | lightdm-gtk-greeter, as before |
 
-Tests that run in the package build: 46 of the starter, 41 of the layouts, 11
+Tests that run in the package build: 48 of the starter, 41 of the layouts, 11
 of the login.
 
 ## Not tested

@@ -2,7 +2,7 @@ Format: 3.0 (native)
 Source: unity-greeter
 Binary: unity-greeter
 Architecture: any
-Version: 25.04.1-0ubuntu1+unity2
+Version: 25.04.1-0ubuntu1+unity3
 Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
 Homepage: https://launchpad.net/unity-greeter
 Standards-Version: 4.6.2.0
@@ -11,8 +11,8 @@ Build-Depends: appmenu-gtk3, at-spi2-core, dbus-x11, debhelper-compat (= 13), dh
 Package-List:
  unity-greeter deb x11 optional arch=any
 Checksums-Sha1:
- 87959367b93640f4c686a45adff9cdb1a58019f2 204636 unity-greeter_25.04.1-0ubuntu1+unity2.tar.xz
+ e926589dd7ff922df8a187bd581913ca753612d4 205024 unity-greeter_25.04.1-0ubuntu1+unity3.tar.xz
 Checksums-Sha256:
- db1eaba6c17c0a1d2f9b1356a16fc4854bcf068b32c330466d4b2ceb76a81739 204636 unity-greeter_25.04.1-0ubuntu1+unity2.tar.xz
+ 442ce23212a1c79c4e3ed2ac2b142270f9f1c85cd76bbc3e49c4404fb7aee3e0 205024 unity-greeter_25.04.1-0ubuntu1+unity3.tar.xz
 Files:
- 17bfcf1ae4c9426ff91e0b8c78e717d3 204636 unity-greeter_25.04.1-0ubuntu1+unity2.tar.xz
+ a0cb9de2284dc16cdb11628361cb8220 205024 unity-greeter_25.04.1-0ubuntu1+unity3.tar.xz
