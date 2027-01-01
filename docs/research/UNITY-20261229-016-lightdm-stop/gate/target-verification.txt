@@ -1,0 +1,33 @@
+2027-01-01 13:38:01Z
+before: liblightdm-gobject-1-0 1.32.0-6ubuntu4+unity4, lightdm 1.32.0-6ubuntu4+unity4, notify-osd 2853, nm-applet 2851, notify-send ok
+lightdm:
+  Installed: 1.32.0-6ubuntu4+unity4
+  Candidate: 1.32.0-6ubuntu4+unity5
+liblightdm-gobject-1-0:
+  Installed: 1.32.0-6ubuntu4+unity4
+  Candidate: 1.32.0-6ubuntu4+unity5
+Use 'sudo apt autoremove' to remove them.
+2 upgraded, 0 newly installed, 0 to remove and 6 not upgraded.
+Setting up liblightdm-gobject-1-0:amd64 (1.32.0-6ubuntu4+unity5) ...
+Setting up lightdm (1.32.0-6ubuntu4+unity5) ...
+after the update: liblightdm-gobject-1-0 1.32.0-6ubuntu4+unity5, lightdm 1.32.0-6ubuntu4+unity5, notify-osd 2853, nm-applet 2851, notify-send ok
+lightdm is 1.32.0-6ubuntu4+unity5
+liblightdm-gobject-1-0 is 1.32.0-6ubuntu4+unity5
+c6f184f8998b7917f2153e52d6fbbd1373f5a15e1b3e517b84da0919484199a8  /var/cache/apt/archives/liblightdm-gobject-1-0_1.32.0-6ubuntu4+unity5_amd64.deb
+02724e37f0b60470c40939a6e7dfea7f5ea9078445cd70a5245c3d345691532d  /var/cache/apt/archives/lightdm_1.32.0-6ubuntu4+unity5_amd64.deb
+??5?????? c /etc/lightdm/lightdm.conf
+verify clean
+after a new login: liblightdm-gobject-1-0 1.32.0-6ubuntu4+unity5, lightdm 1.32.0-6ubuntu4+unity5, notify-osd 6471, nm-applet 6465, notify-send ok
+2027-01-01 13:40:09Z
+
+Then the guest was restarted and the running LightDM was compared with the file of the package: the same (1.32.0-6ubuntu4+unity5).
+The stop of LightDM at that restart, from an open session: 13:40:16.09 to 13:40:16.45, 0.4 s.
+Login screen, second user: wrong password refused, right password opens the session.                                    PASS
+Lock (Ctrl+Alt+L) in the session of the first user, read from logind:                                                 PASS
+  13:48:25Z locked, login screen shown; 13:48:34Z wrong password, still locked; 13:48:42Z right password, unlocked
+  Two tries before that do not count: once the script asked for the wrong user's session, once the keys came while the
+  session was still starting (no panel yet) and nothing was locked.
+Stops at the login screen, the password process ended a moment before LightDM (tests/force.sh): 3 stops, 0.1 s each,   PASS
+  one of them with the late question of the login screen; no new process after it (before the change: 90 s).
+  A fourth stop, the first of the series, met the open session of the second user instead: 0.2 s.
+smoke.sh: no failed units; notify-osd and nm-applet run, notify-send answers.

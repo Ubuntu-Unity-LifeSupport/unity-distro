@@ -1,6 +1,6 @@
 # UNITY-20261229-016: LightDM can take 90 s to stop at the login screen
 
-Status: built, not published. lightdm 1.32.0-6ubuntu4+unity5 (`213bdab`).
+Status: published 2027-01-01. lightdm 1.32.0-6ubuntu4+unity5 (`213bdab`).
 
 Shutting down or restarting from the login screen sometimes waited for 90 s.
 

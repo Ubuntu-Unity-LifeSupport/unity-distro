@@ -896,4 +896,4 @@ lightdm 1.32.0-6ubuntu4+unity5 (UNITY-20261229-016). Source commit `213bdab` on 
 
 | Package | Patch / change | What it does | Upstream | Where | Status |
 |---|---|---|---|---|---|
-| lightdm | `0013-seat-start-no-session-for-a-greeter-while-stopping.patch`, +unity5, UNITY-20261229-016 | Shutting down or restarting from the login screen could wait for 90 s: the login screen asked again while LightDM was stopping, and nobody ended the new process. | not reported | [`research/UNITY-20261229-016-lightdm-stop/`](research/UNITY-20261229-016-lightdm-stop/) | built, not published |
+| lightdm | `0013-seat-start-no-session-for-a-greeter-while-stopping.patch`, +unity5, UNITY-20261229-016 | Shutting down or restarting from the login screen could wait for 90 s: the login screen asked again while LightDM was stopping, and nobody ended the new process. | not reported | [`research/UNITY-20261229-016-lightdm-stop/`](research/UNITY-20261229-016-lightdm-stop/) | published |
