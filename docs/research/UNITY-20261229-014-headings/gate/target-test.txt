@@ -1,0 +1,24 @@
+UNITY-20261229-014, unity-control-center +unity8 (57310ad), target-desktop, 2027-01-01 13:53Z to 14:13Z.
+Both packages of the build installed with apt over the published +unity7. Raw output: rows.txt. Scripts: tests/.
+idle-delay was 0 for the rows and is 300 again; the layout "ru" was added for the Dash row and is gone again.
+
+Russian and Ukrainian overview: three headings and the page Sharing translated (pictures)                  PASS
+English overview: as before (picture against the one of +unity7). German: the same words as before          PASS
+French, Hebrew: "System" translated; French also "Hardware", from Ubuntu's language pack                   PASS
+Each of the 22 icons clicked in Russian: 19 pages open in the window; Language, Printers and Software
+  are programs of their own and leave the overview as it is; it stays the same process                      PASS
+Search field: Sharing found by its Russian name and by "shar"                                              PASS
+Dash: found by its Russian name, Enter opens it                                                            PASS
+Menu changed while the window is open (a desktop file added and removed): three headings, none twice        PASS
+Keyboard: Tab, arrows across the three groups, Enter opens the page                                        PASS
+Startup Applications with 27 entries:
+  an entry renamed so that it moves from the third place to the last is in view and selected                PASS
+  a command added while the list is at its end, its place is the first: it is in view                       PASS
+  page left 0.06 to 0.12 s after "Add", ten times, 7 of them within 0.1 s: saved each time, the program
+  runs on, no critical message (G_DEBUG=fatal-criticals)                                                   PASS
+  Earlier runs of this script do not count: it put the name into the field for the command, and nothing was saved.
+Unit tests of the page in the build: PASS. The quoted field code is checked there only.
+smoke.sh: no failed units.
+
+NOT SHOWN: a layout from right to left (Hebrew words were shown, but GTK kept left to right without its
+language pack); Orca; the quoted field code on the page itself.
