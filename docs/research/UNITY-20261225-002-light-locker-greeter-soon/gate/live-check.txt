@@ -1,0 +1,8 @@
+UNITY-20261225-002: check after the publication, target-desktop-2, 2027-01-01
+
+Published 13:52 UTC, snapshot unity-resolute-20270101-ll10.
+- The package downloaded by apt from the repository has the sha256 of the build manifest (7f86e5c25c8d738c...). Installed from there; dpkg -V clean; the running program is the installed one.
+- All our packages on the machine are the published ones (58 compared, 0 differ).
+- Together with lightdm +unity5, published the same day: after a new boot a lock by the key, a return by the VT key (login screen again after 1.3 s) and an idle lock on a text console with a return each opened with one password. These rows ran at 13:49 to 13:52 UTC, just before the publication, with the same package file. smoke.sh: no difference before and after. No crash file, no failed unit.
+
+Not run: an upgrade from +unity9 by apt as the only change; the rows installed the package file over an earlier build of the same version.

@@ -1,0 +1,87 @@
+# The package from 213bdab on target, 2026-12-30 04:37Z to 05:07Z. The stops are numbered as they stand in LightDM's log of the day (late.py); before the change such a stop looks like this:
+stop 33: late questions 1, new processes after them 1, seat says stopped NO, last line 0.13 s after the signal
+# 1. force.sh, lightdm-gtk-greeter, 10 and then 4 stops
+02724e37f0b60470c40939a6e7dfea7f5ea9078445cd70a5245c3d345691532d  lightdm_1.32.0-6ubuntu4+unity5_amd64.deb
+c6f184f8998b7917f2153e52d6fbbd1373f5a15e1b3e517b84da0919484199a8  liblightdm-gobject-1-0_1.32.0-6ubuntu4+unity5_amd64.deb
+Use 'sudo apt autoremove' to remove them.
+2 upgraded, 0 newly installed, 0 to remove and 9 not upgraded.
+Setting up liblightdm-gobject-1-0:amd64 (1.32.0-6ubuntu4+unity5) ...
+Setting up lightdm (1.32.0-6ubuntu4+unity5) ...
+??5?????? c /etc/lightdm/lightdm.conf
+verify clean
+the running LightDM is the one in the package
+1: password process 21120 of 18474, stop took 0.1 s, result success
+2: password process 23645 of 21196, stop took 0.1 s, result success
+3: password process 26169 of 23721, stop took 0.1 s, result success
+4: password process 28691 of 26245, stop took 0.1 s, result success
+5: password process 31242 of 28767, stop took 0.1 s, result success
+6: password process 33793 of 31306, stop took 0.1 s, result success
+7: password process 36310 of 33869, stop took 0.1 s, result success
+8: password process 38835 of 36386, stop took 0.1 s, result success
+9: password process 41345 of 38911, stop took 0.1 s, result success
+10: password process 43886 of 41421, stop took 0.1 s, result success
+04:42:25
+the running LightDM is the one in the package
+1: password process 46533 of 43962, stop took 0.1 s, result success
+2: password process 49056 of 46609, stop took 0.1 s, result success
+3: password process 51600 of 49136, stop took 0.1 s, result success
+4: password process 54135 of 51676, stop took 0.1 s, result success
+stop 94: late questions 1, new processes after them 0, seat says stopped yes, last line 0.08 s after the signal
+stop 95: late questions 1, new processes after them 0, seat says stopped yes, last line 0.07 s after the signal
+stop 96: late questions 1, new processes after them 0, seat says stopped yes, last line 0.09 s after the signal
+stop 97: late questions 1, new processes after them 0, seat says stopped yes, last line 0.09 s after the signal
+stop 98: late questions 0, new processes after them 0, seat says stopped yes, last line 0.09 s after the signal
+stop 99: late questions 1, new processes after them 0, seat says stopped yes, last line 0.07 s after the signal
+stop 100: late questions 0, new processes after them 0, seat says stopped yes, last line 0.07 s after the signal
+stop 101: late questions 1, new processes after them 0, seat says stopped yes, last line 0.08 s after the signal
+stop 102: late questions 1, new processes after them 0, seat says stopped yes, last line 0.07 s after the signal
+stop 103: late questions 1, new processes after them 0, seat says stopped yes, last line 0.10 s after the signal
+stop 104: late questions 0, new processes after them 0, seat says stopped yes, last line 0.07 s after the signal
+stop 105: late questions 0, new processes after them 0, seat says stopped yes, last line 0.09 s after the signal
+stop 106: late questions 1, new processes after them 0, seat says stopped yes, last line 0.08 s after the signal
+stop 107: late questions 1, new processes after them 0, seat says stopped yes, last line 0.07 s after the signal
+
+# 2. lockstop.sh: the user's session open and locked by light-locker, the login screen on an X server of its own
+1: LockedHint=yes, X servers 2, last password process 69961 of 64092
+   stop took 0.2 s, result success, X servers left 0, LightDM processes left 0
+2: LockedHint=yes, X servers 2, last password process 72592 of 70149
+   stop took 0.2 s, result success, X servers left 0, LightDM processes left 0
+3: LockedHint=yes, X servers 2, last password process 75191 of 72757
+   stop took 0.2 s, result success, X servers left 0, LightDM processes left 0
+4: LockedHint=yes, X servers 2, last password process 77775 of 75307
+   stop took 0.2 s, result success, X servers left 0, LightDM processes left 0
+04:54:59
+the running LightDM is the one in the package
+stop 111: late questions 1, new processes after them 0, seat says stopped yes, last line 0.17 s after the signal
+stop 112: late questions 0, new processes after them 0, seat says stopped yes, last line 0.16 s after the signal
+stop 113: late questions 1, new processes after them 0, seat says stopped yes, last line 0.17 s after the signal
+stop 114: late questions 1, new processes after them 0, seat says stopped yes, last line 0.19 s after the signal
+
+# 3. force.sh with unity-greeter as the login screen (update-alternatives, set back to automatic afterwards), 6 stops. No late question in any of them: no hang, but these say nothing about a loop.
+1: password process 80753 of 77899, stop took 0.1 s, result success
+2: password process 83420 of 80848, stop took 0.1 s, result success
+3: password process 86072 of 83508, stop took 0.1 s, result success
+4: password process 88724 of 86162, stop took 0.1 s, result success
+5: password process 91349 of 88813, stop took 0.1 s, result success
+6: password process 93973 of 91437, stop took 0.1 s, result success
+04:57:39
+stop 115: late questions 0, new processes after them 0, seat says stopped yes, last line 0.07 s after the signal
+stop 116: late questions 0, new processes after them 0, seat says stopped yes, last line 0.08 s after the signal
+stop 117: late questions 0, new processes after them 0, seat says stopped yes, last line 0.08 s after the signal
+stop 118: late questions 0, new processes after them 0, seat says stopped yes, last line 0.08 s after the signal
+stop 119: late questions 0, new processes after them 0, seat says stopped yes, last line 0.09 s after the signal
+stop 120: late questions 0, new processes after them 0, seat says stopped yes, last line 0.08 s after the signal
+
+# 4. forceboot.sh: real restarts from the login screen in the forced order, 2. No late question in either.
+1: password process 105035 of 101896
+07:00:45.862161 mike-virtualbox systemd[1]: Stopping lightdm.service - Light Display Manager...
+07:00:46.119377 mike-virtualbox systemd[1]: Stopped lightdm.service - Light Display Manager.
+2: password process 4714 of 1107
+07:03:41.101669 mike-virtualbox systemd[1]: Stopping lightdm.service - Light Display Manager...
+07:03:41.251020 mike-virtualbox systemd[1]: Stopped lightdm.service - Light Display Manager.
+05:05:18
+stop 122: late questions 0, new processes after them 0, seat says stopped yes, last line 0.24 s after the signal
+stop 123: late questions 0, new processes after them 0, seat says stopped yes, last line 0.13 s after the signal
+
+# 5. By keys: gtk login screen, wrong password (picture), right password, session; Ctrl+Alt+L: LockedHint=yes, password: LockedHint=no; unity-greeter: wrong password (picture), right password, session;
+#    another user from the login screen: the first session LockedHint=yes and not active, the second active (picture second-user; the plain colour is that user's own setting).

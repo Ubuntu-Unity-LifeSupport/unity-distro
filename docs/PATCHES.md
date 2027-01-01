@@ -891,3 +891,19 @@ unity-session 49.4+unity18 (UNITY-20261230-001). Source commit `6be3f29` on Ubun
 | Package | Patch / change | What it does | Upstream | Where | Status |
 |---|---|---|---|---|---|
 | unity-session | six more names in `AUTORESTART` in `debian/rules` (+unity18, `6be3f29`, UNITY-20261230-001) | The password window, the network icon, the application and message indicators, the mount helper and the calendar reminders were gone until the next login when they crashed. systemd starts them again after one second. | none (ours) | [`research/UNITY-20261230-001-session-programs-after-a-crash/`](research/UNITY-20261230-001-session-programs-after-a-crash/) | published |
+
+lightdm 1.32.0-6ubuntu4+unity5 (UNITY-20261229-016). Source commit `213bdab` on Ubuntu-Unity-LifeSupport/lightdm branch `a/UNITY-20261229-016`, on the published +unity4 `6764782`.
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| lightdm | `0013-seat-start-no-session-for-a-greeter-while-stopping.patch`, +unity5, UNITY-20261229-016 | Shutting down or restarting from the login screen could wait for 90 s: the login screen asked again while LightDM was stopping, and nobody ended the new process. | not reported | [`research/UNITY-20261229-016-lightdm-stop/`](research/UNITY-20261229-016-lightdm-stop/) | published |
+
+light-locker 1.8.0-3ubuntu4+unity10 (UNITY-20261225-002). Source commit `4741258` on Ubuntu-Unity-LifeSupport/light-locker branch `b/UNITY-20261225-002`, on the published +unity9 `479a6f6`. Breaks unity older than +unity30.
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| light-locker | `0022-Show-the-greeter-soon-when-a-locked-Unity-session-comes-back.patch` (+unity10, UNITY-20261225-002) | In a Unity session the login screen comes about 2.6 s after the return to a locked session instead of 11 to 13 s. Other desktops are unchanged. | not forwarded | [`research/UNITY-20261225-002-light-locker-greeter-soon/`](research/UNITY-20261225-002-light-locker-greeter-soon/) | published |
+| light-locker | `0023-End-our-display-manager-requests-at-an-unlock.patch` (+unity10, UNITY-20261225-002) | An unlock ends requests to the display manager that still waited, so that the login screen does not come up once more. On every desktop. | not forwarded | [`research/UNITY-20261225-002-light-locker-greeter-soon/`](research/UNITY-20261225-002-light-locker-greeter-soon/) | published |
+| light-locker | `0024-Let-waiting-events-go-before-a-timer-that-asks-the-display-manager.patch` (+unity10, UNITY-20261225-002) | The timers that ask for the login screen let waiting messages go first. Test `test-timer-order`. | not forwarded | [`research/UNITY-20261225-002-light-locker-greeter-soon/`](research/UNITY-20261225-002-light-locker-greeter-soon/) | published |
+| light-locker | `0025-Tell-the-manager-of-an-opened-lid-before-a-lock-that-waited-for-it.patch` (+unity10, UNITY-20261225-002) | An opened lid is noted also when a lock waited for it. By reading only. | not forwarded | [`research/UNITY-20261225-002-light-locker-greeter-soon/`](research/UNITY-20261225-002-light-locker-greeter-soon/) | published |
+| light-locker | `0026-Handle-what-logind-sent-before-a-lock-of-another-origin.patch` (+unity10, UNITY-20261225-002) | Before a lock asked for by the session, what logind has sent so far is handled; at most 0.2 s of waiting. Test `test-catch-up`. | not forwarded | [`research/UNITY-20261225-002-light-locker-greeter-soon/`](research/UNITY-20261225-002-light-locker-greeter-soon/) | published |
