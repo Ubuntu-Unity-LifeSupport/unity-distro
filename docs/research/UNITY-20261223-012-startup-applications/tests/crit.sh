@@ -1,5 +1,5 @@
 #!/bin/bash
-# crit.sh open|away|list|look|kill - target, prototype of the page with G_DEBUG=fatal-criticals: dialog "+" with a program selected (list) or on the page "command", ended by Escape or by another page
+# crit.sh start|plus|click X Y|away|back|look - target: the page with G_DEBUG=fatal-criticals: dialog "+" with a program selected (list) or on the page "command", ended by Escape or by another page
 export XDG_RUNTIME_DIR=/run/user/1000
 S() { echo 2020 | sudo -S -p "" "$@"; }
 m() { S python3 ~/p4/mouse.py "$1" "$2"; sleep 1; }

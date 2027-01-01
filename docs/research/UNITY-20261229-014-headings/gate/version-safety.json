@@ -1,0 +1,70 @@
+{
+  "schema": 2,
+  "result": "SAFE",
+  "reasons": [
+    "candidate 15.04.0+23.04.20230220-0ubuntu13+unity8 is newer than resolute 15.04.0+23.04.20230220-0ubuntu13",
+    "every built binary is apt's candidate at its own version in the target view"
+  ],
+  "target_series": "resolute",
+  "source_package": "unity-control-center",
+  "source_commit": "57310ad0f9a783679299ffcedf7d34feba80815f",
+  "candidate_source_version": "15.04.0+23.04.20230220-0ubuntu13+unity8",
+  "pockets": {
+    "resolute": "15.04.0+23.04.20230220-0ubuntu13"
+  },
+  "in_archive": true,
+  "checked_at": "2027-01-01T14:18:19Z",
+  "mode": "full",
+  "binaries": [
+    {
+      "package": "libunity-control-center-dev",
+      "version": "15.04.0+23.04.20230220-0ubuntu13+unity8",
+      "architecture": "amd64",
+      "apt_candidate": "15.04.0+23.04.20230220-0ubuntu13+unity8"
+    },
+    {
+      "package": "libunity-control-center1-dbgsym",
+      "version": "15.04.0+23.04.20230220-0ubuntu13+unity8",
+      "architecture": "amd64",
+      "apt_candidate": "15.04.0+23.04.20230220-0ubuntu13+unity8"
+    },
+    {
+      "package": "libunity-control-center1",
+      "version": "15.04.0+23.04.20230220-0ubuntu13+unity8",
+      "architecture": "amd64",
+      "apt_candidate": "15.04.0+23.04.20230220-0ubuntu13+unity8"
+    },
+    {
+      "package": "unity-control-center-dbgsym",
+      "version": "15.04.0+23.04.20230220-0ubuntu13+unity8",
+      "architecture": "amd64",
+      "apt_candidate": "15.04.0+23.04.20230220-0ubuntu13+unity8"
+    },
+    {
+      "package": "unity-control-center-dev",
+      "version": "15.04.0+23.04.20230220-0ubuntu13+unity8",
+      "architecture": "all",
+      "apt_candidate": "15.04.0+23.04.20230220-0ubuntu13+unity8"
+    },
+    {
+      "package": "unity-control-center",
+      "version": "15.04.0+23.04.20230220-0ubuntu13+unity8",
+      "architecture": "amd64",
+      "apt_candidate": "15.04.0+23.04.20230220-0ubuntu13+unity8"
+    }
+  ],
+  "snapshot": {
+    "name": "unity-resolute-20270101-014",
+    "packages": 1161,
+    "list_sha256": "1c057335522f228ed2c3524d2785c3272e56b1a1dc37635ea9ac36e705430fb2",
+    "content_sha256": "b70cd81d0745fe2c6b85416237ace67d7a14e37116b79fec26487a56b34a9ad8",
+    "model_entries": 1014,
+    "model_release": {
+      "Origin": ". resolute",
+      "Label": ". resolute",
+      "Suite": "resolute",
+      "Codename": "resolute"
+    }
+  },
+  "view_sha256": "8db1b0213176168c91109b2437b7c5dc574d6b61cc384b5186e639104672b07a"
+}

@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261229-014",
+  "package": "unity-control-center",
+  "candidate_version": "15.04.0+23.04.20230220-0ubuntu13+unity8",
+  "target_series": "resolute",
+  "source_repo": "/home/claude/work/a/unity-distro-1229-014/packages/unity-control-center",
+  "source_commit": "57310ad0f9a783679299ffcedf7d34feba80815f",
+  "source_tree_hash": "1231d521c7fd9513150498d960975bc0f12846f6",
+  "build_command": [
+    "sbuild",
+    "-d",
+    "resolute",
+    "--no-clean-source",
+    "--verbose",
+    "--dpkg-source-opt=-i",
+    "--dpkg-source-opt=-I",
+    "--chroot-mode=unshare",
+    "--chroot=/home/claude/.cache/sbuild/chroots/resolute-amd64-20270101T000000Z.tar.zst"
+  ],
+  "build_started": "2027-01-01T13:41:17.792735+00:00",
+  "build_finished": "2027-01-01T13:52:33.060496+00:00",
+  "result": "PASS",
+  "log": {
+    "file": "UNITY-20261229-014-unity-control-center-15.04.0+23.04.20230220-0ubuntu13+unity8-sbuild.log",
+    "sha256": "563df2b3d30a486c9b1db62df41eaa9c751e18e117fab5ea558411c38b46369e"
+  },
+  "artifacts": [
+    {
+      "file": "unity-control-center_15.04.0+23.04.20230220-0ubuntu13+unity8.dsc",
+      "sha256": "abb0edac5c3bbcf18f1cdc13c73b37e027e89fed854874efb5e3d42eb62ad0b1",
+      "size": 2187,
+      "kind": "source",
+      "package": "unity-control-center",
+      "version": "15.04.0+23.04.20230220-0ubuntu13+unity8"
+    },
+    {
+      "file": "unity-control-center_15.04.0+23.04.20230220-0ubuntu13+unity8_amd64.changes",
+      "sha256": "530249032ac3fe0fa0666a9a4442884ecab639329184d547ea45c53751e8c87e",
+      "size": 4117,
+      "kind": "changes"
+    },
+    {
+      "file": "unity-control-center_15.04.0+23.04.20230220-0ubuntu13+unity8.tar.gz",
+      "sha256": "554aed31996d427fb2652636536b4149a282847f5ebc9c988cd8d8e2bd185aec",
+      "size": 6272957,
+      "kind": "source_file",
+      "package": "unity-control-center",
+      "version": "15.04.0+23.04.20230220-0ubuntu13+unity8"
+    },
+    {
+      "file": "libunity-control-center-dev_15.04.0+23.04.20230220-0ubuntu13+unity8_amd64.deb",
+      "sha256": "7eb62c788a1322c28c55098ab8acee93f9a413d89dad114074801f08ed04cb48",
+      "size": 6952,
+      "kind": "binary",
+      "package": "libunity-control-center-dev",
+      "version": "15.04.0+23.04.20230220-0ubuntu13+unity8",
+      "architecture": "amd64"
+    },
+    {
+      "file": "libunity-control-center1-dbgsym_15.04.0+23.04.20230220-0ubuntu13+unity8_amd64.ddeb",
+      "sha256": "3f9b2458d904e5ce38f4e209b7afa36123d153b57356347b53f0bdcf6dfd31e9",
+      "size": 54070,
+      "kind": "binary",
+      "package": "libunity-control-center1-dbgsym",
+      "version": "15.04.0+23.04.20230220-0ubuntu13+unity8",
+      "architecture": "amd64"
+    },
+    {
+      "file": "libunity-control-center1_15.04.0+23.04.20230220-0ubuntu13+unity8_amd64.deb",
+      "sha256": "d74b7e4b5bd3484ebb5259cce8e7f492a6859b11def319f778de633fe04c6335",
+      "size": 18024,
+      "kind": "binary",
+      "package": "libunity-control-center1",
+      "version": "15.04.0+23.04.20230220-0ubuntu13+unity8",
+      "architecture": "amd64"
+    },
+    {
+      "file": "unity-control-center-dbgsym_15.04.0+23.04.20230220-0ubuntu13+unity8_amd64.ddeb",
+      "sha256": "e7e53bb4a1adcc89a9b450d8bb05799f31dd9f7765557110581366f795d02e0f",
+      "size": 2035702,
+      "kind": "binary",
+      "package": "unity-control-center-dbgsym",
+      "version": "15.04.0+23.04.20230220-0ubuntu13+unity8",
+      "architecture": "amd64"
+    },
+    {
+      "file": "unity-control-center-dev_15.04.0+23.04.20230220-0ubuntu13+unity8_all.deb",
+      "sha256": "fe846b1cf8c7ed1ed0dddc56e42f0d00643e310f1ae856cd8e2a776e986f21c0",
+      "size": 4294,
+      "kind": "binary",
+      "package": "unity-control-center-dev",
+      "version": "15.04.0+23.04.20230220-0ubuntu13+unity8",
+      "architecture": "all"
+    },
+    {
+      "file": "unity-control-center_15.04.0+23.04.20230220-0ubuntu13+unity8_amd64.buildinfo",
+      "sha256": "b1d07939d5ae7509f4a154f0c77dd16cdf3998e2cab1c25d86d151ad7781fd20",
+      "size": 26499,
+      "kind": "buildinfo"
+    },
+    {
+      "file": "unity-control-center_15.04.0+23.04.20230220-0ubuntu13+unity8_amd64.deb",
+      "sha256": "dc38562d5301a7e1f9b65b3e8a886da4c658de5df815025e640f704bb49b02f9",
+      "size": 1984780,
+      "kind": "binary",
+      "package": "unity-control-center",
+      "version": "15.04.0+23.04.20230220-0ubuntu13+unity8",
+      "architecture": "amd64"
+    }
+  ],
+  "chroot": {
+    "tarball": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20270101T000000Z.tar.zst",
+    "sha256": "91dc192d1be2534f6efee394f356c6d009ed0cb73b5a716f83c45d42c414f967",
+    "size": 143308525,
+    "sidecar": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20270101T000000Z.json",
+    "sidecar_sha256": "58fb725c71ad33533f8f5438778f89320271a03dccfa0f3d79c7d3b4b6a4db7c",
+    "snapshot": "20270101T000000Z",
+    "sources": [
+      "deb https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute-updates main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute-security main universe restricted"
+    ],
+    "inrelease": {
+      "resolute": {
+        "date": "Thu, 23 Apr 2026 17:07:15 UTC",
+        "sha256": "45f95ce276cdba3e41870516a130e03c58b8b7a79e9546b0efe9e526d255740c"
+      },
+      "resolute-updates": {
+        "date": "Thu, 31 Dec 2026 19:27:52 UTC",
+        "sha256": "527c9e477203e7aedcddb2d5487d77829ad7199b8ea071fd92821be52e7d607e"
+      },
+      "resolute-security": {
+        "date": "Thu, 31 Dec 2026 19:27:29 UTC",
+        "sha256": "84494f91492359e070fd3673829be9f9dfa234bde37901a1d9857988dbf2300e"
+      }
+    },
+    "allow_old_chroot": false,
+    "older_than_max_age": false,
+    "log_inrelease": [
+      "Get:1 https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute InRelease [136 kB]",
+      "Get:2 https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute-updates InRelease [137 kB]",
+      "Get:3 https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute-security InRelease [137 kB]"
+    ],
+    "sbuild_config": {
+      "file": "/home/claude/work/a/unity-distro-1229-014/build/sbuild-config.pl",
+      "sha256": "9f65e2d27494d46cd3dc99a5eef7ded8d7efddcfd3af328718bb260b6befbe43"
+    }
+  }
+}

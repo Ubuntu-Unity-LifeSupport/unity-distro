@@ -1,0 +1,145 @@
+== headings, +unity7 (names14.py)
+== ru
+text         Поиск
+label        Personal
+label        Hardware
+label        System
+== uk
+text         Search
+label        Personal
+label        Hardware
+label        System
+== en
+text         Search
+label        Personal
+label        Hardware
+label        System
+== de
+text         Suchen
+label        Personal
+label        Hardware
+label        System
+== fr
+text         Rechercher
+label        Personal
+label        Hardware
+label        System
+
+== headings, +unity8
+== ru
+text         Поиск
+label        Личные
+label        Оборудование
+label        Система
+== uk
+text         Search
+label        Особисті
+label        Обладнання
+label        Система
+== en
+text         Search
+label        Personal
+label        Hardware
+label        System
+== de
+text         Suchen
+label        Personal
+label        Hardware
+label        System
+== fr
+text         Rechercher
+label        Personal
+label        Matériel
+label        Système
+== he
+text         Search
+label        Personal
+label        Hardware
+label        מערכת
+
+== each page clicked in the Russian overview, +unity8 (pages14.sh)
+1 at 316,215: ['Security & Privacy'] same process
+2 at 434,215: ['Автозапуск'] same process
+3 at 552,215: ['Ввод текста'] same process
+4 at 670,215: ['Оформление'] same process
+5 at 788,215: ['Параметры системы'] same process
+6 at 906,215: ['Яркость и блокировка'] same process
+7 at 316,405: ['Bluetooth'] same process
+8 at 434,405: ['Звук'] same process
+9 at 552,405: ['Клавиатура'] same process
+10 at 670,405: ['Мышь и сенсорная панель'] same process
+11 at 788,405: ['Настройка экранов', ''] same process
+12 at 906,405: ['Питание'] same process
+13 at 1024,405: ['Планшет Wacom'] same process
+14 at 316,545: ['Параметры системы'] same process
+15 at 434,545: ['Сеть'] same process
+16 at 552,545: ['Цвет'] same process
+17 at 316,750: ['Время и дата'] same process
+18 at 434,750: ['Общий доступ'] same process
+19 at 552,750: ['Параметры системы'] same process
+20 at 670,750: ['Сведения о системе'] same process
+21 at 788,750: ['Специальные возможности'] same process
+22 at 906,750: ['Учётные записи'] same process
+closed
+
+== page left just after Add, +unity8 (quick14.py 10, G_DEBUG=fatal-criticals)
+1 both presses within 0.061 s; window now: ['Параметры системы']
+   file: /home/mike/.config/autostart/AA-quick-0.desktop ; unit: active
+2 both presses within 0.105 s; window now: ['Параметры системы']
+   file: /home/mike/.config/autostart/AA-quick-1.desktop ; unit: active
+3 both presses within 0.057 s; window now: ['Параметры системы']
+   file: /home/mike/.config/autostart/AA-quick-2.desktop ; unit: active
+4 both presses within 0.069 s; window now: ['Параметры системы']
+   file: /home/mike/.config/autostart/AA-quick-3.desktop ; unit: active
+5 both presses within 0.070 s; window now: ['Параметры системы']
+   file: /home/mike/.config/autostart/AA-quick-4.desktop ; unit: active
+6 both presses within 0.097 s; window now: ['Параметры системы']
+   file: /home/mike/.config/autostart/AA-quick-5.desktop ; unit: active
+7 both presses within 0.117 s; window now: ['Параметры системы']
+   file: /home/mike/.config/autostart/AA-quick-6.desktop ; unit: active
+8 both presses within 0.123 s; window now: ['Параметры системы']
+   file: /home/mike/.config/autostart/AA-quick-7.desktop ; unit: active
+9 both presses within 0.073 s; window now: ['Параметры системы']
+   file: /home/mike/.config/autostart/AA-quick-8.desktop ; unit: active
+10 both presses within 0.081 s; window now: ['Параметры системы']
+   file: /home/mike/.config/autostart/AA-quick-9.desktop ; unit: active
+
+== catalogues of the built package (cats.py)
+ru ['Личные', 'Оборудование', 'Система']
+uk ['Особисті', 'Обладнання', 'Система']
+124 catalogues; translated: {'Personal': 2, 'Hardware': 2, 'System': 103} ; two equal: []
+
+== packages, menu changed while open, the three programs of their own (rest14.sh; comm's complaints and unchanged processes left out)
+2027-01-01 14:15:33Z
+libunity-control-center1	15.04.0+23.04.20230220-0ubuntu13+unity8
+unity-control-center	15.04.0+23.04.20230220-0ubuntu13+unity8
+d74b7e4b5bd3484ebb5259cce8e7f492a6859b11def319f778de633fe04c6335  ./libunity-control-center1_15.04.0+23.04.20230220-0ubuntu13+unity8_amd64.deb
+dc38562d5301a7e1f9b65b3e8a886da4c658de5df815025e640f704bb49b02f9  ./unity-control-center_15.04.0+23.04.20230220-0ubuntu13+unity8_amd64.deb
+installed files as in the packages
+  34407 /usr/bin/unity-control-center
+-- a desktop file of a page added, window open
+label        Личные
+label        Оборудование
+label        Система
+-- and removed
+label        Личные
+label        Оборудование
+label        Система
+  34407 /usr/bin/unity-control-center
+-- icon at 788,215 started:
+  34584 /usr/bin/python3 /usr/bin/gnome-language-selector
+-- icon at 316,545 started:
+  35518 /usr/bin/python3 /usr/share/system-config-printer/system-config-printer.py
+-- icon at 552,750 started:
+  35939 /usr/bin/python3 /usr/bin/software-properties-gtk
+closed
+
+== window after Enter in the Dash (title14.py, 14:11Z)
+['Общий доступ']
+== window after Tab, Down x3, Right, Enter (title14.py, 14:12Z; keyboard.png is before Enter)
+['Общий доступ']
+
+== where French "Hardware" comes from
+/usr/share/locale/fr/LC_MESSAGES/unity-control-center.mo: 
+/usr/share/locale-langpack/fr/LC_MESSAGES/unity-control-center.mo: msgstr "Matériel"
+language-pack-gnome-fr-base: /usr/share/locale-langpack/fr/LC_MESSAGES/unity-control-center.mo

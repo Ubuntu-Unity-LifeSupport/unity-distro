@@ -1,0 +1,27 @@
+2027-01-01 14:23:31Z
+before: libunity-control-center1 15.04.0+23.04.20230220-0ubuntu13+unity7, unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity7, notify-osd 16164, nm-applet 16146, notify-send ok
+unity-control-center:
+  Installed: 15.04.0+23.04.20230220-0ubuntu13+unity7
+  Candidate: 15.04.0+23.04.20230220-0ubuntu13+unity8
+libunity-control-center1:
+  Installed: 15.04.0+23.04.20230220-0ubuntu13+unity7
+  Candidate: 15.04.0+23.04.20230220-0ubuntu13+unity8
+Use 'sudo apt autoremove' to remove them.
+2 upgraded, 0 newly installed, 0 to remove and 7 not upgraded.
+Setting up libunity-control-center1 (15.04.0+23.04.20230220-0ubuntu13+unity8) ...
+Setting up unity-control-center (15.04.0+23.04.20230220-0ubuntu13+unity8) ...
+after the update: libunity-control-center1 15.04.0+23.04.20230220-0ubuntu13+unity8, unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity8, notify-osd 16164, nm-applet 16146, notify-send ok
+unity-control-center is 15.04.0+23.04.20230220-0ubuntu13+unity8
+libunity-control-center1 is 15.04.0+23.04.20230220-0ubuntu13+unity8
+d74b7e4b5bd3484ebb5259cce8e7f492a6859b11def319f778de633fe04c6335  /var/cache/apt/archives/libunity-control-center1_15.04.0+23.04.20230220-0ubuntu13+unity8_amd64.deb
+dc38562d5301a7e1f9b65b3e8a886da4c658de5df815025e640f704bb49b02f9  /var/cache/apt/archives/unity-control-center_15.04.0+23.04.20230220-0ubuntu13+unity8_amd64.deb
+verify clean
+after a new login: libunity-control-center1 15.04.0+23.04.20230220-0ubuntu13+unity8, unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity8, notify-osd 38585, nm-applet 38582, notify-send ok
+2027-01-01 14:25:00Z
+
+The published +unity7 was put back first, then the ordinary update. Russian overview after the new login, headings as read from the window, then a click on the page Sharing:
+label        Личные
+label        Оборудование
+label        Система
+['Общий доступ']
+smoke.sh: the same as gate/smoke-after.txt. All 59 of our packages on the machine are the published ones.
