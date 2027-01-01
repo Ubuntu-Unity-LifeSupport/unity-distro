@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261226-004",
+  "package": "unity-greeter",
+  "candidate_version": "25.04.1-0ubuntu1+unity2",
+  "target_series": "resolute",
+  "source_repo": "/home/claude/work/a/unity-distro-1226-004/packages/unity-greeter",
+  "source_commit": "c74d95f0487d93d3669c0beb1f74352ff63ebc36",
+  "source_tree_hash": "4c772310cba5e81d2c09341d53c9e5202487ea39",
+  "build_command": [
+    "sbuild",
+    "-d",
+    "resolute",
+    "--no-clean-source",
+    "--verbose",
+    "--dpkg-source-opt=-i",
+    "--dpkg-source-opt=-I",
+    "--chroot-mode=unshare",
+    "--chroot=/home/claude/.cache/sbuild/chroots/resolute-amd64-20270101T000000Z.tar.zst"
+  ],
+  "build_started": "2027-01-01T16:08:25.029935+00:00",
+  "build_finished": "2027-01-01T16:19:07.716744+00:00",
+  "result": "PASS",
+  "log": {
+    "file": "UNITY-20261226-004-unity-greeter-25.04.1-0ubuntu1+unity2-sbuild.log",
+    "sha256": "610e5aecb87312a8cca58813d11b33959afad919287d935d072b712a9f02aedf"
+  },
+  "artifacts": [
+    {
+      "file": "unity-greeter_25.04.1-0ubuntu1+unity2.dsc",
+      "sha256": "8445116b9da77eb191709585e579b2ab84f396395c1a3d740467ae39fff711bb",
+      "size": 1171,
+      "kind": "source",
+      "package": "unity-greeter",
+      "version": "25.04.1-0ubuntu1+unity2"
+    },
+    {
+      "file": "unity-greeter_25.04.1-0ubuntu1+unity2_amd64.changes",
+      "sha256": "c05992b9b0ce61735759cc04148b22d9b3af079e9822e3ac3eb2edd3ea0660d8",
+      "size": 2746,
+      "kind": "changes"
+    },
+    {
+      "file": "unity-greeter_25.04.1-0ubuntu1+unity2.tar.xz",
+      "sha256": "db1eaba6c17c0a1d2f9b1356a16fc4854bcf068b32c330466d4b2ceb76a81739",
+      "size": 204636,
+      "kind": "source_file",
+      "package": "unity-greeter",
+      "version": "25.04.1-0ubuntu1+unity2"
+    },
+    {
+      "file": "unity-greeter-dbgsym_25.04.1-0ubuntu1+unity2_amd64.ddeb",
+      "sha256": "0ca76cc8ca6a8e2665fdebdb9a548504adb8db842ddb9f71b8881bd1e655f437",
+      "size": 833970,
+      "kind": "binary",
+      "package": "unity-greeter-dbgsym",
+      "version": "25.04.1-0ubuntu1+unity2",
+      "architecture": "amd64"
+    },
+    {
+      "file": "unity-greeter_25.04.1-0ubuntu1+unity2_amd64.buildinfo",
+      "sha256": "4517fc489b7e492dc1d1a5c32dd39c3cffd0bb470cd509a5aa2a0daf9c6bb167",
+      "size": 18853,
+      "kind": "buildinfo"
+    },
+    {
+      "file": "unity-greeter_25.04.1-0ubuntu1+unity2_amd64.deb",
+      "sha256": "0798fe1050789023f65585073e9b6aec80c0f08fa24127b51d2d57d60a7ab20b",
+      "size": 278946,
+      "kind": "binary",
+      "package": "unity-greeter",
+      "version": "25.04.1-0ubuntu1+unity2",
+      "architecture": "amd64"
+    }
+  ],
+  "chroot": {
+    "tarball": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20270101T000000Z.tar.zst",
+    "sha256": "91dc192d1be2534f6efee394f356c6d009ed0cb73b5a716f83c45d42c414f967",
+    "size": 143308525,
+    "sidecar": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20270101T000000Z.json",
+    "sidecar_sha256": "58fb725c71ad33533f8f5438778f89320271a03dccfa0f3d79c7d3b4b6a4db7c",
+    "snapshot": "20270101T000000Z",
+    "sources": [
+      "deb https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute-updates main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute-security main universe restricted"
+    ],
+    "inrelease": {
+      "resolute": {
+        "date": "Thu, 23 Apr 2026 17:07:15 UTC",
+        "sha256": "45f95ce276cdba3e41870516a130e03c58b8b7a79e9546b0efe9e526d255740c"
+      },
+      "resolute-updates": {
+        "date": "Thu, 31 Dec 2026 19:27:52 UTC",
+        "sha256": "527c9e477203e7aedcddb2d5487d77829ad7199b8ea071fd92821be52e7d607e"
+      },
+      "resolute-security": {
+        "date": "Thu, 31 Dec 2026 19:27:29 UTC",
+        "sha256": "84494f91492359e070fd3673829be9f9dfa234bde37901a1d9857988dbf2300e"
+      }
+    },
+    "allow_old_chroot": false,
+    "older_than_max_age": false,
+    "log_inrelease": [
+      "Get:1 https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute InRelease [136 kB]",
+      "Get:2 https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute-updates InRelease [137 kB]",
+      "Get:3 https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute-security InRelease [137 kB]"
+    ],
+    "sbuild_config": {
+      "file": "/home/claude/work/a/unity-distro-1226-004/build/sbuild-config.pl",
+      "sha256": "9f65e2d27494d46cd3dc99a5eef7ded8d7efddcfd3af328718bb260b6befbe43"
+    }
+  }
+}
