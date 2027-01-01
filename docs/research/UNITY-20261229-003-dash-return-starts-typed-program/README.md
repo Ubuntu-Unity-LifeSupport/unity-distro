@@ -1,0 +1,44 @@
+# UNITY-20261229-003: a Return in the Dash starts only what was typed
+
+With UNITY-20261218-002 (LP: #1154364). Not published.
+
+## The fault
+When the service that searches the programs is slow, the rows on screen still belong to an earlier text. 300 ms after the Return Unity started the first of them, whatever had been typed.
+
+## The change (unity, on +unity33 `830324c7`)
+1. `2024aaab`: rows count for the typed text only when its first batch or the end of its search has come. Until then the Return is kept. While the search for a shorter text is still open, a batch counts only if its first row has the whole text in its name or program.
+2. `bd728571`: rows known to belong to a non-empty beginning of the text count too, if the first row has the whole text in its name or program. Without this every ordinary start would wait for the end of the search: in 30 of 30 whole names the last letters brought no new batch, and the search ended 0.51 s after the last letter (calculated cost about 0.2 s, not seen in a build).
+
+The program's file name is looked at beside the name because names are translated.
+
+## Measured on target-desktop-2, 2027-01-01
+Before: published +unity33. After: test-only build with both commits. Same scripts, Return 50 ms after the last letter. "Time" is from the Return to the start.
+
+| Series | right before | right after | time before | time after |
+|---|---|---|---|---|
+| quiet, 30 | 30 | 30 | 0.20 to 0.24 s | 0.22 to 0.24 s, the first one 0.51 s |
+| under load, 30 | 30 | 30 | 0.22 to 0.24 s | 0.20 to 0.24 s |
+| service frozen 3 s, xterm/mines, 10 | 0 | 10 | 0.23 s | 2.75 to 2.76 s |
+| service frozen 3 s, pluma/gucharmap, 10 | 0 | 10 | 0.22 to 0.24 s | 2.54 to 2.73 s |
+| fast typing, 30 whole names | 30 | 30 | 0.15 to 0.20 s | 0.15 to 0.21 s |
+| corrected slips 10, pause 10, same text again 6 | 26 | 26 | 0.16 to 0.21 s | 0.15 to 0.22 s |
+
+"Frozen": the applications service was stopped and continued by the test script. Raw rows: `rows/`.
+
+Unit tests: 42 of 42. Nineteen deliberate damages to the rule, each caught by a test.
+
+Service frozen for 6 s, 10 times after: 10 right, nine of them 5.75 s after the Return, when the service wakes up. The first came after 0.23 s: the Dash had opened with the last text, which was the same one, so its rows were already the right ones.
+
+A Return at once after a fresh login (Super 9 to 15 s after compiz started, service not running before), ten logins after:
+nine right, 1.10 to 4.86 s after the Return. At the fifth nothing started in 40 s: no search was sent, the text had not reached the Dash, so the rule was not asked. It did not come again in the next five logins; the cause is not known, and +unity33 was not tried for it.
+
+Filters, applications page, "m" and the filter "games":
+- filter clicked, back into the search field, Return: a game started 9 of 9 times (rows shown before, not yet shown, service frozen 3 s: 1.76 to 2.44 s).
+- filter clicked, Return at once: the keyboard is on the filter button then, and the Return presses that (one try).
+- Return, then a click on the filter while the Return is kept: nothing starts (4 of 4 times in which the Return was still kept). A mouse click drops a kept Return on purpose; so it is in +unity33 too.
+
+## Limits
+- Among rows that all contain the whole text, the finished search might have put another one first. That was so before.
+
+## Left out
+Starting the applications service 40 s after the login, so that the first search need not wait about 2 s for it. An idea only, no code.
