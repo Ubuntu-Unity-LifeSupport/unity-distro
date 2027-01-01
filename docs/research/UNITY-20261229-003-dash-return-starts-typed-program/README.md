@@ -67,3 +67,6 @@ That evening timers on the idle test machine ended late, without Unity too: a pa
 
 ## Left out
 Starting the applications service 40 s after the login, so that the first search need not wait about 2 s for it. An idea only, no code.
+
+## Publication
+Not published. Database backup before the repository steps: `~/backups/UNITY-20261229-003-20270101T210139Z`. Snapshot unity-resolute-20270101-u34 on the live unity-resolute-20270101-003; the difference is unity +unity34 with its packages and source. No new binary names. After the update a person has to log out and in again.
