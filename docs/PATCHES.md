@@ -920,6 +920,15 @@ ubuntu-unity-settings 22.10-0ubuntu5+unity1 (UNITY-20270101-003; first version f
 |---|---|---|---|---|---|
 | ubuntu-unity-settings | `debian: Use unity-greeter as the login screen of Ubuntu Unity` (+unity1, UNITY-20270101-003) | The login and lock screen is unity-greeter again, lightdm-gtk-greeter stays as the one that takes over after a failure. A login screen chosen by hand stays. | none (ours) | [`research/UNITY-20270101-003-unity-greeter-by-default/`](research/UNITY-20270101-003-unity-greeter-by-default/) | published |
 
+unity-greeter 25.04.1-0ubuntu1+unity3 (UNITY-20261226-004; +unity2 was not published). Source commit `f5bf558` on Ubuntu-Unity-LifeSupport/unity-greeter branch `a/UNITY-20261226-004`, on the published +unity1 `8baefef` (native). It switches nobody to another login screen; ubuntu-unity-settings +unity1 (UNITY-20270101-003) does that.
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| unity-greeter | `Start lightdm-gtk-greeter when unity-greeter fails`, `Register the alternative lightdm-greeter`, `unity-greeter-starter: count the two minutes only on our own VT` (+unity3, UNITY-20261226-004) | If unity-greeter ends by itself or shows no window within two minutes, lightdm-gtk-greeter takes its place for the rest of the boot. The two minutes count only while the login screen is in front. | not reported | [`research/UNITY-20261226-004-unity-greeter/`](research/UNITY-20261226-004-unity-greeter/) | published |
+| unity-greeter | `Put the user's keyboard layouts on the X server`, `Show the keyboard layout in the panel`, `Give the layouts of the system back before a session starts` (+unity3, UNITY-20261226-004) | The layouts of the chosen user are there for the password, the panel shows and changes them. | not reported | [`research/UNITY-20261226-004-unity-greeter/`](research/UNITY-20261226-004-unity-greeter/) | published |
+| unity-greeter | `Show all prompts and messages in the login box`, `Add larger text to the accessibility menu`, `Don't wait for ever for the settings daemon`, `Start a session only for the login that asked for it` (+unity3, UNITY-20261226-004) | The password field is there from the start, several questions are all shown, "Large Text" can be chosen. | not reported | [`research/UNITY-20261226-004-unity-greeter/`](research/UNITY-20261226-004-unity-greeter/) | published |
+| unity-greeter | `sessions: Close dialog on Escape`, `Session selector: Always close the menu after selection` (+unity3, UNITY-20261226-004) | The session chooser closes with Escape and after every choice. | from slick-greeter, Clement Lefebvre | [`research/UNITY-20261226-004-unity-greeter/`](research/UNITY-20261226-004-unity-greeter/) | published |
+
 unity 7.7.1+26.04.20260306-0ubuntu3+unity33 (UNITY-20261223-004, part 1). Source commit `830324c7` on Ubuntu-Unity-LifeSupport/unity branch `b/UNITY-20261223-004-u33`, on the published +unity32 `c27f26de`.
 
 | Package | Patch / change | What it does | Upstream | Where | Status |
