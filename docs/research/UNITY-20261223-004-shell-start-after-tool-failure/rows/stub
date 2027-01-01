@@ -1,0 +1,6 @@
+#!/bin/sh
+# stub - test stand-in for a profile tool: mode in /opt/rows/t/$NAME.mode: real | fail | once (fails the first time of this boot) | term (ends itself by a signal). Counts its starts.
+N=$(basename "$0"); M=$(cat /opt/rows/t/$N.mode 2>/dev/null || echo real); C=/run/user/$(id -u)/rows-$N; echo "$(date -u +%s) $M" >> $C
+case $N in setter) R=/usr/lib/x86_64-linux-gnu/unity/compiz-config-profile-setter ;; *) R=/usr/lib/x86_64-linux-gnu/unity/unity-active-plugins-safety-check ;; esac
+case $M in fail) exit 1 ;; once) [ "$(wc -l < $C)" -gt 1 ] || exit 1 ;; term) kill -TERM $$ ;; esac
+exec $R "$@"

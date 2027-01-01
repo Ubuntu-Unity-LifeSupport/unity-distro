@@ -1,0 +1,19 @@
+UNITY-20261223-004: target test of unity 7.7.1+26.04.20260306-0ubuntu3+unity33, target-desktop-2, 2027-01-01
+
+The gated build (package commit 830324c7, built 2027-01-01 14:03-14:22 UTC). sha256 of the installed files, on the target, equal to the build manifest:
+6cf91c95a41ea4d694e3fee6397cbe613e35669132c1d55ebeb0df7b94cd7877  libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity33_amd64.deb
+d43202fd4a1061a36887d546f150a2045b4e67c8b3d1791541e1797491c966ef  unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity33_all.deb
+9c5839c62e87afefd2bde6626a5a1edf3b6da97b95742e71a47282fbbe306761  unity-services_7.7.1+26.04.20260306-0ubuntu3+unity33_amd64.deb
+b611c98f3aed46a81b22af9ad6565d954da205412df822bc597bf92a975579e4  unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity33_all.deb
+7126b1d47fec58a84a0b09f58d69de2bd94c0d3adeba7b82b6a00e46d464e5ab  unity_7.7.1+26.04.20260306-0ubuntu3+unity33_amd64.deb
+
+Installed with apt-get install --no-remove over the published +unity32.
+
+- Five logins after a fresh boot, the two profile tools covered by stand-ins: no fault; profile tool fails always; ended by a signal; fails once; check fails always. Unity was there each time (rows/rows-20270101.txt).
+- Low graphics wanted while the full profile is stored: see the card.
+- An ordinary login without stand-ins: smoke.sh equal to the list of +unity32, one lock by the key open after one password, no crash file, no failed unit.
+- The lock guard: three rows, results in the card.
+
+Of the programs only unity-lock-guard and compiz-profile-selector differ in code from +unity32.
+
+Not tested: real hardware; a tool that hangs; the real crash in the profile tool (its cause is part 2).
