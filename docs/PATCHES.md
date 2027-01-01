@@ -913,3 +913,9 @@ unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity8 (UNITY-20261229-014
 | Package | Patch / change | What it does | Upstream | Where | Status |
 |---|---|---|---|---|---|
 | unity-control-center | `shell: translate the headings and the name of the page Sharing` and two small changes of the page Startup Applications (+unity8, `57310ad`, UNITY-20261229-014) | The headings of the overview and "Sharing" are in the person's language (Russian and Ukrainian complete). An entry that was added or changed is brought into view; `"%u"` in quotation marks as a word of its own is no longer handed to a shell command. | none (ours) | [`research/UNITY-20261229-014-headings/`](research/UNITY-20261229-014-headings/) | published |
+
+ubuntu-unity-settings 22.10-0ubuntu5+unity1 (UNITY-20270101-003; first version from us). Source commit `934e456` on Ubuntu-Unity-LifeSupport/ubuntu-unity-settings branch `a/UNITY-20270101-003`, on Ubuntu's 22.10-0ubuntu5.
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| ubuntu-unity-settings | `debian: Use unity-greeter as the login screen of Ubuntu Unity` (+unity1, UNITY-20270101-003) | The login and lock screen is unity-greeter again, lightdm-gtk-greeter stays as the one that takes over after a failure. A login screen chosen by hand stays. | none (ours) | [`research/UNITY-20270101-003-unity-greeter-by-default/`](research/UNITY-20270101-003-unity-greeter-by-default/) | built |
