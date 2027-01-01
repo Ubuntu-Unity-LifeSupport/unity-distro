@@ -1,6 +1,6 @@
 # UNITY-20261229-008: the session ends when a program to restart is gone; UNITY-20261230-002: commands systemd changes
 
-cinnamon-session 6.4.2-1+unity15.
+cinnamon-session 6.4.2-1+unity15, published on 1 January 2027, 23:40 UTC; live check `gate/live-check.txt`.
 
 ## 1. The session manager crashes, and the session ends with it
 **Shown with the published +unity14: in 4 of 5 logins the session ended.** A small program of our own, started by cinnamon-session with `X-GNOME-AutoRestart`, is killed by a plain signal after its file was moved away, as after a
