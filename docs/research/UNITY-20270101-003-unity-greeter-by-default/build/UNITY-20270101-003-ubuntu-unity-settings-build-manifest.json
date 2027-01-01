@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20270101-003",
+  "package": "ubuntu-unity-settings",
+  "candidate_version": "22.10-0ubuntu5+unity1",
+  "target_series": "resolute",
+  "source_repo": "/home/claude/work/a/unity-distro-0101-003/packages/ubuntu-unity-settings",
+  "source_commit": "934e45615d98ea2da2d0ed5fb653a2a490fd1faf",
+  "source_tree_hash": "cc5dcd43b3b00688d157e8b5b8a151bd5e58195a",
+  "build_command": [
+    "sbuild",
+    "-d",
+    "resolute",
+    "--no-clean-source",
+    "--verbose",
+    "--dpkg-source-opt=-i",
+    "--dpkg-source-opt=-I",
+    "--chroot-mode=unshare",
+    "--chroot=/home/claude/.cache/sbuild/chroots/resolute-amd64-20270101T000000Z.tar.zst"
+  ],
+  "build_started": "2027-01-01T16:19:11.010280+00:00",
+  "build_finished": "2027-01-01T16:22:08.175672+00:00",
+  "result": "PASS",
+  "log": {
+    "file": "UNITY-20270101-003-ubuntu-unity-settings-22.10-0ubuntu5+unity1-sbuild.log",
+    "sha256": "ffcad6b187a7474e5e74508b1df591bbf3d6377803463eadf18da3dd11af7dbe"
+  },
+  "artifacts": [
+    {
+      "file": "ubuntu-unity-settings_22.10-0ubuntu5+unity1.dsc",
+      "sha256": "7db8c32eec0452a4fbe3013d96866327fa54c5b82bc13ad519145fe968dfc1f4",
+      "size": 986,
+      "kind": "source",
+      "package": "ubuntu-unity-settings",
+      "version": "22.10-0ubuntu5+unity1"
+    },
+    {
+      "file": "ubuntu-unity-settings_22.10-0ubuntu5+unity1_amd64.changes",
+      "sha256": "84e7b08b7691986a406a5f876c7434d489de07a5cd9617e37f21f449a64bff65",
+      "size": 1760,
+      "kind": "changes"
+    },
+    {
+      "file": "ubuntu-unity-settings_22.10.orig.tar.xz",
+      "sha256": "0a9c3e9f6824bf89d14ea5ffa60a2b556863df303ec653e639199577ca20e659",
+      "size": 4164,
+      "kind": "source_file",
+      "package": "ubuntu-unity-settings",
+      "version": "22.10-0ubuntu5+unity1"
+    },
+    {
+      "file": "ubuntu-unity-settings_22.10-0ubuntu5+unity1.debian.tar.xz",
+      "sha256": "8873f3e29bdc6ea7b632ba512a204ef25148187be3ca83ac24d966822a2b5ed3",
+      "size": 2376,
+      "kind": "source_file",
+      "package": "ubuntu-unity-settings",
+      "version": "22.10-0ubuntu5+unity1"
+    },
+    {
+      "file": "ubuntu-unity-settings_22.10-0ubuntu5+unity1_all.deb",
+      "sha256": "c6a7726397f09b2bda0ab2aea9a7fb1e69e276baeda5650bcc7b012f0064b9c4",
+      "size": 7176,
+      "kind": "binary",
+      "package": "ubuntu-unity-settings",
+      "version": "22.10-0ubuntu5+unity1",
+      "architecture": "all"
+    },
+    {
+      "file": "ubuntu-unity-settings_22.10-0ubuntu5+unity1_amd64.buildinfo",
+      "sha256": "a5abc649b963b95237bba52ef775c6c416d18200204921d1a36ec6d250af3c8c",
+      "size": 5771,
+      "kind": "buildinfo"
+    }
+  ],
+  "chroot": {
+    "tarball": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20270101T000000Z.tar.zst",
+    "sha256": "91dc192d1be2534f6efee394f356c6d009ed0cb73b5a716f83c45d42c414f967",
+    "size": 143308525,
+    "sidecar": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20270101T000000Z.json",
+    "sidecar_sha256": "58fb725c71ad33533f8f5438778f89320271a03dccfa0f3d79c7d3b4b6a4db7c",
+    "snapshot": "20270101T000000Z",
+    "sources": [
+      "deb https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute-updates main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute-security main universe restricted"
+    ],
+    "inrelease": {
+      "resolute": {
+        "date": "Thu, 23 Apr 2026 17:07:15 UTC",
+        "sha256": "45f95ce276cdba3e41870516a130e03c58b8b7a79e9546b0efe9e526d255740c"
+      },
+      "resolute-updates": {
+        "date": "Thu, 31 Dec 2026 19:27:52 UTC",
+        "sha256": "527c9e477203e7aedcddb2d5487d77829ad7199b8ea071fd92821be52e7d607e"
+      },
+      "resolute-security": {
+        "date": "Thu, 31 Dec 2026 19:27:29 UTC",
+        "sha256": "84494f91492359e070fd3673829be9f9dfa234bde37901a1d9857988dbf2300e"
+      }
+    },
+    "allow_old_chroot": false,
+    "older_than_max_age": false,
+    "log_inrelease": [
+      "Get:1 https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute InRelease [136 kB]",
+      "Get:2 https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute-updates InRelease [137 kB]",
+      "Get:3 https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute-security InRelease [137 kB]"
+    ],
+    "sbuild_config": {
+      "file": "/home/claude/work/a/unity-distro-0101-003/build/sbuild-config.pl",
+      "sha256": "9f65e2d27494d46cd3dc99a5eef7ded8d7efddcfd3af328718bb260b6befbe43"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema": 2,
+  "result": "SAFE",
+  "reasons": [
+    "candidate 25.04.1-0ubuntu1+unity3 is newer than resolute 25.04.1-0ubuntu1",
+    "every built binary is apt's candidate at its own version in the target view"
+  ],
+  "target_series": "resolute",
+  "source_package": "unity-greeter",
+  "source_commit": "f5bf558294bc654f3931e1170ef4d5a6e92781f3",
+  "candidate_source_version": "25.04.1-0ubuntu1+unity3",
+  "pockets": {
+    "resolute": "25.04.1-0ubuntu1"
+  },
+  "in_archive": true,
+  "checked_at": "2027-01-01T18:03:21Z",
+  "mode": "full",
+  "binaries": [
+    {
+      "package": "unity-greeter-dbgsym",
+      "version": "25.04.1-0ubuntu1+unity3",
+      "architecture": "amd64",
+      "apt_candidate": "25.04.1-0ubuntu1+unity3"
+    },
+    {
+      "package": "unity-greeter",
+      "version": "25.04.1-0ubuntu1+unity3",
+      "architecture": "amd64",
+      "apt_candidate": "25.04.1-0ubuntu1+unity3"
+    }
+  ],
+  "snapshot": {
+    "name": "unity-resolute-20270101-004b",
+    "packages": 1175,
+    "list_sha256": "17b2c9a19117292063c4812a2536119df9bcac89aad5b9ad833d3ed0989c09fe",
+    "content_sha256": "3baf53ffb3edd03b5081d1dd6f8dc46035ce211a7f0296799b37875d6e90fdb4",
+    "model_entries": 1026,
+    "model_release": {
+      "Origin": ". resolute",
+      "Label": ". resolute",
+      "Suite": "resolute",
+      "Codename": "resolute"
+    }
+  },
+  "view_sha256": "2d6a4caaddec56b7c8e8204d92905fe8821c99b4d6fdd1691e15df08c9fd994c"
+}
