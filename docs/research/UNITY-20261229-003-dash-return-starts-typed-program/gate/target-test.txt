@@ -1,0 +1,18 @@
+UNITY-20261229-003: target test of unity 7.7.1+26.04.20260306-0ubuntu3+unity34, target-desktop-2, 2027-01-01
+
+The gated build (package commit f7b19de0, built 2027-01-01 19:22-19:47 UTC). sha256 of the installed files, on the target, equal to the build manifest:
+a48512aee7a2d0f306451f0fa9abf332f9a38814d2eb09f6e286484e44b647a4  libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity34_amd64.deb
+a271e9d759480f8b895dc2b97554eb1533782980d434616ce46e90511235e1fc  unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity34_all.deb
+022bf01cfe0d0f44137d7e342005774a412959a4d2ca000cd1101b37aeff0a6e  unity-services_7.7.1+26.04.20260306-0ubuntu3+unity34_amd64.deb
+9e14bbe4a20b0ec676fcff1902fe139e23c40294a29ed443fc7e05c403f39b29  unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity34_all.deb
+73492106de9be9c266d98edcc3af7c40ec910f1382d2d931d217d5ba1c2c3af5  unity_7.7.1+26.04.20260306-0ubuntu3+unity34_amd64.deb
+
+Installed with apt-get install --no-remove on the published stack of 2027-01-01 (unity-greeter as the login screen).
+
+Results (rows/final/, card "The final package"): every program started was that of the typed text.
+- Two texts in turn: quiet 30 of 30, under load 30 of 30, applications service frozen 3 s 20 of 20, frozen 6 s 10 of 10.
+- Fast typing 76 of 76, in three rounds; in the round with exact timers 0.14 to 0.21 s from the Return to the start, as with +unity33.
+- Filter and Return 9 of 9. Return at once after five fresh logins: 5 of 5.
+- After a fresh boot: smoke.sh equal to the list of +unity33. Two locks by the key with unity-greeter: open after the right password; after a wrong one the session stayed locked.
+- No new crash file, no failed unit. One crash file of pluma is there from the "before" series on +unity33: pluma's own fault when its window was destroyed from outside by the row script.
+Not tested: real hardware; input methods; a preview open during a kept Return; low graphics.

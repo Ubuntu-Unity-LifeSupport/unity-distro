@@ -43,6 +43,24 @@ Two holes found by reading, both also in +unity33, are closed in the second comm
 Unit tests: 45 of 45; they need a display and are run by hand. Of 25 deliberate damages to the rule 24 are caught by a test. The other one, rows that are not marked as old when another text is typed, decides nothing any more since the second repair; the rule stays, it only makes some Returns wait.
 
 
+## The final package, 2027-01-01 evening
+unity +unity34 from the gate build, on the published stack with unity-greeter as the login screen. Raw rows: `rows/final/`.
+
+| Series | right | time from the Return to the start |
+|---|---|---|
+| quiet, 30 | 30 | not counted, see below |
+| under load, 30 | 30 | 0.22 to 0.24 s |
+| service frozen 3 s, xterm/mines, 10 | 10 | when the service wakes up |
+| service frozen 3 s, pluma/gucharmap, 10 | 10 | when the service wakes up |
+| service frozen 6 s, 10 | 10 | when the service wakes up |
+| fast typing, 30 whole names | 30 | 0.14 to 0.21 s |
+| typed 0.2 s after Super, 20 | 20 | 0.14 to 0.21 s |
+| corrected slips 10, pause 10, same text again 6 | 26 | 0.15 to 0.21 s |
+| filter "games", back into the search field, Return, 9 | 9 | at once; service frozen 3 s: 2.01 to 2.49 s |
+| a Return at once after a fresh login, 5 | 5 | 0.91 to 1.50 s |
+
+That evening timers on the idle test machine ended late, without Unity too: a pause of 50 ms up to 0.38 s, with a busy processor at most 2.4 ms. So times of idle series are not counted, and the typing series in the table ran with an idle-priority loop that kept the processor awake. Two earlier rounds of it without the loop had the same programs, 76 of 76 each.
+
 ## Limits
 - Among rows that all contain the whole text, the finished search might have put another one first. That was so before.
 - A filter changed while rows are shown, then a Return before the answer: a row of the old filter can start. That was so before.
