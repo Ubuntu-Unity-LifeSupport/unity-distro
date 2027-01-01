@@ -1,0 +1,38 @@
+9
+22:45:45 login after 25 s, cinnamon-session 6.4.2-1+unity14
+73 proc-u14.txt
+22:46:13 login after 28 s, cinnamon-session 6.4.2-1+unity14
+   zz00     ran 1; want ['a', 'b'] got [['a', 'b']] by systemd
+   zz01     ran 1; want ['a  b'] got [['a  b']] by systemd
+   zz02     ran 1; want ['a  b'] got [['a  b']] by systemd
+   zz03     ran 1; want ['a "b" c'] got [['a "b" c']] by systemd
+!! zz04     ran 1; want ['a \\"b\\"'] got [['a "b"']] by systemd
+!! zz05     ran 1; want ['$HOME'] got [['\\$HOME']] by systemd
+!! zz06     ran 1; want ['$HOME'] got [['\\$HOME']] by systemd
+!! zz07     ran 1; want ['$HOME'] got [['\\$HOME']] by systemd
+!! zz08     ran 1; want ['$HOME'] got [['\\$HOME']] by systemd
+!! zz09     ran 1; want ['`date`'] got [['\\`date\\`']] by systemd
+!! zz10     ran 1; want ['`date`'] got [['\\`date\\`']] by systemd
+   zz11     ran 1; want ['ab'] got [['ab']] by systemd
+   zz12     ran 1; want ['a b'] got [['a b']] by systemd
+!! zz13     ran 1; want ['a\\b'] got [['a\x08']] by systemd
+!! zz14     ran 1; want ['a\\b'] got [['ab']] by systemd
+!! zz15     ran 1; want ['a\\nb'] got [['anb']] by systemd
+   zz16     ran 1; want ['a#b'] got [['a#b']] by systemd
+   zz17     ran 1; want ['#a'] got [['#a']] by systemd
+   zz18     ran 1; want ['#a'] got [['#a']] by systemd
+   zz19     ran 1; want ['100%'] got [['100%']] by systemd
+   zz20     ran 1; want ['/home/mike/x'] got [['/home/mike/x']] by systemd
+   zz21     ran 1; want ['*'] got [['*']] by systemd
+   zz22     ran 1; want ['a;b'] got [['a;b']] by systemd
+   zz23     ran 1; want [';', 'b'] got [[';', 'b']] by systemd
+   zz24     ran 1; want ['', 'b'] got [['', 'b']] by systemd
+   zz25     ran 1; want ['Рабочий стол'] got [['Рабочий стол']] by systemd
+   zz26     ran 1; want ['a=b'] got [['a=b']] by systemd
+!! zz27     ran 1; want ['$$'] got [['\\$\\$']] by systemd
+   zz28     ran 1; want ['--', '-x'] got [['--', '-x']] by systemd
+   zzgnome  ran 0; want ['$HOME'] got [] by 
+!! zzover1  ran 1; want ['$user'] got [['\\$user']] by systemd
+   zzover2  ran 1; want ['plain'] got [['plain']] by systemd
+!! zzphase  ran 1; want ['$HOME'] got [['\\$HOME']] by systemd
+u14 right: 20 of 33
