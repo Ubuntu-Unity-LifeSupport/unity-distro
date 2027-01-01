@@ -7,7 +7,7 @@ When the service that searches the programs is slow, the rows on screen still be
 
 ## The change (unity, on +unity33 `830324c7`)
 1. `2024aaab`: rows count for the typed text only when its first batch or the end of its search has come. Until then the Return is kept. While the search for a shorter text is still open, a batch counts only if its first row has the whole text in its name or program.
-2. `aeffc874`: rows known to belong to a non-empty beginning of the text count too, if the first row has the whole text in its name or program. Without this every ordinary start would wait for the end of the search: in 30 of 30 whole names the last letter brought no new batch. The search for the whole name ended 0.51 s after it was sent (one look at ten names, no log kept), so the cost would be about 0.2 s; calculated, not seen in a build.
+2. `5d249f65`: rows known to belong to a non-empty beginning of the text count too, if the first row has the whole text in its name or program. Without this every ordinary start would wait for the end of the search: in 30 of 30 whole names the last letter brought no new batch. The search for the whole name ended 0.51 s after it was sent (one look at ten names, no log kept), so the cost would be about 0.2 s; calculated, not seen in a build.
 
 The program's file name is looked at beside the name because names are translated. Its ".desktop" and vendor part ("org.gnome.") do not count, as many programs share them.
 
@@ -40,7 +40,7 @@ Two holes found by reading, both also in +unity33, are closed in the second comm
 - the text was also found in ".desktop" and "org.gnome.", so "top" or "desktop" fitted every program;
 - after "x", "xk" and back to "x" a late batch of "xk" could replace the rows that were held for those of "x".
 
-Unit tests: 45 of 45. The rows above are to be repeated with the final package.
+Unit tests: 45 of 45; they need a display and are run by hand. Of 25 deliberate damages to the rule 24 are caught by a test. The other one, rows that are not marked as old when another text is typed, decides nothing any more since the second repair; the rule stays, it only makes some Returns wait.
 
 
 ## Limits
