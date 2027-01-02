@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261223-010",
+  "package": "unity-tweak-tool",
+  "candidate_version": "0.0.7+-0ubuntu12+unity1",
+  "target_series": "resolute",
+  "source_repo": "/home/claude/work/a/unity-distro-1223-010/packages/unity-tweak-tool",
+  "source_commit": "570bec628e0e01bf27240e7855f35bf79d1e8393",
+  "source_tree_hash": "873d9c6585ca9852ef0ea90489333e2755eabfaa",
+  "build_command": [
+    "sbuild",
+    "-d",
+    "resolute",
+    "--no-clean-source",
+    "--verbose",
+    "--dpkg-source-opt=-i",
+    "--dpkg-source-opt=-I",
+    "--chroot-mode=unshare",
+    "--chroot=/home/claude/.cache/sbuild/chroots/resolute-amd64-20270101T000000Z.tar.zst"
+  ],
+  "build_started": "2027-01-02T02:44:31.632956+00:00",
+  "build_finished": "2027-01-02T02:48:32.997681+00:00",
+  "result": "PASS",
+  "log": {
+    "file": "UNITY-20261223-010-unity-tweak-tool-0.0.7+-0ubuntu12+unity1-sbuild.log",
+    "sha256": "92818070d85085eb9a71ead310ec8a88aa69299f2f9b9abd0e182ebfb4178154"
+  },
+  "artifacts": [
+    {
+      "file": "unity-tweak-tool_0.0.7+-0ubuntu12+unity1.dsc",
+      "sha256": "739409da6568d4599914d543e993456c9f5be0e2c61cdea63e1f14ca40a360c0",
+      "size": 1059,
+      "kind": "source",
+      "package": "unity-tweak-tool",
+      "version": "0.0.7+-0ubuntu12+unity1"
+    },
+    {
+      "file": "unity-tweak-tool_0.0.7+-0ubuntu12+unity1_amd64.changes",
+      "sha256": "096aa8fe532741b243a1f73f6262a18d8c6da1078a871d1b619286ffa63d1a92",
+      "size": 1353,
+      "kind": "changes"
+    },
+    {
+      "file": "unity-tweak-tool_0.0.7+.orig.tar.gz",
+      "sha256": "5d37ec2b57f88a22b2bc2e1cc2d2f37677989b5a585c96d3914adf6a045831c5",
+      "size": 888531,
+      "kind": "source_file",
+      "package": "unity-tweak-tool",
+      "version": "0.0.7+-0ubuntu12+unity1"
+    },
+    {
+      "file": "unity-tweak-tool_0.0.7+-0ubuntu12+unity1.debian.tar.xz",
+      "sha256": "3a1dfbff33a3cae3e05fa8a854b07e26db5183bfcdd587030adc66e1148d45a6",
+      "size": 23440,
+      "kind": "source_file",
+      "package": "unity-tweak-tool",
+      "version": "0.0.7+-0ubuntu12+unity1"
+    },
+    {
+      "file": "unity-tweak-tool_0.0.7+-0ubuntu12+unity1_all.deb",
+      "sha256": "14f38a8fcb683f2e0a8dbe72177796dc74666d73c5820384856d2d84c7b1bb57",
+      "size": 392934,
+      "kind": "binary",
+      "package": "unity-tweak-tool",
+      "version": "0.0.7+-0ubuntu12+unity1",
+      "architecture": "all"
+    },
+    {
+      "file": "unity-tweak-tool_0.0.7+-0ubuntu12+unity1_amd64.buildinfo",
+      "sha256": "b8ecfce8d6750ccc67c4d20661d21d12570151bb9d8ce574c06c97aa34d16411",
+      "size": 7763,
+      "kind": "buildinfo"
+    }
+  ],
+  "chroot": {
+    "tarball": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20270101T000000Z.tar.zst",
+    "sha256": "91dc192d1be2534f6efee394f356c6d009ed0cb73b5a716f83c45d42c414f967",
+    "size": 143308525,
+    "sidecar": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20270101T000000Z.json",
+    "sidecar_sha256": "58fb725c71ad33533f8f5438778f89320271a03dccfa0f3d79c7d3b4b6a4db7c",
+    "snapshot": "20270101T000000Z",
+    "sources": [
+      "deb https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute-updates main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute-security main universe restricted"
+    ],
+    "inrelease": {
+      "resolute": {
+        "date": "Thu, 23 Apr 2026 17:07:15 UTC",
+        "sha256": "45f95ce276cdba3e41870516a130e03c58b8b7a79e9546b0efe9e526d255740c"
+      },
+      "resolute-updates": {
+        "date": "Thu, 31 Dec 2026 19:27:52 UTC",
+        "sha256": "527c9e477203e7aedcddb2d5487d77829ad7199b8ea071fd92821be52e7d607e"
+      },
+      "resolute-security": {
+        "date": "Thu, 31 Dec 2026 19:27:29 UTC",
+        "sha256": "84494f91492359e070fd3673829be9f9dfa234bde37901a1d9857988dbf2300e"
+      }
+    },
+    "allow_old_chroot": false,
+    "older_than_max_age": false,
+    "log_inrelease": [
+      "Get:1 https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute InRelease [136 kB]",
+      "Get:2 https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute-updates InRelease [137 kB]",
+      "Get:3 https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute-security InRelease [137 kB]"
+    ],
+    "sbuild_config": {
+      "file": "/home/claude/work/a/unity-distro-1223-010/build/sbuild-config.pl",
+      "sha256": "9f65e2d27494d46cd3dc99a5eef7ded8d7efddcfd3af328718bb260b6befbe43"
+    }
+  }
+}
