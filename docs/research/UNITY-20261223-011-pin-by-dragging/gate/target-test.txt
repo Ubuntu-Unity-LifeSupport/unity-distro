@@ -1,0 +1,24 @@
+UNITY-20261223-011 (with UNITY-20270102-002, -006, -008): target test of unity 7.7.1+26.04.20260306-0ubuntu3+unity38, 2027-01-02
+
+The gated build (package commit 10324c35, built 2027-01-02 10:13-10:39 UTC). sha256 of the installed files, on target-desktop-2 and on target-desktop, equal to the build manifest:
+8c2cc2bd701648c57cbdc609f4781ffd8a8efa5f1ed6448545f3a145889194c8  libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity38_amd64.deb
+a334575eefe6d26bd21f0e9dd0686801f67390cd68e408346ec66b4112a8142a  unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity38_all.deb
+23cd7843fb930338c9b4c039219140c57089606439f77358dd6d525526a4e8a1  unity-services_7.7.1+26.04.20260306-0ubuntu3+unity38_amd64.deb
+df78cca9eb85a9b424ee6b68180181489e0eaa0098582dbd1bf3db70d803f008  unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity38_all.deb
+8e365a4abd5f729f3474eee1afdd6c8a8f010610ca118a525423f93cad8f6c2e  unity_7.7.1+26.04.20260306-0ubuntu3+unity38_amd64.deb
+
+Installed with apt-get install --no-remove over the published +unity37 and nux +unity3; apt took nux +unity4 from the server by itself, on both machines.
+
+ON target-desktop-2, 10:39 to 12:04 UTC. dpkg -V of the unity packages and nux clean at every start of the session; compiz runs the shell 7b247ed3 and the service 05206705 of this build. Raw: rows/release-build.txt, rows/release-build-reader-and-reload.txt, rows/close-button-turns.txt.
+- Smoke list before (+unity37) and after: the same.
+- Pinning by dragging: 13 places of 13, 5 of 5 with programs running that are not pinned; twenty quick drops 20 of 20; own files marked as executable pinned, a file not marked, a text file and two files at once not; Escape in a drag from the desktop; launcher at the bottom; hidden launcher; scale 2; a second drag after 0.3 s and 1.2 s 3 of 3; Qt 5 and Qt 6; 600 files at once refused. A text file dragged across the launcher into an editor: opened there, 3 of 3.
+- Firefox, XTerm and two files pinned: 8 icons, 8 entries, the same order after reloads, a lock and a new login; Firefox opens at one click.
+- A file held over the launcher while the shell is loaded again: nothing pinned, list unchanged.
+- Double click on a program right after a drop or a refusal: 6 of 6, one start, nothing below pressed. Double click on the Dash's close button, in turns with +unity37: 24 of 24 and 24 of 24, the window below kept; real gaps 99 to 352 ms. In an earlier run the window was closed once at a gap of 0.20 s asked for; the real gap was not measured then, a second click in the row before it had come after 452 ms.
+- With Orca running: two programs pinned, ten times, 20 of 20.
+- UNITY-20270102-002: a program with a tray icon comes and goes while readers start, 32 rounds: unity-panel-service goes on. Menus of windows with Orca, 8 rounds: as before. -008: a program ends while its menu is open, 6 of 6 and 6 of 6, the menu closes.
+- Lock and unlock with the password: open, each time.
+- Back to +unity37 with the new nux, then with the old one, forward again: the desktop starts each time, smoke the same. Nux alone back: refused by apt (simulated).
+- No new crash file, no failed unit.
+
+ON target-desktop (A), 10:49 to 11:00 UTC, UNITY-20270102-006: research/UNITY-20270102-006-drive-after-a-failed-mount/README.md. Cancelled, clicked 2 s later: the question, 3 of 3; then the password: one window. Wrong password three times, then the right one: one window. Cancelled, a program pinned beside the drive, password: one window, the same order after a new login. Smoke the same, no new crash file.
