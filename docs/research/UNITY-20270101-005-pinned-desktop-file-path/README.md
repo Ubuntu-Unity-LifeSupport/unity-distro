@@ -1,5 +1,7 @@
 # UNITY-20270101-005: a program pinned from a desktop file of one's own is gone after the next login
 
+Released in unity 7.7.1+26.04.20260306-0ubuntu3+unity36 on 2 January 2027 (UNITY-20270101-006, source `99a27a17`; the change is `eb9f39c8`). +unity35, which the rows below name, was built and tested but not published.
+
 ## What a person sees
 A program started from a desktop file on the desktop or in `/opt` and pinned to the Launcher is gone from the Launcher after the next login. One from `~/.local/share/applications` stays.
 
