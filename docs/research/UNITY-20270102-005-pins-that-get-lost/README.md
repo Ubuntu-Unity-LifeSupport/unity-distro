@@ -13,6 +13,10 @@ A refresh of a snap is not such a case: Firefox taken to its older revision and 
 The list was written from the icons that were shown, and "the person unpinned it" and "it is not there" ended in the same call. The code is from 2012 to 2016.
 GNOME Shell only hides a missing program, but loses it too at the next change of the list (appFavorites.js, read on GitHub's mirror).
 
+## Known since 2012
+Launchpad 1061715, "Launcher items removed when .desktop file disappears for running sessions", status Incomplete, read on 2 January 2027 after the repair was written. The reporter lost a pin in an upgrade that moved a desktop file to another package, and asked for what the repair does: keep the entry, hide the icon, show it again when the program is back. No fix is named there.
+Two more by their titles and descriptions, 1969307 and 2079000, say that Firefox as a snap keeps losing its pin. Whether this repair helps there is open: I could not bring that about by a refresh.
+
 ## Repair
 The rule: only the person takes a pin out of the list.
 - `b83b6400`: an entry whose file is missing is not dropped when the list is read.
