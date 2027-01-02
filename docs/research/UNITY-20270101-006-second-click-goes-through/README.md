@@ -1,5 +1,7 @@
 # UNITY-20270101-006: the second click of a double click goes through the Dash
 
+Published 2027-01-02 in unity +unity36.
+
 unity +unity36, which also carries +unity35 (UNITY-20270101-005, a program pinned from an unusual place); +unity35 was not published alone.
 
 ## The fault
@@ -67,7 +69,7 @@ unity +unity36 from the gate build, installed over +unity34; the running library
 | drag out of the Dash twice, then double clicks | no small window left; 3 of 3 clean |
 | after the shell was loaded again, twice | 6 of 6 clean |
 | right click on a program or a file | starts nothing, as with +unity34 |
-| UNITY-20270101-005: a program pinned from a file on the desktop, log out, log in | still pinned, starts at a click; the one from `~/.local/share/applications` too |
+| UNITY-20270101-005: a program pinned from a file on the desktop, log out, log in | still pinned, starts at a click; the control from `~/.local/share/applications` is still pinned too, it was not started again |
 
 The list of `scripts/smoke.sh` is that of +unity34. No new crash file, no failed unit.
 
@@ -90,4 +92,4 @@ Searched on 2 January 2027, after the code was written (it should have come firs
 - After the scale was changed to 2 and back in a running session, the Dash's rows stood 20 to 40 pixels lower than before. Not looked at on +unity34.
 
 ## Publication
-Not published. Database backup before the repository steps: `~/backups/UNITY-20270101-006-20270102T041326Z`. Snapshot unity-resolute-20270102-u36 on the live unity-resolute-20270102-a02; the difference is unity +unity36 with its packages and source. No new binary names. It carries UNITY-20270101-005 as well. After the update a person has to log out and in again.
+Published 2027-01-02 04:23 UTC, snapshot unity-resolute-20270102-u36. Checked afterwards: gate/live-check.txt. Database backup before the repository steps: `~/backups/UNITY-20270101-006-20270102T041326Z`. Snapshot unity-resolute-20270102-u36 on the live unity-resolute-20270102-a02; the difference is unity +unity36 with its packages and source. No new binary names. It carries UNITY-20270101-005 as well. After the update a person has to log out and in again.

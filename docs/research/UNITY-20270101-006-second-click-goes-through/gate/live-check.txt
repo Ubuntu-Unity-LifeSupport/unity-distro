@@ -1,0 +1,10 @@
+UNITY-20270101-006: check after the publication, target-desktop-2, 2027-01-02
+
+Published 04:23 UTC, snapshot unity-resolute-20270102-u36.
+- The machine was first set back to the packages of the published +unity34, with a new boot.
+- Upgrade by apt as everybody does it (apt-get --no-remove upgrade): the five unity packages, and with them cinnamon-session +unity15, unity-indicator-appearance +unity1 and unity-tweak-tool +unity1, which were published before; nothing removed. The unity packages apt downloads are those of the gate build (sha256).
+- New boot; double clicks on a program in the Dash with 0.05, 0.20 and 0.30 s between the presses: 8 of 8 started it once, no press reached the window below. (The row was cut by its time limit before the ninth.)
+- The shell library is the one of the gate build; dpkg -V clean.
+- smoke.sh before (+unity34) and after: the only difference is unity-indicator-appearance, which now runs as a unit of its own, from its own update (UNITY-20261229-002); it was seen running.
+- One lock by the key, password on the login screen: open after one password.
+- No new crash file (one of pluma is there from an earlier row, see target-test.txt), no failed unit. All our packages on the machine are the published ones (61 compared, 0 differ).
