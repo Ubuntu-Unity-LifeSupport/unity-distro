@@ -19,7 +19,7 @@ After 250 ms the Launcher takes the press for the beginning of a drag, and the r
 
 Beside it: as long as the pointer has not moved that far, a drag does not change the order of the icons. Before, a trembling hand near the edge could move and pin one.
 
-`c7ee111a`: only the left button counts. Without it, a click of the middle button while the left one was held opened another window (2 of 2 with the trial plugin), and the right one the menu; now neither does (`raw/marks-before.txt`, `marks-after.txt` in the card of -014).
+`c7ee111a`: only the left button counts. Without it, a click of the middle button while the left one was held opened another window of xterm (2 of 2 with the trial plugin; with Pluma nothing was seen, and whether it opens one by a plain middle click was not looked at), and the right one the menu; now neither does (`raw/marks-before.txt`, `marks-after.txt` in the card of -014).
 
 **The price:** who holds an icon, changes their mind and lets go on the spot now starts the program.
 

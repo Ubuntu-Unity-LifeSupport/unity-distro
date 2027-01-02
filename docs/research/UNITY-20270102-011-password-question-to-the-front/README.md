@@ -26,7 +26,7 @@ Two new tests for the icon, by hand with a display. The first fails with each of
 | question on another workspace | not run | goes there, question in front, in the second of two tries; in the first the click did nothing, cause not looked for (`raw/ws1.txt`) |
 | session locked, keys and a click where the icon would be | not run | nothing moves; after unlocking a click works |
 | 50 clicks of 80 ms, each cancelled | | 48 questions; the two lost clicks had lasted 252 and 473 ms by the X server, which is UNITY-20270102-013 |
-| the rows of UNITY-20270102-006 again | | 8 of 12 clicks with a question (`raw/owed-011.txt`). The length of those clicks was not measured; the row above makes -013 the likely cause. The other rows as there |
+| the rows of UNITY-20270102-006 again | | 9 of 12 clicks with a question (`raw/owed-011.txt`). The length of those clicks was not measured; the row above makes -013 the likely cause. The other rows as there |
 Each once unless a number is given. `raw/`, scripts in `tests/`.
 
 ## Limits

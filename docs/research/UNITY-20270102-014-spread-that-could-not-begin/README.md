@@ -9,7 +9,7 @@ A click on the icon of the program in front shows all its windows, the spread. I
 
 Shown once with the package +unity38 and ordinary programs: xterm with its own "Secure Keyboard", and Pluma with two windows (`raw/row1.txt`, `row2.txt`). The crash of 2 January 2027, 11:44:43 UTC on target-desktop is from that row.
 
-**How often?** Rare. The password question of the keyring holds the keyboard too, but it stays the active window, so no spread is asked for (`raw/row3.txt`). After ten tries of the launcher by Alt+F1 and Enter the spread still worked; the arrows had gone to other icons in some of them, so `raw/row4.txt` says no more than that. Remmina was not tried.
+**How often?** Rare. The password question of the keyring holds the keyboard too, but it stays the active window, so no spread is asked for (`raw/row3.txt`). After ten tries of the launcher by Alt+F1 and Enter the spread still worked; I think the arrows had gone to other icons in some of them, as a window of the trash was open at the end. `raw/row4.txt` does not show it and says no more than that. Remmina was not tried.
 
 ## Cause
 `PluginAdapter` noted that the spread was open before it had asked compiz. compiz needs the keyboard for it, does not get it, and tells nobody. Every later try then only asked for a new layout of a spread that was not there, and told Unity that one had ended and begun. At such an end Unity went through compiz' list of windows, which compiz keeps up to date only while a spread is open.
@@ -18,7 +18,7 @@ Shown once with the package +unity38 and ordinary programs: xterm with its own "
 - `97935876`: ask the scale plugin for its state instead of remembering. The mark is gone.
 - `1afa0f8e`: at the end of a spread go through the windows that exist and were part of it, not through the plugin's list. Also for a window that disappears while the spread is closing; that case is by reading, ten tries on the package did not show it.
 
-- `b83da4c1`: when the spread did not start, take back the marks on the windows. Before, a maximized window got a title bar of its own below the panel (`pictures/maximized-with-title-after-failed-spread.png`); seen with the first two commits in, gone with this one. It also sets our state again when a spread opened by dragging gets a new layout, by reading only.
+- `b83da4c1`: when the spread did not start, take back the marks on the windows. Before, a maximized window got a title bar of its own below the panel (`pictures/maximized-with-title-after-failed-spread.png`); seen with the first two commits in, gone with this one (`pictures/repaired-maximized.png`). It also sets our state again when a spread opened by dragging gets a new layout, by reading only.
 
 The mark had come in 2015 with LP 1517455, to tell "already asked to close" from "open". The state of the plugin tells the same: it changes at the beginning of the closing.
 
