@@ -945,4 +945,4 @@ unity-indicator-appearance 1.2build1+unity1 (UNITY-20261229-002; first version f
 
 | Package | Patch / change | What it does | Upstream | Where | Status |
 |---|---|---|---|---|---|
-| unity-indicator-appearance | `Notice a change of the icon theme, and start without a delay` (+unity1, `d3706aa`, UNITY-20261229-002) | The brush in the panel returns when a person goes back to Yaru in any order, and it comes back by itself after a crash by a signal (not after an exit with status 1). | not reported | [`research/UNITY-20261229-002-brush-in-the-panel/`](research/UNITY-20261229-002-brush-in-the-panel/) | built |
+| unity-indicator-appearance | `Notice a change of the icon theme, and start without a delay` (+unity1, `d3706aa`, UNITY-20261229-002) | The brush in the panel returns when a person goes back to Yaru in any order, and it comes back by itself after a crash by a signal (not after an exit with status 1). | not reported | [`research/UNITY-20261229-002-brush-in-the-panel/`](research/UNITY-20261229-002-brush-in-the-panel/) | published |
