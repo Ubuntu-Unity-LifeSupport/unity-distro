@@ -29,6 +29,8 @@ One thing that changes with it, read, not tested: the tooltip "installed" of the
 | the program above closes just before the pointer stands, the icons move 0.03 to 0.13 s after it | not run | 4 of 4: no tooltip, neither beside the icon nor in the corner |
 | control, nothing closes | tooltip beside the icon | tooltip beside the icon (`rows/repaired-control.png`) |
 
-The plugin with the repair is a build without optimisation from the test root, not the package. It has the library's check, so it would end where the published one only misplaces the tooltip.
+With the package +unity37 (`rows/u37.txt`): closed twice, no tooltip in the corner (`rows/u37-closed.png`); control as before (`rows/u37-control.png`); "Invalid monitor index" 0 times in the journal.
+
+The plugin in the column "with the repair" is a build without optimisation from the test root, not the package. It has the library's check, so it would end where the published one only misplaces the tooltip.
 
 Not tested: a Launcher that hides; the Launcher at the bottom; two monitors; real hardware. The guard does not depend on these (read).
