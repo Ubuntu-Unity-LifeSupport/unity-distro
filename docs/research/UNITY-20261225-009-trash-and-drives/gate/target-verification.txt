@@ -1,0 +1,8 @@
+UNITY-20261225-009: live check of unity 7.7.1+26.04.20260306-0ubuntu3+unity37, target-desktop, 2027-01-02, 09:19-09:26 UTC
+Carries UNITY-20270102-001 too. Published at 09:19Z, snapshot unity-resolute-20270102-a04.
+Put back to +unity36, then the ordinary upgrade of the whole system from the server: 5 upgraded, 0 new, 0 removed; dpkg --verify clean.     PASS
+The downloaded files: sha256 of unity (5d40863b) and libunity-core (ded56def) as built; after a new login the running plugin is bb45356e, that of the package.   PASS
+Super+T: 10 of 10 when closed at once, 6 of 6 when open for 5 s.                                                                         PASS
+"Empty Trash" with Nemo not running: "no" keeps 5 of 5, "yes" empties 5 of 5, one request each.                                          PASS
+The programs of the session as before; one helper of update-notifier more, no failed unit (smoke.sh).                                    PASS
+Raw: raw/live-upgrade-and-rows.txt; script tests/live37.sh. The row of UNITY-20270102-001 was not repeated with the published files, which are the tested ones.

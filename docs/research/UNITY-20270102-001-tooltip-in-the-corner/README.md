@@ -1,6 +1,6 @@
 # UNITY-20270102-001: the tooltip of a launcher icon comes up in the corner of the screen
 
-Goes out with unity +unity37. Not published yet.
+Published with unity +unity37, 2 January 2027, 09:19Z (gate and live check: `research/UNITY-20261225-009-trash-and-drives/`).
 
 ## What a person sees
 The pointer comes to an icon of the Launcher and stays. Within half a second a program above it closes, and the icons move up. The name of the icon then does not appear beside it but in the top left corner of the screen, over the panel, half cut off by the edge (`rows/u36-closed.png`; beside the icon, as it should be: `rows/u36-control.png`). It was still there after 20 seconds with the pointer in its place, and goes after the pointer leaves. Nothing closes and nothing is lost.
