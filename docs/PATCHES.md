@@ -942,3 +942,15 @@ unity 7.7.1+26.04.20260306-0ubuntu3+unity33 (UNITY-20261223-004, part 1). Source
 | unity | `Run the tests that need no display at build time` (+unity34, `ca7c42b1`, UNITY-20270101-002) | 52 test programs run in the package build and a failure stops it; `UnityCore/IndicatorEntry.h` includes `<cstdint>`. | none (ours) | [`research/UNITY-20261229-003-dash-return-starts-typed-program/`](research/UNITY-20261229-003-dash-return-starts-typed-program/) | published |
 | unity | `Keep the second click of a double click from the window below` (+unity36, `0e30839d`, UNITY-20270101-006) | When the Dash or the HUD closes after a click, a small invisible window takes the second one at that place for 400 ms; the panel's close button ignores a click that comes within that time after it has closed the Dash, the HUD or the spread. Before, the second click pressed what lay below, or closed a maximized window. | none (ours) | [`research/UNITY-20270101-006-second-click-goes-through/`](research/UNITY-20270101-006-second-click-goes-through/) | candidate |
 | unity | `dash: open files and other results at the first click` (+unity36, `2bf303d0`, UNITY-20270101-006) | The default of `com.canonical.Unity double-click-activate` is false. Before, one click on a file or a folder did nothing, because it waited for a preview that is not shown any more. | [issue 140](https://gitlab.com/ubuntu-unity/issue-tracker/-/work_items/140) (related report, asks for the previews back; not fixed by this) | [`research/UNITY-20270101-006-second-click-goes-through/`](research/UNITY-20270101-006-second-click-goes-through/) | candidate |
+
+unity-indicator-appearance 1.2build1+unity1 (UNITY-20261229-002; first version from us). Source commit `0a4ec11` on Ubuntu-Unity-LifeSupport/unity-indicator-appearance branch `a/UNITY-20261229-002`, on Ubuntu's 1.2build1.
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| unity-indicator-appearance | `Notice a change of the icon theme, and start without a delay` (+unity1, `d3706aa`, UNITY-20261229-002) | The brush in the panel returns when a person goes back to Yaru in any order, and it comes back by itself after a crash by a signal (not after an exit with status 1). | not reported | [`research/UNITY-20261229-002-brush-in-the-panel/`](research/UNITY-20261229-002-brush-in-the-panel/) | published |
+
+unity-tweak-tool 0.0.7+-0ubuntu12+unity1 (UNITY-20261223-010; first version from us). Source commit `570bec6` on Ubuntu-Unity-LifeSupport/unity-tweak-tool branch `a/UNITY-20261223-010`, on Ubuntu's 0.0.7+-0ubuntu12.
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| unity-tweak-tool | `List the themes that have no gtk-2.0 folder` (+unity1, `6a2c03f`, UNITY-20261223-010) | Ambiance and Radiance can be chosen again under Appearance, Theme. | issue 193 of the Ubuntu Unity tracker (report) | [`research/UNITY-20261223-010-classic-themes/`](research/UNITY-20261223-010-classic-themes/) | published |

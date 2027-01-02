@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261229-002",
+  "package": "unity-indicator-appearance",
+  "candidate_version": "1.2build1+unity1",
+  "target_series": "resolute",
+  "source_repo": "/home/claude/work/a/unity-distro-1229-002/packages/unity-indicator-appearance",
+  "source_commit": "0a4ec11d67c029d52e0d7e09b86b8ff80c7176cd",
+  "source_tree_hash": "afec1767b9d915e2c969b9d1ba34500f18febe11",
+  "build_command": [
+    "sbuild",
+    "-d",
+    "resolute",
+    "--no-clean-source",
+    "--verbose",
+    "--dpkg-source-opt=-i",
+    "--dpkg-source-opt=-I",
+    "--chroot-mode=unshare",
+    "--chroot=/home/claude/.cache/sbuild/chroots/resolute-amd64-20270101T000000Z.tar.zst"
+  ],
+  "build_started": "2027-01-02T02:39:51.350790+00:00",
+  "build_finished": "2027-01-02T02:43:53.807206+00:00",
+  "result": "PASS",
+  "log": {
+    "file": "UNITY-20261229-002-unity-indicator-appearance-1.2build1+unity1-sbuild.log",
+    "sha256": "a9a447f7b93aee45953ab8f9441a07b7066e2517738323bfc0f3f0f4a1025a11"
+  },
+  "artifacts": [
+    {
+      "file": "unity-indicator-appearance_1.2build1+unity1.dsc",
+      "sha256": "8334d11ef47c23e07efa046fad1d6fdb3d91f76822b0aa4f57ceff2f3a352037",
+      "size": 705,
+      "kind": "source",
+      "package": "unity-indicator-appearance",
+      "version": "1.2build1+unity1"
+    },
+    {
+      "file": "unity-indicator-appearance_1.2build1+unity1_amd64.changes",
+      "sha256": "278127719e889d1ba1002611ecb53019a5924945f81f6d35139b6b49d3ef7ec7",
+      "size": 1505,
+      "kind": "changes"
+    },
+    {
+      "file": "unity-indicator-appearance_1.2build1+unity1.tar.xz",
+      "sha256": "ad00b38cdac69540d71367dfda7aa89aa34976c2c418f580850c216008c1e36d",
+      "size": 3900,
+      "kind": "source_file",
+      "package": "unity-indicator-appearance",
+      "version": "1.2build1+unity1"
+    },
+    {
+      "file": "unity-indicator-appearance_1.2build1+unity1_all.deb",
+      "sha256": "037bc98f6502631a635254daa4891352efdab059f95fb897eccb2b8d9ac3257f",
+      "size": 4706,
+      "kind": "binary",
+      "package": "unity-indicator-appearance",
+      "version": "1.2build1+unity1",
+      "architecture": "all"
+    },
+    {
+      "file": "unity-indicator-appearance_1.2build1+unity1_amd64.buildinfo",
+      "sha256": "e6c444625e0d01aaa9dbf75d43316a3b1c2aa8d4b6be80608357d782aa8898b1",
+      "size": 5792,
+      "kind": "buildinfo"
+    }
+  ],
+  "chroot": {
+    "tarball": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20270101T000000Z.tar.zst",
+    "sha256": "91dc192d1be2534f6efee394f356c6d009ed0cb73b5a716f83c45d42c414f967",
+    "size": 143308525,
+    "sidecar": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20270101T000000Z.json",
+    "sidecar_sha256": "58fb725c71ad33533f8f5438778f89320271a03dccfa0f3d79c7d3b4b6a4db7c",
+    "snapshot": "20270101T000000Z",
+    "sources": [
+      "deb https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute-updates main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute-security main universe restricted"
+    ],
+    "inrelease": {
+      "resolute": {
+        "date": "Thu, 23 Apr 2026 17:07:15 UTC",
+        "sha256": "45f95ce276cdba3e41870516a130e03c58b8b7a79e9546b0efe9e526d255740c"
+      },
+      "resolute-updates": {
+        "date": "Thu, 31 Dec 2026 19:27:52 UTC",
+        "sha256": "527c9e477203e7aedcddb2d5487d77829ad7199b8ea071fd92821be52e7d607e"
+      },
+      "resolute-security": {
+        "date": "Thu, 31 Dec 2026 19:27:29 UTC",
+        "sha256": "84494f91492359e070fd3673829be9f9dfa234bde37901a1d9857988dbf2300e"
+      }
+    },
+    "allow_old_chroot": false,
+    "older_than_max_age": false,
+    "log_inrelease": [
+      "Get:1 https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute InRelease [136 kB]",
+      "Get:2 https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute-updates InRelease [137 kB]",
+      "Get:3 https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute-security InRelease [137 kB]"
+    ],
+    "sbuild_config": {
+      "file": "/home/claude/work/a/unity-distro-1229-002/build/sbuild-config.pl",
+      "sha256": "9f65e2d27494d46cd3dc99a5eef7ded8d7efddcfd3af328718bb260b6befbe43"
+    }
+  }
+}
