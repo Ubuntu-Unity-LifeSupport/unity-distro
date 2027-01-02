@@ -1,0 +1,60 @@
+2027-01-02T04:30:07Z
+0 upgraded, 2 newly installed, 0 to remove and 0 not upgraded.
+Setting up language-pack-uk (1:26.04+20260818) ...
+Setting up language-pack-uk-base (1:26.04+20260818) ...
+ls: cannot access '/usr/share/locale-langpack/uk/LC_MESSAGES/unity-control-center.mo': No such file or directory
+2027-01-02T04:30:17Z unity-control-center	15.04.0+23.04.20230220-0ubuntu13+unity9
+== ru
+text         Поиск
+icon         edit-find-symbolic
+label        Личные
+label        Оборудование
+label        Система
+-- search конф
+['Параметры системы']
+text         Поиск
+icon         edit-find-symbolic
+icon         edit-clear-symbolic
+table cell   Безопас(soft hyphen)ность и конфиден(soft hyphen)циальность
+table cell   Управление конфиденциальностью и журналом действий
+-- page activity-log-manager: window ['Безопас\xadность и конфиден\xadциальность']
+-- page sharing: window ['Общий доступ']
+-- page appearance: window ['Оформление']
+== uk
+text         Search
+icon         edit-find-symbolic
+label        Особисті
+label        Обладнання
+label        Система
+-- search конф
+['Системні параметри']
+text         Search
+icon         edit-find-symbolic
+icon         edit-clear-symbolic
+table cell   Безпека і конфіден(soft hyphen)ційність
+table cell   Керування конфіденційністю та журналом дій
+-- page activity-log-manager: window ['Безпека і конфіден\xadційність']
+-- page sharing: window ['Спільний доступ']
+-- page appearance: window ['Вигляд']
+== en_US
+text         Search
+icon         edit-find-symbolic
+label        Personal
+label        Hardware
+label        System
+-- search priv
+['System Settings']
+text         Search
+icon         edit-find-symbolic
+icon         edit-clear-symbolic
+table cell   Security & Privacy
+table cell   Privacy and Activity Manager
+-- page activity-log-manager: window ['Security & Privacy']
+-- page sharing: window ['Sha\xadring']
+-- page appearance: window ['Appearance']
+closed
+
+The removal of the language pack after the rows with the second build, 04:54Z (apt-get -s purge, then purge):
+Purg language-pack-uk [1:26.04+20260818] [language-pack-uk-base:amd64 ]
+Purg language-pack-uk-base [1:26.04+20260818]
+0 upgraded, 0 newly installed, 2 to remove and 0 not upgraded.
