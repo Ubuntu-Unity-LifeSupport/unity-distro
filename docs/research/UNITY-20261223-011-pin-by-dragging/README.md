@@ -62,6 +62,8 @@ Built from `10324c35`, nux +unity4 from the server; 10:39 to 11:31 UTC, `rows/re
 - 18 places of 18, with and without running programs; files; twenty quick drops, 20 pinned; two files; Escape; launcher at the bottom; hidden launcher; a text file across into an editor; second drag after 0.3 s and 1.2 s, 3 of 3; Qt 5 and Qt 6; 600 files at once refused; scale 2.
 - Double click on a program right after a drop or a refusal: one start, nothing below pressed, 6 of 6.
 - Firefox, XTerm and two files pinned by dragging: 8 icons and 8 entries after reloads of the shell, after a lock and after a new login, in the same order; Firefox opens at one click.
+- Orca running: two programs pinned by dragging, ten times, 20 of 20; a program with a tray icon comes and goes; the shell and the panel's service go on (`rows/release-build-reader-and-reload.txt`).
+- A file held over the Launcher while the shell is loaded again (2 reloads counted): nothing pinned, the list unchanged, all icons there.
 - Back to +unity37, with the new nux and with the old one, and forward again: the desktop starts each time.
 - Double click on the Dash's close button over a maximized window: in turns with +unity37, both with the new nux, the window was kept 24 of 24 and 24 of 24. Three cases: as the Dash opens, after a click into its search field, after a drag onto the Launcher. Gaps of 99 to 352 ms by the X server's own times (`rows/close-button-turns.txt`). In an earlier run with +unity38 and a gap of 0.20 s asked for, the window was closed once; the real gap was not measured then. In the row before it a second click had come after 452 ms instead of 100, and after more than 400 ms it counts as a click of its own.
 - No new crash file.
