@@ -60,3 +60,6 @@ Crash files of compiz from between two series before 08:40 UTC of 2 January were
 - Lists that GTK sends in pieces, from about 256 KB on (from memory), are refused.
 - An answer to a first drag that comes after the second has been dropped on the same window can still end the second a little early (by reading, as before).
 - The timeout has no unit test, the row shows it. That a late answer could end a held second drag is by reading; the row with the busy window did not show it with the code before that change.
+
+## Publication
+Not published. Database backup before the repository steps: `UNITY-20270102-004-20270102T093120Z`. Snapshot unity-resolute-20270102-n04 on the live unity-resolute-20270102-a04; the difference is nux +unity4 with its packages and source. No new binary names. After the update a person has to log out and in again.
