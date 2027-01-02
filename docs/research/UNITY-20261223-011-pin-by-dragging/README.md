@@ -16,6 +16,8 @@ A program dragged from the Dash, or a desktop file from the file manager, onto t
 ## Cause
 The functions of the Launcher for a drag were emptied when Unity 7.7 came into Ubuntu (23.04). c4pp4 (gentoo-unity7) found the way back first; the lines are Unity's own of 7.6.0.
 
+Launchpad bug [2064971](https://bugs.launchpad.net/ubuntu/+source/unity/+bug/2064971), "Can't drag icons to the dock from the launcher" (6 May 2024, Unity 7.7.0 on Ubuntu 24.10, status New), is most likely this fault; its text is one sentence. The newest unity in Ubuntu is 7.7.1+26.04.20260306-0ubuntu3, also in the series after 26.04, with the functions still empty (looked up 2 January 2027).
+
 ## Repair
 `666d0579` (which files, the data of a drag) and `1323f4ec` (the drag), on +unity37. The first rows were run with the same patches on +unity36, `4924dd97` and `749951cb`. Different from 7.6:
 - The gap is tied to the half of the icon the pointer is on. In 7.6 it changed sides at every pixel, and the drop could land on the other side of what was shown.
