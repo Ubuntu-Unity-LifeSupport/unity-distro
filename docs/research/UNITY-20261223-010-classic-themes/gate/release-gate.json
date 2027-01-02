@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261223-010",
+  "package": "unity-tweak-tool",
+  "target_series": "resolute",
+  "candidate_version": "0.0.7+-0ubuntu12+unity1",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/a/unity-distro-1223-010/packages/unity-tweak-tool",
+  "source_remote_ref": "origin/a/UNITY-20261223-010",
+  "source_commit": "570bec628e0e01bf27240e7855f35bf79d1e8393",
+  "source_tree_hash": "873d9c6585ca9852ef0ea90489333e2755eabfaa",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "FIRST PUBLICATION of this source by us. The postinst differs from Ubuntu's by '|| true' after py3compile, probably from a newer dh-python; the change itself has no maintainer script. PASS in the second round: package compared with Ubuntu's, source, card and raw files read, pictures looked at. The verifier operated no machine; the rows on target are the implementer's. NOT TESTED: a theme of the person's own in ~/.themes; the login screen after a restart of the machine; old GTK 2 programs; real hardware.",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20270102-a02"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261223-010-classic-themes/build-gate/UNITY-20261223-010-unity-tweak-tool-build-manifest.json",
+    "sha256": "b7e60e8c735a7589addc18121de71cf988f875a7b2924e66fba27fe19ccb7828"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261223-010-classic-themes/gate/evidence-manifest.json",
+    "sha256": "3b69dea2a7b47e2f6597b1608e216345d7ea77e88c4d0992ccca6f910f1f87fd"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261223-010-classic-themes/gate/target-test.txt",
+        "sha256": "2a7614a625075afb2ea5fbd09dee28db639fe50bb2912d25ce5617413024b0aa"
+      },
+      "debs": {
+        "unity-tweak-tool_0.0.7+-0ubuntu12+unity1_all.deb": "14f38a8fcb683f2e0a8dbe72177796dc74666d73c5820384856d2d84c7b1bb57"
+      }
+    }
+  }
+}
