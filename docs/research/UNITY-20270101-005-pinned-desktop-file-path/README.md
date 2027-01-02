@@ -9,7 +9,8 @@ is then stored as `application://x.desktop`; the name is not found in the data d
 only paths with `/snap/`.
 
 Not fixed elsewhere: `ubuntu/devel` of the team's repository (head `6f01ccb`, 21 April 2026) has the same function, and 7.7.1+26.04.20260306-0ubuntu3 is the newest version in Ubuntu (looked up on 1 January 2027). One search of
-the bugs of `unity` on Launchpad for "launcher desktop file pinned": no report of this.
+the bugs of `unity` on Launchpad for "launcher desktop file pinned": no report of this then. Reported on 2 January 2027 as
+[LP #2194897](https://bugs.launchpad.net/ubuntu/+source/unity/+bug/2194897), after the steps had been walked on the live system of the released image, without any package of ours: the icon is gone after the next login there too.
 
 ## Repair
 `eb9f39c8` on `f7b19de0`: the function is removed, the icon uses the one of the favourites. Only a path that contains `/snap/` is cut. `Application::desktop_id()` gives the plain name for everything in the data directories, so
