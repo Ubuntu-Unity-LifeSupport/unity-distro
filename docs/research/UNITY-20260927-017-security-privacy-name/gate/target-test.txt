@@ -1,0 +1,26 @@
+UNITY-20260927-017: target test of unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity9 (source a42a51e), target-desktop, 2027-01-02, 05:52Z to 06:05Z
+
+The built packages themselves, sha256 taken on target:
+  0400d91e982d69cb15053700e9cc3d6927ead4b18fdab8055cc8dd3128eb0b6b  libunity-control-center1_15.04.0+23.04.20230220-0ubuntu13+unity9_amd64.deb
+  eb8a9fcee833e72b622c156e03ecc3cea2bd01181cdd85777abbcb97731f574e  unity-control-center_15.04.0+23.04.20230220-0ubuntu13+unity9_amd64.deb
+
+Before the installation stackcmp.py found all 62 packages of ours as published (unity +unity36). The table with before and after, raw outputs, scripts and pictures are in the card.
+
+Name and description of Security & Privacy in Russian and Ukrainian: overview, search, title, button                            PASS
+The name is whole in the overview; no hyphen or box in title, button, Alt+Tab and the spread of windows                       PASS
+The long word of the name typed in full, in both languages, finds the page (before: nothing); "sharing" found as before               PASS
+English names unchanged                                                                                                          PASS
+1280x800 and 1366x768: the window ends at 799 and 767, Russian and English (before 861 and 861, 819 and 807); last row read after scrolling by wheel and keyboard (1)   PASS
+1440x900: 899, scrolls in Russian; 1920x1080: no scroll bar, 1004 instead of 986                                                 PASS
+A page opened from the overview and back: the window ends at 799 again                                                             PASS
+Ukrainian language pack installed and removed again: our words stay (first build with a changed catalogue)                    PASS
+Installed in a session, back to +unity8, forward again: nothing removed, dpkg -V silent                                       PASS
+New login: programs of the session (smoke.sh) the same, no failed unit, two crashes of other programs during the rows, see the card                                   PASS
+
+(1) and the titles in Alt+Tab and the spread: with the second build, which differs only in which monitor sets the limit.
+Ambiance, and text 1.25 times as large, 1280x800 and 1366x768: the window ends at 799 and 767                                 PASS
+In English the last names could be read at 1280x800 before; now one scrolls there too (see the card)
+
+The rows are the implementer's. The package build runs its one test program for the page Startup Applications, which is unchanged.
+
+NOT TESTED: other languages with long names; text larger than 1.25 times or scaled screens; screens of 650 lines or less; more than one monitor; real hardware.

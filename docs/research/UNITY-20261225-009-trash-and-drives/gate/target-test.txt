@@ -1,0 +1,29 @@
+UNITY-20261225-009: target test of unity 7.7.1+26.04.20260306-0ubuntu3+unity37 (source 8c9c5af), target-desktop, 2027-01-02, 06:41Z to 07:16Z
+
+The built packages themselves, sha256 taken on target:
+  5d40863b3ce8610d7f63dded156e656ad2d594e593412ed3e6a30b83db03e2cc  unity_7.7.1+26.04.20260306-0ubuntu3+unity37_amd64.deb
+  28015253a0f1a594e0d77ba29d16675e6ea3ae49342461e84f34ad1638ac2279  unity-services_7.7.1+26.04.20260306-0ubuntu3+unity37_amd64.deb
+  e340b92b0e74a8029c3b57429cf93d1a151a49a599b3509a2f8c2bf000ce23a1  unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity37_all.deb
+  c8169e4215a0facd6b436f17e4c819814378626eeae7e3718cc49f0d3fc99a07  unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity37_all.deb
+  ded56defc5ecf173d5a00ba6f78ef16406ca3a795b088b6b1807770007679a62  libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity37_amd64.deb
+The running libunityshell.so equals the one in the .deb (bb45356e433ab6d7). Published stack otherwise; before the installation stackcmp.py: 62 of ours, 0 differ.
+
+Emptying with Nemo's question switched off: one request, files put in 1 s later stay                      5x        PASS
+"Empty Trash" with Nemo not running: question; "no" keeps, "yes" empties; one request each                 5x each   PASS
+The first "Empty Trash" after a cold start of the machine                                                  once      PASS
+The entry chosen again while the question is open: a second question on top of the first, nothing lost     3x        PASS
+Super+T: closed at once 10 of 10 (before 2 of 10); open for 5 s 6 of 6 (before 2 of 6)                               PASS
+By mouse: trash 10 of 10, drive 10 of 10                                                                             PASS
+Double click: one window; trash 5x, drive 3x, trash while another window of Nemo is closed 5x                        PASS
+Another window of Nemo during the start of the trash, or an older one open                                 once each PASS
+Launch animations None and Blink                                                                           3x each   PASS
+Drive not mounted, pressed twice                                                                           once      PASS
+Nemo stopped for 20 s: no request, a warning, files there; Nemo not executable (unity finds no program to start): nothing happens, files there  once each PASS
+Back to +unity36 and forward: nothing removed, dpkg -V silent                                              once      PASS
+Programs of the session the same, no failed unit; newest crash file older than the installation                                            PASS
+UNITY-20270102-001, by agent B on target-desktop-2 with the same package (docs/research/UNITY-20270102-001-tooltip-in-the-corner/rows/u37.txt): a program closes
+just after the pointer came to an icon: no tooltip in the corner (before: there)                           twice     PASS
+
+The rows are the implementer's; every stop and end of a program was the tester's own doing. The display-less tests (9 of them for the waiting) run in the package build; those with a display were run by hand.
+
+NOT TESTED: Nautilus or another file manager as the default; a real USB stick; real hardware; several monitors.

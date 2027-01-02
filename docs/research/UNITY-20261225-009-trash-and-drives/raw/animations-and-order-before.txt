@@ -1,0 +1,17 @@
+== bamf: desktop files of nemo's windows
+  WM_CLASS(STRING) = "nemo-desktop", "Nemo-desktop" -> Error:  is not a valid object path
+  WM_CLASS(STRING) = "nemo", "Nemo" -> ('/usr/share/applications/nemo.desktop',)
+  default for directories: Default application for “inode/directory”: nemo.desktop
+== probes: Properties.GetAll, nemo running with and without the interface
+  Error: GDBus.Error:org.freedesktop.DBus.Error.InvalidArgs: Интерфейс “org.Nemo.FileOperations” не существует
+(According to introspection data, you need to pass 's')
+  (@a{sv} {},)
+  (@a{sv} {},)
+  (@a{sv} {},)
+== the real order: Activate, then wait, then one EmptyTrash, question switched off in Nemo
+  files before 4, after: 1 (one was put in 2 s after the request); windows before 6, now 6
+== launch animation
+  profile 'unity', launch-animation 1
+  mode 0: opened NOTHING NOTHING 
+  mode 2: NOTHING NOTHING NOTHING 
+  reset: 1
