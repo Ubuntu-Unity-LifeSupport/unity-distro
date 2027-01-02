@@ -1,6 +1,6 @@
 # UNITY-20270102-008: the service read a removed entry to close its open menu
 
-Goes out with unity +unity38. NOT PUBLISHED. **Nobody sees a difference.** Found by reading, in the review of UNITY-20270102-002.
+Published with unity +unity38, 2 January 2027, 13:59Z (gate and live check: `research/UNITY-20261223-011-pin-by-dragging/`). **Nobody sees a difference.** Found by reading, in the review of UNITY-20270102-002.
 
 ## Fault
 A program with an open menu in the panel ends. The indicator sends "entry-removed" and frees the entry at once (application indicator and appmenu indicator, by their sources). `on_removed_idle` in `services/panel-service.c` runs later and took the menu from the freed entry, to find out whether it is the open one. The value was only compared, so the worst to expect was a menu that stays open.

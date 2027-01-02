@@ -1,6 +1,6 @@
 # UNITY-20261223-011: a program can be pinned again by dragging it to the Launcher
 
-Step 1, programs. Files onto the icons are step 2 and not in here. Goes out with unity +unity38. NOT PUBLISHED.
+Step 1, programs. Files onto the icons are step 2 and not in here. Published with unity +unity38, 2 January 2027, 13:59Z.
 
 ## What a person sees
 A program dragged from the Dash, or a desktop file from the file manager, onto the Launcher: a gap opens between the icons, and the program is pinned there. In the published version the icon follows the pointer, nothing opens and nothing is pinned (`pictures/1-whole-movement.png` shows the new one).
@@ -74,6 +74,7 @@ Built from `10324c35`, nux +unity4 from the server; 10:39 to 11:31 UTC, `rows/re
 With the nux before, a drag from a Qt program over the Launcher can count as the program that was dropped there last, a text file too (UNITY-20270102-010). So the package `unity` depends on that version (`ed5a9395`). apt brings it along when only unity is installed, and refuses to take nux back alone.
 
 ## Limits
+- In the check of the live version one first drop after a new login, out of the Dash, did not pin; the next seven did. Being looked into.
 - Escape does not end a drag out of the Dash, it empties the search. Let go over the trash or beside the Launcher. From Nemo Escape works.
 - A second drag out of the Dash that begins within about 0.2 s after a drop is lost (UNITY-20270102-004).
 - No place between two running programs that are not pinned.
@@ -89,4 +90,4 @@ With the nux before, a drag from a Qt program over the Launcher can count as the
 Not tested: two monitors, Flatpak, a lock during a drag, real hardware.
 
 ## Publication
-Not published. Database backup before the repository steps: `UNITY-20261223-011-20270102T133333Z`. Snapshot unity-resolute-20270102-u38 on the live unity-resolute-20270102-n04; the difference is unity +unity38 with its packages and source. No new binary names. After the update a person has to log out and in again.
+Published on 2 January 2027, 13:59Z. Live check: `gate/target-verification.txt`. Database backup before the repository steps: `UNITY-20261223-011-20270102T133333Z`. Snapshot unity-resolute-20270102-u38 on the live unity-resolute-20270102-n04; the difference is unity +unity38 with its packages and source. No new binary names. After the update a person has to log out and in again.

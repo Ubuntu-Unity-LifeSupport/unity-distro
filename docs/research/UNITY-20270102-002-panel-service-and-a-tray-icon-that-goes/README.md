@@ -1,6 +1,6 @@
 # UNITY-20270102-002: the panel's service crashes after a program with a tray icon has closed, when a screen reader is used
 
-Goes out with unity +unity38. NOT PUBLISHED.
+Published with unity +unity38, 2 January 2027, 13:59Z (gate and live check: `research/UNITY-20261223-011-pin-by-dragging/`).
 
 ## What a person meets
 A screen reader, or any other program that reads what is on the screen through the accessibility interface, is in use. A program with an icon in the panel (an application indicator) is closed. When the next reader starts, `unity-panel-service` crashes. systemd starts it again, and the icons and menus of the panel come back. Without a reader it does not happen.

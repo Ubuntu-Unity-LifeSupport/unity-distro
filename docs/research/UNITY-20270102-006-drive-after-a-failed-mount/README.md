@@ -1,6 +1,6 @@
 # UNITY-20270102-006: the icon of a drive does nothing after a cancelled password
 
-Goes out with unity +unity38. Not published yet.
+Published with unity +unity38, 2 January 2027, 13:59Z (gate and live check: `research/UNITY-20261223-011-pin-by-dragging/`).
 
 ## What a person meets (up to +unity37)
 - A drive with a password is clicked in the Launcher, and the question for the password is cancelled. The next click on the icon does nothing, for about half a minute. With the launch animations None and Blink, by reading, until something else ends it.
