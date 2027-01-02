@@ -1,0 +1,36 @@
+XDG_CURRENT_DESKTOP=Unity:Unity7:ubuntu
+10 1000 mike -     4397 user    - no -
+ 2 1000 mike -     1298 manager - no -
+ 5 1000 mike seat0 1454 user    - no -
+user values before: None None
+start                                                      gtk Yaru-dark  icons Yaru-purple-dark item Active   panel shown
+-- A: 20 changes of both themes as the program's own menu does it (light/dark)
+after 20                                                   gtk Yaru-dark  icons Yaru-dark      item Active   panel shown
+missing after a change: 0 of 20
+-- B: 20 quick changes of the icons alone, 0.2 s
+after 20, icons back                                       gtk Yaru-dark  icons Yaru-dark      item Active   panel shown
+-- C1: another look and back, one setting after the other
+icons to Humanity                                          gtk Yaru-dark  icons Humanity       item Active   panel shown
+windows to Ambiance                                        gtk Ambiance   icons Humanity       item Passive  panel NOT SHOWN
+windows back to Yaru-dark                                  gtk Yaru-dark  icons Humanity       item Passive  panel NOT SHOWN
+icons back to Yaru-dark: ALL AS BEFORE                     gtk Yaru-dark  icons Yaru-dark      item Passive  panel NOT SHOWN
+the same 20 s later                                        gtk Yaru-dark  icons Yaru-dark      item Passive  panel NOT SHOWN
+windows to Yaru and back to Yaru-dark                      gtk Yaru-dark  icons Yaru-dark      item Active   panel shown
+-- C2: another look and back, one setting after the other
+icons to Humanity                                          gtk Yaru-dark  icons Humanity       item Active   panel shown
+windows to Ambiance                                        gtk Ambiance   icons Humanity       item Passive  panel NOT SHOWN
+windows back to Yaru-dark                                  gtk Yaru-dark  icons Humanity       item Passive  panel NOT SHOWN
+icons back to Yaru-dark: ALL AS BEFORE                     gtk Yaru-dark  icons Yaru-dark      item Passive  panel NOT SHOWN
+the same 20 s later                                        gtk Yaru-dark  icons Yaru-dark      item Passive  panel NOT SHOWN
+windows to Yaru and back to Yaru-dark                      gtk Yaru-dark  icons Yaru-dark      item Active   panel shown
+-- C3: another look and back, one setting after the other
+icons to Humanity                                          gtk Yaru-dark  icons Humanity       item Active   panel shown
+windows to Ambiance                                        gtk Ambiance   icons Humanity       item Passive  panel NOT SHOWN
+windows back to Yaru-dark                                  gtk Yaru-dark  icons Humanity       item Passive  panel NOT SHOWN
+icons back to Yaru-dark: ALL AS BEFORE                     gtk Yaru-dark  icons Yaru-dark      item Passive  panel NOT SHOWN
+the same 20 s later                                        gtk Yaru-dark  icons Yaru-dark      item Passive  panel NOT SHOWN
+windows to Yaru and back to Yaru-dark                      gtk Yaru-dark  icons Yaru-dark      item Active   panel shown
+-- D: the other order back
+both away                                                  gtk Ambiance   icons Humanity       item Passive  panel NOT SHOWN
+icons back first, then windows                             gtk Yaru-dark  icons Yaru-dark      item Active   panel shown
+end, settings as before                                    gtk Yaru-dark  icons Yaru-purple-dark item Active   panel shown
