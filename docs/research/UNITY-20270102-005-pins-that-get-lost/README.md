@@ -48,7 +48,7 @@ The window about a system fault in the pictures comes from older reports on that
 - A request over the bus to pin a program whose entry is there already does nothing until the program starts or the next login; a request to unpin does nothing when the program runs and its file was deleted meanwhile.
 - A pin added from outside next to a missing one can come to another place.
 - When one of two entries for the same program is taken out from outside, for instance with gsettings, the other goes too. The same when an entry is written anew in another way there.
-- A drive that can't be ejected stays where it was dropped after a drag to the trash, unpinned; drives plugged in later can then come there too.
+- A drive that can't be ejected stays in the Launcher after a drag to the trash, at the place it had last on the way, as before. New is that it is no longer pinned there: when another icon is moved or pinned then, the place of all drives that aren't pinned can come to be there. Moving the icon to where it belongs pins it again.
 - A program whose desktop file is only found after its start is not pinned again at that start.
 - A pin that stands after the running programs in the list is not pinned when the program runs already at the start of the Launcher. Its entry stays.
 
