@@ -6,7 +6,7 @@ Not published. Meant for the unity after +unity38, together with UNITY-20270102-
 A drive with a password is clicked in the Launcher, and the question for the password comes. It gets behind another window or stays on another workspace. A click on the drive's icon then does nothing. The question can be found in the Launcher and in Alt+Tab, but only as a "?" without a name (`pictures/hidden-switcher.png`). Until it is answered the file manager cannot open the drive either: "already pending" (`pictures/nemo-refused.png`).
 
 ## Repair
-`a66dd13b`, on top of UNITY-20270102-006:
+`a66dd13b`, on top of UNITY-20270102-006 (the same change is `9f2d84c6` in the source of the next unity):
 - While a drive is being mounted, a click on its icon brings the question to the front, with the time of the click, so that it also gets the keyboard.
 - The question has the name of the drive as its title.
 - The icon stops being "starting" as soon as the question is there; before, it ignored clicks for half a minute.

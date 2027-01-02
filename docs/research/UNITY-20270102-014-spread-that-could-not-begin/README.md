@@ -16,7 +16,7 @@ Shown once with the package +unity38 and ordinary programs: xterm with its own "
 
 ## Repair
 - `97935876`: ask the scale plugin for its state instead of remembering. The mark is gone.
-- `b4c207ab`: at the end of a spread go through the windows that exist and were part of it, not through the plugin's list. Also for a window that disappears while the spread is closing; that case is by reading, ten tries on the package did not show it.
+- `1afa0f8e`: at the end of a spread go through the windows that exist and were part of it, not through the plugin's list. Also for a window that disappears while the spread is closing; that case is by reading, ten tries on the package did not show it.
 
 The mark had come in 2015 with LP 1517455, to tell "already asked to close" from "open". The state of the plugin tells the same: it changes at the beginning of the closing.
 
@@ -36,6 +36,8 @@ No unit test: nothing of ours decides any more, and the class needs compiz. Rows
 | from one program's spread to another's | 4 of 4 | 5 of 5 |
 | a new window while the spread is open | stays open | stays open |
 | Alt+Tab | 4 of 4 | 4 of 4 |
+
+The rows ran on the commits before a last change, a check for a window without Unity's data in `1afa0f8e`. With that change in, the first three rows, the keys and the filter ran once more, with the same result (`raw/chain-final.txt`).
 
 In `raw/spr-new.txt` the filter row is void, only one window was left; `raw/filter-new.txt` is the repetition.
 
