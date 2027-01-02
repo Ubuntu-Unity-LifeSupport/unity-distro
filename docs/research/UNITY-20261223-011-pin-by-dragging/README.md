@@ -87,3 +87,6 @@ With the nux before, a drag from a Qt program over the Launcher can count as the
 - Disk icons cannot be dragged there; nothing was found that sends such a drag.
 
 Not tested: two monitors, Flatpak, a lock during a drag, real hardware.
+
+## Publication
+Not published. Database backup before the repository steps: `UNITY-20261223-011-20270102T133333Z`. Snapshot unity-resolute-20270102-u38 on the live unity-resolute-20270102-n04; the difference is unity +unity38 with its packages and source. No new binary names. After the update a person has to log out and in again.

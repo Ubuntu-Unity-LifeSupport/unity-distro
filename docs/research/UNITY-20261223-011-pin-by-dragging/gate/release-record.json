@@ -1,0 +1,33 @@
+{
+ "task_id": "UNITY-20261223-011",
+ "package": "unity",
+ "target_series": "resolute",
+ "candidate_version": "7.7.1+26.04.20260306-0ubuntu3+unity38",
+ "source_commit": "10324c35a65043514298b3e77dd391c6d4842aad",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/b/UNITY-20261223-011-u38",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20261223-011-pin-by-dragging/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "REVIEWED, read only, nothing run: -011 a design review and three rounds on the code, -002 its own review, and the whole assembly with -006, -008 and the dependency on nux, PASS WITH REMARKS, all demanded rows run since. The rows were run by the implementers, B and for -006 A; the coordinator read every difference.",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20261223-011-pin-by-dragging/gate/target-test.txt",
+  "debs": {
+   "libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity38_amd64.deb": "8c2cc2bd701648c57cbdc609f4781ffd8a8efa5f1ed6448545f3a145889194c8",
+   "unity_7.7.1+26.04.20260306-0ubuntu3+unity38_amd64.deb": "8e365a4abd5f729f3474eee1afdd6c8a8f010610ca118a525423f93cad8f6c2e",
+   "unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity38_all.deb": "a334575eefe6d26bd21f0e9dd0686801f67390cd68e408346ec66b4112a8142a",
+   "unity-services_7.7.1+26.04.20260306-0ubuntu3+unity38_amd64.deb": "23cd7843fb930338c9b4c039219140c57089606439f77358dd6d525526a4e8a1",
+   "unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity38_all.deb": "df78cca9eb85a9b424ee6b68180181489e0eaa0098582dbd1bf3db70d803f008"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20261223-011-pin-by-dragging/README.md",
+  "verification_record": "docs/research/UNITY-20261223-011-pin-by-dragging/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}
