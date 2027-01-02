@@ -1,0 +1,14 @@
+target-desktop-2, 2 January 2027. Outputs of the scripts beside this file. Trial shell of UNITY-20261223-011 (2f31a1b7).
+
+nux +unity3 (graphics 4e8128e0), BEFORE
+second.sh, 07:48Z: EasyTAG dropped on the launcher, some time later Fcitx dragged there; pinned:
+0.1 s: EasyTAG; 0.3: EasyTAG and Fcitx; 0.1: EasyTAG; 0.3: EasyTAG; 1.2: both
+dashnemo.sh, 07:46:58Z: rowtext.txt out of the Dash into the folder: there, twice; the one on the desktop stays
+qtrow6.sh (Qt 6), 07:49:08Z: with marked.desktop, with the text file and with marked.desktop again: "Мой файл.desktop" was pinned each time. The first step, meant as control, was wrong too, as the drags with Qt 5 had gone before in the same session.
+
+nux +unity4, trial build of 37c25bb (graphics 51ff59d7), AFTER; see after-trial1.txt, and
+second.sh, 08:08Z: 0.15, 0.2, 0.15, 0.2 s: EasyTAG only, four times
+late.sh, 08:10 to 08:12Z, a Qt window that is busy over the first drop:
+ without opening the Dash again: one drop arrives, also with a window that is not busy: the Dash closes after a drop into another window, no second drag begins
+ Dash opened again after 1.2 s, window not busy: both arrive; busy for 6 s: both arrive, twice
+manyrow.sh, 08:14Z: 600 files at once, 54000 bytes, and 4000 files, 360000 bytes: refused, list of pins unchanged; marked.desktop after each: pinned

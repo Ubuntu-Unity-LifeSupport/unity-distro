@@ -1,0 +1,30 @@
+UNITY-20270102-004: target test of nux 4.0.8+18.10.20180623-0ubuntu15+unity4, target-desktop-2, 2027-01-02
+
+The gated build (package commit 0920a9a). sha256 of the installed files, on the target, equal to the build manifest:
+e2f866328341bfb7226eb5cced7d477785cc1f3c17503db23e6a5c2675ac3ca6  libnux-4.0-0_4.0.8+18.10.20180623-0ubuntu15+unity4_amd64.deb
+22c51f73bea16a19a728c04a3f4692b4f9c3c2a75920e0a936845156494e2908  libnux-4.0-common_4.0.8+18.10.20180623-0ubuntu15+unity4_all.deb
+51484c789f6ec0b0ece5891cea59c7e6c46f7f371c4f16a398efb3f96b298547  nux-tools_4.0.8+18.10.20180623-0ubuntu15+unity4_amd64.deb
+
+Installed with apt-get install --no-remove. The library that compiz had loaded was compared each time: libnux-graphics bcab4106 is the one of this build.
+
+Before each row the library that compiz had loaded was compared with the one in this build.
+
+WITH A LAUNCHER THAT TAKES DROPS (trial shell of UNITY-20261223-011 on +unity37), 08:57 to 09:05 UTC, rows/release-build-drags.txt
+- A desktop file from Nemo dropped on the launcher, then a drag from a Qt window: its own file is taken, twice with Qt 5 and twice with Qt 6. A text file is refused, no gap, nothing pinned. Before (+unity3): the file of the drag before, each time.
+- Control, first drag of all: right, 4 of 4.
+- Second drag out of the Dash 0.3 s after a drop on the launcher: both pinned, 3 of 3; after 1.2 s: 1 of 1.
+- A file from the Dash into a folder of Nemo: copied, 2 of 2.
+- 600 files at once (54000 bytes) and 4000 files (360000 bytes) over the launcher: refused, the pins unchanged; one marked file after each: pinned.
+- A Qt window that is busy for 6 s over the first drop, a second drag meanwhile: both arrive, 2 of 2.
+- The shell loaded again twice: 5 icons, 8 in the setting, as before.
+
+WITH THE PUBLISHED unity +unity36, 08:40 to 08:55 UTC, rows/release-build-published-unity.txt
+- Login, Dash, launcher, HUD: work. A file from the Dash into a folder: 2 of 2. One lock and unlock with the password: open.
+- Smoke list before and after: the same but for one line, the window of apport that had been open before.
+- Back to +unity3 and forward to +unity4: the desktop starts each time, smoke the same, dpkg -V clean, no failed units.
+- No new crash file in these rows. One compiz crash at 08:40:13 UTC, while the test shell was being replaced by the published one: a test script had taken away the pictures of the test shell; not this package, whose build was not installed yet.
+
+WITH THE PUBLISHED unity +unity37 from the server, 09:24 to 09:31 UTC, rows/release-build-published-unity37.txt
+- Login, Dash, launcher, HUD: work. A file from the Dash into a folder: 2 of 2. The shell loaded again: 5 icons, 8 in the setting, as before.
+- One lock and unlock with the password: open. Smoke list before (+unity3) and after: the same. dpkg -V clean, no new crash file, no failed units.
+- Of our 61 packages on the machine only the three of nux differ from the published ones.

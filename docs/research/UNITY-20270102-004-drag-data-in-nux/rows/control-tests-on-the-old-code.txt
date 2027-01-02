@@ -1,0 +1,33 @@
+[  PASSED  ] 130 tests.
+[----------] 5 tests from TestGraphicsDisplay
+[ RUN      ] TestGraphicsDisplay.X11TimestampOnButtonPress
+[       OK ] TestGraphicsDisplay.X11TimestampOnButtonPress (110 ms)
+[ RUN      ] TestGraphicsDisplay.DndDataIsReadWhole
+    Which is: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    Which is: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    Which is: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    Which is: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+[  FAILED  ] TestGraphicsDisplay.DndDataIsReadWhole (417 ms)
+[ RUN      ] TestGraphicsDisplay.DndDataTooLarge
+    Which is: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+[  FAILED  ] TestGraphicsDisplay.DndDataTooLarge (177 ms)
+[ RUN      ] TestGraphicsDisplay.DndDataOfTheLastDragIsNotUsed
+    Which is: "file:///first"
+    Which is: "@B\xF"
+[  FAILED  ] TestGraphicsDisplay.DndDataOfTheLastDragIsNotUsed (346 ms)
+[ RUN      ] TestGraphicsDisplay.DndTimeOfTheLastDropIsNotUsed
+    Which is: 0
+    Which is: 12345
+[  FAILED  ] TestGraphicsDisplay.DndTimeOfTheLastDropIsNotUsed (247 ms)
+[----------] 5 tests from TestGraphicsDisplay (1299 ms total)
+[----------] 1 test from TestGraphicsDisplayFullscreen
+[ RUN      ] TestGraphicsDisplayFullscreen.DestroyAfterModeSwitchFreesModeListOnce
+[       OK ] TestGraphicsDisplayFullscreen.DestroyAfterModeSwitchFreesModeListOnce (308 ms)
+[----------] 1 test from TestGraphicsDisplayFullscreen (308 ms total)
+[  PASSED  ] 11 tests.
+[  FAILED  ] 4 tests, listed below:
+[  FAILED  ] TestGraphicsDisplay.DndDataIsReadWhole
+[  FAILED  ] TestGraphicsDisplay.DndDataTooLarge
+[  FAILED  ] TestGraphicsDisplay.DndDataOfTheLastDragIsNotUsed
+[  FAILED  ] TestGraphicsDisplay.DndTimeOfTheLastDropIsNotUsed
+ 4 FAILED TESTS
