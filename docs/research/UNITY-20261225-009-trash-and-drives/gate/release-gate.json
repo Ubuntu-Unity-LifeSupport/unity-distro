@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20261225-009",
+  "package": "unity",
+  "target_series": "resolute",
+  "candidate_version": "7.7.1+26.04.20260306-0ubuntu3+unity37",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/a/unity-distro-1225-009/packages/unity",
+  "source_remote_ref": "origin/a/UNITY-20261225-009",
+  "source_commit": "8c9c5af95184418d31dae5eae66e8c49809d1709",
+  "source_tree_hash": "35cbef02671395e9b8206d5ab1daf3d1c56778ae",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "Carries UNITY-20261225-009 and UNITY-20270102-001 (commit d63a46c1, by agent B). PASS in the second round, for both: source, packages against +unity36, card and raw files read, pictures looked at. The verifier operated no machine; the rows on target are the implementers'. NOT TESTED: Nautilus or another file manager as the default; a real USB stick; real hardware; several monitors.",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20270102-a04"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20261225-009-trash-and-drives/build-gate/UNITY-20261225-009-unity-build-manifest.json",
+    "sha256": "55b08113599f2d1bda0dd815c460ce9d9ca36f49ec884680138f4f48443835f0"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20261225-009-trash-and-drives/gate/evidence-manifest.json",
+    "sha256": "a7bfd37fbff2d3e7e4fc312f04da129f5aea6da2e22c39fdba91b37818e119ee"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20261225-009-trash-and-drives/gate/target-test.txt",
+        "sha256": "db5a8e01221c9a8ffc6993384f41331eb68bddcbbdab5b7b4c85d478c9e42713"
+      },
+      "debs": {
+        "libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity37_amd64.deb": "ded56defc5ecf173d5a00ba6f78ef16406ca3a795b088b6b1807770007679a62",
+        "unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity37_all.deb": "e340b92b0e74a8029c3b57429cf93d1a151a49a599b3509a2f8c2bf000ce23a1",
+        "unity-services_7.7.1+26.04.20260306-0ubuntu3+unity37_amd64.deb": "28015253a0f1a594e0d77ba29d16675e6ea3ae49342461e84f34ad1638ac2279",
+        "unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity37_all.deb": "c8169e4215a0facd6b436f17e4c819814378626eeae7e3718cc49f0d3fc99a07",
+        "unity_7.7.1+26.04.20260306-0ubuntu3+unity37_amd64.deb": "5d40863b3ce8610d7f63dded156e656ad2d594e593412ed3e6a30b83db03e2cc"
+      }
+    }
+  }
+}
