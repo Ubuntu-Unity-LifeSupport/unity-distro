@@ -1,0 +1,1 @@
+release-build.txt: two parts of it are void and were run again in release-build-reader-and-reload.txt: the ten rounds with Orca (after the row at scale 2 the rows of the Dash stand lower, the script took hold of empty places) and the reload during a drag (no reload happened). In the second file the last standing.sh is void for the same reason, the first one counts.

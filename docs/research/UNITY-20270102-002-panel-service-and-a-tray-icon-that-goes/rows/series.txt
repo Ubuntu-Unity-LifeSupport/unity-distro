@@ -1,0 +1,85 @@
+===== without
+07:07:56 service 19734 runs 05bf268a, package file 36ba0de1
+2027-01-02T07:07:56Z unity-services 7.7.1+26.04.20260306-0ubuntu3+unity36, service 19734, 62999ca3
+start: objects reached 75, menus 7, entries: - ; given to a new reader 75, menus 7
+07:08:02.095 round 1: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 77, menus 8 | gone: objects reached 75, menus 7, e; given to a new reader 77, menus 8 | goes on
+07:08:07.447 round 2: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 79, menus 9 | gone: objects reached 75, menus 7, e; given to a new reader 79, menus 9 | goes on
+07:08:13.932 round 3: icon there: objects reached 0, menus 0, entries: ; IndexError: list index out of range | gone: objects reached 75, menus 7, e; given to a new reader 75, menus 7 | THE PANEL SERVICE ENDED, was 19734, now 20055
+07:08:19.130 round 4: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 77, menus 8 | gone: objects reached 75, menus 7, e; given to a new reader 77, menus 8 | goes on
+07:08:25.553 round 5: icon there: objects reached 0, menus 0, entries: ; IndexError: list index out of range | gone: objects reached 75, menus 7, e; given to a new reader 75, menus 7 | THE PANEL SERVICE ENDED, was 20055, now 20257
+07:08:30.748 round 6: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 77, menus 8 | gone: objects reached 75, menus 7, e; given to a new reader 77, menus 8 | goes on
+07:08:37.184 round 7: icon there: objects reached 0, menus 0, entries: ; IndexError: list index out of range | gone: objects reached 75, menus 7, e; given to a new reader 75, menus 7 | THE PANEL SERVICE ENDED, was 20257, now 20458
+07:08:42.686 round 8: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 77, menus 8 | gone: objects reached 75, menus 7, e; given to a new reader 77, menus 8 | goes on
+07:08:49.186 round 9: icon there: objects reached 0, menus 0, entries: ; IndexError: list index out of range | gone: objects reached 75, menus 7, e; given to a new reader 75, menus 7 | THE PANEL SERVICE ENDED, was 20458, now 20660
+07:08:54.407 round 10: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 77, menus 8 | gone: objects reached 75, menus 7, e; given to a new reader 77, menus 8 | goes on
+07:09:01.406 round 11: icon there: objects reached 0, menus 0, entries: ; IndexError: list index out of range | gone: objects reached 75, menus 7, e; given to a new reader 75, menus 7 | THE PANEL SERVICE ENDED, was 20660, now 20867
+07:09:06.650 round 12: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 77, menus 8 | gone: objects reached 75, menus 7, e; given to a new reader 77, menus 8 | goes on
+hoopsie 3576922 2027-01-01 18:34:18.326164960 +0200 _usr_bin_pluma.1000.crash
+hoopsie 1980739 2027-01-02 09:03:48.305637359 +0200 _usr_lib_x86_64-linux-gnu_unity_unity-panel-service.1000.crash
+Jan 02 09:08:11 target2 systemd[1306]: unity-panel-service.service: Main process exited, code=dumped, status=11/SEGV
+Jan 02 09:08:23 target2 systemd[1306]: unity-panel-service.service: Main process exited, code=dumped, status=11/SEGV
+Jan 02 09:08:35 target2 systemd[1306]: unity-panel-service.service: Main process exited, code=dumped, status=11/SEGV
+Jan 02 09:08:47 target2 systemd[1306]: unity-panel-service.service: Main process exited, code=dumped, status=11/SEGV
+Jan 02 09:08:59 target2 systemd[1306]: unity-panel-service.service: Main process exited, code=dumped, status=11/SEGV
+===== fixed
+07:09:11 service 21094 runs d724d3a3, package file 36ba0de1
+2027-01-02T07:09:11Z unity-services 7.7.1+26.04.20260306-0ubuntu3+unity36, service 21094, 259df3f1
+start: objects reached 75, menus 7, entries: - ; given to a new reader 75, menus 7
+07:09:16.538 round 1: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 77, menus 8 | gone: objects reached 75, menus 7, e; given to a new reader 77, menus 8 | goes on
+07:09:22.016 round 2: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 79, menus 9 | gone: objects reached 75, menus 7, e; given to a new reader 79, menus 9 | goes on
+07:09:27.441 round 3: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 81, menus 10 | gone: objects reached 75, menus 7, e; given to a new reader 81, menus 10 | goes on
+07:09:32.646 round 4: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 83, menus 11 | gone: objects reached 75, menus 7, e; given to a new reader 83, menus 11 | goes on
+07:09:38.050 round 5: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 85, menus 12 | gone: objects reached 75, menus 7, e; given to a new reader 85, menus 12 | goes on
+07:09:43.282 round 6: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 87, menus 13 | gone: objects reached 75, menus 7, e; given to a new reader 87, menus 13 | goes on
+07:09:48.852 round 7: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 89, menus 14 | gone: objects reached 75, menus 7, e; given to a new reader 89, menus 14 | goes on
+07:09:54.238 round 8: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 91, menus 15 | gone: objects reached 75, menus 7, e; given to a new reader 91, menus 15 | goes on
+07:09:59.660 round 9: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 93, menus 16 | gone: objects reached 75, menus 7, e; given to a new reader 93, menus 16 | goes on
+07:10:04.901 round 10: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 95, menus 17 | gone: objects reached 75, menus 7, e; given to a new reader 95, menus 17 | goes on
+07:10:10.407 round 11: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 97, menus 18 | gone: objects reached 75, menus 7, e; given to a new reader 97, menus 18 | goes on
+07:10:15.738 round 12: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 99, menus 19 | gone: objects reached 75, menus 7, e; given to a new reader 99, menus 19 | goes on
+hoopsie 3576922 2027-01-01 18:34:18.326164960 +0200 _usr_bin_pluma.1000.crash
+hoopsie 1980739 2027-01-02 09:03:48.305637359 +0200 _usr_lib_x86_64-linux-gnu_unity_unity-panel-service.1000.crash
+Jan 02 09:08:11 target2 systemd[1306]: unity-panel-service.service: Main process exited, code=dumped, status=11/SEGV
+Jan 02 09:08:23 target2 systemd[1306]: unity-panel-service.service: Main process exited, code=dumped, status=11/SEGV
+Jan 02 09:08:35 target2 systemd[1306]: unity-panel-service.service: Main process exited, code=dumped, status=11/SEGV
+Jan 02 09:08:47 target2 systemd[1306]: unity-panel-service.service: Main process exited, code=dumped, status=11/SEGV
+Jan 02 09:08:59 target2 systemd[1306]: unity-panel-service.service: Main process exited, code=dumped, status=11/SEGV
+===== fixed
+07:10:20 service 22050 runs d724d3a3, package file 36ba0de1
+2027-01-02T07:10:20Z unity-services 7.7.1+26.04.20260306-0ubuntu3+unity36, service 22050, 259df3f1
+start: objects reached 75, menus 7, entries: - ; given to a new reader 75, menus 7
+07:10:25.807 round 1: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 77, menus 8 | gone: objects reached 75, menus 7, e; given to a new reader 77, menus 8 | goes on
+07:10:31.036 round 2: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 79, menus 9 | gone: objects reached 75, menus 7, e; given to a new reader 79, menus 9 | goes on
+07:10:36.358 round 3: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 81, menus 10 | gone: objects reached 75, menus 7, e; given to a new reader 81, menus 10 | goes on
+07:10:41.659 round 4: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 83, menus 11 | gone: objects reached 75, menus 7, e; given to a new reader 83, menus 11 | goes on
+07:10:46.906 round 5: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 85, menus 12 | gone: objects reached 75, menus 7, e; given to a new reader 85, menus 12 | goes on
+07:10:52.178 round 6: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 87, menus 13 | gone: objects reached 75, menus 7, e; given to a new reader 87, menus 13 | goes on
+07:10:57.520 round 7: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 89, menus 14 | gone: objects reached 75, menus 7, e; given to a new reader 89, menus 14 | goes on
+07:11:03.164 round 8: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 91, menus 15 | gone: objects reached 75, menus 7, e; given to a new reader 91, menus 15 | goes on
+07:11:08.450 round 9: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 93, menus 16 | gone: objects reached 75, menus 7, e; given to a new reader 93, menus 16 | goes on
+07:11:13.917 round 10: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 95, menus 17 | gone: objects reached 75, menus 7, e; given to a new reader 95, menus 17 | goes on
+07:11:19.316 round 11: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 97, menus 18 | gone: objects reached 75, menus 7, e; given to a new reader 97, menus 18 | goes on
+07:11:24.590 round 12: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 99, menus 19 | gone: objects reached 75, menus 7, e; given to a new reader 99, menus 19 | goes on
+hoopsie 3576922 2027-01-01 18:34:18.326164960 +0200 _usr_bin_pluma.1000.crash
+hoopsie 1980739 2027-01-02 09:03:48.305637359 +0200 _usr_lib_x86_64-linux-gnu_unity_unity-panel-service.1000.crash
+Jan 02 09:08:35 target2 systemd[1306]: unity-panel-service.service: Main process exited, code=dumped, status=11/SEGV
+Jan 02 09:08:47 target2 systemd[1306]: unity-panel-service.service: Main process exited, code=dumped, status=11/SEGV
+Jan 02 09:08:59 target2 systemd[1306]: unity-panel-service.service: Main process exited, code=dumped, status=11/SEGV
+===== fixed, menus of windows
+2027-01-02T07:11:25Z unity-services 7.7.1+26.04.20260306-0ubuntu3+unity36, panel service 22050, toolkit-accessibility false
+orca runs: 1
+07:11:38 round 1, pluma open: objects reached 316, menus 22, entries: - - - - - - - - - - - - - | closed: objects reached 75, menus 7, entries: - - - - - - | given to a new reader 99, menus 19 | 40708 kB
+07:11:44 round 2, mate-calc open: objects reached 99, menus 11, entries: - - - - - - - - - - | closed: objects reached 75, menus 7, entries: - - - - - - | given to a new reader 99, menus 19 | 40708 kB
+07:11:50 round 3, pluma open: objects reached 316, menus 22, entries: - - - - - - - - - - - - - | closed: objects reached 75, menus 7, entries: - - - - - - | given to a new reader 99, menus 19 | 40844 kB
+07:11:55 round 4, mate-calc open: objects reached 99, menus 11, entries: - - - - - - - - - - | closed: objects reached 75, menus 7, entries: - - - - - - | given to a new reader 99, menus 19 | 40844 kB
+07:12:01 round 5, pluma open: objects reached 316, menus 22, entries: - - - - - - - - - - - - - | closed: objects reached 75, menus 7, entries: - - - - - - | given to a new reader 99, menus 19 | 41008 kB
+07:12:07 round 6, mate-calc open: objects reached 99, menus 11, entries: - - - - - - - - - - | closed: objects reached 75, menus 7, entries: - - - - - - | given to a new reader 99, menus 19 | 41008 kB
+07:12:12 round 7, pluma open: objects reached 316, menus 22, entries: - - - - - - - - - - - - - | closed: objects reached 75, menus 7, entries: - - - - - - | given to a new reader 99, menus 19 | 41020 kB
+07:12:18 round 8, mate-calc open: objects reached 99, menus 11, entries: - - - - - - - - - - | closed: objects reached 75, menus 7, entries: - - - - - - | given to a new reader 99, menus 19 | 41020 kB
+orca runs: 0; toolkit-accessibility false
+_usr_bin_pluma.1000.crash
+_usr_lib_x86_64-linux-gnu_unity_unity-panel-service.1000.crash
+07:12:23 service 24176 runs 36ba0de1, package file 36ba0de1
+_usr_bin_pluma.1000.crash
+_usr_lib_x86_64-linux-gnu_unity_unity-panel-service.1000.crash
+SERIESDONE
