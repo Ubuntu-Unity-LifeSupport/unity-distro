@@ -1,0 +1,20 @@
+UNITY-20270101-006: target test of unity 7.7.1+26.04.20260306-0ubuntu3+unity36, target-desktop-2, 2027-01-02
+
+The gated build (package commit 99a27a17, built 2027-01-02 01:37-02:01 UTC). sha256 of the installed files, on the target, equal to the build manifest:
+da8cfe28430f922367e2e74ee15ed2a14e64c4211353a7dd46e9d50c001ae518  libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity36_amd64.deb
+8abc87272a6e39589b9b3bf30f9c8498abe999ba9099d23c4c3ffb5c2f4c2389  unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity36_all.deb
+2b209e940e89e34af66b18dd1e442cca1eea7155dbd6e77dce4155597b1d1700  unity-services_7.7.1+26.04.20260306-0ubuntu3+unity36_amd64.deb
+8c8a0dcddfbf652d1663cc19ea827c68654baaecc5157040b0251a47594a51d3  unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity36_all.deb
+b459d793da7a748f0e454a66cb509fd591fa6a11d994471a5f29f7d451530a04  unity_7.7.1+26.04.20260306-0ubuntu3+unity36_amd64.deb
+
+Installed with apt-get install --no-remove on the published stack of 2027-01-02, over +unity34.
+
+Results (rows/package/, card "The final package"); the running library is the packaged one (md5 a53f148e1e82df5be8a72e5b34db4008):
+- Double click on a program: 27 of 27 in three ways to open the Dash and three states, 15 of 15 at 0.05 to 0.37 s, 40 of 40 with held clicks: nothing reached the window below, the program started once each time.
+- Close buttons: window kept 26 of 26 (Dash), 8 of 8 (HUD), 8 of 8 (spread). HUD entry 12 of 12, Alt+F2 9 of 9.
+- Files: 12 of 12 opened exactly once at one click and at double clicks; with double-click-activate true as before.
+- Clicks that are meant arrive: beside the first one, after a Return, 0.6 s later.
+- Drag out of the Dash, full screen program, typing at once, shell loaded again: clean.
+- After these rows smoke.sh gives the same list as with the published +unity34; no new crash file, no failed unit. The crash file of pluma of 1 January is from a row script.
+- UNITY-20270101-005: a program pinned from a file on the desktop is still on the launcher after a log out and a log in and starts at a click; so does the control from ~/.local/share/applications (rows/package/pinned-file.txt).
+Not tested: real hardware; touch; a second monitor.
