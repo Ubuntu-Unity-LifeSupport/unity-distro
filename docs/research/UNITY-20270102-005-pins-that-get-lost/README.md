@@ -38,7 +38,7 @@ New ones in four test programs. The parts were taken out in turn, and each time 
 | an entry with the full path of a program, unpinned by the menu, another icon moved, new login | gone | `rows4.txt` |
 | a running program, its file gone for 9 s, then closed and started again | entry kept, pinned again at the start; the icon stays when it is closed | `rows4.txt`; the last by `pictures/xterm-closed-icon-stays.png` |
 
-**Owed on the package:** the rows of `rows1.txt` to `rows3.txt`. They ran on an earlier version, without the removal of every entry of a program and without the last changes for running programs and drives. Void: the drag to the trash in `rows1.txt` (it did not reach the trash) and the launcher file in `rows2.txt` (the file was not a valid one).
+**Owed on the package:** an entry without an icon, another program pinned by dragging right beside its neighbour, the order after a new login; and the rows of `rows1.txt` to `rows3.txt`. They ran on an earlier version, without the removal of every entry of a program and without the last changes for running programs and drives. Void: the drag to the trash in `rows1.txt` (it did not reach the trash) and the launcher file in `rows2.txt` (the file was not a valid one).
 The window about a system fault in the pictures comes from older reports on that machine, as I saw in its list of reports; the list is not kept here.
 
 ## Limits, by reading
@@ -50,6 +50,7 @@ The window about a system fault in the pictures comes from older reports on that
 - When one of two entries for the same program is taken out from outside, for instance with gsettings, the other goes too. The same when an entry is written anew in another way there.
 - A drive that can't be ejected stays in the Launcher after a drag to the trash, at the place it had last on the way, as before. New is that it is no longer pinned there: when another icon is moved or pinned then, the place of all drives that aren't pinned can come to be there. Moving the icon to where it belongs pins it again.
 - A program whose desktop file is only found after its start is not pinned again at that start.
+- When a program with a kept entry starts in the very moment in which another one is dragged to the Launcher, the gap for it loses its place until the mouse moves again.
 - A pin that stands after the running programs in the list is not pinned when the program runs already at the start of the Launcher. Its entry stays.
 
 Not tested: a pinned drive missing at the login; real drives; several monitors.
