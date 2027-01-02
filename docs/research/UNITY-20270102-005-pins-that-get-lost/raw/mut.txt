@@ -1,0 +1,30 @@
+== list: missing ones not kept
+[  FAILED  ] TestLauncherController.MissingFavoriteAddedFromOutside
+[  FAILED  ] TestLauncherController.SaveIconsOrderTriesToKeepIconProvidersOrder
+[  FAILED  ] TestLauncherController.SavingKeepsMissingFavorites
+[  PASSED  ] 94 tests.
+== list: the same program twice
+[  FAILED  ] TestLauncherController.SavingDropsAnotherFavoriteOfTheSameApplication
+[  PASSED  ] 96 tests.
+== started program not pinned again
+[  FAILED  ] TestLauncherController.MissingFavoriteIsStickyWhenItStarts
+[  PASSED  ] 96 tests.
+== plugged in drive not pinned again
+[  FAILED  ] TestLauncherController.MissingFavoriteDeviceIsStickyWhenItIsAdded
+[  PASSED  ] 96 tests.
+== pinned again, but not in its place
+[  FAILED  ] TestLauncherController.MissingFavoriteDeviceIsStickyWhenItIsAdded
+[  FAILED  ] TestLauncherController.MissingFavoriteIsStickyWhenItStarts
+[  PASSED  ] 95 tests.
+== missing path dropped
+[  FAILED  ] TestFavoriteStore.ParseFavoriteFromUri
+[  PASSED  ] 3 tests.
+== deleted file forgets
+[  FAILED  ] TestApplicationLauncherIcon.DeletedDesktopFileKeepsTheFavorite
+[  PASSED  ] 83 tests.
+== base mark left
+[  FAILED  ] TestApplicationLauncherIcon.DeletedDesktopFileOfARunningApplication
+[  PASSED  ] 83 tests.
+== unplugged drive forgets
+[  FAILED  ] TestVolumeLauncherIcon.OnRemovedKeepsTheFavorite
+[  PASSED  ] 60 tests.
