@@ -63,6 +63,7 @@ Built from `10324c35`, nux +unity4 from the server; 10:39 to 11:31 UTC, `rows/re
 - Double click on a program right after a drop or a refusal: one start, nothing below pressed, 6 of 6.
 - Firefox, XTerm and two files pinned by dragging: 8 icons and 8 entries after reloads of the shell, after a lock and after a new login, in the same order; Firefox opens at one click.
 - Back to +unity37, with the new nux and with the old one, and forward again: the desktop starts each time.
+- Double click on the Dash's close button over a maximized window: in turns with +unity37, both with the new nux, the window was kept 24 of 24 and 24 of 24. Three cases: as the Dash opens, after a click into its search field, after a drag onto the Launcher. Gaps of 99 to 352 ms by the X server's own times (`rows/close-button-turns.txt`). In an earlier run with +unity38 and a gap of 0.20 s asked for, the window was closed once; the real gap was not measured then. In the row before it a second click had come after 452 ms instead of 100, and after more than 400 ms it counts as a click of its own.
 - No new crash file.
 
 ## It needs nux +unity4
