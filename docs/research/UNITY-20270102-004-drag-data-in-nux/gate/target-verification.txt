@@ -1,0 +1,12 @@
+UNITY-20270102-004 (with -009 and -010): nux 4.0.8+18.10.20180623-0ubuntu15+unity4 from the server, target-desktop-2, 2 January 2027
+
+Live since 10:13Z, snapshot unity-resolute-20270102-n04. The six binary packages in the live list have the hashes of the gated build.
+
+10:17 to 10:26Z, with the published unity +unity37; dpkg -V of the unity packages clean at every start of the session:
+- back to +unity3, new login, then "apt-get upgrade": the three nux packages that are installed, nothing else, nothing removed. The three downloaded files are those of the gated build.
+- new login: compiz runs the new library (bcab4106), dpkg -V clean.
+- smoke list before and after: the same. A file from the Dash into a folder: 2 of 2. HUD opens. One lock and unlock with the password: open.
+- no new crash file, no failed units. All 61 of our packages on the machine are the published ones.
+
+A first run from 10:13Z is void: a trial shell of another task was still on the machine.
+Raw: rows/live-upgrade.txt. Drags over a launcher that takes drops: gate/target-test.txt, the same files.

@@ -1,6 +1,6 @@
 # UNITY-20270102-004, -009, -010: nux takes the wrong data for a drag, and loses a second drag
 
-NOT PUBLISHED. nux 4.0.8+18.10.20180623-0ubuntu15+unity4. All three are in `NuxGraphics/GraphicsDisplayX11.cpp`; only unity uses this library.
+Published 2 January 2027, 10:13Z: nux 4.0.8+18.10.20180623-0ubuntu15+unity4. All three are in `NuxGraphics/GraphicsDisplayX11.cpp`; only unity uses this library.
 
 ## What a person meets
 With the published unity hardly anything: its launcher takes no drop, and after a drop into another window the Dash closes.
@@ -62,4 +62,4 @@ Crash files of compiz from between two series before 08:40 UTC of 2 January were
 - The timeout has no unit test, the row shows it. That a late answer could end a held second drag is by reading; the row with the busy window did not show it with the code before that change.
 
 ## Publication
-Not published. Database backup before the repository steps: `UNITY-20270102-004-20270102T093120Z`. Snapshot unity-resolute-20270102-n04 on the live unity-resolute-20270102-a04; the difference is nux +unity4 with its packages and source. No new binary names. After the update a person has to log out and in again.
+Published on 2 January 2027 at 10:13Z. Live check: `gate/target-verification.txt`. Database backup before the repository steps: `UNITY-20270102-004-20270102T093120Z`. Snapshot unity-resolute-20270102-n04 on the live unity-resolute-20270102-a04; the difference is nux +unity4 with its packages and source. No new binary names. After the update a person has to log out and in again.
