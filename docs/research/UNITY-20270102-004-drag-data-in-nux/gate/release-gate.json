@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20270102-004",
+  "package": "nux",
+  "target_series": "resolute",
+  "candidate_version": "4.0.8+18.10.20180623-0ubuntu15+unity4",
+  "task_state": "READY_TO_PUBLISH",
+  "source_tree": "CLEAN",
+  "source_provenance": "PUSHED",
+  "source_repo": "/home/claude/work/b/unity-distro-0102-004/packages/nux",
+  "source_remote_ref": "origin/b/UNITY-20270102-004",
+  "source_commit": "0920a9aaa43fc818c1c8e0efdd4d02540fbadea8",
+  "source_tree_hash": "259b10ee631a13abcb9a3f07d626223ff9b6a729",
+  "target_series_build": "PASS",
+  "version_safety": "SAFE",
+  "verification_result": "PASS",
+  "verification_scope": "REVIEWED, two rounds, read only, nothing run: both patches, the tests, the callers in unity, symbols and headers, the texts. No open condition. The rows were run by the implementer; the coordinator read every difference.",
+  "verification_reason": "",
+  "patch_and_decision_docs": "COMPLETE",
+  "peer_notice": "ACK",
+  "publish": {
+    "operation": "switch",
+    "distribution": "resolute",
+    "prefix": ".",
+    "snapshot": "unity-resolute-20270102-n04"
+  },
+  "build_manifest": {
+    "file": "docs/research/UNITY-20270102-004-drag-data-in-nux/build-gate/UNITY-20270102-004-nux-build-manifest.json",
+    "sha256": "1f981a4f7ce5ff155215db73b55219220bfc88b848833fd16f98c13767b04f77"
+  },
+  "evidence_manifest": {
+    "file": "docs/research/UNITY-20270102-004-drag-data-in-nux/gate/evidence-manifest.json",
+    "sha256": "28f1a3e2de9501a8a0a26cd825497ca5ff161bf1b9960ac27cceab3144cc4b7f"
+  },
+  "tested_build": {
+    "mode": "this_build",
+    "target_test": {
+      "record": {
+        "file": "docs/research/UNITY-20270102-004-drag-data-in-nux/gate/target-test.txt",
+        "sha256": "32df834a8e072b75b92eeacce3eb36993a98909dda30cbdc46fcc6ca20cabefd"
+      },
+      "debs": {
+        "libnux-4.0-0_4.0.8+18.10.20180623-0ubuntu15+unity4_amd64.deb": "e2f866328341bfb7226eb5cced7d477785cc1f3c17503db23e6a5c2675ac3ca6",
+        "libnux-4.0-common_4.0.8+18.10.20180623-0ubuntu15+unity4_all.deb": "22c51f73bea16a19a728c04a3f4692b4f9c3c2a75920e0a936845156494e2908",
+        "nux-tools_4.0.8+18.10.20180623-0ubuntu15+unity4_amd64.deb": "51484c789f6ec0b0ece5891cea59c7e6c46f7f371c4f16a398efb3f96b298547"
+      }
+    }
+  }
+}

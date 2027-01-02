@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "task_id": "UNITY-20270102-004",
+  "package": "nux",
+  "candidate_version": "4.0.8+18.10.20180623-0ubuntu15+unity4",
+  "target_series": "resolute",
+  "source_repo": "/home/claude/work/b/unity-distro-0102-004/packages/nux",
+  "source_commit": "0920a9aaa43fc818c1c8e0efdd4d02540fbadea8",
+  "source_tree_hash": "259b10ee631a13abcb9a3f07d626223ff9b6a729",
+  "build_command": [
+    "sbuild",
+    "-d",
+    "resolute",
+    "--no-clean-source",
+    "--verbose",
+    "--dpkg-source-opt=-i",
+    "--dpkg-source-opt=-I",
+    "--chroot-mode=unshare",
+    "--chroot=/home/claude/.cache/sbuild/chroots/resolute-amd64-20270101T000000Z.tar.zst"
+  ],
+  "build_started": "2027-01-02T08:16:09.168178+00:00",
+  "build_finished": "2027-01-02T08:29:47.801481+00:00",
+  "result": "PASS",
+  "log": {
+    "file": "UNITY-20270102-004-nux-4.0.8+18.10.20180623-0ubuntu15+unity4-sbuild.log",
+    "sha256": "0478aed5e5b5cd070912d39f03e58876f16ff4f3e55bcc1e56318b7b8c24a21e"
+  },
+  "artifacts": [
+    {
+      "file": "nux_4.0.8+18.10.20180623-0ubuntu15+unity4.dsc",
+      "sha256": "8b0a0f76923d62e45b6ff996e39c04453126895fcd7b6dd2a1390be01bfc78e8",
+      "size": 1595,
+      "kind": "source",
+      "package": "nux",
+      "version": "4.0.8+18.10.20180623-0ubuntu15+unity4"
+    },
+    {
+      "file": "nux_4.0.8+18.10.20180623-0ubuntu15+unity4_amd64.changes",
+      "sha256": "d957b63865cae4ad62413b9159a195ad025acf3e54f9d3eec2c996d2102e9412",
+      "size": 3917,
+      "kind": "changes"
+    },
+    {
+      "file": "nux_4.0.8+18.10.20180623-0ubuntu15+unity4.tar.gz",
+      "sha256": "37664f1428b48310ce76136fd10597d2545787c044a77f486dc0ea201fb753f9",
+      "size": 1050416,
+      "kind": "source_file",
+      "package": "nux",
+      "version": "4.0.8+18.10.20180623-0ubuntu15+unity4"
+    },
+    {
+      "file": "libnux-4.0-0-dbgsym_4.0.8+18.10.20180623-0ubuntu15+unity4_amd64.ddeb",
+      "sha256": "5b2d3261c34b382db99c11c9a84f77bf9f09c628420bdf443208a83272e36b26",
+      "size": 15876824,
+      "kind": "binary",
+      "package": "libnux-4.0-0-dbgsym",
+      "version": "4.0.8+18.10.20180623-0ubuntu15+unity4",
+      "architecture": "amd64"
+    },
+    {
+      "file": "libnux-4.0-0_4.0.8+18.10.20180623-0ubuntu15+unity4_amd64.deb",
+      "sha256": "e2f866328341bfb7226eb5cced7d477785cc1f3c17503db23e6a5c2675ac3ca6",
+      "size": 787434,
+      "kind": "binary",
+      "package": "libnux-4.0-0",
+      "version": "4.0.8+18.10.20180623-0ubuntu15+unity4",
+      "architecture": "amd64"
+    },
+    {
+      "file": "libnux-4.0-common_4.0.8+18.10.20180623-0ubuntu15+unity4_all.deb",
+      "sha256": "22c51f73bea16a19a728c04a3f4692b4f9c3c2a75920e0a936845156494e2908",
+      "size": 53682,
+      "kind": "binary",
+      "package": "libnux-4.0-common",
+      "version": "4.0.8+18.10.20180623-0ubuntu15+unity4",
+      "architecture": "all"
+    },
+    {
+      "file": "libnux-4.0-dev_4.0.8+18.10.20180623-0ubuntu15+unity4_amd64.deb",
+      "sha256": "5b14b5e76700c12f217e5318b495f64eee8bd5349a49b90279e58b897852114c",
+      "size": 229384,
+      "kind": "binary",
+      "package": "libnux-4.0-dev",
+      "version": "4.0.8+18.10.20180623-0ubuntu15+unity4",
+      "architecture": "amd64"
+    },
+    {
+      "file": "nux-tools-dbgsym_4.0.8+18.10.20180623-0ubuntu15+unity4_amd64.ddeb",
+      "sha256": "c5b007460d74835c5abe26e80a978a0e54c1f8caa5935a362f70c3918bbf3af3",
+      "size": 17294,
+      "kind": "binary",
+      "package": "nux-tools-dbgsym",
+      "version": "4.0.8+18.10.20180623-0ubuntu15+unity4",
+      "architecture": "amd64"
+    },
+    {
+      "file": "nux-tools_4.0.8+18.10.20180623-0ubuntu15+unity4_amd64.deb",
+      "sha256": "51484c789f6ec0b0ece5891cea59c7e6c46f7f371c4f16a398efb3f96b298547",
+      "size": 11872,
+      "kind": "binary",
+      "package": "nux-tools",
+      "version": "4.0.8+18.10.20180623-0ubuntu15+unity4",
+      "architecture": "amd64"
+    },
+    {
+      "file": "nux_4.0.8+18.10.20180623-0ubuntu15+unity4_amd64.buildinfo",
+      "sha256": "298ab0b42333cbb29372d627c00da7e592bc6bedb3205ccae14e16f31007cfea",
+      "size": 17990,
+      "kind": "buildinfo"
+    }
+  ],
+  "chroot": {
+    "tarball": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20270101T000000Z.tar.zst",
+    "sha256": "91dc192d1be2534f6efee394f356c6d009ed0cb73b5a716f83c45d42c414f967",
+    "size": 143308525,
+    "sidecar": "/home/claude/.cache/sbuild/chroots/resolute-amd64-20270101T000000Z.json",
+    "sidecar_sha256": "58fb725c71ad33533f8f5438778f89320271a03dccfa0f3d79c7d3b4b6a4db7c",
+    "snapshot": "20270101T000000Z",
+    "sources": [
+      "deb https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute-updates main universe restricted",
+      "deb https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute-security main universe restricted"
+    ],
+    "inrelease": {
+      "resolute": {
+        "date": "Thu, 23 Apr 2026 17:07:15 UTC",
+        "sha256": "45f95ce276cdba3e41870516a130e03c58b8b7a79e9546b0efe9e526d255740c"
+      },
+      "resolute-updates": {
+        "date": "Thu, 31 Dec 2026 19:27:52 UTC",
+        "sha256": "527c9e477203e7aedcddb2d5487d77829ad7199b8ea071fd92821be52e7d607e"
+      },
+      "resolute-security": {
+        "date": "Thu, 31 Dec 2026 19:27:29 UTC",
+        "sha256": "84494f91492359e070fd3673829be9f9dfa234bde37901a1d9857988dbf2300e"
+      }
+    },
+    "allow_old_chroot": false,
+    "older_than_max_age": false,
+    "log_inrelease": [
+      "Get:1 https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute InRelease [136 kB]",
+      "Get:2 https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute-updates InRelease [137 kB]",
+      "Get:3 https://snapshot.ubuntu.com/ubuntu/20270101T000000Z resolute-security InRelease [137 kB]"
+    ],
+    "sbuild_config": {
+      "file": "/home/claude/work/b/unity-distro-0102-004/build/sbuild-config.pl",
+      "sha256": "9f65e2d27494d46cd3dc99a5eef7ded8d7efddcfd3af328718bb260b6befbe43"
+    }
+  }
+}

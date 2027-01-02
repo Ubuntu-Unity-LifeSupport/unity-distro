@@ -1,0 +1,31 @@
+{
+ "task_id": "UNITY-20270102-004",
+ "package": "nux",
+ "target_series": "resolute",
+ "candidate_version": "4.0.8+18.10.20180623-0ubuntu15+unity4",
+ "source_commit": "0920a9aaa43fc818c1c8e0efdd4d02540fbadea8",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/b/UNITY-20270102-004",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20270102-004-drag-data-in-nux/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "REVIEWED, two rounds, read only, nothing run: both patches, the tests, the callers in unity, symbols and headers, the texts. No open condition. The rows were run by the implementer; the coordinator read every difference.",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20270102-004-drag-data-in-nux/gate/target-test.txt",
+  "debs": {
+   "libnux-4.0-0_4.0.8+18.10.20180623-0ubuntu15+unity4_amd64.deb": "e2f866328341bfb7226eb5cced7d477785cc1f3c17503db23e6a5c2675ac3ca6",
+   "libnux-4.0-common_4.0.8+18.10.20180623-0ubuntu15+unity4_all.deb": "22c51f73bea16a19a728c04a3f4692b4f9c3c2a75920e0a936845156494e2908",
+   "nux-tools_4.0.8+18.10.20180623-0ubuntu15+unity4_amd64.deb": "51484c789f6ec0b0ece5891cea59c7e6c46f7f371c4f16a398efb3f96b298547"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20270102-004-drag-data-in-nux/README.md",
+  "verification_record": "docs/research/UNITY-20270102-004-drag-data-in-nux/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}
