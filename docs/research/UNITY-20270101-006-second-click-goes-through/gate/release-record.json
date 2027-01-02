@@ -1,0 +1,33 @@
+{
+ "task_id": "UNITY-20270101-006",
+ "package": "unity",
+ "target_series": "resolute",
+ "candidate_version": "7.7.1+26.04.20260306-0ubuntu3+unity36",
+ "source_commit": "99a27a17f24ca6c7302906813bd7e3d351c573fe",
+ "source_provenance": "PUSHED",
+ "source_remote_ref": "origin/b/UNITY-20270101-006-u36",
+ "version_safety": "SAFE",
+ "version_check": "docs/research/UNITY-20270101-006-second-click-goes-through/gate/version-check.json",
+ "verification_result": "PASS",
+ "verification_scope": "REVIEWED, eight rounds, read only, nothing run: the code of every version, the tests, the texts. The last rounds end with PASS and no open condition on the code. The eighth round checked the gate build against the commit and the card against the raw rows; its six corrections are taken in. The rows were run by the implementer; the coordinator read every difference.",
+ "verification_reason": "",
+ "peer_notice": "ACK",
+ "patch_and_decision_docs": true,
+ "decision_required": false,
+ "target_test": {
+  "record": "docs/research/UNITY-20270101-006-second-click-goes-through/gate/target-test.txt",
+  "debs": {
+   "libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity36_amd64.deb": "da8cfe28430f922367e2e74ee15ed2a14e64c4211353a7dd46e9d50c001ae518",
+   "unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity36_all.deb": "8abc87272a6e39589b9b3bf30f9c8498abe999ba9099d23c4c3ffb5c2f4c2389",
+   "unity-services_7.7.1+26.04.20260306-0ubuntu3+unity36_amd64.deb": "2b209e940e89e34af66b18dd1e442cca1eea7155dbd6e77dce4155597b1d1700",
+   "unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity36_all.deb": "8c8a0dcddfbf652d1663cc19ea827c68654baaecc5157040b0251a47594a51d3",
+   "unity_7.7.1+26.04.20260306-0ubuntu3+unity36_amd64.deb": "b459d793da7a748f0e454a66cb509fd591fa6a11d994471a5f29f7d451530a04"
+  }
+ },
+ "tested_build": "this_build",
+ "evidence": {
+  "evidence_card": "docs/research/UNITY-20270101-006-second-click-goes-through/README.md",
+  "verification_record": "docs/research/UNITY-20270101-006-second-click-goes-through/verifier.md",
+  "patch_record": "docs/PATCHES.md"
+ }
+}
