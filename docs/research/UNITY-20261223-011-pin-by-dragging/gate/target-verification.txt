@@ -1,0 +1,14 @@
+UNITY-20261223-011 (with UNITY-20270102-002, -006, -008, -017): unity 7.7.1+26.04.20260306-0ubuntu3+unity38 from the server, target-desktop-2, 2 January 2027
+
+Live since 13:59Z, snapshot unity-resolute-20270102-u38. The ten binary packages in the live list have the hashes of the gated build.
+
+14:01 to 14:11Z; dpkg -V of the unity packages and nux clean at every start of the session:
+- on the published +unity37 with nux +unity4, new login, then "apt-get upgrade": the five unity packages that are installed, nothing else, nothing removed. The five downloaded files are those of the gated build.
+- new login: compiz runs the new shell (7b247ed3) and the service 05206705. Smoke list before and after: the same.
+- two programs dragged out of the Dash one after the other: the first drop after the new login did not pin, the second did; repeated three times in the same session, both each time. One first drop after a new login did not pin, being looked into.
+- own desktop files marked as executable pinned; a text file, also over an icon, and a file not marked: nothing.
+- a file dropped on the launcher, then the shell loaded again twice: 6 icons before, 6 and 6 after.
+- HUD opens. One lock and unlock with the password: open.
+- no new crash file, no failed units. All 61 of our packages on the machine are the published ones.
+
+Raw: rows/live-upgrade.txt.
