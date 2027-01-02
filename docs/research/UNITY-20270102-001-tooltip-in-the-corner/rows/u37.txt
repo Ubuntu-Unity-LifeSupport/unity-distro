@@ -1,0 +1,29 @@
+target-desktop-2, 2 January 2027, 07:15 to 07:18Z: the PACKAGE unity +unity37 (file's sha256 5d40863b3ce8610d...), new boot. The running libunityshell.so has sha256 bb45356e433ab6d7..., the one in the package; dpkg -V clean.
+
+tiplook.sh: control once (nothing closes), closed twice. u37-control.png: the tooltip beside the icon. u37-closed.png (the second): no tooltip in the corner and none elsewhere. The calculator has moved up, the pointer is no longer on an icon. Before, the same script with the package +unity36: u36-closed.png.
+
+Output of the scripts:
+2027-01-02T07:15:55Z
+control: compiz goes on; new windows: 
+close: compiz goes on; new windows: 
+close: compiz goes on; new windows: 
+2027-01-02T07:16:28Z 7.7.1+26.04.20260306-0ubuntu3+unity37, shell 66f97f8a, above
+try 1: pointer 1798874193.239, closed 1798874193.311 (+0.072): compiz goes on
+try 2: pointer 1798874196.907, closed 1798874197.135 (+0.228): compiz goes on
+try 3: pointer 1798874200.733, closed 1798874200.813 (+0.080): compiz goes on
+try 4: pointer 1798874204.418, closed 1798874204.653 (+0.235): compiz goes on
+TIP-END
+2027-01-02T07:16:46Z shell 66f97f8a
+closed 0.014 s before the pointer stood; first change after that: icons 0.07, corner none, beside none
+   index -1 in the journal: 0; compiz 2857 with the shell plugin
+closed 0.014 s before the pointer stood; first change after that: icons 0.04, corner none, beside none
+   index -1 in the journal: 0; compiz 2857 with the shell plugin
+closed 0.059 s before the pointer stood; first change after that: icons 0.06, corner 0.04, beside none
+   index -1 in the journal: 0; compiz 2857 with the shell plugin
+closed 0.107 s before the pointer stood; first change after that: icons 0.06, corner none, beside none
+   index -1 in the journal: 0; compiz 2857 with the shell plugin
+closed 0.216 s before the pointer stood; first change after that: icons none, corner none, beside none
+   index -1 in the journal: 0; compiz 2857 with the shell plugin
+Invalid monitor index, this boot: 0
+compiz 2857 with the shell plugin
+No new crash file in this boot.

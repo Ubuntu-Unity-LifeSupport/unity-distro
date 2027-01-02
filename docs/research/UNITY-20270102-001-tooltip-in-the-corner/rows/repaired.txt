@@ -1,0 +1,18 @@
+target-desktop-2, 2 January 2027, +unity36 with the shell plugin built from d63a46c1 (shell 0379c634; no optimisation, with the library's check)
+
+tiplook.sh, 05:30Z: control once, closed twice, compiz goes on in all. Picture repaired-closed.png (the second): the tooltip is beside the icon. It was shown while the icons were still moving, so this picture alone does not show that the pointer had lost the icon.
+
+tip.sh above 4 0.05 0.2, began 05:31:21Z (from try 2 on XTerm itself is under the pointer)
+try 1: pointer 1798867886.421, closed 1798867886.495 (+0.074): compiz goes on
+try 2: pointer 1798867890.176, closed 1798867890.414 (+0.238): compiz goes on
+try 3: pointer 1798867894.201, closed 1798867894.286 (+0.085): compiz goes on
+try 4: pointer 1798867897.973, closed 1798867898.254 (+0.281): compiz goes on
+
+tipevent.sh 0 0 0.05 0.1 0.2, began 05:32:03Z: XTerm above is closed just before the pointer stands on the calculator. Seconds after that until the first change, looked at for 1.6 s. "corner" is also the place of the window's title in the panel, which changes when XTerm goes.
+closed 0.012 s before: icons 0.13, corner 0.05, beside the icon none
+closed 0.013 s before: icons 0.06, corner 0.06, beside the icon none
+closed 0.068 s before: icons 0.06, corner none, beside the icon none
+closed 0.191 s before: icons 0.03, corner none, beside the icon none
+closed 0.207 s before: icons none, corner none, beside the icon none (the icons had moved before)
+
+journal of compiz, this boot: "Invalid monitor index" 0 times. No new crash file.
