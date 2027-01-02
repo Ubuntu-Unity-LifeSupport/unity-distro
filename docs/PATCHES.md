@@ -945,4 +945,4 @@ unity-tweak-tool 0.0.7+-0ubuntu12+unity1 (UNITY-20261223-010; first version from
 
 | Package | Patch / change | What it does | Upstream | Where | Status |
 |---|---|---|---|---|---|
-| unity-tweak-tool | `List the themes that have no gtk-2.0 folder` (+unity1, `6a2c03f`, UNITY-20261223-010) | Ambiance and Radiance can be chosen again under Appearance, Theme. | issue 193 of the Ubuntu Unity tracker (report) | [`research/UNITY-20261223-010-classic-themes/`](research/UNITY-20261223-010-classic-themes/) | built |
+| unity-tweak-tool | `List the themes that have no gtk-2.0 folder` (+unity1, `6a2c03f`, UNITY-20261223-010) | Ambiance and Radiance can be chosen again under Appearance, Theme. | issue 193 of the Ubuntu Unity tracker (report) | [`research/UNITY-20261223-010-classic-themes/`](research/UNITY-20261223-010-classic-themes/) | published |
