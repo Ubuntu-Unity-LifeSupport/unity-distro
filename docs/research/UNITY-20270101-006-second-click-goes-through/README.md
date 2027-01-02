@@ -67,6 +67,7 @@ unity +unity36 from the gate build, installed over +unity34; the running library
 | drag out of the Dash twice, then double clicks | no small window left; 3 of 3 clean |
 | after the shell was loaded again, twice | 6 of 6 clean |
 | right click on a program or a file | starts nothing, as with +unity34 |
+| UNITY-20270101-005: a program pinned from a file on the desktop, log out, log in | still pinned, starts at a click; the one from `~/.local/share/applications` too |
 
 The list of `scripts/smoke.sh` is that of +unity34. No new crash file, no failed unit.
 
