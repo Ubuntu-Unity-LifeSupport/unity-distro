@@ -958,3 +958,10 @@ unity-tweak-tool 0.0.7+-0ubuntu12+unity1 (UNITY-20261223-010; first version from
 | Package | Patch / change | What it does | Upstream | Where | Status |
 |---|---|---|---|---|---|
 | unity-tweak-tool | `List the themes that have no gtk-2.0 folder` (+unity1, `6a2c03f`, UNITY-20261223-010) | Ambiance and Radiance can be chosen again under Appearance, Theme. | issue 193 of the Ubuntu Unity tracker (report) | [`research/UNITY-20261223-010-classic-themes/`](research/UNITY-20261223-010-classic-themes/) | published |
+
+unity-control-center 15.04.0+23.04.20230220-0ubuntu13+unity9 (UNITY-20260927-017). Source commit `a42a51e` on Ubuntu-Unity-LifeSupport/unity-control-center branch `a/UNITY-20260927-017`, on the published +unity8 `57310ad`.
+
+| Package | Patch / change | What it does | Upstream | Where | Status |
+|---|---|---|---|---|---|
+| unity-control-center | `shell: translate the name of the page Security & Privacy` and `shell: break the long name ...` (+unity9, `6b2d82d`, `cb45a04`, UNITY-20260927-017) | The page has a Russian and a Ukrainian name and description, shown whole and found by the search; also the description of Sharing, and "Appearance". | none (ours) | [`research/UNITY-20260927-017-security-privacy-name/`](research/UNITY-20260927-017-security-privacy-name/) | built |
+| unity-control-center | `shell: keep the overview within the height of the screen` (+unity9, `a7f1e96`, UNITY-20260927-017) | On screens of 800 or 768 lines the window ended below the screen and in Russian the last names could not be read; now the overview scrolls. | none (ours) | the same | built |
