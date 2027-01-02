@@ -1,0 +1,81 @@
+== R7 the session's programs, 6.4.2-1+unity15
+23:19:34 login after 26 s, cinnamon-session 6.4.2-1+unity15
+1c1
+< at-spi2-registr=1
+---
+> (sd-pam)=1
+2a3
+> at-spi2-registr=1
+6c7
+< bash=1
+---
+> bash=2
+21,24d21
+< gvfsd=1
+< gvfsd-fuse=1
+< gvfsd-metadata=1
+< gvfsd-trash=1
+28a26,29
+> gvfsd=1
+> gvfsd-fuse=1
+> gvfsd-metadata=1
+> gvfsd-trash=1
+56d56
+< (sd-pam)=1
+== R4 commands at a real login
+23:20:02 login after 28 s, cinnamon-session 6.4.2-1+unity15
+   zz00     ran 1; want ['a', 'b'] got [['a', 'b']] by systemd
+   zz01     ran 1; want ['a  b'] got [['a  b']] by systemd
+   zz02     ran 1; want ['a  b'] got [['a  b']] by systemd
+   zz03     ran 1; want ['a "b" c'] got [['a "b" c']] by systemd
+   zz04     ran 1; want ['a \\"b\\"'] got [['a \\"b\\"']] by unity-session.service
+   zz05     ran 1; want ['$HOME'] got [['$HOME']] by unity-session.service
+   zz06     ran 1; want ['$HOME'] got [['$HOME']] by unity-session.service
+   zz07     ran 1; want ['$HOME'] got [['$HOME']] by unity-session.service
+   zz08     ran 1; want ['$HOME'] got [['$HOME']] by unity-session.service
+   zz09     ran 1; want ['`date`'] got [['`date`']] by unity-session.service
+   zz10     ran 1; want ['`date`'] got [['`date`']] by unity-session.service
+   zz11     ran 1; want ['ab'] got [['ab']] by systemd
+   zz12     ran 1; want ['a b'] got [['a b']] by systemd
+   zz13     ran 1; want ['a\\b'] got [['a\\b']] by unity-session.service
+   zz14     ran 1; want ['a\\b'] got [['a\\b']] by unity-session.service
+   zz15     ran 1; want ['a\\nb'] got [['a\\nb']] by unity-session.service
+   zz16     ran 1; want ['a#b'] got [['a#b']] by systemd
+   zz17     ran 1; want ['#a'] got [['#a']] by systemd
+   zz18     ran 1; want ['#a'] got [['#a']] by systemd
+   zz19     ran 1; want ['100%'] got [['100%']] by systemd
+   zz20     ran 1; want ['/home/mike/x'] got [['/home/mike/x']] by systemd
+   zz21     ran 1; want ['*'] got [['*']] by systemd
+   zz22     ran 1; want ['a;b'] got [['a;b']] by systemd
+   zz23     ran 1; want [';', 'b'] got [[';', 'b']] by systemd
+   zz24     ran 1; want ['', 'b'] got [['', 'b']] by systemd
+   zz25     ran 1; want ['Рабочий стол'] got [['Рабочий стол']] by systemd
+   zz26     ran 1; want ['a=b'] got [['a=b']] by systemd
+   zz27     ran 1; want ['$$'] got [['$$']] by unity-session.service
+   zz28     ran 1; want ['--', '-x'] got [['--', '-x']] by systemd
+   zzgnome  ran 0; want ['$HOME'] got [] by 
+   zzover1  ran 1; want ['$user'] got [['$user']] by unity-session.service
+   zzover2  ran 1; want ['plain'] got [['plain']] by systemd
+!! zzphase  ran 1; want ['$HOME'] got [['\\$HOME']] by systemd
+new right: 32 of 33
+== R4 second login
+23:20:29 login after 28 s, cinnamon-session 6.4.2-1+unity15
+new2 right: 32 of 33
+== R5 an entry changed between logins: plain, dollar, plain
+23:20:56 login after 27 s, cinnamon-session 6.4.2-1+unity15
+   zz05     ran 1; want ['plain'] got [['plain']] by systemd
+plain right: 1 of 1
+23:21:22 login after 26 s, cinnamon-session 6.4.2-1+unity15
+   zz05     ran 1; want ['$HOME'] got [['$HOME']] by unity-session.service
+$HOME right: 1 of 1
+23:21:47 login after 25 s, cinnamon-session 6.4.2-1+unity15
+   zz05     ran 1; want ['plain'] got [['plain']] by systemd
+plain right: 1 of 1
+23:22:11 login after 25 s, cinnamon-session 6.4.2-1+unity15
+logout 1: loop pids '68090 ', session manager gone after 0.1 s, loop afterwards ''
+23:22:39 login after 25 s, cinnamon-session 6.4.2-1+unity15
+logout 2: loop pids '70553 ', session manager gone after 0.1 s, loop afterwards ''
+23:23:06 login after 25 s, cinnamon-session 6.4.2-1+unity15
+logout 3: loop pids '73164 ', session manager gone after 0.1 s, loop afterwards ''
+23:23:34 login after 25 s, cinnamon-session 6.4.2-1+unity15
+-rw-r-----  1 mike    whoopsie   978076 2027-01-02_00:36:58 _usr_lib_x86_64-linux-gnu_cinnamon-session_cinnamon-session-binary.1000.crash

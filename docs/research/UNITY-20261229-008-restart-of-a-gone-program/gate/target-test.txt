@@ -1,0 +1,9 @@
+UNITY-20261229-008: target test of cinnamon-session 6.4.2-1+unity15, target-desktop, 2027-01-01
+
+The gated build (package commit 84d1323, built 2027-01-01 23:06-23:17 UTC). sha256 of the packages copied to the target and installed there, equal to the build manifest:
+db63ddf818a6d9d5551506cc9dac3445df20148f9e120f999192ee2afd5c0684  cinnamon-session-common_6.4.2-1+unity15_all.deb
+1913b5d6664d5d5c7ae14bb52c9234deac181c50e498e3a0dc7faa43a05e2f24  cinnamon-session_6.4.2-1+unity15_amd64.deb
+cinnamon-session-binary that ran equals the file in the package: sha256 ec2b66be87aab348f4d6be2278d1d98bda0e5e77488b8e8bef4ea2fa6c47ab64
+
+Installed with apt-get install --no-remove in the running session, on the published stack of 2027-01-01 with the candidate unity +unity35.
+Results: README.md, "Tests and rows"; outputs in rows/. smoke.sh: rc 0.

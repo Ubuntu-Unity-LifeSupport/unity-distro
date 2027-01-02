@@ -1,0 +1,20 @@
+UNITY-20261223-010: target test of unity-tweak-tool 0.0.7+-0ubuntu12+unity1 (source 570bec6), target-desktop, 2027-01-02, 02:55Z to 03:04Z
+
+The built package itself, sha256 taken on target:
+  14f38a8fcb683f2e0a8dbe72177796dc74666d73c5820384856d2d84c7b1bb57  unity-tweak-tool_0.0.7+-0ubuntu12+unity1_all.deb
+
+stackcmp.py after the rows: 60 packages of ours installed, 0 differ from the published ones. Steps, raw outputs and pictures are in the card.
+
+The .deb against Ubuntu's: the one word, changelog, version; 9 pictures with the same points and other bytes; "|| true" after py3compile in the postinst     PASS
+The list of themes: Ambiance, Radiance, Yaru, Yaru-dark, no others                                              twice   PASS
+Ambiance and Radiance chosen by a click: both settings follow, the desktop changes at once                      once each  PASS
+New login, Files, Firefox, lock screen with each theme                                                          once each  PASS
+LibreOffice with each theme and light icons: all icons clear                                                    once each  PASS
+LibreOffice with a light theme and the default dark icons: about half of the two toolbars hardly seen (bold, italic, alignment, undo), met by
+    one click from our dark default; the same with light Yaru, which the tool offered before                      not new
+"Restore defaults": Yaru-dark, the brush is there                                                               once    PASS
+Back to 0.0.7+-0ubuntu12 and forward again: nothing removed, dpkg -V silent                                     once    PASS
+
+The rows are the implementer's. Every end of a program was the tester's own signal. This package has no tests in its build.
+
+NOT TESTED: a theme of the person's own in ~/.themes; the login screen after a restart of the machine; old GTK 2 programs; real hardware.

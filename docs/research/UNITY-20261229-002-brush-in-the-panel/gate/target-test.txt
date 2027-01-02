@@ -1,0 +1,22 @@
+UNITY-20261229-002: target test of unity-indicator-appearance 1.2build1+unity1 (source 0a4ec11), target-desktop, 2027-01-02, 02:49Z to 03:03Z and 03:09Z to 03:14Z
+
+The built package itself, sha256 taken on target:
+  037bc98f6502631a635254daa4891352efdab059f95fb897eccb2b8d9ac3257f  unity-indicator-appearance_1.2build1+unity1_all.deb
+
+stackcmp.py after the rows: 60 packages of ours installed, 0 differ from the published ones. Steps, raw outputs and pictures are in the card.
+
+The .deb against Ubuntu's: the two lines, changelog, version; names and modes the same                                   PASS
+Upgrade inside a session: 1 upgraded, 0 removed, one process, the brush is there                                once    PASS
+New login: started by systemd, one process, the brush is there, the installed program is the one in the .deb    once    PASS
+20 changes light/dark of both themes: there after each                                                          20x     PASS
+Another look and back, windows first, icons second: there (before the repair hidden, 3 of 3)                    3x      PASS
+Killed by the tester: back after 1.3 and 1.4 s, in the panel                                                    2x      PASS
+Switched off by the person (the page's small file; a full copy): not started at the next login; on again: there  once each  PASS
+Panel service restarted twice, the shell once: the same process, the brush is there                             3x      PASS
+Back to 1.2build1 and forward again: nothing removed, configuration file both ways, dpkg -V silent              once    PASS
+Programs of the session before and after a fresh login with both new packages (smoke.sh): the same              once    PASS
+With a copy of the autostart entry without the delay, before the package: cold start of the machine, there      3x      PASS
+
+The rows are the implementer's. Every end of a program was the tester's own signal. This package has no tests in its build.
+
+NOT TESTED: a cold start with the package itself; other desktops; real hardware.

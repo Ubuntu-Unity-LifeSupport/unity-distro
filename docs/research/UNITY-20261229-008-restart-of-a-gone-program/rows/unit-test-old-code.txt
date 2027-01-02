@@ -1,0 +1,17 @@
+== published +unity14
+INFO: Reading csm-marshal.list...
+INFO: Reading csm-marshal.list...
+-- ended
+# DEBUG: Starting app: /org/gnome/SessionManager/App1
+# DEBUG: CsmAutostartApp: starting program.desktop: command=/tmp/csm-autostart-app-EE8503/program startup-id=test-startup-id
+not ok /autostart-app/restart-ended-program - GLib-FATAL-WARNING: GError set over the top of a previous GError or uninitialized memory. This indicates a bug in someone's code. You must ensure an error is NULL before it's set. The overwriting error message was: Unable to start application: Program ‘/tmp/csm-autostart-app-EE8503/program’ not found in $PATH
+Bail out!
+rc 134
+-- running
+# DEBUG: CsmAutostartApp: starting program.desktop: command=/tmp/csm-autostart-app-ERWA13/program startup-id=test-startup-id
+ok 1 /autostart-app/restart-running-program
+# End of autostart-app tests
+1..1
+rc 0
+-- valgrind
+not ok /autostart-app/restart-ended-program - GLib-FATAL-WARNING: GError set over the top of a previous GError or uninitialized memory. This indicates a bug in someone's code. You must ensure an error is NULL before it's set. The overwriting error message was: Unable to start application: Program ‘/tmp/csm-autostart-app-5SQ503/program’ not found in $PATH

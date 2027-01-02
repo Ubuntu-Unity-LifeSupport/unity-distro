@@ -1,0 +1,29 @@
+{
+  "task_id": "UNITY-20261223-010",
+  "package": "unity-tweak-tool",
+  "target_series": "resolute",
+  "candidate_version": "0.0.7+-0ubuntu12+unity1",
+  "source_commit": "570bec628e0e01bf27240e7855f35bf79d1e8393",
+  "source_provenance": "PUSHED",
+  "source_remote_ref": "origin/a/UNITY-20261223-010",
+  "version_safety": "SAFE",
+  "version_check": "docs/research/UNITY-20261223-010-classic-themes/gate/version-check.json",
+  "verification_result": "PASS",
+  "verification_scope": "FIRST PUBLICATION of this source by us. The postinst differs from Ubuntu's by '|| true' after py3compile, probably from a newer dh-python; the change itself has no maintainer script. PASS in the second round: package compared with Ubuntu's, source, card and raw files read, pictures looked at. The verifier operated no machine; the rows on target are the implementer's. NOT TESTED: a theme of the person's own in ~/.themes; the login screen after a restart of the machine; old GTK 2 programs; real hardware.",
+  "verification_reason": "",
+  "peer_notice": "ACK",
+  "patch_and_decision_docs": true,
+  "decision_required": false,
+  "target_test": {
+    "record": "docs/research/UNITY-20261223-010-classic-themes/gate/target-test.txt",
+    "debs": {
+      "unity-tweak-tool_0.0.7+-0ubuntu12+unity1_all.deb": "14f38a8fcb683f2e0a8dbe72177796dc74666d73c5820384856d2d84c7b1bb57"
+    }
+  },
+  "tested_build": "this_build",
+  "evidence": {
+    "evidence_card": "docs/research/UNITY-20261223-010-classic-themes/README.md",
+    "verification_record": "docs/research/UNITY-20261223-010-classic-themes/verifier.md",
+    "patch_record": "docs/PATCHES.md"
+  }
+}

@@ -1,0 +1,39 @@
+   X a b                  GLib ['a', 'b']                   systemd ['a', 'b']                   rule: systemd 
+   X "a  b"               GLib ['a  b']                     systemd ['a  b']                     rule: systemd 
+   X 'a  b'               GLib ['a  b']                     systemd ['a  b']                     rule: systemd 
+!= X "a \"b\" c"          GLib 'refused: Key file contains key “Exec” which has a value tha' systemd 'not started'                rule: systemd    <-- RULE WRONG
+   X "a \\"b\\" c"        GLib ['a "b" c']                  systemd ['a "b" c']                  rule: systemd 
+!= X 'a \"b\"'            GLib 'refused: Key file contains key “Exec” which has a value tha' systemd 'not started'                rule: systemd    <-- RULE WRONG
+!= X 'a \\"b\\"'          GLib ['a \\"b\\"']                systemd ['a "b"']                    rule: keep 
+!= X $HOME                GLib ['$HOME']                    systemd ['\\$HOME']                  rule: keep 
+!= X "$HOME"              GLib ['$HOME']                    systemd ['\\$HOME']                  rule: keep 
+!= X '$HOME'              GLib ['$HOME']                    systemd ['\\$HOME']                  rule: keep 
+!= X "\$HOME"             GLib 'refused: Key file contains key “Exec” which has a value tha' systemd 'not started'                rule: systemd    <-- RULE WRONG
+!= X "\\$HOME"            GLib ['$HOME']                    systemd ['\\$HOME']                  rule: keep 
+!= X `date`               GLib ['`date`']                   systemd ['\\`date\\`']               rule: keep 
+!= X "\\`date\\`"         GLib ['`date`']                   systemd ['\\`date\\`']               rule: keep 
+   X a\\b                 GLib ['ab']                       systemd ['ab']                       rule: systemd 
+   X a\\ b                GLib ['a b']                      systemd ['a b']                      rule: systemd 
+!= X "a\\\\b"             GLib ['a\\b']                     systemd ['a\x08']                    rule: keep 
+!= X 'a\\b'               GLib ['a\\b']                     systemd ['ab']                       rule: keep 
+!= X "a\\nb"              GLib ['a\\nb']                    systemd ['anb']                      rule: keep 
+   X a#b                  GLib ['a#b']                      systemd ['a#b']                      rule: systemd 
+!= X #a                   GLib []                           systemd ['#a']                       rule: systemd    <-- RULE WRONG
+   X "#a"                 GLib ['#a']                       systemd ['#a']                       rule: systemd 
+   X +%H                  GLib ['+%H']                      systemd ['+%H']                      rule: systemd 
+   X +%%H                 GLib ['+%H']                      systemd ['+%H']                      rule: systemd 
+   X 100%                 GLib ['100%']                     systemd ['100%']                     rule: systemd 
+   X 100%%                GLib ['100%']                     systemd ['100%']                     rule: systemd 
+!= X ~/x                  GLib ['~/x']                      systemd ['/home/mike/x']             rule: systemd    <-- RULE WRONG
+!= X "~/x"                GLib ['~/x']                      systemd ['/home/mike/x']             rule: systemd    <-- RULE WRONG
+   X *                    GLib ['*']                        systemd ['*']                        rule: systemd 
+   X "a;b"                GLib ['a;b']                      systemd ['a;b']                      rule: systemd 
+   X ; b                  GLib [';', 'b']                   systemd [';', 'b']                   rule: systemd 
+   X "" b                 GLib ['', 'b']                    systemd ['', 'b']                    rule: systemd 
+   X "Рабочий стол"       GLib ['Рабочий стол']             systemd ['Рабочий стол']             rule: systemd 
+   X a=b                  GLib ['a=b']                      systemd ['a=b']                      rule: systemd 
+   X "it's"               GLib ["it's"]                     systemd ["it's"]                     rule: systemd 
+   X {a}                  GLib ['{a}']                      systemd ['{a}']                      rule: systemd 
+!= X "$$"                 GLib ['$$']                       systemd ['\\$\\$']                   rule: keep 
+   X -- -x                GLib ['--', '-x']                 systemd ['--', '-x']                 rule: systemd 
+rule wrong in 6 of 38

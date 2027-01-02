@@ -1,0 +1,30 @@
+login without Delay: ActiveState=active SubState=running ExitType=cgroup Restart=on-failure NRestarts=0 
+     24913 1298 python3 python3 /usr/bin/unity-indicator-appearance 
+     25314 24913 ld-linux-x86-64 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/python3
+      Active shown
+-- killed wrapper (24913): new process after 1.1 s (yes); ActiveState=active SubState=running ExitType=cgroup Restart=on-failure NRestarts=1 
+     26390 1298 python3 python3 /usr/bin/unity-indicator-appearance 
+     26410 26390 ld-linux-x86-64 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/python3
+      Active shown
+-- killed child (26410): new process after 18.0 s (NONE in 15 s); ActiveState=active SubState=running ExitType=cgroup Restart=on-failure NRestarts=1 
+     26390 1298 python3 python3 /usr/bin/unity-indicator-appearance 
+      Active shown
+only one process, wrapper
+-- killed wrapper (26390): new process after 1.2 s (yes); ActiveState=active SubState=running ExitType=cgroup Restart=on-failure NRestarts=2 
+     27553 1298 python3 python3 /usr/bin/unity-indicator-appearance 
+     27573 27553 ld-linux-x86-64 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/python3
+      Active shown
+-- killed child (27573): new process after 18.0 s (NONE in 15 s); ActiveState=active SubState=running ExitType=cgroup Restart=on-failure NRestarts=2 
+     27553 1298 python3 python3 /usr/bin/unity-indicator-appearance 
+      Active shown
+-- logout: does it come back while the session ends?
+січ 02 02:58:08.118518 mike-virtualbox systemd[1298]: app-unity\x2dindicator\x2dappearance@autostart.service: Main process exited, code=exited, status=1/FAILURE
+січ 02 02:58:08.118663 mike-virtualbox systemd[1298]: app-unity\x2dindicator\x2dappearance@autostart.service: Failed with result 'exit-code'.
+січ 02 02:58:13.720474 mike-virtualbox systemd[1298]: Starting app-unity\x2dindicator\x2dappearance@autostart.service - Unity Indicator Appearance...
+січ 02 02:58:14.277657 mike-virtualbox systemd[1298]: app-unity\x2dindicator\x2dappearance@autostart.service: Skipped due to 'exec-condition'.
+січ 02 02:58:14.278795 mike-virtualbox systemd[1298]: Condition check resulted in app-unity\x2dindicator\x2dappearance@autostart.service - Unity Indicator Appearance being skipped.
+січ 02 02:58:17.606859 mike-virtualbox unity-indicator-appearance[30304]: libayatana-appindicator is deprecated. Please use libayatana-appindicator-glib in newly written code.
+file away again: 0; ActiveState=inactive SubState=dead ExitType=cgroup Restart=on-failure NRestarts=0 
+     30304 29578 python3 python3 /usr/bin/unity-indicator-appearance 
+     30531 30304 ld-linux-x86-64 /lib64/ld-linux-x86-64.so.2 /usr/lib/x86_64-linux-gnu/libgtk-nocsd.so.0 /usr/bin/python3
+      Active shown
