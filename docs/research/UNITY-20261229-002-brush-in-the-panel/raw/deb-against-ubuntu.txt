@@ -1,0 +1,38 @@
+== modes and names
+same
+== content
+Files /tmp/claude-1000/-home-claude/d31cb586-8594-4ec3-b37b-c4e4bf6e105b/scratchpad/cmp1/old/etc/xdg/autostart/unity-indicator-appearance.desktop and /tmp/claude-1000/-home-claude/d31cb586-8594-4ec3-b37b-c4e4bf6e105b/scratchpad/cmp1/new/etc/xdg/autostart/unity-indicator-appearance.desktop differ
+Files /tmp/claude-1000/-home-claude/d31cb586-8594-4ec3-b37b-c4e4bf6e105b/scratchpad/cmp1/old/usr/bin/unity-indicator-appearance and /tmp/claude-1000/-home-claude/d31cb586-8594-4ec3-b37b-c4e4bf6e105b/scratchpad/cmp1/new/usr/bin/unity-indicator-appearance differ
+Files /tmp/claude-1000/-home-claude/d31cb586-8594-4ec3-b37b-c4e4bf6e105b/scratchpad/cmp1/old/usr/share/doc/unity-indicator-appearance/changelog.gz and /tmp/claude-1000/-home-claude/d31cb586-8594-4ec3-b37b-c4e4bf6e105b/scratchpad/cmp1/new/usr/share/doc/unity-indicator-appearance/changelog.gz differ
+diff -r -u /tmp/claude-1000/-home-claude/d31cb586-8594-4ec3-b37b-c4e4bf6e105b/scratchpad/cmp1/old/etc/xdg/autostart/unity-indicator-appearance.desktop /tmp/claude-1000/-home-claude/d31cb586-8594-4ec3-b37b-c4e4bf6e105b/scratchpad/cmp1/new/etc/xdg/autostart/unity-indicator-appearance.desktop
+--- /tmp/claude-1000/-home-claude/d31cb586-8594-4ec3-b37b-c4e4bf6e105b/scratchpad/cmp1/old/etc/xdg/autostart/unity-indicator-appearance.desktop	2022-09-09 15:48:48.000000000 +0000
++++ /tmp/claude-1000/-home-claude/d31cb586-8594-4ec3-b37b-c4e4bf6e105b/scratchpad/cmp1/new/etc/xdg/autostart/unity-indicator-appearance.desktop	2027-01-02 02:37:04.000000000 +0000
+@@ -5,5 +5,4 @@
+ Exec=unity-indicator-appearance
+ OnlyShowIn=Unity
+ X-GNOME-AutoRestart=true
+-X-GNOME-Autostart-Delay=2
+ NoDisplay=false
+\ No newline at end of file
+diff -r -u /tmp/claude-1000/-home-claude/d31cb586-8594-4ec3-b37b-c4e4bf6e105b/scratchpad/cmp1/old/usr/bin/unity-indicator-appearance /tmp/claude-1000/-home-claude/d31cb586-8594-4ec3-b37b-c4e4bf6e105b/scratchpad/cmp1/new/usr/bin/unity-indicator-appearance
+--- /tmp/claude-1000/-home-claude/d31cb586-8594-4ec3-b37b-c4e4bf6e105b/scratchpad/cmp1/old/usr/bin/unity-indicator-appearance	2022-09-09 15:39:17.000000000 +0000
++++ /tmp/claude-1000/-home-claude/d31cb586-8594-4ec3-b37b-c4e4bf6e105b/scratchpad/cmp1/new/usr/bin/unity-indicator-appearance	2027-01-02 02:37:04.000000000 +0000
+@@ -29,6 +29,7 @@
+     indicator.set_menu(build_menu())
+     update_menu_status(appearance_settings, None)
+     appearance_settings.connect('changed::gtk-theme', update_menu_status)
++    appearance_settings.connect('changed::icon-theme', update_menu_status)
+     notify.init(APPINDICATOR_ID)
+     gtk.main()
+ 
+== control
+diff -r -u -x md5sums /tmp/claude-1000/-home-claude/d31cb586-8594-4ec3-b37b-c4e4bf6e105b/scratchpad/cmp1/oc/control /tmp/claude-1000/-home-claude/d31cb586-8594-4ec3-b37b-c4e4bf6e105b/scratchpad/cmp1/nc/control
+--- /tmp/claude-1000/-home-claude/d31cb586-8594-4ec3-b37b-c4e4bf6e105b/scratchpad/cmp1/oc/control	2026-01-12 16:33:48.000000000 +0000
++++ /tmp/claude-1000/-home-claude/d31cb586-8594-4ec3-b37b-c4e4bf6e105b/scratchpad/cmp1/nc/control	2027-01-02 02:37:04.000000000 +0000
+@@ -1,5 +1,5 @@
+ Package: unity-indicator-appearance
+-Version: 1.2build1
++Version: 1.2build1+unity1
+ Architecture: all
+ Maintainer: Rudra Saraswat <rs2009@ubuntu.com>
+ Installed-Size: 28
