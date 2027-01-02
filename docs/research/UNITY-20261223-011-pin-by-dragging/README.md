@@ -1,0 +1,75 @@
+# UNITY-20261223-011: a program can be pinned again by dragging it to the Launcher
+
+Step 1, programs. Files onto the icons are step 2 and not in here. NOT PUBLISHED.
+
+## What a person sees
+A program dragged from the Dash, or a desktop file from the file manager, onto the Launcher: a gap opens between the icons, and the program is pinned there. In the published version the icon follows the pointer, nothing opens and nothing is pinned (`pictures/1-whole-movement.png` shows the new one).
+
+- The pointer says yes only while the gap is open. Over the trash and the Ubuntu button it closes.
+- Programs that run without being pinned stand below the pinned ones. So the gap opens above them (decided by the maintainer, 2 January 2027), also when the pointer is on them or in the empty space below (`pictures/2-pointer-in-the-empty-space.png`). A person who already has a pin below the running programs can drop beside it.
+- An icon that is there already moves to the gap.
+- A hidden Launcher comes out for a program (`pictures/5-hidden-launcher-comes-out.png`).
+- Any other file, and two or more at once, change nothing in the Launcher.
+
+**Which desktop files:** those in the applications directories, and those in one's own home that belong to the person, are marked as executable and cannot be changed by others. For a file of one's own: a double click on it in Nemo, "Mark as Trusted", then drag it. A pinned entry is started later without a question, so somebody has to have said yes once.
+
+## Cause
+The functions of the Launcher for a drag were emptied when Unity 7.7 came into Ubuntu (23.04). c4pp4 (gentoo-unity7) found the way back first; the lines are Unity's own of 7.6.0.
+
+## Repair
+`83978d82` (which files, the data of a drag) and `82c1f084` (the drag) on +unity37. The rows were run before the move to +unity37, where they were `4924dd97` and `749951cb` on `99a27a17`; the code is the same. Different from 7.6:
+- The gap is tied to the half of the icon the pointer is on. In 7.6 it changed sides at every pixel, and the drop could land on the other side of what was shown.
+- `ReorderBefore` of the model can leave the gap on the wrong side when the numbers of two icons follow each other; it is put right afterwards. The model is as it was.
+- The gap waits 0.5 s for a drop that comes after nux has noticed the released button.
+- The data of a drag are copied, and may be missing. The old code went on with an old string then.
+- After an accepted drop nux keeps a reference to the Launcher. It is let go when the shell is taken down. Without this the next reload of the shell showed no pinned program at all, and the next save would have lost them (`rows/reloads-before-the-repair.txt`).
+- A monitor may go during a drag, with its Launcher; 7.6 called the missing one.
+- The data of a drag that was never announced are forgotten when it leaves the Launcher.
+- For a file it does not take, the Launcher now tells the source "no"; in the published version it says nothing.
+
+Tried and taken back: starting programs at the place the saved list gives them. After the ordinary "Lock to Launcher" they came up above the icon just pinned.
+
+## Tests
+Launcher 60, which files 14, controller 91, all passed. `DragAndDrop_SingleLauncher` of the controller is left out: it aborts in its own set-up, on the published code too. The package build runs only those that need no display, of the new ones `test-pinnable-path`.
+
+With the checks for a missing monitor taken out, `DragAndDrop_MonitorGoesDuringTheDrag` aborts. Two monitors are shown by unit tests only, there is no second one here. Nux' reference to the Launcher has no unit test, the reload rows show it.
+
+## Rows on target-desktop-2, 2 January 2027
+The shell plugin from the test root in the place of the package's, +unity36 otherwise. Run again with exactly `749951cb` (`rows/final-749951cb.txt`): the places, with and without running programs, own files, two files, the text file, a pin below the running programs, the icon that moves, the hidden Launcher, the Launcher at the bottom, reloads after a drop. Only with earlier states of this change: Firefox, scale 2, the twenty quick drops, the double clicks, the reload during a drag, lock, log out and in. They are due with the package.
+
+| row | published +unity36 | with the change |
+|---|---|---|
+| XTerm from the Dash to 13 places | nothing pinned, no gap (one place, 1 January) | 13 of 13 as wanted (`rows/places.txt`) |
+| the same with two running programs, 5 places | | 5 of 5 |
+| log out, log in, the running programs started by hand | | the pin stays above them, starts at a click |
+| Firefox (a snap): drop, log in, click | | there, starts |
+| own file marked as executable, also with a space and Cyrillic letters | nothing pinned | pinned, there after a login |
+| not marked; a text file; two files at once | nothing | nothing |
+| a text file across the Launcher into an editor | | opens there |
+| twenty quick drops | | 20 of 20 |
+| hidden Launcher, the pointer at the very edge | does not come out | comes out, pinned; not for a text file |
+| Launcher at the bottom; scale 2, folded | | 4 of 4; 3 of 3 |
+| double click in the Dash right after a drop or a refusal | | clean, 6 of 6 |
+| shell loaded again after a drop, icons and setting counted | 5 icons (drag refused) | the same number as before, each time |
+| shell loaded again while the drag stands | | 5 icons, nothing pinned |
+| lock and unlock, log out and in after drops | | 8 icons, 8 in the setting |
+
+Details: `rows/others.txt`. Crash files of compiz from between two series before 08:40 UTC of 2 January were not kept; the log of apport has none that is not known. No new crash file with the final code. The first trial plugin ended once by an abort, see UNITY-20270102-001.
+
+## It needs nux +unity4
+With the nux before, a drag from a Qt program over the Launcher can count as the program that was dropped there last, a text file too (UNITY-20270102-010). So the package `unity` depends on that version.
+
+## Limits
+- Escape does not end a drag out of the Dash, it empties the search. Let go over the trash or beside the Launcher. From Nemo Escape works.
+- A second drag out of the Dash that begins within about half a second after a drop is lost (nux, UNITY-20270102-004).
+- No place between two running programs that are not pinned.
+- With no unpinned program running, a drop after the last pin is saved behind the entry for running programs. After a reload of the shell, programs running by then stand above that pin.
+- A second drag begun within 0.2 s of the first can be taken for the first one (by reading).
+- If the saved list changes while the pointer stands still over the gap, the pin can land at an end (by reading).
+- A pin is not checked again after the drop. An unpacked archive can bring the executable mark along, as in the file manager.
+- The check of the mode does not see access lists, other members of the private group, or who may write to the directory.
+- Files below a directory `snap`, and names with a percent sign, are refused: they would be lost at the next login.
+- A source that gives no data at the start can hold the shell for up to 2.5 s at the entry onto the Launcher.
+- Disk icons cannot be dragged there; nothing was found that sends such a drag.
+
+Not tested: two monitors, Flatpak, a lock during a drag, real hardware.

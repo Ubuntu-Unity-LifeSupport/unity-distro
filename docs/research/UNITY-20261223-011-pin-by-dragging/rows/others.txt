@@ -1,0 +1,35 @@
+target-desktop-2, 2 January 2027, +unity36 with the shell plugin of this task, shell 379e4a9c (before the repair of the reload) unless another is named. Outputs of the scripts beside this file.
+
+nemo.sh, 05:59Z, after a reload of the shell, files dragged from the desktop:
+cyrillic: pinned application:///home/mike/Рабочий стол/Мой файл.desktop; marked: pinned application:///home/mike/Рабочий стол/marked.desktop; text onto Calc, text onto Writer, unmarked: nothing
+
+hidden.sh, 05:43Z: launcher out at rest: no
+marked: out on the way yes, at the edge after 2 s yes, after 4 s yes; pinned: yes; out 3 s after the pointer has gone: no (twice)
+text: out on the way no, at the edge after 2 s no, after 4 s no; pinned: no
+An earlier run at 05:42Z is void: the icons of the desktop move when the launcher hides, and the script dragged beside them.
+
+more.sh, 05:47 to 06:00Z
+two marked files at once: nothing pinned (twice)
+Escape over the gap in a drag out of the Dash, then let go: pinned; the Escape emptied the search (pictures not kept here)
+file from the desktop, Escape over the gap, then let go: nothing pinned (twice)
+XTerm pinned last, dragged from the Dash below the files icon: once in the list, after the files icon (the first run is void, it took hold of an empty place)
+a pin (Calc) stands below the running ones, drop in the empty space: after Calc
+LibreOffice Draw from the Dash: pinned
+twenty quick drops, let go at once on arrival: pinned 20 of 20
+
+second.sh, second drag out of the Dash after an accepted drop, both pinned or only the first:
+wait 3 s: both; 0.1: first; 0.3: first; 0.6: both; 1.2: both; 0.1: first; 3: both
+
+after.sh, a drop on the launcher (3) or a refusal over the trash (3), then a double click on a program in the Dash: started once, nothing below pressed, 6 of 6
+
+bottom.sh, launcher at the bottom, two unpinned programs run: left half of Calc: before it; right half: after it; empty space: before the running ones; trash: nothing
+scaledrag.sh, scale 2, the launcher folded: upper half of Calc: before it; lower half: after it; folded last icon: before it
+
+chain011.sh, 06:23Z, shell 90eca3fb (with the repair), after two files had been pinned by dragging:
+reload (1 counted): 7 icons, 7 in the setting; XTerm pinned from the Dash: 8 and 8; reload (1): 8 and 8; reload (1): 8 and 8
+lock by the key, password: 8 and 8. Log out, log in, 06:26Z: 8 and 8, same order
+In reloads-repaired.txt a line whose "starts" does not grow had no reload, as the profile was already set. Those lines count for nothing.
+
+Firefox, a snap, shell 90eca3fb: dragged from the Dash between the first two icons, 06:28Z: stored as firefox_firefox.desktop. Log out, log in: same place. One click: Firefox opens its window.
+
+across.sh, 06:30Z, shell 90eca3fb: rowtext.txt dragged from the desktop into an open editor window, once directly and twice with a stop of more than a second over the launcher: opened there 3 of 3, nothing pinned.
