@@ -1,6 +1,6 @@
 # UNITY-20270102-002: the panel's service crashes after a program with a tray icon has closed, when a screen reader is used
 
-NOT PUBLISHED.
+Goes out with unity +unity38. NOT PUBLISHED.
 
 ## What a person meets
 A screen reader, or any other program that reads what is on the screen through the accessibility interface, is in use. A program with an icon in the panel (an application indicator) is closed. When the next reader starts, `unity-panel-service` crashes. systemd starts it again, and the icons and menus of the panel come back. Without a reader it does not happen.
@@ -19,7 +19,7 @@ Read from two crash files, the first one and one of the rows below: both stop at
 - The file has not been changed in the later Ubuntu versions of unity 7 that we have, but for one test of the pointer in 2016, which a freed entry passes.
 
 ## Repair
-`b8284a0d`, on +unity37: when the entry is removed, its accessible object forgets the entry, lets go of the menu, is taken out of the menu's accessible object as its parent, and says "defunct" to the readers. All else in the file already knew what to do without an entry.
+`5aded16b` (in the rows still `b8284a0d`, the same patch), on +unity37: when the entry is removed, its accessible object forgets the entry, lets go of the menu, is taken out of the menu's accessible object as its parent, and says "defunct" to the readers. All else in the file already knew what to do without an entry.
 
 Nothing is done for an indicator that goes as a whole: its accessible object holds it, and is itself held by those of its entries, so it cannot go while the service runs. The service removes indicators only when it ends.
 
@@ -39,11 +39,12 @@ One round: a small program with a tray icon and a menu starts (`rows/tray.py`), 
 | our build with a first form of the repair, 12 rounds, twice | 0 | 80, 8 / 75, 7 each time |
 | our build of `6c7f7be9`, the form before the last on the package +unity37, 12 rounds, twice | 0 | 80, 8 / 75, 7 each time |
 | our build of `b8284a0d` on the package +unity37, 12 rounds | 0 | 80, 8 / 75, 7 each time |
+| the package +unity38, 28 rounds (4 of them with Orca running) | 0 | 80, 8 / 75, 7 each time |
 
 The first two builds come from the same test root and differ in the one call (`rows/series.txt`). The first form did not take the object out of the menu's; two objects for each icon stayed then, now one (`rows/series2.txt`, `rows/series3.txt`). The last form does this only for a menu that was read, so there is no extra work where nobody uses a reader.
 
-Menus of windows with the repair, all forms, 8 rounds with Orca running: Pluma 316 objects and 22 menus, the calculator 99 and 11, the same as with +unity36.
+Menus of windows with the repair, all forms and the package +unity38, 8 rounds with Orca running: Pluma 316 objects and 22 menus, the calculator 99 and 11, the same as with +unity36.
 
 ## Limits
 - The objects that the service gives to a new reader still grow by one menu for each icon that goes. That menu is never destroyed by the package `indicator-application` 12.10.1 (`src/indicator-application.c`, lines 555 to 609), with or without a reader. It costs about 10 kB each time: 36972 kB before, 37204 kB after 22 icons.
-- Not run with the package yet, not on the lock screen, and nobody has listened to the screen reader's speech.
+- Not run on the lock screen, and nobody has listened to the screen reader's speech.

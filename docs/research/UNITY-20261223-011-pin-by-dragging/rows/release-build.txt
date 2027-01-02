@@ -1,0 +1,301 @@
+10:39:23 PART a
+compiz 2804 with the shell plugin
+10:43:05 unity unity37, nux unity3, running: shell 66f97f8a, nux 4e8128e0, panel service 0e0679b7
+8c2cc2bd701648c57cbdc609f4781ffd8a8efa5f1ed6448545f3a145889194c8  libunity-core-6.0-9_7.7.1+26.04.20260306-0ubuntu3+unity38_amd64.deb
+8e365a4abd5f729f3474eee1afdd6c8a8f010610ca118a525423f93cad8f6c2e  unity_7.7.1+26.04.20260306-0ubuntu3+unity38_amd64.deb
+a334575eefe6d26bd21f0e9dd0686801f67390cd68e408346ec66b4112a8142a  unity-schemas_7.7.1+26.04.20260306-0ubuntu3+unity38_all.deb
+23cd7843fb930338c9b4c039219140c57089606439f77358dd6d525526a4e8a1  unity-services_7.7.1+26.04.20260306-0ubuntu3+unity38_amd64.deb
+df78cca9eb85a9b424ee6b68180181489e0eaa0098582dbd1bf3db70d803f008  unity-uwidgets_7.7.1+26.04.20260306-0ubuntu3+unity38_all.deb
+10:43:06 nux alone back while +unity38 asks for the new one, and unity without the new nux at dpkg: simulated below
+/home/claude/work/b/rows-ready/out/p0102u38/apt-103949.txt:  libnux-4.0-0 libnux-4.0-common nux-tools
+/home/claude/work/b/rows-ready/out/p0102u38/apt-104306.txt:  libflashrom1 libftdi1-2 libjcat1 linux-headers-7.0.0-14
+/home/claude/work/b/rows-ready/out/p0102u38/apt-104306.txt:  linux-headers-7.0.0-14-generic linux-image-7.0.0-14-generic
+/home/claude/work/b/rows-ready/out/p0102u38/apt-104306.txt:  linux-main-modules-zfs-7.0.0-14-generic linux-modules-7.0.0-14-generic
+/home/claude/work/b/rows-ready/out/p0102u38/apt-104306.txt:  linux-tools-7.0.0-14 linux-tools-7.0.0-14-generic overlay-scrollbar
+/home/claude/work/b/rows-ready/out/p0102u38/apt-104306.txt:  overlay-scrollbar-gtk2
+/home/claude/work/b/rows-ready/out/p0102u38/apt-104306.txt:  libnux-4.0-0 libnux-4.0-common nux-tools
+/home/claude/work/b/rows-ready/out/p0102u38/apt-104306.txt:  libnux-4.0-0 libnux-4.0-common libunity-core-6.0-9 nux-tools unity
+/home/claude/work/b/rows-ready/out/p0102u38/apt-104306.txt:  unity-schemas unity-services unity-uwidgets
+compiz 2768 with the shell plugin
+10:46:40 unity unity38, nux unity4, running: shell 7b247ed3, nux bcab4106, panel service 05206705
+10:46:41 smoke: 0 lines differ
+10:46:41 simulated, nux alone back:
+E: Unable to satisfy dependencies. Reached two conflicting assignments:
+10:46:43 simulated, unity back, nux stays:
+Inst unity [7.7.1+26.04.20260306-0ubuntu3+unity38] (7.7.1+26.04.20260306-0ubuntu3+unity37 . resolute:resolute [amd64]) [
+Inst libunity-core-6.0-9 [7.7.1+26.04.20260306-0ubuntu3+unity38] (7.7.1+26.04.20260306-0ubuntu3+unity37 . resolute:resol
+Inst unity-schemas [7.7.1+26.04.20260306-0ubuntu3+unity38] (7.7.1+26.04.20260306-0ubuntu3+unity37 . resolute:resolute [a
+Inst unity-services [7.7.1+26.04.20260306-0ubuntu3+unity38] (7.7.1+26.04.20260306-0ubuntu3+unity37 . resolute:resolute [
+Inst unity-uwidgets [7.7.1+26.04.20260306-0ubuntu3+unity38] (7.7.1+26.04.20260306-0ubuntu3+unity37 . resolute:resolute [
+10:46:46 crash files: _usr_bin_pluma.1000.crash _usr_lib_x86_64-linux-gnu_unity_unity-panel-service.1000.crash 
+10:46:46 PART b
+10:46:46 shell 7b247ed3
+above-files: after first, wanted first: ok
+files-lower: after org.gnome.Nautilus.desktop, wanted org.gnome.Nautilus.desktop: ok
+calc-upper: after libreoffice-writer.desktop, wanted libreoffice-writer.desktop: ok
+calc-lower: after libreoffice-calc.desktop, wanted libreoffice-calc.desktop: ok
+calc-edge: after libreoffice-calc.desktop, wanted libreoffice-calc.desktop: ok
+last-lower: after unity://running-apps, wanted unity://running-apps: ok
+empty: after unity://running-apps, wanted unity://running-apps: ok
+trash: after none, wanted none: ok
+bfb: after none, wanted none: ok
+gap-then-trash: after none, wanted none: ok
+gap-trash-gap: after libreoffice-writer.desktop, wanted libreoffice-writer.desktop: ok
+gap-then-bfb: after none, wanted none: ok
+out-again: after none, wanted none: ok
+right 13, wrong 0; compiz 2768 with the shell plugin; crash files: _usr_bin_pluma.1000.crash _usr_lib_x86_64-linux-gnu_unity_unity-panel-service.1000.crash 
+favourites as before
+marked.desktop rowtext.txt unmarked.desktop Мой файл.desktop 10:49:41 shell 7b247ed3
+r-empty: after unity-control-center.desktop, wanted unity-control-center.desktop: ok
+r-block-upper: after unity-control-center.desktop, wanted unity-control-center.desktop: ok
+r-block-lower: after unity-control-center.desktop, wanted unity-control-center.desktop: ok
+r-pinned: after libreoffice-writer.desktop, wanted libreoffice-writer.desktop: ok
+r-block-then-empty: after unity-control-center.desktop, wanted unity-control-center.desktop: ok
+right 5, wrong 0; compiz 2768 with the shell plugin; crash files: _usr_bin_pluma.1000.crash _usr_lib_x86_64-linux-gnu_unity_unity-panel-service.1000.crash 
+favourites as before
+marked.desktop rowtext.txt unmarked.desktop Мой файл.desktop 10:50:56 shell 7b247ed3
+marked.desktop
+rowtext.txt
+unmarked.desktop
+Мой файл.desktop
+cyrillic: new in the list: > application:///home/mike/Рабочий стол/Мой файл.desktop 
+marked: new in the list: > application:///home/mike/Рабочий стол/marked.desktop 
+text: new in the list: 
+text-on-writer: new in the list: 
+unmarked: new in the list: 
+compiz 2768 with the shell plugin; crash files: _usr_bin_pluma.1000.crash _usr_lib_x86_64-linux-gnu_unity_unity-panel-service.1000.crash 
+marked.desktop
+rowtext.txt
+unmarked.desktop
+Мой файл.desktop
+10:51:33 shell 7b247ed3
+twenty quick drops, let go at once on arrival: pinned 20 of 20
+XTerm pinned last, dragged from the Dash below the files icon: times in the list 1, order: org.gnome.Nautilus.desktop debian-xterm.desktop unity://running-apps libreoffice-writer.desktop libreoffice-calc.desktop libreoffice-impress.desktop unity-control-center.desktop unity://expo-icon unity://devices 
+two marked files at once: nothing pinned
+file from the desktop, Escape over the gap, then let go: nothing pinned
+a pin (Calc) stands below the running ones, drop in the empty space: org.gnome.Nautilus.desktop libreoffice-writer.desktop libreoffice-impress.desktop unity-control-center.desktop unity://running-apps libreoffice-calc.desktop debian-xterm.desktop unity://expo-icon unity://devices 
+compiz 2768 with the shell plugin; crash files: _usr_bin_pluma.1000.crash _usr_lib_x86_64-linux-gnu_unity_unity-panel-service.1000.crash ; favourites as before
+marked.desktop rowtext.txt unmarked.desktop Мой файл.desktop 
+left: libreoffice-writer.desktop debian-xterm.desktop 
+right: libreoffice-calc.desktop debian-xterm.desktop 
+empty: unity-control-center.desktop debian-xterm.desktop 
+trash: 
+'Left'
+compiz 2768 with the shell plugin
+10:56:51 shell 7b247ed3, hide mode was 0
+launcher out at rest: no
+marked: out on the way yes, at the edge after 2 s yes, after 4 s yes; pinned: yes
+   out 3 s after the pointer has gone: no
+text: out on the way no, at the edge after 2 s no, after 4 s no; pinned: no
+   out 3 s after the pointer has gone: no
+marked2: out on the way yes, at the edge after 2 s yes, after 4 s yes; pinned: yes
+   out 3 s after the pointer has gone: no
+hide mode 0; compiz 2768 with the shell plugin; crash files: _usr_bin_pluma.1000.crash _usr_lib_x86_64-linux-gnu_unity_unity-panel-service.1000.crash 
+directly: pluma's windows: Pluma;rowtext.txt (~/Рабочий стол) - Pluma;; file still there: 1
+across: pluma's windows: Pluma;rowtext.txt (~/Рабочий стол) - Pluma;; file still there: 1
+across: pluma's windows: Pluma;rowtext.txt (~/Рабочий стол) - Pluma;; file still there: 1
+0
+compiz 2768 with the shell plugin
+wait 0.3 s: pinned: org.gnome.Nautilus.desktop easytag.desktop fcitx.desktop 
+wait 0.3 s: pinned: org.gnome.Nautilus.desktop easytag.desktop fcitx.desktop 
+wait 1.2 s: pinned: org.gnome.Nautilus.desktop easytag.desktop fcitx.desktop 
+compiz 2768 with the shell plugin
+2027-01-02T10:59:05Z libnux 4.0.8+18.10.20180623-0ubuntu15+unity4, shell 7b247ed3, bcab4106 graphics
+A control, no drop before:
+a-marked: qt drag of marked.desktop ended with action 1 | new in the list: [''application:///home/mike/Рабочий стол/marked.desktop' 
+B drop of the Cyrillic file, then Qt with marked.desktop:
+   from the desktop, accepted: [''application:///home/mike/Рабочий стол/Мой файл.desktop' 
+b-marked: qt drag of marked.desktop ended with action 1 | new in the list: [''application:///home/mike/Рабочий стол/marked.desktop' 
+C drop of the Cyrillic file, then Qt with the text file:
+   from the desktop, accepted: [''application:///home/mike/Рабочий стол/Мой файл.desktop' 
+c-text: qt drag of rowtext.txt ended with action 0 | new in the list: 
+D Qt again with marked.desktop, nothing in between:
+d-marked: qt drag of marked.desktop ended with action 1 | new in the list: [''application:///home/mike/Рабочий стол/marked.desktop' 
+favourites as before; compiz 2768 with the shell plugin; _usr_bin_pluma.1000.crash _usr_lib_x86_64-linux-gnu_unity_unity-panel-service.1000.crash 
+2027-01-02T11:00:03Z libnux 4.0.8+18.10.20180623-0ubuntu15+unity4, shell 7b247ed3, bcab4106 graphics
+A control, no drop before:
+a-marked: qt drag of marked.desktop ended with action DropAction.CopyAction | new in the list: [''application:///home/mike/Рабочий стол/marked.desktop' 
+B drop of the Cyrillic file, then Qt with marked.desktop:
+   from the desktop, accepted: [''application:///home/mike/Рабочий стол/Мой файл.desktop' 
+b-marked: qt drag of marked.desktop ended with action DropAction.CopyAction | new in the list: [''application:///home/mike/Рабочий стол/marked.desktop' 
+C drop of the Cyrillic file, then Qt with the text file:
+   from the desktop, accepted: [''application:///home/mike/Рабочий стол/Мой файл.desktop' 
+c-text: qt drag of rowtext.txt ended with action DropAction.IgnoreAction | new in the list: 
+D Qt again with marked.desktop, nothing in between:
+d-marked: qt drag of marked.desktop ended with action DropAction.CopyAction | new in the list: [''application:///home/mike/Рабочий стол/marked.desktop' 
+favourites as before; compiz 2768 with the shell plugin; _usr_bin_pluma.1000.crash _usr_lib_x86_64-linux-gnu_unity_unity-panel-service.1000.crash 
+qt drag of 600 files, 54000 bytes, ended with action 0; the list of pins unchanged
+   then marked.desktop: pinned 1
+compiz 2768 with the shell plugin
+gap 0.10: presses that reached the window below: 0; xterm started: 1; first click 1798887696.424; 
+gap 0.10: presses that reached the window below: 1; xterm started: 1; first click 1798887708.651; 1798887709.103 PRESS button-press 1798887709.104 CLICKED 
+gap 0.20: presses that reached the window below: 0; xterm started: 1; first click 1798887721.429; 1798887709.103 PRESS button-press 1798887709.104 CLICKED 
+gap 0.20: presses that reached the window below: 0; xterm started: 1; first click 1798887734.317; 1798887709.103 PRESS button-press 1798887709.104 CLICKED 
+Dash close button, gap 0.10: window still there (Window 54525955   Position: 65,30 (screen: 0)   Geometry: 1215x770 )
+Dash close button, gap 0.20: THE WINDOW BELOW WAS CLOSED (Window 54525955   Position: 65,30 (screen: 0)   Geometry: 1215x770 )
+Dash close button, gap 0.45: THE WINDOW BELOW WAS CLOSED (Window 54525955   Position: 65,30 (screen: 0)   Geometry: 1215x770 )
+ONE click on the Dash's close button: window still there, presses it got: 0
+ONE click beside the Dash: window still there, presses it got: 1
+TWO clicks beside the Dash: window still there, presses it got: 3
+launcher icon twice, Dash closed: control-center processes 1, windows 1
+  below: window still there, presses it got: 0
+launcher icon twice, Dash open: control-center processes 1, windows 1
+  below: window still there, presses it got: 0
+dropped on the launcher (UXTerm pinned 1), then a double click on XTerm: below 0, xterm 1
+dropped on the trash, refused (UXTerm pinned 0), then a double click on XTerm: below 0, xterm 1
+dropped on the launcher (UXTerm pinned 1), then a double click on XTerm: below 0, xterm 1
+dropped on the trash, refused (UXTerm pinned 0), then a double click on XTerm: below 0, xterm 1
+dropped on the launcher (UXTerm pinned 1), then a double click on XTerm: below 0, xterm 1
+dropped on the trash, refused (UXTerm pinned 0), then a double click on XTerm: below 0, xterm 1
+compiz 2768 with the shell plugin
+scale before: {'Virtual-1': 8}, output Virtual-1
+now: {'Virtual-1': 16}
+x:137 y:418 screen:0 window:50331653
+upper: libreoffice-writer.desktop debian-xterm.desktop 
+lower: libreoffice-calc.desktop debian-xterm.desktop 
+folded: libreoffice-impress.desktop debian-xterm.desktop 
+compiz 2768 with the shell plugin
+scale now: {'Virtual-1': 8}
+compiz 2768 with the shell plugin
+11:06:53 crash files: _usr_bin_pluma.1000.crash _usr_lib_x86_64-linux-gnu_unity_unity-panel-service.1000.crash 
+11:06:53 PART c
+2027-01-02T11:06:53Z shell 7b247ed3, panel service 05206705, compiz 2768, service 2773
+orca runs: 1
+round 1: wait 1.2 s: pinned:  | reader: objects reached 75, menus 7, entries: - - - - - - | compiz goes on | service goes on
+round 2: wait 1.2 s: pinned:  | reader: objects reached 75, menus 7, entries: - - - - - - | compiz goes on | service goes on
+round 3: wait 1.2 s: pinned:  | reader: objects reached 75, menus 7, entries: - - - - - - | compiz goes on | service goes on
+round 4: wait 1.2 s: pinned:  | reader: objects reached 75, menus 7, entries: - - - - - - | compiz goes on | service goes on
+round 5: wait 1.2 s: pinned:  | reader: objects reached 75, menus 7, entries: - - - - - - | compiz goes on | service goes on
+round 6: wait 1.2 s: pinned:  | reader: objects reached 75, menus 7, entries: - - - - - - | compiz goes on | service goes on
+round 7: wait 1.2 s: pinned:  | reader: objects reached 75, menus 7, entries: - - - - - - | compiz goes on | service goes on
+round 8: wait 1.2 s: pinned:  | reader: objects reached 75, menus 7, entries: - - - - - - | compiz goes on | service goes on
+round 9: wait 1.2 s: pinned:  | reader: objects reached 75, menus 7, entries: - - - - - - | compiz goes on | service goes on
+round 10: wait 1.2 s: pinned:  | reader: objects reached 75, menus 7, entries: - - - - - - | compiz goes on | service goes on
+2027-01-02T11:08:57Z unity-services 7.7.1+26.04.20260306-0ubuntu3+unity38, service 2773, 5e93cf2b
+start: objects reached 75, menus 7, entries: - ; given to a new reader 75, menus 7
+11:09:02.556 round 1: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 77, menus 8 | gone: objects reached 75, menus 7, e; given to a new reader 76, menus 8 | goes on
+11:09:07.729 round 2: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 78, menus 9 | gone: objects reached 75, menus 7, e; given to a new reader 77, menus 9 | goes on
+11:09:12.945 round 3: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 79, menus 10 | gone: objects reached 75, menus 7, e; given to a new reader 78, menus 10 | goes on
+11:09:18.162 round 4: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 80, menus 11 | gone: objects reached 75, menus 7, e; given to a new reader 79, menus 11 | goes on
+hoopsie 3576922 2027-01-01 18:34:18.326164960 +0200 _usr_bin_pluma.1000.crash
+hoopsie 1980739 2027-01-02 09:03:48.305637359 +0200 _usr_lib_x86_64-linux-gnu_unity_unity-panel-service.1000.crash
+Jan 02 13:08:07 target2 unity-panel-service[2773]: menus_destroyed: assertion 'IS_WINDOW_MENU(wm)' failed
+Jan 02 13:08:18 target2 unity-panel-service[2773]: menus_destroyed: assertion 'IS_WINDOW_MENU(wm)' failed
+Jan 02 13:08:30 target2 unity-panel-service[2773]: menus_destroyed: assertion 'IS_WINDOW_MENU(wm)' failed
+Jan 02 13:08:42 target2 unity-panel-service[2773]: menus_destroyed: assertion 'IS_WINDOW_MENU(wm)' failed
+Jan 02 13:08:53 target2 unity-panel-service[2773]: menus_destroyed: assertion 'IS_WINDOW_MENU(wm)' failed
+orca still runs: 1
+compiz 2768, was 2768; service 2773, was 2773; crash files 2 before, 2 after
+2027-01-02T11:09:18Z unity-services 7.7.1+26.04.20260306-0ubuntu3+unity38, panel service 2773, toolkit-accessibility false
+orca runs: 1
+11:09:32 round 1, pluma open: objects reached 316, menus 22, entries: - - - - - - - - - - - - - | closed: objects reached 75, menus 7, entries: - - - - - - | given to a new reader 79, menus 11 | 40680 kB
+11:09:38 round 2, mate-calc open: objects reached 99, menus 11, entries: - - - - - - - - - - | closed: objects reached 75, menus 7, entries: - - - - - - | given to a new reader 79, menus 11 | 40680 kB
+11:09:43 round 3, pluma open: objects reached 316, menus 22, entries: - - - - - - - - - - - - - | closed: objects reached 75, menus 7, entries: - - - - - - | given to a new reader 79, menus 11 | 41048 kB
+11:09:49 round 4, mate-calc open: objects reached 99, menus 11, entries: - - - - - - - - - - | closed: objects reached 75, menus 7, entries: - - - - - - | given to a new reader 79, menus 11 | 41048 kB
+11:09:54 round 5, pluma open: objects reached 316, menus 22, entries: - - - - - - - - - - - - - | closed: objects reached 75, menus 7, entries: - - - - - - | given to a new reader 79, menus 11 | 41048 kB
+11:10:00 round 6, mate-calc open: objects reached 99, menus 11, entries: - - - - - - - - - - | closed: objects reached 75, menus 7, entries: - - - - - - | given to a new reader 79, menus 11 | 41048 kB
+11:10:06 round 7, pluma open: objects reached 316, menus 22, entries: - - - - - - - - - - - - - | closed: objects reached 75, menus 7, entries: - - - - - - | given to a new reader 79, menus 11 | 41068 kB
+11:10:11 round 8, mate-calc open: objects reached 99, menus 11, entries: - - - - - - - - - - | closed: objects reached 75, menus 7, entries: - - - - - - | given to a new reader 79, menus 11 | 41068 kB
+orca runs: 0; toolkit-accessibility false
+_usr_bin_pluma.1000.crash
+_usr_lib_x86_64-linux-gnu_unity_unity-panel-service.1000.crash
+2027-01-02T11:10:13Z unity-services 7.7.1+26.04.20260306-0ubuntu3+unity38, service 2773, 5e93cf2b
+start: objects reached 75, menus 7, entries: - ; given to a new reader 79, menus 11
+11:10:18.155 round 1: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 81, menus 12 | gone: objects reached 75, menus 7, e; given to a new reader 80, menus 12 | goes on
+11:10:23.320 round 2: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 82, menus 13 | gone: objects reached 75, menus 7, e; given to a new reader 81, menus 13 | goes on
+11:10:28.512 round 3: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 83, menus 14 | gone: objects reached 75, menus 7, e; given to a new reader 82, menus 14 | goes on
+11:10:33.714 round 4: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 84, menus 15 | gone: objects reached 75, menus 7, e; given to a new reader 83, menus 15 | goes on
+11:10:38.957 round 5: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 85, menus 16 | gone: objects reached 75, menus 7, e; given to a new reader 84, menus 16 | goes on
+11:10:44.301 round 6: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 86, menus 17 | gone: objects reached 75, menus 7, e; given to a new reader 85, menus 17 | goes on
+11:10:49.462 round 7: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 87, menus 18 | gone: objects reached 75, menus 7, e; given to a new reader 86, menus 18 | goes on
+11:10:54.660 round 8: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 88, menus 19 | gone: objects reached 75, menus 7, e; given to a new reader 87, menus 19 | goes on
+11:10:59.844 round 9: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 89, menus 20 | gone: objects reached 75, menus 7, e; given to a new reader 88, menus 20 | goes on
+11:11:05.025 round 10: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 90, menus 21 | gone: objects reached 75, menus 7, e; given to a new reader 89, menus 21 | goes on
+11:11:10.225 round 11: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 91, menus 22 | gone: objects reached 75, menus 7, e; given to a new reader 90, menus 22 | goes on
+11:11:15.539 round 12: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 92, menus 23 | gone: objects reached 75, menus 7, e; given to a new reader 91, menus 23 | goes on
+11:11:20.765 round 13: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 93, menus 24 | gone: objects reached 75, menus 7, e; given to a new reader 92, menus 24 | goes on
+11:11:25.966 round 14: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 94, menus 25 | gone: objects reached 75, menus 7, e; given to a new reader 93, menus 25 | goes on
+11:11:31.230 round 15: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 95, menus 26 | gone: objects reached 75, menus 7, e; given to a new reader 94, menus 26 | goes on
+11:11:36.446 round 16: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 96, menus 27 | gone: objects reached 75, menus 7, e; given to a new reader 95, menus 27 | goes on
+11:11:41.671 round 17: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 97, menus 28 | gone: objects reached 75, menus 7, e; given to a new reader 96, menus 28 | goes on
+11:11:46.872 round 18: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 98, menus 29 | gone: objects reached 75, menus 7, e; given to a new reader 97, menus 29 | goes on
+11:11:52.086 round 19: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 99, menus 30 | gone: objects reached 75, menus 7, e; given to a new reader 98, menus 30 | goes on
+11:11:57.281 round 20: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 100, menus 31 | gone: objects reached 75, menus 7, e; given to a new reader 99, menus 31 | goes on
+11:12:02.527 round 21: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 101, menus 32 | gone: objects reached 75, menus 7, e; given to a new reader 100, menus 32 | goes on
+11:12:07.728 round 22: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 102, menus 33 | gone: objects reached 75, menus 7, e; given to a new reader 101, menus 33 | goes on
+11:12:12.922 round 23: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 103, menus 34 | gone: objects reached 75, menus 7, e; given to a new reader 102, menus 34 | goes on
+11:12:18.138 round 24: icon there: objects reached 80, menus 8, entries: - ; given to a new reader 104, menus 35 | gone: objects reached 75, menus 7, e; given to a new reader 103, menus 35 | goes on
+hoopsie 3576922 2027-01-01 18:34:18.326164960 +0200 _usr_bin_pluma.1000.crash
+hoopsie 1980739 2027-01-02 09:03:48.305637359 +0200 _usr_lib_x86_64-linux-gnu_unity_unity-panel-service.1000.crash
+2027-01-02T11:12:18Z unity-services 7.7.1+26.04.20260306-0ubuntu3+unity38, service 2773
+11:12:24 round 1: windows with the menu open: 0x2600006:108x89  | program ended: none | goes on
+11:12:30 round 2: windows with the menu open: 0x260003a:108x89  | program ended: none | goes on
+11:12:35 round 3: windows with the menu open: 0x2600063:108x89  | program ended: none | goes on
+11:12:41 round 4: windows with the menu open: 0x260008c:108x89  | program ended: none | goes on
+11:12:46 round 5: windows with the menu open: 0x26000b5:108x89  | program ended: none | goes on
+11:12:51 round 6: windows with the menu open: 0x26000de:108x89  | program ended: none | goes on
+2027-01-02T11:12:51Z unity-services 7.7.1+26.04.20260306-0ubuntu3+unity38, service 2773
+11:12:59 round 1: windows with the menu open: 0x2600107:190x108  | program ended: none | goes on
+11:13:06 round 2: windows with the menu open: 0x2600112:190x108  | program ended: none | goes on
+11:13:13 round 3: windows with the menu open: 0x260011d:190x108  | program ended: none | goes on
+11:13:20 round 4: windows with the menu open: 0x2600128:190x108  | program ended: none | goes on
+11:13:27 round 5: windows with the menu open: 0x2600133:190x108  | program ended: none | goes on
+11:13:34 round 6: windows with the menu open: 0x260013e:190x108  | program ended: none | goes on
+2027-01-02T11:13:34Z unity-services 7.7.1+26.04.20260306-0ubuntu3+unity38, service 2773, objects 109
+11:13:45 round 1: objects 111, goes on
+11:13:50 round 2: objects 111, goes on
+11:13:56 round 3: objects 111, goes on
+11:14:01 round 4: objects 111, goes on
+holder: 4266 objects kept, 889 events
+after the reader has gone: objects 109
+hoopsie 3576922 2027-01-01 18:34:18.326164960 +0200 _usr_bin_pluma.1000.crash
+hoopsie 1980739 2027-01-02 09:03:48.305637359 +0200 _usr_lib_x86_64-linux-gnu_unity_unity-panel-service.1000.crash
+11:14:20 crash files: _usr_bin_pluma.1000.crash _usr_lib_x86_64-linux-gnu_unity_unity-panel-service.1000.crash 
+11:14:20 PART d
+397
+reloads while held: 0, compiz 2768
+favourites after the drag that stood over a reload:
+as before, nothing pinned
+favourites as before
+r5: CHANGED
+fx: CHANGED
+r6: CHANGED
+11:15:11 shell 7b247ed3, compiz 2768, starts 1: icons at places 2 to 11: 8, programs in the setting 8
+after unity-lowgfx: compiz 2768, starts 3: icons 8, in the setting 8
+after unity: compiz 2768, starts 3: icons 8, in the setting 8
+11:15:52 pinned: unity unity38, shell 7b247ed3, compiz for 1841 s
+org.gnome.Nautilus.desktop firefox_firefox.desktop /home/mike/Рабочий стол/Мой файл.desktop libreoffice-writer.desktop /home/mike/Рабочий стол/marked.desktop libreoffice-calc.desktop libreoffice-impress.desktop unity-control-center.desktop unity://running-apps unity://expo-icon unity://devices 
+compiz 2768 with the shell plugin
+11:16:14 u38a: lock 1 of 1 open
+11:16:17 shell 7b247ed3, compiz 2768, starts 3: icons at places 2 to 11: 8, programs in the setting 8
+after unity-lowgfx: compiz 2768, starts 5: icons 8, in the setting 8
+compiz 2797 with the shell plugin
+11:19:40 unity unity38, nux unity4, running: shell 7b247ed3, nux bcab4106, panel service 05206705
+11:19:40 after the login: unity unity38, shell 7b247ed3, compiz for 89 s
+org.gnome.Nautilus.desktop firefox_firefox.desktop /home/mike/Рабочий стол/Мой файл.desktop libreoffice-writer.desktop /home/mike/Рабочий стол/marked.desktop libreoffice-calc.desktop libreoffice-impress.desktop unity-control-center.desktop unity://running-apps unity://expo-icon unity://devices 
+the list is the one from before the login
+11:19:42 shell 7b247ed3, compiz 2797, starts 1: icons at places 2 to 11: 8, programs in the setting 8
+firefox processes: 1
+favourites as before
+compiz 2797 with the shell plugin
+11:20:47 u38b: lock 1 of 1 open
+11:20:49 crash files: _usr_bin_pluma.1000.crash _usr_lib_x86_64-linux-gnu_unity_unity-panel-service.1000.crash 
+11:20:49 PART e
+compiz 2855 with the shell plugin
+11:24:26 unity unity37, nux unity4, running: shell 66f97f8a, nux bcab4106, panel service 0e0679b7
+11:24:26 back to +unity37 with the new nux
+compiz 2859 with the shell plugin
+11:27:46 unity unity37, nux unity3, running: shell 66f97f8a, nux 4e8128e0, panel service 0e0679b7
+11:27:46 +unity37 with the old nux
+compiz 2782 with the shell plugin
+11:31:17 unity unity38, nux unity4, running: shell 7b247ed3, nux bcab4106, panel service 05206705
+11:31:18 forward: smoke 0 lines differ
+11:31:19 crash files: _usr_bin_pluma.1000.crash _usr_lib_x86_64-linux-gnu_unity_unity-panel-service.1000.crash 
+target2 ours installed 61 differ 5
+   libunity-core-6.0-9 7.7.1+26.04.20260306-0ubuntu3+unity38 -> 7.7.1+26.04.20260306-0ubuntu3+unity37
+   unity 7.7.1+26.04.20260306-0ubuntu3+unity38 -> 7.7.1+26.04.20260306-0ubuntu3+unity37
+   unity-schemas 7.7.1+26.04.20260306-0ubuntu3+unity38 -> 7.7.1+26.04.20260306-0ubuntu3+unity37
+   unity-services 7.7.1+26.04.20260306-0ubuntu3+unity38 -> 7.7.1+26.04.20260306-0ubuntu3+unity37
+   unity-uwidgets 7.7.1+26.04.20260306-0ubuntu3+unity38 -> 7.7.1+26.04.20260306-0ubuntu3+unity37
+   ubuntu: upgradable 0, lists of 2027-01-02, kernel 7.0.0-56-generic, no reboot pending
+11:31:22 P38DONE a b c d e
