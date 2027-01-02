@@ -88,3 +88,6 @@ Searched on 2 January 2027, after the code was written (it should have come firs
 ## Seen by the way
 - A double click soon after a login started nothing in 4 tries during the work and in 1 of 12 on +unity34; none of the package rows shows it. Nothing reached the window below. The cause is not known; it did not come again in 15 first tries after a login (5 of them on +unity34). Perhaps the row script clicked before the result stood there.
 - After the scale was changed to 2 and back in a running session, the Dash's rows stood 20 to 40 pixels lower than before. Not looked at on +unity34.
+
+## Publication
+Not published. Database backup before the repository steps: `~/backups/UNITY-20270101-006-20270102T041326Z`. Snapshot unity-resolute-20270102-u36 on the live unity-resolute-20270102-a02; the difference is unity +unity36 with its packages and source. No new binary names. It carries UNITY-20270101-005 as well. After the update a person has to log out and in again.
