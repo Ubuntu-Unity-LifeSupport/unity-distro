@@ -1,0 +1,53 @@
+== program in the Dash, a window with a button below
+gap 0.05: below 0, xterm 1
+gap 0.05: below 0, xterm 1
+gap 0.05: below 0, xterm 1
+gap 0.10: below 0, xterm 1
+gap 0.10: below 0, xterm 1
+gap 0.10: below 0, xterm 1
+gap 0.20: below 0, xterm 1
+gap 0.20: below 0, xterm 1
+gap 0.20: below 0, xterm 1
+gap 0.30: below 0, xterm 1
+gap 0.30: below 0, xterm 1
+gap 0.30: below 0, xterm 1
+gap 0.37: below 0, xterm 1
+gap 0.37: below 0, xterm 1
+gap 0.37: below 0, xterm 1
+gap 0.60: below 1, xterm 1
+gap 0.60: below 1, xterm 1
+gap 0.60: below 1, xterm 1
+== three clicks, 0.12 apart
+below 0, xterm 1
+below 0, xterm 1
+below 0, xterm 1
+== second click 20 pixels beside, 0.2 s later: it is meant and must arrive (1)
+below 1, xterm 1
+below 1, xterm 1
+below 1, xterm 1
+== second click 7 pixels beside: outside the system's distance, goes through (1)
+below 1, xterm 1
+== Return in the Dash, a click 0.1 s later: must arrive (1)
+below 1, xterm 1
+below 1, xterm 1
+== close button of the Dash, a maximized window below
+gap 0.05: window still there
+gap 0.05: window still there
+gap 0.10: window still there
+gap 0.10: window still there
+gap 0.30: window still there
+gap 0.30: window still there
+gap 0.37: window still there
+gap 0.37: window still there
+gap 0.60: WINDOW CLOSED
+gap 0.60: WINDOW CLOSED
+== close button of the Dash once, then the window's own 1 s later: must close
+window closed
+== a program that opens its window full screen under the pointer
+gap 0.10: the new window got 0, running 2, active: row full
+gap 0.20: the new window got 0, running 2, active: row full
+gap 0.30: the new window got 0, running 2, active: row full
+gap 0.36: the new window got 0, running 2, active: row full
+== typing after a start by a double click: goes to the program
+typed text arrived
+ALL36 END
