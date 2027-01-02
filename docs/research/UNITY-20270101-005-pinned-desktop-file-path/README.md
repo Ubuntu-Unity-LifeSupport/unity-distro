@@ -43,6 +43,8 @@ Not taken: the overflow of the sort priority in `LauncherModel.cpp`. The numbers
 - The file is deleted in the running session: the icon goes from the Launcher (pictures). For a file outside the data directories its address stays in the setting until the next save of the list, because
   `RemoveFavorite()` does not accept the path of a file that is gone (`rows/u35-delete-one.txt`, 4 of 4); the next save drops it, and no icon is shown for it
   (`u35-two-deleted.png`). This is new against +unity34, where the short address was removed at once (read, not run). If the file comes back before the next save, so does the icon at the next login.
+- With the package +unity36, on the second test machine, by agent B on 2 January 2027, one run, done as a person does it: double click on the desktop, "Lock to Launcher", log out, log in. The address keeps its path, both pins are
+  on the Launcher, a click starts the program (`rows/package/pinned-file.txt` in the card of UNITY-20270101-006).
 - `/var/crash` held only files from before these rows; the newest is of 19:32 local time.
 
 Not tested: a file with the pin set by dragging (dragging onto the Launcher does not exist at present, UNITY-20261223-011); real hardware.
